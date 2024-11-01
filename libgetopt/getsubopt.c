@@ -52,7 +52,10 @@
 #include <schily/stdio.h>
 
 int
-getsubopt(char **optionsp, char * const *tokens, char **valuep)
+getsubopt(optionsp, tokens, valuep)
+	char **optionsp;
+	char * const *tokens;
+	char **valuep;
 {
 	char *s = *optionsp, *p;
 	int i;
