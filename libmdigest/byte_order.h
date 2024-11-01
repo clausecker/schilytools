@@ -155,7 +155,7 @@ static inline UInt32_t bswap_32(x)
 # define bswap_64(x) __builtin_bswap64(x)
 #elif (_MSC_VER > 1300) && (defined(CPU_IA32) || defined(CPU_X64)) /* MS VC */
 # define bswap_64(x) _byteswap_uint64((__int64)x)
-#elif !defined(__STRICT_ANSI__)
+#elif !defined(__STRICT_ANSI__) && defined(HAVE_UINT64_T)
 static inline UInt64_t bswap_64 __PR((UInt64_t x));
 static inline UInt64_t bswap_64(x)
 	UInt64_t	x;
