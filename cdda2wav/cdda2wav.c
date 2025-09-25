@@ -183,6 +183,7 @@ find-extremes,F,find-mono,G,no-infofile,H,no-textdefaults,\
 no-textfile,cuefile,no-hidden-track,\
 deemphasize,T,info-only,J,silent-scsi,Q,\
 cddbp-server*,cddbp-port*,\
+cddbp-user*,\
 scanbus,device*,dev*,D*,scgopts*,debug#,debug-scsi#,kdebug#,kd#,kdebug-scsi#,ts&,\
 auxdevice*,A*,interface*,I*,output-format*,O*,\
 output-endianess*,E*,cdrom-endianess*,C*,speed#,S#,\
@@ -1125,6 +1126,7 @@ OPTIONS:\n\
        -paraopts=opts		set options for lib paranoia (see -paraopts=help).\n\
        -cddbp-server=servername	set the cddbp server to use for title lookups.\n\
        -cddbp-port=portnumber	set the cddbp port to use for title lookups.\n\
+       -cddbp-user=username     set the unique user name for title lookups (needed for gnudb).\n\
        -interactive		select interactive mode (used by gstreamer plugin).\n\
        -version			print version information.\n\
 \n\
@@ -3907,6 +3909,7 @@ gargs(int argc, char *argv[])
 			&global.scsi_silent, &global.scsi_silent,
 
 			&global.cddbp_server, &global.cddbp_port,
+			&global.cddbp_user,
 			&global.scanbus,
 			&global.dev_name, &global.dev_name, &global.dev_name,
 			&global.dev_opts,

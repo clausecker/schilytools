@@ -9,6 +9,8 @@ static	UConst char sccsid[] =
  * Copyright (c) 2004-2020 J. Schilling, Heiko Eissfeldt
  *
  * The CDDB routines are compatible to cddbd (C) Ti Kan and Steve Scherf
+ *
+ * gnudb.org uniqcode usernames added by Volker Kuhlmann, 25 Sep 2025.
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -1374,6 +1376,43 @@ request_titles(void)
 	/*
 	 * say hello
 	 */
+
+	/*
+	 * When a CDDBP user name was supplied.
+	 * By Sep 2025, gnudb.org requires a "unique code" (user identifier,
+	 * free with a random name and a receive-once email address).
+	 * Also now the "cddb" line must be sent in one packet, or the gnudb
+	 * server returns an error, so it must be assembled in memory first.
+	 *
+	 * There seems to be no other free freedb-style service left.
+	 *
+	 * Formats accepted by gnudb.org, Sep 2025:
+	 *   cddb hello= uniqcode schily.cdda2wav.net cdda2wav 3.02_linux_x86_64_x86_64
+	 *   cddb hello=uniqcode user host cdda2wav 3.02_linux_x86_64_x86_64
+	 *   cddb hello=uniqcode uniqcode host cdda2wav 3.02_linux_x86_64_x86_64
+	 */
+	if (global.cddbp_user != NULL) {
+		char *s = malloc(100+2*64+strlen(VERSION)+strlen(VERSION_OS));
+		if (s == NULL) {
+			retval = -1;
+			goto errout;
+		}
+		strcpy(s, "cddb hello=");
+		strncat(s, global.cddbp_user, 64);
+		strcat(s, " ");
+		strncat(s, global.cddbp_user, 64);
+		strcat(s, " schily.cdda2wav.net cdda2wav ");
+		strcat(s, VERSION);
+		strcat(s, VERSION_OS);
+		writen(sock_fd, s, strlen(s));
+		free(s);
+	} else {
+
+	/*
+	 * The original part not using a unique code.
+	 * Alternatively one could change this part to assemble the cddb line
+	 * in memory first, with alternatives for gnudb.
+	 */
 	hostname[0] = '\0';
 	if (0 > gethostname(hostname, sizeof (hostname)))
 		strcpy(hostname, "unknown_host");
@@ -1446,6 +1485,9 @@ request_titles(void)
 	writen(sock_fd, " cdda2wav ", 10);
 	writen(sock_fd, VERSION, strlen(VERSION));
 	writen(sock_fd, VERSION_OS, strlen(VERSION_OS));
+	/* End of original cddbp code. */
+
+    	}
 	writen(sock_fd, "\n", 1);
 
 	readbytes = readn(sock_fd, inbuff, sizeof (inbuff));

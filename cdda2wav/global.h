@@ -114,6 +114,7 @@ typedef struct global {
 	int			cddbp;
 	char *			cddbp_server;
 	char *			cddbp_port;
+	char *			cddbp_user;
 	unsigned		cddb_revision;
 	int			cddb_year;
 	char			cddb_genre[60];
