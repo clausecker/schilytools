@@ -1776,7 +1776,8 @@ setcharset:
 			/*
 			 * Find the UCS escape sequence.
 			 */
-			if (jpd.escape_sequences[0] == '%' &&
+			if ((unsigned char) jpd.type[0] == ISO_VD_SUPPLEMENTARY &&
+			    jpd.escape_sequences[0] == '%' &&
 			    jpd.escape_sequences[1] == '/' &&
 			    (jpd.escape_sequences[3] == '\0' ||
 			    jpd.escape_sequences[3] == ' ') &&
