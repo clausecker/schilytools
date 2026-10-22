@@ -315,6 +315,13 @@ aarch64-linux-clang64.rul
 aarch64-linux-gcc.rul
 aarch64-linux-gcc32.rul
 aarch64-linux-gcc64.rul
+riscv64-linux-cc.rul
+riscv64-linux-clang.rul
+riscv64-linux-clang32.rul
+riscv64-linux-clang64.rul
+riscv64-linux-gcc.rul
+riscv64-linux-gcc32.rul
+riscv64-linux-gcc64.rul
 sh3-linux-cc.rul
 sh3-linux-gcc.rul
 sh4-linux-cc.rul
