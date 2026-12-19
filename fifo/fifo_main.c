@@ -47,19 +47,18 @@ char	options[] =
 "help,version,debug,no-statistics,bs&,ibs&,obs&,fs&";
 /* END CSTYLED */
 
-LOCAL	void	usage		__PR((int exitcode));
-EXPORT	void	set_signal	__PR((int sig, RETSIGTYPE (*handler)(int)));
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	int	getenum		__PR((char *arg, long *valp));
-EXPORT	void	exprstats	__PR((int ret));
-EXPORT	void	setprops	__PR((long htype));
-EXPORT	void	changetape	__PR((BOOL donext));
-EXPORT	void	closetape	__PR((void));
-EXPORT	void	runnewvolscript	__PR((int volno, int nindex));
-EXPORT	long	startvol	__PR((char *buf, long amount));
-EXPORT	BOOL	verifyvol	__PR((char *buf, int amt, int volno,
-								int *skipp));
-LOCAL	BOOL	ispipe		__PR((int));
+LOCAL	void	usage(int exitcode);
+EXPORT	void	set_signal(int sig, RETSIGTYPE (*handler)(int));
+EXPORT	int	main(int ac, char **av);
+LOCAL	int	getenum(char *arg, long *valp);
+EXPORT	void	exprstats(int ret);
+EXPORT	void	setprops(long htype);
+EXPORT	void	changetape(BOOL donext);
+EXPORT	void	closetape(void);
+EXPORT	void	runnewvolscript(int volno, int nindex);
+EXPORT	long	startvol(char *buf, long amount);
+EXPORT	BOOL	verifyvol(char *buf, int amt, int volno, int *skipp);
+LOCAL	BOOL	ispipe(int);
 
 BOOL	debug	  = FALSE;		/* -debug has been specified	*/
 long	fs;				/* FIFO size			*/
@@ -87,8 +86,7 @@ char	*bigbuf	= NULL;
 char	*bigptr	= NULL;
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	fifo [options]\n");
 	error("Options:\n");
@@ -105,9 +103,7 @@ usage(exitcode)
 }
 
 EXPORT void
-set_signal(sig, handler)
-	int		sig;
-	RETSIGTYPE	(*handler)	__PR((int));
+set_signal(int sig, RETSIGTYPE (*handler)(int))
 {
 #if	defined(HAVE_SIGPROCMASK) && defined(SA_RESTART)
 	struct sigaction sa;
@@ -132,9 +128,7 @@ set_signal(sig, handler)
 
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	cac;
 	char	*const *cav;
@@ -155,7 +149,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -208,7 +202,7 @@ main(ac, av)
 	}
 	initfifo();
 	fifo_prmp(0);
-	on_comerr((void(*)__PR((int, void *)))fifo_stats, (void *)0);
+	on_comerr((void (*)(int, void *))fifo_stats, (void *)0);
 	runfifo(ac, av);
 	if (pid != 0) {
 		wait(0);
@@ -220,9 +214,7 @@ main(ac, av)
 }
 
 LOCAL int
-getenum(arg, valp)
-	char	*arg;
-	long	*valp;
+getenum(char *arg, long *valp)
 {
 	int ret = getnum(arg, valp);
 
@@ -232,8 +224,7 @@ getenum(arg, valp)
 }
 
 EXPORT void
-exprstats(ret)
-	int	ret;
+exprstats(int ret)
 {
 #if 0
 	prstats();
@@ -245,50 +236,39 @@ exprstats(ret)
 }
 
 EXPORT void
-setprops(htype)
-	long	htype;
+setprops(long htype)
 {
 }
 
 EXPORT void
-changetape(donext)
-	BOOL	donext;
+changetape(BOOL donext)
 {
 }
 
 EXPORT void
-closetape()
+closetape(void)
 {
 }
 
 EXPORT void
-runnewvolscript(volno, nindex)
-	int	volno;
-	int	nindex;
+runnewvolscript(int volno, int nindex)
 {
 }
 
 EXPORT long
-startvol(buf, amount)
-	char	*buf;		/* The original buffer address		*/
-	long	amount;		/* The related requested transfer count	*/
+startvol(char *buf, long amount)
 {
 	return (1);
 }
 
 EXPORT BOOL
-verifyvol(buf, amt, volno, skipp)
-	char	*buf;
-	int	amt;
-	int	volno;
-	int	*skipp;
+verifyvol(char *buf, int amt, int volno, int *skipp)
 {
 	return (TRUE);
 }
 
 LOCAL BOOL
-ispipe(f)
-	int	f;
+ispipe(int f)
 {
 	struct stat	sb;
 
@@ -302,9 +282,7 @@ ispipe(f)
 }
 
 EXPORT ssize_t
-readtape(buf, amount)
-	char	*buf;
-	size_t	amount;
+readtape(char *buf, size_t amount)
 {
 	register ssize_t	ret;
 		int		oerrno = geterrno();
@@ -319,9 +297,7 @@ readtape(buf, amount)
 }
 
 EXPORT ssize_t
-writetape(buf, amount)
-	char	*buf;
-	size_t	amount;
+writetape(char *buf, size_t amount)
 {
 	register ssize_t	ret;
 		int		oerrno = geterrno();
