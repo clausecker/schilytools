@@ -62,16 +62,16 @@ typedef union uctx {
 struct adigest {
 	char	*name;
 	int	digest_len;
-	void	(*init)		__PR((void *));
-	void	(*update)	__PR((void *, const void *, size_t));
-	void	(*pad)		__PR((void *));
-	void	(*final)	__PR((UInt8_t *, void *));
+	void	(*init)(void *);
+	void	(*update)(void *, const void *, size_t);
+	void	(*pad)(void *);
+	void	(*final)(UInt8_t *, void *);
 };
 
-#define	PI	void (*) __PR((void *))
-#define	PU	void (*) __PR((void *, const void *, size_t))
-#define	PP	void (*) __PR((void *))
-#define	PF	void (*) __PR((UInt8_t *, void *))
+#define	PI	void (*)(void *)
+#define	PU	void (*)(void *, const void *, size_t)
+#define	PP	void (*)(void *)
+#define	PF	void (*)(UInt8_t *, void *)
 
 struct adigest dlist[] = {
 { "md4", MD4_DIGEST_LENGTH, (PI) MD4Init, (PU) MD4Update, (PP) MD4Pad, (PF) MD4Final },
@@ -124,13 +124,12 @@ char	options[] =
 
 LOCAL	BOOL	verbose = FALSE;
 
-LOCAL	void	usage		__PR((int exitcode));
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	void	digest		__PR((FILE *f, char *name, struct adigest *dp, char *buf));
+LOCAL	void	usage(int exitcode);
+EXPORT	int	main(int ac, char **av);
+LOCAL	void	digest(FILE *f, char *name, struct adigest *dp, char *buf);
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	mdigest [options] [file1...filen]\n");
 	error("Options:\n");
@@ -144,9 +143,7 @@ usage(exitcode)
 
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	cac;
 	char	*const *cav;
@@ -172,7 +169,7 @@ struct	adigest	*dp = dlist;
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -250,11 +247,7 @@ struct	adigest	*dp = dlist;
 }
 
 LOCAL void
-digest(f, name, dp, buf)
-		FILE	*f;
-		char	*name;
-	struct	adigest *dp;
-		char	*buf;
+digest(FILE *f, char *name, struct adigest *dp, char *buf)
 {
 		UInt8_t	result[256];
 	register int	cnt;
