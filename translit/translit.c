@@ -48,21 +48,19 @@ LOCAL	BOOL	foldflag = FALSE;
 LOCAL	Uchar	foldchar = '\0';
 LOCAL	BOOL	is_translit;
 
-LOCAL	void	usage		__PR((int excode));
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	void	tr		__PR((FILE *f));
-LOCAL	void	buildtabs	__PR((Uchar *fromset, Uchar *toset,
-							Uchar *sqset));
-LOCAL	int	buildset	__PR((Uchar *inp, Uchar *buf, int bsize,
-						char *tname, BOOL notflg));
-LOCAL	char	unesc		__PR((Uchar **cpp));
-LOCAL	int	inset		__PR((char c, Uchar *buf, int len));
-LOCAL	int	etoolarge	__PR((char *s));
-LOCAL	const char *filename	__PR((const char *name));
+LOCAL	void	usage(int excode);
+EXPORT	int	main(int ac, char **av);
+LOCAL	void	tr(FILE *f);
+LOCAL	void	buildtabs(Uchar *fromset, Uchar *toset, Uchar *sqset);
+LOCAL	int	buildset(Uchar *inp, Uchar *buf, int bsize,
+				char *tname, BOOL notflg);
+LOCAL	char	unesc(Uchar **cpp);
+LOCAL	int	inset(char c, Uchar *buf, int len);
+LOCAL	int	etoolarge(char *s);
+LOCAL	const char *filename(const char *name);
 
 LOCAL void
-usage(excode)
-	int	excode;
+usage(int excode)
 {
 	error("Usage:	translit [options] fromset toset [file1...filen]\n");
 	error("	-help	Print this help.\n");
@@ -75,9 +73,7 @@ usage(excode)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	FILE	*f;
 	char	*opts = "help,version,c,d,s";
@@ -105,7 +101,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -182,8 +178,7 @@ main(ac, av)
 }
 
 LOCAL void
-tr(f)
-	register FILE	*f;
+tr(register FILE *f)
 {
 	register int	lastc = EOF;
 	register int	c;
@@ -211,10 +206,7 @@ tr(f)
 }
 
 LOCAL void
-buildtabs(fromset, toset, sqset)
-	Uchar 		*fromset;
-	Uchar		*toset;
-	Uchar		*sqset;
+buildtabs(Uchar *fromset, Uchar *toset, Uchar *sqset)
 {
 	Uchar		frombuf[256];
 	Uchar		tobuf[256];
@@ -263,12 +255,7 @@ buildtabs(fromset, toset, sqset)
 #define	vput(c, p, l, tn)	(void)put(c, p, l, tn)
 
 LOCAL int
-buildset(inp, buf, bsize, tname, notflg)
-	Uchar	*inp;
-	Uchar	*buf;
-	int	bsize;
-	char	*tname;
-	BOOL	notflg;
+buildset(Uchar *inp, Uchar *buf, int bsize, char *tname, BOOL notflg)
 {
 	Uchar	set[TBUFSIZE];
 	Uchar	*setp = set;
@@ -362,8 +349,7 @@ register int	to;
 }
 
 LOCAL char
-unesc(cpp)
-	Uchar	**cpp;
+unesc(Uchar **cpp)
 {
 	char	c;
 	int	result = 0;
@@ -401,16 +387,8 @@ unesc(cpp)
 	}
 }
 
-#ifdef	PROTOTYPES
 LOCAL int
 inset(char c, Uchar *buf, int len)
-#else
-LOCAL int
-inset(c, buf, len)
-	char	c;
-	Uchar	*buf;
-	int	len;
-#endif
 {
 	while (len-- > 0)
 		if (c == *buf++)
@@ -420,8 +398,7 @@ inset(c, buf, len)
 
 
 LOCAL int
-etoolarge(s)
-	char	*s;
+etoolarge(char *s)
 {
 	comerrno(EX_BAD, "'%s' set too large.\n", s);
 	/* NOTREACHED */
@@ -429,8 +406,7 @@ etoolarge(s)
 }
 
 LOCAL const char *
-filename(name)
-	const char	*name;
+filename(const char *name)
 {
 	char	*p;
 
