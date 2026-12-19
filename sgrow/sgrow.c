@@ -34,15 +34,13 @@ static	UConst char sccsid[] =
 
 char *options = "help,version";
 
-EXPORT	int	main	__PR((int ac, char ** av));
-LOCAL	Intptr_t _ret	__PR((Intptr_t i));
-LOCAL	Intptr_t grow	__PR((int i));
-LOCAL	void	usage	__PR((int ret));
+EXPORT	int	main(int ac, char **av);
+LOCAL	Intptr_t _ret(Intptr_t i);
+LOCAL	Intptr_t grow(int i);
+LOCAL	void	usage(int ret);
 
 EXPORT int
-main(ac, av)
-	int  ac;
-	char *av[];
+main(int ac, char *av[])
 {
 	int 	i;
 	char	* const *cav = av;
@@ -64,7 +62,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -110,15 +108,13 @@ main(ac, av)
  * from the function grow().
  */
 LOCAL Intptr_t
-_ret(i)
-	Intptr_t	i;
+_ret(Intptr_t i)
 {
 	return (i);
 }
 
 LOCAL Intptr_t
-grow(i)
-	register int	i;
+grow(register int i)
 {
 	char s[0x1000-(sizeof (int) + sizeof (char *) + sizeof (char *) + sizeof (int))];
 			/* arg i	ret addr	fp		saved reg */
@@ -134,8 +130,7 @@ grow(i)
 }
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 	error("Usage:   sgrow #\n");
 	error("\n         # is n * Pagesize (4k Bytes)\n");
