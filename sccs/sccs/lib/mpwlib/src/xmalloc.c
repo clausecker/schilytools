@@ -23,8 +23,7 @@
 #include	<defines.h>
 
 EXPORT void *
-xmalloc(size)
-	size_t	size;
+xmalloc(size_t size)
 {
 	void	*ret;
 

@@ -53,15 +53,8 @@
  *		none.
  */
 
-#ifdef	PROTOTYPES
 EXPORT int
 usrerr(const char *f, ...)
-#else
-EXPORT int
-usrerr(f, va_alist)
-	const char	*f;
-	va_dcl
-#endif
 {
 	va_list	ap;
 	char	*errstr = NULL;
@@ -77,11 +70,7 @@ usrerr(f, va_alist)
 		fprintf(stderr, "\n%s: ", errstr);
 	}
 
-#ifdef	PROTOTYPES
 	va_start(ap, f);
-#else
-	va_start(ap);
-#endif
 	vfprintf(stderr, f, ap);
 	fprintf(stderr, "\n");
 	va_end(ap);

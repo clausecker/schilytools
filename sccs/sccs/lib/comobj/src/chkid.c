@@ -47,10 +47,7 @@
 
 
 int
-chkid(line, idstr, sflags)
-	char	*line;
-	char	*idstr;
-	char	*sflags[];
+chkid(char *line, char *idstr, char *sflags[])
 {
 	register char	*lp;
 	register char	*p;

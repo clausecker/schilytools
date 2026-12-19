@@ -51,8 +51,7 @@
 # include	<macros.h>
 
 FILE *
-fdfopen(fd, mode)
-register int fd, mode;
+fdfopen(register int fd, register int mode)
 {
 	if (fstat(fd, &Statbuf) < 0)
 		return(NULL);

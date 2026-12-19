@@ -34,9 +34,9 @@
 #include <schily/sysexits.h>
 #include <schily/schily.h>
 
-EXPORT int	initcmd		__PR((int nfiles, int argc, char **argv));
-LOCAL int	initdir		__PR((char *path, int intree));
-EXPORT	void	sccs_sethdebug	__PR((void));
+EXPORT int	initcmd(int nfiles, int argc, char **argv);
+LOCAL int	initdir(char *path, int intree);
+EXPORT	void	sccs_sethdebug(void);
 
 /*
  * Init directories for use with the project enhanced variant of SCCS.
@@ -44,10 +44,7 @@ EXPORT	void	sccs_sethdebug	__PR((void));
  * The important content of that directory is the changeset history file.
  */
 EXPORT int
-initcmd(nfiles, argc, argv)
-	int	nfiles;
-	int	argc;
-	char	**argv;
+initcmd(int nfiles, int argc, char **argv)
 {
 	int	rval;
 	char	**np;
@@ -104,9 +101,7 @@ initcmd(nfiles, argc, argv)
  * location if the bit IF_INTREE is set in "flags".
  */
 LOCAL int
-initdir(hpath, flags)
-	char	*hpath;
-	int	flags;
+initdir(char *hpath, int flags)
 {
 	char	nbuf[FILESIZE];
 	int	err = 0;
@@ -151,7 +146,7 @@ initdir(hpath, flags)
 	if ((flags & IF_SINGLEFILE) == 0) {
 		int	r;
 		char	*av[6];
-		extern int command __PR((char **argv, int forkflag, char *arg0));
+		extern int command(char **argv, int forkflag, char *arg0);
 
 		unsethome();				/* Forget old home */
 		xsethome(hpath);			/* sets changesetfile */
@@ -171,7 +166,7 @@ initdir(hpath, flags)
 }
 
 EXPORT void
-sccs_sethdebug()
+sccs_sethdebug(void)
 {
 	printf(gettext("setahome:     '%s'\n"),
 					setahome != NULL ? setahome : "NULL");

@@ -50,8 +50,7 @@
 */
 
 int
-patoi(s)
-register char *s;
+patoi(register char *s)
 {
 	register int i;
 	char str[2];

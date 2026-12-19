@@ -50,8 +50,7 @@
 #undef	any
 
 int
-any(c,s)
-register char c, *s;
+any(register int c, register char *s)
 {
 	while (*s)
 		if (*s++ == c)

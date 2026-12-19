@@ -24,8 +24,7 @@
 #include	<i18n.h>
 
 int
-parseX(X)
-	Xparms	*X;
+parseX(Xparms *X)
 {
 	char	*opts = X->x_parm;
 	char	*ep;

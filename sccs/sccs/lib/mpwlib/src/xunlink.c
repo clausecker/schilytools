@@ -51,8 +51,7 @@
 */
 
 int
-xunlink(f)
-const char	*f;
+xunlink(const char *f)
 {
 	if (unlink(f))
 		return(xmsg(f, NOGETTEXT("xunlink")));

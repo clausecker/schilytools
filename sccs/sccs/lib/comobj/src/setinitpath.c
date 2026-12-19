@@ -23,10 +23,7 @@
 #include	<defines.h>
 
 EXPORT void
-set_init_path(pkt, file, dir)
-	register struct packet *pkt;
-	char	*file;			/* The g-file name		    */
-	char	*dir;			/* chdir() part of path from "file" */
+set_init_path(register struct packet *pkt, char *file, char *dir)
 {
 	char	line[max(8192, PATH_MAX+1)];
 

@@ -47,9 +47,8 @@
 */
 #include <defines.h>
 
-char *trnslat(str,old,new,result)
-register char *str;
-char *old, *new, *result;
+char *
+trnslat(register char *str, char *old, char *new, char *result)
 {
 	register char *r, *o;
 

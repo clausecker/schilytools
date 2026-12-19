@@ -50,8 +50,7 @@
  */
 
 struct tm *
-xlocaltime(t)
-	time_t	*t;
+xlocaltime(time_t *t)
 {
 	time_t	tim = *t;
 	struct tm *tm;

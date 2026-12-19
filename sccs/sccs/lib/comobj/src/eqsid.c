@@ -43,8 +43,7 @@
 # include	<defines.h>
 
 int
-eqsid(s1, s2)
-register struct sid *s1, *s2;
+eqsid(register struct sid *s1, register struct sid *s2)
 {
 	if (s1->s_rel == s2->s_rel &&
 		s1->s_lev == s2->s_lev &&

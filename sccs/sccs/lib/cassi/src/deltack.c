@@ -55,12 +55,12 @@
 static char errorlog[FILESIZE];		 /* log cmts errors here */
 static FILE *efd;
 
-	int	deltack __PR((char *pfile, char *mrs, char *nsid, char *apl, char *sflags[NFLAGS]));
-static int	promdelt __PR((char *cmrs, char *statp, char *type, char *fred, char *sflags[NFLAGS]));
-static int	msg __PR((char *syst, char *name, char *cmrs, char *stats, char *types, char *sids, char *fred, char *sflags[NFLAGS]));
-static int	verif __PR((char *cmr, char *fred));
-static int	getinfo __PR((char **freddy, char *sys));
-static char *	xgets	__PR((char *buf, size_t len));
+	int	deltack(char *pfile, char *mrs, char *nsid, char *apl, char *sflags[NFLAGS]);
+static int	promdelt(char *cmrs, char *statp, char *type, char *fred, char *sflags[NFLAGS]);
+static int	msg(char *syst, char *name, char *cmrs, char *stats, char *types, char *sids, char *fred, char *sflags[NFLAGS]);
+static int	verif(char *cmr, char *fred);
+static int	getinfo(char **freddy, char *sys);
+static char *	xgets(char *buf, size_t len);
 
 /*
  * deltack(pfile, mrs, nsid, apl) peforms the nessesary validations on a delta
@@ -68,13 +68,7 @@ static char *	xgets	__PR((char *buf, size_t len));
  */
 
 int
-deltack(pfile, mrs, nsid, apl, sflags)
-	char pfile[];	/* the pfile name */
-
-	char *mrs;		/* list of mrs from pfile */
-	char *nsid;		/* sid id */
-	char *apl;		/* application from the file */
-	char *sflags[NFLAGS];
+deltack(char pfile[], char *mrs, char *nsid, char *apl, char *sflags[NFLAGS])
 {
 	static char type[10], sthold[10];
 	char hold[302], *h, *fred;
@@ -126,9 +120,8 @@ deltack(pfile, mrs, nsid, apl, sflags)
  * enrter the type and status for the input to the MR system via the net
  */
 static int
-promdelt(cmrs, statp, type, fred, sflags)
-	char *cmrs, *statp, *type, *fred;
-	char	*sflags[NFLAGS];
+promdelt(char *cmrs, char *statp, char *type, char *fred,
+		char *sflags[NFLAGS])
 {
 	static char hold[300], nold[300], *cmrlist[MAXLIST2 + 1];
 	char answ[100];
@@ -295,9 +288,8 @@ promdelt(cmrs, statp, type, fred, sflags)
  * msg(syst, cmrs, stats, types, sids) formats a message and calls cmrpost
  */
 static int
-msg(syst, name, cmrs, stats, types, sids, fred, sflags)
-	char *syst, *name, *cmrs, *stats, *types, *sids, *fred;
-	char	*sflags[NFLAGS];
+msg(char *syst, char *name, char *cmrs, char *stats, char *types, char *sids,
+		char *fred, char *sflags[NFLAGS])
 {
 	FILE *fd;
 	char *k;
@@ -365,8 +357,7 @@ msg(syst, name, cmrs, stats, types, sids, fred, sflags)
  * verif(cmr, fred) calls the verification prog and returns 0 if failed
  */
 static int
-verif(cmr, fred)
-	char *cmr, *fred;
+verif(char *cmr, char *fred)
 	{
 	int res;
 	char *cmrpass[2];
@@ -382,7 +373,7 @@ verif(cmr, fred)
 	cmrpass[0] = cmr;
 	cmrpass[1] = NULL;
 	res = sweep(SEQVERIFY, fred, NULL, '\n', WHITE, 40, cmrpass, NULL, NULL,
-		(int(*) __PR((char *, int, char **))) NULL, (int (*) __PR((char **, char **, int))) NULL);
+		(int(*)(char *, int, char **)) NULL, (int (*)(char **, char **, int)) NULL);
 	if (res != FOUND) {
 		return (0);
 	} else {
@@ -395,8 +386,7 @@ verif(cmr, fred)
  *    get the name of the fred file and the system name
  */
 static int
-getinfo(freddy, sys)
-	char **freddy, *sys;
+getinfo(char **freddy, char *sys)
 {
 	struct stat buf;
 
@@ -412,9 +402,7 @@ getinfo(freddy, sys)
 }
 
 static char *
-xgets(buf, len)
-	char	*buf;
-	size_t	len;
+xgets(char *buf, size_t len)
 {
 	size_t	l;
 

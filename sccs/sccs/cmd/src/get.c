@@ -55,15 +55,7 @@
 
 #define	DATELEN	12
 
-#if defined(__STDC__) || defined(PROTOTYPES)
 #define	INCPATH		INS_BASE "/ccs/include"	/* place to find binaries */
-#else
-/*
- * XXX With a K&R compiler, you need to edit the following string in case
- * XXX you like to change the install path.
- */
-#define	INCPATH		"/usr/ccs/include"	/* place to find binaries */
-#endif
 
 
 
@@ -103,22 +95,20 @@ static struct	utsname	un;		/* uname for lockit()		*/
 static char	*uuname;		/* un.nodename			*/
 
 
-static	void    clean_up __PR((void));
-static	void	enter	__PR((struct packet *pkt, int ch, int n, struct sid *sidp));
+static	void    clean_up(void);
+static	void	enter(struct packet *pkt, int ch, int n, struct sid *sidp);
 
-	int	main __PR((int argc, char **argv));
-static void	do_get __PR((char *file));
-static void	get __PR((struct packet *pkt, char *file));
-static void	gen_lfile __PR((struct packet *pkt));
-static void	prfx __PR((struct packet *pkt));
-static void	annotate __PR((struct packet *pkt));
-static void	wrtpfile __PR((struct packet *pkt, char *inc, char *exc));
-static int	cmrinsert __PR((struct packet *pkt));
+	int	main(int argc, char **argv);
+static void	do_get(char *file);
+static void	get(struct packet *pkt, char *file);
+static void	gen_lfile(struct packet *pkt);
+static void	prfx(struct packet *pkt);
+static void	annotate(struct packet *pkt);
+static void	wrtpfile(struct packet *pkt, char *inc, char *exc);
+static int	cmrinsert(struct packet *pkt);
 
 int
-main(argc,argv)
-int argc;
-register char *argv[];
+main(int argc, register char *argv[])
 {
 	register int i;
 	register char *p;
@@ -138,13 +128,8 @@ register char *argv[];
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	   NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	   NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
 	tzset();	/* Set up timezome related vars */
@@ -415,27 +400,20 @@ register char *argv[];
 }
 
 static void
-do_get(file)
-	char		*file;
+do_get(char *file)
 {
 	get(&gpkt, file);
 }
 
 static void
-get(pkt, file)
-	struct packet	*pkt;
-	char		*file;
+get(struct packet *pkt, char *file)
 {
 	register char *p;
 	register unsigned ser;
 	extern char had_dir, had_standinp;
 	struct stats stats;
 	char	str[SID_STRSIZE];		/* Must fit a SID string */
-#ifdef	PROTOTYPES
 	char template[] = NOGETTEXT("/get.XXXXXX");
-#else
-	char *template = NOGETTEXT("/get.XXXXXX");
-#endif
 	char *ifile;
 	char buf1[PATH_MAX];
 	uid_t holduid;
@@ -801,11 +779,7 @@ unlock:
 }
 
 static void
-enter(pkt,ch,n,sidp)
-struct packet *pkt;
-char ch;
-int n;
-struct sid *sidp;
+enter(struct packet *pkt, int ch, int n, struct sid *sidp)
 {
 	char	str[SID_STRSIZE];		/* Must fit a SID string */
 	register struct apply *ap;
@@ -839,8 +813,7 @@ struct sid *sidp;
 }
 
 static void
-gen_lfile(pkt)
-register struct packet *pkt;
+gen_lfile(register struct packet *pkt)
 {
 	char *n;
 	int reason;
@@ -960,8 +933,7 @@ register struct packet *pkt;
 }
 
 static void
-prfx(pkt)
-register struct packet *pkt;
+prfx(register struct packet *pkt)
 {
 	char str[SID_STRSIZE];		/* Must fit a SID string */
 
@@ -978,8 +950,7 @@ register struct packet *pkt;
 }
 
 static void
-annotate(pkt)
-	register struct packet *pkt;
+annotate(register struct packet *pkt)
 {
 	char	str[SID_STRSIZE];	/* Must fit a SID string */
 	char	*p;
@@ -995,7 +966,7 @@ annotate(pkt)
 }
 
 static void
-clean_up()
+clean_up(void)
 {
 	/*
 	clean_up is only called from fatal() upon bad termination.
@@ -1028,9 +999,7 @@ clean_up()
 static	char	warn[] = NOGETTEXT("WARNING: being edited: `%s' (ge18)\n");
 
 static void
-wrtpfile(pkt,inc,exc)
-register struct packet *pkt;
-char *inc, *exc;
+wrtpfile(register struct packet *pkt, char *inc, char *exc)
 {
 	char line[64];
 	char str1[SID_STRSIZE], str2[SID_STRSIZE]; /* Must fit a SID string */
@@ -1134,8 +1103,7 @@ char *inc, *exc;
 /* cmrinsert -- insert CMR numbers in the p.file. */
 
 static int
-cmrinsert(pkt)
-register struct packet *pkt;
+cmrinsert(register struct packet *pkt)
 {
 	char holdcmr[CMRLIMIT];
 	char tcmr[CMRLIMIT];

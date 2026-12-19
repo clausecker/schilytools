@@ -24,8 +24,7 @@
 
 
 off_t
-stell(pkt)
-	register struct packet *pkt;
+stell(register struct packet *pkt)
 {
 #ifndef	HAVE_MMAP
 	return (ftell(pkt->p_iop));

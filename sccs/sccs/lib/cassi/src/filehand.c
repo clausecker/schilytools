@@ -84,22 +84,18 @@ extern FILE		*trace;
 USXALLOC();
 # endif
 
-static int ftrans	__PR((int opcode, char *file1, char *file2, char *area, int asize));
-static int copyrest	__PR((FILE *fp1, FILE *fp2, char *place, int bsize));
-static int getrec	__PR((FILE *file, char *buffer, int recsep, int rectype, int maxlen));
-static int rec_cmp	__PR((char **args, char **fmatch, int recsep));
-static int argchop	__PR((char *s, int fldsep, char **sargs));
+static int ftrans(int opcode, char *file1, char *file2, char *area, int asize);
+static int copyrest(FILE *fp1, FILE *fp2, char *place, int bsize);
+static int getrec(FILE *file, char *buffer, int recsep, int rectype, int maxlen);
+static int rec_cmp(char **args, char **fmatch, int recsep);
+static int argchop(char *s, int fldsep, char **sargs);
 
 /*
  *	ftrans -- Handle routine file transfer operations.
  */
 
 static int
-ftrans (opcode, file1, file2, area, asize)
-int	opcode;				/* Choices are in filehand.h. */
-char	*file1, *file2,			/* The files to handle. */
-	*area;				/* Buffer area pointer. */
-int	asize;				/* Of buffer area. */
+ftrans(int opcode, char *file1, char *file2, char *area, int asize)
 {
 	FILE	*fp1, *fp2;
 	int		retcode;
@@ -145,10 +141,7 @@ int	asize;				/* Of buffer area. */
 }
 
 static int
-copyrest (fp1, fp2, place, bsize)		/* Copy the rest of a file. */
-FILE	*fp1, *fp2;				/* Use these file pointers. */
-char	*place;					/* A buffer to use. */
-int	bsize;					/* Size of buffer. */
+copyrest(FILE *fp1, FILE *fp2, char *place, int bsize)
 {
 	char	*space;				/* Area being used. */
 	unsigned count;						/* Of bytes read. */
@@ -185,12 +178,7 @@ int	bsize;					/* Size of buffer. */
 }
 
 static int
-getrec (file, buffer, recsep, rectype, maxlen)
-FILE	*file;					/* The open file to read from. */
-char	buffer[],				/* The buffer to read into. */
-	recsep;					/* The character to break on. */
-int	rectype,				/* FIXED or VARYING length. */
-	maxlen;					/* Maximum record length. */
+getrec(FILE *file, char buffer[], int recsep, int rectype, int maxlen)
 {
 	int		count;						/* Of characters read. */
 	int	lc;		/* must be int to hold EOF */
@@ -232,8 +220,7 @@ int	rectype,				/* FIXED or VARYING length. */
 }
 
 static int
-rec_cmp (args, fmatch, recsep)			/* Compare a record with fmatch. */
-char	*args[], *fmatch[], recsep;
+rec_cmp(char *args[], char *fmatch[], int recsep)
 {
 	int		i,							/* For looping. */
 			cmpstat;					/* Comparison value. */
@@ -258,10 +245,7 @@ char	*args[], *fmatch[], recsep;
 }
 
 static int
-argchop (s, fldsep, sargs)		/* Seperate s into its fields. */
-char	*s,				/* The string to separate. */
-	fldsep,				/* Seperates the fields. */
-	**sargs;			/* Pointers to the fields. */
+argchop(char *s, int fldsep, char **sargs)
 {
 	int		i = 0,						/* For looping. */
 			subs = 0;					/* Counter of fields. */
@@ -294,19 +278,10 @@ char	*s,				/* The string to separate. */
  */
 
 int
-sweep (opcode, file1, file2, recsep, fldsep, maxlen, fmatch, usrbuf, usrmatch,
-  chop, comparef)
-int		opcode;							/* The operation to perform. */
-char	*file1,							/* The search/source file. */
-		*file2,							/* The scratch file.  (Required.) */
-		recsep,							/* Record separator. */
-		fldsep;							/* Field separator. */
-int		maxlen;							/* Maximum length of record. */
-char	*fmatch[],						/* Fields to match. */
-		*usrbuf,						/* User's copy of matching record. */
-		*usrmatch[];					/* Pointers to arguments. */
-int		(*chop) __PR((char *, int, char **)),		/* Routine to separate the fields. */
-		(*comparef) __PR((char **, char **, int));	/* Routine to compare records. */
+sweep(int opcode, char *file1, char *file2, int recsep, int fldsep,
+		int maxlen, char *fmatch[], char *usrbuf, char *usrmatch[],
+		int (*chop)(char *, int, char **),
+		int (*comparef)(char **, char **, int))
 {
 	char	**arg = NULL,					/* Pointers to the fields. */
 		*realrec = NULL,				/* A copy of what was actually read. */
@@ -500,7 +475,7 @@ begin:
 		strncpy (hackrec, realrec, (unsigned) maxlen);
 
 		/* Seperate the command into arguments. */
-		if (chop == (int (*) __PR((char *, int, char **))) NULL)
+		if (chop == (int (*)(char *, int, char **)) NULL)
 			i = argchop (hackrec, fldsep, arg);
 		else
 			i = (*chop) (hackrec, fldsep, arg);
@@ -508,7 +483,7 @@ begin:
 			break;						/* Something funny in record. */
 
 		/* Now, determine the alphabetic status of this record. */
-		if (comparef == (int (*) __PR((char **, char **, int))) NULL)
+		if (comparef == (int (*)(char **, char **, int)) NULL)
 			cmpstat = rec_cmp (arg, fmatch, recsep);
 		else
 			cmpstat = (*comparef) (arg, fmatch, recsep);

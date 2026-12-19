@@ -26,9 +26,7 @@
 #define	DO8(a)	a; a; a; a; a; a; a; a;
 
 unsigned int
-usum(p, len)
-	register char	*p;
-	register int	len;
+usum(register char *p, register int len)
 {
 	register unsigned int	sum = 0;
 	register unsigned char	*cp = (unsigned char *)p;

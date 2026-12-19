@@ -50,24 +50,13 @@
 */
 
 /*VARARGS*/
-#ifdef	PROTOTYPES
 char *
 cat(char *dest, ...)
-#else
-char *
-cat(dest, va_alist)
-	char	*dest;
-	va_dcl
-#endif
 {
 	register char *d, *s;
 	va_list ap;
 
-#ifdef	PROTOTYPES
 	va_start(ap, dest);
-#else
-	va_start(ap);
-#endif
 	d = dest;
 
 	while ((s = va_arg(ap, char *)) != NULL) {

@@ -25,14 +25,13 @@
 #include	<i18n.h>
 
 #ifdef	BULK_DEBUG
-static	void	Ndbg	__PR((Nparms *));
+static	void	Ndbg(Nparms *);
 #endif
 
 static	char	sdot[] = "s.";
 
 void
-initN(N)
-	Nparms	*N;
+initN(Nparms *N)
 {
 	N->n_comma = 0;		/* admin: rename ifile to ,ifile */
 	N->n_unlink = 0;	/* admin: remove ifile		 */
@@ -53,8 +52,7 @@ initN(N)
 }
 
 void
-freeN(N)
-	Nparms	*N;
+freeN(Nparms *N)
 {
 	if (N->n_prefix == NULL)
 		return;
@@ -71,8 +69,7 @@ freeN(N)
 }
 
 void
-parseN(N)
-	Nparms	*N;
+parseN(Nparms *N)
 {
 	char	*parm = N->n_parm;
 
@@ -150,9 +147,7 @@ parseN(N)
  *	May do a chdir() to the directory part of "afile".
  */
 char *
-bulkprepare(N, afile)
-	Nparms	*N;
-	char	*afile;
+bulkprepare(Nparms *N, char *afile)
 {
 static char	Dir[FILESIZE];		/* The directory base of the g-file */
 static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
@@ -484,8 +479,7 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
  * chdir() back to the directory where we started bulkprepare()
  */
 int
-bulkchdir(N)
-	Nparms	*N;
+bulkchdir(Nparms *N)
 {
 #ifdef	HAVE_FCHDIR
 	if (N->n_dfd >= 0 && N->n_didchdir) {
@@ -504,8 +498,7 @@ bulkchdir(N)
  * close() directpry in Nparms
  */
 int
-bulkclosedir(N)
-	Nparms	*N;
+bulkclosedir(Nparms *N)
 {
 #ifdef	HAVE_FCHDIR
 	if (N->n_dfd >= 0) {
@@ -521,8 +514,7 @@ bulkclosedir(N)
 }
 
 char *
-bulkerror(N)
-	Nparms	*N;
+bulkerror(Nparms *N)
 {
 	switch (N->n_error) {
 
@@ -564,8 +556,7 @@ bulkerror(N)
 
 #ifdef	BULK_DEBUG
 static void
-Ndbg(N)
-	Nparms	*N;
+Ndbg(Nparms *N)
 {
 	fprintf(stderr, "n_comma %d\n", N->n_comma);
 	fprintf(stderr, "n_unlink %d\n", N->n_unlink);

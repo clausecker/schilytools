@@ -63,20 +63,16 @@ static int	*Cvec;
 static int	Cnt;
 static FILE	*iop;
 
-static	void    clean_up __PR((void));
-static	void	enter	__PR((struct packet *pkt,
-				int ch, int n, struct sid *sidp));
+static	void    clean_up(void);
+static	void	enter(struct packet *pkt, int ch, int n, struct sid *sidp);
 
-	int	main __PR((int argc, char **argv));
-static void	comb __PR((char *file));
-static struct sid *prtget __PR((struct idel *idp,
-				int ser, FILE *fptr, char *file));
-static int	getpred __PR((struct idel *idp, int *vec, int i));
+	int	main(int argc, char **argv);
+static void	comb(char *file);
+static struct sid *prtget(struct idel *idp, int ser, FILE *fptr, char *file);
+static int	getpred(struct idel *idp, int *vec, int i);
 
 int
-main(argc, argv)
-int argc;
-register char *argv[];
+main(int argc, register char *argv[])
 {
 	register int i;
 	register char *p;
@@ -96,13 +92,8 @@ register char *argv[];
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	    NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	    NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
@@ -269,8 +260,7 @@ register char *argv[];
 }
 
 static void
-comb(file)
-char *file;
+comb(char *file)
 {
 	register int i, n;
 	register struct idel *rdp;
@@ -374,11 +364,7 @@ static	int	idx;
 	Do_prs = 0;
 	if (idx++ == 0) {
 #if defined(INS_BASE)
-#ifdef	PROTOTYPES
 		fprintf(iop, "PATH=%s/" SCCS_BIN_PRE "bin:$PATH\n", INS_BASE);
-#else
-		fprintf(iop, "PATH=%s/ccs/bin:$PATH\n", INS_BASE);
-#endif
 		fprintf(iop, "export PATH\n");
 #endif
 		fprintf(iop, "trap \"rm -f COMB$$ comb$$ s.COMB$$; exit 2\" 1 2 3 15\n");
@@ -501,22 +487,14 @@ static	int	idx;
 
 /*ARGSUSED*/
 static void
-enter(pkt, ch, n, sidp)
-	struct packet	*pkt;
-	char		ch;
-	int		n;
-	struct sid	*sidp;
+enter(struct packet *pkt, int ch, int n, struct sid *sidp)
 {
 	Cvec[Cnt++] = n;
 }
 
 
 static struct sid *
-prtget(idp, ser, fptr, file)
-struct idel *idp;
-int ser;
-FILE *fptr;
-char *file;
+prtget(struct idel *idp, int ser, FILE *fptr, char *file)
 {
 	char buf[SID_STRSIZE];
 	struct sid *sp;
@@ -535,10 +513,7 @@ char *file;
 
 
 static int
-getpred(idp, vec, i)
-struct idel *idp;
-int *vec;
-int i;
+getpred(struct idel *idp, int *vec, int i)
 {
 	int ser, pred, acpred;
 
@@ -556,7 +531,7 @@ int i;
 }
 
 static void
-clean_up()
+clean_up(void)
 {
 	sclose(&gpkt);
 	sfree(&gpkt);

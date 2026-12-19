@@ -97,13 +97,8 @@ extern struct stat Statbuf;
  *	Note:	Sccsid[] strings are still supported but not the prefered
  *		method of labeling files.  Use #pragma ident.
  */
-#ifdef	__STDC__
 #define	DEBUG(var, type)	fprintf(stderr, #var "= %" #type "\n", var)
 #define	SCCSID(arg)		static char Sccsid[] = #arg
-#else
-#define	DEBUG(var, type)	fprintf(stderr, "var = %type\n", var)
-#define	SCCSID(arg)		static char Sccsid[] = "arg"
-#endif
 
 /*
  *	Use of ERRABORT() will cause libS.a internal

@@ -49,8 +49,7 @@
 */
 
 int
-userexit(code)
-int code;
+userexit(int code)
 {
 	return(code);
 }

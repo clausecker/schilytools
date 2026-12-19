@@ -62,7 +62,7 @@
 	(after calling clean_up, but before calling userexit).
 */
 
-extern	void	(*f_clean_up) __PR((void));
+extern	void	(*f_clean_up)(void);
 
 static struct sigs {
 	int	signo;
@@ -106,13 +106,13 @@ static struct sigs {
 	{ 0, NULL }
 };
 
-static void setsig1	__PR((int sig));
+static void setsig1(int sig);
 
 void
-setsig()
+setsig(void)
 {
 	register int j;
-	register void (*n) __PR((int));
+	register void (*n)(int);
 
 	for (j = 0; Mesg[j].signo != 0; j++) {
 #ifdef	SETSIG_NO_SIGBUS
@@ -130,8 +130,7 @@ setsig()
 
 
 static void
-setsig1(sig)
-int sig;
+setsig1(int sig)
 {
 	static int die = 0;
 		int	j;

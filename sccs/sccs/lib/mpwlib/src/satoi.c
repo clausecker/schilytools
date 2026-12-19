@@ -42,9 +42,8 @@
 #endif
 # include	<defines.h>
 
-char *satoi(p, ip)
-	register char	*p;
-		int	*ip;
+char *
+satoi(register char *p, int *ip)
 {
 	register int sum;
 	register int c;

@@ -101,22 +101,16 @@
  */
 
 
-	int	main __PR((int argc, char **argv));
-static char	*ask __PR((void));
+	int	main(int argc, char **argv);
+static char	*ask(void);
 
 
 int
-main(argc, argv)
-	int	argc;
-	char	*argv[];
+main(int argc, char *argv[])
 {
 	register int	i;
 		int	numerrs = 0;
-#ifdef	PROTOTYPES
 	char default_locale[] = NOGETTEXT("C"); /* Default English. */
-#else
-	char *default_locale = NOGETTEXT("C"); /* Default English. */
-#endif
 	char *helpdir = NOGETTEXT("/" SCCS_BIN_PRE "lib/help/locale/");
 	char help_dir[200]; /* Directory to search for help text. */
 	char *locale = NULL; /* User's locale. */
@@ -146,13 +140,8 @@ main(argc, argv)
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	    NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	    NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
 #ifdef	SCHILY_BUILD
@@ -198,7 +187,7 @@ main(argc, argv)
 }
 
 static char *
-ask()
+ask(void)
 {
 	static char resp[51];
 		FILE	*iop;

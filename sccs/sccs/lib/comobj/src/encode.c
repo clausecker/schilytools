@@ -48,14 +48,12 @@
 /* single character decode */
 #define DEC(c)	(((c) - ' ') & 077)
 
-static int	fr		__PR((FILE *, char *, int));
-static void	e_outdec	__PR((char *, FILE *));
-static void	d_outdec	__PR((char *, FILE *, int));
+static int	fr(FILE *, char *, int);
+static void	e_outdec(char *, FILE *);
+static void	d_outdec(char *, FILE *, int);
 
 void
-encode(infile,outfile)
-FILE *infile;
-FILE *outfile;
+encode(FILE *infile, FILE *outfile)
 {
 	char buf[80];
 	int i,n;
@@ -78,9 +76,7 @@ FILE *outfile;
  * output one group of 3 bytes, pointed at by p, on file f.
  */
 static void
-e_outdec(p, f)
-char *p;
-FILE *f;
+e_outdec(char *p, FILE *f)
 {
         int c1, c2, c3, c4;
  
@@ -96,9 +92,7 @@ FILE *f;
 }
 
 void
-decode(istr,outfile)
-char *istr;
-FILE *outfile;
+decode(char *istr, FILE *outfile)
 {
 	char *bp;
 	int n;
@@ -122,10 +116,7 @@ FILE *outfile;
  * output all of them at the end of the file.
  */
 static void
-d_outdec(p, f, n)
-char *p;
-FILE *f;
-int n;
+d_outdec(char *p, FILE *f, int n)
 {
 	int c1, c2, c3;
 
@@ -142,10 +133,7 @@ int n;
 
 /* fr: like read but stdio */
 static int
-fr(fd, buf, cnt)
-FILE *fd;
-char *buf;
-int cnt;
+fr(FILE *fd, char *buf, int cnt)
 {
         int c, i;
  

@@ -38,7 +38,7 @@ time_t	Y2038;
 time_t	Y1969;
 
 void
-xtzset()
+xtzset(void)
 {
 	time_t	t;
 	time_t	t2 = 0;
@@ -121,7 +121,8 @@ xtzset()
 }
 
 #ifdef	MAIN
-main()
+int
+main(void)
 {
 	xtzset();
 

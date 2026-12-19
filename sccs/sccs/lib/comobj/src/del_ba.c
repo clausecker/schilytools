@@ -44,10 +44,7 @@
 
 
 char *
-del_ba(dt, str, flags)
-register struct deltab *dt;
-char	*str;
-int	flags;
+del_ba(register struct deltab *dt, char *str, int flags)
 {
 	register char *p;
 

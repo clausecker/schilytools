@@ -24,10 +24,7 @@
 # include	<defines.h>
 
 EXPORT void
-change_ba(pkt, cbuf, cbuflen)
-	register struct packet	*pkt;
-		char	*cbuf;
-		size_t	cbuflen;
+change_ba(register struct packet *pkt, char *cbuf, size_t cbuflen)
 {
 	char	str[SID_STRSIZE];
 	char	urbuf[20];

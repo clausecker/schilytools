@@ -93,22 +93,16 @@
  *	the following text lines are printed.
  *	Comments are ignored.
  */
-#ifdef	PROTOTYPES
 #define	HELPLOC		"/" SCCS_HELP_PRE "lib/help/helploc"
 #define	HELPDIR		"/" SCCS_HELP_PRE "lib/help/locale/"
-#else
-#define	HELPLOC		"/ccs/lib/help/helploc"
-#define	HELPDIR		"/ccs/lib/help/locale/"
-#endif
 #define	DEFAULT_LOCALE	"C"			/* Default English. */
 
-static int	findprt __PR((FILE *f, char *p, char *locale));
-static int	lochelp __PR((char *ky, char *fi, size_t fisize));
+static int	findprt(FILE *f, char *p, char *locale);
+static int	lochelp(char *ky, char *fi, size_t fisize);
 
 
 int
-sccsfatalhelp(msg)
-	char	*msg;
+sccsfatalhelp(char *msg)
 {
 	char *p;
 	char *pend;
@@ -156,9 +150,7 @@ sccsfatalhelp(msg)
 }
 
 int
-sccshelp(f, msg)
-	FILE	*f;
-	char	*msg;
+sccshelp(FILE *f, char *msg)
 {
 	char	*locale = NULL; /* User's locale. */
 
@@ -180,10 +172,7 @@ sccshelp(f, msg)
 
 
 static int
-findprt(f, p, locale)
-	FILE	*f;
-	char	*p;	/* "p" is user specified error code. */
-	char	*locale;
+findprt(FILE *f, char *p, char *locale)
 {
 	register char *q;
 	register char *q2 = NULL;
@@ -319,9 +308,7 @@ findprt(f, p, locale)
  * variable fi).
  */
 static int
-lochelp(ky, fi, fisize)
-	char *ky, *fi; /* ky is key  fi is found file name */
-	size_t	fisize;
+lochelp(char *ky, char *fi, size_t fisize)
 {
 	FILE *fp;
 	char locfile[FILESIZE + 1];

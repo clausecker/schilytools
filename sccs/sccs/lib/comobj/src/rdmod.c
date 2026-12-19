@@ -42,11 +42,10 @@
 #endif
 # include	<defines.h>
 
-static int	chkix	__PR((struct queue *new, struct queue *head));
+static int	chkix(struct queue *new, struct queue *head);
 
 int
-readmod(pkt)
-struct packet *pkt;
+readmod(struct packet *pkt)
 {
 	char *p;
 	int ser, iord, oldixmsg;
@@ -120,9 +119,8 @@ found_esc:
 	return(0);
 }
 
-void addq(pkt, ser, keep, iord, user)
-struct packet *pkt;
-int ser, keep, iord, user;
+void
+addq(struct packet *pkt, int ser, int keep, int iord, int user)
 {
 	struct queue *cur, *prev, *q;
 
@@ -151,9 +149,8 @@ int ser, keep, iord, user;
 	setkeep(pkt);
 }
 
-void remq(pkt, ser)
-struct packet *pkt;
-int ser;
+void
+remq(struct packet *pkt, int ser)
 {
 	struct queue *cur, *prev;
 
@@ -174,8 +171,8 @@ int ser;
 	fmterr(pkt);
 }
 
-void setkeep(pkt)
-struct packet *pkt;
+void
+setkeep(struct packet *pkt)
 {
 	struct queue *q;
 	struct sid *sp;
@@ -200,8 +197,7 @@ struct packet *pkt;
 			 (qp->q_iord == DEL && qp->q_keep == NO ))
 
 static int
-chkix(new, head)
-struct queue *new, *head;
+chkix(struct queue *new, struct queue *head)
 {
 	struct queue *cur;
 	int retval, firstins, lastdel;

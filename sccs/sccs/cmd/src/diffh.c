@@ -81,8 +81,6 @@
 #include <stdarg.h>
 
 #define	HAVE_SETVBUF
-#define	PROTOTYPES
-#define	__PR(a)	a
 #define	EXPORT
 #define	LOCAL	static
 
@@ -105,25 +103,23 @@ int debug = 0;
 FILE *file[2];
 static int diffFound = 0;
 
-static char *getln __PR((int f, off_t n));
-static void clrl __PR((int f, off_t n));
-static void movstr __PR((char *s, char *t));
-	int main __PR((int argc, char **argv));
-static int easysynch __PR((void));
-static int output __PR((int a, int b));
-static void change __PR((off_t a, int b, off_t c, int d, char *s));
-static void range __PR((off_t a, int b));
-static int cmp __PR((char *s, char *t));
-static FILE *dopen __PR((char *f1, char *f2));
-static void progerr __PR((char *s));
-static void error __PR((char *err, ...));
-static int hardsynch __PR((void));
+static char *getln(int f, off_t n);
+static void clrl(int f, off_t n);
+static void movstr(char *s, char *t);
+	int main(int argc, char **argv);
+static int easysynch(void);
+static int output(int a, int b);
+static void change(off_t a, int b, off_t c, int d, char *s);
+static void range(off_t a, int b);
+static int cmp(char *s, char *t);
+static FILE *dopen(char *f1, char *f2);
+static void progerr(char *s);
+static void error(char *err, ...);
+static int hardsynch(void);
 
 	/* return pointer to line n of file f */
 static char *
-getln(f, n)
-	int	f;
-	off_t	n;
+getln(int f, off_t n)
 {
 	char *t;
 	off_t delta, nt;
@@ -161,9 +157,7 @@ again:
 
 	/* remove thru line n of file f from storage */
 static void
-clrl(f, n)
-	int	f;
-	off_t	n;
+clrl(int f, off_t n)
 {
 	int i, j;
 
@@ -182,18 +176,14 @@ clrl(f, n)
 }
 
 static void
-movstr(s, t)
-	char	*s;
-	char	*t;
+movstr(char *s, char *t)
 {
 	while ((*t++ = *s++) != '\0')
 		continue;
 }
 
 int
-main(argc, argv)
-	int	argc;
-	char	**argv;
+main(int argc, char **argv)
 {
 	char *s0, *s1;
 
@@ -245,7 +235,7 @@ main(argc, argv)
 
 	/* synch on C successive matches */
 static int
-easysynch()
+easysynch(void)
 {
 	int i, j;
 	int k, m;
@@ -281,9 +271,7 @@ cont2:
 }
 
 static int
-output(a, b)
-	int	a;
-	int	b;
+output(int a, int b)
 {
 	int i;
 	char *s;
@@ -317,12 +305,7 @@ output(a, b)
 }
 
 static void
-change(a, b, c, d, s)
-	off_t	a;
-	int	b;
-	off_t	c;
-	int	d;
-	char	*s;
+change(off_t a, int b, off_t c, int d, char *s)
 {
 	range(a, b);
 	(void) printf("%s", s);
@@ -331,9 +314,7 @@ change(a, b, c, d, s)
 }
 
 static void
-range(a, b)
-	off_t	a;
-	int	b;
+range(off_t a, int b)
 {
 	if (b == INF)
 		(void) printf("%lld,$", (Llong)a);
@@ -344,9 +325,7 @@ range(a, b)
 }
 
 static int
-cmp(s, t)
-	char	*s;
-	char	*t;
+cmp(char *s, char *t)
 {
 	if (debug)
 		(void) printf("%s:%s\n", s, t);
@@ -366,9 +345,7 @@ cmp(s, t)
 }
 
 static FILE *
-dopen(f1, f2)
-	char	*f1;
-	char	*f2;
+dopen(char *f1, char *f2)
 {
 	FILE *f;
 	char b[PATH_MAX], *bptr, *eptr;
@@ -408,30 +385,17 @@ dopen(f1, f2)
 
 
 static void
-progerr(s)
-	char	*s;
+progerr(char *s)
 {
 	error(gettext("program error %s"), s);
 }
 
-#ifdef	PROTOTYPES
 static void
 error(char *err, ...)
-#else
-static void
-error(err, va_alist)
-	char	*err;
-	va_dcl
-#endif
-
 {
 	va_list	ap;
 
-#ifdef	PROTOTYPES
 	va_start(ap, err);
-#else
-	va_start(ap);
-#endif
 #ifdef	SCHILY_PRINT
 	(void) fprintf(stderr, "diffh: %r\n", err, ap);
 #else
@@ -445,7 +409,7 @@ error(err, va_alist)
 
 	/* stub for resychronization beyond limits of text buf */
 static int
-hardsynch()
+hardsynch(void)
 {
 	change(n0, INF, n1, INF, "c");
 	(void) printf(gettext("---change record omitted\n"));

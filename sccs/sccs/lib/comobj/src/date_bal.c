@@ -49,10 +49,7 @@
 
 
 char *
-date_bal(bdt, adt, flags)
-time_t	*bdt;
-char	*adt;
-int	flags;
+date_bal(time_t *bdt, char *adt, int flags)
 {
 	dtime_t	dt;
 
@@ -63,10 +60,7 @@ int	flags;
 }
 
 char *
-date_bazl(bdt, adt, flags)
-dtime_t	*bdt;
-char	*adt;
-int	flags;
+date_bazl(dtime_t *bdt, char *adt, int flags)
 {
 	register struct tm *lcltm;
 	register char	*p;

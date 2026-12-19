@@ -34,14 +34,13 @@
 static int	libsccs_debug;
 
 EXPORT int
-sccs_debug()
+sccs_debug(void)
 {
 	return (libsccs_debug);
 }
 
 EXPORT int
-sccs_setdebug(val)
-	int	val;
+sccs_setdebug(int val)
 {
 	int	old	= libsccs_debug;
 

@@ -23,9 +23,7 @@
 #include	<defines.h>
 
 char *
-urand_ab(aurand, urandp)
-		char		*aurand;
-	register urand_t	*urandp;
+urand_ab(char *aurand, register urand_t *urandp)
 {
 	char	*p;
 

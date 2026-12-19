@@ -122,18 +122,17 @@ static char *flagdesc[26] = {
 			NOGETTEXT("")
 };
 
-	int	main __PR((int argc, char **argv));
-static void 	prt __PR((char *file));
-static void	getdel __PR((register struct delent *delp, register char *lp));
-static char	*read_to __PR((register int ch));
-static char	*lineread __PR((register int eof));
-static void	printdel __PR((register char *file, register struct delent *delp));
-static void	printit __PR((register char *file, register char *str, register char *cp));
+	int	main(int argc, char **argv);
+static void 	prt(char *file);
+static void	getdel(register struct delent *delp, register char *lp);
+static char	*read_to(register int ch);
+static char	*lineread(register int eof);
+static void	printdel(register char *file, register struct delent *delp);
+static void	printit(register char *file, register char *str,
+			register char *cp);
 
 int
-main(argc, argv)
-int argc;
-char *argv[];
+main(int argc, char *argv[])
 {
 	register int j;
 	register char *p;
@@ -153,13 +152,8 @@ char *argv[];
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	    NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	    NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
@@ -380,8 +374,7 @@ char *argv[];
 */
 
 static void
-prt(file)
-char *file;
+prt(char *file)
 {
 	int stopdel;
 	int user, flag, text;
@@ -641,9 +634,7 @@ char *file;
 
 
 static void
-getdel(delp, lp)
-register struct delent *delp;
-register char *lp;
+getdel(register struct delent *delp, register char *lp)
 {
 	lp += 2;
 	NONBLANK(lp);
@@ -673,8 +664,7 @@ register char *lp;
 
 
 static char *
-read_to(ch)
-register char ch;
+read_to(register int ch)
 {
 	char *n;
 
@@ -687,8 +677,7 @@ register char ch;
 
 
 static char *
-lineread(eof)
-register int eof;
+lineread(register int eof)
 {
 	char	buf[512];
 	size_t	nread, used = 0;
@@ -722,9 +711,7 @@ register int eof;
 
 
 static void
-printdel(file, delp)
-register char *file;
-register struct delent *delp;
+printdel(register char *file, register struct delent *delp)
 {
 	printf("\n");
 
@@ -740,9 +727,7 @@ register struct delent *delp;
 
 /*ARGSUSED*/
 static void
-printit(file, str, cp)
-register char *file;
-register char *str, *cp;
+printit(register char *file, register char *str, register char *cp)
 {
 	cp++;
 	NONBLANK(cp);

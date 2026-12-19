@@ -23,10 +23,7 @@
 #include	<defines.h>
 
 void
-dogtime(pkt, gfile, mtime)
-	struct packet	*pkt;
-	char		*gfile;
-	struct timespec	*mtime;
+dogtime(struct packet *pkt, char *gfile, struct timespec *mtime)
 {
 	struct timespec	ts[2];
 	extern dtime_t	Timenow;

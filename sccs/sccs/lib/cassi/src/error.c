@@ -43,8 +43,8 @@
 
 #include <defines.h>
 
-void cmrerror(dummy)
-	const char *dummy;
+void
+cmrerror(const char *dummy)
 {
 	printf("%s\n",dummy);
 }

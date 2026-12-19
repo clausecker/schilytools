@@ -96,26 +96,25 @@ static int D_serial;
 static struct utsname un;
 static char *uuname;
 
-	int	main __PR((int argc, char **argv));
-static void	rmchg __PR((char *file));
-static	void	escdodelt __PR((struct packet *pkt));
-static int	esccmfdelt __PR((struct packet *pkt));
-static void	fredck	__PR((struct packet *pkt));
-static int	verif __PR((char **test, struct packet *pkt));
-static int	msg __PR((char *app, char *name, char *cmrs, char *stats, char *sids, char *fred, char *sflags[NFLAGS]));
-static int	testfred __PR((char *cmr, char *fredfile));
-static void	split_mrs __PR((void));
-static void	putmrs __PR((struct packet *pkt));
-static void	clean_up __PR((void));
-static void	rdpfile __PR((struct packet *pkt, struct sid *sp));
-static void	ckmrs __PR((struct packet *pkt, char *p));
-static void	put_delmrs __PR((struct packet *pkt));
+	int	main(int argc, char **argv);
+static void	rmchg(char *file);
+static	void	escdodelt(struct packet *pkt);
+static int	esccmfdelt(struct packet *pkt);
+static void	fredck(struct packet *pkt);
+static int	verif(char **test, struct packet *pkt);
+static int	msg(char *app, char *name, char *cmrs, char *stats,
+			char *sids, char *fred, char *sflags[NFLAGS]);
+static int	testfred(char *cmr, char *fredfile);
+static void	split_mrs(void);
+static void	putmrs(struct packet *pkt);
+static void	clean_up(void);
+static void	rdpfile(struct packet *pkt, struct sid *sp);
+static void	ckmrs(struct packet *pkt, char *p);
+static void	put_delmrs(struct packet *pkt);
 
 
 int
-main(argc,argv)
-int argc;
-char *argv[];
+main(int argc, char *argv[])
 {
 	register int i;
 	register char *p;
@@ -132,13 +131,8 @@ char *argv[];
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	   NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	   NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 	
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
@@ -379,8 +373,7 @@ static char Zhold[MAXPATHLEN];	/* temporary z-file name */
 static char line[BUFSIZ];
 
 static void
-rmchg(file)
-char *file;
+rmchg(char *file)
 {
 	static int first_time = 1;
 	struct stats stats;	/* see file s.defines.h */
@@ -658,8 +651,7 @@ char *file;
 }
 
 static void
-escdodelt(pkt)
-struct packet *pkt;
+escdodelt(struct packet *pkt)
 {
 	static int first_time = 1;
 	char	*p;
@@ -777,9 +769,8 @@ struct packet *pkt;
 *  a chpost message is sent for the deleted cmrs
 *  whole function 
 */
-	static int
-	esccmfdelt(pkt)
-		struct packet *pkt;
+static int
+esccmfdelt(struct packet *pkt)
 		{
 		 char *p,*pp,*pend,holder[100],outhold[110],answ[80],*holdptr[25],str[80];
 		 int numcmrs,i,n,j,changed=0;		 
@@ -851,8 +842,7 @@ struct packet *pkt;
 /*the fredchk routine verifies that the cmrs for the delta are all editableor
 *		 degenerate  before changing the delta*/
 static void
-fredck(pkt)
-struct packet *pkt;
+fredck(struct packet *pkt)
 {
 	char *mrhold[20],*p,holder[80];
 	int i,j;
@@ -873,9 +863,7 @@ struct packet *pkt;
   if any are invalid the function returns 0
 */
 static int
-verif(test,pkt)
-char *test[];
-struct packet *pkt;
+verif(char *test[], struct packet *pkt)
 {
 	char *fred;
 	int i;
@@ -903,9 +891,8 @@ struct packet *pkt;
 
 /*the  msg subroutine creates the command line to go to the mr subsystem*/
 static int
-msg(app, name, cmrs, stats, sids, fred, sflags)
-	char *app,*name,*cmrs,*stats,*sids,*fred;
-	char *sflags[NFLAGS];
+msg(char *app, char *name, char *cmrs, char *stats, char *sids, char *fred,
+		char *sflags[NFLAGS])
 	{
  	FILE *fd;
 	 char pname[FILESIZE],*ptr,holdfred[100],dir[100],path[FILESIZE];
@@ -958,8 +945,7 @@ msg(app, name, cmrs, stats, sids, fred, sflags)
 *the fred  file
 */
 static int
-testfred(cmr,fredfile)
-	char *cmr,*fredfile;
+testfred(char *cmr, char *fredfile)
 	{
 		char dcmr[50];
 		char *cmrh[2],*dcmrh[2];
@@ -969,11 +955,11 @@ testfred(cmr,fredfile)
 		cmrh[0]=cmr;
 		dcmrh[0]=dcmr;
 		return(sweep(SEQVERIFY,fredfile,NULL,'\n',WHITE,80,cmrh,NULL,NULL,
-		(int(*)__PR((char *, int, char **)))NULL,
-		(int(*)__PR((char **, char **, int)))NULL) == FOUND || sweep(SEQVERIFY,fredfile
+		(int(*)(char *, int, char **))NULL,
+		(int(*)(char **, char **, int))NULL) == FOUND || sweep(SEQVERIFY,fredfile
 		,NULL,'\n',WHITE,80,dcmrh,NULL,NULL,
-		(int(*)__PR((char *, int, char **)))NULL,
-		(int(*)__PR((char **, char **, int)))NULL)
+		(int(*)(char *, int, char **))NULL,
+		(int(*)(char **, char **, int))NULL)
 		== FOUND);
 	}
 	
@@ -981,7 +967,7 @@ testfred(cmr,fredfile)
 extern char **Varg;
 
 static void
-split_mrs()
+split_mrs(void)
 {
 	register char **argv;
 	char	**dargv;
@@ -1006,8 +992,7 @@ split_mrs()
 }
 
 static void
-putmrs(pkt)
-struct packet *pkt;
+putmrs(struct packet *pkt)
 {
 	register char **argv;
 	char	str[64];
@@ -1019,7 +1004,7 @@ struct packet *pkt;
 }
 
 static void
-clean_up()
+clean_up(void)
 {
 	sclose(&gpkt);
 	sfree(&gpkt);
@@ -1039,9 +1024,7 @@ clean_up()
 }
 
 static void
-rdpfile(pkt,sp)
-register struct packet *pkt;
-struct sid *sp;
+rdpfile(register struct packet *pkt, struct sid *sp)
 {
 	struct pfile pf;
 	char rline[BUFSIZ];
@@ -1063,9 +1046,7 @@ struct sid *sp;
 }
 
 static void
-ckmrs(pkt,p)
-struct packet *pkt;
-char *p;
+ckmrs(struct packet *pkt, char *p)
 {
 	register char **argv, **eargv;
 	char mr_no[BUFSIZ];
@@ -1085,8 +1066,7 @@ char *p;
 }
 
 static void
-put_delmrs(pkt)
-struct	packet	*pkt;
+put_delmrs(struct packet *pkt)
 {
 
 	register char	**argv;

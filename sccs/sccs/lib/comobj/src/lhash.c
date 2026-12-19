@@ -32,16 +32,15 @@ static struct h_elem {
 
 static size_t	h_size;
 
-EXPORT	size_t	lhash_size	__PR((size_t size));
-EXPORT	void	lhash_destroy	__PR((void));
-EXPORT	char	*lhash_add	__PR((char *str));
-LOCAL	char	*_lhash_add	__PR((char *str, struct h_elem **htab));
-EXPORT	char	*lhash_lookup	__PR((char *str));
-LOCAL	int	lhashval	__PR((unsigned char *str, unsigned int maxsize));
+EXPORT	size_t	lhash_size(size_t size);
+EXPORT	void	lhash_destroy(void);
+EXPORT	char	*lhash_add(char *str);
+LOCAL	char	*_lhash_add(char *str, struct h_elem **htab);
+EXPORT	char	*lhash_lookup(char *str);
+LOCAL	int	lhashval(unsigned char *str, unsigned int maxsize);
 
 EXPORT size_t
-lhash_size(size)
-	size_t	size;
+lhash_size(size_t size)
 {
 	if (h_size == 0)
 		h_size = size;
@@ -53,15 +52,14 @@ lhash_size(size)
  * the variables h_size and h_tab keep their values unless we clear them.
  */
 EXPORT void
-lhash_destroy()
+lhash_destroy(void)
 {
 	h_size = 0;
 	h_tab = NULL;
 }
 
 EXPORT char *
-lhash_add(str)
-	char	*str;
+lhash_add(char *str)
 {
 	if (h_tab == NULL) {
 		register	int	i;
@@ -76,9 +74,7 @@ lhash_add(str)
 }
 
 LOCAL char *
-_lhash_add(str, htab)
-	char			*str;
-	register struct h_elem	**htab;
+_lhash_add(char *str, register struct h_elem **htab)
 {
 	register struct h_elem	*hp;
 	register	int	len;
@@ -99,8 +95,7 @@ _lhash_add(str, htab)
 }
 
 EXPORT char *
-lhash_lookup(str)
-	char	*str;
+lhash_lookup(char *str)
 {
 	register struct h_elem *hp;
 	register int		hv;
@@ -116,9 +111,7 @@ lhash_lookup(str)
 }
 
 LOCAL int
-lhashval(str, maxsize)
-	register unsigned char *str;
-		unsigned	maxsize;
+lhashval(register unsigned char *str, unsigned maxsize)
 {
 	register int	sum = 0;
 	register int	i;

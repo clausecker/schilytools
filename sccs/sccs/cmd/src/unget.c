@@ -81,16 +81,14 @@ static char *uuname;
 static Nparms	N;			/* Keep -N parameters		*/
 static Xparms	X;			/* Keep -X parameters		*/
 
-	int	main	__PR((int argc, char **argv));
-static void	unget	__PR((char *file));
-static struct	pfile *edpfile __PR((struct packet *pkt, struct sid *sp));
-static void	clean_up __PR((void));
-static void	catpfile __PR((struct packet *pkt));
+	int	main(int argc, char **argv);
+static void	unget(char *file);
+static struct	pfile *edpfile(struct packet *pkt, struct sid *sp);
+static void	clean_up(void);
+static void	catpfile(struct packet *pkt);
 
 int
-main(argc, argv)
-int argc;
-char *argv[];
+main(int argc, char *argv[])
 {
 	int	c, i, testmore;
 	char	*p;
@@ -112,13 +110,8 @@ char *argv[];
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	    NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	    NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
@@ -322,8 +315,7 @@ char *argv[];
 }
 
 static void
-unget(file)
-char *file;
+unget(char *file)
 {
 	char	gfilename[FILESIZE];
 	char	str[max(BUFSIZ, SID_STRSIZE)];
@@ -439,9 +431,7 @@ char *file;
 
 
 static struct pfile *
-edpfile(pkt, sp)
-struct packet *pkt;
-struct sid *sp;
+edpfile(struct packet *pkt, struct sid *sp)
 {
 	static	struct pfile goodpf;
 	char	*user, *cp;
@@ -502,7 +492,7 @@ struct sid *sp;
  */
 
 static void
-clean_up()
+clean_up(void)
 {
 	/*
 	 * Lockfile and q-file only removed if lockfile
@@ -520,8 +510,7 @@ clean_up()
 }
 
 static void
-catpfile(pkt)
-struct packet *pkt;
+catpfile(struct packet *pkt)
 {
 	int c;
 	FILE *in;

@@ -65,10 +65,7 @@ static void	**ptrlist = NULL;
 
 #ifdef	DBG_MALLOC
 void *
-dbg_fmalloc(asize, file, line)
-unsigned asize;
-char	*file;
-int	line;
+dbg_fmalloc(unsigned asize, char *file, int line)
 {
 	void *ptr;
 	char dfile[100];
@@ -97,8 +94,7 @@ int	line;
 #endif
 
 void *
-fmalloc(asize)
-unsigned asize;
+fmalloc(unsigned asize)
 {
 	void *ptr;
 
@@ -122,8 +118,7 @@ unsigned asize;
 }
 
 void
-ffree(aptr)
-void *aptr;
+ffree(void *aptr)
 {
 	register unsigned cnt;
 
@@ -141,7 +136,7 @@ void *aptr;
 }
 
 void
-ffreeall()
+ffreeall(void)
 {
 	while(ptrcnt)
 		if (ptrlist[--ptrcnt] != NULL)

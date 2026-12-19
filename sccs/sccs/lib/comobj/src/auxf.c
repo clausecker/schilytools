@@ -56,9 +56,7 @@
  */
 
 char *
-auxf(sfile, ch)
-register char *sfile;
-register char ch;
+auxf(register char *sfile, register int ch)
 {
 	static char auxfile[FILESIZE];
 	register char *snp;

@@ -37,10 +37,7 @@
 #include "sccs.h"
 
 EXPORT int
-commitcmd(nfiles, argc, argv)
-	int	nfiles;
-	int	argc;
-	char	**argv;
+commitcmd(int nfiles, int argc, char **argv)
 {
 	int	rval;
 	char	**np;

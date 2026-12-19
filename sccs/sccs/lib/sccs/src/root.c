@@ -38,10 +38,7 @@
 
 
 EXPORT int
-rootcmd(nfiles, argc, argv)
-	int	nfiles;
-	int	argc;
-	char	**argv;
+rootcmd(int nfiles, int argc, char **argv)
 {
 	int	rval;
 	char	**np;

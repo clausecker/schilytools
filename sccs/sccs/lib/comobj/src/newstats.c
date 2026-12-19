@@ -43,10 +43,7 @@
 # include	<defines.h>
 
 void
-newstats(pkt,strp,ch)
-register struct packet *pkt;
-register char *strp;
-register char *ch;
+newstats(register struct packet *pkt, register char *strp, register char *ch)
 {
 	char fivech[6];
 	register char *r;

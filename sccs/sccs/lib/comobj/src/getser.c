@@ -44,8 +44,7 @@
 #include <had.h>
 
 int
-getser(pkt)
-register struct packet *pkt;
+getser(register struct packet *pkt)
 {
 	register struct idel *rdp;
 	int n, ser, def;

@@ -38,10 +38,7 @@
 
 
 EXPORT int
-renamecmd(nfiles, argc, argv)
-	int	nfiles;
-	int	argc;
-	char	**argv;
+renamecmd(int nfiles, int argc, char **argv)
 {
 	int	rval;
 	char	**np;

@@ -113,7 +113,7 @@ static char	*CMFAPPL;		/* CMF MODS			*/
 static char	*z;			/* for validation program name	*/
 static char	had_flag[NFLAGS];	/* -f seen list			*/
 static char	rm_flag[NFLAGS];	/* -d seen list			*/
-#if	defined(PROTOTYPES) && defined(INS_BASE)
+#if	defined(INS_BASE)
 static char	Valpgmp[]	=	NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "bin/" "val");
 #endif
 static char	Valpgm[]	=	NOGETTEXT("val");
@@ -137,26 +137,25 @@ static off_t	Encodeflag_offset;	/* offset in file where encoded flag is stored *
 static off_t	Flagdummy_offset;	/* offset in file where dummy flag is stored */
 static off_t	Checksum_offset;	/* offset in file where g-file hash is stored */
 
-	int	main __PR((int argc, char **argv));
-static	void	admin __PR((char *afile));
-static	int	fgetchk __PR((FILE *inptr, char *file, struct packet *pkt, int fflag));
-static	void	warnctl __PR((char *file, off_t nline));
-static	void	warnnull __PR((char *file, off_t nline));
-static	void	clean_up __PR((void));
-static	void	cmt_ba __PR((register struct deltab *dt, char *str, int flags));
-static	void	putmrs __PR((struct packet *pkt));
-static	char *	adjust __PR((char *line));
-static	char *	getval __PR((register char *sourcep, register char *destp));
-static	int	val_list __PR((register char *list));
-static	int	pos_ser __PR((char *s1, char *s2));
-static	int	range __PR((register char *line));
-static	FILE *	code __PR((FILE *iptr, char *afile, off_t offset, int thash, struct packet *pktp));
-static	void	direrror __PR((char *dir, int keylet));
+	int	main(int argc, char **argv);
+static	void	admin(char *afile);
+static	int	fgetchk(FILE *inptr, char *file, struct packet *pkt, int fflag);
+static	void	warnctl(char *file, off_t nline);
+static	void	warnnull(char *file, off_t nline);
+static	void	clean_up(void);
+static	void	cmt_ba(register struct deltab *dt, char *str, int flags);
+static	void	putmrs(struct packet *pkt);
+static	char *	adjust(char *line);
+static	char *	getval(register char *sourcep, register char *destp);
+static	int	val_list(register char *list);
+static	int	pos_ser(char *s1, char *s2);
+static	int	range(register char *line);
+static	FILE *	code(FILE *iptr, char *afile, off_t offset, int thash,
+			struct packet *pktp);
+static	void	direrror(char *dir, int keylet);
 
 int
-main(argc,argv)
-int argc;
-char *argv[];
+main(int argc, char *argv[])
 {
 	register int j;
 	register char *p;
@@ -177,13 +176,8 @@ char *argv[];
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	   NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	   NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
@@ -718,8 +712,7 @@ static struct packet gpkt;	/* see file defines.h */
 static char	Zhold[MAXPATHLEN];	/* temporary z-file name */
 
 static void
-admin(afile)
-char	*afile;
+admin(char *afile)
 {
 	struct deltab dt;	/* see file defines.h */
 	struct stats stats;	/* see file defines.h */
@@ -846,7 +839,7 @@ char	*afile;
 			/*
 			   perform 'val' with appropriate keyletters
 			*/
-#if	defined(PROTOTYPES) && defined(INS_BASE)
+#if	defined(INS_BASE)
 			execlp(Valpgmp, Valpgm, "-s", afile, (char *)0);
 #endif
 			execlp(Valpgm, Valpgm, "-s", afile, (char *)0);
@@ -1700,11 +1693,7 @@ char	*afile;
 }
 
 static int
-fgetchk(inptr, file, pkt, fflag)
-	FILE	*inptr;		/* File pointer to read from	*/
-	char	*file;		/* File name to read from	*/
-struct	packet	*pkt;		/* struct paket for output	*/
-	int	fflag;		/* 0 = abort, 1 == flag		*/
+fgetchk(FILE *inptr, char *file, struct packet *pkt, int fflag)
 {
 	off_t	nline;
 	int	idx = 0;
@@ -1944,9 +1933,7 @@ struct	packet	*pkt;		/* struct paket for output	*/
 }
 
 static void
-warnctl(file, nline)
-	char	*file;
-	off_t	nline;
+warnctl(char *file, off_t nline)
 {
 	fprintf(stderr,
 		gettext(
@@ -1957,9 +1944,7 @@ warnctl(file, nline)
 }
 
 static void
-warnnull(file, nline)
-	char	*file;
-	off_t	nline;
+warnnull(char *file, off_t nline)
 {
 	fprintf(stderr,
 		gettext(
@@ -1969,7 +1954,7 @@ warnnull(file, nline)
 
 
 static void
-clean_up()
+clean_up(void)
 {
 	xrm(&gpkt);
 	if(gpkt.p_file[0]) {
@@ -1997,10 +1982,7 @@ clean_up()
 }
 
 static void
-cmt_ba(dt,str, flags)
-register struct deltab *dt;
-char *str;
-int flags;
+cmt_ba(register struct deltab *dt, char *str, int flags)
 {
 	register char *p;
 
@@ -2041,8 +2023,7 @@ int flags;
 }
 
 static void
-putmrs(pkt)
-struct packet *pkt;
+putmrs(struct packet *pkt)
 {
 	register char **argv;
 	char str[64];
@@ -2056,8 +2037,7 @@ struct packet *pkt;
 
 
 static char*
-adjust(line)
-char	*line;
+adjust(char *line)
 {
 	register int k;
 	register int i;
@@ -2104,9 +2084,7 @@ char	*line;
 }
 
 static char*
-getval(sourcep,destp)
-register char	*sourcep;
-register char	*destp;
+getval(register char *sourcep, register char *destp)
 {
 	while (*sourcep != ' ' && *sourcep != '\t' && *sourcep != '\0')
 		*destp++ = *sourcep++;
@@ -2115,8 +2093,7 @@ register char	*destp;
 }
 
 static int
-val_list(list)
-register char *list;
+val_list(register char *list)
 {
 	register int i;
 
@@ -2135,9 +2112,7 @@ register char *list;
 }
 
 static int
-pos_ser(s1,s2)
-char	*s1;
-char	*s2;
+pos_ser(char *s1, char *s2)
 {
 	register int offset;
 	register char *p;
@@ -2158,8 +2133,7 @@ char	*s2;
 }
 
 static int
-range(line)
-register char *line;
+range(register char *line)
 {
 	register char *p;
 	char	rel[MAXLINE];
@@ -2175,12 +2149,7 @@ register char *line;
 }
 
 static FILE *
-code(iptr,afile,offset,thash,pktp)
-FILE *iptr;
-char *afile;
-off_t offset;
-int thash;
-struct packet *pktp;
+code(FILE *iptr, char *afile, off_t offset, int thash, struct packet *pktp)
 {
 	FILE *eptr;
 
@@ -2212,9 +2181,7 @@ struct packet *pktp;
 }
 
 static void
-direrror(dir, keylet)
-	char	*dir;
-	int	keylet;
+direrror(char *dir, int keylet)
 {
 	sprintf(SccsError,
 	gettext("directory `%s' specified as `%c' keyletter value (ad29)"),

@@ -52,8 +52,7 @@
 
 
 int
-xpipe(t)
-int *t;
+xpipe(int *t)
 {
        /*
 	* Multiply space needed for C locale by 3.  This should be

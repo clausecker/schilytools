@@ -25,13 +25,7 @@
 #include	<defines.h>
 
 EXPORT int
-#ifdef  PROTOTYPES
 xmkdir(char *path, mode_t mode)
-#else
-xmkdir(path, mode)
-	char	*path;
-	mode_t	mode;
-#endif
 {
 	int	ret;
 

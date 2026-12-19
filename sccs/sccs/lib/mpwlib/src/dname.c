@@ -52,8 +52,8 @@
 	Bugs: doesn't handle null strings correctly.
 */
 
-char *dname(p)
-char *p;
+char *
+dname(char *p)
 {
 	register char *c;
 	register int s;

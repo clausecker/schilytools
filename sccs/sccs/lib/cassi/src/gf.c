@@ -65,8 +65,8 @@
 
 #define SIZE 132
 
-char *gf (appl)
-char	*appl;
+char *
+gf(char *appl)
 {
 	static char	filename[SIZE];
 	char		in_line[SIZE], *ptrs[3], *fmat[2], *tmp;
@@ -77,7 +77,7 @@ char	*appl;
 	fmat[1] = EMPTY;
 	TR("Gf: fmat[0]=(%s) fmat[1]=(%s)\n", fmat[0], fmat[1], EMPTY);
 	if (sweep (VERIFY, filename, EMPTY, '\n', ':', SIZE, fmat, in_line, ptrs,
-	  (int (*) __PR((char *, int, char **))) NULL, (int (*) __PR((char **, char **, int))) NULL) != FOUND) {
+	  (int (*)(char *, int, char **)) NULL, (int (*)(char **, char **, int)) NULL) != FOUND) {
 		TR("Gf: not found\n", EMPTY, EMPTY, EMPTY);
 		return (EMPTY);
 		}

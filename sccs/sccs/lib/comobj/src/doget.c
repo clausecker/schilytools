@@ -28,10 +28,7 @@
  * Library version of get(1)
  */
 void
-doget(afile, gname, ser)
-	char		*afile;
-	char		*gname;
-	int		ser;
+doget(char *afile, char *gname, int ser)
 {
 	struct packet	pk2;
 	struct stats	stats;

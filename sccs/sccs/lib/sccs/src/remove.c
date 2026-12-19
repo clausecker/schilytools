@@ -37,10 +37,7 @@
 #include "sccs.h"
 
 EXPORT int
-removecmd(nfiles, argc, argv)
-	int	nfiles;
-	int	argc;
-	char	**argv;
+removecmd(int nfiles, int argc, char **argv)
 {
 	int	rval;
 	char	**np;

@@ -36,17 +36,16 @@ int	Domrs;		/* The 'v' flag was found */
  * that is unable to link common variables. This forces us to introduce funcs
  * that need to be called from central places to enforce to link in the vars.
  */
-EXPORT	void __comobj __PR((void));
+EXPORT	void __comobj(void);
 
 EXPORT void
-__comobj()
+__comobj(void)
 {
 }
 #endif
 
 EXPORT void
-sccs_setinsbase(base)
-	char	*base;
+sccs_setinsbase(char *base)
 {
 	sccs_insbase = base;
 }

@@ -38,10 +38,10 @@ struct	stat	Statbuf;
  * that is unable to link common variables. This forces us to introduce funcs
  * that need to be called from central places to enforce to link in the vars.
  */
-EXPORT	void __mpw __PR((void));
+EXPORT	void __mpw(void);
 
 EXPORT void
-__mpw()
+__mpw(void)
 {
 }
 #endif

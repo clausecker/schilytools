@@ -50,8 +50,7 @@
 # include       <i18n.h>
 
 int
-xlink(f1,f2)
-const char	*f1, *f2;
+xlink(const char *f1, const char *f2)
 {
 	extern char SccsError[];
 

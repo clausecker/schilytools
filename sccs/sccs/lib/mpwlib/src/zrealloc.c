@@ -26,9 +26,7 @@
 #undef	realloc
 
 void *
-zrealloc(ptr, amt)
-	void	*ptr;
-	size_t	amt;
+zrealloc(void *ptr, size_t amt)
 {
 	if (ptr)
 		return (realloc(ptr, amt));

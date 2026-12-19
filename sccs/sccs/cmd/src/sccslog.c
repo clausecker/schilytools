@@ -40,15 +40,7 @@ static	UConst char sccsid[] =
 #include <i18n.h>
 
 #ifdef	INS_BASE
-#if defined(__STDC__) || defined(PROTOTYPES)
 #define	PROGPATH(name)	INS_BASE "/" SCCS_BIN_PRE "bin/" #name
-#else
-/*
- * XXX With a K&R compiler, you need to edit the following string in case
- * XXX you like to change the install path.
- */
-#define	PROGPATH(name) "/usr/ccs/bin/name"	/* place to find binaries */
-#endif
 #endif
 
 #define	streql(s1, s2)	(strcmp((s1), (s2)) == 0)
@@ -113,29 +105,27 @@ LOCAL	Xparms		X;			/* Keep -X parameters	*/
 LOCAL	FILE		*Cs;
 LOCAL	char		csname[30];
 
-LOCAL	int	deltcmp		__PR((const void *vp1, const void *vp2));
-LOCAL	int	rrcmp		__PR((const void *vp1, const void *vp2));
-LOCAL	char *	mapuser		__PR((char *name));
-LOCAL	void	usage		__PR((int exitcode));
-EXPORT	int	main		__PR((int ac, char *av[]));
-LOCAL	void	dodir		__PR((char *name));
-LOCAL	void	dofile		__PR((char *name));
-LOCAL	int	fgetline	__PR((FILE *, char *, int));
-LOCAL	void	handle_created_msg __PR((char *));
-LOCAL	int	getN		__PR((const char *, void *));
-LOCAL	int	getX		__PR((const char *, void *));
-LOCAL	void	print_changeset	__PR((FILE *, struct delt *));
-LOCAL	Llong	find_changeset	__PR((int i, struct xtime *xtp, BOOL printit));
-LOCAL	void	commit_changeset __PR((int i, struct xtime *xtp));
+LOCAL	int	deltcmp(const void *vp1, const void *vp2);
+LOCAL	int	rrcmp(const void *vp1, const void *vp2);
+LOCAL	char *	mapuser(char *name);
+LOCAL	void	usage(int exitcode);
+EXPORT	int	main(int ac, char *av[]);
+LOCAL	void	dodir(char *name);
+LOCAL	void	dofile(char *name);
+LOCAL	int	fgetline(FILE *, char *, int);
+LOCAL	void	handle_created_msg(char *);
+LOCAL	int	getN(const char *, void *);
+LOCAL	int	getX(const char *, void *);
+LOCAL	void	print_changeset(FILE *, struct delt *);
+LOCAL	Llong	find_changeset(int i, struct xtime *xtp, BOOL printit);
+LOCAL	void	commit_changeset(int i, struct xtime *xtp);
 
 /*
  * XXX With SCCS v6 local time + GMT off, we should not compare struct tm
  * XXX but time_t or better Llong ltime.
  */
 LOCAL int
-deltcmp(vp1, vp2)
-	const void	*vp1;
-	const void	*vp2;
+deltcmp(const void *vp1, const void *vp2)
 {
 	const struct delt *p1 = vp1;
 	const struct delt *p2 = vp2;
@@ -181,16 +171,13 @@ deltcmp(vp1, vp2)
 }
 
 LOCAL int
-rrcmp(vp1, vp2)
-	const void	*vp1;
-	const void	*vp2;
+rrcmp(const void *vp1, const void *vp2)
 {
 	return (deltcmp(vp1, vp2) * -1);
 }
 
 LOCAL char *
-mapuser(name)
-	char	*name;
+mapuser(char *name)
 {
 static	char	nbuf[1024];
 static	FILE	*f = NULL;
@@ -278,8 +265,7 @@ static size_t		authused = 0;
 }
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	fprintf(stderr, _("Usage: sccslog [options] s.file1 .. s.filen\n"));
 	fprintf(stderr, _("	-help		Print this help.\n"));
@@ -299,9 +285,7 @@ usage(exitcode)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	cac;
 	char	* const *cav;
@@ -324,13 +308,8 @@ main(ac, av)
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	    NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	    NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
@@ -499,8 +478,7 @@ main(ac, av)
 }
 
 LOCAL void
-dodir(name)
-	char	*name;
+dodir(char *name)
 {
 	DIR		*dp = opendir(name);
 	struct dirent	*d;
@@ -536,8 +514,7 @@ dodir(name)
 }
 
 LOCAL void
-dofile(name)
-	char	*name;
+dofile(char *name)
 {
 	FILE	*f;
 	char	*buf = NULL;
@@ -881,10 +858,7 @@ dofile(name)
 }
 
 LOCAL int
-fgetline(f, buf, len)
-	FILE	*f;
-	char	*buf;
-	int	len;
+fgetline(FILE *f, char *buf, int len)
 {
 	if (fgets(buf, len, f) == NULL) {
 		if (feof(f) || ferror(f))
@@ -900,8 +874,7 @@ fgetline(f, buf, len)
  * Handle the initial "date and time created ..." message.
  */
 LOCAL void
-handle_created_msg(s)
-	char	*s;
+handle_created_msg(char *s)
 {
 	if (strncmp(s, "date and time created ",
 		    strlen("date and time created ")) == 0) {
@@ -926,9 +899,7 @@ handle_created_msg(s)
 }
 
 LOCAL int
-getN(argp, valp)
-	const char	*argp;
-	void		*valp;
+getN(const char *argp, void *valp)
 {
 	initN(&N);
 	N.n_parm = (char *)argp;
@@ -936,9 +907,7 @@ getN(argp, valp)
 }
 
 LOCAL int
-getX(argp, valp)
-	const char	*argp;
-	void		*valp;
+getX(const char *argp, void *valp)
 {
 	X.x_parm = (char *)argp;
 	X.x_flags = XO_NULLPATH;
@@ -948,9 +917,7 @@ getX(argp, valp)
 }
 
 LOCAL void
-print_changeset(fp, lp)
-	FILE		*fp;
-	struct	delt	*lp;
+print_changeset(FILE *fp, struct delt *lp)
 {
 	char	ubuf[20];
 	char	*p  = lp->fdata->init_path;
@@ -961,10 +928,7 @@ print_changeset(fp, lp)
 }
 
 LOCAL Llong
-find_changeset(i, xtp, printit)
-	int	i;
-	struct xtime *xtp;
-	BOOL	printit;
+find_changeset(int i, struct xtime *xtp, BOOL printit)
 {
 	int	j;
 	int	k;
@@ -1119,9 +1083,7 @@ out:
 }
 
 LOCAL void
-commit_changeset(i, xtp)
-	int	i;		/* Index in global array */
-	struct xtime *xtp;
+commit_changeset(int i, struct xtime *xtp)
 {
 	char	cm[10240];	/* Comment */
 	char	dy[100];	/* Datetime */

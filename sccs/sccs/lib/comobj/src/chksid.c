@@ -44,9 +44,7 @@
 #include        <locale.h>
 
 void
-chksid(p,sp)
-char *p;
-register struct sid *sp;
+chksid(char *p, register struct sid *sp)
 {
 	if (*p ||
 		(sp->s_rel == 0 && sp->s_lev) ||

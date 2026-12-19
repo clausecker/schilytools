@@ -49,7 +49,7 @@
 extern	int	Fflags;		/* Flags, see below			  */
 extern	char	*Ffile;		/* Filename, (Fflags & FTLMSG) != 0	  */
 extern	int	Fvalue;		/* Return value, (Fflags & FTLACT) == FTLRET */
-extern	int	(*Ffunc) __PR((char *)); /* Function for Fflags & FTLFUNC */
+extern	int	(*Ffunc)(char *); /* Function for Fflags & FTLFUNC */
 extern	jmp_buf	Fjmp;		/* Jump buffer for Fflags & FTLJMP	  */
 extern  char    *nsedelim;
 
@@ -69,6 +69,6 @@ extern  char    *nsedelim;
 # define FSAVE(val)	SAVE(Fflags,old_Fflags); Fflags = val;
 # define FRSTR()	RSTR(Fflags,old_Fflags);
 
-extern  char    *nse_file_trim __PR((char *, int));
+extern  char    *nse_file_trim(char *, int);
 
 #endif	/* _COMMON_FATAL_H */

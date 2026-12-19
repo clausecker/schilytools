@@ -43,9 +43,7 @@
 # include	<defines.h>
 
 void
-stats_ab(pkt,statp)
-register struct packet *pkt;
-register struct stats *statp;
+stats_ab(register struct packet *pkt, register struct stats *statp)
 {
 	register char *p = getline(pkt);
 

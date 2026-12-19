@@ -42,12 +42,10 @@
 #endif
 # include	<defines.h>
 
-static int	in_pfile	__PR((struct sid *sp, struct packet *pkt));
+static int	in_pfile(struct sid *sp, struct packet *pkt);
 
 void
-newsid(pkt,branch)
-register struct packet *pkt;
-int branch;
+newsid(register struct packet *pkt, int branch)
 {
 	int chkbr;
 
@@ -110,9 +108,7 @@ int branch;
 }
 
 static int
-in_pfile(sp,pkt)
-struct	sid	*sp;
-struct	packet	*pkt;
+in_pfile(struct sid *sp, struct packet *pkt)
 {
 	struct	pfile	pf;
 	char	line[MAXLINE];

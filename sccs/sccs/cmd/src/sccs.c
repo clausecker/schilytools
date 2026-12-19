@@ -54,11 +54,6 @@ static UConst char sccsid[] = "@(#)sccs.c 1.2 2/27/90";
 #define	EX_SOFTWARE 70
 #define	EX_OSERR 71
 #endif
-#ifndef __STDC__
-extern struct passwd *getpwnam();
-extern char *getlogin();
-extern char *getenv();
-#endif
 #define	VMS_VFORK_OK
 #include <schily/vfork.h>
 #include <schily/varargs.h>
@@ -189,46 +184,22 @@ static	int	didvfork;
 
 #ifdef	DESTDIR
 #ifndef	V6
-#if defined(__STDC__) || defined(PROTOTYPES)
 #define	PROGPATH(name)	#name
 #else
-#define	PROGPATH(name)	"name"
-#endif
-#else
-#if defined(__STDC__) || defined(PROTOTYPES)
 #define	PROGPATH(name)	"/usr/ccs/bin/"	#name /* place to find binaries */
-#else
-#define	PROGPATH(name) "/usr/ccs/bin/name"	/* place to find binaries */
-#endif
 #endif /* V6 */
 #else
 #ifdef	XPG4
-#if defined(__STDC__) || defined(PROTOTYPES)
 #define	PROGPATH(name)	#name
 #else
-#define	PROGPATH(name)	"name"
-#endif
-#else
-#if defined(__STDC__) || defined(PROTOTYPES)
 #define	PROGPATH(name)	"/usr/ccs/bin/"	#name /* place to find binaries */
-#else
-#define	PROGPATH(name) "/usr/ccs/bin/name"	/* place to find binaries */
-#endif
 #endif /* XPG4 */
 #endif /* DESTDIR */
 
 #if	defined(INS_BASE) && !defined(XPG4)
 #undef	PROGPATH
 
-#if defined(__STDC__) || defined(PROTOTYPES)
 #define	PROGPATH(name)	INS_BASE "/" SCCS_BIN_PRE "bin/" #name /* place to find binaries */
-#else
-/*
- * XXX With a K&R compiler, you need to edit the following string in case
- * XXX you like to change the install path.
- */
-#define	PROGPATH(name) "/usr/ccs/bin/name"	/* place to find binaries */
-#endif
 #endif	/* defined(INS_BASE) && !defined(XPG4) */
 
 
@@ -263,45 +234,45 @@ struct list_files
 #define	dot_dotdot(n)	((n)[(n)[0] != '.' ? 0 : (n)[1] != '.' ? 1 : 2] == '\0')
 
 
-int main __PR((int argc, char **argv));
-static char *getNsid __PR((char *file, char *user));
-int command __PR((char **argv, bool forkflag, char *arg0));
-static void get_sccscomment __PR((void));
-static void get_list_files __PR((struct list_files **listftailpp, char *filename, bool no_sdot));
-static struct sccsprog *lookup __PR((char *name));
-static int callprog __PR((char *progpath, int flags, char **argv, bool forkflag));
-static char *makefile __PR((char *name, const char *in_SccsDir));
-static bool isdir __PR((char *name));
-static bool isfile __PR((char *name));
-static bool safepath __PR((register char *p));
-static char *xstrdup __PR((char *file));
-static int fix __PR((int nfiles, char **argv));
-static int clean __PR((int mode, char **argv));
-static void nothingedited __PR((bool nobranch, const char *usernm));
-static bool isbranch __PR((char *sid));
-static int unedit __PR((int nfiles, char **argv));
-static void do_unedit __PR((char *fn));
-static char *tail __PR((register char *fn));
-static struct p_file *getpfent __PR((FILE *pfp));
-static int checkpfent __PR((struct p_file *pf));
-static char *nextfield __PR((register char *p));
-static void putpfent __PR((register struct p_file *pf, register FILE *f));
-static void syserr	__PR((const char *f, ...));
-static char *gstrcat __PR((char *to, char *from, unsigned int xlength));
-static char *gstrncat __PR((char *to, char *from, int n, unsigned int xlength));
-static char *gstrcpy __PR((char *to, const char *from, unsigned int xlength));
-static void gstrbotch __PR((const char *str1, const char *str2));
-static int diffs __PR((int nfiles, char **argv));
-static void do_diffs __PR((char *file));
-static int enter __PR((int nfiles, char **argv));
-static int editor __PR((int nfiles, char **argv));
-static int histfile __PR((int nfiles, int argc, char **argv));
-static int istext __PR((int nfiles, int argc, char **argv));
-static char *makegfile __PR((char *name));
+int main(int argc, char **argv);
+static char *getNsid(char *file, char *user);
+int command(char **argv, bool forkflag, char *arg0);
+static void get_sccscomment(void);
+static void get_list_files(struct list_files **listftailpp, char *filename, bool no_sdot);
+static struct sccsprog *lookup(char *name);
+static int callprog(char *progpath, int flags, char **argv, bool forkflag);
+static char *makefile(char *name, const char *in_SccsDir);
+static bool isdir(char *name);
+static bool isfile(char *name);
+static bool safepath(register char *p);
+static char *xstrdup(char *file);
+static int fix(int nfiles, char **argv);
+static int clean(int mode, char **argv);
+static void nothingedited(bool nobranch, const char *usernm);
+static bool isbranch(char *sid);
+static int unedit(int nfiles, char **argv);
+static void do_unedit(char *fn);
+static char *tail(register char *fn);
+static struct p_file *getpfent(FILE *pfp);
+static int checkpfent(struct p_file *pf);
+static char *nextfield(register char *p);
+static void putpfent(register struct p_file *pf, register FILE *f);
+static void syserr(const char *f, ...);
+static char *gstrcat(char *to, char *from, unsigned int xlength);
+static char *gstrncat(char *to, char *from, int n, unsigned int xlength);
+static char *gstrcpy(char *to, const char *from, unsigned int xlength);
+static void gstrbotch(const char *str1, const char *str2);
+static int diffs(int nfiles, char **argv);
+static void do_diffs(char *file);
+static int enter(int nfiles, char **argv);
+static int editor(int nfiles, char **argv);
+static int histfile(int nfiles, int argc, char **argv);
+static int istext(int nfiles, int argc, char **argv);
+static char *makegfile(char *name);
 #ifdef	USE_RECURSIVE
-static int dorecurse __PR((char **argv, char **np, char *dir, struct sccsprog *cmd));
+static int dorecurse(char **argv, char **np, char *dir, struct sccsprog *cmd);
 #endif
-static int fgetchk	__PR((char *file, int dov6, int silent));
+static int fgetchk(char *file, int dov6, int silent);
 
 /* values for sccsoper */
 #define	PROG		0	/* call a program */
@@ -435,26 +406,12 @@ static bool	NewMode;		/* if set, we use -NSCCS */
 #ifdef DEBUG
 static bool	Debug;			/* turn on tracing */
 #endif
-#ifndef V6
-#ifndef	PROTOTYPES
-extern char	*getenv();
-#endif
-#endif /* V6 */
-
 static Nparms	N;			/* Keep -NSCCS parameters	*/
 static Nparms	Nsd;			/* Keep -NSCCS/s. parameters	*/
 
 #ifdef XPG4
 /*static char path[] = NOGETTEXT("PATH=/usr/xpg4/bin:/usr/ccs/bin:/usr/bin");*/
-#ifdef	PROTOTYPES
 static char path[] = NOGETTEXT("PATH=" INS_BASE "/xpg4/bin:" INS_BASE "/ccs/bin:/usr/bin");
-#else
-/*
- * XXX With a K&R compiler, you need to edit the following string in case
- * XXX you like to change the install path.
- */
-static char path[] = NOGETTEXT("PATH=/usr/xpg4/bin:/usr/ccs/bin:/usr/bin");
-#endif
 #endif
 
 static struct	sccsprog	*maincmd = NULL;
@@ -488,9 +445,7 @@ static char *Tusernm;
 #define	PFILELG	120
 
 int
-main(argc, argv)
-	int argc;
-	char **argv;
+main(int argc, char **argv)
 {
 	register char *p;
 	register int i;
@@ -515,13 +470,8 @@ main(argc, argv)
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	    NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	    NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
@@ -798,9 +748,7 @@ static char **	macro_files;
 /* This function is used in 'deledit' macro (see 1083894 bug) */
 
 static char *
-getNsid(file, user)
-	char * file;
-	char * user;
+getNsid(char *file, char *user)
 {
 	int		cnt = -1;
 	char		line[BUFSIZ];
@@ -879,10 +827,7 @@ getNsid(file, user)
 */
 
 int
-command(argv, forkflag, arg0)
-	char **argv;
-	bool forkflag;
-	char *arg0;
+command(char **argv, bool forkflag, char *arg0)
 {
 	register struct sccsprog *cmd;
 	register char *p;
@@ -1773,7 +1718,7 @@ command(argv, forkflag, arg0)
 }
 
 static void
-get_sccscomment()
+get_sccscomment(void)
 {
 	if (Comments == NULL) {
 		char * ccp;
@@ -1792,10 +1737,7 @@ get_sccscomment()
 }
 
 static void
-get_list_files(listftailpp, filename, no_sdot)
-	struct list_files	**listftailpp;
-	char			*filename;
-	bool			no_sdot;
+get_list_files(struct list_files **listftailpp, char *filename, bool no_sdot)
 {
 	struct list_files *listfilesp = *listftailpp;
 
@@ -1829,8 +1771,7 @@ get_list_files(listftailpp, filename, no_sdot)
 */
 
 static struct sccsprog *
-lookup(name)
-	char *name;
+lookup(char *name)
 {
 	register struct sccsprog *cmd;
 
@@ -1863,11 +1804,7 @@ lookup(name)
 */
 
 static int
-callprog(progpath, flags, argv, forkflag)
-	char *progpath;
-	short flags;
-	char **argv;
-	bool forkflag;
+callprog(char *progpath, int flags, char **argv, bool forkflag)
 {
 	register int i;
 	register int wpid;
@@ -2039,9 +1976,7 @@ callprog(progpath, flags, argv, forkflag)
 */
 
 static char *
-makefile(name, in_SccsDir)
-	char		*name;
-	const char	*in_SccsDir;
+makefile(char *name, const char *in_SccsDir)
 {
 	register char *p;
 	char buf[3*FBUFSIZ];
@@ -2195,8 +2130,7 @@ makefile(name, in_SccsDir)
 */
 
 static bool
-isdir(name)
-	char *name;
+isdir(char *name)
 {
 	struct stat stbuf;
 
@@ -2217,8 +2151,7 @@ isdir(name)
 */
 
 static bool
-isfile(name)
-	char *name;
+isfile(char *name)
 {
 	struct stat stbuf;
 
@@ -2244,8 +2177,7 @@ isfile(name)
 */
 
 static bool
-safepath(p)
-	register char *p;
+safepath(register char *p)
 {
 	if (*p != '/') {
 		while (strncmp(p, "../", 3) != 0 && strcmp(p, "..") != 0) {
@@ -2263,8 +2195,7 @@ safepath(p)
 }
 
 static char *
-xstrdup(file)
-	char	*file;
+xstrdup(char *file)
 {
 	char	*dfile;
 
@@ -2277,9 +2208,7 @@ xstrdup(file)
 }
 
 static int
-fix(nfiles, argv)
-	int	nfiles;
-	char	**argv;
+fix(int nfiles, char **argv)
 {
 	register char	*p;
 	int		rezult;
@@ -2382,9 +2311,7 @@ fix(nfiles, argv)
 */
 
 static int
-clean(mode, argv)
-	int mode;
-	char **argv;
+clean(int mode, char **argv)
 {
 	struct dirent *dir;
 	char buf[MAXPATHLEN];
@@ -2585,9 +2512,7 @@ clean(mode, argv)
 }
 
 static void
-nothingedited(nobranch, usernm)
-	bool		nobranch;
-	const char	*usernm;
+nothingedited(bool nobranch, const char *usernm)
 {
 	printf(gettext("Nothing being edited"));
 	if (nobranch)
@@ -2623,8 +2548,7 @@ The following message is a possible continuation of the text
 */
 
 static bool
-isbranch(sid)
-	char *sid;
+isbranch(char *sid)
 {
 	register char *p;
 	int dots;
@@ -2642,9 +2566,7 @@ isbranch(sid)
 
 
 static int
-unedit(nfiles, argv)
-	int	nfiles;
-	char	**argv;
+unedit(int nfiles, char **argv)
 {
 	int	err;
 	int	rval = 0;
@@ -2706,17 +2628,12 @@ unedit(nfiles, argv)
 */
 
 static void
-do_unedit(fn)
-	char *fn;
+do_unedit(char *fn)
 {
 	register FILE *pfp;
 	char *gfile, *gfn, *pfn;
 	char *Gfile = NULL;
-#ifdef	PROTOTYPES
 	char   template[] = NOGETTEXT("/tmp/sccsXXXXXX");
-#else
-	char   *template = NOGETTEXT("/tmp/sccsXXXXXX");
-#endif
 	static char tfn[20];
 	FILE *tfp;
 	register char *q;
@@ -2934,8 +2851,7 @@ do_unedit(fn)
 */
 
 static char *
-tail(fn)
-	register char *fn;
+tail(register char *fn)
 {
 	register char *p;
 
@@ -2960,8 +2876,7 @@ tail(fn)
 */
 
 static struct p_file *
-getpfent(pfp)
-	FILE *pfp;
+getpfent(FILE *pfp)
 {
 	static struct p_file ent;
 	static char buf[PFILELG];
@@ -2981,8 +2896,7 @@ getpfent(pfp)
 }
 
 static int
-checkpfent(pf)
-struct p_file *pf;
+checkpfent(struct p_file *pf)
 {
 	if (pf->p_osid == NULL ||
 	    pf->p_nsid == NULL ||
@@ -2996,8 +2910,7 @@ struct p_file *pf;
 }
 
 static char *
-nextfield(p)
-	register char *p;
+nextfield(register char *p)
 {
 	if (p == NULL || *p == '\0')
 		return (NULL);
@@ -3027,9 +2940,7 @@ nextfield(p)
 */
 
 static void
-putpfent(pf, f)
-	register struct p_file *pf;
-	register FILE *f;
+putpfent(register struct p_file *pf, register FILE *f)
 {
 	fprintf(f, "%s %s %s %s %s", pf->p_osid, pf->p_nsid,
 		pf->p_user, pf->p_date, pf->p_time);
@@ -3053,23 +2964,12 @@ putpfent(pf, f)
 **		none.
 */
 
-#ifdef	PROTOTYPES
 static void
 syserr(const char *f, ...)
-#else
-static void
-syserr(f, va_alist)
-	const char	*f;
-	va_dcl
-#endif
 {
 	va_list	ap;
 
-#ifdef	PROTOTYPES
 	va_start(ap, f);
-#else
-	va_start(ap);
-#endif
 	fprintf(stderr, gettext("\n%s SYSERR: "), MyName);
 	vfprintf(stderr, f, ap);
 	fprintf(stderr, "\n");
@@ -3101,9 +3001,8 @@ syserr(f, va_alist)
 **	is to be done.
 */
 
-static char *gstrcat(to, from, xlength)
-	char	*to, *from;
-	unsigned	xlength;
+static char *
+gstrcat(char *to, char *from, unsigned int xlength)
 {
 	if (strlen(from) + strlen(to) >= xlength) {
 		gstrbotch(to, from);
@@ -3111,10 +3010,8 @@ static char *gstrcat(to, from, xlength)
 	return (strcat(to, from));
 }
 
-static char *gstrncat(to, from, n, xlength)
-	char	*to, *from;
-	int	n;
-	unsigned	xlength;
+static char *
+gstrncat(char *to, char *from, int n, unsigned int xlength)
 {
 	if (n + strlen(to) >= xlength) {
 		gstrbotch(to, from);
@@ -3122,10 +3019,8 @@ static char *gstrncat(to, from, n, xlength)
 	return (strncat(to, from, n));
 }
 
-static char *gstrcpy(to, from, xlength)
-	char		*to;
-	const char	*from;
-	unsigned	xlength;
+static char *
+gstrcpy(char *to, const char *from, unsigned int xlength)
 {
 	if (strlen(from) >= xlength) {
 		gstrbotch(from, (char *)0);
@@ -3134,8 +3029,7 @@ static char *gstrcpy(to, from, xlength)
 }
 
 static void
-gstrbotch(str1, str2)
-	const char	*str1, *str2;
+gstrbotch(const char *str1, const char *str2)
 {
 	usrerr(gettext("Filename(s) too long: %s %s"),
 		str1,
@@ -3143,9 +3037,7 @@ gstrbotch(str1, str2)
 }
 
 static int
-diffs(nfiles, argv)
-	int	nfiles;
-	char	**argv;
+diffs(int nfiles, char **argv)
 {
 	register int i;
 	int	err;
@@ -3211,14 +3103,9 @@ diffs(nfiles, argv)
 }
 
 static void
-do_diffs(file)
-char *file;
+do_diffs(char *file)
 {
-#ifdef	PROTOTYPES
 	char	template[] = NOGETTEXT("/tmp/sccs.XXXXXX");
-#else
-	char	*template = NOGETTEXT("/tmp/sccs.XXXXXX");
-#endif
 	char	buf1[20];
 	char	buf2[20];
 	char	*tmp_file, *gfile, *p, *pfile, *getcmd;
@@ -3316,9 +3203,7 @@ char *file;
 }
 
 static int
-enter(nfiles, argv)
-	int	nfiles;
-	char	**argv;
+enter(int nfiles, char **argv)
 {
 	register char *p;
 	int	rval = 0;
@@ -3401,9 +3286,7 @@ enter(nfiles, argv)
 }
 
 static int
-editor(nfiles, argv)
-	int	nfiles;
-	char	**argv;
+editor(int nfiles, char **argv)
 {
 	register struct sccsprog *cmd;
 	register char *q;
@@ -3531,10 +3414,7 @@ editor(nfiles, argv)
 }
 
 static int
-histfile(nfiles, argc, argv)
-	int	nfiles;
-	int	argc;
-	char	**argv;
+histfile(int nfiles, int argc, char **argv)
 {
 	int	rval;
 	char	**np;
@@ -3608,10 +3488,7 @@ histfile(nfiles, argc, argv)
 }
 
 static int
-istext(nfiles, argc, argv)
-	int	nfiles;
-	int	argc;
-	char	**argv;
+istext(int nfiles, int argc, char **argv)
 {
 	int	rval;
 	char	**np;
@@ -3700,8 +3577,7 @@ istext(nfiles, argc, argv)
 */
 
 static char *
-makegfile(name)
-	char *name;
+makegfile(char *name)
 {
 	register char *gname, *p, *g, *s;
 
@@ -3765,15 +3641,11 @@ struct wargs {
 	int	argsize;	/* Size	of allocated argv	*/
 };
 
-LOCAL int walkfunc	__PR((char *_nm, struct stat *_fs,
-				int _type, struct WALK *_state));
+LOCAL int walkfunc(char *_nm, struct stat *_fs,
+				int _type, struct WALK *_state);
 
 LOCAL int
-walkfunc(nm, fs, type, state)
-	char		*nm;
-	struct stat	*fs;
-	int		type;
-	struct WALK	*state;
+walkfunc(char *nm, struct stat *fs, int type, struct WALK *state)
 {
 	if (type == WALK_NS) {
 		if (curcmd->sccsoper == CLEAN && curcmd->sccspath == CLEANC) {
@@ -3931,11 +3803,7 @@ walkfunc(nm, fs, type, state)
 }
 
 LOCAL int
-dorecurse(argv, np, dir, cmd)
-	char		**argv;
-	char		**np;
-	char		*dir;
-	struct sccsprog *cmd;
+dorecurse(char **argv, char **np, char *dir, struct sccsprog *cmd)
 {
 	int		ac;
 	char		*av[10];
@@ -4099,10 +3967,7 @@ out:
 
 
 LOCAL int
-fgetchk(file, dov6, silent)
-	char	*file;
-	int	dov6;
-	int	silent;
+fgetchk(char *file, int dov6, int silent)
 {
 	FILE	*inptr;
 	char	*p = NULL;	/* Intialize to make gcc quiet */

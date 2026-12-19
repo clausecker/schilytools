@@ -37,13 +37,12 @@
 #endif
 #include	<defines.h>
 
-LOCAL void	rtime	__PR((struct timeval *tvp));
+LOCAL void	rtime(struct timeval *tvp);
 
 LOCAL struct timeval	otv;
 
 EXPORT int
-urandom(urp)
-	urand_t	*urp;
+urandom(urand_t *urp)
 {
 	struct timeval	tv;
 
@@ -78,8 +77,7 @@ LOCAL	int	have_usec;
  * we insert random bits instead.
  */
 LOCAL void
-rtime(tvp)
-	struct timeval	*tvp;
+rtime(struct timeval *tvp)
 {
 	struct timeval	tv2;
 	int		i;
@@ -123,9 +121,7 @@ rtime(tvp)
  * 1970 Jan 1 00:00:00 UTC, but based on 2012 Jul 13 11:01:20 UTC.
  */
 EXPORT void
-tv2urand(tvp, urp)
-	struct timeval	*tvp;
-	urand_t		*urp;
+tv2urand(struct timeval *tvp, urand_t *urp)
 {
 #ifdef	HAVE_LONG_LONG
 	*urp = tvp->tv_sec * 1000000LL + tvp->tv_usec;
@@ -161,9 +157,7 @@ tv2urand(tvp, urp)
 }
 
 EXPORT void
-urand2tv(urp, tvp)
-	urand_t		*urp;
-	struct timeval	*tvp;
+urand2tv(urand_t *urp, struct timeval *tvp)
 {
 #ifdef	HAVE_LONG_LONG
 	tvp->tv_sec  = *urp / 1000000LL;

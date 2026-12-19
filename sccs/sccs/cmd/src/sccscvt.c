@@ -32,17 +32,17 @@ static	UConst char sccsid[] =
 #include <schily/getargs.h>
 #include <schily/utsname.h>
 
-LOCAL	void	usage		__PR((int exitcode));
-EXPORT	int	main		__PR((int ac, char *av[]));
-LOCAL	void	dodir		__PR((char *name));
-LOCAL	void	convert		__PR((char *file));
-LOCAL	void	cvtdelt2v4	__PR((struct packet *pkt));
-LOCAL	void	cvtdelt2v6	__PR((struct packet *pkt));
-LOCAL	void	get_setup	__PR((char *file));
-LOCAL	int	get_hash	__PR((int ser));
-LOCAL	void	clean_up	__PR((void));
-LOCAL	int	getN		__PR((const char *, void *));
-LOCAL	int	getX		__PR((const char *, void *));
+LOCAL	void	usage(int exitcode);
+EXPORT	int	main(int ac, char *av[]);
+LOCAL	void	dodir(char *name);
+LOCAL	void	convert(char *file);
+LOCAL	void	cvtdelt2v4(struct packet *pkt);
+LOCAL	void	cvtdelt2v6(struct packet *pkt);
+LOCAL	void	get_setup(char *file);
+LOCAL	int	get_hash(int ser);
+LOCAL	void	clean_up(void);
+LOCAL	int	getN(const char *, void *);
+LOCAL	int	getX(const char *, void *);
 
 LOCAL	struct utsname	un;
 LOCAL	char		*uuname;
@@ -57,8 +57,7 @@ LOCAL	BOOL	discardv6;
 LOCAL	int	olddate;
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	fprintf(stderr, _("Usage: sccscvt [options] s.file1 .. s.filen\n"));
 	fprintf(stderr, _("	-help	Print this help.\n"));
@@ -77,9 +76,7 @@ usage(exitcode)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	cac;
 	char	* const *cav;
@@ -100,13 +97,8 @@ main(ac, av)
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	    NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	    NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
@@ -209,8 +201,7 @@ main(ac, av)
 }
 
 LOCAL void
-dodir(name)
-	char	*name;
+dodir(char *name)
 {
 	DIR		*dp;
 	struct dirent	*d;
@@ -273,8 +264,7 @@ dodir(name)
 }
 
 LOCAL void
-convert(file)
-	char	*file;
+convert(char *file)
 {
 	struct stat sbuf;
 	struct timespec ts[2];
@@ -533,8 +523,7 @@ LOCAL char	xcomment[] = { CTLCHAR, COMMENTS, '_', '\0' };	/* "^Ac_" */
  * The conversion stops at BUSERNAM (the beginning of the user names).
  */
 LOCAL void
-cvtdelt2v4(pkt)
-	register struct packet *pkt;
+cvtdelt2v4(register struct packet *pkt)
 {
 	char		line[BUFSIZ];
 	struct deltab	dt;
@@ -620,8 +609,7 @@ cvtdelt2v4(pkt)
  * The conversion stops at BUSERNAM (the beginning of the user names).
  */
 LOCAL void
-cvtdelt2v6(pkt)
-	register struct packet *pkt;
+cvtdelt2v6(register struct packet *pkt)
 {
 	char		line[BUFSIZ];
 #define	MAX_DELT_LINES	1024
@@ -792,8 +780,7 @@ LOCAL off_t	get_off;
 LOCAL int	slnno;
 
 LOCAL void
-get_setup(file)
-	char	*file;
+get_setup(char *file)
 {
 	struct stats stats;
 
@@ -814,8 +801,7 @@ get_setup(file)
 }
 
 LOCAL int
-get_hash(ser)
-	int	ser;
+get_hash(int ser)
 {
 	int	max_ser = maxser(&pk2);
 
@@ -842,7 +828,7 @@ get_hash(ser)
 
 
 LOCAL void
-clean_up()
+clean_up(void)
 {
 	uname(&un);
 	uuname = un.nodename;
@@ -865,9 +851,7 @@ clean_up()
 }
 
 LOCAL int
-getN(argp, valp)
-	const char	*argp;
-	void		*valp;
+getN(const char *argp, void *valp)
 {
 	initN(&N);
 	N.n_parm = (char *)argp;
@@ -875,9 +859,7 @@ getN(argp, valp)
 }
 
 LOCAL int
-getX(argp, valp)
-	const char	*argp;
-	void		*valp;
+getX(const char *argp, void *valp)
 {
 	X.x_parm = (char *)argp;
 	X.x_flags = XO_NULLPATH;

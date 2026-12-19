@@ -93,29 +93,29 @@ static char	*Repflag;
 static char	*Linend;
 static int	Silent;
 
-	int	main __PR((int argc, char **argv));
-static void	asgfunc __PR((char *aptr));
-static void	dclfunc __PR((char *dptr));
-static void	errfunc __PR((char *eptr));
-static void	endfunc __PR((void));
-static void	msgfunc __PR((char *mptr));
-static void	repfunc __PR((char *s));
-static void	iffunc __PR((char *iptr));
-static int	door __PR((void));
-static int	doand __PR((void));
+	int	main(int argc, char **argv);
+static void	asgfunc(char *aptr);
+static void	dclfunc(char *dptr);
+static void	errfunc(char *eptr);
+static void	endfunc(void);
+static void	msgfunc(char *mptr);
+static void	repfunc(char *s);
+static void	iffunc(char *iptr);
+static int	door(void);
+static int	doand(void);
 #undef	exp
 #define	exp	vc_exp
-static int	exp __PR((void));
-static char *	getid __PR((char *gptr));
-static int	numcomp __PR((char *id1, char *id2));
-static void	numck __PR((char *nptr));
-static char *	replace __PR((char *ptr));
-static int	lookup __PR((char *lname));
-static int	putin __PR((char *pname, char *pvalue));
-static char *	findch __PR((char *astr, int match));
-static char *	ecopy __PR((char *s1, char *s2));
-static char *	findstr __PR((char *astr, char *pat));
-static char *	fgetl __PR((char **linep, size_t *sizep, FILE *f));
+static int	exp(void);
+static char *	getid(char *gptr);
+static int	numcomp(char *id1, char *id2);
+static void	numck(char *nptr);
+static char *	replace(char *ptr);
+static int	lookup(char *lname);
+static int	putin(char *pname, char *pvalue);
+static char *	findch(char *astr, int match);
+static char *	ecopy(char *s1, char *s2);
+static char *	findstr(char *astr, char *pat);
+static char *	fgetl(char **linep, size_t *sizep, FILE *f);
 
 /*
  * The main program reads a line of text and sends it to be processed
@@ -124,9 +124,7 @@ static char *	fgetl __PR((char **linep, size_t *sizep, FILE *f));
  */
 
 int
-main(argc, argv)
-int argc;
-char *argv[];
+main(int argc, char *argv[])
 {
 	register  char *lineptr, *p;
 	register int i;
@@ -253,8 +251,7 @@ char *argv[];
  */
 
 static void
-asgfunc(aptr)
-register char *aptr;
+asgfunc(register char *aptr)
 {
 	register char *end, *aname;
 	char *avalue;
@@ -285,8 +282,7 @@ register char *aptr;
  */
 
 static void
-dclfunc(dptr)
-register char *dptr;
+dclfunc(register char *dptr)
 {
 	register char *end, *name;
 	int i;
@@ -315,8 +311,7 @@ register char *dptr;
  */
 
 static void
-errfunc(eptr)
-char *eptr;
+errfunc(char *eptr)
 {
 	if (!Silent)
 		fprintf(stderr,"ERROR:%s\n",replace(eptr));
@@ -332,7 +327,7 @@ char *eptr;
  */
 
 static void
-endfunc()
+endfunc(void)
 {
 	if (--Ifcount < 0) {
 		sprintf(SccsError,"`end' without matching `if' on line %d (vc10)",
@@ -351,8 +346,7 @@ endfunc()
  */
 
 static void
-msgfunc(mptr)
-char *mptr;
+msgfunc(char *mptr)
 {
 	if (!Silent)
 		fprintf(stderr,"Message(%d):%s\n", Lineno, replace(mptr));
@@ -360,8 +354,7 @@ char *mptr;
 
 
 static void
-repfunc(s)
-char *s;
+repfunc(char *s)
 {
 	fprintf(stdout,"%s\n",replace(s));
 }
@@ -385,8 +378,7 @@ char *s;
  */
 
 static void
-iffunc(iptr)
-char *iptr;
+iffunc(char *iptr)
 {
 	register int value, not;
 
@@ -417,7 +409,7 @@ char *iptr;
 }
 
 static int
-door()
+door(void)
 {
 	int value;
 	value = doand();
@@ -431,7 +423,7 @@ door()
 }
 
 static int
-doand()
+doand(void)
 {
 	int value;
 	value = exp();
@@ -453,7 +445,7 @@ doand()
  */
 
 static int
-exp()
+exp(void)
 {
 	register char op, save;
 	register int value = 0;
@@ -510,8 +502,7 @@ exp()
  */
 
 static char *
-getid(gptr)
-register char *gptr;
+getid(register char *gptr)
 {
 	register char *id;
 
@@ -534,8 +525,7 @@ register char *gptr;
  */
 
 static int
-numcomp(id1, id2)
-register char *id1, *id2;
+numcomp(register char *id1, register char *id2)
 {
 	int k1, k2;
 
@@ -567,8 +557,7 @@ register char *id1, *id2;
  */
 
 static void
-numck(nptr)
-register char *nptr;
+numck(register char *nptr)
 {
 	for (; *nptr != '\0'; nptr++)
 		if (!numeric(*nptr)) {
@@ -599,8 +588,7 @@ register char *nptr;
 		}
 
 static char *
-replace(ptr)
-char *ptr;
+replace(char *ptr)
 {
 	char **slots = NULL;
 	int nslots = 0;
@@ -650,8 +638,7 @@ char *ptr;
  */
 
 static int
-lookup(lname)
-char *lname;
+lookup(char *lname)
 {
 	register int i;
 	register char *t;
@@ -691,9 +678,7 @@ char *lname;
  */
 
 static int
-putin(pname, pvalue)
-char *pname;
-char *pvalue;
+putin(char *pname, char *pvalue)
 {
 	register int i;
 	register struct symtab *s;
@@ -707,8 +692,7 @@ char *pvalue;
 }
 
 static char *
-findch(astr,match)
-char *astr, match;
+findch(char *astr, int match)
 {
 	register char *s, *t, c;
 	char *temp;
@@ -729,8 +713,7 @@ char *astr, match;
 
 
 static char *
-ecopy(s1,s2)
-char *s1, *s2;
+ecopy(char *s1, char *s2)
 {
 	register char *r1, *r2;
 
@@ -742,8 +725,7 @@ char *s1, *s2;
 
 
 static char *
-findstr(astr,pat)
-char *astr, *pat;
+findstr(char *astr, char *pat)
 {
 	register char *s, *t, c;
 	char *temp;
@@ -765,10 +747,7 @@ char *astr, *pat;
 #define	DEF_LINE_SIZE	128
 
 static char *
-fgetl(linep, sizep, f)
-	char	**linep;
-	size_t	*sizep;
-	FILE	*f;
+fgetl(char **linep, size_t *sizep, FILE *f)
 {
 	int	eof;
 	register size_t used = 0;

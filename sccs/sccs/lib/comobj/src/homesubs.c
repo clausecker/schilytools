@@ -22,14 +22,14 @@
 #endif
 #include	<defines.h>
 
-EXPORT	int	opencwd		__PR((void));
-EXPORT	int	openphome	__PR((void));
+EXPORT	int	opencwd(void);
+EXPORT	int	openphome(void);
 
 /*
  * Open cwd as reference for fchdir() and things like openat().
  */
 EXPORT int
-opencwd()
+opencwd(void)
 {
 	int	fd;
 
@@ -43,7 +43,7 @@ opencwd()
  * openat().
  */
 EXPORT int
-openphome()
+openphome(void)
 {
 	int	fd;
 

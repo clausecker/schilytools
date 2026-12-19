@@ -50,8 +50,7 @@
 	name (a string); it's used in the manufactured message.
 */
 int
-xmsg(file,func)
-const char *file, *func;
+xmsg(const char *file, const char *func)
 {
 	register char *str;
 	char d[FILESIZE];

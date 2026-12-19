@@ -76,25 +76,21 @@ static off_t	size_of_file;		/* The size of the g-file	*/
 static off_t	Szqfile;
 static off_t	Checksum_offset;
 static char	Zhold[MAXPATHLEN];	/* temporary z-file name */
-#if	defined(PROTOTYPES) && defined(INS_BASE)
+#if	defined(INS_BASE)
 static char	BDiffpgmp[]  =   NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "bin/" "bdiff");
 #else
-/*
- * XXX If you are using a K&R compiler and like to install to a path
- * XXX different from "/usr/ccs/bin/", you need to edit this string.
- */
 static char	BDiffpgmp[]  =   NOGETTEXT("/usr/ccs/bin/bdiff");
 #endif
 static char	BDiffpgm[]  =   NOGETTEXT("/usr/bin/bdiff");
 static char	BDiffpgm2[]  =   NOGETTEXT("/bin/bdiff");
 #ifdef	USE_FSDIFF
-#if	defined(PROTOTYPES) && defined(INS_BASE)
+#if	defined(INS_BASE)
 static char	FDiffpgmp[]  =   NOGETTEXT(INS_BASE  "/" SCCS_BIN_PRE "bin/" "fsdiff");
 #else
 static char	FDiffpgmp[]  =   NOGETTEXT("/usr/ccs/bin/fsdiff");
 #endif
 #endif
-#if	defined(PROTOTYPES) && defined(INS_BASE)
+#if	defined(INS_BASE)
 static char	Diffpgmp[]  =   NOGETTEXT(INS_BASE  "/" SCCS_BIN_PRE "bin/" "diff");
 #else
 static char	Diffpgmp[]  =   NOGETTEXT("/usr/ccs/bin/diff");
@@ -115,37 +111,36 @@ static	time_t	cutoff = MAX_TIME;
 
 static struct sid sid;
 
-static	void    clean_up __PR((void));
-static	void	enter	__PR((struct packet *pkt, int ch, int n, struct sid *sidp));
+static	void    clean_up(void);
+static	void	enter(struct packet *pkt, int ch, int n, struct sid *sidp);
 
-	int	main __PR((int argc, char **argv));
-static void	delta __PR((char *file));
-static int	mkdelt __PR((struct packet *pkt, struct sid *sp, struct sid *osp,
-				int diffloop, int orig_nlines));
-static void	mkixg __PR((struct packet *pkt, int reason, int ch));
-static void	putmrs __PR((struct packet *pkt));
-static void	putcmrs __PR((struct packet *pkt));
-static struct pfile *rdpfile __PR((struct packet *pkt, struct sid *sp));
-static FILE *	dodiff __PR((char *newf, char *oldf, int difflim));
-static int	getdiff __PR((char *type, int *plinenum));
-static void	insert __PR((struct packet *pkt, int linenum, int n, int ser, int off));
-static void	delete __PR((struct packet *pkt, int linenum, int n, int ser));
-static void	after __PR((struct packet *pkt, int n));
-static void	before __PR((struct packet *pkt, int n));
-static char *	linerange __PR((char *cp, int *low, int *high));
-static void	skipline __PR((char *lp, int num));
-static char *	rddiff __PR((char *s, int n, int *ll));
-static void	fgetchk __PR((char *file, struct packet *pkt));
-static void	warnctl __PR((char *file, off_t nline));
-static void	warnnull __PR((char *file, off_t nline));
-static int	fixghash __PR((struct packet *pkt, int ser));
-static RETSIGTYPE intr	__PR((int));
-static void	setintr	__PR((void));
+	int	main(int argc, char **argv);
+static void	delta(char *file);
+static int	mkdelt(struct packet *pkt, struct sid *sp, struct sid *osp,
+			int diffloop, int orig_nlines);
+static void	mkixg(struct packet *pkt, int reason, int ch);
+static void	putmrs(struct packet *pkt);
+static void	putcmrs(struct packet *pkt);
+static struct pfile *rdpfile(struct packet *pkt, struct sid *sp);
+static FILE *	dodiff(char *newf, char *oldf, int difflim);
+static int	getdiff(char *type, int *plinenum);
+static void	insert(struct packet *pkt, int linenum, int n, int ser,
+			int off);
+static void	delete(struct packet *pkt, int linenum, int n, int ser);
+static void	after(struct packet *pkt, int n);
+static void	before(struct packet *pkt, int n);
+static char *	linerange(char *cp, int *low, int *high);
+static void	skipline(char *lp, int num);
+static char *	rddiff(char *s, int n, int *ll);
+static void	fgetchk(char *file, struct packet *pkt);
+static void	warnctl(char *file, off_t nline);
+static void	warnnull(char *file, off_t nline);
+static int	fixghash(struct packet *pkt, int ser);
+static RETSIGTYPE intr(int);
+static void	setintr(void);
 
 int
-main(argc,argv)
-int argc;
-register char *argv[];
+main(int argc, register char *argv[])
 {
 	register int i;
 	register char *p;
@@ -163,13 +158,8 @@ register char *argv[];
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	   NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	   NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 	
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
@@ -405,8 +395,7 @@ register char *argv[];
  * Create the delta for one file
  */
 static void
-delta(file)
-char *file;
+delta(char *file)
 {
 	static int first = 1;
 	int n, linenum;
@@ -966,11 +955,8 @@ command, to check the differences found between two files.
  * Make the delta table for the current file
  */
 static int
-mkdelt(pkt,sp,osp,diffloop,orig_nlines)
-struct packet *pkt;
-struct sid *sp, *osp;
-int diffloop;
-int orig_nlines;
+mkdelt(struct packet *pkt, struct sid *sp, struct sid *osp,
+		int diffloop, int orig_nlines)
 {
 	extern dtime_t Timenow;
 	struct deltab dt;
@@ -1117,10 +1103,7 @@ int orig_nlines;
  * Write include/exclude/ignore table for delta table
  */
 static void
-mkixg(pkt,reason,ch)
-struct packet *pkt;
-int reason;
-char ch;
+mkixg(struct packet *pkt, int reason, int ch)
 {
 	int n;
  	char str[BUFSIZ];	/* Only limits the size of a single entry */
@@ -1137,8 +1120,7 @@ char ch;
 }
 
 static void
-putmrs(pkt)
-struct packet *pkt;
+putmrs(struct packet *pkt)
 {
 	register char **argv;
 	char str[LENMR+6];
@@ -1160,8 +1142,7 @@ struct packet *pkt;
 *	
 */
 static void
-putcmrs(pkt)    
-struct packet *pkt;
+putcmrs(struct packet *pkt)
 	{
 		char str[510];
 		sprintf(str, NOGETTEXT("%c%c %s\n"), CTLCHAR, MRNUM, Cmrs);
@@ -1175,9 +1156,7 @@ static char ambig[] = NOGETTEXT("ambiguous `r' keyletter value (de15)");
  * Read the p-file and write a new version as q-file.
  */
 static struct pfile *
-rdpfile(pkt,sp)
-register struct packet *pkt;
-struct sid *sp;
+rdpfile(register struct packet *pkt, struct sid *sp)
 {
 	char *user;
 	struct pfile pf;
@@ -1269,9 +1248,7 @@ struct sid *sp;
  * Open a FILE * to the diff output.
  */
 static FILE *
-dodiff(newf,oldf,difflim)
-char *newf, *oldf;
-int difflim;
+dodiff(char *newf, char *oldf, int difflim)
 {
 	register int i;
 	register int n;
@@ -1329,7 +1306,7 @@ int difflim;
 		 * Diffpgmp is a diff(1) version that supports -a.
 		 */
  		if (HADD) {
-#if	defined(PROTOTYPES) && defined(INS_BASE)
+#if	defined(INS_BASE)
 		   diffpgm = Diffpgmp;
  		   execl(Diffpgmp, Diffpgmp, "-a", oldf, newf, (char *)0);
 #endif
@@ -1342,7 +1319,7 @@ int difflim;
 #else
  		} else {
 #endif
-#if	defined(PROTOTYPES) && defined(INS_BASE)
+#if	defined(INS_BASE)
 		   diffpgm = BDiffpgmp;
  		   execl(BDiffpgmp,BDiffpgmp,oldf,newf,num,"-s", (char *)0);
 #endif
@@ -1373,9 +1350,7 @@ int difflim;
  * delete/append/change instructions.
  */
 static int
-getdiff(type,plinenum)
-register char *type;
-register int *plinenum;
+getdiff(register char *type, register int *plinenum)
 {
 #define	LINE_SIZE	1024			/* not too large for memset() */
 	long line[LINE_SIZE/sizeof (long) + 1];	/* align to speed up memset() */
@@ -1429,10 +1404,7 @@ register int *plinenum;
  * insert the new lines from the diff output.
  */
 static void
-insert(pkt, linenum, n, ser, off)
-struct	packet	*pkt;
-int	linenum, n, ser;
-	int	off;
+insert(struct packet *pkt, int linenum, int n, int ser, int off)
 {
 	long	str[LINE_SIZE/sizeof (long) + 1];	/* align for memset() */
 	char	*s = (char *)str;
@@ -1484,9 +1456,7 @@ int	linenum, n, ser;
  * Add delete markers in the weave data.
  */
 static void
-delete(pkt, linenum, n, ser)
-struct	packet	*pkt;
-int	linenum, n, ser;
+delete(struct packet *pkt, int linenum, int n, int ser)
 {
 	char str[BUFSIZ];	/* Only used for ^A lines in the weave */
 
@@ -1499,9 +1469,7 @@ int	linenum, n, ser;
 }
 
 static void
-after(pkt, n)
-struct	packet	*pkt;
-int	n;
+after(struct packet *pkt, int n)
 {
 	before(pkt, n);
 	if (pkt->p_glnno == n) {
@@ -1518,9 +1486,7 @@ int	n;
 }
 
 static void
-before(pkt, n)
-struct	packet	*pkt;
-int	n;
+before(struct packet *pkt, int n)
 {
 	while (pkt->p_glnno < n) {
 		if (!readmod(pkt))
@@ -1532,9 +1498,7 @@ int	n;
  * Parse the line range from the diff output
  */
 static char *
-linerange(cp, low, high)
-char	*cp;
-int	*low, *high;
+linerange(char *cp, int *low, int *high)
 {
 	cp = satoi(cp, low);
 	if (*cp == ',')
@@ -1549,9 +1513,7 @@ int	*low, *high;
  * Skip lines from the diff outout, e.g. lines that start with "< ".
  */
 static void
-skipline(lp, num)
-char	*lp;
-int	num;
+skipline(char *lp, int num)
 {
 	int	llen;
 
@@ -1569,10 +1531,7 @@ int	num;
  * to detect how many bytes have been read.
  */
 static char *
-rddiff(s, n, ll)
-	char	*s;	/* Buffer to fill */
-	int	n;	/* size of buffer */
-	int	*ll;	/* # of bytes read */
+rddiff(char *s, int n, int *ll)
 {
 	char	*r;
 	
@@ -1595,11 +1554,7 @@ rddiff(s, n, ll)
 }
 
 static void
-enter(pkt,ch,n,sidp)
-struct packet *pkt;
-char ch;
-int n;
-struct sid *sidp;
+enter(struct packet *pkt, int ch, int n, struct sid *sidp)
 {
 	char str[SID_STRSIZE];
 	register struct apply *ap;
@@ -1635,7 +1590,7 @@ struct sid *sidp;
 }
 
 static void
-clean_up()
+clean_up(void)
 {
 	uname(&un);
 	uuname = un.nodename;
@@ -1687,9 +1642,7 @@ clean_up()
  */
 /*ARGSUSED*/
 static void
-fgetchk(file, pkt)
-char	*file;
-struct	packet	*pkt;
+fgetchk(char *file, struct packet *pkt)
 {
 	FILE	*inptr;
 #ifndef	RECORD_IO
@@ -1879,9 +1832,7 @@ struct	packet	*pkt;
 }
 
 static void
-warnctl(file, nline)
-	char	*file;
-	off_t	nline;
+warnctl(char *file, off_t nline)
 {
 	fprintf(stderr,
 		gettext(
@@ -1890,9 +1841,7 @@ warnctl(file, nline)
 }
 
 static void
-warnnull(file, nline)
-	char	*file;
-	off_t	nline;
+warnnull(char *file, off_t nline)
 {
 	fprintf(stderr,
 		gettext(
@@ -1901,9 +1850,7 @@ warnnull(file, nline)
 }
 
 static int
-fixghash(pkt, ser)
-	struct	packet	*pkt;
-	int		ser;
+fixghash(struct packet *pkt, int ser)
 {
 	char		ghbuf[10];
 	signed char	*q;
@@ -1950,7 +1897,7 @@ fixghash(pkt, ser)
 
 #ifndef	HAVE_GETDTABLESIZE
 int
-getdtablesize()
+getdtablesize(void)
 {
 #if defined(HAVE_GETRLIMIT) && defined(RLIMIT_NOFILE)
 	struct rlimit	rlim;
@@ -1971,8 +1918,7 @@ getdtablesize()
  * did not yet process any file.
  */
 static RETSIGTYPE
-intr(sig)
-	int	sig;
+intr(int sig)
 {
 	did_intr = TRUE;
 	if (!processed_files) {
@@ -1982,7 +1928,7 @@ intr(sig)
 }
 
 static void
-setintr()
+setintr(void)
 {
 #if	defined(HAVE_SIGPROCMASK) && defined(SA_RESTART)
 	struct sigaction sa;

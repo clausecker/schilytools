@@ -24,7 +24,7 @@
 #endif
 # include	<defines.h>
 
-	void	donamedflags	__PR((struct packet *pkt));
+	void	donamedflags(struct packet *pkt);
 
 /*
  * WARNING: This function must be called after doflags() or you need to make
@@ -32,8 +32,7 @@
  * optional SCCS v4 flags section in the history file.
  */
 void
-donamedflags(pkt)
-register struct packet *pkt;
+donamedflags(register struct packet *pkt)
 {
 	register char *p;
 

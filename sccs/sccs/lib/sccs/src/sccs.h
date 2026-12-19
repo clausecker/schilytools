@@ -32,4 +32,4 @@
 #include <i18n.h>
 #include <schily/schily.h>
 
-extern	int	sccs_readncache	__PR((void));
+extern	int	sccs_readncache(void);

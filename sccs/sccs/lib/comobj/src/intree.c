@@ -22,16 +22,15 @@
 #endif
 #include	<defines.h>
 
-EXPORT	BOOL	has_dotdot	__PR((const char *name));
-EXPORT	BOOL	in_tree		__PR((const char *name));
-EXPORT	void	make_relative	__PR((char *name));
+EXPORT	BOOL	has_dotdot(const char *name);
+EXPORT	BOOL	in_tree(const char *name);
+EXPORT	void	make_relative(char *name);
 
 /*
  * Check wheter a /../ sequence is in the file name.
  */
 EXPORT BOOL
-has_dotdot(name)
-	const char	*name;
+has_dotdot(const char *name)
 {
 	register const char	*p = name;
 
@@ -56,8 +55,7 @@ has_dotdot(name)
  * Check whether the name argument is inside the change set home tree.
  */
 EXPORT BOOL
-in_tree(name)
-	const char	*name;
+in_tree(const char *name)
 {
 	if (name[0] == '/') {
 		return (FALSE);
@@ -75,8 +73,7 @@ in_tree(name)
  * If this cannot be done, leave name as it is.
  */
 EXPORT void
-make_relative(name)
-	char	*name;
+make_relative(char *name)
 {
 	if (name[0] == '/' && setahome) {
 		if (strncmp(name, setahome, setahomelen) == 0 &&

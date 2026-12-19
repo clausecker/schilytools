@@ -152,9 +152,9 @@ extern char *optarg;
 #define	localtime	xlocaltime
 #define	gmtime		xgmtime
 
-extern time_t	xmktime		__PR((struct tm *));
-extern struct tm *xlocaltime	__PR((time_t *));
-extern struct tm *xgmtime	__PR((time_t *));
+extern time_t	xmktime(struct tm *);
+extern struct tm *xlocaltime(time_t *);
+extern struct tm *xgmtime(time_t *);
 #endif
 
 /*
@@ -609,11 +609,10 @@ struct packet {
 	/*
 	 * Various other s-file specific data
 	 */
-	void	(*p_enter) __PR((struct packet *pkt,
-					int ch, int n,
-					struct sid *sidp));
-	void	(*p_escdodelt) __PR((struct packet *pkt));
-	void	(*p_fredck) __PR((struct packet *pkt));
+	void	(*p_enter)(struct packet *pkt, int ch, int n,
+				struct sid *sidp);
+	void	(*p_escdodelt)(struct packet *pkt);
+	void	(*p_fredck)(struct packet *pkt);
 	char	p_cdid_mrs;	/* for cdc to check MRs */
 	char	p_did_id;	/* whether a keyword was found */
 	char	p_first_cmt;	/* first comment encountered */
@@ -671,15 +670,14 @@ struct	pfile	{
 /*
  * Declares for external functions in lib/cassi
  */
-extern	char	*gf	__PR((char *));
-extern	int	sweep	__PR((int, char *, char *, int, int, int, char **,
-				char *, char **,
-				int (*)(char *, int, char **),
-				int (*)(char **, char **,
-				int)));
-extern	int	cmrcheck __PR((char *, char *));
-extern	int	deltack __PR((char [], char *, char *, char *, char *[]));
-extern	void	cmrerror __PR((const char *));
+extern	char	*gf(char *);
+extern	int	sweep(int, char *, char *, int, int, int, char **,
+			char *, char **,
+			int (*)(char *, int, char **),
+			int (*)(char **, char **, int));
+extern	int	cmrcheck(char *, char *);
+extern	int	deltack(char [], char *, char *, char *, char *[]);
+extern	void	cmrerror(const char *);
 
 /*
  * Declares for external variables in lib/comobj
@@ -730,144 +728,142 @@ extern	int	sethomestat;	/* sethome() status flags */
  * Declares for external functions in lib/comobj
  */
 
-extern	char	*auxf	__PR((char *, int));
-extern	void	sinit	__PR((struct packet *, char *, int));
-extern	void	sclose	__PR((struct packet *));
-extern	void	sfree	__PR((struct packet *));
-extern	char	*checkmagic __PR((struct packet *, char *));
-extern	void	setup	__PR((struct packet *, int));
-extern	void	finduser __PR((struct packet *));
-extern	void	permiss	__PR((struct packet *));
-extern	char	*sid_ab	__PR((char *, struct sid *));
-extern	char	*sid_ba	__PR((struct sid *, char *));
-extern	void	sidext_ab __PR((struct packet *, struct deltab *, char *));
-extern	void	sidext_v4compat_ab __PR((struct packet *, struct deltab *));
-extern	void	sidext_ba __PR((struct packet *, struct deltab *));
-extern	char	*omit_sid __PR((char *));
-extern	int	date_ab	__PR((char *, time_t *, int flags));
-extern	int	date_abz __PR((char *, dtime_t *, int flags));
-extern	char	*date_ba __PR((time_t *, char *, int flags));
-extern	char	*date_bal __PR((time_t *, char *, int flags));
-extern	char	*date_bazl __PR((dtime_t *, char *, int flags));
-extern	char	del_ab	__PR((char *, struct deltab *, struct packet *));
-extern	char	*del_ba	__PR((struct deltab *, char *, int flags));
-extern	void	stats_ab __PR((struct packet *, struct stats *));
-extern	void	pf_ab	__PR((char *, struct pfile *, int));
-extern	int	getser	__PR((struct packet *));
-extern	int	sidtoser __PR((struct sid *, struct packet *));
-extern	int	eqsid	__PR((struct sid *, struct sid *));
-extern	void	chksid	__PR((char *, struct sid *));
-extern	void	newsid	__PR((struct packet *, int));
-extern	void	newstats __PR((struct packet *, char *, char *));
-extern	void	condset	__PR((struct apply *, int, int));
-extern	void	dolist	__PR((struct packet *, char *, int));
-extern	void	dohist	__PR((char *));
-extern	void	doie	__PR((struct packet *, char *, char *, char *));
-extern	void	doflags	__PR((struct packet *));
-extern	void	donamedflags	__PR((struct packet *));
-extern	void	dometa	__PR((struct packet *));
-extern	struct idel *dodelt __PR((struct packet *,
-				struct stats *, struct sid *, int));
-extern	void	do_file __PR((char *, void (*func)(char *), int,
-				int, Xparms *));
-extern	void	doget	__PR((char *afile, char *gname, int ser));
-extern	void	dogtime	__PR((struct packet *pkt, char *gfile,
-				struct timespec *mtime));
-extern	void	fmterr	__PR((struct packet *));
+extern	char	*auxf(char *, int);
+extern	void	sinit(struct packet *, char *, int);
+extern	void	sclose(struct packet *);
+extern	void	sfree(struct packet *);
+extern	char	*checkmagic(struct packet *, char *);
+extern	void	setup(struct packet *, int);
+extern	void	finduser(struct packet *);
+extern	void	permiss(struct packet *);
+extern	char	*sid_ab(char *, struct sid *);
+extern	char	*sid_ba(struct sid *, char *);
+extern	void	sidext_ab(struct packet *, struct deltab *, char *);
+extern	void	sidext_v4compat_ab(struct packet *, struct deltab *);
+extern	void	sidext_ba(struct packet *, struct deltab *);
+extern	char	*omit_sid(char *);
+extern	int	date_ab(char *, time_t *, int flags);
+extern	int	date_abz(char *, dtime_t *, int flags);
+extern	char	*date_ba(time_t *, char *, int flags);
+extern	char	*date_bal(time_t *, char *, int flags);
+extern	char	*date_bazl(dtime_t *, char *, int flags);
+extern	char	del_ab(char *, struct deltab *, struct packet *);
+extern	char	*del_ba(struct deltab *, char *, int flags);
+extern	void	stats_ab(struct packet *, struct stats *);
+extern	void	pf_ab(char *, struct pfile *, int);
+extern	int	getser(struct packet *);
+extern	int	sidtoser(struct sid *, struct packet *);
+extern	int	eqsid(struct sid *, struct sid *);
+extern	void	chksid(char *, struct sid *);
+extern	void	newsid(struct packet *, int);
+extern	void	newstats(struct packet *, char *, char *);
+extern	void	condset(struct apply *, int, int);
+extern	void	dolist(struct packet *, char *, int);
+extern	void	dohist(char *);
+extern	void	doie(struct packet *, char *, char *, char *);
+extern	void	doflags(struct packet *);
+extern	void	donamedflags(struct packet *);
+extern	void	dometa(struct packet *);
+extern	struct idel *dodelt(struct packet *,
+			struct stats *, struct sid *, int);
+extern	void	do_file(char *, void (*func)(char *), int,
+			int, Xparms *);
+extern	void	doget(char *afile, char *gname, int ser);
+extern	void	dogtime(struct packet *pkt, char *gfile,
+			struct timespec *mtime);
+extern	void	fmterr(struct packet *);
 /*
  * Deal with unfriendly and non POSIX compliant glibc that defines getline()
  */
 #undef	getline
 #define	getline	comgetline
-extern	char	*getline __PR((struct packet *));
-extern	void	grewind	__PR((struct packet *));
-extern	void	putline	__PR((struct packet *, char *));
-extern	void	putlline	__PR((struct packet *, char *, ssize_t));
-extern	void	putchr	__PR((struct packet *, int c));
-extern	void	putctl	__PR((struct packet *));
-extern	void	putctlnnl __PR((struct packet *));
-extern	void	putmagic __PR((struct packet *, char *));
-extern	void	putmeta	__PR((struct packet *, unsigned flags));
-extern	char	*logname	__PR((void));
-extern	char	*sccs_user	__PR((char *));
-extern	int	mystrptime __PR((char *, struct tm *, int));
-extern	char	*savecmt	__PR((char *));
-extern	void	mrfixup	__PR((void));
-extern	void	xrm	__PR((struct packet *));
-extern	void	flushto	__PR((struct packet *, int, int));
-extern	void	flushline __PR((struct packet *, struct stats *));
-extern	int 	chkid	__PR((char *, char *, char *[]));
-extern	int	valmrs	__PR((struct packet *, char *));
-extern	void	encode	__PR((FILE *, FILE *));
-extern	void	decode	__PR((char *, FILE *));
-extern	int	readmod	__PR((struct packet *));
-extern	int	parse_date __PR((char *, time_t *, int flags));
-extern	int	parse_datez __PR((char *, dtime_t *, int flags));
-extern	int	cmpdate	__PR((struct tm *, struct tm *));
-extern	void	addq	__PR((struct packet *, int, int, int, int));
-extern	void	remq	__PR((struct packet *, int));
-extern	void	setkeep	__PR((struct packet *));
-extern	void	get_Del_Date_time __PR((char *, struct deltab *,
-					struct packet *, struct tm *));
-extern	char	*stalloc	__PR((unsigned int));
-extern	int	mosize	__PR((int y, int t));
-extern	int	gN	__PR((char *str, char **next, int num,
-					int *digits, int *chars));
-extern	int	gNp	__PR((char *str, char **next, int num,
-					int *digits, int *chars));
-extern	int	gns	__PR((char *str, char **next));
-extern	int	gtz	__PR((char *str, char **next));
-extern	void	xtzset	__PR((void));
-extern	void	dtime	__PR((dtime_t *));
-extern	void	time2dt	__PR((dtime_t *, time_t, int));
-extern	time_t	gmtoff	__PR((time_t));
-extern	int		ssum __PR((char *, int));
-extern	unsigned int	usum __PR((char *, int));
-extern  void	set_init_path __PR((struct packet *, char *file, char *dir));
-extern	void	sccs_setinsbase __PR((char *));
-extern	int	sccsfatalhelp __PR((char *));
-extern	int	sccshelp __PR((FILE *, char *));
-extern	size_t	lhash_size	__PR((size_t size));
-extern	void	lhash_destroy	__PR((void));
-extern	char	*lhash_add	__PR((char *str));
-extern	char	*lhash_lookup	__PR((char *str));
-extern	void	sccs_xpg4 __PR((int val));
-extern	void	whatsetup __PR((char *w));
-extern	void	idsetup __PR((struct packet *pkt, char *gname));
-extern	char *	idsubst __PR((struct packet *pkt, char *line));
-extern	char *	getmodname __PR((void));
-extern	char *	urand_ab __PR((char *aurand, urand_t *urandp));
-extern	char *	urand_ba __PR((urand_t *urandp,
-					char *aurand, size_t aurandsize));
-extern	int	urand_valid __PR((urand_t *urandp));
-extern	void	change_ba __PR((struct packet *pkt,
-					char *cbuf, size_t cbuflen));
-extern	char *	change_ab __PR((char *cbuf, struct packet *pkt));
-extern	void	initN	__PR((Nparms *N));
-extern	void	freeN	__PR((Nparms *N));
-extern	void	parseN	__PR((Nparms *N));
-extern	char *	bulkprepare __PR((Nparms *N, char *afile));
-extern	int	bulkchdir __PR((Nparms *N));
-extern	int	bulkclosedir __PR((Nparms *N));
-extern	char *	bulkerror __PR((Nparms *N));
-extern	int	parseX	__PR((Xparms *X));
-extern	int	lockchset	__PR((pid_t ppid, pid_t pid, char *uuname));
-extern	int	unlockchset	__PR((pid_t pid, char *uuname));
-extern	int	islockchset	__PR((char *fname));
-extern	int	refreshchsetlock __PR((void));
-extern	void	timersetlockfile __PR((char *name));
-extern	void	timerchsetlock	__PR((void));
+extern	char	*getline(struct packet *);
+extern	void	grewind(struct packet *);
+extern	void	putline(struct packet *, char *);
+extern	void	putlline(struct packet *, char *, ssize_t);
+extern	void	putchr(struct packet *, int c);
+extern	void	putctl(struct packet *);
+extern	void	putctlnnl(struct packet *);
+extern	void	putmagic(struct packet *, char *);
+extern	void	putmeta(struct packet *, unsigned flags);
+extern	char	*logname(void);
+extern	char	*sccs_user(char *);
+extern	int	mystrptime(char *, struct tm *, int);
+extern	char	*savecmt(char *);
+extern	void	mrfixup(void);
+extern	void	xrm(struct packet *);
+extern	void	flushto(struct packet *, int, int);
+extern	void	flushline(struct packet *, struct stats *);
+extern	int 	chkid(char *, char *, char *[]);
+extern	int	valmrs(struct packet *, char *);
+extern	void	encode(FILE *, FILE *);
+extern	void	decode(char *, FILE *);
+extern	int	readmod(struct packet *);
+extern	int	parse_date(char *, time_t *, int flags);
+extern	int	parse_datez(char *, dtime_t *, int flags);
+extern	int	cmpdate(struct tm *, struct tm *);
+extern	void	addq(struct packet *, int, int, int, int);
+extern	void	remq(struct packet *, int);
+extern	void	setkeep(struct packet *);
+extern	void	get_Del_Date_time(char *, struct deltab *,
+				struct packet *, struct tm *);
+extern	char	*stalloc(unsigned int);
+extern	int	mosize(int y, int t);
+extern	int	gN(char *str, char **next, int num,
+				int *digits, int *chars);
+extern	int	gNp(char *str, char **next, int num,
+				int *digits, int *chars);
+extern	int	gns(char *str, char **next);
+extern	int	gtz(char *str, char **next);
+extern	void	xtzset(void);
+extern	void	dtime(dtime_t *);
+extern	void	time2dt(dtime_t *, time_t, int);
+extern	time_t	gmtoff(time_t);
+extern	int		ssum(char *, int);
+extern	unsigned int	usum(char *, int);
+extern  void	set_init_path(struct packet *, char *file, char *dir);
+extern	void	sccs_setinsbase(char *);
+extern	int	sccsfatalhelp(char *);
+extern	int	sccshelp(FILE *, char *);
+extern	size_t	lhash_size(size_t size);
+extern	void	lhash_destroy(void);
+extern	char	*lhash_add(char *str);
+extern	char	*lhash_lookup(char *str);
+extern	void	sccs_xpg4(int val);
+extern	void	whatsetup(char *w);
+extern	void	idsetup(struct packet *pkt, char *gname);
+extern	char *	idsubst(struct packet *pkt, char *line);
+extern	char *	getmodname(void);
+extern	char *	urand_ab(char *aurand, urand_t *urandp);
+extern	char *	urand_ba(urand_t *urandp, char *aurand, size_t aurandsize);
+extern	int	urand_valid(urand_t *urandp);
+extern	void	change_ba(struct packet *pkt, char *cbuf, size_t cbuflen);
+extern	char *	change_ab(char *cbuf, struct packet *pkt);
+extern	void	initN(Nparms *N);
+extern	void	freeN(Nparms *N);
+extern	void	parseN(Nparms *N);
+extern	char *	bulkprepare(Nparms *N, char *afile);
+extern	int	bulkchdir(Nparms *N);
+extern	int	bulkclosedir(Nparms *N);
+extern	char *	bulkerror(Nparms *N);
+extern	int	parseX(Xparms *X);
+extern	int	lockchset(pid_t ppid, pid_t pid, char *uuname);
+extern	int	unlockchset(pid_t pid, char *uuname);
+extern	int	islockchset(char *fname);
+extern	int	refreshchsetlock(void);
+extern	void	timersetlockfile(char *name);
+extern	void	timerchsetlock(void);
 	
-extern	int	opendirfd	__PR((const char *name));
-extern	int	closedirfd	__PR((int fd));
-extern	int	opencwd		__PR((void));
-extern	int	openphome	__PR((void));
-extern	BOOL	has_dotdot	__PR((const char *name));
-extern	BOOL	in_tree		__PR((const char *name));
-extern	void	make_relative	__PR((char *name));
-extern	off_t	stell	__PR((struct packet *));
-extern	int	sseek	__PR((struct packet *, off_t, int));
-extern	int	srewind	__PR((struct packet *));
+extern	int	opendirfd(const char *name);
+extern	int	closedirfd(int fd);
+extern	int	opencwd(void);
+extern	int	openphome(void);
+extern	BOOL	has_dotdot(const char *name);
+extern	BOOL	in_tree(const char *name);
+extern	void	make_relative(char *name);
+extern	off_t	stell(struct packet *);
+extern	int	sseek(struct packet *, off_t, int);
+extern	int	srewind(struct packet *);
 
 /*
  * Declares for external variables in lib/mpwlib
@@ -878,63 +874,63 @@ extern	char	SccsError[MAXERRORLEN];
  * Declares for external functions in lib/mpwlib
  */
 
-extern	int	any	__PR((int, char *));
+extern	int	any(int, char *);
 #ifdef	HAVE_STRCHR
 #define	any(c, s)	strchr(s, c)
 #endif
-extern	char	*fixpath __PR((char *));
-extern	char	*sname	__PR((char *));
-extern	char	*cat	__PR((char *dest, ...));
-extern	char	*dname	__PR((char *));
-extern	char	*satoi	__PR((char *, int *));
-extern	int	patoi	__PR((char *));
-extern	char	*repl	__PR((char *, char, char));
-extern	char	*strend	__PR((char *));
-extern	char	*trnslat __PR((char *, char *, char *, char *));
-extern	char	*zero	__PR((char *, int));
-extern	void	*fmalloc __PR((unsigned));
-extern	void	ffree	__PR((void *));
-extern	void	ffreeall __PR((void));
-extern	void	*xmalloc __PR((size_t));
-extern	int	efatal	__PR((char *));
-extern	int	fatal	__PR((char *));
-extern	int	lockit	__PR((char *, int, pid_t, char *));
-extern	int	lockrefresh __PR((char *));
-extern	int	unlockit __PR((char *, pid_t, char *));
-extern	int	ismylock __PR((char *, pid_t, char *));
-extern	int	mylock	__PR((char *, pid_t, char *));
-extern	void	lockfatal __PR((char *, pid_t, char *));
-extern	int	sccs_index __PR((char *, char *));
-extern	int	imatch	__PR((char *, char *));
-extern	int	xmsg	__PR((const char *, const char *));
-extern	FILE	*fdfopen	__PR((int, int));
-extern	int	xcreat	__PR((char *, mode_t));
-extern	int	xmkdir	__PR((char *, mode_t));
-extern	int	xmkdirs	__PR((char *, mode_t));
-extern	int	xopen	__PR((char [], int));
-extern	int	xlink	__PR((const char *, const char *));
-extern	int	xunlink	__PR((const char *));
-extern	int	xpipe	__PR((int *));
-extern	void	setsig	__PR((void));
-extern	int	check_permission_SccsDir __PR((char *));
-extern  char	*get_Sccs_Comments __PR((void));
-extern	int	userexit __PR((int code));
-extern	void	*zrealloc __PR((void *ptr, size_t amt));
-extern	int	urandom	__PR((urand_t *urp));
-extern	void	tv2urand __PR((struct timeval *tvp, urand_t *urp));
-extern	void	urand2tv __PR((urand_t *urp, struct timeval *tvp));
-extern	int	checkhome __PR((char *path));
-extern	int	sethome	__PR((char *path));
-extern	void	unsethome __PR((void));
-extern	int	xsethome __PR((char *path));
-extern	void	setnewmode __PR((void));
-extern	void	unsetnewmode __PR((void));
+extern	char	*fixpath(char *);
+extern	char	*sname(char *);
+extern	char	*cat(char *dest, ...);
+extern	char	*dname(char *);
+extern	char	*satoi(char *, int *);
+extern	int	patoi(char *);
+extern	char	*repl(char *, char, char);
+extern	char	*strend(char *);
+extern	char	*trnslat(char *, char *, char *, char *);
+extern	char	*zero(char *, int);
+extern	void	*fmalloc(unsigned);
+extern	void	ffree(void *);
+extern	void	ffreeall(void);
+extern	void	*xmalloc(size_t);
+extern	int	efatal(char *);
+extern	int	fatal(char *);
+extern	int	lockit(char *, int, pid_t, char *);
+extern	int	lockrefresh(char *);
+extern	int	unlockit(char *, pid_t, char *);
+extern	int	ismylock(char *, pid_t, char *);
+extern	int	mylock(char *, pid_t, char *);
+extern	void	lockfatal(char *, pid_t, char *);
+extern	int	sccs_index(char *, char *);
+extern	int	imatch(char *, char *);
+extern	int	xmsg(const char *, const char *);
+extern	FILE	*fdfopen(int, int);
+extern	int	xcreat(char *, mode_t);
+extern	int	xmkdir(char *, mode_t);
+extern	int	xmkdirs(char *, mode_t);
+extern	int	xopen(char [], int);
+extern	int	xlink(const char *, const char *);
+extern	int	xunlink(const char *);
+extern	int	xpipe(int *);
+extern	void	setsig(void);
+extern	int	check_permission_SccsDir(char *);
+extern  char	*get_Sccs_Comments(void);
+extern	int	userexit(int code);
+extern	void	*zrealloc(void *ptr, size_t amt);
+extern	int	urandom(urand_t *urp);
+extern	void	tv2urand(struct timeval *tvp, urand_t *urp);
+extern	void	urand2tv(urand_t *urp, struct timeval *tvp);
+extern	int	checkhome(char *path);
+extern	int	sethome(char *path);
+extern	void	unsethome(void);
+extern	int	xsethome(char *path);
+extern	void	setnewmode(void);
+extern	void	unsetnewmode(void);
 extern	pid_t	xpopen(FILE **pfpin, FILE **pfpout, FILE **pfperr,
 				const char *cmd, char *const argv[]);
 extern	int	xpclose(FILE *fpin, FILE *fpout, FILE *fperr, pid_t child);
 
 #ifdef	DBG_MALLOC
-extern	void	*dbg_fmalloc __PR((unsigned, char *, int));
+extern	void	*dbg_fmalloc(unsigned, char *, int);
 
 #define	fmalloc(s)	dbg_fmalloc(s, __FILE__, __LINE__)
 #endif
@@ -947,25 +943,25 @@ extern	void	*dbg_fmalloc __PR((unsigned, char *, int));
 /*
  * Setup a callback for fatal() from libmpw
  */
-extern	void	set_clean_up	__PR((void (*f)(void)));
+extern	void	set_clean_up(void (*f)(void));
 
 
 /*
  * Declares for external functions in lib/sccs
  */
-extern	int	addcmd		__PR((int nfiles, int argc, char **argv));
-extern	int	commitcmd	__PR((int nfiles, int argc, char **argv));
-extern	int	initcmd		__PR((int nfiles, int argc, char **argv));
-extern	int	sccs_debug	__PR((void));
-extern	char	**sccs_getanames	__PR((void));
-extern	int	sccs_getanum	__PR((void));
-extern	int	sccs_setdebug	__PR((int val));
-extern	void	sccs_sethdebug	__PR((void));
-extern	int	removecmd	__PR((int nfiles, int argc, char **argv));
-extern	int	renamecmd	__PR((int nfiles, int argc, char **argv));
-extern	int	rootcmd		__PR((int nfiles, int argc, char **argv));
-extern	int	statuscmd	__PR((int nfiles, int argc, char **argv));
-extern	int	usrerr		__PR((const char *f, ...));
+extern	int	addcmd(int nfiles, int argc, char **argv);
+extern	int	commitcmd(int nfiles, int argc, char **argv);
+extern	int	initcmd(int nfiles, int argc, char **argv);
+extern	int	sccs_debug(void);
+extern	char	**sccs_getanames(void);
+extern	int	sccs_getanum(void);
+extern	int	sccs_setdebug(int val);
+extern	void	sccs_sethdebug(void);
+extern	int	removecmd(int nfiles, int argc, char **argv);
+extern	int	renamecmd(int nfiles, int argc, char **argv);
+extern	int	rootcmd(int nfiles, int argc, char **argv);
+extern	int	statuscmd(int nfiles, int argc, char **argv);
+extern	int	usrerr(const char *f, ...);
 
 
 # define RESPSIZE	1024
@@ -997,9 +993,9 @@ extern	int	usrerr		__PR((const char *f, ...));
  */
 #define	setvbuf(f, buf, type, sz)	setvbuf(f, malloc(sz), type, sz)
 
-static inline int xfclose __PR((FILE *f));
-static inline int xfclose(f)
-	FILE	*f;
+static inline int xfclose(FILE *f);
+static inline int
+xfclose(FILE *f)
 {	int	ret;
 	int	flags = f->_flags;
 	char	*buf = f->_IO_buf_base;

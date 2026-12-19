@@ -46,8 +46,7 @@
 # include       <locale.h>
 
 void
-fmterr(pkt)
-register struct packet *pkt;
+fmterr(register struct packet *pkt)
 {
 	extern char SccsError[];
 

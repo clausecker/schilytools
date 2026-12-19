@@ -47,17 +47,14 @@
 
 # define ONEYEAR 31536000L
 
-static char	getadel	__PR((struct packet *,struct deltab *));
-static void	doixg	__PR((char *,struct ixg **));
+static char	getadel(struct packet *,struct deltab *);
+static void	doixg(char *,struct ixg **);
 
 dtime_t	Timenow;
 
 struct idel *
-dodelt(pkt,statp,sidp,type)
-register struct packet *pkt;
-struct stats *statp;
-struct sid *sidp;
-char type;
+dodelt(register struct packet *pkt, struct stats *statp, struct sid *sidp,
+		int type)
 {
 	char *c = NULL;
 	struct deltab dt;
@@ -229,9 +226,7 @@ char type;
 }
 
 static char
-getadel(pkt,dt)
-register struct packet *pkt;
-register struct deltab *dt;
+getadel(register struct packet *pkt, register struct deltab *dt)
 {
 	if (getline(pkt) == NULL)
 		fmterr(pkt);
@@ -239,9 +234,7 @@ register struct deltab *dt;
 }
 
 static void
-doixg(p,ixgp)
-char *p;
-struct ixg **ixgp;
+doixg(char *p, struct ixg **ixgp)
 {
 	int *v, *ip;
 	int type, cnt, i;

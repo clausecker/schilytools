@@ -62,9 +62,7 @@
 static const int signed_chksum = 1;
 
 void
-putchr(pkt, c)
-register struct packet *pkt;
-	int		c;
+putchr(register struct packet *pkt, int c)
 {
 	if (pkt->p_xiop) {
 		if (fprintf(pkt->p_xiop, "%c", c) == EOF)
@@ -75,33 +73,26 @@ register struct packet *pkt;
 }
 
 void
-putctl(pkt)
-register struct packet *pkt;
+putctl(register struct packet *pkt)
 {
 	putchr(pkt, CTLCHAR);
 }
 
 void
-putctlnnl(pkt)
-register struct packet *pkt;
+putctlnnl(register struct packet *pkt)
 {
 	putchr(pkt, CTLCHAR);
 	putchr(pkt, NONL);
 }
 
 void
-putline(pkt, newline)
-	register struct packet	*pkt;
-	char			*newline;
+putline(register struct packet *pkt, char *newline)
 {
 	putlline(pkt, newline, -1);
 }
 
 void
-putlline(pkt, newline, llen)
-	register struct packet	*pkt;
-	char			*newline;
-	ssize_t			llen;
+putlline(register struct packet *pkt, char *newline, ssize_t llen)
 {
 #ifndef	USE_SETVBUF
 	static char obf[BUFSIZ];
@@ -211,9 +202,7 @@ putlline(pkt, newline, llen)
 }
 
 void
-flushline(pkt, stats)
-register struct packet *pkt;
-register struct stats *stats;
+flushline(register struct packet *pkt, register struct stats *stats)
 {
 	register signed char *p;
 	register unsigned char *u_p;
@@ -284,9 +273,7 @@ register struct stats *stats;
  * Magic at the beginning of SCCS file.
  */
 void
-putmagic(pkt, hash)
-register struct packet	*pkt;
-		char	*hash;
+putmagic(register struct packet *pkt, char *hash)
 {
 	char	line[128];
 
@@ -304,8 +291,7 @@ register struct packet	*pkt;
 }
 
 void
-xrm(pkt)
-	register struct packet	*pkt;
+xrm(register struct packet *pkt)
 {
 	if (pkt->p_xiop)
 		(void) fclose(pkt->p_xiop);

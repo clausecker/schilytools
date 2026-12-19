@@ -45,10 +45,7 @@
 #include	<defines.h>
 
 void
-flushto(pkt, ch, put)
-	register struct packet	*pkt;
-	register char		ch;
-	int			put;
+flushto(register struct packet *pkt, register int ch, int put)
 {
 	register char *p;
 

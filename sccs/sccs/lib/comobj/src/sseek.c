@@ -24,10 +24,7 @@
 
 
 int
-sseek(pkt, off, whence)
-	register struct packet	*pkt;
-		off_t		off;
-		int		whence;
+sseek(register struct packet *pkt, off_t off, int whence)
 {
 #ifndef	HAVE_MMAP
 	return (fseek(pkt->p_iop, off, whence));
@@ -71,8 +68,7 @@ sseek(pkt, off, whence)
 }
 
 int
-srewind(pkt)
-	register struct packet	*pkt;
+srewind(register struct packet *pkt)
 {
 	return (sseek(pkt, (off_t)0, SEEK_SET));
 }

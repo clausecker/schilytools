@@ -44,12 +44,10 @@
 #endif
 # include	<defines.h>
 
-static void	ixgsetup	__PR((struct apply *ap, struct ixg *ixgp));
+static void	ixgsetup(struct apply *ap, struct ixg *ixgp);
 
 void
-setup(pkt,serial)
-register struct packet *pkt;
-int serial;
+setup(register struct packet *pkt, int serial)
 {
 	register int n;
 	register struct apply *rap;
@@ -81,9 +79,7 @@ int serial;
 
 
 static void
-ixgsetup(ap,ixgp)
-struct apply *ap;
-struct ixg *ixgp;
+ixgsetup(struct apply *ap, struct ixg *ixgp)
 {
 	int n;
 	int code = 0, reason = 0;
@@ -118,9 +114,7 @@ struct ixg *ixgp;
 
 
 void
-condset(ap,code,reason)
-register struct apply *ap;
-int code, reason;
+condset(register struct apply *ap, int code, int reason)
 {
 	if (code == SX_EMPTY)
 		ap->a_reason |= reason;

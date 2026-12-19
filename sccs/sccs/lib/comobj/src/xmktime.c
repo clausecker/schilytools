@@ -50,8 +50,7 @@
  */
 
 time_t
-xmktime(tm)
-	struct tm *tm;
+xmktime(struct tm *tm)
 {
 	time_t	t;
 	int	oerr = errno;

@@ -45,8 +45,8 @@
 #include	<defines.h>
 #include	<i18n.h>
 
-char 	*getline	__PR((struct packet *pkt));
-void	grewind		__PR((struct packet *pkt));
+char 	*getline(struct packet *pkt);
+void	grewind(struct packet *pkt);
 
 /*
  *	Routine to read a line into the packet.  The main reason for
@@ -55,8 +55,7 @@ void	grewind		__PR((struct packet *pkt));
  */
 
 char *
-getline(pkt)
-register struct packet *pkt;
+getline(register struct packet *pkt)
 {
 	int	eof = 0;
 #ifndef	NO_GETDELIM
@@ -222,8 +221,7 @@ register struct packet *pkt;
 }
 
 void
-grewind(pkt)
-	register struct packet *pkt;
+grewind(register struct packet *pkt)
 {
 	srewind(pkt);
 	pkt->p_onhash = pkt->p_nhash;	/* Remember value, delta(1) needs it */

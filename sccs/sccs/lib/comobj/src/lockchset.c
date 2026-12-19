@@ -26,13 +26,10 @@
 #include	<defines.h>
 #include	<schily/signal.h>
 
-LOCAL	RETSIGTYPE	siglock	__PR((int));
+LOCAL	RETSIGTYPE	siglock(int);
 
 int
-lockchset(ppid, pid, uuname)
-	pid_t	ppid;			/* The pid of the parent process.    */
-	pid_t	pid;			/* The pid of the holding process.   */
-	char	*uuname;		/* The hostname for this machine.    */
+lockchset(pid_t ppid, pid_t pid, char *uuname)
 {
 	char	*cs;
 	int	r = 0;
@@ -81,9 +78,7 @@ lockchset(ppid, pid, uuname)
 }
 
 int
-unlockchset(pid, uuname)
-	pid_t	pid;			/* The pid of the holding process.   */
-	char	*uuname;		/* The hostname for this machine.    */
+unlockchset(pid_t pid, char *uuname)
 {
 	if (changesetfile == NULL)
 		return (0);
@@ -105,8 +100,7 @@ unlockchset(pid, uuname)
  *	1	"fname" points to the active changeset lock file.
  */
 int
-islockchset(fname)
-	char	*fname;			/* The filename to check against    */
+islockchset(char *fname)
 {
 	char		*p;
 	struct stat	sbchset;
@@ -140,7 +134,7 @@ islockchset(fname)
 }
 
 int
-refreshchsetlock()
+refreshchsetlock(void)
 {
 	if (changesetfile == NULL)
 		return (0);
@@ -154,8 +148,7 @@ LOCAL	char	*lockfile;		/* Name of current file lock */
 	defined(HAVE_SIGSETMASK)
 
 LOCAL RETSIGTYPE
-siglock(signo)
-	int	signo;
+siglock(int signo)
 {
 	if (changesetfile)
 		refreshchsetlock();	/* Refresh Changeset lock */
@@ -168,8 +161,7 @@ siglock(signo)
 #endif
 
 void
-timersetlockfile(name)
-	char	*name;
+timersetlockfile(char *name)
 {
 	lockfile = name;
 }
@@ -183,7 +175,7 @@ timersetlockfile(name)
  * interrupt system calls. So we need either POSIX or BSD signals.
  */
 void
-timerchsetlock()
+timerchsetlock(void)
 {
 #if	defined(HAVE_ALARM)
 #if	defined(HAVE_SIGPROCMASK) && defined(SA_RESTART)

@@ -49,8 +49,7 @@
 #include <defines.h>
 
 int
-imatch(prefix,string)
-register char *prefix, *string;
+imatch(register char *prefix, register char *string)
 {
 	while (*prefix++ == *string++)
 		if (*prefix == 0)

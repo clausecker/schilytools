@@ -43,9 +43,9 @@
 
 #include <defines.h>
 
-	char *fixpath	__PR((char *p));
-static	void push	__PR((char **chrptr, char **stktop));
-static	char pop	__PR((char **stktop));
+	char *fixpath(char *p);
+static	void push(char **chrptr, char **stktop);
+static	char pop(char **stktop);
 
 /*
  * fixpath() (formerly abspath() from AT&T) is buggy: it
@@ -55,8 +55,8 @@ static	char pop	__PR((char **stktop));
  *
  * better use resolvepath().
  */
-char *fixpath(p)
-char *p;
+char *
+fixpath(char *p)
 {
 int state;
 int slashes;
@@ -109,11 +109,7 @@ char c;
 }
 
 static void
-push(chrptr,stktop)
-
-char **chrptr;
-char **stktop;
-
+push(char **chrptr, char **stktop)
 {
 	**stktop = **chrptr;
 	(*stktop)++;
@@ -121,10 +117,7 @@ char **stktop;
 }
 
 static char
-pop(stktop)
-
-char **stktop;
-
+pop(char **stktop)
 {
 char chr;
 	(*stktop)--;

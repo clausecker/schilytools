@@ -23,10 +23,7 @@
 #include	<defines.h>
 
 void
-sidext_ab(pkt, dt, asx)
-	register struct packet	*pkt;
-		struct deltab	*dt;
-	register char		*asx;
+sidext_ab(register struct packet *pkt, struct deltab *dt, register char *asx)
 {
 	int	n;
 
@@ -48,9 +45,7 @@ sidext_ab(pkt, dt, asx)
 }
 
 void
-sidext_v4compat_ab(pkt, dt)
-	register struct packet	*pkt;
-		struct deltab	*dt;
+sidext_v4compat_ab(register struct packet *pkt, struct deltab *dt)
 {
 	if (pkt->p_line[3] == BDELTAB) {
 		if (pkt->p_idel->i_pred == dt->d_serial)

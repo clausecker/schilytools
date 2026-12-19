@@ -22,12 +22,10 @@
 #endif
 # include	<defines.h>
 
-static	void	change_syntax __PR((void));
+static	void	change_syntax(void);
 
 EXPORT char *
-change_ab(cbuf, pkt)
-		char	*cbuf;
-	register struct packet	*pkt;
+change_ab(char *cbuf, register struct packet *pkt)
 {
 	int		i;
 	register char	*p;
@@ -59,7 +57,7 @@ change_ab(cbuf, pkt)
 }
 
 static void
-change_syntax()
+change_syntax(void)
 {
 	fatal(gettext("bad syntax in changeset line (co34)"));
 }

@@ -48,11 +48,10 @@
 
 #define	BLANK(l)	while (!(*l == '\0' || *l == ' ' || *l == '\t')) l++;
 
-static void ck_lock __PR((char *p, struct packet *pkt));
+static void ck_lock(char *p, struct packet *pkt);
 
 void
-finduser(pkt)
-register struct packet *pkt;
+finduser(register struct packet *pkt)
 {
 	register char *p;
 	char	*user;
@@ -87,8 +86,7 @@ register struct packet *pkt;
 }
 
 void
-doflags(pkt)
-struct packet *pkt;
+doflags(struct packet *pkt)
 {
 	register char *p;
 	register int k;
@@ -161,8 +159,7 @@ struct packet *pkt;
 }
 
 void
-permiss(pkt)
-register struct packet *pkt;
+permiss(register struct packet *pkt)
 {
 	register char *p;
 	register int n;
@@ -207,9 +204,7 @@ register struct packet *pkt;
 static char l_str[131];
 
 static void
-ck_lock(p, pkt)
-register char *p;
-register struct packet *pkt;
+ck_lock(register char *p, register struct packet *pkt)
 {
 	int l_rel;
 	int locked;

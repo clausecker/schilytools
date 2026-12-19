@@ -54,10 +54,7 @@ char *Datep;
 static int dmsize[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
 int
-date_ab(adt, bdt, flags)
-char	*adt;
-time_t	*bdt;
-int	flags;
+date_ab(char *adt, time_t *bdt, int flags)
 {
 	dtime_t	dt;
 	int	ret = date_abz(adt, &dt, flags);
@@ -76,10 +73,7 @@ int	flags;
  *	Function returns -1 if bad time is given.
  */
 int
-date_abz(adt, bdt, flags)
-char	*adt;			/* Begin of date time string	*/
-dtime_t	*bdt;			/* Returned time information	*/
-int	flags;			/* Flags from packet		*/
+date_abz(char *adt, dtime_t *bdt, int flags)
 {
 	int	y, dn, cn, warn = 0;
 	int	ns = 0;
@@ -186,10 +180,7 @@ int	flags;			/* Flags from packet		*/
 }
 
 int
-parse_date(adt, bdt, flags)
-char	*adt;
-time_t	*bdt;
-int	flags;
+parse_date(char *adt, time_t *bdt, int flags)
 {
 	dtime_t	dt;
 	int	ret = parse_datez(adt, &dt, flags);
@@ -212,10 +203,7 @@ int	flags;
  *	Function returns -1 if bad time is given (i.e., "730229").
  */
 int
-parse_datez(adt, bdt, flags)
-char	*adt;			/* Begin of date time string	*/
-dtime_t	*bdt;			/* Returned time information	*/
-int	flags;
+parse_datez(char *adt, dtime_t *bdt, int flags)
 {
 	int	y;
 	int	ns = 0;
@@ -316,8 +304,7 @@ int	flags;
 }
 
 int
-mosize(y, t)
-int y, t;
+mosize(int y, int t)
 {
 
 	if (t == 2 && dysize(y) == 366)
@@ -331,12 +318,7 @@ int y, t;
  * expects the pointers "next", "digits" and "chars".
  */
 int
-gNp(str, next, num, digits, chars)
-	char	*str;
-	char	**next;
-	int	num;
-	int	*digits;
-	int	*chars;
+gNp(char *str, char **next, int num, int *digits, int *chars)
 {
 	register int c = 0;
 	register int n = 0;
@@ -362,12 +344,7 @@ gNp(str, next, num, digits, chars)
 }
 
 int
-gN(str, next, num, digits, chars)
-	char	*str;
-	char	**next;
-	int	num;
-	int	*digits;
-	int	*chars;
+gN(char *str, char **next, int num, int *digits, int *chars)
 {
 	register int c = 0;
 	register int n = 0;
@@ -410,9 +387,7 @@ static int	nsmult[] =
  * Correct the value depending on how many digits have been read.
  */
 int
-gns(str, next)
-	char	*str;
-	char	**next;
+gns(char *str, char **next)
 {
 	register int c = 0;
 	register int num = 9;	/* max resolution is ns */
@@ -436,9 +411,7 @@ gns(str, next)
  * Leave unexpected characters for our caller.
  */
 int
-gtz(str, next)
-	char	*str;
-	char	**next;
+gtz(char *str, char **next)
 {
 	register int	c;
 	register int	tz;

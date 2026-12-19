@@ -51,9 +51,7 @@
  * N.B. - only looks at fields that SCCS sets
  */
 int
-cmpdate(d1, d2)
-	struct tm * d1;
-	struct tm * d2;
+cmpdate(struct tm *d1, struct tm *d2)
 {
 	if (d1->tm_year != d2->tm_year) {
 		return (d1->tm_year - d2->tm_year);

@@ -43,17 +43,14 @@
 # include	<defines.h>
 # include       <locale.h>
 
-static char *getasid __PR((register char *p, register struct sid *sp));
+static char *getasid(register char *p, register struct sid *sp);
 
 void
-dolist(pkt,list,ch)
-struct packet *pkt;
-register char *list;
-char ch;
+dolist(struct packet *pkt, register char *list, int ch)
 {
 	struct sid lowsid, highsid, sid;
 	int n;
-	void    (*f_enter) __PR((struct packet *_pkt, int _ch, int _n, struct sid *sidp));
+	void    (*f_enter)(struct packet *_pkt, int _ch, int _n, struct sid *sidp);
 
 	f_enter	= pkt->p_enter;
 
@@ -111,9 +108,7 @@ char ch;
 
 
 static char *
-getasid(p,sp)
-register char *p;
-register struct sid *sp;
+getasid(register char *p, register struct sid *sp)
 {
 	register char *old;
 

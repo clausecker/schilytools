@@ -45,10 +45,7 @@
 #include	<defines.h>
 
 char
-del_ab(p, dt, pkt)
-register char *p;
-register struct deltab *dt;
-struct packet *pkt;
+del_ab(register char *p, register struct deltab *dt, struct packet *pkt)
 {
 	int n;
 	int n2;
@@ -93,11 +90,8 @@ struct packet *pkt;
  *	We assume that p looks like "\001d D 1.10 97/08/07 12:52:00 vvg 10 9\n"
  */
 void
-get_Del_Date_time(p, dt, pkt, p_tm)
-	register char	*p;
-	struct deltab	*dt;
-	struct packet	*pkt;
-	struct tm	*p_tm;
+get_Del_Date_time(register char *p, struct deltab *dt, struct packet *pkt,
+		struct tm *p_tm)
 {
 	char	* cp;
 

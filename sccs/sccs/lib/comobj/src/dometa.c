@@ -26,8 +26,7 @@
 
 
 void
-dometa(pkt)
-	register struct packet	*pkt;
+dometa(register struct packet *pkt)
 {
 	register char *p;
 

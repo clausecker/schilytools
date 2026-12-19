@@ -43,10 +43,7 @@
 # include	<defines.h>
 
 void
-pf_ab(s,pp,all)
-char *s;
-register struct pfile *pp;
-int all;
+pf_ab(char *s, register struct pfile *pp, int all)
 {
 	register char *p;
 	register int i;

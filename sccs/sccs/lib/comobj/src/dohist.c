@@ -52,13 +52,12 @@ extern char *Mrs;
 extern int Domrs;
 
 static char	Mstr[RESPSIZE];
-static char *getresp	__PR((char *repstr, char *result));
-static char *getcomments __PR((void));
+static char *getresp(char *repstr, char *result);
+static char *getcomments(void);
 
 
 void
-dohist(file)
-char *file;
+dohist(char *file)
 {
 	char line[VBUF_SIZE];
 	int doprmt;
@@ -107,9 +106,7 @@ char *file;
 
 
 static char *
-getresp(repstr,result)
-char *repstr;
-char *result;
+getresp(char *repstr, char *result)
 {
 	char line[MAXLINE];	/* Line length for typed in MR numbers */
 	register int done, sz;
@@ -155,7 +152,7 @@ char *result;
 
 static
 char *
-getcomments()
+getcomments(void)
 {
   char *buffer;
   char *temp;
@@ -215,9 +212,7 @@ static char	*Qarg[NVARGS];
 char	**Varg = Qarg;
 
 int
-valmrs(pkt,pgm)
-struct packet *pkt;
-char *pgm;
+valmrs(struct packet *pkt, char *pgm)
 {
 	register int i;
 	int st;
@@ -257,7 +252,7 @@ char *pgm;
 # define	LENMR	60
 
 void
-mrfixup()
+mrfixup(void)
 {
 	register char **argv, *p, c;
 	char *ap;
@@ -295,8 +290,7 @@ mrfixup()
 # define STBUFSZ	500
 
 char *
-stalloc(n)
-register unsigned int n;
+stalloc(register unsigned int n)
 {
 	static char stbuf[STBUFSZ];
 	static int stind = 0;
@@ -311,8 +305,7 @@ register unsigned int n;
 
 
 char *
-savecmt(p)
-register char *p;
+savecmt(register char *p)
 {
 	register char	*p1, *p2;
 	int	ssize, nlcnt;
@@ -348,6 +341,7 @@ register char *p;
 }
 
 char *
-get_Sccs_Comments () {
+get_Sccs_Comments(void)
+{
 	return(getcomments());
 }

@@ -76,14 +76,10 @@
 
 #define	nodenamelength	SYS_NMLN
 
-static int onelock __PR((pid_t pid, char *uuname, char *lockfile));
+static int onelock(pid_t pid, char *uuname, char *lockfile);
 
 int
-lockit(lockfile, count, pid, uuname)
-	char	*lockfile;		/* The z.file path (e.g. SCCS/z.foo) */
-	int	count;			/* # of retries to get lock (e.g. 4) */
-	pid_t	pid;			/* The pid of the holding process.   */
-	char	*uuname;		/* The hostname for this machine.    */
+lockit(char *lockfile, int count, pid_t pid, char *uuname)
 {
 	int	fd;
 	int	dosleep = 0;
@@ -195,8 +191,7 @@ lockit(lockfile, count, pid, uuname)
 }
 
 int
-lockrefresh(lockfile)
-	char	*lockfile;		/* The z.file path (e.g. SCCS/z.foo) */
+lockrefresh(char *lockfile)
 {
 	/*
 	 * Do we need to check whether this is still our old lock?
@@ -205,10 +200,7 @@ lockrefresh(lockfile)
 }
 
 int
-unlockit(lockfile, pid, uuname)
-char	*lockfile;
-pid_t	pid;
-char	*uuname;
+unlockit(char *lockfile, pid_t pid, char *uuname)
 {
 	/*
 	 * Do nothing if just called from a clean up handler that does
@@ -228,10 +220,7 @@ char	*uuname;
  * pid/uuname into the file.
  */
 static int
-onelock(pid, uuname, lockfile)
-pid_t	pid;
-char	*uuname;
-char	*lockfile;
+onelock(pid_t pid, char *uuname, char *lockfile)
 {
 	int	fd;
 	char	lock[sizeof (pid_t) + nodenamelength];
@@ -312,10 +301,7 @@ char	*lockfile;
  *	1	Lock file is present and pid/uuname match with the file.
  */
 int
-ismylock(lockfile, pid, uuname)
-	char	*lockfile;
-	pid_t	pid;
-	char	*uuname;
+ismylock(char *lockfile, pid_t pid, char *uuname)
 {
 	int	fd;
 	int	n;
@@ -357,10 +343,7 @@ ismylock(lockfile, pid, uuname)
  *	TRUE	Lock file is present and pid/uuname match with the file.
  */
 int
-mylock(lockfile, pid, uuname)
-	char	*lockfile;
-	pid_t	pid;
-	char	*uuname;
+mylock(char *lockfile, pid_t pid, char *uuname)
 {
 	return (ismylock(lockfile, pid, uuname) > 0);
 }
@@ -369,10 +352,7 @@ mylock(lockfile, pid, uuname)
  * Generic lock file error routine.
  */
 void
-lockfatal(lockfile, pid, uuname)
-	char	*lockfile;
-	pid_t	pid;
-	char	*uuname;
+lockfatal(char *lockfile, pid_t pid, char *uuname)
 {
 	if (ismylock(lockfile, pid, uuname) > 0)
 		fatal(gettext("recursive dead lock attempt (cm23)"));

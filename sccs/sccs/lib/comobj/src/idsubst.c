@@ -55,26 +55,24 @@
 static int	is_xpg4;
 static char	*Whatstr = NULL;	/* To hold -w parameter		*/
 
-	void	sccs_xpg4 __PR((int val));
-	void	whatsetup __PR((char *w));
-	void	idsetup __PR((struct packet *pkt, char *gname));
-static void	makgdate __PR((char *old, char *new));
-static void	makgdatel __PR((char *old, char *new));
-	char *	idsubst __PR((struct packet *pkt, char *line));
-static char *	_trans __PR((char *tp, char *str, char *rest));
-static int	readcopy __PR((char *name, char *tp));
-	char *	getmodname __PR((void));
+	void	sccs_xpg4(int val);
+	void	whatsetup(char *w);
+	void	idsetup(struct packet *pkt, char *gname);
+static void	makgdate(char *old, char *new);
+static void	makgdatel(char *old, char *new);
+	char *	idsubst(struct packet *pkt, char *line);
+static char *	_trans(char *tp, char *str, char *rest);
+static int	readcopy(char *name, char *tp);
+	char *	getmodname(void);
 
 void
-sccs_xpg4(val)
-	int	val;
+sccs_xpg4(int val)
 {
 	is_xpg4 = val;
 }
 
 void
-whatsetup(w)
-	char	*w;
+whatsetup(char *w)
 {
 	Whatstr = w;
 }
@@ -101,9 +99,7 @@ static int	expand_IDs;		/* whether to expand ISs	*/
 static char	*list_expand_IDs;	/* 'y' flag for current file	*/
 
 void
-idsetup(pkt, gname)
-register struct packet	*pkt;
-	char		*gname;
+idsetup(register struct packet *pkt, char *gname)
 {
 	extern dtime_t Timenow;
 	register int n;
@@ -179,8 +175,7 @@ register struct packet	*pkt;
 
 #ifdef	HAVE_STRFTIME
 static void
-makgdate(old, new)
-register char *old, *new;
+makgdate(register char *old, register char *new)
 {
 	struct tm	tm;
 	sscanf(old, "%d/%d/%d", &(tm.tm_year), &(tm.tm_mon), &(tm.tm_mday));
@@ -189,8 +184,7 @@ register char *old, *new;
 }
 
 static void
-makgdatel(old, new)
-register char *old, *new;
+makgdatel(register char *old, register char *new)
 {
 	struct tm	tm;
 	sscanf(old, "%d/%d/%d", &(tm.tm_year), &(tm.tm_mon), &(tm.tm_mday));
@@ -204,8 +198,7 @@ register char *old, *new;
 #else	/* HAVE_STRFTIME not defined */
 
 static void
-makgdate(old, new)
-register char *old, *new;
+makgdate(register char *old, register char *new)
 {
 #define	NULL_PAD_DATE		/* Make it compatible to strftime()/man page */
 #ifndef	NULL_PAD_DATE
@@ -230,8 +223,7 @@ register char *old, *new;
 }
 
 static void
-makgdatel(old, new)
-register char *old, *new;
+makgdatel(register char *old, register char *new)
 {
 	char	*p;
 	int	off;
@@ -276,9 +268,7 @@ static size_t tline_size = 0;		/* Current size of growable buffer    */
 #define	trans(a, b)	_trans(a, b, lp)
 
 char *
-idsubst(pkt, line)
-register struct packet *pkt;
-char line[];
+idsubst(register struct packet *pkt, char line[])
 {
 	static char *hold = NULL;
 	static size_t hold_size = 0;
@@ -487,8 +477,7 @@ char line[];
 }
 
 static char *
-_trans(tp, str, rest)
-register char *tp, *str, *rest;
+_trans(register char *tp, register char *str, register char *rest)
 {
 	register size_t filled_size	= tp - tline;
 	register size_t new_size	= filled_size + strlen(str) + 1;
@@ -510,9 +499,7 @@ register char *tp, *str, *rest;
 #define	strerror(p)		errmsgstr(p)	/* Use libschily version */
 #endif
 static int
-readcopy(name, tp)
-	register char *name;
-	register char *tp;
+readcopy(register char *name, register char *tp)
 {
 	register FILE *fp = NULL;
 	register int ch;
@@ -578,7 +565,7 @@ readcopy(name, tp)
 }
 
 char *
-getmodname()
+getmodname(void)
 {
 	return (Mod);
 }

@@ -76,8 +76,6 @@
 #include <wait.h>
 #include <errno.h>
 
-#define	PROTOTYPES
-#define	__PR(a)	a
 #define	EXPORT
 #define	LOCAL	static
 #define	setmode(fd, mode)
@@ -117,7 +115,7 @@ static char Error[128];
 
 static int seglim;	/* limit of size of file segment to be generated */
 
-#if	defined(PROTOTYPES) && defined(INS_BASE)
+#if	defined(INS_BASE)
 static char diffp[]  =  INS_BASE  "/" SCCS_BIN_PRE "bin/" "diff";
 #else
 #define	diffp		diff
@@ -132,27 +130,24 @@ static int	fflags;
 static int	fatal_num = 1;		/* exit number for fatal exit */
 static offset_t	linenum;
 static size_t obufsiz, nbufsiz, dbufsiz;
-	int main __PR((int argc, char *argv[]));
-static void saverest __PR((char **linep, size_t *bufsizp,
-			ssize_t ll, FILE *iptr));
-static void putsave __PR((char **linep, size_t *bufsizp, int type));
-static ssize_t readline __PR((char **, size_t *, FILE *));
-static void addgen __PR((char **, size_t *, ssize_t ll, FILE *));
-static void delgen __PR((char **, size_t *, ssize_t ll, FILE *));
-static void clean_up __PR((void));
-static void fixnum __PR((char *));
-static void fatal __PR((char *));
-static void setsig __PR((void));
-static void setsig1 __PR((int));
-static char *satoi __PR((char *, offset_t *));
-static FILE *maket __PR((char *));
+	int main(int argc, char *argv[]);
+static void saverest(char **linep, size_t *bufsizp, ssize_t ll, FILE *iptr);
+static void putsave(char **linep, size_t *bufsizp, int type);
+static ssize_t readline(char **, size_t *, FILE *);
+static void addgen(char **, size_t *, ssize_t ll, FILE *);
+static void delgen(char **, size_t *, ssize_t ll, FILE *);
+static void clean_up(void);
+static void fixnum(char *);
+static void fatal(char *);
+static void setsig(void);
+static void setsig1(int);
+static char *satoi(char *, offset_t *);
+static FILE *maket(char *);
 
 static char *prognam;
 
 int
-main(argc, argv)
-	int argc;
-	char *argv[];
+main(int argc, char *argv[])
 {
 	FILE *poldfile, *pnewfile;
 	char *oline, *nline, *diffline;
@@ -365,7 +360,7 @@ main(argc, argv)
 #endif
 
 			/* Execute 'diff' on the segment files. */
-#if	defined(PROTOTYPES) && defined(INS_BASE)
+#if	defined(INS_BASE)
 			(void) execlp(diffp, diffp,
 					"-a", otmp, ntmp, (char *)0);
 #endif
@@ -429,11 +424,7 @@ main(argc, argv)
 
 /* Routine to save remainder of a file. */
 static void
-saverest(linep, bufsizp, ll, iptr)
-	char **linep;
-	size_t *bufsizp;
-	ssize_t ll;
-	FILE *iptr;
+saverest(char **linep, size_t *bufsizp, ssize_t ll, FILE *iptr)
 {
 	FILE *temptr;
 
@@ -449,10 +440,7 @@ saverest(linep, bufsizp, ll, iptr)
 
 /* Routine to write out data saved by 'saverest' and to remove the file. */
 static void
-putsave(linep, bufsizp, type)
-	char **linep;
-	size_t *bufsizp;
-	char type;
+putsave(char **linep, size_t *bufsizp, int type)
 {
 	FILE *temptr;
 	ssize_t	len;
@@ -480,8 +468,7 @@ putsave(linep, bufsizp, type)
 }
 
 static void
-fixnum(lp)
-	char *lp;
+fixnum(char *lp)
 {
 	offset_t num;
 
@@ -506,11 +493,7 @@ fixnum(lp)
 }
 
 static void
-addgen(lpp, bufsizp, ll, fp)
-	char **lpp;
-	size_t *bufsizp;
-	ssize_t ll;
-	FILE *fp;
+addgen(char **lpp, size_t *bufsizp, ssize_t ll, FILE *fp)
 {
 	offset_t oldline;
 	(void) printf("%llda%lld", linenum, linenum+1);
@@ -531,11 +514,7 @@ addgen(lpp, bufsizp, ll, fp)
 }
 
 static void
-delgen(lpp, bufsizp, ll, fp)
-	char **lpp;
-	size_t *bufsizp;
-	ssize_t ll;
-	FILE *fp;
+delgen(char **lpp, size_t *bufsizp, ssize_t ll, FILE *fp)
 {
 	offset_t savenum;
 
@@ -557,7 +536,7 @@ delgen(lpp, bufsizp, ll, fp)
 }
 
 static void
-clean_up()
+clean_up(void)
 {
 	(void) unlink(tempfile);
 	(void) unlink(otmp);
@@ -565,8 +544,7 @@ clean_up()
 }
 
 static FILE *
-maket(file)
-	char *file;
+maket(char *file)
 {
 	FILE *iop = NULL;
 	int fd;
@@ -583,8 +561,7 @@ maket(file)
 }
 
 static void
-fatal(msg)
-	char *msg;
+fatal(char *msg)
 /*
  *	General purpose error handler.
  *
@@ -617,7 +594,7 @@ fatal(msg)
 }
 
 static void
-setsig()
+setsig(void)
 /*
  *	General-purpose signal setting routine.
  *	All non-ignored, non-caught signals are caught.
@@ -629,7 +606,7 @@ setsig()
  *	via "clean_up()"
  */
 {
-	void (*act) __PR((int));
+	void (*act)(int);
 	int j;
 
 	for (j = 1; j < ONSIG; j++) {
@@ -647,8 +624,7 @@ setsig()
 }
 
 static void
-setsig1(sig)
-	int sig;
+setsig1(int sig)
 {
 
 	(void) signal(sig, SIG_IGN);
@@ -657,9 +633,7 @@ setsig1(sig)
 }
 
 static char *
-satoi(p, ip)
-	char *p;
-	offset_t *ip;
+satoi(char *p, offset_t *ip)
 {
 	offset_t sum;
 
@@ -675,10 +649,7 @@ satoi(p, ip)
  * to contain the line, the size of the buffer is increased.
  */
 static ssize_t
-readline(bufferp, bufsizp, filep)
-	char **bufferp;
-	size_t *bufsizp;
-	FILE *filep;
+readline(char **bufferp, size_t *bufsizp, FILE *filep)
 {
 	ssize_t	ret;
 	char	c = (*bufferp)[0];	/* Hack for last newline in putsave() */

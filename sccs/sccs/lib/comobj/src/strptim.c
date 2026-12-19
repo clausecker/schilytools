@@ -56,10 +56,7 @@
  * there is no need to return the parsed nano seconds or the time zone.
  */
 int
-mystrptime(p, t, val)
-	char		*p;
-	struct tm	*t;
-	int		val;
+mystrptime(char *p, struct tm *t, int val)
 {
 	int	y, dn, cn, warn = 0;
 #ifdef	__needed__

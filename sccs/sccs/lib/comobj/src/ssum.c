@@ -26,9 +26,7 @@
 #define	DO8(a)	a; a; a; a; a; a; a; a;
 
 int
-ssum(p, len)
-	register char	*p;
-	register int	len;
+ssum(register char *p, register int len)
 {
 	register 	int	sum = 0;
 	register signed	char	*cp = (signed char *)p;

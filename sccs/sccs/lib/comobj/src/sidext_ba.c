@@ -23,9 +23,7 @@
 #include	<defines.h>
 
 void
-sidext_ba(pkt, dt)
-	register struct packet	*pkt;
-		struct deltab	*dt;
+sidext_ba(register struct packet *pkt, struct deltab *dt)
 {
 	char	line[MAXLINE];
 

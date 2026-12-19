@@ -44,9 +44,7 @@
 
 
 char *
-sid_ab(p,sp)
-register char *p;
-register struct sid *sp;
+sid_ab(register char *p, register struct sid *sp)
 {
 	if (*(p = satoi(p,&sp->s_rel)) == '.')
 		p++;
@@ -59,8 +57,7 @@ register struct sid *sp;
 }
 
 char *
-omit_sid(p)
-char *p;
+omit_sid(char *p)
 {
 	struct sid sid;
 	

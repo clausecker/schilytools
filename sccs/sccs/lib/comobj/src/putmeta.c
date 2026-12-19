@@ -23,9 +23,7 @@
 #include	<defines.h>
 
 void
-putmeta(pkt, flags)
-	register struct packet	*pkt;
-		unsigned int	flags;
+putmeta(register struct packet *pkt, unsigned int flags)
 {
 	char	line[max(8192, PATH_MAX+1)];
 	char	urbuf[20];

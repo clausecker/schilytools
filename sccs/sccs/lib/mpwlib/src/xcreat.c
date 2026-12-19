@@ -51,15 +51,8 @@
 	Returns file descriptor on success,
 	fatal() on failure.
 */
-#ifdef  PROTOTYPES
 int
 xcreat(char *name, mode_t mode)
-#else
-int
-xcreat(name,mode)
-char *name;
-mode_t mode;
-#endif
 {
 	register int fd;
 	char d[FILESIZE];

@@ -47,10 +47,7 @@
 
 
 char *
-date_ba(bdt, adt, flags)
-time_t	*bdt;
-char	*adt;
-int	flags;
+date_ba(time_t *bdt, char *adt, int flags)
 {
 	register struct tm *lcltm;
 	register char *p;

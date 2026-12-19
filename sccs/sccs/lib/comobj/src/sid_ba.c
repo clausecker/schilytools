@@ -44,9 +44,7 @@
 
 
 char *
-sid_ba(sp,p)
-register struct sid *sp;
-register char *p;
+sid_ba(register struct sid *sp, register char *p)
 {
 	sprintf(p,"%d.%d",sp->s_rel,sp->s_lev);
 	while (*p++)

@@ -96,13 +96,13 @@ int	Fcnt;
 int	Fflags;
 char	*Ffile;
 int	Fvalue = -1;
-int	(*Ffunc) __PR((char *));
+int	(*Ffunc)(char *);
 jmp_buf	Fjmp;
 char    *nsedelim = (char *) 0;
 
-	void	set_clean_up	__PR((void (*f)(void)));
-static	void	dummy_clean_up	__PR((void));
-	void	(*f_clean_up) __PR((void)) = dummy_clean_up;
+	void	set_clean_up(void (*f)(void));
+static	void	dummy_clean_up(void);
+	void	(*f_clean_up)(void) = dummy_clean_up;
 
 /* default value for NSE delimiter (currently correct, if NSE ever
  * changes implementation it will have to pass new delimiter as
@@ -113,8 +113,7 @@ static	void	dummy_clean_up	__PR((void));
 static  int     delimlen = 0;
 
 int
-efatal(msg)
-char *msg;
+efatal(char *msg)
 {
 	int	errsav = errno;
 	char	*errstr = NULL;
@@ -152,8 +151,7 @@ char *msg;
 }
 
 int
-fatal(msg)
-char *msg;
+fatal(char *msg)
 {
 #if	defined(IS_MACOS_X)
 /*
@@ -163,7 +161,7 @@ char *msg;
  * that is unable to link common variables. This forces us to introduce funcs
  * that need to be called from central places to enforce to link in the vars.
  */
-extern	void __mpw __PR((void));
+extern	void __mpw(void);
 
 	__mpw();
 #endif
@@ -205,9 +203,7 @@ extern	void __mpw __PR((void));
  */
  
 char *
-nse_file_trim(f, vcshist)
-        char    *f;
-        int     vcshist;
+nse_file_trim(char *f, int vcshist)
 {
         register char   *p;
         char            *q;
@@ -255,8 +251,7 @@ nse_file_trim(f, vcshist)
 }
 
 int
-check_permission_SccsDir(path)
-	char	*path;
+check_permission_SccsDir(char *path)
 {
 	int  desc;
 	char dir_name[MAXPATHLEN];
@@ -277,13 +272,12 @@ check_permission_SccsDir(path)
 }
 
 static void
-dummy_clean_up()
+dummy_clean_up(void)
 {
 }
 
 void
-set_clean_up(f)
-	void (*f) __PR((void));
+set_clean_up(void (*f)(void))
 {
 	f_clean_up = f;
 }

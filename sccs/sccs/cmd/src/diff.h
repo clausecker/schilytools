@@ -199,13 +199,8 @@ char	*input_file1, *input_file2;
 char pr[] = "/usr/bin/pr";
 
 #if	defined(INS_BASE)
-#ifdef __STDC__
 char diff[] = INS_BASE  "/" SCCS_BIN_PRE "bin/diff";
 char diffh[] = INS_BASE  "/" SCCS_BIN_PRE "lib/diffh";
-#else
-char diff[] = "/usr/ccs/bin/diff";
-char diffh[] = "/usr/ccs/lib/diffh";
-#endif
 #else
 char diff[] = "/usr/bin/diff";
 char diffh[] = "/usr/lib/diffh";

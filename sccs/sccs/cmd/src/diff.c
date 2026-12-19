@@ -221,8 +221,6 @@
 #define	HOST_OS		"unknown"
 #endif
 
-#define	PROTOTYPES
-#define	__PR(a)	a
 #define	EXPORT
 #define	LOCAL	static
 
@@ -309,65 +307,65 @@ static int	mbcurmax;
 
 static char	nulldev[] = "/dev/null";
 
-static void	*talloc __PR((size_t n));
-static void	*ralloc __PR((void *p, size_t n));
-	int	main __PR((int argc, char **argv));
-static void	error __PR((const char *));
-static void	unravel __PR((int));
-static void	check __PR((void));
-static void	output __PR((void));
-static void	change __PR((int, int, int, int));
-static void	range __PR((int, int, char *));
-static void	fetch __PR((off_t *, int, int, int, char *, int));
-static void	dump_context_vec __PR((void));
-static void	diffdir __PR((char **, struct pdirs *));
-static void	calldiffdir __PR((char **, struct pdirs *));
-static void	setfile __PR((char **, char **, char *));
-static void	scanpr __PR((struct dir *, int, char *, char *,
-	char *, char *, char *));
-static void	only __PR((struct dir *, int));
-static void	sort __PR((struct line *, int));
-static void	unsort __PR((struct line *, int, int *));
-static void	filename __PR((char **, char **, struct stat *, char **));
-static int	prepare __PR((int, char *));
-static void	prune __PR((void));
-static void	equiv __PR((struct line *, int, struct line *, int, int *));
-static void	done __PR((void));
-static void	noroom __PR((void));
-static void	usage __PR((void));
-static void	initbuf __PR((FILE *, int, off_t));
-static void	resetbuf __PR((int));
+static void	*talloc(size_t n);
+static void	*ralloc(void *p, size_t n);
+	int	main(int argc, char **argv);
+static void	error(const char *);
+static void	unravel(int);
+static void	check(void);
+static void	output(void);
+static void	change(int, int, int, int);
+static void	range(int, int, char *);
+static void	fetch(off_t *, int, int, int, char *, int);
+static void	dump_context_vec(void);
+static void	diffdir(char **, struct pdirs *);
+static void	calldiffdir(char **, struct pdirs *);
+static void	setfile(char **, char **, char *);
+static void	scanpr(struct dir *, int, char *, char *,
+	char *, char *, char *);
+static void	only(struct dir *, int);
+static void	sort(struct line *, int);
+static void	unsort(struct line *, int, int *);
+static void	filename(char **, char **, struct stat *, char **);
+static int	prepare(int, char *);
+static void	prune(void);
+static void	equiv(struct line *, int, struct line *, int, int *);
+static void	done(void);
+static void	noroom(void);
+static void	usage(void);
+static void	initbuf(FILE *, int, off_t);
+static void	resetbuf(int);
 
-static int	diffreg __PR((void));
-static void	print_dstatus __PR((void));
+static int	diffreg(void);
+static void	print_dstatus(void);
 #ifndef	DO_SPAWN_DIFF
-static int	calldiffreg __PR((int, int));
+static int	calldiffreg(int, int);
 #endif
-static int	stone __PR((int *, int, int *, int *));
-static int	newcand __PR((int, int, int));
-static int	search __PR((int *, int, int));
-static int	skipline __PR((int));
-static int	readhash __PR((FILE *, int, char *));
-static int	entcmp __PR((struct dir *, struct dir *));
-static int	compare __PR((struct dir *));
-static int	calldiff __PR((char *));
-static int	binary __PR((int));
-static int	filebinary __PR((FILE *));
-static int	isbinary __PR((char *, int));
-static int	useless __PR((char *));
-static char	*copytemp __PR((char *));
-static char	*pfiletype __PR((mode_t));
-static struct dir *setupdir __PR((char *));
-static off_t	ftellbuf __PR((int));
-static wint_t	wcput	__PR((wint_t));
-static wint_t	getbufwchar __PR((int, int *));
+static int	stone(int *, int, int *, int *);
+static int	newcand(int, int, int);
+static int	search(int *, int, int);
+static int	skipline(int);
+static int	readhash(FILE *, int, char *);
+static int	entcmp(struct dir *, struct dir *);
+static int	compare(struct dir *);
+static int	calldiff(char *);
+static int	binary(int);
+static int	filebinary(FILE *);
+static int	isbinary(char *, int);
+static int	useless(char *);
+static char	*copytemp(char *);
+static char	*pfiletype(mode_t);
+static struct dir *setupdir(char *);
+static off_t	ftellbuf(int);
+static wint_t	wcput(wint_t);
+static wint_t	getbufwchar(int, int *);
 #if !defined(HAVE_CFTIME) && defined(HAVE_STRFTIME)
-static time_t	gmtoff __PR((const time_t *clk));
+static time_t	gmtoff(const time_t *clk);
 #endif
-static void	cf_time	__PR((char *s, size_t maxsize,
-				char *fmt, const time_t *clk));
+static void	cf_time(char *s, size_t maxsize,
+				char *fmt, const time_t *clk);
 
-static char	*match_function __PR((const off_t *, int, int));
+static char	*match_function(const off_t *, int, int);
 
 
 /*
@@ -378,8 +376,7 @@ static char	*match_function __PR((const off_t *, int, int));
 #define	NO_MEM_ERR	"out of memory"
 
 static void *
-talloc(n)
-	size_t	n;
+talloc(size_t n)
 {
 	void *p;
 	p = malloc(n);
@@ -389,9 +386,7 @@ talloc(n)
 }
 
 static void *
-ralloc(p, n)			/* compacting reallocation */
-	void	*p;
-	size_t	n;
+ralloc(void *p, size_t n)		/* compacting reallocation */
 {
 	void	*q;
 #if 0
@@ -414,9 +409,7 @@ long	oe = (long)&_end;
 #endif
 
 int
-main(argc, argv)
-	int	argc;
-	char	**argv;
+main(int argc, char **argv)
 {
 	char *argp;
 	int flag;			/* option flag read by getopt() */
@@ -775,7 +768,7 @@ same:
 }
 
 static int
-diffreg()
+diffreg(void)
 {
 	int	k;
 
@@ -819,7 +812,7 @@ diffreg()
 }
 
 static void
-print_dstatus()
+print_dstatus(void)
 {
 	if (opt == D_CONTEXT && anychange == 0)
 		(void) printf(gettext("No differences encountered\n"));
@@ -830,9 +823,7 @@ print_dstatus()
 
 #ifndef	DO_SPAWN_DIFF
 static int
-calldiffreg(f1, f2)
-	int	f1;
-	int	f2;
+calldiffreg(int f1, int f2)
 {
 	int	result = anychange;
 	int	ret;
@@ -879,11 +870,7 @@ calldiffreg(f1, f2)
 #endif
 
 static int
-stone(a, n, b, c)
-	int	*a;
-	int	n;
-	int	*b;
-	int	*c;
+stone(int *a, int n, int *b, int *c)
 {
 	int i, k, y;
 	int j, l;
@@ -923,10 +910,7 @@ stone(a, n, b, c)
 }
 
 static int
-newcand(x, y, pred)
-	int	x;
-	int	y;
-	int	pred;
+newcand(int x, int y, int pred)
 {
 	struct cand *q;
 
@@ -943,10 +927,7 @@ newcand(x, y, pred)
 }
 
 static int
-search(c, k, y)
-	int	*c;
-	int	k;
-	int	y;
+search(int *c, int k, int y)
 {
 	int i, j, l;
 	int t;
@@ -968,8 +949,7 @@ search(c, k, y)
 }
 
 static void
-unravel(p)
-	int	p;
+unravel(int p)
 {
 	int i;
 	struct cand *q;
@@ -990,7 +970,7 @@ unravel(p)
  */
 
 static void
-check()
+check(void)
 {
 	wint_t	c, d;
 	int i, j;
@@ -1111,8 +1091,7 @@ check()
 }
 
 static int
-skipline(f)
-	int	f;
+skipline(int f)
 {
 	int i;
 	wint_t c;
@@ -1125,7 +1104,7 @@ skipline(f)
 }
 
 static void
-output()
+output(void)
 {
 	int m;
 	wint_t	wc;
@@ -1187,11 +1166,7 @@ output()
  * If c is greater than d then there are lines missing from the to file.
  */
 static void
-change(a, b, c, d)
-	int	a;
-	int	b;
-	int	c;
-	int	d;
+change(int a, int b, int c, int d)
 {
 	char	time_buf[BUFSIZ];
 	char	*dcmsg;
@@ -1371,10 +1346,7 @@ show:
 }
 
 static void
-range(a, b, separator)
-	int	a;
-	int	b;
-	char	*separator;
+range(int a, int b, char *separator)
 {
 	(void) printf("%d", a > b ? b : a);
 	if (a < b) {
@@ -1383,13 +1355,7 @@ range(a, b, separator)
 }
 
 static void
-fetch(f, a, b, filen, s, oldfile)
-	off_t	*f;
-	int	a;
-	int	b;
-	int	filen;
-	char	*s;
-	int	oldfile;
+fetch(off_t *f, int a, int b, int filen, char *s, int oldfile)
 {
 	int i;
 	int col;
@@ -1492,10 +1458,7 @@ fetch(f, a, b, filen, s, oldfile)
  */
 
 static int
-readhash(f, filen, str)
-	FILE	*f;
-	int	filen;
-	char	*str;
+readhash(FILE *f, int filen, char *str)
 {
 	long sum;
 	unsigned int	shift;
@@ -1601,7 +1564,7 @@ readhash(f, filen, str)
 
 /* dump accumulated "context" diff changes */
 static void
-dump_context_vec()
+dump_context_vec(void)
 {
 	int	a, b, c, d;
 	char	ch;
@@ -1782,9 +1745,7 @@ int	header;
 char	title[2 * BUFSIZ], *etitle;
 
 static void
-diffdir(argv, pdirs)
-	char		**argv;
-	struct pdirs	*pdirs;
+diffdir(char **argv, struct pdirs *pdirs)
 {
 	struct dir *d1, *d2;
 	struct dir *dir1, *dir2;
@@ -1935,9 +1896,7 @@ diffdir(argv, pdirs)
 }
 
 static void
-calldiffdir(argv, pdirs)
-	char		**argv;
-	struct pdirs	*pdirs;
+calldiffdir(char **argv, struct pdirs *pdirs)
 {
 	char	*f1 = file1;
 	char	*f2 = file2;
@@ -1974,10 +1933,7 @@ calldiffdir(argv, pdirs)
 }
 
 static void
-setfile(fpp, epp, filen)
-	char	**fpp;
-	char	**epp;
-	char	*filen;
+setfile(char **fpp, char **epp, char *filen)
 {
 	char *cp;
 
@@ -1996,14 +1952,8 @@ setfile(fpp, epp, filen)
 }
 
 static void
-scanpr(dp, test, titlen, file1n, efile1n, file2n, efile2n)
-	struct dir	*dp;
-	int		test;
-	char		*titlen;
-	char		*file1n;
-	char		*efile1n;
-	char		*file2n;
-	char		*efile2n;
+scanpr(struct dir *dp, int test, char *titlen, char *file1n, char *efile1n,
+		char *file2n, char *efile2n)
 {
 	int titled = 0;
 
@@ -2026,9 +1976,7 @@ scanpr(dp, test, titlen, file1n, efile1n, file2n, efile2n)
 }
 
 static void
-only(dp, which)
-	struct dir	*dp;
-	int		which;
+only(struct dir *dp, int which)
 {
 	char *filen = which == 1 ? file1 : file2;
 	char *efilen = which == 1 ? efile1 : efile2;
@@ -2039,8 +1987,7 @@ only(dp, which)
 }
 
 static struct dir *
-setupdir(cp)
-	char	*cp;
+setupdir(char *cp)
 {
 	struct dir *dp = 0, *ep;
 	struct dirent *rp;
@@ -2096,21 +2043,18 @@ setupdir(cp)
 	dp[nitems].d_entry = 0;		/* delimiter */
 	(void) closedir(dirp);
 	qsort(dp, nitems, sizeof (struct dir),
-		(int (*) __PR((const void *, const void *)))entcmp);
+		(int (*)(const void *, const void *))entcmp);
 	return (dp);
 }
 
 static int
-entcmp(d1, d2)
-	struct dir	*d1;
-	struct dir	*d2;
+entcmp(struct dir *d1, struct dir *d2)
 {
 	return (strcmp(d1->d_entry, d2->d_entry));
 }
 
 static int
-compare(dp)
-	struct dir	*dp;
+compare(struct dir *dp)
 {
 	int i, j;
 	int f1 = -1, f2 = -1;
@@ -2365,8 +2309,7 @@ notsame:
 char	*prargs[] = { "pr", "-h", 0, 0, 0 };
 
 static int
-calldiff(wantpr)
-	char	*wantpr;
+calldiff(char *wantpr)
 {
 	const char	*exname;
 	pid_t pid;
@@ -2447,14 +2390,8 @@ calldiff(wantpr)
 		return (2);
 }
 
-#ifdef	PROTOTYPES
 static char *
 pfiletype(mode_t fmt)
-#else
-static char *
-pfiletype(fmt)
-	mode_t	fmt;
-#endif
 {
 /*
  * TRANSLATION_NOTE
@@ -2506,8 +2443,7 @@ pfiletype(fmt)
 }
 
 static int
-binary(f)
-	int	f;
+binary(int f)
 {
 	char buf[D_BUFSIZ];
 	int cnt;
@@ -2522,8 +2458,7 @@ binary(f)
 }
 
 static int
-filebinary(f)
-	FILE	*f;
+filebinary(FILE *f)
 {
 	char buf[D_BUFSIZ];
 	int cnt;
@@ -2544,9 +2479,7 @@ filebinary(f)
  * legitimate text characters, or parts of same.
  */
 static int
-isbinary(buf, cnt)
-	char	*buf;
-	int	cnt;
+isbinary(char *buf, int cnt)
 {
 	char *cp;
 
@@ -2562,8 +2495,7 @@ isbinary(buf, cnt)
  * THIS IS CRUDE.
  */
 static int
-useless(cp)
-	char	*cp;
+useless(char *cp)
 {
 
 	if (cp[0] == '.') {
@@ -2579,9 +2511,7 @@ useless(cp)
 
 
 static void
-sort(a, n)				/* shellsort CACM #201 */
-	struct line	*a;
-	int		n;
+sort(struct line *a, int n)				/* shellsort CACM #201 */
 {
 	struct line w;
 	int j, m;
@@ -2614,10 +2544,7 @@ sort(a, n)				/* shellsort CACM #201 */
 }
 
 static void
-unsort(f, l, b)
-	struct line	*f;
-	int		l;
-	int		*b;
+unsort(struct line *f, int l, int *b)
 {
 	int *a;
 	int i;
@@ -2631,11 +2558,7 @@ unsort(f, l, b)
 }
 
 static void
-filename(pa1, pa2, st, ifile)
-	char		**pa1;
-	char		**pa2;
-	struct stat	*st;
-	char		**ifile;
+filename(char **pa1, char **pa2, struct stat *st, char **ifile)
 {
 	char *a1, *b1, *a2;
 
@@ -2707,8 +2630,7 @@ filename(pa1, pa2, st, ifile)
 }
 
 static char *
-copytemp(fn)
-	char	*fn;
+copytemp(char *fn)
 {
 	int ifd, ofd;	/* input and output file descriptors */
 	int i;
@@ -2729,16 +2651,16 @@ copytemp(fn)
 		setmode(ifd, O_BINARY);
 #endif
 #ifdef	SIGHUP
-	(void) signal(SIGHUP, (void (*) __PR((int)))done);
+	(void) signal(SIGHUP, (void (*)(int))done);
 #endif
 #ifdef	SIGINT
-	(void) signal(SIGINT, (void (*) __PR((int)))done);
+	(void) signal(SIGINT, (void (*)(int))done);
 #endif
 #ifdef	SIGPIPE
-	(void) signal(SIGPIPE, (void (*) __PR((int)))done);
+	(void) signal(SIGPIPE, (void (*)(int))done);
 #endif
 #ifdef	SIGTERM
-	(void) signal(SIGTERM, (void (*) __PR((int)))done);
+	(void) signal(SIGTERM, (void (*)(int))done);
 #endif
 	(void) strcpy(template, "/tmp/dXXXXXX");
 	if ((ofd = mkstemp(template)) < 0) {
@@ -2762,9 +2684,7 @@ copytemp(fn)
 }
 
 static int
-prepare(i, arg)
-	int	i;
-	char	*arg;
+prepare(int i, char *arg)
 {
 	struct line *p;
 	int j, h;
@@ -2798,7 +2718,7 @@ prepare(i, arg)
 }
 
 static void
-prune()
+prune(void)
 {
 	int i, j;
 
@@ -2846,12 +2766,7 @@ prune()
 }
 
 static void
-equiv(a, n, b, m, c)
-	struct line	*a;
-	int		n;
-	struct line	*b;
-	int		m;
-	int		*c;
+equiv(struct line *a, int n, struct line *b, int m, int *c)
 {
 	int i, j;
 	i = j = 1;
@@ -2877,7 +2792,7 @@ equiv(a, n, b, m, c)
 }
 
 static void
-done()
+done(void)
 {
 	if (whichtemp) (void) unlink(tempfile[0]);
 	if (whichtemp == 2) (void) unlink(tempfile[1]);
@@ -2887,7 +2802,7 @@ done()
 }
 
 static void
-noroom()
+noroom(void)
 {
 	(void) fprintf(stderr, "diff: ");
 	(void) fprintf(stderr, gettext("files too big, try -h\n"));
@@ -2895,8 +2810,7 @@ noroom()
 }
 
 static void
-error(s)
-	const char *s;
+error(const char *s)
 {
 	(void) fprintf(stderr, "diff: ");
 	(void) fprintf(stderr, "%s", s);
@@ -2905,7 +2819,7 @@ error(s)
 }
 
 static void
-usage()
+usage(void)
 {
 	(void) fprintf(stderr, gettext(
 	"usage: diff [-abBiNptw] [-c | -e | -f | -h | -n | -q | -u] \
@@ -2934,10 +2848,7 @@ static struct buff bufwchar[2];
  *	I/O stream.  Also sets the specified offset
  */
 static void
-initbuf(iop, filen, offset)
-	FILE	*iop;
-	int	filen;
-	off_t	offset;
+initbuf(FILE *iop, int filen, off_t offset)
 {
 	bufwchar[filen].iop = iop;
 	bufwchar[filen].ptr = NULL;
@@ -2949,8 +2860,7 @@ initbuf(iop, filen, offset)
  * 	Reset a buff structure, and rewind the associated file.
  */
 static void
-resetbuf(filen)
-	int	filen;
+resetbuf(int filen)
 {
 	bufwchar[filen].ptr = NULL;
 	bufwchar[filen].buffered = bufwchar[filen].offset = 0;
@@ -2962,15 +2872,13 @@ resetbuf(filen)
  *	Returns the current offset in the file
  */
 static off_t
-ftellbuf(filen)
-	int	filen;
+ftellbuf(int filen)
 {
 	return (bufwchar[filen].offset);
 }
 
 static wint_t
-wcput(wc)
-	wint_t	wc;
+wcput(wint_t wc)
 {
 	char	mbs[MB_LEN_MAX];
 	unsigned char	*p;
@@ -3001,9 +2909,7 @@ wcput(wc)
  *	Return:			wide-character
  */
 static wint_t
-getbufwchar(filen, blen)
-	int	filen;
-	int	*blen;
+getbufwchar(int filen, int *blen)
 {
 
 	int	i, num, chlen;
@@ -3095,8 +3001,7 @@ getbufwchar(filen, blen)
 
 #if !defined(HAVE_CFTIME) && defined(HAVE_STRFTIME)
 static time_t
-gmtoff(clk)
-	const time_t	*clk;
+gmtoff(const time_t *clk)
 {
 	struct tm	local;
 	struct tm	gmt;
@@ -3128,11 +3033,7 @@ gmtoff(clk)
 					((char)((n)%10) + '0');
 
 static void
-cf_time(s, maxsize, fmt, clk)
-	char		*s;
-	size_t		maxsize;
-	char		*fmt;
-	const time_t	*clk;
+cf_time(char *s, size_t maxsize, char *fmt, const time_t *clk)
 {
 #ifdef	HAVE_CFTIME
 	cftime(s, fmt, clk);
@@ -3187,10 +3088,7 @@ cf_time(s, maxsize, fmt, clk)
 #define	C			(char *)
 
 static char *
-match_function(f, pos, filen)
-	const off_t	*f;
-	int		pos;
-	int		filen;
+match_function(const off_t *f, int pos, int filen)
 {
 	unsigned char	buf[FUNCTION_CONTEXT_SIZE];
 	size_t		nc;

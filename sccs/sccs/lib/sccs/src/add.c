@@ -44,20 +44,20 @@
 static char	**anames;
 static int	alen;
 static int	anum;
-static int	addfile		__PR((char *file));
-static void	free_anames	__PR((void));
-static int	addcmp		__PR((const void *file1, const void *file2));
-static void	cvtpath		__PR((char *nm, char *nbuf, size_t nbsize,
-					int cwd, int phome));
+static int	addfile(char *file);
+static void	free_anames(void);
+static int	addcmp(const void *file1, const void *file2);
+static void	cvtpath(char *nm, char *nbuf, size_t nbsize,
+					int cwd, int phome);
 
 EXPORT char **
-sccs_getanames()
+sccs_getanames(void)
 {
 	return (anames);
 }
 
 EXPORT int
-sccs_getanum()
+sccs_getanum(void)
 {
 	return (anum);
 }
@@ -66,8 +66,7 @@ sccs_getanum()
  * Add a single file name to the array of files that describes the project.
  */
 static int
-addfile(file)
-	char	*file;
+addfile(char *file)
 {
 	if (alen <= anum) {
 		alen += 128;
@@ -84,7 +83,7 @@ addfile(file)
  * Free old strings from anames[].
  */
 static void
-free_anames()
+free_anames(void)
 {
 	int	i;
 
@@ -100,7 +99,7 @@ free_anames()
  * Read the current name cache file and keep it in an in core array.
  */
 EXPORT int
-sccs_readncache()
+sccs_readncache(void)
 {
 	char	nbuf[FILESIZE];
 	char	lbuf[MAXLINE];
@@ -135,9 +134,7 @@ sccs_readncache()
  * see below for the format used for this string.
  */
 static int
-addcmp(file1, file2)
-	const void	*file1;
-	const void	*file2;
+addcmp(const void *file1, const void *file2)
 {
 	int	ret = strcmp(&(*(char **)file1)[15], &(*(char **)file2)[15]);
 
@@ -154,12 +151,7 @@ addcmp(file1, file2)
  * the resulting path name.
  */
 static void
-cvtpath(nm, nbuf, nbsize, cwd, phome)
-	char	*nm;		/* The file name argument */
-	char	*nbuf;		/* The file name output buffer */
-	size_t	nbsize;		/* The size of the file name output buffer */
-	int	cwd;		/* File descriptor to working dir */
-	int	phome;		/* File descriptor to change set home dir */
+cvtpath(char *nm, char *nbuf, size_t nbsize, int cwd, int phome)
 {
 	char	npbuf[FILESIZE];
 	size_t	npboff;
@@ -235,10 +227,7 @@ cvtpath(nm, nbuf, nbsize, cwd, phome)
  * This command always needs to have file type argument(s).
  */
 EXPORT int
-addcmd(nfiles, argc, argv)
-	int	nfiles;
-	int	argc;
-	char	**argv;
+addcmd(int nfiles, int argc, char **argv)
 {
 	char	nbuf[FILESIZE];
 	size_t	nboff;

@@ -54,12 +54,8 @@ char	had_standinp;
 #define	dot_dotdot(n)	((n)[(n)[0] != '.' ? 0 : (n)[1] != '.' ? 1 : 2] == '\0')
 
 void
-do_file(p, func, check_file, need_sdot, X)
-	register char *p;
-	void	(*func) __PR((char *));
-	int	check_file;	/* Check whether file is readable */
-	int	need_sdot;	/* Skip non s. files */
-	Xparms	*X;		/* -X options */
+do_file(register char *p, void (*func)(char *), int check_file, int need_sdot,
+		Xparms *X)
 {
 	extern char *Ffile;
 	int	fd;

@@ -43,8 +43,8 @@
 
 #include <defines.h>
 
-char *strend(p)
-register char *p;
+char *
+strend(register char *p)
 {
 	while (*p++)
 		;

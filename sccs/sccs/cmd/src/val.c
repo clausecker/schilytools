@@ -100,26 +100,27 @@ static struct delent {		/* structure for delta table entry */
 	char *pred;		/* Serial # for predecessor	*/
 } del;
 
-	int	main __PR((int argc, char **argv));
-static void	process __PR((char *p_line, int argc, char **argv));
-static void	do_validate __PR((char *c_path));
-static void	validate __PR((char *c_path, char *c_sid, char *c_type, char *c_name));
-static void	getdel __PR((struct delent *delp, char *lp, struct packet *pkt));
-static void	read_to __PR((int ch, struct packet *pkt));
-static void	report __PR((int code, char *inp_line, char *file));
-static char *	get_line __PR((struct packet *pkt));	/* function returning ptr to line read */
-static void	s_init __PR((struct packet *pkt, char *file));
-static int	read_mod __PR((struct packet *pkt));
-static void	add_q __PR((struct packet *pkt, int ser, int keep, int iord, int user));
-static void	rem_q __PR((struct packet *pkt, int ser));
-static void	set_keep __PR((struct packet *pkt));
-static int	chk_ix __PR((struct queue *new, struct queue *head));
-static int	do_delt __PR((struct packet *pkt, int goods, char *d_sid));
-static int	getstats __PR((struct packet *pkt));
-static char *	getastat __PR((char *p, int  *ip));
-static void	get_setup	__PR((char *file));
-static void	get_close	__PR((void));
-static int	get_hashtest	__PR((int ser));
+	int	main(int argc, char **argv);
+static void	process(char *p_line, int argc, char **argv);
+static void	do_validate(char *c_path);
+static void	validate(char *c_path, char *c_sid, char *c_type, char *c_name);
+static void	getdel(struct delent *delp, char *lp, struct packet *pkt);
+static void	read_to(int ch, struct packet *pkt);
+static void	report(int code, char *inp_line, char *file);
+static char *	get_line(struct packet *pkt);	/* function returning ptr to line read */
+static void	s_init(struct packet *pkt, char *file);
+static int	read_mod(struct packet *pkt);
+static void	add_q(struct packet *pkt, int ser, int keep, int iord,
+			int user);
+static void	rem_q(struct packet *pkt, int ser);
+static void	set_keep(struct packet *pkt);
+static int	chk_ix(struct queue *new, struct queue *head);
+static int	do_delt(struct packet *pkt, int goods, char *d_sid);
+static int	getstats(struct packet *pkt);
+static char *	getastat(char *p, int *ip);
+static void	get_setup(char *file);
+static void	get_close(void);
+static int	get_hashtest(int ser);
 
 
 /* This is the main program that determines whether the command line
@@ -128,9 +129,7 @@ static int	get_hashtest	__PR((int ser));
 */
 
 int
-main(argc, argv)
-int argc;
-char	*argv[];
+main(int argc, char *argv[])
 {
 	FILE	*iop;
 	char *lp;
@@ -145,13 +144,8 @@ char	*argv[];
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	   NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	   NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
@@ -216,10 +210,7 @@ char	*argv[];
 */
 
 static void
-process(p_line, argc, argv)
-char	*p_line;
-int	argc;
-char	*argv[];
+process(char *p_line, int argc, char *argv[])
 {
 	register int	j;
 	register int	line_sw;
@@ -459,8 +450,7 @@ char	*argv[];
 }
 
 static void
-do_validate(c_path)
-	char	*c_path;
+do_validate(char *c_path)
 {
 	if (HADUCN) {
 #ifdef	__needed__
@@ -501,11 +491,7 @@ do_validate(c_path)
 */
 
 static void
-validate(c_path, c_sid, c_type, c_name)
-char	*c_path;
-char	*c_sid;
-char	*c_type;
-char	*c_name;
+validate(char *c_path, char *c_sid, char *c_type, char *c_name)
 {
 	register char	*l;
 	int	goods, goodt, goodn, hadmflag;
@@ -695,10 +681,7 @@ char	*c_name;
 */
 
 static void
-getdel(delp, lp, pkt)
-register struct delent *delp;
-register char *lp;
-struct packet *pkt;
+getdel(register struct delent *delp, register char *lp, struct packet *pkt)
 {
 	char	*p;
 	int	dflags = 0;
@@ -823,9 +806,7 @@ struct packet *pkt;
 */
 
 static void
-read_to(ch, pkt)
-register char ch;
-register struct packet *pkt;
+read_to(register int ch, register struct packet *pkt)
 {
 	register char *n;
 	while (((n = get_line(pkt)) != NULL) &&
@@ -840,10 +821,7 @@ register struct packet *pkt;
 */
 
 static void
-report(code, inp_line, file)
-register int	code;
-register char	*inp_line;
-register char	*file;
+report(register int code, register char *inp_line, register char *file)
 {
 	char	percent;
 	percent = '%';		/* '%' for -m and/or -y messages */
@@ -895,8 +873,7 @@ register char	*file;
 */
 
 static char	*
-get_line(pkt)
-register struct packet *pkt;
+get_line(register struct packet *pkt)
 {
 #ifdef	NO_GETDELIM
 	char	buf[DEF_LINE_SIZE+1];
@@ -988,9 +965,7 @@ register struct packet *pkt;
 */
 
 static void
-s_init(pkt, file)
-register struct packet *pkt;
-register char *file;
+s_init(register struct packet *pkt, register char *file)
 {
 
 	zero((char *) pkt, sizeof (*pkt));
@@ -1000,8 +975,7 @@ register char *file;
 }
 
 static int
-read_mod(pkt)
-register struct packet *pkt;
+read_mod(register struct packet *pkt)
 {
 	register char *p;
 	int ser;
@@ -1054,12 +1028,7 @@ register struct packet *pkt;
 }
 
 static void
-add_q(pkt, ser, keep, iord, user)
-struct packet *pkt;
-int ser;
-int keep;
-int iord;
-int user;
+add_q(struct packet *pkt, int ser, int keep, int iord, int user)
 {
 	register struct queue *cur, *prev, *q;
 
@@ -1089,9 +1058,7 @@ int user;
 }
 
 static void
-rem_q(pkt, ser)
-register struct packet *pkt;
-int ser;
+rem_q(register struct packet *pkt, int ser)
 {
 	register struct queue *cur, *prev;
 
@@ -1116,8 +1083,7 @@ int ser;
 }
 
 static void
-set_keep(pkt)
-register struct packet *pkt;
+set_keep(register struct packet *pkt)
 {
 	register struct queue *q;
 	register struct sid *sp;
@@ -1140,9 +1106,7 @@ register struct packet *pkt;
 #define	apply(qp)	((qp->q_iord == INS && qp->q_keep == YES) || \
 			 (qp->q_iord == DEL && qp->q_keep == NO))
 static int
-chk_ix(new, head)
-register struct queue *new;
-struct queue *head;
+chk_ix(register struct queue *new, struct queue *head)
 {
 	register int retval;
 	register struct queue *cur;
@@ -1186,10 +1150,7 @@ struct queue *head;
  */
 
 static int
-do_delt(pkt, goods, d_sid)
-register struct packet *pkt;
-register int goods;
-register char *d_sid;
+do_delt(register struct packet *pkt, register int goods, register char *d_sid)
 {
 	char *l;
 
@@ -1246,8 +1207,7 @@ register char *d_sid;
 /* This function reads the stats line from the sccsfile */
 
 static int
-getstats(pkt)
-register struct packet *pkt;
+getstats(register struct packet *pkt)
 {
 	register char *p = get_line(pkt);
 	register char *op;
@@ -1300,9 +1260,7 @@ register struct packet *pkt;
 }
 
 static char *
-getastat(p, ip)
-	char	*p;
-	int	*ip;
+getastat(char *p, int *ip)
 {
 	int	i = 0;
 	int	c;
@@ -1327,8 +1285,7 @@ LOCAL off_t	get_off;
 LOCAL int	slnno;
 
 LOCAL void
-get_setup(file)
-	char	*file;
+get_setup(char *file)
 {
 	struct stats stats;
 
@@ -1358,7 +1315,7 @@ get_setup(file)
 }
 
 LOCAL void
-get_close()
+get_close(void)
 {
 	sclose(&pk2);
 	sfree(&pk2);
@@ -1367,8 +1324,7 @@ get_close()
 }
 
 LOCAL int
-get_hashtest(ser)
-	int	ser;
+get_hashtest(int ser)
 {
 	int	max_ser = maxser(&pk2);
 

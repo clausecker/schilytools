@@ -78,7 +78,7 @@
 #include	<schily/vfork.h>
 #include	<schily/sysexits.h>
 
-#if	defined(PROTOTYPES) && defined(INS_BASE)
+#if	defined(INS_BASE)
 static char	Getpgmp[]   =   NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "bin/" "get");
 #endif
 static char	Getpgm[]   =   NOGETTEXT("get");
@@ -118,38 +118,38 @@ static struct	tm	*Dtime;
 static struct tm 	Date_time;
 static struct tm 	Del_Date_time;
 
-static void	clean_up __PR((void));
+static void	clean_up(void);
 
-	int	main __PR((int argc, char **argv));
-static void	process __PR((char *file));
-static void	dodeltbl __PR((struct packet *pkt));
-static void	scanspec __PR((char *spec, struct deltab *dtp, struct stats *statp));
-static void	deltblchk __PR((struct packet *pkt));
-static int	getstats __PR((struct packet *pkt, struct stats *statp));
-static int	sidcmp __PR((struct sid *sid1, struct sid *sid2));
-static int	getadel __PR((struct packet *pkt, struct deltab *dt));
-static FILE *	maket __PR((char *file));
-static void	printfile __PR((char *file));
-static int	read_mod __PR((struct packet *pkt));
-static void	getbody __PR((struct sid *gsid, struct packet *pkt));
-static void	getit __PR((char *str, char *cp));
-static void	aux_create __PR((FILE *iop, char *file, int delchar));
+	int	main(int argc, char **argv);
+static void	process(char *file);
+static void	dodeltbl(struct packet *pkt);
+static void	scanspec(char *spec, struct deltab *dtp, struct stats *statp);
+static void	deltblchk(struct packet *pkt);
+static int	getstats(struct packet *pkt, struct stats *statp);
+static int	sidcmp(struct sid *sid1, struct sid *sid2);
+static int	getadel(struct packet *pkt, struct deltab *dt);
+static FILE *	maket(char *file);
+static void	printfile(char *file);
+static int	read_mod(struct packet *pkt);
+static void	getbody(struct sid *gsid, struct packet *pkt);
+static void	getit(char *str, char *cp);
+static void	aux_create(FILE *iop, char *file, int delchar);
 #if defined(BUG_1205145) || defined(GMT_TIME)
-static void	prs_idsetup __PR((struct sid *gsid, struct packet *pkt, struct deltab *dt));
+static void	prs_idsetup(struct sid *gsid, struct packet *pkt,
+			struct deltab *dt);
 #else
-static void	prs_idsetup __PR((struct sid *gsid, struct packet *pkt, time_t *bdate));
+static void	prs_idsetup(struct sid *gsid, struct packet *pkt,
+			time_t *bdate);
 #endif
-static void	putmr __PR((char *cp));
-static void	putsx __PR((char *cp));
-static void	putcom __PR((char *cp));
-static void	read_to __PR((int ch, struct packet *pkt));
-static void	printflags __PR((void));
-static void	ck_spec __PR((char *p));
+static void	putmr(char *cp);
+static void	putsx(char *cp);
+static void	putcom(char *cp);
+static void	read_to(int ch, struct packet *pkt);
+static void	printflags(void);
+static void	ck_spec(char *p);
 
 int
-main(argc, argv)
-int argc;
-char *argv[];
+main(int argc, char *argv[])
 {
 	register int j;
 	register char *p;
@@ -168,13 +168,8 @@ char *argv[];
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	    NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	    NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
@@ -390,8 +385,7 @@ char *argv[];
 */
 
 static void
-process(file)
-register	char	*file;
+process(register char *file)
 {
 	if (setjmp(Fjmp))	/* set up to return here from 'fatal' */
 		return;		/* and return to caller of 'process' */
@@ -523,8 +517,7 @@ register	char	*file;
 */
 
 static void
-dodeltbl(pkt)
-register struct packet *pkt;
+dodeltbl(register struct packet *pkt)
 {
 	char	*n;
 	int	stopdel;
@@ -676,10 +669,7 @@ register struct packet *pkt;
 static	char	Zkywd[5]   =   "@(#)";
 
 static void
-scanspec(spec, dtp, statp)
-char spec[];
-struct	deltab	*dtp;
-struct	stats	*statp;
+scanspec(char spec[], struct deltab *dtp, struct stats *statp)
 {
 
 	register char *lp;
@@ -1047,7 +1037,7 @@ struct	stats	*statp;
 */
 
 static void
-clean_up()
+clean_up(void)
 {
 	sclose(&gpkt);	/* if SCCS file is open, close it */
 	sfree(&gpkt);	/* free line buffer			*/
@@ -1070,8 +1060,7 @@ clean_up()
 */
 
 static void
-deltblchk(pkt)
-register struct packet *pkt;
+deltblchk(register struct packet *pkt)
 {
 	char	*n;
 	int	found;
@@ -1176,9 +1165,7 @@ register struct packet *pkt;
 */
 
 static int
-getstats(pkt, statp)
-register struct packet *pkt;
-register struct stats *statp;
+getstats(register struct packet *pkt, register struct stats *statp)
 {
 	register char *p = getline(pkt);
 
@@ -1196,9 +1183,7 @@ register struct stats *statp;
 */
 
 static int
-sidcmp(sid1, sid2)
-struct sid *sid1, *sid2;
-
+sidcmp(struct sid *sid1, struct sid *sid2)
 {
 int diff = 0;
 
@@ -1218,9 +1203,7 @@ int diff = 0;
 */
 
 static int
-getadel(pkt, dt)
-register struct packet *pkt;
-register struct deltab *dt;
+getadel(register struct packet *pkt, register struct deltab *dt)
 {
 	if (getline(pkt) == NULL)
 		fmterr(pkt);
@@ -1237,8 +1220,7 @@ register struct deltab *dt;
  * of the program is filled in in this function
 */
 static FILE *
-maket(file)
-char	*file;
+maket(char *file)
 {
 	FILE *iop;
 	mode_t cur_umask;
@@ -1267,8 +1249,7 @@ char	*file;
 */
 
 static void
-printfile(file)
-register	char	*file;
+printfile(register char *file)
 {
 #ifdef	__historic__
 	register	char	*p;
@@ -1296,8 +1277,7 @@ register	char	*file;
 */
 
 static int
-read_mod(pkt)
-register struct packet *pkt;
+read_mod(register struct packet *pkt)
 {
 	register char *p;
 	int ser;
@@ -1354,9 +1334,7 @@ register struct packet *pkt;
 */
 
 static void
-getbody(gsid, pkt)
-struct	sid	*gsid;
-struct packet *pkt;
+getbody(struct sid *gsid, struct packet *pkt)
 {
 	int	i;
 	int	status;
@@ -1378,7 +1356,7 @@ struct packet *pkt;
 		perform 'get' and redirect output
 		to standard output
 		*/
-#if	defined(PROTOTYPES) && defined(INS_BASE)
+#if	defined(INS_BASE)
 		execlp(Getpgmp, Getpgm, NOGETTEXT("-s"), NOGETTEXT("-p"), rarg, filearg, (char *)0);
 #endif
 		execlp(Getpgm, Getpgm, NOGETTEXT("-s"), NOGETTEXT("-p"), rarg, filearg, (char *)0);
@@ -1402,8 +1380,7 @@ struct packet *pkt;
 */
 
 static void
-getit(str, cp)
-register	char	*str, *cp;
+getit(register char *str, register char *cp)
 {
 	cp += 2;
 	NONBLANK(cp);
@@ -1419,10 +1396,7 @@ register	char	*str, *cp;
 */
 
 static void
-aux_create(iop, file, delchar)
-FILE	*iop;
-char	*file;
-char	delchar;
+aux_create(FILE *iop, char *file, int delchar)
 {
 
 	char	*n;
@@ -1458,16 +1432,9 @@ char	delchar;
 
 static void
 #if defined(BUG_1205145) || defined(GMT_TIME)
-prs_idsetup(gsid, pkt, dt)
+prs_idsetup(struct sid *gsid, struct packet *pkt, struct deltab *dt)
 #else
-prs_idsetup(gsid, pkt, bdate)
-#endif
-struct	sid	*gsid;
-struct	packet	*pkt;
-#if defined(BUG_1205145) || defined(GMT_TIME)
-struct	deltab	*dt;
-#else
-time_t	*bdate;
+prs_idsetup(struct sid *gsid, struct packet *pkt, time_t *bdate)
 #endif
 {
 
@@ -1513,8 +1480,7 @@ time_t	*bdate;
 */
 
 static void
-putmr(cp)
-register char	*cp;
+putmr(register char *cp)
 {
 
 	cp += 3;
@@ -1538,8 +1504,7 @@ register char	*cp;
  * (/tmp/prXXXXXX).
  */
 static void
-putsx(cp)
-register char	*cp;
+putsx(register char *cp)
 {
 
 	cp += 3;
@@ -1563,8 +1528,7 @@ register char	*cp;
 */
 
 static void
-putcom(cp)
-register char	*cp;
+putcom(register char *cp)
 {
 
 	cp += 3;
@@ -1582,9 +1546,7 @@ register char	*cp;
 */
 
 static void
-read_to(ch, pkt)
-register char	ch;
-register struct packet *pkt;
+read_to(register int ch, register struct packet *pkt)
 {
 	register char *p;
 	while (((p = getline(pkt)) != NULL) &&
@@ -1600,7 +1562,7 @@ register struct packet *pkt;
 */
 
 static void
-printflags()
+printflags(void)
 {
 	register	char	*k;
 	register	char	**sflags = gpkt.p_sflags;
@@ -1665,8 +1627,7 @@ printflags()
 */
 
 static void
-ck_spec(p)
-register char *p;
+ck_spec(register char *p)
 {
 	if (sccs_index(p, NOGETTEXT(":C:")) != -1)	/* check for Comment keyword */
 		HAD_CM = 1;

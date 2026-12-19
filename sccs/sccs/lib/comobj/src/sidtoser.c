@@ -43,9 +43,7 @@
 # include	<defines.h>
 
 int
-sidtoser(sp,pkt)
-register struct sid *sp;
-struct packet *pkt;
+sidtoser(register struct sid *sp, struct packet *pkt)
 {
 	register int n;
 	register struct idel *rdp;

@@ -37,10 +37,7 @@
 #include "sccs.h"
 
 EXPORT int
-statuscmd(nfiles, argc, argv)
-	int	nfiles;
-	int	argc;
-	char	**argv;
+statuscmd(int nfiles, int argc, char **argv)
 {
 	int	rval;
 	char	**np;

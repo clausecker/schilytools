@@ -47,15 +47,8 @@
 
 #include <defines.h>
 
-#ifdef	PROTOTYPES
 char *
 repl(char *str, char old, char new)
-#else
-char *
-repl(str,old,new)
-char *str;
-char old,new;
-#endif
 {
 	char		old_str[2];
 	

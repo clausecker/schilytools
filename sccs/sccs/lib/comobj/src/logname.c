@@ -48,7 +48,7 @@
 char saveid[50];		/* sync with hdr/defines.h */
 
 char *
-logname()
+logname(void)
 {
 	struct passwd *log_name;
 	uid_t uid;
@@ -65,8 +65,7 @@ logname()
 }
 
 char *
-sccs_user(uname)
-	char	*uname;
+sccs_user(char *uname)
 {
 	register char	*p;
 

@@ -25,8 +25,7 @@
 #include	<defines.h>
 
 void
-dtime(dt)
-	dtime_t	*dt;
+dtime(dtime_t *dt)
 {
 #ifdef	NO_NANOSECS
 	time(&dt->dt_sec);
@@ -43,10 +42,7 @@ dtime(dt)
 }
 
 void
-time2dt(dt, secs, nsecs)
-	dtime_t	*dt;
-	time_t	secs;
-	int	nsecs;
+time2dt(dtime_t *dt, time_t secs, int nsecs)
 {
 	dt->dt_sec  = secs;
 	dt->dt_nsec = nsecs;
@@ -54,8 +50,7 @@ time2dt(dt, secs, nsecs)
 }
 
 time_t
-gmtoff(crtime)
-	time_t	crtime;
+gmtoff(time_t crtime)
 {
 	struct tm	local;
 	struct tm	gmt;

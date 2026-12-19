@@ -47,23 +47,23 @@ int	setahomelen;	/* strlen(setahome) */
 int	cwdprefixlen;	/* strlen(cwdprefix) */
 int	sethomestat;	/* sethome() status flags */
 
-EXPORT	void	unsethome	__PR((void));
-EXPORT	int	xsethome	__PR((char *path));
-EXPORT	int	sethome		__PR((char *path));
-LOCAL	int	searchabs	__PR((char *path));
-LOCAL	int	dorel		__PR((char *bp, size_t len));
-LOCAL	void	mkrelhome	__PR((char *bp, size_t len, int i));
-LOCAL	int	mkprefix	__PR((char *bp, size_t len, int i));
-LOCAL	int	checkdotsccs	__PR((char *path));
-EXPORT	int	checkhome	__PR((char *path));
-LOCAL	void	gchangeset	__PR((void));
+EXPORT	void	unsethome(void);
+EXPORT	int	xsethome(char *path);
+EXPORT	int	sethome(char *path);
+LOCAL	int	searchabs(char *path);
+LOCAL	int	dorel(char *bp, size_t len);
+LOCAL	void	mkrelhome(char *bp, size_t len, int i);
+LOCAL	int	mkprefix(char *bp, size_t len, int i);
+LOCAL	int	checkdotsccs(char *path);
+EXPORT	int	checkhome(char *path);
+LOCAL	void	gchangeset(void);
 
 /*
  * Undo the effect of a previous sethome() call.
  * Free all data and change the state tu "uninitialized".
  */
 EXPORT void
-unsethome()
+unsethome(void)
 {
 	if (setrhome != NULL) {
 		free(setrhome);
@@ -95,8 +95,7 @@ unsethome()
  * A variant of sethome() that includes error handling.
  */
 EXPORT int
-xsethome(path)
-	char	*path;
+xsethome(char *path)
 {
 	int	ret;
 
@@ -122,8 +121,7 @@ xsethome(path)
  *	 1	$SET_HOME/.sccs found
  */
 EXPORT int
-sethome(path)
-	char	*path;
+sethome(char *path)
 {
 	char	buf[max(8192, PATH_MAX+1)];
 	int	len;
@@ -199,8 +197,7 @@ sethome(path)
  * the current directory.
  */
 LOCAL int
-searchabs(path)
-	char	*path;
+searchabs(char *path)
 {
 	struct stat sb;
 	char	buf[max(8192, PATH_MAX+1)];
@@ -251,9 +248,7 @@ searchabs(path)
  * work to retrieve the absolute pathname.
  */
 LOCAL int
-dorel(bp, len)
-	char	*bp;
-	size_t	len;
+dorel(char *bp, size_t len)
 {
 	struct stat sb;
 	struct stat sb2;
@@ -349,10 +344,7 @@ dorel(bp, len)
  * betweem the current dir and the project set home directory.
  */
 LOCAL void
-mkrelhome(bp, len, n)
-	char	*bp;
-	size_t	len;
-	int	n;
+mkrelhome(char *bp, size_t len, int n)
 {
 	int	isdot = bp[0] == '.' && bp[1] == '\0';
 
@@ -385,10 +377,7 @@ mkrelhome(bp, len, n)
  * scanning directories and matching inode numbers for ".".
  */
 LOCAL int
-mkprefix(bp, len, n)
-	char	*bp;
-	size_t	len;
-	int	n;
+mkprefix(char *bp, size_t len, int n)
 {
 	struct stat sb;
 	struct stat sb2;
@@ -462,8 +451,7 @@ mkprefix(bp, len, n)
  * search results.
  */
 LOCAL int
-checkdotsccs(path)
-	char	*path;
+checkdotsccs(char *path)
 {
 	struct stat sb;
 	char	buf[max(8192, PATH_MAX+1)];
@@ -525,8 +513,7 @@ checkdotsccs(path)
  * abort in case it is missing.
  */
 EXPORT int
-checkhome(path)
-	char	*path;
+checkhome(char *path)
 {
 	if (shinit != 0)
 		xsethome(path);
@@ -538,7 +525,7 @@ checkhome(path)
 }
 
 LOCAL void
-gchangeset()
+gchangeset(void)
 {
 	char		buf[max(8192, PATH_MAX+1)];
 	struct stat	_Statbuf;
@@ -557,13 +544,13 @@ gchangeset()
 }
 
 EXPORT void
-setnewmode()
+setnewmode(void)
 {
 	sethomestat |= SETHOME_NEWMODE;
 }
 
 EXPORT void
-unsetnewmode()
+unsetnewmode(void)
 {
 	sethomestat &= ~SETHOME_NEWMODE;
 }

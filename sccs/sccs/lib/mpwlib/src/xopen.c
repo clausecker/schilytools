@@ -52,9 +52,7 @@
 # include <ccstypes.h>
 
 int
-xopen(name,mode)
-char name[];
-int mode;
+xopen(char name[], int mode)
 {
 	register int fd;
 	extern char SccsError[];

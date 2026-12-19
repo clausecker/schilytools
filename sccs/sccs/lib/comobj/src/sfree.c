@@ -24,11 +24,10 @@
 #endif
 # include	<defines.h>
 
-	void	sfree		__PR((struct packet *pkt));
+	void	sfree(struct packet *pkt);
 
 void
-sfree(pkt)
-register struct packet *pkt;
+sfree(register struct packet *pkt)
 {
 	if (pkt->p_linebase)
 		free(pkt->p_linebase);

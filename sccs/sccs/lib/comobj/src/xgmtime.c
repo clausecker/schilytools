@@ -50,8 +50,7 @@
  */
 
 struct tm *
-xgmtime(t)
-	time_t	*t;
+xgmtime(time_t *t)
 {
 	time_t	tim = *t;
 	struct tm *tm;

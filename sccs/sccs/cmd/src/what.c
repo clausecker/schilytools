@@ -59,15 +59,13 @@ static int silent = FALSE;
 
 static char	pattern[]  =  NOGETTEXT("@(#)");
 
-	int	main	__PR((int argc, char **argv));
-static void	dowhat	__PR((FILE *iop));
-static int	trypat	__PR((FILE *iop, char *pat));
+	int	main(int argc, char **argv);
+static void	dowhat(FILE *iop);
+static int	trypat(FILE *iop, char *pat);
 
 
 int
-main(argc, argv)
-	int		argc;
-	register char	**argv;
+main(int argc, register char **argv)
 {
 	register int i;
 	register FILE *iop;
@@ -83,13 +81,8 @@ main(argc, argv)
 	/*
 	 * Set directory to search for general l10n SCCS messages.
 	 */
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
 	    NOGETTEXT(INS_BASE "/" SCCS_BIN_PRE "lib/locale/"));
-#else
-	(void) bindtextdomain(NOGETTEXT("SUNW_SPRO_SCCS"),
-	    NOGETTEXT("/usr/ccs/lib/locale/"));
-#endif
 
 	(void) textdomain(NOGETTEXT("SUNW_SPRO_SCCS"));
 
@@ -175,8 +168,7 @@ main(argc, argv)
 
 
 static void
-dowhat(iop)
-register FILE *iop;
+dowhat(register FILE *iop)
 {
 	register int c;
 
@@ -189,9 +181,7 @@ register FILE *iop;
 
 
 static int
-trypat(iop, pat)
-register FILE *iop;
-register char *pat;
+trypat(register FILE *iop, register char *pat)
 {
 	register int c = EOF;
 

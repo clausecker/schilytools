@@ -23,10 +23,7 @@
 #include	<defines.h>
 
 char *
-urand_ba(urandp, aurand, aurandsize)
-	register urand_t	*urandp;
-		char		*aurand;
-		size_t		aurandsize;
+urand_ba(register urand_t *urandp, char *aurand, size_t aurandsize)
 {
 	aurand[0] = '\0';
 	/*
@@ -50,8 +47,7 @@ urand_ba(urandp, aurand, aurandsize)
 }
 
 int
-urand_valid(urandp)
-	register urand_t	*urandp;
+urand_valid(register urand_t *urandp)
 {
 	int	valid = 0;
 

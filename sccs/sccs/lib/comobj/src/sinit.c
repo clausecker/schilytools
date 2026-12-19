@@ -44,19 +44,16 @@
 #endif
 # include	<defines.h>
 
-static	void	dummy_enter	__PR((struct packet *pkt, int ch, int n, struct sid *sidp));
-static	void	dummy_escdodelt	__PR((struct packet *pkt));
-static	void	dummy_fredck	__PR((struct packet *pkt));
+static	void	dummy_enter(struct packet *pkt, int ch, int n, struct sid *sidp);
+static	void	dummy_escdodelt(struct packet *pkt);
+static	void	dummy_fredck(struct packet *pkt);
 
 /*
 	Does initialization for sccs files and packet.
 */
 
 void
-sinit(pkt,file,openflag)
-register struct packet *pkt;
-register char *file;
-int openflag;
+sinit(register struct packet *pkt, register char *file, int openflag)
 {
 	register char *p;
 
@@ -68,7 +65,7 @@ int openflag;
  * that is unable to link common variables. This forces us to introduce funcs
  * that need to be called from central places to enforce to link in the vars.
  */
-extern	void __comobj __PR((void));
+extern	void __comobj(void);
 
 	__comobj();
 #endif
@@ -133,9 +130,7 @@ extern	void __comobj __PR((void));
 }
 
 char *
-checkmagic(pkt, p)
-	register struct packet	*pkt;
-	register char		*p;
+checkmagic(register struct packet *pkt, register char *p)
 {
 	register int	i;
 	register int	c;
@@ -161,11 +156,7 @@ checkmagic(pkt, p)
 
 /*ARGSUSED*/
 static void
-dummy_enter(pkt, ch, n, sidp)
-	struct packet *pkt;
-	char		ch;
-	int		n;
-	struct sid	*sidp;
+dummy_enter(struct packet *pkt, int ch, int n, struct sid *sidp)
 {
 }
 
@@ -174,8 +165,7 @@ dummy_enter(pkt, ch, n, sidp)
  */
 /*ARGSUSED*/
 static void
-dummy_escdodelt(pkt)
-	struct packet *pkt;
+dummy_escdodelt(struct packet *pkt)
 {
 }
 
@@ -184,7 +174,6 @@ dummy_escdodelt(pkt)
  */
 /*ARGSUSED*/
 static void
-dummy_fredck(pkt)
-	struct packet *pkt;
+dummy_fredck(struct packet *pkt)
 {
 }

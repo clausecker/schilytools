@@ -49,8 +49,7 @@
 #include <defines.h>
 
 int
-sccs_index(as1,as2)
-char *as1,*as2;
+sccs_index(char *as1, char *as2)
 {
 	register char *s1,*s2,c;
 	int offset;

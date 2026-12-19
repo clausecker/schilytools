@@ -49,9 +49,8 @@
 
 #ifdef	pdp11
 
-char	*zero(p,n)
-register char *p;
-register int n;
+char *
+zero(register char *p, register int n)
 {
 	char *op = p;
 	while (--n >= 0)
@@ -69,9 +68,7 @@ register int n;
  * zero(to, cnt)
  */
 EXPORT char *
-zero(to, cnt)
-	register char	*to;
-	int	cnt;
+zero(register char *to, int cnt)
 {
 		char	*oto = to;
 	register ssize_t n;

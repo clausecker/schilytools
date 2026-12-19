@@ -40,12 +40,8 @@
 
 
 pid_t
-xpopen(pfpin, pfpout, pfperr, cmd, argv)
-	FILE		**pfpin;
-	FILE		**pfpout;
-	FILE		**pfperr;
-	const char	*cmd;
-	char *const	argv[];
+xpopen(FILE **pfpin, FILE **pfpout, FILE **pfperr, const char *cmd,
+		char *const argv[])
 {
 	int	in[2];
 	int	out[2];
@@ -146,11 +142,7 @@ xpopen(pfpin, pfpout, pfperr, cmd, argv)
 }
 
 int
-xpclose(fpin, fpout, fperr, child)
-	FILE		*fpin;
-	FILE		*fpout;
-	FILE		*fperr;
-	pid_t		child;
+xpclose(FILE *fpin, FILE *fpout, FILE *fperr, pid_t child)
 {
 	int	status = 0;
 

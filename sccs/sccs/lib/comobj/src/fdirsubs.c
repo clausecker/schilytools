@@ -22,8 +22,8 @@
 #endif
 #include	<defines.h>
 
-EXPORT	int	opendirfd	__PR((const char *name));
-EXPORT	int	closedirfd	__PR((int fd));
+EXPORT	int	opendirfd(const char *name);
+EXPORT	int	closedirfd(int fd);
 
 /*
  * Open a directory as reference for fchdir() and things like openat()
@@ -31,8 +31,7 @@ EXPORT	int	closedirfd	__PR((int fd));
  * platforms.
  */
 EXPORT int
-opendirfd(name)
-	const char	*name;
+opendirfd(const char *name)
 {
 #ifdef	SCHILY_BUILD		/* use libschily */
 	return (diropen(name));
@@ -53,8 +52,7 @@ opendirfd(name)
  * Close directory in case it is open.
  */
 EXPORT int
-closedirfd(fd)
-	int	fd;
+closedirfd(int fd)
 {
 	if (fd < 0)
 		return (0);

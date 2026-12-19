@@ -44,9 +44,7 @@
 # include       <locale.h>
 
 void
-doie(pkt,ilist,elist,glist)
-struct packet *pkt;
-char *ilist, *elist, *glist;
+doie(struct packet *pkt, char *ilist, char *elist, char *glist)
 {
 	if (ilist) {
 		if (pkt->p_verbose) {

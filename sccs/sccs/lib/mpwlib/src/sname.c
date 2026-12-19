@@ -49,8 +49,8 @@
 */
 #include <defines.h>
 
-char	*sname(s)
-char *s;
+char *
+sname(char *s)
 {
 	register char *p;
 	register int n;

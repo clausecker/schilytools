@@ -24,11 +24,10 @@
 #endif
 #include	<defines.h>
 
-	void	sclose		__PR((struct packet *pkt));
+	void	sclose(struct packet *pkt);
 
 void
-sclose(pkt)
-register struct packet *pkt;
+sclose(register struct packet *pkt)
 {
 	if (pkt->p_iop)
 		(void) fclose(pkt->p_iop);
