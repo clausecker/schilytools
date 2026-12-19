@@ -2,6 +2,7 @@
 #include <schily/mconfig.h>
 
 SCHILY_2.0 {
+	opentty;
 	wcastoi;
 	wcastol;
 	wcastolb;
