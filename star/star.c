@@ -6,7 +6,7 @@ static	UConst char sccsid[] =
 #endif
 /*
  *	Copyright (c) 1985, 88-90, 92-96, 98, 99, 2000-2021 J. Schilling
- *	Copyright (c) 2022 the schilytools team
+ *	Copyright (c) 2022, 2026 the schilytools team
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -2102,16 +2102,30 @@ star_checkopts(BOOL oldtar, BOOL dodesc, BOOL usetape, int archive,
 	 */
 	if (interactive || ask_remove ||
 	    ((multivol || tsize > 0) && !newvol_script)) {
-#ifdef	JOS
-		tty = stderr;
-#else
+		BOOL	stdin_archive;
+
+		stdin_archive = (!cflag && !copyflag &&
+				!(nullout && !(uflag || rflag)) &&
+				tarfiles[0] != NULL && streql(tarfiles[0], "-"));
+		if ((tty = opentty()) == (FILE *)NULL) {
+			if (stdin_archive) {
 #ifdef	HAVE__DEV_TTY
-		if ((tty = lfilemopen("/dev/tty", "r", S_IRWALL)) == (FILE *)NULL)
-			comerr("Cannot open '/dev/tty'.\n");
+				comerr("Cannot open '/dev/tty'.\n");
 #else
-		tty = stderr;
+				comerrno(EX_BAD,
+				"No tty available and archive is stdin.\n");
 #endif
+			}
+			if (!nowarn) {
+#ifdef	HAVE__DEV_TTY
+				errmsg("Cannot open '/dev/tty', using stdin.\n");
+#else
+				errmsgno(EX_BAD,
+				"No tty available, using stdin.\n");
 #endif
+			}
+			tty = stdin;
+		}
 	}
 	if (nflag) {
 		xflag = TRUE;
@@ -3008,7 +3022,7 @@ ttyerr(FILE *f)
 	 * We may get EIO in case that we received an ignored SIGTTIN.
 	 */
 	if (ferror(f)) {
-		errmsgno(EX_BAD, "No access to tty.\n");
+		errmsg("No access to tty.\n");
 		return (TRUE);
 	}
 	if (feof(f)) {
