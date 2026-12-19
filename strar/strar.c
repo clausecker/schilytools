@@ -44,18 +44,17 @@ EXPORT	time_t	sixmonth;
 
 LOCAL	char	*options = "help,version,debug,c,x,t,v+,f*,list*,nometa,basemeta";
 
-LOCAL	void	usage	__PR((int exitcode));
-LOCAL	void	pvers	__PR((void));
-EXPORT	int	main	__PR((int ac, char *av[]));
-LOCAL	int	create	__PR((strar *info, int ac, char * const av[], FILE *f));
-LOCAL	int	send	__PR((strar *info, char *name));
-LOCAL	int	extract	__PR((strar *info));
-LOCAL	int	list	__PR((strar *info));
-LOCAL	FILE	*openlist __PR((char *listfile));
+LOCAL	void	usage(int exitcode);
+LOCAL	void	pvers(void);
+EXPORT	int	main(int ac, char *av[]);
+LOCAL	int	create(strar *info, int ac, char * const av[], FILE *f);
+LOCAL	int	send(strar *info, char *name);
+LOCAL	int	extract(strar *info);
+LOCAL	int	list(strar *info);
+LOCAL	FILE	*openlist(char *listfile);
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	strar [options] [file1...filen]\n");
 	error("Options:\n");
@@ -73,7 +72,7 @@ usage(exitcode)
 }
 
 LOCAL void
-pvers()
+pvers(void)
 {
 	gtprintf("strar %s %s (%s-%s-%s)\n\n", "1.8", "2021/08/20",
 		HOST_CPU, HOST_VENDOR, HOST_OS);
@@ -84,9 +83,7 @@ pvers()
 }
 
 int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	i;
 	int	cac;
@@ -121,7 +118,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -203,11 +200,7 @@ main(ac, av)
 }
 
 LOCAL int
-create(info, ac, av, f)
-	strar	*info;
-	int	ac;
-	char	* const av[];
-	FILE	*f;
+create(strar *info, int ac, char * const av[], FILE *f)
 {
 
 	strar_archtype(info);
@@ -233,9 +226,7 @@ create(info, ac, av, f)
 
 
 LOCAL int
-send(info, name)
-	strar	*info;
-	char	*name;
+send(strar *info, char *name)
 {
 	int	ret;
 
@@ -251,15 +242,13 @@ send(info, name)
 }
 
 LOCAL int
-extract(info)
-	strar	*info;
+extract(strar *info)
 {
 	return (strar_get(info));
 }
 
 LOCAL int
-list(info)
-	strar	*info;
+list(strar *info)
 {
 	strar_list_file(info);
 	if (info->f_size == 0)
@@ -269,8 +258,7 @@ list(info)
 }
 
 LOCAL FILE *
-openlist(listfile)
-	char	*listfile;
+openlist(char *listfile)
 {
 	FILE	*listf;
 
