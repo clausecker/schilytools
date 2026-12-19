@@ -37,16 +37,12 @@ static	UConst char sccsid[] =
 
 #include "find_misc.h"
 
-EXPORT	const char	*parsetime	__PR((const char *s,
-						struct timespec *ts));
-LOCAL	int		mosize		__PR((int y, int m));
-LOCAL	int		gnext		__PR((const char *str,
-						const char **next, int num,
-						int *digits, int *chars));
-LOCAL	int		gns		__PR((const char *str,
-						const char **next));
-LOCAL	int		gtz		__PR((const char *str,
-						const char **next));
+EXPORT	const char	*parsetime(const char *s, struct timespec *ts);
+LOCAL	int		mosize(int y, int m);
+LOCAL	int		gnext(const char *str, const char **next, int num,
+					int *digits, int *chars);
+LOCAL	int		gns(const char *str, const char **next);
+LOCAL	int		gtz(const char *str, const char **next);
 
 #undef	numeric
 #define	numeric(c)	((c) >= '0' && (c) <= '9')
@@ -60,10 +56,8 @@ LOCAL	int		gtz		__PR((const char *str,
 
 static int dmsize[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
-EXPORT	const char *
-parsetime(s, ts)
-	const	char	*s;
-	struct timespec	*ts;
+EXPORT const char *
+parsetime(const char *s, struct timespec *ts)
 {
 	char		*p;
 	struct	tm	tm;
@@ -190,9 +184,7 @@ gtime:
 }
 
 LOCAL int
-mosize(y, m)
-	int	y;
-	int	m;
+mosize(int y, int m)
 {
 
 	if (m == 2 && dysize(y) == 366)
@@ -205,12 +197,11 @@ mosize(y, m)
  * Return converted value or -2
  */
 LOCAL int
-gnext(str, next, num, digits, chars)
-	const char *str;		/* The input string		    */
-	const char **next;		/* To return the of the parsed string */
-	int	num;			/* Number of digits to convert	    */
-	int	*digits;		/* To return number of digits conv. */
-	int	*chars;			/* To return number of chars used   */
+gnext(const char *str,		/* The input string		    */
+		const char **next, /* To return the of the parsed string */
+		int num,	/* Number of digits to convert	    */
+		int *digits,	/* To return number of digits conv. */
+		int *chars)	/* To return number of chars used   */
 {
 	register int c = 0;
 	register int n = 0;
@@ -253,9 +244,7 @@ static int	nsmult[] =
  * Correct the value depending on how many digits have been read.
  */
 LOCAL int
-gns(str, next)
-	const char	*str;
-	const char	**next;
+gns(const char *str, const char **next)
 {
 	register int c = 0;
 	register int num = 9;	/* max resolution is ns */
@@ -279,9 +268,7 @@ gns(str, next)
  * Leave unexpected characters for our caller.
  */
 LOCAL int
-gtz(str, next)
-	const char	*str;
-	const char	**next;
+gtz(const char *str, const char **next)
 {
 	register int	c;
 	register int	tz;

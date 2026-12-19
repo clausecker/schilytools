@@ -58,24 +58,23 @@ EXPORT	time_t	find_now;		/* now limit (ls)		*/
 extern	BOOL	numeric;
 extern	int	verbose;
 
-LOCAL	void	modstr		__PR((FILE *f, struct stat *fs, char *s,
-					char *name, char *sname,
-					struct WALK *state));
-EXPORT	void	find_list	__PR((FILE *std[3], struct stat *fs,
-					char *name, char *sname,
-					struct WALK *state));
+LOCAL	void	modstr(FILE *f, struct stat *fs, char *s,
+				char *name, char *sname,
+				struct WALK *state);
+EXPORT	void	find_list(FILE *std[3], struct stat *fs,
+				char *name, char *sname,
+				struct WALK *state);
 
 /*
  * Convert POSIX.1 mode/permission flags into string.
  */
 LOCAL void
-modstr(f, fs, s, name, sname, state)
-	FILE		*f;		/* FILE * for error messages	 */
-	struct stat	*fs;		/* Struct stat for this file	 */
-		char	*s;		/* String to fill with mode	 */
-		char	*name;		/* Name to use for stat/readlink */
-		char	*sname;		/* Name to use for stat/readlink */
-	struct WALK	*state;		/* state from treewalk()	 */
+modstr(FILE *f,			/* FILE * for error messages	 */
+		struct stat *fs, /* Struct stat for this file	 */
+		char *s,	/* String to fill with mode	 */
+		char *name,	/* Name to use for stat/readlink */
+		char *sname,	/* Name to use for stat/readlink */
+		struct WALK *state) /* state from treewalk()	 */
 {
 	register char	*mstr = "xwrxwrxwr";
 	register char	*str = s;
@@ -141,12 +140,11 @@ modstr(f, fs, s, name, sname, state)
 }
 
 EXPORT void
-find_list(std, fs, name, sname, state)
-	FILE		*std[3];	/* To redirect stdin/stdout/err	 */
-	struct stat	*fs;		/* Struct stat for this file	 */
-	char		*name;		/* Complete path name		 */
-	char		*sname;		/* Name to use for stat/readlink */
-	struct WALK	*state;		/* state from treewalk()	 */
+find_list(FILE *std[3],		/* To redirect stdin/stdout/err	 */
+		struct stat *fs, /* Struct stat for this file	 */
+		char *name,	/* Complete path name		 */
+		char *sname,	/* Name to use for stat/readlink */
+		struct WALK *state) /* state from treewalk()	 */
 {
 		time_t	*tp;
 		char	*tstr;

@@ -164,65 +164,69 @@ LOCAL	time_t	find_xnow;		/* The exact start time		*/
 
 LOCAL	findn_t	Printnode = { 0, 0, 0, PRINT };
 
-EXPORT	void	find_argsinit	__PR((finda_t *fap));
-EXPORT	void	find_sqinit	__PR((squit_t *quit));
-EXPORT	void	find_timeinit	__PR((time_t now));
-EXPORT	findn_t	*find_printnode	__PR((void));
-EXPORT	findn_t	*find_addprint	__PR((findn_t *np, finda_t *fap));
-LOCAL	findn_t	*allocnode	__PR((finda_t *fap));
-EXPORT	void	find_free	__PR((findn_t *t, finda_t *fap));
-LOCAL	void	find_freenode	__PR((findn_t *t));
-LOCAL	void	nexttoken	__PR((finda_t *fap));
-LOCAL	BOOL	_nexttoken	__PR((finda_t *fap));
-LOCAL	void	badopt		__PR((finda_t *fap, char *word));
-LOCAL	void	errjmp		__PR((finda_t *fap, int err));
-EXPORT	int	find_token	__PR((char *word));
-EXPORT	char	*find_tname	__PR((int op));
-LOCAL	char	*nextarg	__PR((finda_t *fap, findn_t *t));
-EXPORT	findn_t	*find_parse	__PR((finda_t *fap));
-LOCAL	findn_t	*parse		__PR((finda_t *fap));
-LOCAL	findn_t	*parseand	__PR((finda_t *fap));
-LOCAL	findn_t	*parseprim	__PR((finda_t *fap));
-EXPORT	void	find_firstprim	__PR((int *pac, char *const **pav));
-EXPORT	BOOL	find_primary	__PR((findn_t *t, int op));
-EXPORT	BOOL	find_pname	__PR((findn_t *t, char *word));
-EXPORT	BOOL	find_hasprint	__PR((findn_t *t));
-EXPORT	BOOL	find_hasexec	__PR((findn_t *t));
+EXPORT	void	find_argsinit(finda_t *fap);
+EXPORT	void	find_sqinit(squit_t *quit);
+EXPORT	void	find_timeinit(time_t now);
+EXPORT	findn_t	*find_printnode(void);
+EXPORT	findn_t	*find_addprint(findn_t *np, finda_t *fap);
+LOCAL	findn_t	*allocnode(finda_t *fap);
+EXPORT	void	find_free(findn_t *t, finda_t *fap);
+LOCAL	void	find_freenode(findn_t *t);
+LOCAL	void	nexttoken(finda_t *fap);
+LOCAL	BOOL	_nexttoken(finda_t *fap);
+LOCAL	void	badopt(finda_t *fap, char *word);
+LOCAL	void	errjmp(finda_t *fap, int err);
+EXPORT	int	find_token(char *word);
+EXPORT	char	*find_tname(int op);
+LOCAL	char	*nextarg(finda_t *fap, findn_t *t);
+EXPORT	findn_t	*find_parse(finda_t *fap);
+LOCAL	findn_t	*parse(finda_t *fap);
+LOCAL	findn_t	*parseand(finda_t *fap);
+LOCAL	findn_t	*parseprim(finda_t *fap);
+EXPORT	void	find_firstprim(int *pac, char *const **pav);
+EXPORT	BOOL	find_primary(findn_t *t, int op);
+EXPORT	BOOL	find_pname(findn_t *t, char *word);
+EXPORT	BOOL	find_hasprint(findn_t *t);
+EXPORT	BOOL	find_hasexec(findn_t *t);
 #ifdef	FIND_MAIN
-LOCAL	int	walkfunc	__PR((char *nm, struct stat *fs, int type, struct WALK *state));
+LOCAL	int	walkfunc(char *nm, struct stat *fs, int type,
+				struct WALK *state);
 #endif
 #ifdef	__FIND__
-LOCAL	inline BOOL find_expr	__PR((char *f, char *ff, struct stat *fs, struct WALK *state, findn_t *t));
+LOCAL	inline BOOL find_expr(char *f, char *ff, struct stat *fs,
+				struct WALK *state, findn_t *t);
 #else
-EXPORT	BOOL	find_expr	__PR((char *f, char *ff, struct stat *fs, struct WALK *state, findn_t *t));
+EXPORT	BOOL	find_expr(char *f, char *ff, struct stat *fs,
+				struct WALK *state, findn_t *t);
 #endif
-LOCAL	BOOL	docall		__PR((char *f, findn_t *t, int ac, char **av, struct WALK *state));
+LOCAL	BOOL	docall(char *f, findn_t *t, int ac, char **av,
+				struct WALK *state);
 #ifdef	HAVE_FORK
-LOCAL	BOOL	doexec		__PR((char *f, findn_t *t, int ac, char **av, struct WALK *state));
+LOCAL	BOOL	doexec(char *f, findn_t *t, int ac, char **av,
+				struct WALK *state);
 #endif
-LOCAL	int	countenv	__PR((void));
-LOCAL	int	argsize		__PR((finda_t *fap, int xtype));
-LOCAL	int	extype		__PR((char *name));
+LOCAL	int	countenv(void);
+LOCAL	int	argsize(finda_t *fap, int xtype);
+LOCAL	int	extype(char *name);
 #ifdef	MULTI_ARG_MAX
-LOCAL	int	xargsize	__PR((int xtype, int maxarg));
+LOCAL	int	xargsize(int xtype, int maxarg);
 #endif
-LOCAL	BOOL	pluscreate	__PR((FILE *f, int ac, char **av, finda_t *fap));
+LOCAL	BOOL	pluscreate(FILE *f, int ac, char **av, finda_t *fap);
 #ifdef	HAVE_FORK
-LOCAL	BOOL	plusexec	__PR((char *f, findn_t *t, struct WALK *state));
+LOCAL	BOOL	plusexec(char *f, findn_t *t, struct WALK *state);
 #endif
-EXPORT	int	find_plusflush	__PR((void *p, struct WALK *state));
-EXPORT	void	find_usage	__PR((FILE *f));
-EXPORT	char	*find_strvers	__PR((void));
-EXPORT	int	find_vers	__PR((void));
+EXPORT	int	find_plusflush(void *p, struct WALK *state);
+EXPORT	void	find_usage(FILE *f);
+EXPORT	char	*find_strvers(void);
+EXPORT	int	find_vers(void);
 #ifdef	FIND_MAIN
-LOCAL	int	getflg		__PR((char *optstr, long *argp));
-EXPORT	int	main		__PR((int ac, char **av));
+LOCAL	int	getflg(char *optstr, long *argp);
+EXPORT	int	main(int ac, char **av);
 #endif
 
 
 EXPORT void
-find_argsinit(fap)
-	finda_t	*fap;
+find_argsinit(finda_t *fap)
 {
 	fap->Argc = 0;
 	fap->Argv = (char **)NULL;
@@ -246,15 +250,13 @@ find_argsinit(fap)
 }
 
 EXPORT void
-find_sqinit(quit)
-	squit_t	*quit;
+find_sqinit(squit_t *quit)
 {
 	zerobytes(quit, sizeof (*quit));
 }
 
 EXPORT void
-find_timeinit(now)
-	time_t	now;
+find_timeinit(time_t now)
 {
 	find_xnow	= now;
 	find_now	= now + 60;
@@ -262,7 +264,7 @@ find_timeinit(now)
 }
 
 EXPORT findn_t *
-find_printnode()
+find_printnode(void)
 {
 	return (&Printnode);
 }
@@ -271,9 +273,7 @@ find_printnode()
  * Add a -print node to the parsed tree if there is no action already.
  */
 EXPORT findn_t *
-find_addprint(np, fap)
-	findn_t	*np;
-	finda_t	*fap;
+find_addprint(findn_t *np, finda_t *fap)
 {
 	findn_t	*n;
 
@@ -293,8 +293,7 @@ find_addprint(np, fap)
  *	find_addprint(), parse(), parseand(), parseprim()
  */
 LOCAL findn_t *
-allocnode(fap)
-	finda_t	*fap;
+allocnode(finda_t *fap)
 {
 	findn_t *n;
 
@@ -311,9 +310,7 @@ allocnode(fap)
 }
 
 EXPORT void
-find_free(t, fap)
-	findn_t	*t;
-	finda_t	*fap;
+find_free(findn_t *t, finda_t *fap)
 {
 	if (fap != NULL) {
 		struct plusargs *p;
@@ -329,8 +326,7 @@ find_free(t, fap)
 }
 
 LOCAL void
-find_freenode(t)
-	findn_t	*t;
+find_freenode(findn_t *t)
 {
 	if (t == (findn_t *)NULL || t == &Printnode)
 		return;
@@ -364,8 +360,7 @@ find_freenode(t)
 }
 
 LOCAL void
-nexttoken(fap)
-	register finda_t	*fap;
+nexttoken(register finda_t *fap)
 {
 	if (!_nexttoken(fap)) {
 		errjmp(fap, EX_BAD);
@@ -377,8 +372,7 @@ nexttoken(fap)
  * No errjmp() variant of nexttoken(), returns FALSE on error.
  */
 LOCAL BOOL
-_nexttoken(fap)
-	register finda_t	*fap;
+_nexttoken(register finda_t *fap)
 {
 	register char	*word;
 	register char	*tail;
@@ -410,9 +404,7 @@ _nexttoken(fap)
 }
 
 LOCAL void
-badopt(fap, word)
-	finda_t	*fap;
-	char	*word;
+badopt(finda_t *fap, char *word)
 {
 	ferrmsgno(fap->std[2], EX_BAD, _("Bad Option: '%s'.\n"), word);
 	find_usage(fap->std[2]);
@@ -420,9 +412,7 @@ badopt(fap, word)
 }
 
 LOCAL void
-errjmp(fap, err)
-	register finda_t	*fap;
-		int		err;
+errjmp(register finda_t *fap, int err)
 {
 	fap->primtype	= FIND_ERRARG;	/* Mark as "parse aborted"	*/
 	fap->error	= err;		/* Set error return		*/
@@ -432,8 +422,7 @@ errjmp(fap, err)
 }
 
 EXPORT int
-find_token(word)
-	register char	*word;
+find_token(register char *word)
 {
 	char	**tp;
 	char	*tn;
@@ -470,8 +459,7 @@ bad:
 }
 
 EXPORT char *
-find_tname(op)
-	int	op;
+find_tname(int op)
 {
 	if (op >= 0 && op < NTOK)
 		return (tokennames[op]);
@@ -479,9 +467,7 @@ find_tname(op)
 }
 
 LOCAL char *
-nextarg(fap, t)
-	finda_t	*fap;
-	findn_t	*t;
+nextarg(finda_t *fap, findn_t *t)
 {
 	if (fap->Argc-- <= 0) {
 		char	*prim	= NULL;
@@ -513,8 +499,7 @@ nextarg(fap, t)
 }
 
 EXPORT findn_t *
-find_parse(fap)
-	finda_t	*fap;
+find_parse(finda_t *fap)
 {
 	findn_t		*ret;
 
@@ -539,8 +524,7 @@ find_parse(fap)
 }
 
 LOCAL findn_t *
-parse(fap)
-	finda_t	*fap;
+parse(finda_t *fap)
 {
 	findn_t	*n;
 
@@ -571,8 +555,7 @@ err:
 }
 
 LOCAL findn_t *
-parseand(fap)
-	finda_t	*fap;
+parseand(finda_t *fap)
 {
 	findn_t	*n;
 
@@ -609,8 +592,7 @@ err:
 }
 
 LOCAL findn_t *
-parseprim(fap)
-	finda_t	*fap;
+parseprim(finda_t *fap)
 {
 	sigjmps_t	jmp;
 	sigjmps_t	*ojmp = fap->jmp;
@@ -1329,9 +1311,7 @@ parseprim(fap)
 #define	S_ALLMODES	(S_ALLFLAGS | S_ALLPERM)
 
 EXPORT void
-find_firstprim(pac, pav)
-	int	*pac;
-	char    *const *pav[];
+find_firstprim(int *pac, char *const **pav)
 {
 	register int	cac  = *pac;
 	register char *const *cav = *pav;
@@ -1347,9 +1327,7 @@ find_firstprim(pac, pav)
 }
 
 EXPORT BOOL
-find_primary(t, op)
-	findn_t	*t;
-	int	op;
+find_primary(findn_t *t, int op)
 {
 	BOOL	ret = FALSE;
 
@@ -1384,9 +1362,7 @@ find_primary(t, op)
 }
 
 EXPORT BOOL
-find_pname(t, word)
-	findn_t	*t;
-	char	*word;
+find_pname(findn_t *t, char *word)
 {
 	if (streql(word, "-exec+"))
 		return (find_primary(t, EXECPLUS));
@@ -1396,8 +1372,7 @@ find_pname(t, word)
 }
 
 EXPORT BOOL
-find_hasprint(t)
-	findn_t	*t;
+find_hasprint(findn_t *t)
 {
 	if (t == NULL)
 		return (FALSE);
@@ -1411,8 +1386,7 @@ find_hasprint(t)
 }
 
 EXPORT BOOL
-find_hasexec(t)
-	findn_t	*t;
+find_hasexec(findn_t *t)
 {
 	if (t == NULL)
 		return (FALSE);
@@ -1430,11 +1404,7 @@ find_hasexec(t)
 
 #ifdef	FIND_MAIN
 LOCAL int
-walkfunc(nm, fs, type, state)
-	char		*nm;
-	struct stat	*fs;
-	int		type;
-	struct WALK	*state;
+walkfunc(char *nm, struct stat *fs, int type, struct WALK *state)
 {
 	if (type == WALK_NS) {
 		ferrmsg(state->std[2], _("Cannot stat '%s'.\n"), nm);
@@ -1472,12 +1442,9 @@ LOCAL inline BOOL
 #else
 EXPORT BOOL
 #endif
-find_expr(f, ff, fs, state, t)
-	char		*f;	/* path name */
-	char		*ff;	/* file name */
-	struct stat	*fs;
-	struct WALK	*state;
-	findn_t		*t;
+find_expr(char *f,		/* path name */
+		char *ff,	/* file name */
+		struct stat *fs, struct WALK *state, findn_t *t)
 {
 	time_t	xtime;
 	FILE	*fp = state->std[1];
@@ -2145,12 +2112,7 @@ find_expr(f, ff, fs, state, t)
 }
 
 LOCAL BOOL
-docall(f, t, ac, av, state)
-	char	*f;
-	findn_t	*t;
-	int	ac;
-	char	**av;
-	struct WALK *state;
+docall(char *f, findn_t *t, int ac, char **av, struct WALK *state)
 {
 		char	*xav[32];
 	register char	**pp = av;
@@ -2208,12 +2170,7 @@ docall(f, t, ac, av, state)
 
 #ifdef	HAVE_FORK
 LOCAL BOOL
-doexec(f, t, ac, av, state)
-	char	*f;
-	findn_t	*t;
-	int	ac;
-	char	**av;
-	struct WALK *state;
+doexec(char *f, findn_t *t, int ac, char **av, struct WALK *state)
 {
 #ifdef	HAVE_VFORK
 	char	** volatile aav = NULL;
@@ -2411,7 +2368,7 @@ extern	char **environ;
  * Return the number of environment entries including the final NULL pointer.
  */
 LOCAL int
-countenv()
+countenv(void)
 {
 	register int	evs = 0;
 	register char	**ep;
@@ -2430,9 +2387,7 @@ countenv()
  * program to do own exec(2) calls with slightly increased arg size.
  */
 LOCAL int
-argsize(fap, xtype)
-	finda_t	*fap;
-	int	xtype;
+argsize(finda_t *fap, int xtype)
 {
 	if (fap->argsize == 0) {
 		register int	evs = 0;
@@ -2497,8 +2452,7 @@ argsize(fap, xtype)
  *	64	a 64 bit binary
  */
 LOCAL int
-extype(name)
-	char	*name;
+extype(char *name)
 {
 	int	f;
 	char	*xname;
@@ -2545,9 +2499,7 @@ extype(name)
  * correct maxarg based on the target binary type.
  */
 LOCAL int
-xargsize(xtype, maxarg)
-	int	xtype;
-	int	maxarg;
+xargsize(int xtype, int maxarg)
 {
 	/*
 	 * Set up a safe fallback in case we are not able to determine the
@@ -2572,11 +2524,7 @@ xargsize(xtype, maxarg)
 #endif
 
 LOCAL BOOL
-pluscreate(f, ac, av, fap)
-	FILE	*f;
-	int	ac;
-	char	**av;
-	finda_t	*fap;
+pluscreate(FILE *f, int ac, char **av, finda_t *fap)
 {
 	struct plusargs	*pp;
 	register char	**ap = av;
@@ -2665,10 +2613,7 @@ pluscreate(f, ac, av, fap)
 
 #ifdef	HAVE_FORK
 LOCAL BOOL
-plusexec(f, t, state)
-	char	*f;
-	findn_t	*t;
-	struct WALK *state;
+plusexec(char *f, findn_t *t, struct WALK *state)
 {
 	register struct plusargs *pp = (struct plusargs *)t->this;
 #ifdef	PLUS_DEBUG
@@ -2720,9 +2665,7 @@ plusexec(f, t, state)
 #endif	/* HAVE_FORK */
 
 EXPORT int
-find_plusflush(p, state)
-	void	*p;
-	struct WALK *state;
+find_plusflush(void *p, struct WALK *state)
 {
 	struct plusargs	*plusp = p;
 	BOOL		ret = TRUE;
@@ -2749,8 +2692,7 @@ find_plusflush(p, state)
 }
 
 EXPORT void
-find_usage(f)
-	FILE	*f;
+find_usage(FILE *f)
 {
 	fprintf(f, _("Usage:	%s [options] [path_1 ... path_n] [expression]\n"), get_progname());
 	fprintf(f, _("Options:\n"));
@@ -2851,13 +2793,13 @@ find_usage(f)
 }
 
 EXPORT char *
-find_strvers()
+find_strvers(void)
 {
 	return (strvers);
 }
 
 EXPORT int
-find_vers()
+find_vers(void)
 {
 	return (VERSION_NUM);
 }
@@ -2866,9 +2808,7 @@ find_vers()
 
 /* ARGSUSED */
 LOCAL int
-getflg(optstr, argp)
-	char	*optstr;
-	long	*argp;
+getflg(char *optstr, long *argp)
 {
 	if (optstr[1] != '\0')
 		return (-1);
@@ -2891,9 +2831,7 @@ getflg(optstr, argp)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	**av;
+main(int ac, char **av)
 {
 	int	cac  = ac;
 	int	ret  = 0;

@@ -40,20 +40,18 @@ static	UConst char sccsid[] =
 #define	lstat	stat
 #endif
 
-EXPORT	char	*fetchdir	__PR((char *dir, size_t *entp, size_t *lenp,
-						ino_t **inop));
+EXPORT	char	*fetchdir(char *dir, size_t *entp, size_t *lenp, ino_t **inop);
 #ifdef	HAVE_DIRENT_D_TYPE
-LOCAL	int	fdt		__PR((int type));
+LOCAL	int	fdt(int type);
 #endif
-EXPORT	char	*dfetchdir	__PR((DIR *dir, char *dir_name, size_t *entp,
-						size_t *lenp, ino_t **inop));
+EXPORT	char	*dfetchdir(DIR *dir, char *dir_name, size_t *entp,
+				size_t *lenp, ino_t **inop);
 
 EXPORT char *
-fetchdir(dir, entp, lenp, inop)
-	char	*dir;			/* The name of the directory	  */
-	size_t	*entp;			/* Pointer to # of entries found  */
-	size_t	*lenp;			/* Pointer to len of returned str */
-	ino_t	**inop;			/* Pointer to returned inode array */
+fetchdir(char *dir,		/* The name of the directory	  */
+		size_t *entp,	/* Pointer to # of entries found  */
+		size_t *lenp,	/* Pointer to len of returned str */
+		ino_t **inop)	/* Pointer to returned inode array */
 {
 	char	*ret;
 	DIR	*d = opendir(dir);
@@ -67,8 +65,7 @@ fetchdir(dir, entp, lenp, inop)
 
 #ifdef	HAVE_DIRENT_D_TYPE
 LOCAL int
-fdt(type)
-	int	type;
+fdt(int type)
 {
 	switch (type) {
 
@@ -110,12 +107,11 @@ fdt(type)
  * The end of the returned string contains two additional null character.
  */
 EXPORT char *
-dfetchdir(d, dir_name, entp, lenp, inop)
-	DIR	*d;
-	char	*dir_name;		/* The name of the directory	  */
-	size_t	*entp;			/* Pointer to # of entries found  */
-	size_t	*lenp;			/* Pointer to len of returned str */
-	ino_t	**inop;			/* Pointer to returned inode array */
+dfetchdir(DIR *d,
+		char *dir_name,	/* The name of the directory	  */
+		size_t *entp,	/* Pointer to # of entries found  */
+		size_t *lenp,	/* Pointer to len of returned str */
+		ino_t **inop)	/* Pointer to returned inode array */
 {
 		char	*erg = NULL;
 		size_t	esize = 2;

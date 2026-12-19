@@ -56,9 +56,9 @@
 #endif
 #endif
 
-extern	BOOL	has_acl		__PR((FILE *f, char *name, char *sname, struct stat *sp));
-extern	BOOL	has_xattr	__PR((FILE *f, char *sname));
+extern	BOOL	has_acl(FILE *f, char *name, char *sname, struct stat *sp);
+extern	BOOL	has_xattr(FILE *f, char *sname);
 
-extern	const char	*parsetime __PR((const char *s, struct timespec *ts));
+extern	const char	*parsetime(const char *s, struct timespec *ts);
 
 #endif	/* _FIND_MISC_H */

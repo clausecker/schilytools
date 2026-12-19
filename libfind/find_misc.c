@@ -60,15 +60,11 @@ typedef struct acl	aclent_t;
 #define	MIN_ACL_ENTRIES	NACLBASE
 #endif
 
-EXPORT	BOOL	has_acl		__PR((FILE *f, char *name, char *sname, struct stat *sp));
-EXPORT	BOOL	has_xattr	__PR((FILE *f, char *sname));
+EXPORT	BOOL	has_acl(FILE *f, char *name, char *sname, struct stat *sp);
+EXPORT	BOOL	has_xattr(FILE *f, char *sname);
 
 EXPORT BOOL
-has_acl(f, name, sname, sp)
-	FILE	*f;
-	char	*name;
-	char	*sname;
-	struct stat *sp;
+has_acl(FILE *f, char *name, char *sname, struct stat *sp)
 {
 #ifdef	USE_ACL
 #ifdef	HAVE_SUN_ACL	/* Solaris & UnixWare */
@@ -158,9 +154,7 @@ has_acl(f, name, sname, sp)
 }
 
 EXPORT BOOL
-has_xattr(f, sname)
-	FILE	*f;
-	char	*sname;
+has_xattr(FILE *f, char *sname)
 {
 #ifdef	_PC_XATTR_EXISTS
 		return (pathconf(sname, _PC_XATTR_EXISTS) > 0);

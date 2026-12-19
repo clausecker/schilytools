@@ -91,10 +91,10 @@ extern	char **environ;
 #define	lstat	stat
 #endif
 #ifndef	HAVE_DECL_STAT
-extern int stat	__PR((const char *, struct stat *));
+extern int stat(const char *, struct stat *);
 #endif
 #ifndef	HAVE_DECL_LSTAT
-extern int lstat __PR((const char *, struct stat *));
+extern int lstat(const char *, struct stat *);
 #endif
 
 #define	IS_UFS(p)	((p)[0] == 'u' && \
@@ -135,46 +135,39 @@ struct pdirs {
 };
 
 
-typedef	int	(*statfun)	__PR((const char *_nm, struct stat *_fs,
-						struct pdirs *_pd));
-typedef	DIR	*(*opendirfun)	__PR((const char *_nm, struct pdirs *_pd));
+typedef	int	(*statfun)(const char *_nm, struct stat *_fs,
+				struct pdirs *_pd);
+typedef	DIR	*(*opendirfun)(const char *_nm, struct pdirs *_pd);
 
-EXPORT	int	treewalk	__PR((char *nm, walkfun fn,
-						struct WALK *_state));
-LOCAL	int	walk		__PR((char *nm, statfun sf, walkfun fn,
-						struct WALK *state,
-						struct pdirs *last));
-LOCAL	size_t	incr_dspace	__PR((FILE *f, struct twvars *varp, size_t amt));
-EXPORT	void	walkinitstate	__PR((struct WALK *_state));
-EXPORT	void	*walkopen	__PR((struct WALK *_state));
-EXPORT	int	walkgethome	__PR((struct WALK *_state));
-EXPORT	int	walkhome	__PR((struct WALK *_state));
-EXPORT	int	walkclose	__PR((struct WALK *_state));
-EXPORT	size_t	walknlen	__PR((struct WALK *_state));
-LOCAL	int	xchdotdot	__PR((struct pdirs *last, size_t tail,
-						struct WALK *_state));
-LOCAL	int	xchdir		__PR((char *p));
+EXPORT	int	treewalk(char *nm, walkfun fn, struct WALK *_state);
+LOCAL	int	walk(char *nm, statfun sf, walkfun fn,
+				struct WALK *state, struct pdirs *last);
+LOCAL	size_t	incr_dspace(FILE *f, struct twvars *varp, size_t amt);
+EXPORT	void	walkinitstate(struct WALK *_state);
+EXPORT	void	*walkopen(struct WALK *_state);
+EXPORT	int	walkgethome(struct WALK *_state);
+EXPORT	int	walkhome(struct WALK *_state);
+EXPORT	int	walkclose(struct WALK *_state);
+EXPORT	size_t	walknlen(struct WALK *_state);
+LOCAL	int	xchdotdot(struct pdirs *last, size_t tail,
+				struct WALK *_state);
+LOCAL	int	xchdir(char *p);
 
-LOCAL	int	wstat		__PR((const char *nm, struct stat *sp,
-					struct pdirs *pd));
-LOCAL	int	wlstat		__PR((const char *nm, struct stat *sp,
-					struct pdirs *pd));
+LOCAL	int	wstat(const char *nm, struct stat *sp, struct pdirs *pd);
+LOCAL	int	wlstat(const char *nm, struct stat *sp, struct pdirs *pd);
 
-LOCAL	int	wdstat		__PR((const char *nm, struct stat *sp,
-					struct pdirs *pd));
-LOCAL	int	wdlstat		__PR((const char *nm, struct stat *sp,
-					struct pdirs *pd));
+LOCAL	int	wdstat(const char *nm, struct stat *sp, struct pdirs *pd);
+LOCAL	int	wdlstat(const char *nm, struct stat *sp, struct pdirs *pd);
 
 #ifdef	USE_DIRFD
-LOCAL	DIR	*nopendir	__PR((const char *name, struct pdirs *pd));
-LOCAL	DIR	*dopendir	__PR((const char *name, struct pdirs *pd));
+LOCAL	DIR	*nopendir(const char *name, struct pdirs *pd);
+LOCAL	DIR	*dopendir(const char *name, struct pdirs *pd);
 #endif
 
 EXPORT int
-treewalk(nm, fn, state)
-	char		*nm;	/* The name to start walking		*/
-	walkfun		fn;	/* The function to call for each node	*/
-	struct WALK	*state; /* Walk state				*/
+treewalk(char *nm,		/* The name to start walking		*/
+		walkfun fn,	/* The function to call for each node	*/
+		struct WALK *state) /* Walk state			*/
 {
 	struct twvars	vars;
 	statfun		statf = wstat;
@@ -265,12 +258,11 @@ treewalk(nm, fn, state)
 }
 
 LOCAL int
-walk(nm, sf, fn, state, last)
-	char		*nm;	/* The current name for the walk	*/
-	statfun		sf;	/* stat() or lstat()			*/
-	walkfun		fn;	/* The function to call for each node	*/
-	struct WALK	*state;	/* For communication with (*fn)()	*/
-	struct pdirs	*last;	/* This helps to avoid loops		*/
+walk(char *nm,			/* The current name for the walk	*/
+		statfun sf,	/* stat() or lstat()			*/
+		walkfun fn,	/* The function to call for each node	*/
+		struct WALK *state, /* For communication with (*fn)()	*/
+		struct pdirs *last) /* This helps to avoid loops	*/
 {
 	struct pdirs	thisd;
 	struct stat	fs;
@@ -655,10 +647,7 @@ out:
 }
 
 LOCAL size_t
-incr_dspace(f, varp, amt)
-	FILE		*f;
-	struct twvars	*varp;
-	size_t		amt;
+incr_dspace(FILE *f, struct twvars *varp, size_t amt)
 {
 	size_t	incr = DIR_INCR;
 	char	*new;
@@ -680,8 +669,7 @@ incr_dspace(f, varp, amt)
  * Call first to create a useful WALK state default.
  */
 EXPORT void
-walkinitstate(state)
-	struct WALK	*state;
+walkinitstate(struct WALK *state)
 {
 	state->base = 0;
 	state->flags = state->level = state->walkflags = 0;
@@ -702,8 +690,7 @@ walkinitstate(state)
  * For users that do not call treewalk(), e.g. star in extract mode.
  */
 EXPORT void *
-walkopen(state)
-	struct WALK	*state;
+walkopen(struct WALK *state)
 {
 	struct twvars	*varp = __fjmalloc(state->std[2],
 					sizeof (struct twvars), "walk vars",
@@ -727,8 +714,7 @@ walkopen(state)
 }
 
 EXPORT int
-walkgethome(state)
-	struct WALK	*state;
+walkgethome(struct WALK *state)
 {
 	struct twvars	*varp = state->twprivate;
 	int		err = EX_BAD;
@@ -780,8 +766,7 @@ walkgethome(state)
  * Walk back to the directory from where treewalk() has been started.
  */
 EXPORT int
-walkhome(state)
-	struct WALK	*state;
+walkhome(struct WALK *state)
 {
 	struct twvars	*varp = state->twprivate;
 
@@ -803,8 +788,7 @@ walkhome(state)
  * In the other case, it is assumed that walkcwd() is called after walkhome().
  */
 EXPORT int
-walkcwd(state)
-	struct WALK	*state;
+walkcwd(struct WALK *state)
 {
 	struct twvars	*varp = state->twprivate;
 	char		c;
@@ -837,8 +821,7 @@ walkcwd(state)
 }
 
 EXPORT int
-walkclose(state)
-	struct WALK	*state;
+walkclose(struct WALK *state)
 {
 	int		ret = 0;
 	struct twvars	*varp = state->twprivate;
@@ -863,8 +846,7 @@ walkclose(state)
  * Return length of last pathnmame component.
  */
 EXPORT size_t
-walknlen(state)
-	struct WALK	*state;
+walknlen(struct WALK *state)
 {
 	struct twvars	*varp = state->twprivate;
 
@@ -876,9 +858,7 @@ walknlen(state)
  * This is e.g. used with "star -c list=name -find ...".
  */
 EXPORT void
-walksname(name, state)
-	char		*name;
-	struct WALK	*state;
+walksname(char *name, struct WALK *state)
 {
 	struct twvars	*varp = state->twprivate;
 	char		*p;
@@ -897,10 +877,7 @@ walksname(name, state)
  * so "last" is known to be != NULL.
  */
 LOCAL int
-xchdotdot(last, tail, state)
-	struct pdirs	*last;
-	size_t		tail;
-	struct WALK	*state;
+xchdotdot(struct pdirs *last, size_t tail, struct WALK *state)
 {
 	struct twvars	*varp = state->twprivate;
 	char	c;
@@ -948,8 +925,7 @@ xchdotdot(last, tail, state)
 }
 
 LOCAL int
-xchdir(p)
-	char	*p;
+xchdir(char *p)
 {
 	char	*p2;
 
@@ -971,10 +947,7 @@ xchdir(p)
  * Use vanilla stat()
  */
 LOCAL int
-wstat(nm, sp, pd)
-	const char	*nm;
-	struct stat	*sp;
-	struct pdirs	*pd;
+wstat(const char *nm, struct stat *sp, struct pdirs *pd)
 {
 #ifdef	HAVE_FSTATAT
 	return (fstatat(AT_FDCWD, nm, sp, _AT_TRIGGER));
@@ -988,10 +961,7 @@ wstat(nm, sp, pd)
  * Use vanilla lstat()
  */
 LOCAL int
-wlstat(nm, sp, pd)
-	const char	*nm;
-	struct stat	*sp;
-	struct pdirs	*pd;
+wlstat(const char *nm, struct stat *sp, struct pdirs *pd)
 {
 #ifdef	HAVE_FSTATAT
 	return (fstatat(AT_FDCWD, nm, sp, AT_SYMLINK_NOFOLLOW|_AT_TRIGGER));
@@ -1005,10 +975,7 @@ wlstat(nm, sp, pd)
  * Use vanilla stat()/statat() based on the directory fd.
  */
 LOCAL int
-wdstat(nm, sp, pd)
-	const char	*nm;
-	struct stat	*sp;
-	struct pdirs	*pd;
+wdstat(const char *nm, struct stat *sp, struct pdirs *pd)
 {
 	int	fd;
 
@@ -1031,10 +998,7 @@ wdstat(nm, sp, pd)
  * Use vanilla lstat()/statat() based on the directory fd.
  */
 LOCAL int
-wdlstat(nm, sp, pd)
-	const char	*nm;
-	struct stat	*sp;
-	struct pdirs	*pd;
+wdlstat(const char *nm, struct stat *sp, struct pdirs *pd)
 {
 	int	fd;
 
@@ -1058,9 +1022,7 @@ wdlstat(nm, sp, pd)
  */
 /* ARGSUSED */
 LOCAL DIR *
-nopendir(name, pd)
-	const char	*name;
-	struct pdirs	*pd;
+nopendir(const char *name, struct pdirs *pd)
 {
 	return (opendir(name));
 }
@@ -1069,9 +1031,7 @@ nopendir(name, pd)
  * Open directory WALK_CHDIR is not set.
  */
 LOCAL DIR *
-dopendir(name, pd)
-	const char	*name;
-	struct pdirs	*pd;
+dopendir(const char *name, struct pdirs *pd)
 {
 	char	*nm;
 	char	*p;

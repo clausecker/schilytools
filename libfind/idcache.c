@@ -58,28 +58,20 @@ LOCAL	uid_t	_uid_nobody;		/* Uid for user "nobody"    */
 LOCAL	gid_t	_gid_nobody;		/* Gid for user "nobody"    */
 LOCAL	BOOL	name_init = FALSE;
 
-EXPORT	BOOL	ic_nameuid	__PR((char *name, int namelen, uid_t uid));
-EXPORT	BOOL	ic_uidname	__PR((char *name, int namelen, uid_t *uidp));
-EXPORT	BOOL	ic_namegid	__PR((char *name, int namelen, gid_t gid));
-EXPORT	BOOL 	ic_gidname	__PR((char *name, int namelen, gid_t *gidp));
-LOCAL	void	nameinit	__PR((void));
-EXPORT	uid_t	ic_uid_nobody	__PR((void));
-EXPORT	gid_t	ic_gid_nobody	__PR((void));
-LOCAL	BOOL	nameascii	__PR((char *name));
+EXPORT	BOOL	ic_nameuid(char *name, int namelen, uid_t uid);
+EXPORT	BOOL	ic_uidname(char *name, int namelen, uid_t *uidp);
+EXPORT	BOOL	ic_namegid(char *name, int namelen, gid_t gid);
+EXPORT	BOOL	ic_gidname(char *name, int namelen, gid_t *gidp);
+LOCAL	void	nameinit(void);
+EXPORT	uid_t	ic_uid_nobody(void);
+EXPORT	gid_t	ic_gid_nobody(void);
+LOCAL	BOOL	nameascii(char *name);
 
 /*
  * Get name from uid
  */
-#ifdef	PROTOTYPES
 EXPORT BOOL
 ic_nameuid(char *name, int namelen, uid_t uid)
-#else
-EXPORT BOOL
-ic_nameuid(name, namelen, uid)
-	char	*name;
-	int	namelen;
-	uid_t	uid;
-#endif
 {
 	struct passwd	*pw;
 	register int	i;
@@ -117,10 +109,7 @@ out:
  * Get uid from name
  */
 EXPORT BOOL
-ic_uidname(name, namelen, uidp)
-	char	*name;
-	int	namelen;
-	uid_t	*uidp;
+ic_uidname(char *name, int namelen, uid_t *uidp)
 {
 	struct passwd	*pw;
 	register int	len = namelen > TUNMLEN?TUNMLEN:namelen;
@@ -172,16 +161,8 @@ fill:
 /*
  * Get name from gid
  */
-#ifdef	PROTOTYPES
 EXPORT BOOL
 ic_namegid(char *name, int namelen, gid_t gid)
-#else
-EXPORT BOOL
-ic_namegid(name, namelen, gid)
-	char	*name;
-	int	namelen;
-	gid_t	gid;
-#endif
 {
 	struct group	*gr;
 	register int	i;
@@ -219,10 +200,7 @@ out:
  * Get gid from name
  */
 EXPORT BOOL
-ic_gidname(name, namelen, gidp)
-	char	*name;
-	int	namelen;
-	gid_t	*gidp;
+ic_gidname(char *name, int namelen, gid_t *gidp)
 {
 	struct group	*gr;
 	register int	len = namelen > TGNMLEN?TGNMLEN:namelen;
@@ -281,7 +259,7 @@ fill:
 #endif
 
 LOCAL void
-nameinit()
+nameinit(void)
 {
 	char	*name;
 	int	namelen;
@@ -305,7 +283,7 @@ nameinit()
 }
 
 EXPORT uid_t
-ic_uid_nobody()
+ic_uid_nobody(void)
 {
 	if (!name_init)
 		nameinit();
@@ -313,7 +291,7 @@ ic_uid_nobody()
 }
 
 EXPORT gid_t
-ic_gid_nobody()
+ic_gid_nobody(void)
 {
 	if (!name_init)
 		nameinit();
@@ -321,8 +299,7 @@ ic_gid_nobody()
 }
 
 LOCAL BOOL
-nameascii(name)
-	register char	*name;
+nameascii(register char *name)
 {
 	register unsigned char	c;
 	while ((c = (unsigned char)*name++) != '\0') {

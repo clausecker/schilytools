@@ -26,6 +26,7 @@
 #include <schily/stdio.h>
 #endif
 
-extern	void	find_list		__PR((FILE *std[3], struct stat *fs, char *name, char *sname, struct WALK *state));
+extern	void	find_list(FILE *std[3], struct stat *fs, char *name,
+				char *sname, struct WALK *state);
 
 #endif	/* _FIND_LIST_H */

@@ -33,21 +33,19 @@ static	UConst char sccsid[] =
 #include <schily/schily.h>
 #include <schily/fetchdir.h>
 
-EXPORT	int	fdircomp	__PR((const void *p1, const void *p2));
-EXPORT	char	**sortdir	__PR((char *dir, size_t *entp));
-EXPORT	int	cmpdir		__PR((size_t ents1, size_t ents2,
-					char **ep1, char **ep2,
-					char **oa, char **od,
-					size_t *alenp, size_t *dlenp));
+EXPORT	int	fdircomp(const void *p1, const void *p2);
+EXPORT	char	**sortdir(char *dir, size_t *entp);
+EXPORT	int	cmpdir(size_t ents1, size_t ents2,
+			char **ep1, char **ep2,
+			char **oa, char **od,
+			size_t *alenp, size_t *dlenp);
 
 /*
  * Compare directory entries from fetchdir().
  * Ignore first byte, it does not belong to the directory data.
  */
 EXPORT int
-fdircomp(p1, p2)
-	const void	*p1;
-	const void	*p2;
+fdircomp(const void *p1, const void *p2)
 {
 	register Uchar	*s1;
 	register Uchar	*s2;
@@ -73,9 +71,7 @@ fdircomp(p1, p2)
  * Return allocated arry with string pointers.
  */
 EXPORT char **
-sortdir(dir, entp)
-	char	*dir;
-	size_t	*entp;
+sortdir(char *dir, size_t *entp)
 {
 	size_t	ents = (size_t)-1;
 	char	**ea;
@@ -113,15 +109,14 @@ sortdir(dir, entp)
 }
 
 EXPORT int
-cmpdir(ents1, ents2, ep1, ep2, oa, od, alenp, dlenp)
-	register size_t	ents1;	/* # of directory entries in arch	*/
-	register size_t	ents2;	/* # of directory entries on disk	*/
-	register char	**ep1;	/* Directory entry pointer array (arch)	*/
-	register char	**ep2;	/* Directory entry pointer array (disk)	*/
-	register char	**oa;	/* Only in arch pointer array		*/
-	register char	**od;	/* Only on disk pointer array		*/
-		size_t	*alenp;	/* Len pointer for "only in arch" array	*/
-		size_t	*dlenp;	/* Len pointer for "only on disk" array	*/
+cmpdir(register size_t ents1,	/* # of directory entries in arch	*/
+		register size_t ents2,	/* # of directory entries on disk */
+		register char **ep1,	/* Directory entry pointer array (arch) */
+		register char **ep2,	/* Directory entry pointer array (disk) */
+		register char **oa,	/* Only in arch pointer array	*/
+		register char **od,	/* Only on disk pointer array	*/
+		size_t *alenp,	/* Len pointer for "only in arch" array	*/
+		size_t *dlenp)	/* Len pointer for "only on disk" array	*/
 {
 	register size_t	i1;	/* Index for 'only in archive'		*/
 	register size_t	i2;	/* Index for 'only on disk'		*/

@@ -42,18 +42,14 @@ static	UConst char sccsid[] =
 #include "find_tok.h"
 #include "version.h"
 
-LOCAL	int	walkfunc	__PR((char *nm, struct stat *fs, int type,
-					struct WALK *state));
-LOCAL	int	getflg		__PR((char *optstr, long *argp));
-EXPORT	int	find_main	__PR((int ac, char **av, char **ev,
-					FILE *std[3], squit_t *quit));
+LOCAL	int	walkfunc(char *nm, struct stat *fs, int type,
+				struct WALK *state);
+LOCAL	int	getflg(char *optstr, long *argp);
+EXPORT	int	find_main(int ac, char **av, char **ev,
+				FILE *std[3], squit_t *quit);
 
 LOCAL int
-walkfunc(nm, fs, type, state)
-	char		*nm;
-	struct stat	*fs;
-	int		type;
-	struct WALK	*state;
+walkfunc(char *nm, struct stat *fs, int type, struct WALK *state)
 {
 	if (state->quitfun) {
 		/*
@@ -104,9 +100,7 @@ walkfunc(nm, fs, type, state)
 
 /* ARGSUSED */
 LOCAL int
-getflg(optstr, argp)
-	char	*optstr;
-	long	*argp;
+getflg(char *optstr, long *argp)
 {
 #ifdef	GETFLG_DEBUG
 	error("optstr: '%s'\n", optstr);
@@ -133,12 +127,7 @@ getflg(optstr, argp)
 }
 
 EXPORT int
-find_main(ac, av, ev, std, quit)
-	int	ac;
-	char	**av;
-	char	**ev;
-	FILE	*std[3];
-	squit_t	*quit;
+find_main(int ac, char **av, char **ev, FILE *std[3], squit_t *quit)
 {
 	int	cac  = ac;
 	char	**cav = av;
