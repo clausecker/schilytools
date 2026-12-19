@@ -31,12 +31,10 @@ static	UConst char sccsid[] =
 #include <schily/walk.h>
 #include <schily/find.h>
 
-EXPORT	int	main		__PR((int ac, char **av));
+EXPORT	int	main(int ac, char **av);
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	**av;
+main(int ac, char **av)
 {
 	FILE	*std[3];
 
