@@ -112,42 +112,39 @@ int	interactive	= FALSE;
 int	sparseflag	= FALSE;
 int	force_hole	= FALSE;
 
-LOCAL	void	usage		__PR((int ret));
+LOCAL	void	usage(int ret);
 #ifdef	_FASCII		/* Mark Williams C	*/
-LOCAL	void	setup_env	__PR((void));
+LOCAL	void	setup_env(void);
 #endif
 #if	tos
-LOCAL	BOOL	is_root		__PR((char *n));
-LOCAL	int	mystat		__PR((char *name, STATBUF *statbuf));
+LOCAL	BOOL	is_root(char *n);
+LOCAL	int	mystat(char *name, STATBUF *statbuf);
 #endif
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	int	do_one_arg	__PR((char *from));
-LOCAL	int	do_interactive	__PR((void));
-LOCAL	int	copy		__PR((char *from, char *to));
-LOCAL	int	copyfile	__PR((char *from, char *to, off_t fromsize,
-							off_t disksize));
-LOCAL	int	copy_link	__PR((char *from, char *to));
-LOCAL	int	do_recurse	__PR((char *from, char *to));
-LOCAL	BOOL	samefile	__PR((STATBUF * sp1, STATBUF * sp2));
-LOCAL	void	set_access	__PR((STATBUF * fromstat, char *to,
-							BOOL to_exists));
-LOCAL	void	etoolong	__PR((char *name));
-LOCAL	BOOL	yes		__PR((char *form, ...));
-LOCAL	BOOL	getbase		__PR((char *path, char *basenamep,
-							size_t bsize));
-LOCAL	void	mygetline	__PR((char *pstr, char *str, int len));
-LOCAL	int	xutimes		__PR((char *name, STATBUF * sp));
-LOCAL	BOOL	doremove	__PR((char *name));
+EXPORT	int	main(int ac, char **av);
+LOCAL	int	do_one_arg(char *from);
+LOCAL	int	do_interactive(void);
+LOCAL	int	copy(char *from, char *to);
+LOCAL	int	copyfile(char *from, char *to, off_t fromsize,
+			off_t disksize);
+LOCAL	int	copy_link(char *from, char *to);
+LOCAL	int	do_recurse(char *from, char *to);
+LOCAL	BOOL	samefile(STATBUF *sp1, STATBUF *sp2);
+LOCAL	void	set_access(STATBUF *fromstat, char *to, BOOL to_exists);
+LOCAL	void	etoolong(char *name);
+LOCAL	BOOL	yes(char *form, ...);
+LOCAL	BOOL	getbase(char *path, char *basenamep, size_t bsize);
+LOCAL	void	mygetline(char *pstr, char *str, int len);
+LOCAL	int	xutimes(char *name, STATBUF *sp);
+LOCAL	BOOL	doremove(char *name);
 #if	defined(SEEK_HOLE) && defined(SEEK_DATA)
-LOCAL	BOOL	sparse_file	__PR((int fd, off_t fsize));
-LOCAL	int	sparse_copy	__PR((int fin, int fout, char *from, char *to,
-							off_t fsize));
-LOCAL	int	write_end_hole	__PR((int fout, char *to, off_t fsize));
+LOCAL	BOOL	sparse_file(int fd, off_t fsize);
+LOCAL	int	sparse_copy(int fin, int fout, char *from, char *to,
+			off_t fsize);
+LOCAL	int	write_end_hole(int fout, char *to, off_t fsize);
 #endif
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 	error(_("Usage:\tcopy -i [options]\n"));
 	error(_("\tcopy [options] from to\n"));
@@ -174,10 +171,10 @@ usage(ret)
 char	*_stksize = (char *)8192;
 
 LOCAL void
-setup_env()
+setup_env(void)
 {
 	register char	*ep;
-	extern	 char	*getenv();
+	extern	 char	*getenv(const char *);
 
 	if ((ep = getenv("PATH")) == (char *)NULL || *ep == '\0')
 		putenv("PATH=.bin,,\\bin,\\lib");
@@ -201,16 +198,13 @@ setup_env()
 #define	is_char(c)	((c) >= 'a' && (c) <= 'z' || (c) >= 'A' && (c) <= 'Z')
 
 LOCAL BOOL
-is_root(n)
-	register char	*n;
+is_root(register char *n)
 {
 	return (strlen(n) == 2 && is_char(n[0]) && n[1] == ':');
 }
 
 LOCAL int
-mystat(name, statbuf)
-	char	*name;
-	STATBUF *statbuf;
+mystat(char *name, STATBUF *statbuf)
 {
 	int	ret;
 
@@ -232,9 +226,7 @@ LOCAL	char *opts =
 "q,i,v,R,r,s,setowner,setgrp,o,olddate,p,is_recurse,sparse,force-hole,help,h,version";
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	cac;
 	char	* const * cav;
@@ -267,7 +259,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 		(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 		(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -393,8 +385,7 @@ main(ac, av)
 }
 
 LOCAL int
-do_one_arg(from)
-	char	*from;
+do_one_arg(char *from)
 {
 	char	toname[PATH_MAX];
 
@@ -405,7 +396,7 @@ do_one_arg(from)
 }
 
 LOCAL int
-do_interactive()
+do_interactive(void)
 {
 	char	fromname[PATH_MAX];
 	char	toname[PATH_MAX];
@@ -427,9 +418,7 @@ do_interactive()
  * Copy a single file
  */
 LOCAL int
-copy(from, to)
-	char	*from;
-	char	*to;
+copy(char *from, char *to)
 {
 	char	name[PATH_MAX];
 	char	frombase[PATH_MAX];
@@ -580,11 +569,7 @@ copy(from, to)
 }
 
 LOCAL int
-copyfile(from, to, fromsize, disksize)
-	char	*from;
-	char	*to;
-	off_t	fromsize;
-	off_t	disksize;
+copyfile(char *from, char *to, off_t fromsize, off_t disksize)
 {
 	register int	fin;
 	register int	fout;
@@ -663,9 +648,7 @@ docopy:
 
 #ifdef	S_IFLNK
 LOCAL int
-copy_link(from, to)
-	char	*from;
-	char	*to;
+copy_link(char *from, char *to)
 {
 	int	cnt;
 
@@ -683,9 +666,7 @@ copy_link(from, to)
 #endif
 
 LOCAL int
-do_recurse(from, to)
-	char	*from;
-	char	*to;
+do_recurse(char *from, char *to)
 {
 	char cmdbuf[2*PATH_MAX + 80];
 
@@ -715,9 +696,7 @@ do_recurse(from, to)
  * Check for same file ID (filesystem and inode number)
  */
 LOCAL BOOL
-samefile(sp1, sp2)
-	STATBUF	*sp1;
-	STATBUF	*sp2;
+samefile(STATBUF *sp1, STATBUF *sp2)
 {
 #ifdef	DEBUG
 	error("file_dev(sp1): %d file_dev(sp2): %d\n",
@@ -730,10 +709,7 @@ samefile(sp1, sp2)
 }
 
 LOCAL void
-set_access(fromstat, to, to_exists)
-	STATBUF *fromstat;
-	char	*to;
-	BOOL	to_exists;
+set_access(STATBUF *fromstat, char *to, BOOL to_exists)
 {
 	int	id_ok = TRUE;
 
@@ -762,31 +738,19 @@ set_access(fromstat, to, to_exists)
 }
 
 LOCAL void
-etoolong(name)
-	char	*name;
+etoolong(char *name)
 {
 	errmsgno(EX_BAD, _("Path name '%s' too long.\n"), name);
 }
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 LOCAL BOOL
 yes(char *form, ...)
-#else
-LOCAL BOOL
-yes(form, va_alist)
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	char ansbuf[128];
 
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	printf("%r", form, args);
 	va_end(args);
 	flush();
@@ -798,10 +762,7 @@ yes(form, va_alist)
 }
 
 LOCAL BOOL
-getbase(path, basenamep, bsize)
-		char *path;
-	register char *basenamep;
-		size_t	bsize;
+getbase(char *path, register char *basenamep, size_t bsize)
 {
 	register char *p;
 
@@ -826,10 +787,7 @@ getbase(path, basenamep, bsize)
 }
 
 LOCAL void
-mygetline(pstr, str, len)
-	char	*pstr;
-	char	*str;
-	int	len;
+mygetline(char *pstr, char *str, int len)
 {
 	for (;;) {
 		printf("%s", pstr);
@@ -840,7 +798,7 @@ mygetline(pstr, str, len)
 #else
 		if (strchr(str, '/') && streql(getenv("SLASH"), "off")) {
 #endif
-			error(_("restricted.\n"));
+			error(_(" restricted.\n"));
 			continue;
 		} else {
 			break;
@@ -849,9 +807,7 @@ mygetline(pstr, str, len)
 }
 
 LOCAL int
-xutimes(name, sp)
-	char	*name;
-	STATBUF	*sp;
+xutimes(char *name, STATBUF *sp)
 {
 	struct	timespec tp[2];
 
@@ -865,8 +821,7 @@ xutimes(name, sp)
 }
 
 LOCAL BOOL
-doremove(name)
-	char	*name;
+doremove(char *name)
 {
 	int	err;
 
@@ -906,9 +861,7 @@ cannot:
 
 #if	defined(SEEK_HOLE) && defined(SEEK_DATA)
 LOCAL BOOL
-sparse_file(fd, fsize)
-	int	fd;
-	off_t	fsize;
+sparse_file(int fd, off_t fsize)
 {
 	off_t	pos;
 
@@ -933,12 +886,8 @@ sparse_file(fd, fsize)
 }
 
 LOCAL int
-sparse_copy(fin, fout, from, to, fsize)
-	register int	fin;
-	register int	fout;
-		char	*from;
-		char	*to;
-		off_t	fsize;
+sparse_copy(register int fin, register int fout, char *from, char *to,
+		off_t fsize)
 {
 		off_t	off = 0;
 		off_t	data;
@@ -1040,10 +989,7 @@ fail:
 }
 
 LOCAL int
-write_end_hole(fout, to, fsize)
-	int	fout;
-	char	*to;
-	off_t	fsize;
+write_end_hole(int fout, char *to, off_t fsize)
 {
 	int	err = 0;
 
