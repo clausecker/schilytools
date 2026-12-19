@@ -64,7 +64,7 @@ static gid_t effective_gid = (gid_t) (-1);
  * Do not pass(go), do not dollars += 200.
  */
 void
-initsecurity()
+initsecurity(void)
 {
 	int	leffective_uid;
 
@@ -92,13 +92,12 @@ initsecurity()
 
 #if defined _POSIX_SAVED_IDS && defined(HAVE_SETEUID) && defined SCO
 /* SCO seems to lack the prototypes... */
-int	seteuid __PR((uid_t euid));
-int	setegid __PR((gid_t guid));
+int	seteuid(uid_t euid);
+int	setegid(gid_t guid);
 #endif
 
 void
-needroot(necessary)
-	int	necessary;
+needroot(int necessary)
 {
 #ifdef DEBUG
 	fprintf(stderr,
@@ -151,7 +150,7 @@ needroot(necessary)
  * Temporarily drop root privileges.
  */
 void
-dontneedroot()
+dontneedroot(void)
 {
 #ifdef DEBUG
 	fprintf(stderr,
@@ -198,7 +197,7 @@ dontneedroot()
  * Permanently drop root privileges.
  */
 void
-neverneedroot()
+neverneedroot(void)
 {
 #ifdef DEBUG
 	fprintf(stderr,
@@ -255,8 +254,7 @@ neverneedroot()
 /* Temporarily gain group privileges. */
 
 void
-needgroup(necessary)
-	int	necessary;
+needgroup(int necessary)
 {
 #ifdef DEBUG
 	fprintf(stderr,
@@ -297,7 +295,7 @@ needgroup(necessary)
  * Temporarily drop group privileges.
  */
 void
-dontneedgroup()
+dontneedgroup(void)
 {
 #ifdef DEBUG
 	fprintf(stderr,
@@ -341,7 +339,7 @@ dontneedgroup()
  * Permanently drop group privileges.
  */
 void
-neverneedgroup()
+neverneedgroup(void)
 {
 #ifdef DEBUG
 	fprintf(stderr,
@@ -391,24 +389,19 @@ neverneedgroup()
 
 #if defined(HPUX)
 int
-seteuid(uid)
-	uid_t	uid;
+seteuid(uid_t uid)
 {
 	return (setresuid(-1, uid, -1));
 }
 
 int
-setreuid(uid1, uid2)
-	uid_t	uid1;
-	uid_t	uid2;
+setreuid(uid_t uid1, uid_t uid2)
 {
 	return (setresuid(uid2, uid2, uid1 == uid2 ? uid2 : 0));
 }
 
 int
-setregid(gid1, gid2)
-	gid_t	gid1;
-	gid_t	gid2;
+setregid(gid_t gid1, gid_t gid2)
 {
 	return (setresgid(gid2, gid2, gid1 == gid2 ? gid2 : 0));
 }

@@ -128,8 +128,7 @@ static unsigned BufferInd;
 static char snd_device[200] = SOUND_DEV;
 
 int
-set_snd_device(devicename)
-	const char	*devicename;
+set_snd_device(const char *devicename)
 {
 	strncpy(snd_device, devicename, sizeof (snd_device));
 	return (0);
@@ -143,13 +142,10 @@ static unsigned	lastwav = 0;
 static unsigned	wavehdrinuse = 0;
 static HANDLE	waveOutEvent;
 
-static int check_winsound_caps __PR((int bits, double rate, int channels));
+static int check_winsound_caps(int bits, double rate, int channels);
 
 static int
-check_winsound_caps(bits, rate, channels)
-	int	bits;
-	double	rate;
-	int	channels;
+check_winsound_caps(int bits, double rate, int channels)
 {
 	int		result = 0;
 	WAVEOUTCAPS	caps;
@@ -189,14 +185,12 @@ check_winsound_caps(bits, rate, channels)
 	return (result);
 }
 
-static void CALLBACK waveOutProc __PR((HWAVEOUT hwo, UINT uMsg, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2));
+static void CALLBACK waveOutProc(HWAVEOUT hwo, UINT uMsg, DWORD dwInstance,
+					DWORD dwParam1, DWORD dwParam2);
 
-static void CALLBACK waveOutProc(hwo, uMsg, dwInstance, dwParam1, dwParam2)
-	HWAVEOUT hwo;
-	UINT	uMsg;
-	DWORD	dwInstance;
-	DWORD	dwParam1;
-	DWORD	dwParam2;
+static void CALLBACK
+waveOutProc(HWAVEOUT hwo, UINT uMsg, DWORD dwInstance, DWORD dwParam1,
+		DWORD dwParam2)
 {
 	if (uMsg == WOM_DONE) {
 		if (wavehdrinuse) {
@@ -258,9 +252,7 @@ struct pa_sample_spec	_pa_sample_spec;
 
 
 int
-init_soundcard(rate, bits)
-	double	rate;
-	int	bits;
+init_soundcard(double rate, int bits)
 {
 #ifdef	ECHO_TO_SOUNDCARD
 	if (global.echo) {
@@ -784,7 +776,7 @@ pa_outsimple:
 }
 
 int
-open_snd_device()
+open_snd_device(void)
 {
 #if	defined ECHO_TO_SOUNDCARD && !defined HAVE_WINSOUND && !defined HAVE_OS2SOUND
 #if	defined(F_GETFL) && defined(F_SETFL) && defined(O_NONBLOCK)
@@ -815,7 +807,7 @@ open_snd_device()
 }
 
 int
-close_snd_device()
+close_snd_device(void)
 {
 #if	!defined ECHO_TO_SOUNDCARD
 	return (0);
@@ -908,9 +900,7 @@ close_snd_device()
 }
 
 int
-write_snd_device(buffer, todo)
-	char		*buffer;
-	unsigned	todo;
+write_snd_device(char *buffer, unsigned todo)
 {
 	int	result = 0;
 #ifdef	ECHO_TO_SOUNDCARD

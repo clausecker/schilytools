@@ -101,14 +101,14 @@ extern	volatile int	*eorecording;
 			total_buffers)*ENTRY_SIZE_PAGE_AL)
 
 
-extern	void		set_total_buffers	__PR((unsigned int num_buffers,
-								int mysem_id));
-extern	const myringbuff *get_previous_read_buffer __PR((void));
-extern	const myringbuff *get_he_fill_buffer	__PR((void));
-extern	myringbuff	*get_next_buffer	__PR((void));
-extern	myringbuff	*get_oldest_buffer	__PR((void));
-extern	void		define_buffer		__PR((void));
-extern	void		drop_buffer		__PR((void));
-extern	void		drop_all_buffers	__PR((void));
+extern	void		set_total_buffers(unsigned int num_buffers,
+				int mysem_id);
+extern	const myringbuff *get_previous_read_buffer(void);
+extern	const myringbuff *get_he_fill_buffer(void);
+extern	myringbuff	*get_next_buffer(void);
+extern	myringbuff	*get_oldest_buffer(void);
+extern	void		define_buffer(void);
+extern	void		drop_buffer(void);
+extern	void		drop_all_buffers(void);
 
 #endif	/* _RINGBUFF_H */

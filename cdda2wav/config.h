@@ -20,18 +20,10 @@
 #define	_CONFIG_H
 #include <schily/mconfig.h>
 
-#if	__STDC__-0 != 0 || (defined PROTOTYPES && defined STDC_HEADERS)
 #define	UINT_C(a)	(a##u)
 #define	ULONG_C(a)	(a##ul)
 #define	USHORT_C(a)	(a##uh)
 #define	CONCAT(a, b)	a##b
-#else
-#define	UINT_C(a)	((unsigned) a)
-#define	ULONG_C(a)	((unsigned long) a)
-#define	USHORT_C(a)	((unsigned short) a)
-			/* CSTYLED */
-#define	CONCAT(a, b)	a/**/b
-#endif
 
 #include "lconfig.h"
 

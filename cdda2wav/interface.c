@@ -105,51 +105,39 @@ unsigned interface;
 
 int trackindex_disp = 0;
 
-void	(*EnableCdda)	__PR((SCSI *, int Switch, unsigned uSectorsize));
-unsigned (*doReadToc)	__PR((SCSI *scgp));
-void	(*ReadTocText)	__PR((SCSI *scgp));
-unsigned (*ReadLastAudio) __PR((SCSI *scgp));
-int	(*ReadCdRom)	__PR((SCSI *scgp, UINT4 *p, unsigned lSector,
-						unsigned SectorBurstVal));
-int	(*ReadCdRom_C2)	__PR((SCSI *scgp, UINT4 *p, unsigned lSector,
-						unsigned SectorBurstVal));
-int	(*ReadCdRomData) __PR((SCSI *scgp, unsigned char *p, unsigned lSector,
-						unsigned SectorBurstVal));
-int	(*ReadCdRomSub)	__PR((SCSI *scgp, UINT4 *p, unsigned lSector,
-						unsigned SectorBurstVal));
-subq_chnl *(*ReadSubChannels) __PR((SCSI *scgp, unsigned lSector));
-subq_chnl *(*ReadSubQ)	__PR((SCSI *scgp, unsigned char sq_format,
-						unsigned char track));
-void	(*SelectSpeed)	__PR((SCSI *scgp, unsigned speed));
-int	(*Play_at)	__PR((SCSI *scgp, unsigned int from_sector,
-						unsigned int sectors));
-int	(*StopPlay)	__PR((SCSI *scgp));
-void	(*trash_cache)	__PR((UINT4 *p, unsigned lSector,
-						unsigned SectorBurstVal));
+void	(*EnableCdda)(SCSI *, int Switch, unsigned uSectorsize);
+unsigned (*doReadToc)(SCSI *scgp);
+void	(*ReadTocText)(SCSI *scgp);
+unsigned (*ReadLastAudio)(SCSI *scgp);
+int	(*ReadCdRom)(SCSI *scgp, UINT4 *p, unsigned lSector,
+				unsigned SectorBurstVal);
+int	(*ReadCdRom_C2)(SCSI *scgp, UINT4 *p, unsigned lSector,
+				unsigned SectorBurstVal);
+int	(*ReadCdRomData)(SCSI *scgp, unsigned char *p, unsigned lSector,
+				unsigned SectorBurstVal);
+int	(*ReadCdRomSub)(SCSI *scgp, UINT4 *p, unsigned lSector,
+				unsigned SectorBurstVal);
+subq_chnl *(*ReadSubChannels)(SCSI *scgp, unsigned lSector);
+subq_chnl *(*ReadSubQ)(SCSI *scgp, unsigned char sq_format,
+				unsigned char track);
+void	(*SelectSpeed)(SCSI *scgp, unsigned speed);
+int	(*Play_at)(SCSI *scgp, unsigned int from_sector, unsigned int sectors);
+int	(*StopPlay)(SCSI *scgp);
+void	(*trash_cache)(UINT4 *p, unsigned lSector, unsigned SectorBurstVal);
 
 #if	defined USE_PARANOIA
-long	cdda_read	__PR((void *d, void * buffer, long beginsector,
-						long sectors));
-long	cdda_read_c2	__PR((void *d, void * buffer, long beginsector,
-						long sectors));
+long	cdda_read(void *d, void * buffer, long beginsector, long sectors);
+long	cdda_read_c2(void *d, void * buffer, long beginsector, long sectors);
 
 long
-cdda_read(d, buffer, beginsector, sectors)
-	void	*d;
-	void	*buffer;
-	long	beginsector;
-	long	sectors;
+cdda_read(void *d, void *buffer, long beginsector, long sectors)
 {
 	long	ret = ReadCdRom(d, buffer, beginsector, sectors);
 	return (ret);
 }
 
 long
-cdda_read_c2(d, buffer, beginsector, sectors)
-	void	*d;
-	void	*buffer;
-	long	beginsector;
-	long	sectors;
+cdda_read_c2(void *d, void *buffer, long beginsector, long sectors)
 {
 	long	ret = ReadCdRom_C2(d, buffer, beginsector, sectors);
 	return (ret);
@@ -175,40 +163,38 @@ static mystring drv_has_mmc_cdda[] = {
 
 static int	Is_a_Toshiba3401;
 
-int Toshiba3401 __PR((void));
+int Toshiba3401(void);
 
 int
-Toshiba3401() {
+Toshiba3401(void)
+{
 	return (Is_a_Toshiba3401);
 }
 
 /* hook */
-static void	Dummy	__PR((void));
+static void	Dummy(void);
 static void
-Dummy()
+Dummy(void)
 {
 }
 
 static SCSI	*_scgp;
 
-SCSI	*get_scsi_p	__PR((void));
+SCSI	*get_scsi_p(void);
 
 SCSI *
-get_scsi_p()
+get_scsi_p(void)
 {
 	return (_scgp);
 }
 
 #if !defined(SIM_CD)
 
-static void	trash_cache_SCSI	__PR((UINT4 *p, unsigned lSector,
-						unsigned SectorBurstVal));
+static void	trash_cache_SCSI(UINT4 *p, unsigned lSector,
+					unsigned SectorBurstVal);
 
 static void
-trash_cache_SCSI(p, lSector, SectorBurstVal)
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+trash_cache_SCSI(UINT4 *p, unsigned lSector, unsigned SectorBurstVal)
 {
 	/*
 	 * trash the cache
@@ -220,17 +206,16 @@ trash_cache_SCSI(p, lSector, SectorBurstVal)
 
 
 
-static void	Check_interface_for_device __PR((struct stat *statstruct,
-						char *pdev_name));
-LOCAL	int	OpenCdRom	__PR((char *pdev_name));
-LOCAL	void	scg_openerr	__PR((char *errstr));
-LOCAL	int	find_drive	__PR((SCSI *scgp, char *dev));
+static void	Check_interface_for_device(struct stat *statstruct,
+					char *pdev_name);
+LOCAL	int	OpenCdRom(char *pdev_name);
+LOCAL	void	scg_openerr(char *errstr);
+LOCAL	int	find_drive(SCSI *scgp, char *dev);
 
-static void	SetupSCSI	__PR((SCSI *scgp));
+static void	SetupSCSI(SCSI *scgp);
 
 static void
-SetupSCSI(scgp)
-	SCSI	*scgp;
+SetupSCSI(SCSI *scgp)
 {
 	unsigned char	*p;
 	int		err;
@@ -289,13 +274,13 @@ SetupSCSI(scgp)
 	 */
 	density = 0x0;
 	accepts_fua_bit = -1;
-	EnableCdda = (void (*) __PR((SCSI *, int, unsigned)))Dummy;
+	EnableCdda = (void (*)(SCSI *, int, unsigned))Dummy;
 	ReadCdRom = ReadCdda12;
 	ReadCdRomSub = ReadCddaSubSony;
 	ReadCdRom_C2 = ReadCddaNoFallback_C2;
-	ReadCdRomData = (int (*) __PR((SCSI *,
+	ReadCdRomData = (int (*)(SCSI *,
 					unsigned char *,
-					unsigned, unsigned))) ReadStandardData;
+					unsigned, unsigned)) ReadStandardData;
 	ReadLastAudio = ReadFirstSessionTOCSony;
 	SelectSpeed = SpeedSelectSCSISony;
 	Play_at = Play_atSCSI;
@@ -304,7 +289,7 @@ SetupSCSI(scgp)
 	ReadTocText = ReadTocTextSCSIMMC;
 	doReadToc = ReadTocSCSI;
 	ReadSubQ = ReadSubQSCSI;
-	ReadSubChannels = (subq_chnl * (*) __PR((SCSI *, unsigned)))NULL;
+	ReadSubChannels = (subq_chnl * (*)(SCSI *, unsigned))NULL;
 
 	/*
 	 * check for brands and adjust special peculiaritites
@@ -385,7 +370,7 @@ lost_toshibas:
 			doReadToc = ReadTocMMC;
 			ReadSubChannels = ReadSubChannelsFallbackMMC;
 			if (!memcmp(p+8, "SONY    CD-RW  CRX100E  1.0", 27))
-				ReadTocText = (void (*) __PR((SCSI *)))NULL;
+				ReadTocText = (void (*)(SCSI *))NULL;
 			if (!global.quiet)
 				fprintf(outfp, "MMC+CDDA\n");
 			break;
@@ -396,7 +381,7 @@ lost_toshibas:
 			/* FALLTHROUGH */
 		case 0:	/* non SCSI-3 cdrom drive */
 			if (!global.quiet) fprintf(outfp, _("no MMC\n"));
-				ReadLastAudio = (unsigned (*) __PR((SCSI *)))NULL;
+				ReadLastAudio = (unsigned (*)(SCSI *))NULL;
 			if (!memcmp(p+8, "TOSHIBA", 7) ||
 			    !memcmp(p+8, "IBM", 3) ||
 			    !memcmp(p+8, "DEC", 3)) {
@@ -442,7 +427,7 @@ lost_toshibas:
 				 */
 				global.overlap = 0;
 			} else if (!memcmp(p+8, "NRC", 3)) {
-				SelectSpeed = (void (*) __PR((SCSI *, unsigned)))NULL;
+				SelectSpeed = (void (*)(SCSI *, unsigned))NULL;
 			} else if (!memcmp(p+8, "YAMAHA", 6)) {
 				EnableCdda = EnableCddaModeSelect;
 				SelectSpeed = SpeedSelectSCSIYamaha;
@@ -470,7 +455,7 @@ lost_toshibas:
 				ReadSubChannels = ReadSubChannelsSony;
 			} else if (!memcmp(p+8, "NEC", 3)) {
 				ReadCdRom = ReadCdda10;
-				ReadTocText = (void (*) __PR((SCSI *)))NULL;
+				ReadTocText = (void (*)(SCSI *))NULL;
 				SelectSpeed = SpeedSelectSCSINEC;
 				global.in_lendian = 1;
 				/*
@@ -517,9 +502,7 @@ lost_toshibas:
  * Any unnecessary privileges (setuid, setgid) are also dropped here.
  */
 static void
-Check_interface_for_device(statstruct, pdev_name)
-	struct stat	*statstruct;
-	char		*pdev_name;
+Check_interface_for_device(struct stat *statstruct, char *pdev_name)
 {
 #if !(defined(__FreeBSD__) || \
 	defined(__FreeBSD_kernel__) || \
@@ -636,8 +619,7 @@ Setting interface to cooked_ioctl.\n"), pdev_name);
  * open the cdrom device
  */
 static int
-OpenCdRom(pdev_name)
-	char	*pdev_name;
+OpenCdRom(char *pdev_name)
 {
 	int		retval = 0;
 	struct stat	fstatstruct;
@@ -807,8 +789,7 @@ OpenCdRom(pdev_name)
 }
 
 LOCAL void
-scg_openerr(errstr)
-	char	*errstr;
+scg_openerr(char *errstr)
 {
 	int	err = geterrno();
 
@@ -843,9 +824,7 @@ scg_openerr(errstr)
 }
 
 LOCAL int
-find_drive(scgp, dev)
-	SCSI	*scgp;
-	char	*dev;
+find_drive(SCSI *scgp, char *dev)
 {
 	int	ntarget;
 
@@ -898,14 +877,10 @@ static unsigned long	sim_pos = 0;
  * read 'SectorBurst' adjacent sectors of audio sectors
  * to Buffer '*p' beginning at sector 'lSector'
  */
-static int	ReadCdRom_sim	__PR((SCSI *x, UINT4 *p, unsigned lSector,
-						unsigned SectorBurstVal));
+static int	ReadCdRom_sim(SCSI *x, UINT4 *p, unsigned lSector,
+				unsigned SectorBurstVal);
 static int
-ReadCdRom_sim(x, p, lSector, SectorBurstVal)
-	SCSI		*x;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCdRom_sim(SCSI *x, UINT4 *p, unsigned lSector, unsigned SectorBurstVal)
 {
 	unsigned int	loop = 0;
 	Int16_t		*q = (Int16_t *) p;
@@ -948,13 +923,10 @@ ReadCdRom_sim(x, p, lSector, SectorBurstVal)
 	return (SectorBurstVal);
 }
 
-static int	Play_at_sim	__PR((SCSI *x, unsigned int from_sector,
-							unsigned int sectors));
+static int	Play_at_sim(SCSI *x, unsigned int from_sector,
+				unsigned int sectors);
 static int
-Play_at_sim(x, from_sector, sectors)
-	SCSI		*x;
-	unsigned int	from_sector;
-	unsigned int	sectors;
+Play_at_sim(SCSI *x, unsigned int from_sector, unsigned int sectors)
 {
 	sim_pos = from_sector*CD_FRAMESAMPLES;
 	return (0);
@@ -966,11 +938,9 @@ static unsigned	sim_indices;
 /*
  * read the table of contents (toc) via the ioctl interface
  */
-static unsigned	ReadToc_sim	__PR((SCSI *x, TOC *toc));
+static unsigned	ReadToc_sim(SCSI *x, TOC *toc);
 static unsigned
-ReadToc_sim(x, toc)
-	SCSI	*x;
-	TOC	*toc;
+ReadToc_sim(SCSI *x, TOC *toc)
 {
 	unsigned int	scenario;
 	int		scen[12][3] = {
@@ -1058,18 +1028,14 @@ ReadToc_sim(x, toc)
 }
 
 
-static subq_chnl	*ReadSubQ_sim	__PR((SCSI *scgp,
-						unsigned char sq_format,
-						unsigned char track));
+static subq_chnl	*ReadSubQ_sim(SCSI *scgp, unsigned char sq_format,
+					unsigned char track);
 /*
  * request sub-q-channel information. This function may cause confusion
  * for a drive, when called in the sampling process.
  */
 static subq_chnl *
-ReadSubQ_sim(scgp, sq_format, track)
-	SCSI		*scgp;
-	unsigned char	sq_format;
-	unsigned char	track;
+ReadSubQ_sim(SCSI *scgp, unsigned char sq_format, unsigned char track)
 {
 	subq_chnl	*SQp = (subq_chnl *) (SubQbuffer);
 	subq_position	*SQPp = (subq_position *) &SQp->data;
@@ -1102,45 +1068,40 @@ ReadSubQ_sim(scgp, sq_format, track)
 	return ((subq_chnl *)(SubQbuffer));
 }
 
-static void	SelectSpeed_sim	__PR((SCSI *x, unsigned sp));
+static void	SelectSpeed_sim(SCSI *x, unsigned sp);
 /* ARGSUSED */
 static void
-SelectSpeed_sim(x, sp)
-	SCSI		*x;
-	unsigned	sp;
+SelectSpeed_sim(SCSI *x, unsigned sp)
 {
 }
 
-static void trash_cache_sim __PR((UINT4 *p, unsigned lSector,
-						unsigned SectorBurstVal));
+static void trash_cache_sim(UINT4 *p, unsigned lSector,
+				unsigned SectorBurstVal);
 
 /* ARGSUSED */
 static void
-trash_cache_sim(p, lSector, SectorBurstVal)
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+trash_cache_sim(UINT4 *p, unsigned lSector, unsigned SectorBurstVal)
 {
 }
 
-static void	SetupSimCd	__PR((void));
+static void	SetupSimCd(void);
 
 static void
-SetupSimCd()
+SetupSimCd(void)
 {
-	EnableCdda = (void (*) __PR((SCSI *, int, unsigned)))Dummy;
+	EnableCdda = (void (*)(SCSI *, int, unsigned))Dummy;
 	ReadCdRom = ReadCdRom_sim;
-	ReadCdRomData = (int (*) __PR((SCSI *,
+	ReadCdRomData = (int (*)(SCSI *,
 					unsigned char *,
-					unsigned, unsigned)))ReadCdRom_sim;
+					unsigned, unsigned))ReadCdRom_sim;
 	doReadToc = ReadToc_sim;
-	ReadTocText = (void (*) __PR((SCSI *)))NULL;
+	ReadTocText = (void (*)(SCSI *))NULL;
 	ReadSubQ = ReadSubQ_sim;
-	ReadSubChannels = (subq_chnl * (*) __PR((SCSI *, unsigned)))NULL;
-	ReadLastAudio = (unsigned (*) __PR((SCSI *)))NULL;
+	ReadSubChannels = (subq_chnl * (*)(SCSI *, unsigned))NULL;
+	ReadLastAudio = (unsigned (*)(SCSI *))NULL;
 	SelectSpeed = SelectSpeed_sim;
 	Play_at = Play_at_sim;
-	StopPlay = (int (*) __PR((SCSI *)))Dummy;
+	StopPlay = (int (*)(SCSI *))Dummy;
 	trash_cache = trash_cache_sim;
 }
 
@@ -1148,7 +1109,7 @@ SetupSimCd()
 
 /* perform initialization depending on the interface used. */
 void
-SetupInterface()
+SetupInterface(void)
 {
 #if	defined SIM_CD
 	fprintf(stderr, "SIMULATION MODE !!!!!!!!!!!\n");
@@ -1237,7 +1198,7 @@ SetupInterface()
 }
 
 EXPORT int
-poll_in()
+poll_in(void)
 {
 #ifdef	HAVE_POLL
 	struct pollfd	pfd[1];

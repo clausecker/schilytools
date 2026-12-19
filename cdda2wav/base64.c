@@ -71,10 +71,7 @@ static	UConst char sccsid[] =
  */
 
 unsigned char *
-rfc822_binary(src, srcl, len)
-	void		*src;
-	unsigned long	srcl;
-	unsigned long	*len;
+rfc822_binary(void *src, unsigned long srcl, unsigned long *len)
 {
 	unsigned char	*ret;
 	unsigned char	*d;

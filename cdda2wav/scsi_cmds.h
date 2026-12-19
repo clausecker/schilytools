@@ -25,84 +25,64 @@ extern	unsigned char	orgmode4;
 extern	unsigned char	orgmode10;
 extern	unsigned char	orgmode11;
 
-extern	int	SCSI_emulated_ATAPI_on	__PR((SCSI *scgp));
-extern	unsigned char *ScsiInquiry	__PR((SCSI *scgp));
-extern	int	TestForMedium		__PR((SCSI *scgp));
-extern	void	SpeedSelectSCSIMMC	__PR((SCSI *scgp, unsigned speed));
-extern	void	SpeedSelectSCSIYamaha	__PR((SCSI *scgp, unsigned speed));
-extern	void	SpeedSelectSCSISony	__PR((SCSI *scgp, unsigned speed));
-extern	void	SpeedSelectSCSIPhilipsCDD2600 __PR((SCSI *scgp,
-						unsigned speed));
-extern	void	SpeedSelectSCSINEC	__PR((SCSI *scgp, unsigned speed));
-extern	void	SpeedSelectSCSIToshiba	__PR((SCSI *scgp, unsigned speed));
-extern	subq_chnl *ReadSubQSCSI		__PR((SCSI *scgp,
-						unsigned char sq_format,
-						unsigned char ltrack));
-extern	subq_chnl *ReadSubChannelsSony __PR((SCSI *scgp, unsigned lSector));
-extern	subq_chnl *ReadSubChannelsFallbackMMC __PR((SCSI *scgp,
-						unsigned lSector));
-extern	subq_chnl *ReadStandardSub	__PR((SCSI *scgp, unsigned lSector));
-extern	int	ReadCddaMMC12		__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SectorBurstVal));
-extern	int	ReadCddaMMC12_C2	__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SectorBurstVal));
-extern	int	ReadCdda12Matsushita	__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SectorBurstVal));
-extern	int	ReadCdda12		__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SecorBurstVal));
-extern	int	ReadCdda12_C2		__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SecorBurstVal));
-extern	int	ReadCdda10		__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SecorBurstVal));
-extern	int	ReadStandard		__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SctorBurstVal));
-extern	int	ReadStandardData	__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SctorBurstVal));
-extern	int	ReadCddaFallbackMMC	__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SctorBurstVal));
-extern	int	ReadCddaFallbackMMC_C2	__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SctorBurstVal));
-extern	int	ReadCddaNoFallback_C2	__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SctorBurstVal));
-extern	int	ReadCddaSubSony		__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SectorBurstVal));
-extern	int	ReadCddaSub96Sony	__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SectorBurstVal));
-extern	int	ReadCddaSubMMC12	__PR((SCSI *scgp, UINT4 *p,
-						unsigned lSector,
-						unsigned SectorBurstVal));
-extern	unsigned ReadTocSony		__PR((SCSI *scgp));
-extern	unsigned ReadTocMMC		__PR((SCSI *scgp));
-extern	unsigned ReadTocSCSI		__PR((SCSI *scgp));
-extern	unsigned ReadFirstSessionTOCSony __PR((SCSI *scgp));
-extern	unsigned ReadFirstSessionTOCMMC	__PR((SCSI *scgp));
-extern	void	ReadTocTextSCSIMMC	__PR((SCSI *scgp));
-extern	int	Play_atSCSI		__PR((SCSI *scgp,
-						unsigned int from_sector,
-						unsigned int sectors));
-extern	int	StopPlaySCSI		__PR((SCSI *scgp));
-extern	void	EnableCddaModeSelect	__PR((SCSI *scgp, int fAudioMode,
-						unsigned uSectorsize));
-extern	int	set_sectorsize		__PR((SCSI *scgp,
-						unsigned int secsize));
-extern	unsigned int get_orig_sectorsize __PR((SCSI *scgp, unsigned char *m4,
-						unsigned char *m10,
-						unsigned char *m11));
-extern	int	heiko_mmc		__PR((SCSI *scgp));
-extern	void	init_scsibuf		__PR((SCSI *scgp, long amt));
-extern	int	myscsierr		__PR((SCSI *scgp));
+extern	int	SCSI_emulated_ATAPI_on(SCSI *scgp);
+extern	unsigned char *ScsiInquiry(SCSI *scgp);
+extern	int	TestForMedium(SCSI *scgp);
+extern	void	SpeedSelectSCSIMMC(SCSI *scgp, unsigned speed);
+extern	void	SpeedSelectSCSIYamaha(SCSI *scgp, unsigned speed);
+extern	void	SpeedSelectSCSISony(SCSI *scgp, unsigned speed);
+extern	void	SpeedSelectSCSIPhilipsCDD2600(SCSI *scgp, unsigned speed);
+extern	void	SpeedSelectSCSINEC(SCSI *scgp, unsigned speed);
+extern	void	SpeedSelectSCSIToshiba(SCSI *scgp, unsigned speed);
+extern	subq_chnl *ReadSubQSCSI(SCSI *scgp, unsigned char sq_format,
+			unsigned char ltrack);
+extern	subq_chnl *ReadSubChannelsSony(SCSI *scgp, unsigned lSector);
+extern	subq_chnl *ReadSubChannelsFallbackMMC(SCSI *scgp, unsigned lSector);
+extern	subq_chnl *ReadStandardSub(SCSI *scgp, unsigned lSector);
+extern	int	ReadCddaMMC12(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SectorBurstVal);
+extern	int	ReadCddaMMC12_C2(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SectorBurstVal);
+extern	int	ReadCdda12Matsushita(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SectorBurstVal);
+extern	int	ReadCdda12(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SecorBurstVal);
+extern	int	ReadCdda12_C2(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SecorBurstVal);
+extern	int	ReadCdda10(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SecorBurstVal);
+extern	int	ReadStandard(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SctorBurstVal);
+extern	int	ReadStandardData(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SctorBurstVal);
+extern	int	ReadCddaFallbackMMC(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SctorBurstVal);
+extern	int	ReadCddaFallbackMMC_C2(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SctorBurstVal);
+extern	int	ReadCddaNoFallback_C2(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SctorBurstVal);
+extern	int	ReadCddaSubSony(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SectorBurstVal);
+extern	int	ReadCddaSub96Sony(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SectorBurstVal);
+extern	int	ReadCddaSubMMC12(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SectorBurstVal);
+extern	unsigned ReadTocSony(SCSI *scgp);
+extern	unsigned ReadTocMMC(SCSI *scgp);
+extern	unsigned ReadTocSCSI(SCSI *scgp);
+extern	unsigned ReadFirstSessionTOCSony(SCSI *scgp);
+extern	unsigned ReadFirstSessionTOCMMC(SCSI *scgp);
+extern	void	ReadTocTextSCSIMMC(SCSI *scgp);
+extern	int	Play_atSCSI(SCSI *scgp, unsigned int from_sector,
+			unsigned int sectors);
+extern	int	StopPlaySCSI(SCSI *scgp);
+extern	void	EnableCddaModeSelect(SCSI *scgp, int fAudioMode,
+			unsigned uSectorsize);
+extern	int	set_sectorsize(SCSI *scgp, unsigned int secsize);
+extern	unsigned int get_orig_sectorsize(SCSI *scgp, unsigned char *m4,
+			unsigned char *m10, unsigned char *m11);
+extern	int	heiko_mmc(SCSI *scgp);
+extern	void	init_scsibuf(SCSI *scgp, long amt);
+extern	int	myscsierr(SCSI *scgp);
 
 #endif	/* _SCSI_CMDS_H */

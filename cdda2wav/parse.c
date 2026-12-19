@@ -93,44 +93,43 @@ LOCAL err_t	errs[] = {
 LOCAL	sigjmps_t	jmp;
 
 
-EXPORT	int	parse		__PR((long *lp));
-LOCAL	keyw_t	*lookup		__PR((char *word, keyw_t table[]));
+EXPORT	int	parse(long *lp);
+LOCAL	keyw_t	*lookup(char *word, keyw_t table[]);
 
-LOCAL	FILE	*pfopen		__PR((char *name));
+LOCAL	FILE	*pfopen(char *name);
 #ifdef	__needed__
-LOCAL	char	*pfname		__PR((void));
+LOCAL	char	*pfname(void);
 #endif
-LOCAL	char	*nextline	__PR((FILE *f));
+LOCAL	char	*nextline(FILE *f);
 #ifdef	__needed__
-LOCAL	void	ungetline	__PR((void));
+LOCAL	void	ungetline(void);
 #endif
-LOCAL	char	*skipwhite	__PR((const char *s));
-LOCAL	char	*peekword	__PR((void));
-LOCAL	char	*lineend	__PR((void));
-LOCAL	char	*markword	__PR((char *delim));
+LOCAL	char	*skipwhite(const char *s);
+LOCAL	char	*peekword(void);
+LOCAL	char	*lineend(void);
+LOCAL	char	*markword(char *delim);
 #ifdef	__needed__
-LOCAL	char	getworddelim	__PR((void));
+LOCAL	char	getworddelim(void);
 #endif
-LOCAL	char	*getnextitem	__PR((char *delim));
+LOCAL	char	*getnextitem(char *delim);
 #ifdef	__needed__
-LOCAL	char	*neednextitem	__PR((char *delim));
+LOCAL	char	*neednextitem(char *delim);
 #endif
-LOCAL	char	*nextword	__PR((void));
+LOCAL	char	*nextword(void);
 #ifdef	__needed__
-LOCAL	char	*needword	__PR((void));
-LOCAL	char	*curword	__PR((void));
-LOCAL	char	*nextitem	__PR((void));
-LOCAL	char	*needitem	__PR((void));
+LOCAL	char	*needword(void);
+LOCAL	char	*curword(void);
+LOCAL	char	*nextitem(void);
+LOCAL	char	*needitem(void);
 #endif
-LOCAL	void	checkextra	__PR((void));
-LOCAL	void	pabort		__PR((int errnum, const char *fmt, ...));
-LOCAL	void	wok		__PR((void));
-LOCAL	void	pusage		__PR((void));
+LOCAL	void	checkextra(void);
+LOCAL	void	pabort(int errnum, const char *fmt, ...);
+LOCAL	void	wok(void);
+LOCAL	void	pusage(void);
 
 
 EXPORT int
-parse(lp)
-	long	*lp;
+parse(long *lp)
 {
 		long	l;
 	register keyw_t	*kp;
@@ -155,7 +154,7 @@ again:
 	p = nextword();
 	kp = lookup(p, keywords);
 	if (kp) {
-		extern	void drop_all_buffers	__PR((void));
+		extern	void drop_all_buffers(void);
 
 		cmd.cmd = kp->k_type;
 		switch (kp->k_type) {
@@ -211,9 +210,7 @@ again:
 }
 
 LOCAL keyw_t *
-lookup(word, table)
-	char	*word;
-	keyw_t	table[];
+lookup(char *word, keyw_t table[])
 {
 	register keyw_t	*kp = table;
 
@@ -246,7 +243,7 @@ LOCAL	char	nulldelim[] = "";
 
 #ifdef	DEBUG
 LOCAL void
-wdebug()
+wdebug(void)
 {
 		printf("WORD: '%s' rest '%s'\n", linep, peekword());
 		printf("linep %lX peekword %lX end %lX\n",
@@ -255,8 +252,7 @@ wdebug()
 #endif
 
 LOCAL FILE *
-pfopen(name)
-	char	*name;
+pfopen(char *name)
 {
 	FILE	*f;
 
@@ -274,15 +270,14 @@ pfopen(name)
 
 #ifdef	__needed__
 LOCAL char *
-pfname()
+pfname(void)
 {
 	return (fname);
 }
 #endif
 
 LOCAL char *
-nextline(f)
-	FILE	*f;
+nextline(FILE *f)
 {
 	do {
 		register int	len;
@@ -309,7 +304,7 @@ nextline(f)
 
 #ifdef	__needed__
 LOCAL void
-ungetline()
+ungetline(void)
 {
 	linelen = olinelen;
 	linep = linebuf;
@@ -320,8 +315,7 @@ ungetline()
 #endif
 
 LOCAL char *
-skipwhite(s)
-	const char	*s;
+skipwhite(const char *s)
 {
 	register const Uchar	*p = (const Uchar *)s;
 
@@ -334,20 +328,19 @@ skipwhite(s)
 }
 
 LOCAL char *
-peekword()
+peekword(void)
 {
 	return (&wordendp[1]);
 }
 
 LOCAL char *
-lineend()
+lineend(void)
 {
 	return (&linebuf[linelen]);
 }
 
 LOCAL char *
-markword(delim)
-	char	*delim;
+markword(char *delim)
 {
 	register	BOOL	quoted = FALSE;
 	register	Uchar	c;
@@ -382,15 +375,14 @@ linelen--;
 
 #ifdef	__needed__
 LOCAL char
-getworddelim()
+getworddelim(void)
 {
 	return (wordendc);
 }
 #endif
 
 LOCAL char *
-getnextitem(delim)
-	char	*delim;
+getnextitem(char *delim)
 {
 	*wordendp = wordendc;
 
@@ -400,8 +392,7 @@ getnextitem(delim)
 
 #ifdef	__needed__
 LOCAL char *
-neednextitem(delim)
-	char	*delim;
+neednextitem(char *delim)
 {
 	char	*olinep = linep;
 	char	*nlinep;
@@ -416,64 +407,52 @@ neednextitem(delim)
 #endif
 
 LOCAL char *
-nextword()
+nextword(void)
 {
 	return (getnextitem(worddelim));
 }
 
 #ifdef	__needed__
 LOCAL char *
-needword()
+needword(void)
 {
 	return (neednextitem(worddelim));
 }
 
 LOCAL char *
-curword()
+curword(void)
 {
 	return (linep);
 }
 
 LOCAL char *
-nextitem()
+nextitem(void)
 {
 	return (getnextitem(nulldelim));
 }
 
 LOCAL char *
-needitem()
+needitem(void)
 {
 	return (neednextitem(nulldelim));
 }
 #endif
 
 LOCAL void
-checkextra()
+checkextra(void)
 {
 	if (peekword() < lineend())
 		pabort(E_BAD, _("Extra text '%s'"), peekword());
 }
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 LOCAL void
 pabort(int errnum, const char *fmt, ...)
-#else
-LOCAL void
-pabort(errnum, fmt, va_alist)
-	int	errnum;
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 	err_t	*ep = errs;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	while (ep->num >= 0) {
 		if (ep->num == errnum)
 			break;
@@ -489,13 +468,13 @@ pabort(errnum, fmt, va_alist)
 }
 
 LOCAL void
-wok()
+wok(void)
 {
 	error("200 OK\n");
 }
 
 LOCAL void
-pusage()
+pusage(void)
 {
 	error(_("Usage:\n"));
 	error(_("	command	parameters		descriptionn\n"));

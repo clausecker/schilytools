@@ -30,9 +30,9 @@ extern	int	sem_id;
 
 #define	sem_id		42	/* nearly any other number would do it too */
 
-extern	void	init_pipes	__PR((void));
-extern	void	init_parent	__PR((void));
-extern	void	init_child	__PR((void));
+extern	void	init_pipes(void);
+extern	void	init_parent(void);
+extern	void	init_child(void);
 #endif
 
 
@@ -43,11 +43,12 @@ extern	void	init_child	__PR((void));
 #define	AREA_NAME	"shmfifo"
 #endif
 
-extern	void	free_sem	__PR((void));
-extern	int	semrequest	__PR((int semid, int semnum));
-extern	int	semrelease	__PR((int semid, int semnum, int amount));
-extern	void	semdestroy	__PR((void));
-extern	int	flush_buffers	__PR((void));
-extern	void	* request_shm_sem __PR((unsigned amount_of_sh_mem, unsigned char **pointer));
+extern	void	free_sem(void);
+extern	int	semrequest(int semid, int semnum);
+extern	int	semrelease(int semid, int semnum, int amount);
+extern	void	semdestroy(void);
+extern	int	flush_buffers(void);
+extern	void	*request_shm_sem(unsigned amount_of_sh_mem,
+			unsigned char **pointer);
 
 #endif	/* _SEMSHM_H */

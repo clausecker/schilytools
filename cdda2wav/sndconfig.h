@@ -19,11 +19,11 @@
 
 #define	NONBLOCKING_AUDIO
 
-extern	int	set_snd_device	__PR((const char *devicename));
-extern	int	init_soundcard	__PR((double rate, int bits));
+extern	int	set_snd_device(const char *devicename);
+extern	int	init_soundcard(double rate, int bits);
 
-extern	int	open_snd_device	__PR((void));
-extern	int	close_snd_device __PR((void));
-extern	int	write_snd_device __PR((char *buffer, unsigned length));
+extern	int	open_snd_device(void);
+extern	int	close_snd_device(void);
+extern	int	write_snd_device(char *buffer, unsigned length);
 
 #endif	/* _SNDCONFIG_H */

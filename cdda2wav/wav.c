@@ -105,21 +105,16 @@ typedef struct WAVEHDR {
 
 LOCAL WAVEHDR	waveHdr;
 
-LOCAL int	_InitSound	__PR((int audio, long channels, Ulong rate,
-					long nBitsPerSample,
-					Ulong expected_bytes));
-LOCAL int	_ExitSound	__PR((int audio, Ulong nBytesDone));
-LOCAL Ulong	_GetHdrSize	__PR((void));
-LOCAL Ulong	InSizeToOutSize	__PR((Ulong BytesToDo));
+LOCAL int	_InitSound(int audio, long channels, Ulong rate,
+				long nBitsPerSample, Ulong expected_bytes);
+LOCAL int	_ExitSound(int audio, Ulong nBytesDone);
+LOCAL Ulong	_GetHdrSize(void);
+LOCAL Ulong	InSizeToOutSize(Ulong BytesToDo);
 
 
 LOCAL int
-_InitSound(audio, channels, rate, nBitsPerSample, expected_bytes)
-	int	audio;
-	long	channels;
-	Ulong	rate;
-	long	nBitsPerSample;
-	Ulong	expected_bytes;
+_InitSound(int audio, long channels, Ulong rate, long nBitsPerSample,
+		Ulong expected_bytes)
 {
 	Ulong	nBlockAlign = channels * ((nBitsPerSample + 7) / 8);
 	Ulong	nAvgBytesPerSec = nBlockAlign * rate;
@@ -146,9 +141,7 @@ _InitSound(audio, channels, rate, nBitsPerSample, expected_bytes)
 }
 
 LOCAL int
-_ExitSound(audio, nBytesDone)
-	int	audio;
-	Ulong	nBytesDone;
+_ExitSound(int audio, Ulong nBytesDone)
 {
 	Ulong	temp = nBytesDone +
 				sizeof (WAVEHDR) - sizeof (CHUNKHDR);
@@ -166,14 +159,13 @@ _ExitSound(audio, nBytesDone)
 }
 
 LOCAL Ulong
-_GetHdrSize()
+_GetHdrSize(void)
 {
 	return (sizeof (waveHdr));
 }
 
 LOCAL Ulong
-InSizeToOutSize(BytesToDo)
-	Ulong	BytesToDo;
+InSizeToOutSize(Ulong BytesToDo)
 {
 	return (BytesToDo);
 }
@@ -183,9 +175,9 @@ struct soundfile wavsound =
 	_InitSound,		/* init header method */
 	_ExitSound,		/* exit header method */
 	_GetHdrSize,		/* report header size method */
-	(int (*) __PR((int audio,
+	(int (*)(int audio,
 		Uchar *buf,
-		size_t BytesToDo))) write, /* get sound samples out */
+		size_t BytesToDo)) write, /* get sound samples out */
 	InSizeToOutSize,	/* compressed? output file size */
 	0,			/* needs big endian samples */
 	"WAVE"

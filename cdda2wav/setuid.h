@@ -19,24 +19,24 @@
 #ifndef	_SETUID_H
 #define	_SETUID_H
 
-extern	void initsecurity __PR((void));
+extern	void	initsecurity(void);
 
-extern	void	needroot	__PR((int necessary));
-extern	void	dontneedroot	__PR((void));
-extern	void	neverneedroot	__PR((void));
+extern	void	needroot(int necessary);
+extern	void	dontneedroot(void);
+extern	void	neverneedroot(void);
 
-extern	void	needgroup	__PR((int necessary));
-extern	void	dontneedgroup	__PR((void));
-extern	void	neverneedgroup	__PR((void));
+extern	void	needgroup(int necessary);
+extern	void	dontneedgroup(void);
+extern	void	neverneedgroup(void);
 
 #if defined(HPUX)
 
 #define	HAVE_SETREUID
 #define	HAVE_SETREGID
 
-extern	int	seteuid		__PR((uid_t uid));
-extern	int	setreuid	__PR((uid_t uid1, uid_t uid2));
-extern	int	setregid	__PR((gid_t gid1, gid_t gid2));
+extern	int	seteuid(uid_t uid);
+extern	int	setreuid(uid_t uid1, uid_t uid2);
+extern	int	setregid(gid_t gid1, gid_t gid2);
 
 #endif
 

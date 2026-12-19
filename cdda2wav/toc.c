@@ -81,45 +81,41 @@ int have_CDDB;
 
 struct iterator;
 
-int Get_Mins __PR((unsigned long p_track));
-int Get_Secs __PR((unsigned long p_track));
-int Get_Frames __PR((unsigned long p_track));
-int Get_Flags __PR((unsigned long p_track));
-int Get_SCMS __PR((unsigned long p_track));
+int Get_Mins(unsigned long p_track);
+int Get_Secs(unsigned long p_track);
+int Get_Frames(unsigned long p_track);
+int Get_Flags(unsigned long p_track);
+int Get_SCMS(unsigned long p_track);
 
-LOCAL void UpdateTrackData	__PR((int p_num));
-LOCAL void UpdateIndexData	__PR((int p_num));
-LOCAL void UpdateTimeData	__PR((int p_min, int p_sec, int p_frm));
-LOCAL unsigned int is_multisession	__PR((void));
-LOCAL unsigned int get_end_of_last_audio_track	__PR((unsigned mult_off));
-LOCAL void check_hidden		__PR((void));
-LOCAL int cddb_sum		__PR((int n));
-LOCAL void dump_extra_info	__PR((unsigned from));
-LOCAL int GetIndexOfSector	__PR((unsigned sec, unsigned track));
-LOCAL int patch_cd_extra	__PR((unsigned track, unsigned long sector));
-LOCAL void patch_to_audio	__PR((unsigned long p_track));
-LOCAL int restrict_tracks_illleadout __PR((void));
+LOCAL void UpdateTrackData(int p_num);
+LOCAL void UpdateIndexData(int p_num);
+LOCAL void UpdateTimeData(int p_min, int p_sec, int p_frm);
+LOCAL unsigned int is_multisession(void);
+LOCAL unsigned int get_end_of_last_audio_track(unsigned mult_off);
+LOCAL void check_hidden(void);
+LOCAL int cddb_sum(int n);
+LOCAL void dump_extra_info(unsigned from);
+LOCAL int GetIndexOfSector(unsigned sec, unsigned track);
+LOCAL int patch_cd_extra(unsigned track, unsigned long sector);
+LOCAL void patch_to_audio(unsigned long p_track);
+LOCAL int restrict_tracks_illleadout(void);
 
-LOCAL void Set_MCN		__PR((unsigned char *MCN_arg));
-LOCAL void Set_ISRC		__PR((unsigned track,
-					const unsigned char *ISRC_arg));
+LOCAL void Set_MCN(unsigned char *MCN_arg);
+LOCAL void Set_ISRC(unsigned track,
+					const unsigned char *ISRC_arg);
 
 LOCAL unsigned char	g_track = 0xff;	/* current track */
 LOCAL unsigned char	g_index = 0xff;	/* current index */
 
 
-LOCAL void InitIterator __PR((struct iterator *iter, unsigned long p_track));
+LOCAL void InitIterator(struct iterator *iter, unsigned long p_track);
 
 
 /*
  * Conversion function: from logical block addresses  to minute,second,frame
  */
 int
-lba_2_msf(lba, m, s, f)
-	long	lba;
-	int	*m;
-	int	*s;
-	int	*f;
+lba_2_msf(long lba, int *m, int *s, int *f)
 {
 #ifdef  __follow_redbook__
 	if (lba >= -150 && lba < 405000) {	/* lba <= 404849 */
@@ -145,8 +141,7 @@ lba_2_msf(lba, m, s, f)
  * print the track currently read
  */
 LOCAL void
-UpdateTrackData(p_num)
-	int	p_num;
+UpdateTrackData(int p_num)
 {
 	if (global.quiet == 0) {
 		fprintf(outfp, _("\ntrack: %.2d, "), p_num); fflush(outfp);
@@ -159,8 +154,7 @@ UpdateTrackData(p_num)
  * print the index currently read
  */
 LOCAL void
-UpdateIndexData(p_num)
-	int	p_num;
+UpdateIndexData(int p_num)
 {
 	if (global.quiet == 0) {
 		fprintf(outfp, _("index: %.2d\n"), p_num); fflush(outfp);
@@ -173,10 +167,7 @@ UpdateIndexData(p_num)
  * print the time of track currently read
  */
 LOCAL void
-UpdateTimeData(p_min, p_sec, p_frm)
-	int	p_min;
-	int	p_sec;
-	int	p_frm;
+UpdateTimeData(int p_min, int p_sec, int p_frm)
 {
 	if (global.quiet == 0) {
 		fprintf(outfp, _("time: %.2d:%.2d.%.2d\r"), p_min, p_sec, p_frm);
@@ -185,8 +176,7 @@ UpdateTimeData(p_min, p_sec, p_frm)
 }
 
 void
-AnalyzeQchannel(frame)
-	unsigned	frame;
+AnalyzeQchannel(unsigned frame)
 {
 	if (trackindex_disp != 0) {
 		subq_chnl	*sub_ch;
@@ -212,7 +202,7 @@ unsigned	cdtracks = 0;
 LOCAL int	have_hiddenAudioTrack = 0;
 
 int
-no_disguised_audiotracks()
+no_disguised_audiotracks(void)
 {
 	/*
 	 * we can assume no audio tracks according to toc here.
@@ -238,7 +228,7 @@ no_disguised_audiotracks()
 
 #undef SIM_ILLLEADOUT
 int
-ReadToc()
+ReadToc(void)
 {
 	int	retval = (*doReadToc)(get_scsi_p());
 
@@ -250,10 +240,10 @@ extern	TOC	g_toc[MAXTRK+1]; /* hidden track + 100 regular tracks */
 	return (retval);
 }
 
-LOCAL	int	can_read_illleadout	__PR((void));
+LOCAL	int	can_read_illleadout(void);
 
 LOCAL int
-can_read_illleadout()
+can_read_illleadout(void)
 {
 	SCSI	*scgp = get_scsi_p();
 
@@ -269,13 +259,11 @@ can_read_illleadout()
 }
 
 
-unsigned	find_an_off_sector __PR((unsigned lSector,
-						unsigned SectorBurstVal));
+unsigned	find_an_off_sector(unsigned lSector,
+						unsigned SectorBurstVal);
 
 unsigned
-find_an_off_sector(lSector, SectorBurstVal)
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+find_an_off_sector(unsigned lSector, unsigned SectorBurstVal)
 {
 	long	track_of_start = Get_Track(lSector);
 	long	track_of_end = Get_Track(lSector + SectorBurstVal -1);
@@ -293,10 +281,10 @@ find_an_off_sector(lSector, SectorBurstVal)
 #endif
 
 
-int	handle_cdtext	__PR((void));
+int	handle_cdtext(void);
 
 int
-handle_cdtext()
+handle_cdtext(void)
 {
 #ifdef CD_TEXT
 	if (global.buf[0] == 0 && global.buf[1] == 0) {
@@ -350,7 +338,7 @@ LOCAL	unsigned	session_start;
  * in the last session.
  */
 LOCAL	unsigned
-is_multisession()
+is_multisession(void)
 {
 	unsigned	mult_off;
 #if defined CDROMMULTISESSION
@@ -408,8 +396,7 @@ is_multisession()
  * a constant of SESSIONSECTORS sectors (found heuristically).
  */
 LOCAL unsigned
-get_end_of_last_audio_track(mult_off)
-	unsigned	mult_off;
+get_end_of_last_audio_track(unsigned mult_off)
 {
 	unsigned	retval;
 
@@ -424,14 +411,14 @@ get_end_of_last_audio_track(mult_off)
 	}
 }
 
-LOCAL void	dump_cdtext_info	__PR((void));
+LOCAL void	dump_cdtext_info(void);
 
 #if defined CDDB_SUPPORT
-LOCAL void	emit_cddb_form		__PR((char *fname_baseval));
+LOCAL void	emit_cddb_form(char *fname_baseval);
 #endif
 
 #if defined CDINDEX_SUPPORT
-LOCAL void	emit_cdindex_form	__PR((char *fname_baseval));
+LOCAL void	emit_cdindex_form(char *fname_baseval);
 #endif
 
 
@@ -487,9 +474,9 @@ typedef struct TOC {	/* structure of table of contents (cdrom) */
 struct iterator {
 	int	index;
 	int		startindex;
-	void		(*reset)	__PR((struct iterator *this));
-	struct TOC	*(*getNextTrack) __PR((struct iterator *this));
-	int		(*hasNextTrack)	__PR((struct iterator *this));
+	void		(*reset)(struct iterator *this);
+	struct TOC	*(*getNextTrack)(struct iterator *this);
+	int		(*hasNextTrack)(struct iterator *this);
 };
 
 
@@ -507,8 +494,7 @@ struct iterator {
  * has to be fixed.
  */
 unsigned
-FixupTOC(no_tracks)
-	unsigned	no_tracks;
+FixupTOC(unsigned no_tracks)
 {
 	unsigned	mult_off;
 	unsigned	offset = 0;
@@ -615,7 +601,7 @@ FixupTOC(no_tracks)
 }
 
 LOCAL void
-check_hidden()
+check_hidden(void)
 {
 	long		sect;
 
@@ -690,8 +676,7 @@ check_hidden()
 }
 
 LOCAL int
-cddb_sum(n)
-	int	n;
+cddb_sum(int n)
 {
 	int	ret;
 
@@ -703,7 +688,7 @@ cddb_sum(n)
 }
 
 void
-calc_cddb_id()
+calc_cddb_id(void)
 {
 	UINT4	i;
 	UINT4	t = 0;
@@ -722,7 +707,7 @@ calc_cddb_id()
 #undef TESTCDINDEX
 #ifdef	TESTCDINDEX
 void
-TestGenerateId()
+TestGenerateId(void)
 {
 	SHA1_CTX	sha;
 	unsigned char	digest[20], *base64;
@@ -746,7 +731,7 @@ TestGenerateId()
 #endif
 
 void
-calc_cdindex_id()
+calc_cdindex_id(void)
 {
 	SHA1_CTX 	sha;
 	unsigned char	digest[20], *base64;
@@ -806,17 +791,9 @@ extern	TOC	g_toc[MAXTRK+1]; /* hidden track + 100 regular tracks */
 
 #if defined CDDB_SUPPORT
 
-#ifdef	PROTOTYPES
+/*VARARGS2*/
 LOCAL void
 escape_and_split(FILE *channel, const char *args, ...)
-#else
-/*VARARGS3*/
-LOCAL void
-escape_and_split(channel, args, va_alist)
-	FILE		*channel;
-	const char	*args;
-	va_dcl
-#endif
 {
 	va_list	marker;
 
@@ -824,11 +801,7 @@ escape_and_split(channel, args, va_alist)
 	int	len;
 	char	*q;
 
-#ifdef	PROTOTYPES
 	va_start(marker, args);
-#else
-	va_start(marker);
-#endif
 
 	prefixlen = strlen(args);
 	len = prefixlen;
@@ -863,8 +836,7 @@ escape_and_split(channel, args, va_alist)
 }
 
 LOCAL void
-emit_cddb_form(fname_baseval)
-	char	*fname_baseval;
+emit_cddb_form(char *fname_baseval)
 {
 	struct iterator	i;
 	unsigned	first_audio;
@@ -981,16 +953,13 @@ emit_cddb_form(fname_baseval)
 #if	defined	USE_REMOTE
 #include <schily/pwd.h>
 
-LOCAL int	readn	__PR((register int fd, register char *ptr,
-						register int nbytes));
-LOCAL int	writen	__PR((register int fd, register char *ptr,
-						register int nbytes));
+LOCAL int	readn(register int fd, register char *ptr,
+						register int nbytes);
+LOCAL int	writen(register int fd, register char *ptr,
+						register int nbytes);
 
 LOCAL int
-readn(fd, ptr, nbytes)
-	register int	fd;
-	register char	*ptr;
-	register int	nbytes;
+readn(register int fd, register char *ptr, register int nbytes)
 {
 	int	nread;
 
@@ -1011,10 +980,7 @@ readn(fd, ptr, nbytes)
 }
 
 LOCAL int
-writen(fd, ptr, nbytes)
-	register int	fd;
-	register char	*ptr;
-	register int	nbytes;
+writen(register int fd, register char *ptr, register int nbytes)
 {
 	int	nwritten;
 
@@ -1032,13 +998,10 @@ writen(fd, ptr, nbytes)
 
 #define	SOCKBUFF	2048
 
-LOCAL int	process_cddb_titles	__PR((int sock_fd, char *inbuff,
-							int readbytes));
+LOCAL int	process_cddb_titles(int sock_fd, char *inbuff,
+							int readbytes);
 LOCAL int
-process_cddb_titles(sock_fd, inbuff, readbytes)
-	int	sock_fd;
-	char	*inbuff;
-	int	readbytes;
+process_cddb_titles(int sock_fd, char *inbuff, int readbytes)
 {
 	int	finished = 0;
 	char	*p = inbuff;
@@ -1220,12 +1183,10 @@ process_cddb_titles(sock_fd, inbuff, readbytes)
 	return (finished);
 }
 
-LOCAL int	handle_userchoice	__PR((char *p, unsigned size));
+LOCAL int	handle_userchoice(char *p, unsigned size);
 
 LOCAL int
-handle_userchoice(p, size)
-	char		*p;
-	unsigned	size;
+handle_userchoice(char *p, unsigned size)
 {
 	unsigned	nr = 0;
 	unsigned	user_choice;
@@ -1317,7 +1278,7 @@ handle_userchoice(p, size)
  *	2	multiple fuzzy matches have been found.
  */
 EXPORT int
-request_titles()
+request_titles(void)
 {
 	int		retval = 0;
 	int		sock_fd;
@@ -1747,13 +1708,13 @@ errout:
 
 #if	defined CDINDEX_SUPPORT
 
-LOCAL int	IsSingleArtist	__PR((void));
+LOCAL int	IsSingleArtist(void);
 
 /*
  * check, if there are more than one track performers
  */
 LOCAL int
-IsSingleArtist()
+IsSingleArtist(void)
 {
 	struct iterator	i;
 
@@ -1842,11 +1803,10 @@ LOCAL const char *a2h[255-191] = {
 "&yuml;",
 };
 
-LOCAL char	*ascii2html	__PR((unsigned char *inp));
+LOCAL char	*ascii2html(unsigned char *inp);
 
 LOCAL char *
-ascii2html(inp)
-	unsigned char	*inp;
+ascii2html(unsigned char *inp)
 {
 static unsigned char	outline[300];
 	unsigned char	*outp = outline;
@@ -1876,8 +1836,7 @@ static unsigned char	outline[300];
 #undef copy_translation
 
 LOCAL void
-emit_cdindex_form(fname_baseval)
-	char	*fname_baseval;
+emit_cdindex_form(char *fname_baseval)
 {
 	FILE	*cdindex_form;
 	char	fname[200];
@@ -1981,7 +1940,7 @@ emit_cdindex_form(fname_baseval)
 #endif
 
 LOCAL void
-dump_cdtext_info()
+dump_cdtext_info(void)
 {
 #ifdef CD_TEXT
 	/*
@@ -2122,8 +2081,7 @@ dump_cdtext_info()
 }
 
 LOCAL void
-dump_extra_info(from)
-	unsigned int	from;
+dump_extra_info(unsigned int from)
 {
 #ifdef CD_EXTRA
 	unsigned char	*p;
@@ -2167,11 +2125,10 @@ dump_extra_info(from)
 #endif
 }
 
-LOCAL char	*quote	__PR((unsigned char *string));
+LOCAL char	*quote(unsigned char *string);
 
 LOCAL char *
-quote(string)
-	unsigned char	*string;
+quote(unsigned char *string)
 {
 static char		result[200];
 	unsigned char	*p = (unsigned char *)result;
@@ -2189,11 +2146,10 @@ static char		result[200];
 
 
 
-LOCAL void	DisplayToc_with_gui	__PR((unsigned long dw));
+LOCAL void	DisplayToc_with_gui(unsigned long dw);
 
 LOCAL void
-DisplayToc_with_gui(dw)
-	unsigned long	dw;
+DisplayToc_with_gui(unsigned long dw)
 {
 	unsigned	mins;
 	unsigned	secnds;
@@ -2366,11 +2322,10 @@ DisplayToc_with_gui(dw)
 	} /* if */
 }
 
-LOCAL void DisplayToc_no_gui __PR((unsigned long dw));
+LOCAL void DisplayToc_no_gui(unsigned long dw);
 
 LOCAL void
-DisplayToc_no_gui(dw)
-	unsigned long	dw;
+DisplayToc_no_gui(unsigned long dw)
 {
 	unsigned mins;
 	unsigned secnds;
@@ -2632,7 +2587,7 @@ DisplayToc_no_gui(dw)
 }
 
 void
-DisplayToc()
+DisplayToc(void)
 {
 	unsigned long	dw;
 
@@ -2709,11 +2664,10 @@ DisplayToc()
 	}
 }
 
-LOCAL void	Read_MCN_toshiba	__PR((subq_chnl **sub_ch));
+LOCAL void	Read_MCN_toshiba(subq_chnl **sub_ch);
 
 LOCAL void
-Read_MCN_toshiba(sub_ch)
-	subq_chnl	**sub_ch;
+Read_MCN_toshiba(subq_chnl **sub_ch)
 {
 	if (Toshiba3401() != 0 && global.quiet == 0 &&
 	    ((*sub_ch) != 0 &&
@@ -2740,10 +2694,10 @@ Read_MCN_toshiba(sub_ch)
 	}
 }
 
-LOCAL void	Get_Set_MCN	__PR((void));
+LOCAL void	Get_Set_MCN(void);
 
 LOCAL void
-Get_Set_MCN()
+Get_Set_MCN(void)
 {
 	subq_chnl	*sub_ch;
 	subq_catalog	*subq_cat = NULL;
@@ -2818,12 +2772,10 @@ Get_Set_MCN()
 }
 
 
-LOCAL void	Read_ISRC_toshiba __PR((subq_chnl **sub_ch, unsigned tr));
+LOCAL void	Read_ISRC_toshiba(subq_chnl **sub_ch, unsigned tr);
 
 LOCAL void
-Read_ISRC_toshiba(sub_ch, tr)
-	subq_chnl	**sub_ch;
-	unsigned	tr;
+Read_ISRC_toshiba(subq_chnl **sub_ch, unsigned tr)
 {
 	if (Toshiba3401() != 0) {
 		int j;
@@ -2846,11 +2798,10 @@ Read_ISRC_toshiba(sub_ch, tr)
 }
 
 
-LOCAL void	Get_Set_ISRC	__PR((unsigned tr));
+LOCAL void	Get_Set_ISRC(unsigned tr);
 
 LOCAL void
-Get_Set_ISRC(tr)
-	unsigned	tr;
+Get_Set_ISRC(unsigned tr)
 {
 	subq_chnl	*sub_ch;
 	subq_track_isrc	*subq_tr;
@@ -3082,9 +3033,7 @@ Get_Set_ISRC(tr)
  *  and Track International Standard Recording Codes (for each track)
  */
 void
-Read_MCN_ISRC(startTrack, endTrack)
-	unsigned	startTrack;
-	unsigned	endTrack;
+Read_MCN_ISRC(unsigned startTrack, unsigned endTrack)
 {
 	int	old_hidden = have_hiddenAudioTrack;
 
@@ -3146,11 +3095,10 @@ Read_MCN_ISRC(startTrack, endTrack)
 
 LOCAL int playing = 0;
 
-LOCAL subq_chnl *ReadSubChannel __PR((unsigned sec));
+LOCAL subq_chnl *ReadSubChannel(unsigned sec);
 
 LOCAL subq_chnl *
-ReadSubChannel(sec)
-	unsigned	sec;
+ReadSubChannel(unsigned sec)
 {
 	subq_chnl	*sub_ch;
 
@@ -3236,10 +3184,9 @@ fallback:
 	return (sub_ch);
 }
 
-LOCAL int	ReadSubControl	__PR((unsigned sec));
+LOCAL int	ReadSubControl(unsigned sec);
 LOCAL int
-ReadSubControl(sec)
-	unsigned	sec;
+ReadSubControl(unsigned sec)
 {
 	subq_chnl *sub_ch = ReadSubChannel(sec);
 	if (sub_ch == NULL)
@@ -3248,10 +3195,9 @@ ReadSubControl(sec)
 	return (sub_ch->control_adr & 0xf0);
 }
 
-LOCAL int	HaveSCMS	__PR((unsigned StartSector));
+LOCAL int	HaveSCMS(unsigned StartSector);
 LOCAL int
-HaveSCMS(StartSector)
-	unsigned	StartSector;
+HaveSCMS(unsigned StartSector)
 {
 	int	i;
 	int	copy_bits_set = 0;
@@ -3268,7 +3214,7 @@ HaveSCMS(StartSector)
 }
 
 void
-Check_Toc()
+Check_Toc(void)
 {
 	/*
 	 * detect layout
@@ -3277,9 +3223,7 @@ Check_Toc()
 }
 
 LOCAL int
-GetIndexOfSector(sec, track)
-	unsigned	sec;
-	unsigned	track;
+GetIndexOfSector(unsigned sec, unsigned track)
 {
 	subq_chnl	*sub_ch = ReadSubChannel(sec);
 
@@ -3387,15 +3331,11 @@ GetIndexOfSector(sec, track)
 	return (sub_ch ? sub_ch->index == 244 ? 1 : sub_ch->index : -1);
 }
 
-LOCAL int ScanBackwardFrom	__PR((unsigned sec, unsigned limit,
-						int *where, unsigned track));
+LOCAL int ScanBackwardFrom(unsigned sec, unsigned limit,
+						int *where, unsigned track);
 
 LOCAL int
-ScanBackwardFrom(sec, limit, where, track)
-	unsigned	sec;
-	unsigned	limit;
-	int		*where;
-	unsigned	track;
+ScanBackwardFrom(unsigned sec, unsigned limit, int *where, unsigned track)
 {
 	unsigned	lastindex = 0;
 	unsigned	mysec = sec;
@@ -3485,14 +3425,10 @@ ScanBackwardFrom(sec, limit, where, track)
 }
 
 #ifdef	USE_LINEAR_SEARCH
-LOCAL int	linear_search	__PR((int searchInd, unsigned int Start,
-					unsigned int End, unsigned track));
+LOCAL int	linear_search(int searchInd, unsigned int Start,
+					unsigned int End, unsigned track);
 LOCAL int
-linear_search(searchInd, Start, End, track)
-	int		searchInd;
-	unsigned	Start;
-	unsigned	End;
-	unsigned	track;
+linear_search(int searchInd, unsigned Start, unsigned End, unsigned track)
 {
 	int	l = Start;
 	int	r = End;
@@ -3517,14 +3453,10 @@ linear_search(searchInd, Start, End, track)
 
 #ifndef	USE_LINEAR_SEARCH
 #undef DEBUG_BINSEARCH
-LOCAL int binary_search	__PR((int searchInd, unsigned int Start,
-					unsigned int End, unsigned track));
+LOCAL int binary_search(int searchInd, unsigned int Start,
+					unsigned int End, unsigned track);
 LOCAL int
-binary_search(searchInd, Start, End, track)
-	int		searchInd;
-	unsigned	Start;
-	unsigned	End;
-	unsigned	track;
+binary_search(int searchInd, unsigned Start, unsigned End, unsigned track)
 {
 	int	l = Start;
 	int	r = End;
@@ -3584,13 +3516,11 @@ binary_search(searchInd, Start, End, track)
 #endif
 
 
-LOCAL void	register_index_position	__PR((int IndexOffset,
-					index_list **last_index_entry));
+LOCAL void	register_index_position(int IndexOffset,
+					index_list **last_index_entry);
 
 LOCAL void
-register_index_position(IndexOffset, last_index_entry)
-	int		IndexOffset;
-	index_list	**last_index_entry;
+register_index_position(int IndexOffset, index_list **last_index_entry)
 {
 	index_list	*indexentry;
 
@@ -3615,7 +3545,7 @@ register_index_position(IndexOffset, last_index_entry)
 	}
 }
 
-LOCAL void	Set_SCMS	__PR((unsigned long p_track));
+LOCAL void	Set_SCMS(unsigned long p_track);
 
 #undef DEBUG_INDLIST
 /*
@@ -3623,10 +3553,7 @@ LOCAL void	Set_SCMS	__PR((unsigned long p_track));
  * search for indices (audio mode required)
  */
 unsigned
-ScanIndices(track, cd_index, bulk)
-	unsigned	track;
-	unsigned	cd_index;
-	int		bulk;
+ScanIndices(unsigned track, unsigned cd_index, int bulk)
 {
 	/*
 	 * scan for indices.
@@ -3872,15 +3799,14 @@ ScanIndices(track, cd_index, bulk)
 LOCAL	unsigned char	MCN[14];
 
 LOCAL void
-Set_MCN(MCN_arg)
-	unsigned char	*MCN_arg;
+Set_MCN(unsigned char *MCN_arg)
 {
 	memcpy(MCN, MCN_arg, 14);
 	MCN[13] = '\0';
 }
 
 unsigned char *
-Get_MCN()
+Get_MCN(void)
 {
 	return (MCN);
 }
@@ -3891,11 +3817,7 @@ LOCAL TOC	g_toc[MAXTRK+1]; /* hidden track + 100 regular tracks */
 /*#define IS_AUDIO(i) (!(g_toc[i].bFlags & 0x40))*/
 
 int
-TOC_entries(tracks, a, b, binvalid)
-	unsigned	tracks;
-	unsigned char	*a;
-	unsigned char	*b;
-	int		binvalid;
+TOC_entries(unsigned tracks, unsigned char *a, unsigned char *b, int binvalid)
 {
 	int	i;
 
@@ -3936,15 +3858,8 @@ TOC_entries(tracks, a, b, binvalid)
 }
 
 void
-toc_entry(nr, flag, tr, ISRC, lba, m, s, f)
-	unsigned	nr;
-	unsigned	flag;
-	unsigned	tr;
-	unsigned char	*ISRC;
-	unsigned long	lba;
-	int		m;
-	int		s;
-	int		f;
+toc_entry(unsigned nr, unsigned flag, unsigned tr, unsigned char *ISRC,
+		unsigned long lba, int m, int s, int f)
 {
 	if (nr > MAXTRK)
 		return;
@@ -3963,17 +3878,14 @@ toc_entry(nr, flag, tr, ISRC, lba, m, s, f)
 }
 
 int
-patch_real_end(sector)
-	unsigned long	sector;
+patch_real_end(unsigned long sector)
 {
 	g_toc[cdtracks+1].dwStartSector = sector;
 	return (0);
 }
 
 LOCAL int
-patch_cd_extra(track, sector)
-	unsigned	track;
-	unsigned long	sector;
+patch_cd_extra(unsigned track, unsigned long sector)
 {
 	if (track <= cdtracks)
 		g_toc[track].dwStartSector = sector;
@@ -3981,7 +3893,7 @@ patch_cd_extra(track, sector)
 }
 
 LOCAL int
-restrict_tracks_illleadout()
+restrict_tracks_illleadout(void)
 {
 	struct TOC	*o = &g_toc[cdtracks+1];
 	int		i;
@@ -3998,9 +3910,7 @@ restrict_tracks_illleadout()
 }
 
 LOCAL void
-Set_ISRC(track, ISRC_arg)
-	unsigned		track;
-	const unsigned char	*ISRC_arg;
+Set_ISRC(unsigned track, const unsigned char *ISRC_arg)
 {
 	if (track <= (int)cdtracks) {
 		memcpy(Get_ISRC(track), ISRC_arg, 16);
@@ -4009,8 +3919,7 @@ Set_ISRC(track, ISRC_arg)
 
 
 unsigned char *
-Get_ISRC(p_track)
-	unsigned long	p_track;
+Get_ISRC(unsigned long p_track)
 {
 	if (p_track <= cdtracks)
 		return (g_toc[p_track].ISRC);
@@ -4018,16 +3927,14 @@ Get_ISRC(p_track)
 }
 
 LOCAL void
-patch_to_audio(p_track)
-	unsigned long	p_track;
+patch_to_audio(unsigned long p_track)
 {
 	if (p_track <= cdtracks)
 		g_toc[p_track].bFlags &= ~0x40;
 }
 
 int
-Get_Flags(p_track)
-	unsigned long	p_track;
+Get_Flags(unsigned long p_track)
 {
 	if (p_track <= cdtracks)
 		return (g_toc[p_track].bFlags);
@@ -4035,8 +3942,7 @@ Get_Flags(p_track)
 }
 
 int
-Get_Mins(p_track)
-	unsigned long	p_track;
+Get_Mins(unsigned long p_track)
 {
 	if (p_track <= cdtracks)
 		return (g_toc[p_track].mins);
@@ -4044,8 +3950,7 @@ Get_Mins(p_track)
 }
 
 int
-Get_Secs(p_track)
-	unsigned long	p_track;
+Get_Secs(unsigned long p_track)
 {
 	if (p_track <= cdtracks)
 		return (g_toc[p_track].secs);
@@ -4053,8 +3958,7 @@ Get_Secs(p_track)
 }
 
 int
-Get_Frames(p_track)
-	unsigned long	p_track;
+Get_Frames(unsigned long p_track)
 {
 	if (p_track <= cdtracks)
 		return (g_toc[p_track].frms);
@@ -4062,8 +3966,7 @@ Get_Frames(p_track)
 }
 
 int
-Get_Preemphasis(p_track)
-	unsigned long	p_track;
+Get_Preemphasis(unsigned long p_track)
 {
 	if (p_track <= cdtracks)
 		return (g_toc[p_track].bFlags & 0x10);
@@ -4071,15 +3974,13 @@ Get_Preemphasis(p_track)
 }
 
 LOCAL void
-Set_SCMS(p_track)
-	unsigned long	p_track;
+Set_SCMS(unsigned long p_track)
 {
 	g_toc[p_track].SCMS = 1;
 }
 
 int
-Get_SCMS(p_track)
-	unsigned long	p_track;
+Get_SCMS(unsigned long p_track)
 {
 	if (p_track <= cdtracks)
 		return (g_toc[p_track].SCMS);
@@ -4087,8 +3988,7 @@ Get_SCMS(p_track)
 }
 
 int
-Get_Copyright(p_track)
-	unsigned long	p_track;
+Get_Copyright(unsigned long p_track)
 {
 	if (p_track <= cdtracks) {
 		if (g_toc[p_track].SCMS)
@@ -4099,8 +3999,7 @@ Get_Copyright(p_track)
 }
 
 int
-Get_Datatrack(p_track)
-	unsigned long	p_track;
+Get_Datatrack(unsigned long p_track)
 {
 	if (p_track <= cdtracks)
 		return (g_toc[p_track].bFlags & 0x40);
@@ -4108,8 +4007,7 @@ Get_Datatrack(p_track)
 }
 
 int
-Get_Channels(p_track)
-	unsigned long	p_track;
+Get_Channels(unsigned long p_track)
 {
 	if (p_track <= cdtracks)
 		return (g_toc[p_track].bFlags & 0x80);
@@ -4117,18 +4015,17 @@ Get_Channels(p_track)
 }
 
 int
-Get_Tracknumber(p_track)
-	unsigned long	p_track;
+Get_Tracknumber(unsigned long p_track)
 {
 	if (p_track <= cdtracks)
 		return (g_toc[p_track].bTrack);
 	return (-1);
 }
 
-int	useHiddenTrack	__PR((void));
+int	useHiddenTrack(void);
 
 int
-useHiddenTrack()
+useHiddenTrack(void)
 {
 	if (global.no_hidden_track)
 		return (0);
@@ -4137,22 +4034,20 @@ useHiddenTrack()
 
 
 
-LOCAL void	it_reset	__PR((struct iterator *this));
+LOCAL void	it_reset(struct iterator *this);
 
 LOCAL void
-it_reset(this)
-	struct iterator	*this;
+it_reset(struct iterator *this)
 {
 	this->index = this->startindex;
 }
 
 
-LOCAL int	it_hasNextTrack		__PR((struct iterator *this));
-LOCAL struct TOC *it_getNextTrack	__PR((struct iterator *this));
+LOCAL int	it_hasNextTrack(struct iterator *this);
+LOCAL struct TOC *it_getNextTrack(struct iterator *this);
 
 LOCAL int
-it_hasNextTrack(this)
-	struct iterator	*this;
+it_hasNextTrack(struct iterator *this)
 {
 	return (this->index <= (int)cdtracks+1);
 }
@@ -4160,8 +4055,7 @@ it_hasNextTrack(this)
 
 
 LOCAL struct TOC *
-it_getNextTrack(this)
-	struct iterator	*this;
+it_getNextTrack(struct iterator *this)
 {
 	/* if ((*this->hasNextTrack)(this) == 0) return (NULL); */
 	if (this->index > (int)cdtracks+1)
@@ -4172,9 +4066,7 @@ it_getNextTrack(this)
 
 
 LOCAL void
-InitIterator(iter, p_track)
-	struct iterator	*iter;
-	unsigned long	p_track;
+InitIterator(struct iterator *iter, unsigned long p_track)
 {
 	if (iter == NULL)
 		return;
@@ -4187,10 +4079,10 @@ InitIterator(iter, p_track)
 }
 
 #if	0
-LOCAL struct iterator *NewIterator __PR((void));
+LOCAL struct iterator *NewIterator(void);
 
 LOCAL struct iterator *
-NewIterator()
+NewIterator(void)
 {
 	struct iterator	*retval;
 
@@ -4203,8 +4095,7 @@ NewIterator()
 #endif
 
 long
-Get_AudioStartSector(p_track)
-	unsigned long	p_track;
+Get_AudioStartSector(unsigned long p_track)
 {
 #if	1
 	if (p_track == CDROM_LEADOUT)
@@ -4237,8 +4128,7 @@ Get_AudioStartSector(p_track)
 
 
 long
-Get_StartSector(p_track)
-	unsigned long	p_track;
+Get_StartSector(unsigned long p_track)
 {
 #if	1
 	if (p_track == CDROM_LEADOUT)
@@ -4267,8 +4157,7 @@ Get_StartSector(p_track)
 
 
 long
-Get_EndSector(p_track)
-	unsigned long	p_track;
+Get_EndSector(unsigned long p_track)
 {
 #if	1
 	if (p_track <= cdtracks)
@@ -4297,7 +4186,7 @@ Get_EndSector(p_track)
 }
 
 long
-FirstTrack()
+FirstTrack(void)
 {
 	struct iterator	i;
 
@@ -4310,7 +4199,7 @@ FirstTrack()
 }
 
 long
-FirstAudioTrack()
+FirstAudioTrack(void)
 {
 	struct iterator	i;
 
@@ -4330,7 +4219,7 @@ FirstAudioTrack()
 }
 
 long
-FirstDataTrack()
+FirstDataTrack(void)
 {
 	struct iterator	i;
 
@@ -4346,13 +4235,13 @@ FirstDataTrack()
 }
 
 long
-LastTrack()
+LastTrack(void)
 {
 	return (g_toc[cdtracks].bTrack);
 }
 
 long
-LastAudioTrack()
+LastAudioTrack(void)
 {
 	long		j = -1;
 	struct	iterator i;
@@ -4370,8 +4259,7 @@ LastAudioTrack()
 }
 
 long
-Get_LastSectorOnCd(p_track)
-	unsigned long p_track;
+Get_LastSectorOnCd(unsigned long p_track)
 {
 	long		LastSec = 0;
 	struct iterator	i;
@@ -4399,8 +4287,7 @@ Get_LastSectorOnCd(p_track)
 }
 
 int
-Get_Track(sector)
-	unsigned long	sector;
+Get_Track(unsigned long sector)
 {
 	struct iterator	i;
 
@@ -4426,9 +4313,7 @@ Get_Track(sector)
 }
 
 int
-CheckTrackrange(from, upto)
-	unsigned long	from;
-	unsigned long	upto;
+CheckTrackrange(unsigned long from, unsigned long upto)
 {
 	struct iterator	i;
 
@@ -4456,69 +4341,58 @@ CheckTrackrange(from, upto)
 }
 
 #ifdef	USE_PARANOIA
-long	cdda_disc_firstsector	__PR((void *d));
+long	cdda_disc_firstsector(void *d);
 
 long
-cdda_disc_firstsector(d)
-	void	*d;
+cdda_disc_firstsector(void *d)
 {
 	return (Get_StartSector(FirstAudioTrack()));
 }
 
-int	cdda_tracks	__PR((void *d));
+int	cdda_tracks(void *d);
 
 int
-cdda_tracks(d)
-	void	*d;
+cdda_tracks(void *d)
 {
 	return (LastAudioTrack() - FirstAudioTrack() +1);
 }
 
-int	cdda_track_audiop	__PR((void *d, int track));
+int	cdda_track_audiop(void *d, int track);
 
 int
-cdda_track_audiop(d, track)
-	void	*d;
-	int	track;
+cdda_track_audiop(void *d, int track)
 {
 	return (Get_Datatrack(track) == 0);
 }
 
-long	cdda_track_firstsector	__PR((void *d, int track));
+long	cdda_track_firstsector(void *d, int track);
 
 long
-cdda_track_firstsector(d, track)
-	void	*d;
-	int	track;
+cdda_track_firstsector(void *d, int track)
 {
 	return (Get_AudioStartSector(track));
 }
 
-long cdda_track_lastsector __PR((void *d, int track));
+long cdda_track_lastsector(void *d, int track);
 
 long
-cdda_track_lastsector(d, track)
-	void	*d;
-	int	track;
+cdda_track_lastsector(void *d, int track)
 {
 	return (Get_EndSector(track));
 }
 
-long	cdda_disc_lastsector	__PR((void *d));
+long	cdda_disc_lastsector(void *d);
 
 long
-cdda_disc_lastsector(d)
-	void	*d;
+cdda_disc_lastsector(void *d)
 {
 	return (Get_LastSectorOnCd(cdtracks) - 1);
 }
 
-int	cdda_sector_gettrack	__PR((void *d, long sector));
+int	cdda_sector_gettrack(void *d, long sector);
 
 int
-cdda_sector_gettrack(d, sector)
-	void	*d;
-	long	sector;
+cdda_sector_gettrack(void *d, long sector)
 {
 	return (Get_Track(sector));
 }

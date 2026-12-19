@@ -25,6 +25,6 @@
 #include <schily/mconfig.h>
 #endif
 
-EXPORT	int	parse		__PR((long *lp));
+EXPORT	int	parse(long *lp);
 
 #endif	/* _PARSE_H */

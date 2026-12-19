@@ -113,31 +113,29 @@ typedef struct subq_track_isrc {
 #if	!defined	NO_SCSI_STUFF
 
 /* cdrom access function pointer */
-extern	void	(*EnableCdda)	__PR((SCSI *scgp, int Switch,
-						unsigned uSectorsize));
-extern	unsigned (*doReadToc)	__PR((SCSI *scgp));
-extern	void	(*ReadTocText)	__PR((SCSI *scgp));
-extern	unsigned (*ReadLastAudio) __PR((SCSI *scgp));
-extern	int	(*ReadCdRom)	__PR((SCSI *scgp, UINT4 *p, unsigned lSector,
-						unsigned SectorBurstVal));
-extern	int	(*ReadCdRom_C2)	__PR((SCSI *scgp, UINT4 *p, unsigned lSector,
-						unsigned SectorBurstVal));
-extern	int	(*ReadCdRomSub)	__PR((SCSI *scgp, UINT4 *p, unsigned lSector,
-						unsigned SectorBurstVal));
-extern	int	(*ReadCdRomData) __PR((SCSI *scgp, unsigned char *p,
-						unsigned lSector,
-						unsigned SectorBurstVal));
-extern	subq_chnl *(*ReadSubQ)	__PR((SCSI *scgp, unsigned char sq_format,
-						unsigned char track));
-extern	subq_chnl *(*ReadSubChannels) __PR((SCSI *scgp, unsigned lSector));
-extern	void	(*SelectSpeed)	__PR((SCSI *scgp, unsigned speed));
-extern	int	(*Play_at)	__PR((SCSI *scgp, unsigned from_sector,
-						unsigned sectors));
-extern	int	(*StopPlay)	__PR((SCSI *scgp));
-extern	void	(*trash_cache)	__PR((UINT4 *p, unsigned lSector,
-						unsigned SectorBurstVal));
+extern	void	(*EnableCdda)(SCSI *scgp, int Switch, unsigned uSectorsize);
+extern	unsigned (*doReadToc)(SCSI *scgp);
+extern	void	(*ReadTocText)(SCSI *scgp);
+extern	unsigned (*ReadLastAudio)(SCSI *scgp);
+extern	int	(*ReadCdRom)(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SectorBurstVal);
+extern	int	(*ReadCdRom_C2)(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SectorBurstVal);
+extern	int	(*ReadCdRomSub)(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SectorBurstVal);
+extern	int	(*ReadCdRomData)(SCSI *scgp, unsigned char *p,
+			unsigned lSector, unsigned SectorBurstVal);
+extern	subq_chnl *(*ReadSubQ)(SCSI *scgp, unsigned char sq_format,
+			unsigned char track);
+extern	subq_chnl *(*ReadSubChannels)(SCSI *scgp, unsigned lSector);
+extern	void	(*SelectSpeed)(SCSI *scgp, unsigned speed);
+extern	int	(*Play_at)(SCSI *scgp, unsigned from_sector,
+			unsigned sectors);
+extern	int	(*StopPlay)(SCSI *scgp);
+extern	void	(*trash_cache)(UINT4 *p, unsigned lSector,
+			unsigned SectorBurstVal);
 
-extern	SCSI	*get_scsi_p	__PR((void));
+extern	SCSI	*get_scsi_p(void);
 #endif
 
 extern	unsigned char	*bufferTOC;
@@ -145,22 +143,22 @@ extern	int		bufTOCsize;
 extern	subq_chnl	*SubQbuffer;
 
 
-extern	void	SetupInterface	__PR((void));
-extern	int	Toshiba3401	__PR((void));
+extern	void	SetupInterface(void);
+extern	int	Toshiba3401(void);
 
-extern int	poll_in			__PR((void));
+extern int	poll_in(void);
 
 /*
  * The callback interface for libparanoia to the CD-ROM interface
  *
  * cdda_read() is in interface.c the other functions are in toc.c
  */
-extern long	cdda_disc_firstsector	__PR((void *d));		/* -> long sector */
-extern long	cdda_disc_lastsector	__PR((void *d));		/* -> long sector */
-extern long	cdda_read		__PR((void *d, void *buffer, long beginsector, long sectors));	/* -> long sectors */
-extern long	cdda_read_c2		__PR((void *d, void *buffer, long beginsector, long sectors));	/* -> long sectors */
-extern int	cdda_sector_gettrack	__PR((void *d, long sector));	/* -> int trackno */
-extern int	cdda_track_audiop	__PR((void *d, int track));	/* -> int Is audiotrack */
-extern long	cdda_track_firstsector	__PR((void *d, int track));	/* -> long sector */
-extern long	cdda_track_lastsector	__PR((void *d, int track));	/* -> long sector */
-extern int	cdda_tracks		__PR((void *d));		/* -> int tracks */
+extern long	cdda_disc_firstsector(void *d);		/* -> long sector */
+extern long	cdda_disc_lastsector(void *d);		/* -> long sector */
+extern long	cdda_read(void *d, void *buffer, long beginsector, long sectors);	/* -> long sectors */
+extern long	cdda_read_c2(void *d, void *buffer, long beginsector, long sectors);	/* -> long sectors */
+extern int	cdda_sector_gettrack(void *d, long sector);	/* -> int trackno */
+extern int	cdda_track_audiop(void *d, int track);	/* -> int Is audiotrack */
+extern long	cdda_track_firstsector(void *d, int track);	/* -> long sector */
+extern long	cdda_track_lastsector(void *d, int track);	/* -> long sector */
+extern int	cdda_tracks(void *d);		/* -> int tracks */

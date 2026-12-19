@@ -53,6 +53,6 @@
 #ifndef	_BASE64_H
 #define	_BASE64_H
 
-unsigned char	*rfc822_binary	__PR((void *src, unsigned long srcl,
-							unsigned long *len));
+unsigned char	*rfc822_binary(void *src, unsigned long srcl,
+			unsigned long *len);
 #endif	/* _BASE64_H */

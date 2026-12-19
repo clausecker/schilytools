@@ -46,22 +46,16 @@ char info[8];				/* comments */
 
 LOCAL SUNHDR	sunHdr;
 
-LOCAL int	InitSound	__PR((int audio, long channels,
-					Ulong rate,
-					long nBitsPerSample,
-					Ulong expected_bytes));
-LOCAL int	ExitSound	__PR((int audio, Ulong nBytesDone));
-LOCAL Ulong	GetHdrSize	__PR((void));
-LOCAL Ulong	InSizeToOutSize	__PR((Ulong BytesToDo));
+LOCAL int	InitSound(int audio, long channels, Ulong rate,
+				long nBitsPerSample, Ulong expected_bytes);
+LOCAL int	ExitSound(int audio, Ulong nBytesDone);
+LOCAL Ulong	GetHdrSize(void);
+LOCAL Ulong	InSizeToOutSize(Ulong BytesToDo);
 
 
 LOCAL int
-InitSound(audio, channels, rate, nBitsPerSample, expected_bytes)
-	int	audio;
-	long	channels;
-	Ulong	rate;
-	long	nBitsPerSample;
-	Ulong	expected_bytes;
+InitSound(int audio, long channels, Ulong rate, long nBitsPerSample,
+		Ulong expected_bytes)
 {
 	Ulong	hdr_format = nBitsPerSample > 8 ? 0x03 : 0x02;
 
@@ -78,9 +72,7 @@ InitSound(audio, channels, rate, nBitsPerSample, expected_bytes)
 }
 
 LOCAL int
-ExitSound(audio, nBytesDone)
-	int	audio;
-	Ulong	nBytesDone;
+ExitSound(int audio, Ulong nBytesDone)
 {
 	sunHdr.size = cpu_to_be32(nBytesDone);
 
@@ -94,14 +86,13 @@ ExitSound(audio, nBytesDone)
 }
 
 LOCAL Ulong
-GetHdrSize()
+GetHdrSize(void)
 {
 	return (sizeof (sunHdr));
 }
 
 LOCAL Ulong
-InSizeToOutSize(BytesToDo)
-	Ulong	BytesToDo;
+InSizeToOutSize(Ulong BytesToDo)
 {
 	return (BytesToDo);
 }
@@ -111,9 +102,9 @@ struct soundfile sunsound =
 	InitSound,		/* init header method */
 	ExitSound,		/* exit header method */
 	GetHdrSize,		/* report header size method */
-	(int (*) __PR((int audio,
+	(int (*)(int audio,
 		Uchar *buf,
-		size_t BytesToDo))) write, /* get sound samples out */
+		size_t BytesToDo)) write, /* get sound samples out */
 	InSizeToOutSize,	/* compressed? output file size */
 	1,			/* needs big endian samples */
 	"AU"

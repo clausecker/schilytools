@@ -135,47 +135,38 @@ static	UConst char sccsid[] =
 				"acc", acc_cb, &open_id)
 #endif
 
-EXPORT	int	main			__PR((int argc, char **argv));
+EXPORT	int	main(int argc, char **argv);
 #ifdef	ECHO_TO_SOUNDCARD
-LOCAL	void	RestrictPlaybackRate	__PR((long newrate));
+LOCAL	void	RestrictPlaybackRate(long newrate);
 #endif
-LOCAL	void	output_indices		__PR((FILE *fp, index_list *p,
-						unsigned trackstart));
-LOCAL	FILE	*info_file_open		__PR((char *fname_baseval,
-						unsigned int track,
-						BOOL doappend,
-						BOOL numbered));
-LOCAL	FILE	*cue_file_open		__PR((char *fname_baseval));
-LOCAL	void	get_datetime		__PR((char *datetime, int size));
-LOCAL	int	write_info_file		__PR((char *fname_baseval,
-						unsigned int track,
-						unsigned long SamplesDone,
-						int numbered));
-LOCAL	int	write_md5_info		__PR((char *fname_baseval,
-						unsigned int track,
-						BOOL numbered));
-LOCAL	void	write_cue_global	__PR((FILE *cuef, char *fname_baseval));
-LOCAL	char	*index_str		__PR((long sector));
-LOCAL	void	write_cue_track		__PR((FILE *cuef, char *fname_baseval,
-						unsigned int track));
-LOCAL	void	CloseAudio		__PR((int channels_val,
-						unsigned long nSamples,
-						struct soundfile *audio_out));
-LOCAL	void	CloseAll		__PR((void));
-LOCAL	void	OpenAudio		__PR((char *fname, double rate,
-						long nBitsPerSample,
-						long channels_val,
-						unsigned long expected_bytes,
-						struct soundfile *audio_out));
-LOCAL	void	set_offset		__PR((myringbuff *p, int offset));
-LOCAL	int	get_offset		__PR((myringbuff *p));
-LOCAL	void	usage			__PR((void));
-LOCAL	void	prdefaults		__PR((FILE *f));
-LOCAL	void	init_globals		__PR((void));
-LOCAL	int	is_fifo			__PR((char * filename));
-LOCAL	const char *get_audiotype	__PR((void));
-LOCAL	void	priv_warn		__PR((const char *what, const char *msg));
-LOCAL	void	gargs			__PR((int argc, char *argv[]));
+LOCAL	void	output_indices(FILE *fp, index_list *p, unsigned trackstart);
+LOCAL	FILE	*info_file_open(char *fname_baseval, unsigned int track,
+				BOOL doappend, BOOL numbered);
+LOCAL	FILE	*cue_file_open(char *fname_baseval);
+LOCAL	void	get_datetime(char *datetime, int size);
+LOCAL	int	write_info_file(char *fname_baseval, unsigned int track,
+				unsigned long SamplesDone, int numbered);
+LOCAL	int	write_md5_info(char *fname_baseval, unsigned int track,
+				BOOL numbered);
+LOCAL	void	write_cue_global(FILE *cuef, char *fname_baseval);
+LOCAL	char	*index_str(long sector);
+LOCAL	void	write_cue_track(FILE *cuef, char *fname_baseval,
+				unsigned int track);
+LOCAL	void	CloseAudio(int channels_val, unsigned long nSamples,
+				struct soundfile *audio_out);
+LOCAL	void	CloseAll(void);
+LOCAL	void	OpenAudio(char *fname, double rate, long nBitsPerSample,
+				long channels_val, unsigned long expected_bytes,
+				struct soundfile *audio_out);
+LOCAL	void	set_offset(myringbuff *p, int offset);
+LOCAL	int	get_offset(myringbuff *p);
+LOCAL	void	usage(void);
+LOCAL	void	prdefaults(FILE *f);
+LOCAL	void	init_globals(void);
+LOCAL	int	is_fifo(char * filename);
+LOCAL	const char *get_audiotype(void);
+LOCAL	void	priv_warn(const char *what, const char *msg);
+LOCAL	void	gargs(int argc, char *argv[]);
 
 
 /*
@@ -218,18 +209,17 @@ LOCAL unsigned int	current_track_reading;
 LOCAL unsigned int	current_track_writing;
 LOCAL int		bulk = 0;
 
-unsigned int get_current_track_writing __PR((void));
+unsigned int get_current_track_writing(void);
 
 unsigned int
-get_current_track_writing()
+get_current_track_writing(void)
 {
 	return (current_track_writing);
 }
 
 #ifdef	ECHO_TO_SOUNDCARD
 LOCAL void
-RestrictPlaybackRate(newrate)
-	long	newrate;
+RestrictPlaybackRate(long newrate)
 {
 	global.playback_rate = newrate;
 
@@ -247,9 +237,7 @@ RestrictPlaybackRate(newrate)
 #endif
 
 long
-SamplesNeeded(amount, undersampling_val)
-	long	amount;
-	long	undersampling_val;
+SamplesNeeded(long amount, long undersampling_val)
 {
 	long	retval = ((undersampling_val * 2 + Halved) * amount) / 2;
 
@@ -262,17 +250,17 @@ LOCAL int	argc2;
 LOCAL int	argc3;
 LOCAL char	**argv2;
 
-LOCAL void reset_name_iterator __PR((void));
+LOCAL void reset_name_iterator(void);
 LOCAL void
-reset_name_iterator()
+reset_name_iterator(void)
 {
 	argv2 -= argc3 - argc2;
 	argc2 = argc3;
 }
 
-LOCAL char *get_next_name __PR((void));
-LOCAL char
-*get_next_name()
+LOCAL char *get_next_name(void);
+LOCAL char *
+get_next_name(void)
 {
 	if (argc2 > 0) {
 		argc2--;
@@ -282,11 +270,10 @@ LOCAL char
 	}
 }
 
-LOCAL char *cut_extension __PR((char * fname));
+LOCAL char *cut_extension(char *fname);
 
-LOCAL char
-*cut_extension(fname)
-	char	*fname;
+LOCAL char *
+cut_extension(char *fname)
 {
 	char	*pp;
 
@@ -302,10 +289,7 @@ LOCAL char
 
 #ifdef INFOFILES
 LOCAL void
-output_indices(fp, p, trackstart)
-	FILE		*fp;
-	index_list	*p;
-	unsigned	trackstart;
+output_indices(FILE *fp, index_list *p, unsigned trackstart)
 {
 	int	ci;
 
@@ -334,11 +318,8 @@ output_indices(fp, p, trackstart)
 }
 
 LOCAL FILE *
-info_file_open(fname_baseval, track, doappend, numbered)
-	char		*fname_baseval;
-	unsigned int	track;
-	BOOL		doappend;
-	BOOL		numbered;
+info_file_open(char *fname_baseval, unsigned int track, BOOL doappend,
+		BOOL numbered)
 {
 	char	fname[PATH_MAX+1];
 
@@ -359,8 +340,7 @@ info_file_open(fname_baseval, track, doappend, numbered)
 }
 
 LOCAL FILE *
-cue_file_open(fname_baseval)
-	char		*fname_baseval;
+cue_file_open(char *fname_baseval)
 {
 	char	fname[PATH_MAX+1];
 
@@ -378,9 +358,7 @@ cue_file_open(fname_baseval)
 }
 
 LOCAL void
-get_datetime(datetime, size)
-	char	*datetime;
-	int	size;
+get_datetime(char *datetime, int size)
 {
 	time_t	utc_time;
 	struct tm *tmptr;
@@ -401,11 +379,8 @@ get_datetime(datetime, size)
  * uglyfied for Joerg Schillings ultra dumb line parser
  */
 LOCAL int
-write_info_file(fname_baseval, track, SamplesDone, numbered)
-	char		*fname_baseval;
-	unsigned int	track;
-	unsigned long	SamplesDone;
-	int		numbered;
+write_info_file(char *fname_baseval, unsigned int track,
+		unsigned long SamplesDone, int numbered)
 {
 	FILE	*info_fp;
 	char	datetime[30];
@@ -548,10 +523,7 @@ ISRC=\t\t%15.15s\n\
 }
 
 LOCAL int
-write_md5_info(fname_baseval, track, numbered)
-	char		*fname_baseval;
-	unsigned int	track;
-	BOOL		numbered;
+write_md5_info(char *fname_baseval, unsigned int track, BOOL numbered)
 {
 #ifdef MD5_SIGNATURES
 	FILE	*info_fp;
@@ -600,9 +572,7 @@ write_md5_info(fname_baseval, track, numbered)
 #endif	/* INFOFILES */
 
 LOCAL void
-write_cue_global(cuef, fname_baseval)
-	FILE	*cuef;
-	char	*fname_baseval;
+write_cue_global(FILE *cuef, char *fname_baseval)
 {
 	char	datetime[30];
 	char	fname[200];
@@ -652,8 +622,7 @@ write_cue_global(cuef, fname_baseval)
 }
 
 LOCAL char *
-index_str(sector)
-	long	sector;
+index_str(long sector)
 {
 static	char	strbuf[10];
 	long	val;
@@ -680,10 +649,7 @@ static	char	strbuf[10];
 }
 
 LOCAL void
-write_cue_track(cuef, fname_baseval, track)
-	FILE	*cuef;
-	char	*fname_baseval;
-	unsigned int track;
+write_cue_track(FILE *cuef, char *fname_baseval, unsigned int track)
 {
 	long		off_01;
 	int		i;
@@ -785,10 +751,8 @@ write_cue_track(cuef, fname_baseval, track)
 }
 
 LOCAL void
-CloseAudio(channels_val, nSamples, audio_out)
-	int channels_val;
-	unsigned long nSamples;
-	struct soundfile *audio_out;
+CloseAudio(int channels_val, unsigned long nSamples,
+		struct soundfile *audio_out)
 {
 	/*
 	 * define length
@@ -808,7 +772,7 @@ LOCAL	unsigned int	track = (unsigned int)-1;
  * define size-related entries in audio file header, update and close file
  */
 LOCAL void
-CloseAll()
+CloseAll(void)
 {
 	int	amiparent;
 
@@ -929,23 +893,12 @@ CloseAll()
 /*
  * report a usage error and exit
  */
-#ifdef  PROTOTYPES
 LOCAL void
 usage2(const char *szMessage, ...)
-#else
-LOCAL void
-usage2(szMessage, va_alist)
-	const char *szMessage;
-	va_dcl
-#endif
 {
 	va_list	marker;
 
-#ifdef  PROTOTYPES
 	va_start(marker, szMessage);
-#else
-	va_start(marker);
-#endif
 
 	errmsgno(EX_BAD, "%r", szMessage, marker);
 
@@ -960,24 +913,12 @@ usage2(szMessage, va_alist)
 /*
  * report a fatal error, clean up and exit
  */
-#ifdef  PROTOTYPES
 void
 FatalError(int err, const char *szMessage, ...)
-#else
-void
-FatalError(err, szMessage, va_alist)
-	int		err;
-	const char	*szMessage;
-	va_dcl
-#endif
 {
 	va_list marker;
 
-#ifdef  PROTOTYPES
 	va_start(marker, szMessage);
-#else
-	va_start(marker);
-#endif
 
 	errmsgno(err, "%r", szMessage, marker);
 
@@ -1009,13 +950,8 @@ FatalError(err, szMessage, va_alist)
  * file.
  */
 LOCAL void
-OpenAudio(fname, rate, nBitsPerSample, channels_val, expected_bytes, audio_out)
-	char *fname;
-	double rate;
-	long nBitsPerSample;
-	long channels_val;
-	unsigned long expected_bytes;
-	struct soundfile * audio_out;
+OpenAudio(char *fname, double rate, long nBitsPerSample, long channels_val,
+		unsigned long expected_bytes, struct soundfile *audio_out)
 {
 	if (global.audio == -1) {
 #ifdef	VMS
@@ -1053,12 +989,10 @@ OpenAudio(fname, rate, nBitsPerSample, channels_val, expected_bytes, audio_out)
 
 #include "scsi_cmds.h"
 
-LOCAL int	RealEnd __PR((SCSI *scgp, UINT4 *buff));
+LOCAL int	RealEnd(SCSI *scgp, UINT4 *buff);
 
 LOCAL int
-RealEnd(scgp, buff)
-	SCSI	*scgp;
-	UINT4	*buff;
+RealEnd(SCSI *scgp, UINT4 *buff)
 {
 	if (scg_cmd_err(scgp) != 0) {
 		int c, k, q;
@@ -1096,9 +1030,7 @@ RealEnd(scgp, buff)
 }
 
 LOCAL void
-set_offset(p, offset)
-	myringbuff	*p;
-	int		offset;
+set_offset(myringbuff *p, int offset)
 {
 #ifdef DEBUG_SHM
 	fprintf(stderr, _("Write offset %d at %p\n"), offset, &p->offset);
@@ -1108,8 +1040,7 @@ set_offset(p, offset)
 
 
 LOCAL int
-get_offset(p)
-	myringbuff	*p;
+get_offset(myringbuff *p)
 {
 #ifdef DEBUG_SHM
 	fprintf(stderr, _("Read offset %d from %p\n"), p->offset, &p->offset);
@@ -1119,7 +1050,7 @@ get_offset(p)
 
 
 LOCAL void
-usage()
+usage(void)
 {
 	/* BEGIN CSTYLED */
 	fputs(_("Usage: cdda2wav [OPTIONS ...] [trackfilenames ...]\n\
@@ -1214,8 +1145,7 @@ parameters: (optional) one or more file names or - for standard output.\n\
 }
 
 LOCAL void
-prdefaults(f)
-	FILE	*f;
+prdefaults(FILE *f)
 {
 	/* BEGIN CSTYLED */
 	fprintf(f, _("\n\
@@ -1234,7 +1164,7 @@ Defaults: %s, %d bit, %d.%02d Hz, track 1, no offset, one track,\n"),
 }
 
 LOCAL void
-init_globals()
+init_globals(void)
 {
 #ifdef	HISTORICAL_JUNK
 	global.dev_name = CD_DEVICE;	/* device name */
@@ -1373,11 +1303,9 @@ init_globals()
 
 #if !defined(HAVE_STRCASECMP) || (HAVE_STRCASECMP != 1)
 #include <schily/ctype.h>
-LOCAL int strcasecmp __PR((const char *s1, const char *s2));
+LOCAL int strcasecmp(const char *s1, const char *s2);
 LOCAL int
-strcasecmp(s1, s2)
-	const char	*s1;
-	const char	*s2;
+strcasecmp(const char *s1, const char *s2)
 {
 	if (s1 && s2) {
 		while (*s1 && *s2 && (tolower(*s1) - tolower(*s2) == 0)) {
@@ -1397,8 +1325,7 @@ strcasecmp(s1, s2)
 #endif
 
 LOCAL int
-is_fifo(filename)
-	char	*filename;
+is_fifo(char *filename)
 {
 #if	defined S_ISFIFO
 	struct stat	statstruct;
@@ -1424,12 +1351,9 @@ is_fifo(filename)
 
 
 #if !defined(HAVE_STRTOUL) || (HAVE_STRTOUL != 1)
-LOCAL unsigned int strtoul __PR((const char *s1, char **s2, int base));
+LOCAL unsigned int strtoul(const char *s1, char **s2, int base);
 LOCAL unsigned int
-strtoul(s1, s2, base)
-	const char	*s1;
-	char		**s2;
-	int		base;
+strtoul(const char *s1, char **s2, int base)
 {
 	long retval;
 
@@ -1455,14 +1379,14 @@ error block size for overlap check has to be < sector size
 
 
 LOCAL void
-switch_to_realtime_priority __PR((void));
+switch_to_realtime_priority(void);
 
 #ifdef  HAVE_SYS_PRIOCNTL_H
 
 #include <sys/priocntl.h>
 #include <sys/rtpriocntl.h>
 LOCAL void
-switch_to_realtime_priority()
+switch_to_realtime_priority(void)
 {
 	pcinfo_t	info;
 	pcparms_t	param;
@@ -1512,7 +1436,7 @@ prio_done:
 #include <sched.h>
 
 LOCAL void
-switch_to_realtime_priority()
+switch_to_realtime_priority(void)
 {
 #ifdef  _SC_PRIORITY_SCHEDULING
 	if (sysconf(_SC_PRIORITY_SCHEDULING) == -1) {
@@ -1562,7 +1486,7 @@ switch_to_realtime_priority()
 #undef interface
 
 LOCAL void
-switch_to_realtime_priority()
+switch_to_realtime_priority(void)
 {
 	/*
 	 * set priority class
@@ -1589,7 +1513,7 @@ switch_to_realtime_priority()
 }
 #else
 LOCAL void
-switch_to_realtime_priority()
+switch_to_realtime_priority(void)
 {
 }
 #endif
@@ -1597,11 +1521,10 @@ switch_to_realtime_priority()
 #endif
 
 /* SCSI cleanup */
-int on_exitscsi __PR((void *status));
+int on_exitscsi(void *status);
 
 int
-on_exitscsi(status)
-	void *status;
+on_exitscsi(void *status)
 {
 	/*
 	 * The double cast is only needed for GCC in LP64 mode.
@@ -1611,11 +1534,10 @@ on_exitscsi(status)
 }
 
 /* wrapper for signal handler exit needed for Mac-OS-X */
-LOCAL void exit_wrapper __PR((int status));
+LOCAL void exit_wrapper(int status);
 
 LOCAL void
-exit_wrapper(status)
-	int	status;
+exit_wrapper(int status)
 {
 #if defined DEBUG_CLEANUP
 	fprintf(stderr, _("Exit(%d) for %s\n"),
@@ -1641,12 +1563,11 @@ exit_wrapper(status)
 }
 
 /* signal handler for process communication */
-LOCAL void set_nonforked __PR((int status));
+LOCAL void set_nonforked(int status);
 
 /* ARGSUSED */
 LOCAL void
-set_nonforked(status)
-	int	status;
+set_nonforked(int status)
 {
 	global.parent_died = 1;
 #if defined DEBUG_CLEANUP
@@ -1706,9 +1627,9 @@ LOCAL struct paranoia_statistics
 }	*para_stat;
 
 
-LOCAL void paranoia_statreset __PR((void));
+LOCAL void paranoia_statreset(void);
 LOCAL void
-paranoia_statreset()
+paranoia_statreset(void)
 {
 	para_stat->c_sector = 0;
 	para_stat->v_sector = 0;
@@ -1741,12 +1662,10 @@ paranoia_statreset()
 	para_stat->skips = 0;
 }
 
-LOCAL void paranoia_callback __PR((long inpos, int function));
+LOCAL void paranoia_callback(long inpos, int function);
 
 LOCAL void
-paranoia_callback(inpos, function)
-	long	inpos;
-	int	function;
+paranoia_callback(long inpos, int function)
 {
 	struct timeval thistime;
 	long	test;
@@ -1918,17 +1837,17 @@ LOCAL unsigned long	SamplesToWrite;
 LOCAL unsigned		minover;
 LOCAL unsigned		maxover;
 
-LOCAL unsigned long	calc_SectorBurst __PR((void));
-LOCAL void		set_newstart	__PR((long newstart));
+LOCAL unsigned long	calc_SectorBurst(void);
+LOCAL void		set_newstart(long newstart);
 
 LOCAL const char *
-get_audiotype()
+get_audiotype(void)
 {
 	return (audio_type);
 }
 
 LOCAL unsigned long
-calc_SectorBurst()
+calc_SectorBurst(void)
 {
 	unsigned long	SectorBurstVal;
 
@@ -1940,8 +1859,7 @@ calc_SectorBurst()
 }
 
 LOCAL void
-set_newstart(newstart)
-	long	newstart;
+set_newstart(long newstart)
 {
 	lSector = newstart;
 	global.iloop = (lSector_p2 - lSector) * CD_FRAMESAMPLES;
@@ -1968,11 +1886,9 @@ set_newstart(newstart)
  */
 #define	PERCENTAGE_PER_TRACK
 
-LOCAL int do_read __PR((myringbuff *p, unsigned *total_unsuccessful_retries));
+LOCAL int do_read(myringbuff *p, unsigned *total_unsuccessful_retries);
 LOCAL int
-do_read(p, total_unsuccessful_retries)
-	myringbuff	*p;
-	unsigned	*total_unsuccessful_retries;
+do_read(myringbuff *p, unsigned *total_unsuccessful_retries)
 {
 	unsigned char *newbuf;
 	int offset;
@@ -2184,12 +2100,10 @@ do_read(p, total_unsuccessful_retries)
 }
 
 LOCAL void
-print_percentage __PR((unsigned *poper, int c_offset));
+print_percentage(unsigned *poper, int c_offset);
 
 LOCAL void
-print_percentage(poper, c_offset)
-	unsigned *poper;
-	int	c_offset;
+print_percentage(unsigned *poper, int c_offset)
 {
 	unsigned per;
 #ifdef	PERCENTAGE_PER_TRACK
@@ -2222,10 +2136,9 @@ print_percentage(poper, c_offset)
 	fflush(outfp);
 }
 
-LOCAL unsigned long do_write __PR((myringbuff *p));
+LOCAL unsigned long do_write(myringbuff *p);
 LOCAL unsigned long
-do_write(p)
-	myringbuff	*p;
+do_write(myringbuff *p)
 {
 	int current_offset;
 	unsigned int InSamples;
@@ -2529,14 +2442,14 @@ do_write(p)
 	}
 
 #if defined HAVE_FORK_AND_SHAREDMEM
-LOCAL void forked_read __PR((void));
+LOCAL void forked_read(void);
 
 /*
  * This function does all audio cdrom reads
  * until there is nothing more to do
  */
 LOCAL void
-forked_read()
+forked_read(void)
 {
 	unsigned	total_unsuccessful_retries = 0;
 
@@ -2597,10 +2510,10 @@ forked_read()
 	}
 }
 
-LOCAL void forked_write __PR((void));
+LOCAL void forked_write(void);
 
 LOCAL void
-forked_write()
+forked_write(void)
 {
 
 	/*
@@ -2642,10 +2555,10 @@ forked_write()
  * there is no fork/thread_create system call).
  * This means reads and writes have to wait for each other to complete.
  */
-LOCAL void nonforked_loop __PR((void));
+LOCAL void nonforked_loop(void);
 
 LOCAL void
-nonforked_loop()
+nonforked_loop(void)
 {
 	unsigned	total_unsuccessful_retries = 0;
 
@@ -2690,10 +2603,10 @@ nonforked_loop()
 	}
 }
 
-LOCAL void verbose_usage __PR((void));
+LOCAL void verbose_usage(void);
 
 LOCAL void
-verbose_usage()
+verbose_usage(void)
 {
 	fputs(_("\
 	help		lists all verbose options.\n\
@@ -2713,10 +2626,10 @@ verbose_usage()
 }
 
 #ifdef	USE_PARANOIA
-LOCAL void paranoia_usage __PR((void));
+LOCAL void paranoia_usage(void);
 
 LOCAL void
-paranoia_usage()
+paranoia_usage(void)
 {
 	/* BEGIN CSTYLED */
 	fputs(_("\
@@ -2737,12 +2650,10 @@ paranoia_usage()
 #endif
 
 LOCAL int
-handle_verbose_opts __PR((char *optstr, long *flagp));
+handle_verbose_opts(char *optstr, long *flagp);
 
 LOCAL int
-handle_verbose_opts(optstr, flagp)
-	char	*optstr;
-	long	*flagp;
+handle_verbose_opts(char *optstr, long *flagp)
 {
 	char	*ep;
 	char	*np;
@@ -2821,12 +2732,10 @@ handle_verbose_opts(optstr, flagp)
 
 
 LOCAL int
-handle_paranoia_opts __PR((char *optstr, long *flagp));
+handle_paranoia_opts(char *optstr, long *flagp);
 
 LOCAL int
-handle_paranoia_opts(optstr, flagp)
-	char *optstr;
-	long *flagp;
+handle_paranoia_opts(char *optstr, long *flagp)
 {
 #ifdef	USE_PARANOIA
 	char	*ep;
@@ -2925,9 +2834,7 @@ handle_paranoia_opts(optstr, flagp)
  * and finally: the MAIN program
  */
 EXPORT int
-main(argc, argv)
-	int	argc;
-	char	*argv[];
+main(int argc, char *argv[])
 {
 	long		lSector_p1;
 	char		*env_p;
@@ -2961,7 +2868,7 @@ main(argc, argv)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -3939,17 +3846,13 @@ main(argc, argv)
 }
 
 LOCAL void
-priv_warn(what, msg)
-	const char	*what;
-	const char	*msg;
+priv_warn(const char *what, const char *msg)
 {
 	errmsgno(EX_BAD, "Insufficient '%s' privileges. %s\n", what, msg);
 }
 
 LOCAL void
-gargs(argc, argv)
-	int	argc;
-	char	*argv[];
+gargs(int argc, char *argv[])
 {
 	int	cac;
 	char	*const*cav;

@@ -45,10 +45,10 @@
 #define	LITTLE			0
 #define	BIG			1
 
-extern	void		FatalError	__PR((int err, const char *szMessage, ...));
-extern	void		AnalyzeQchannel	__PR((unsigned frame));
-extern	long		SamplesNeeded	__PR((long amount, long undersampling));
-extern	unsigned int	get_current_track_writing __PR((void));
+extern	void		FatalError(int err, const char *szMessage, ...);
+extern	void		AnalyzeQchannel(unsigned frame);
+extern	long		SamplesNeeded(long amount, long undersampling);
+extern	unsigned int	get_current_track_writing(void);
 
 #if defined(sun) && !defined(SVR4)
 #define	atexit(f)	on_exit(f, 0)

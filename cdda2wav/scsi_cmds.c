@@ -62,13 +62,12 @@ unsigned char	*bufferTOC;	/* Global TOC data buffer	*/
 int		bufTOCsize;	/* Size of global TOC buffer	*/
 subq_chnl	*SubQbuffer;	/* Global Sub-channel buffer	*/
 
-static unsigned	ReadFullTOCSony	__PR((SCSI *scgp));
-static unsigned	ReadFullTOCMMC	__PR((SCSI *scgp));
+static unsigned	ReadFullTOCSony(SCSI *scgp);
+static unsigned	ReadFullTOCMMC(SCSI *scgp);
 
 
 int
-SCSI_emulated_ATAPI_on(scgp)
-	SCSI	*scgp;
+SCSI_emulated_ATAPI_on(SCSI *scgp)
 {
 /*	return (is_atapi);*/
 	if (scg_isatapi(scgp) > 0)
@@ -79,8 +78,7 @@ SCSI_emulated_ATAPI_on(scgp)
 }
 
 int
-heiko_mmc(scgp)
-	SCSI	*scgp;
+heiko_mmc(SCSI *scgp)
 {
 	unsigned char	mode[0x100];
 	int		was_atapi;
@@ -118,11 +116,8 @@ unsigned char	orgmode10, orgmode11;
  * get current sector size from SCSI cdrom drive
  */
 unsigned int
-get_orig_sectorsize(scgp, m4, m10, m11)
-	SCSI		*scgp;
-	unsigned char	*m4;
-	unsigned char	*m10;
-	unsigned char	*m11;
+get_orig_sectorsize(SCSI *scgp, unsigned char *m4, unsigned char *m10,
+		unsigned char *m11)
 {
 	/*
 	 * first get current values for density, etc.
@@ -174,9 +169,7 @@ static unsigned char	*modesense = NULL;
  * switch CDROM scsi drives to given sector size
  */
 int
-set_sectorsize(scgp, secsize)
-	SCSI		*scgp;
-	unsigned int	secsize;
+set_sectorsize(SCSI *scgp, unsigned int secsize)
 {
 static unsigned char	mode [4 + 8];
 	int		retval;
@@ -213,10 +206,7 @@ static unsigned char	mode [4 + 8];
  * switch Toshiba/DEC and HP drives from/to cdda density
  */
 void
-EnableCddaModeSelect(scgp, fAudioMode, uSectorsize)
-	SCSI *scgp;
-	int fAudioMode;
-	unsigned uSectorsize;
+EnableCddaModeSelect(SCSI *scgp, int fAudioMode, unsigned uSectorsize)
 {
 	/*
 	 * reserved, Medium type=0, Dev spec Parm = 0,
@@ -290,8 +280,7 @@ static unsigned char mode [4 + 8] = {
  * read CD Text information from the table of contents
  */
 void
-ReadTocTextSCSIMMC(scgp)
-	SCSI	*scgp;
+ReadTocTextSCSIMMC(SCSI *scgp)
 {
 	short	datalength;
 
@@ -403,8 +392,7 @@ ReadTocTextSCSIMMC(scgp)
  * read the full TOC
  */
 static unsigned
-ReadFullTOCSony(scgp)
-	SCSI	*scgp;
+ReadFullTOCSony(SCSI *scgp)
 {
 	/*
 	 * READTOC, MSF, format, res, res, res, Start track/session, len msb,
@@ -463,21 +451,19 @@ struct zmsf_address {
 };
 
 #ifdef	WARN_FULLTOC
-static unsigned	lba __PR((struct msf_address *ad));
+static unsigned	lba(struct msf_address *ad);
 
 static unsigned
-lba(ad)
-	struct msf_address	*ad;
+lba(struct msf_address *ad)
 {
 	return (ad->mins*60*75 + ad->secs*75 + ad->frame);
 }
 #endif
 
-static unsigned	dvd_lba __PR((struct zmsf_address *ad));
+static unsigned	dvd_lba(struct zmsf_address *ad);
 
 static unsigned
-dvd_lba(ad)
-	struct zmsf_address	*ad;
+dvd_lba(struct zmsf_address *ad)
 {
 	return (ad->zero*1053696 + ad->mins*60*75 + ad->secs*75 + ad->frame);
 }
@@ -535,14 +521,11 @@ struct outer {
 
 static unsigned long	first_session_leadout = 0;
 
-static unsigned	collect_tracks __PR((struct outer *po, unsigned entries,
-							BOOL bcd_flag));
+static unsigned	collect_tracks(struct outer *po, unsigned entries,
+					BOOL bcd_flag);
 
 static unsigned
-collect_tracks(po, entries, bcd_flag)
-	struct outer	*po;
-	unsigned	entries;
-	BOOL		bcd_flag;
+collect_tracks(struct outer *po, unsigned entries, BOOL bcd_flag)
 {
 	unsigned	tracks = 0;
 	int		i;
@@ -902,8 +885,7 @@ _("entry %d, track %d start position anomaly %d - %d - %d!\n"),
  * read the table of contents from the cd and fill the TOC array
  */
 unsigned
-ReadTocSony(scgp)
-	SCSI	*scgp;
+ReadTocSony(SCSI *scgp)
 {
 	unsigned	tracks = 0;
 	unsigned	return_length;
@@ -933,8 +915,7 @@ ReadTocSony(scgp)
  * read the start of the lead-out from the first session TOC
  */
 unsigned
-ReadFirstSessionTOCSony(scgp)
-	SCSI	*scgp;
+ReadFirstSessionTOCSony(SCSI *scgp)
 {
 	unsigned	return_length;
 
@@ -977,8 +958,7 @@ ReadFirstSessionTOCSony(scgp)
  * read the full TOC
  */
 static unsigned
-ReadFullTOCMMC(scgp)
-	SCSI	*scgp;
+ReadFullTOCMMC(SCSI *scgp)
 {
 	/*
 	 * READTOC, MSF, format, res, res, res, Start track/session, len msb,
@@ -1050,8 +1030,7 @@ ReadFullTOCMMC(scgp)
  * read the start of the lead-out from the first session TOC
  */
 unsigned
-ReadFirstSessionTOCMMC(scgp)
-	SCSI		*scgp;
+ReadFirstSessionTOCMMC(SCSI *scgp)
 {
 	unsigned	off;
 	unsigned	return_length;
@@ -1081,8 +1060,7 @@ ReadFirstSessionTOCMMC(scgp)
  * read the table of contents from the cd and fill the TOC array
  */
 unsigned
-ReadTocMMC(scgp)
-	SCSI		*scgp;
+ReadTocMMC(SCSI *scgp)
 {
 	unsigned	tracks = 0;
 	unsigned	return_length;
@@ -1101,8 +1079,7 @@ ReadTocMMC(scgp)
  * read the table of contents from the cd and fill the TOC array
  */
 unsigned
-ReadTocSCSI(scgp)
-	SCSI		*scgp;
+ReadTocSCSI(SCSI *scgp)
 {
 	unsigned	tracks;
 	int		result;
@@ -1270,16 +1247,12 @@ ReadTocSCSI(scgp)
  * Read max. SectorBurst of cdda sectors to buffer
  * via standard SCSI-2 Read(10) command
  */
-static int ReadStandardLowlevel __PR((SCSI *scgp, UINT4 *p, unsigned lSector,
-				unsigned SectorBurstVal, unsigned secsize));
+static int ReadStandardLowlevel(SCSI *scgp, UINT4 *p, unsigned lSector,
+				unsigned SectorBurstVal, unsigned secsize);
 
 static int
-ReadStandardLowlevel(scgp, p, lSector, SectorBurstVal, secsize)
-	SCSI	*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
-	unsigned	secsize;
+ReadStandardLowlevel(SCSI *scgp, UINT4 *p, unsigned lSector,
+		unsigned SectorBurstVal, unsigned secsize)
 {
 	/*
 	 * READ10, flags, block1 msb, block2, block3, block4 lsb, reserved,
@@ -1316,22 +1289,15 @@ ReadStandardLowlevel(scgp, p, lSector, SectorBurstVal, secsize)
 
 
 int
-ReadStandard(scgp, p, lSector, SectorBurstVal)
-	SCSI	*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadStandard(SCSI *scgp, UINT4 *p, unsigned lSector, unsigned SectorBurstVal)
 {
 	return (ReadStandardLowlevel(scgp, p, lSector, SectorBurstVal,
 							CD_FRAMESIZE_RAW));
 }
 
 int
-ReadStandardData(scgp, p, lSector, SectorBurstVal)
-	SCSI		*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadStandardData(SCSI *scgp, UINT4 *p, unsigned lSector,
+		unsigned SectorBurstVal)
 {
 	return (ReadStandardLowlevel(scgp, p, lSector, SectorBurstVal,
 							CD_FRAMESIZE));
@@ -1342,11 +1308,7 @@ ReadStandardData(scgp, p, lSector, SectorBurstVal)
  * via vendor-specific ReadCdda(10) command
  */
 int
-ReadCdda10(scgp, p, lSector, SectorBurstVal)
-	SCSI		*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCdda10(SCSI *scgp, UINT4 *p, unsigned lSector, unsigned SectorBurstVal)
 {
 	/*
 	 * READ10, flags, block1 msb, block2, block3, block4 lsb, reserved,
@@ -1385,11 +1347,7 @@ ReadCdda10(scgp, p, lSector, SectorBurstVal)
  * via vendor-specific ReadCdda(12) command
  */
 int
-ReadCdda12(scgp, p, lSector, SectorBurstVal)
-	SCSI		*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCdda12(SCSI *scgp, UINT4 *p, unsigned lSector, unsigned SectorBurstVal)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1428,11 +1386,7 @@ ReadCdda12(scgp, p, lSector, SectorBurstVal)
  * via vendor-specific ReadCdda(12) command
  */
 int
-ReadCdda12_C2(scgp, p, lSector, SectorBurstVal)
-	SCSI		*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCdda12_C2(SCSI *scgp, UINT4 *p, unsigned lSector, unsigned SectorBurstVal)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1476,11 +1430,8 @@ ReadCdda12_C2(scgp, p, lSector, SectorBurstVal)
  * normal and the number of sectors is coded in Byte 8 and 9 (begining with 0).
  */
 int
-ReadCdda12Matsushita(scgp, p, lSector, SectorBurstVal)
-	SCSI		*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCdda12Matsushita(SCSI *scgp, UINT4 *p, unsigned lSector,
+		unsigned SectorBurstVal)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1515,11 +1466,7 @@ ReadCdda12Matsushita(scgp, p, lSector, SectorBurstVal)
  * via MMC standard READ CD command
  */
 int
-ReadCddaMMC12(scgp, p, lSector, SectorBurstVal)
-	SCSI		*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCddaMMC12(SCSI *scgp, UINT4 *p, unsigned lSector, unsigned SectorBurstVal)
 {
 	register struct	scg_cmd	*scmd;
 
@@ -1561,11 +1508,8 @@ ReadCddaMMC12(scgp, p, lSector, SectorBurstVal)
  * via MMC standard READ CD command
  */
 int
-ReadCddaMMC12_C2(scgp, p, lSector, SectorBurstVal)
-	SCSI		*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCddaMMC12_C2(SCSI *scgp, UINT4 *p, unsigned lSector,
+		unsigned SectorBurstVal)
 {
 	register struct	scg_cmd	*scmd;
 
@@ -1616,11 +1560,8 @@ ReadCddaMMC12_C2(scgp, p, lSector, SectorBurstVal)
 }
 
 int
-ReadCddaFallbackMMC(scgp, p, lSector, SectorBurstVal)
-	SCSI		*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCddaFallbackMMC(SCSI *scgp, UINT4 *p, unsigned lSector,
+		unsigned SectorBurstVal)
 {
 static int	ReadCdda12_unknown = 0;
 	int	retval = -999;
@@ -1645,11 +1586,8 @@ static int	ReadCdda12_unknown = 0;
 }
 
 int
-ReadCddaFallbackMMC_C2(scgp, p, lSector, SectorBurstVal)
-	SCSI		*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCddaFallbackMMC_C2(SCSI *scgp, UINT4 *p, unsigned lSector,
+		unsigned SectorBurstVal)
 {
 static int	ReadCdda12_C2_unknown = 0;
 	int	retval = -999;
@@ -1673,11 +1611,8 @@ static int	ReadCdda12_C2_unknown = 0;
 }
 
 int
-ReadCddaNoFallback_C2(scgp, p, lSector, SectorBurstVal)
-	SCSI		*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCddaNoFallback_C2(SCSI *scgp, UINT4 *p, unsigned lSector,
+		unsigned SectorBurstVal)
 {
 static int	ReadCdda12_C2_unknown = 0;
 	int	retval = -999;
@@ -1705,16 +1640,8 @@ static int	ReadCdda12_C2_unknown = 0;
  * Read the Sub-Q-Channel to SubQbuffer. This is the method for
  * drives thp->sectsizeat do not support subchannel parameters.
  */
-#ifdef	PROTOTYPES
 static subq_chnl *
 ReadSubQFallback(SCSI *scgp, unsigned char sq_format, unsigned char track)
-#else
-static subq_chnl *
-ReadSubQFallback(scgp, sq_format, track)
-	SCSI		*scgp;
-	unsigned char	sq_format;
-	unsigned char	track;
-#endif
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1763,16 +1690,8 @@ ReadSubQFallback(scgp, sq_format, track)
 /*
  * Read the Sub-Q-Channel to SubQbuffer
  */
-#ifdef	PROTOTYPES
 subq_chnl *
 ReadSubQSCSI(SCSI *scgp, unsigned char sq_format, unsigned char track)
-#else
-subq_chnl *
-ReadSubQSCSI(scgp, sq_format, track)
-	SCSI		*scgp;
-	unsigned char	sq_format;
-	unsigned char	track;
-#endif
 {
 	int		resp_size;
 	register struct	scg_cmd	*scmd = scgp->scmd;
@@ -1832,9 +1751,9 @@ ReadSubQSCSI(scgp, sq_format, track)
 
 static subq_chnl sc;
 
-static subq_chnl* fill_subchannel __PR((unsigned char bufferwithQ[]));
-static subq_chnl* fill_subchannel(bufferwithQ)
-	unsigned char bufferwithQ[];
+static subq_chnl *fill_subchannel(unsigned char bufferwithQ[]);
+static subq_chnl *
+fill_subchannel(unsigned char bufferwithQ[])
 {
 	sc.subq_length = 0;
 	sc.control_adr = bufferwithQ[CD_FRAMESIZE_RAW + 0];
@@ -1844,11 +1763,8 @@ static subq_chnl* fill_subchannel(bufferwithQ)
 }
 
 int
-ReadCddaSubSony(scgp, p, lSector, SectorBurstVal)
-	SCSI		*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCddaSubSony(SCSI *scgp, UINT4 *p, unsigned lSector,
+		unsigned SectorBurstVal)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1883,15 +1799,12 @@ ReadCddaSubSony(scgp, p, lSector, SectorBurstVal)
 	return (scg_getresid(scgp) != 0);
 }
 
-int ReadCddaSub96Sony __PR((SCSI *scgp, UINT4 *p, unsigned lSector,
-					unsigned SectorBurstVal));
+int ReadCddaSub96Sony(SCSI *scgp, UINT4 *p, unsigned lSector,
+			unsigned SectorBurstVal);
 
 int
-ReadCddaSub96Sony(scgp, p, lSector, SectorBurstVal)
-	SCSI	*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCddaSub96Sony(SCSI *scgp, UINT4 *p, unsigned lSector,
+		unsigned SectorBurstVal)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1927,9 +1840,7 @@ ReadCddaSub96Sony(scgp, p, lSector, SectorBurstVal)
 }
 
 subq_chnl *
-ReadSubChannelsSony(scgp, lSector)
-	SCSI		*scgp;
-	unsigned	lSector;
+ReadSubChannelsSony(SCSI *scgp, unsigned lSector)
 {
 	/*int	retval = ReadCddaSub96Sony(scgp, (UINT4 *)bufferTOC, lSector, 1);*/
 	int	retval = ReadCddaSubSony(scgp, (UINT4 *)bufferTOC, lSector, 1);
@@ -1945,11 +1856,8 @@ ReadSubChannelsSony(scgp, lSector)
  * via MMC standard READ CD command
  */
 int
-ReadCddaSubMMC12(scgp, p, lSector, SectorBurstVal)
-	SCSI		*scgp;
-	UINT4		*p;
-	unsigned	lSector;
-	unsigned	SectorBurstVal;
+ReadCddaSubMMC12(SCSI *scgp, UINT4 *p, unsigned lSector,
+		unsigned SectorBurstVal)
 {
 	register struct	scg_cmd	*scmd;
 
@@ -1987,11 +1895,9 @@ ReadCddaSubMMC12(scgp, p, lSector, SectorBurstVal)
 	return (scg_getresid(scgp) != 0);
 }
 
-static subq_chnl *ReadSubChannelsMMC __PR((SCSI *scgp, unsigned lSector));
+static subq_chnl *ReadSubChannelsMMC(SCSI *scgp, unsigned lSector);
 static subq_chnl *
-ReadSubChannelsMMC(scgp, lSector)
-	SCSI		*scgp;
-	unsigned	lSector;
+ReadSubChannelsMMC(SCSI *scgp, unsigned lSector)
 {
 	int	retval = ReadCddaSubMMC12(scgp, (UINT4 *)bufferTOC, lSector, 1);
 
@@ -2002,9 +1908,7 @@ ReadSubChannelsMMC(scgp, lSector)
 }
 
 subq_chnl *
-ReadSubChannelsFallbackMMC(scgp, lSector)
-	SCSI		*scgp;
-	unsigned	lSector;
+ReadSubChannelsFallbackMMC(SCSI *scgp, unsigned lSector)
 {
 static int		ReadSubSony_unknown = 0;
 	subq_chnl	*retval = NULL;
@@ -2028,9 +1932,7 @@ static int		ReadSubSony_unknown = 0;
 }
 
 subq_chnl *
-ReadStandardSub(scgp, lSector)
-	SCSI		*scgp;
-	unsigned	lSector;
+ReadStandardSub(SCSI *scgp, unsigned lSector)
 {
 	if (0 == ReadStandardLowlevel(scgp, (UINT4 *)bufferTOC, lSector, 1,
 						CD_FRAMESIZE_RAW + 16)) {
@@ -2053,9 +1955,7 @@ ReadStandardSub(scgp, lSector)
 /* ******** non standardized speed selects ********************** */
 
 void
-SpeedSelectSCSIToshiba(scgp, speed)
-	SCSI		*scgp;
-	unsigned	speed;
+SpeedSelectSCSIToshiba(SCSI *scgp, unsigned speed)
 {
 static unsigned char	mode [4 + 3];
 	unsigned char	*page = mode + 4;
@@ -2081,9 +1981,7 @@ static unsigned char	mode [4 + 3];
 }
 
 void
-SpeedSelectSCSINEC(scgp, speed)
-	SCSI		*scgp;
-	unsigned	speed;
+SpeedSelectSCSINEC(SCSI *scgp, unsigned speed)
 {
 static unsigned char	mode [4 + 8];
 	unsigned char	*page = mode + 4;
@@ -2124,9 +2022,7 @@ static unsigned char	mode [4 + 8];
 }
 
 void
-SpeedSelectSCSIPhilipsCDD2600(scgp, speed)
-	SCSI		*scgp;
-	unsigned	speed;
+SpeedSelectSCSIPhilipsCDD2600(SCSI *scgp, unsigned speed)
 {
 	/*
 	 * MODE_SELECT, page = SCSI-2 save page disabled, reserved, reserved,
@@ -2154,9 +2050,7 @@ static unsigned char	mode [4 + 8];
 }
 
 void
-SpeedSelectSCSISony(scgp, speed)
-	SCSI		*scgp;
-	unsigned	speed;
+SpeedSelectSCSISony(SCSI *scgp, unsigned speed)
 {
 static unsigned char	mode [4 + 4];
 	unsigned char	*page = mode + 4;
@@ -2181,9 +2075,7 @@ static unsigned char	mode [4 + 4];
 }
 
 void
-SpeedSelectSCSIYamaha(scgp, speed)
-	SCSI		*scgp;
-	unsigned	speed;
+SpeedSelectSCSIYamaha(SCSI *scgp, unsigned speed)
 {
 static unsigned char	mode [4 + 4];
 	unsigned char	*page = mode + 4;
@@ -2206,9 +2098,7 @@ static unsigned char	mode [4 + 4];
 }
 
 void
-SpeedSelectSCSIMMC(scgp, speed)
-	SCSI		*scgp;
-	unsigned	speed;
+SpeedSelectSCSIMMC(SCSI *scgp, unsigned speed)
 {
 		int		spd;
 	register struct	scg_cmd	*scmd = scgp->scmd;
@@ -2253,8 +2143,7 @@ SpeedSelectSCSIMMC(scgp, speed)
  * request vendor brand and model
  */
 unsigned char *
-ScsiInquiry(scgp)
-	SCSI	*scgp;
+ScsiInquiry(SCSI *scgp)
 {
 static unsigned char 		*Inqbuffer = NULL;
 	register struct	scg_cmd	*scmd = scgp->scmd;
@@ -2307,8 +2196,7 @@ static unsigned char 		*Inqbuffer = NULL;
 #define	NO_MEDIA_SCQ 0x00
 
 int
-TestForMedium(scgp)
-	SCSI	*scgp;
+TestForMedium(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -2354,8 +2242,7 @@ TestForMedium(scgp)
 }
 
 int
-StopPlaySCSI(scgp)
-	SCSI	*scgp;
+StopPlaySCSI(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -2380,10 +2267,7 @@ StopPlaySCSI(scgp)
 }
 
 int
-Play_atSCSI(scgp, from_sector, sectors)
-	SCSI		*scgp;
-	unsigned int	from_sector;
-	unsigned int	sectors;
+Play_atSCSI(SCSI *scgp, unsigned int from_sector, unsigned int sectors)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -2415,12 +2299,10 @@ return (scg_cmd(scgp) >= 0 ? 0 : -1);
 
 static caddr_t scsibuffer;	/* page aligned scsi transfer buffer */
 
-EXPORT	void	init_scsibuf	__PR((SCSI *, long));
+EXPORT	void	init_scsibuf(SCSI *, long);
 
 void
-init_scsibuf(scgp, amt)
-	SCSI		*scgp;
-	long		amt;
+init_scsibuf(SCSI *scgp, long amt)
 {
 	if (scsibuffer != NULL) {
 		errmsgno(EX_BAD,

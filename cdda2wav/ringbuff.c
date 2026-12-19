@@ -48,7 +48,7 @@ static	UConst char sccsid[] =
 #undef _DEBUG
 #include <schily/assert.h>
 
-static void occupy_buffer	__PR((void));
+static void occupy_buffer(void);
 
 myringbuff		**he_fill_buffer;
 myringbuff		**last_buffer;
@@ -71,9 +71,7 @@ static unsigned int	total_buffers;
 
 /* ARGSUSED */
 void
-set_total_buffers(num_buffers, mysem_id)
-	unsigned int	num_buffers;
-	int		mysem_id;
+set_total_buffers(unsigned int num_buffers, int mysem_id)
 {
 #if defined(HAVE_SEMGET) && defined(USE_SEMAPHORES)
 	union my_semun	mysemun;
@@ -103,7 +101,7 @@ set_total_buffers(num_buffers, mysem_id)
 }
 
 const myringbuff *
-get_previous_read_buffer()
+get_previous_read_buffer(void)
 {
 	assert(previous_read_buffer != NULL);
 	assert(previous_read_buffer != *he_fill_buffer);
@@ -111,7 +109,7 @@ get_previous_read_buffer()
 }
 
 const myringbuff *
-get_he_fill_buffer()
+get_he_fill_buffer(void)
 {
 	assert(*he_fill_buffer != NULL);
 	assert(previous_read_buffer != *he_fill_buffer);
@@ -119,7 +117,7 @@ get_he_fill_buffer()
 }
 
 void
-define_buffer()
+define_buffer(void)
 {
 	assert(defined_buffers() < total_buffers);
 
@@ -143,7 +141,7 @@ define_buffer()
 }
 
 void
-drop_buffer()
+drop_buffer(void)
 {
 	assert(free_buffers() < total_buffers);
 	assert(occupied_buffers() > 0);
@@ -169,14 +167,14 @@ drop_buffer()
 }
 
 void
-drop_all_buffers()
+drop_all_buffers(void)
 {
 	(*total_segments_written) = (*total_segments_read);
 	semrelease(sem_id, FREE_SEM, total_buffers);
 }
 
 static void
-occupy_buffer()
+occupy_buffer(void)
 {
 	assert(occupied_buffers() <= total_buffers);
 
@@ -191,7 +189,7 @@ occupy_buffer()
 
 #if defined HAVE_FORK_AND_SHAREDMEM
 myringbuff *
-get_next_buffer()
+get_next_buffer(void)
 {
 	if (!global.have_forked) {
 		occupy_buffer();
@@ -232,7 +230,7 @@ get_next_buffer()
 }
 
 myringbuff *
-get_oldest_buffer()
+get_oldest_buffer(void)
 {
 	myringbuff	*retval;
 
@@ -271,14 +269,14 @@ get_oldest_buffer()
 }
 #else /* HAVE_FORK_AND_SHAREDMEM */
 myringbuff *
-get_next_buffer()
+get_next_buffer(void)
 {
 	occupy_buffer();
 	return (*he_fill_buffer);
 }
 
 myringbuff *
-get_oldest_buffer()
+get_oldest_buffer(void)
 {
 	return (*he_fill_buffer);
 }

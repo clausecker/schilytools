@@ -111,7 +111,7 @@ char	*start_of_shm;
 char	*end_of_shm;
 #endif
 
-int	flush_buffers	__PR((void));
+int	flush_buffers(void);
 
 
 /* ------ Semaphore interfacing (for special cases only)	---------- */
@@ -120,12 +120,10 @@ int	flush_buffers	__PR((void));
 #if defined(HAVE_SEMGET) && defined(USE_SEMAPHORES)
 
 int sem_id;
-static int	seminstall	__PR((key_t key, int amount));
+static int	seminstall(key_t key, int amount);
 
 static int
-seminstall(key, amount)
-	key_t	key;
-	int	amount;
+seminstall(key_t key, int amount)
 {
 	int	ret_val;
 	int	semflag;
@@ -146,9 +144,7 @@ seminstall(key, amount)
 
 /* ----------------------------------------------------------------- */
 int
-semrequest(semid, semnum)
-	int	semid;
-	int	semnum;
+semrequest(int semid, int semnum)
 {
 	struct sembuf	sops[1];
 	int		ret_val;
@@ -176,10 +172,7 @@ semrequest(semid, semnum)
 
 /* ----------------------------------------------------------------- */
 int
-semrelease(semid, semnum, amount)
-	int	semid;
-	int	semnum;
-	int	amount;
+semrelease(int semid, int semnum, int amount)
 {
 	struct sembuf	sops[1];
 	int		ret_val;
@@ -201,7 +194,7 @@ semrelease(semid, semnum, amount)
 }
 
 void
-semdestroy()
+semdestroy(void)
 {
 	/*
 	 * How do we stop the other process from waiting?
@@ -210,7 +203,7 @@ semdestroy()
 }
 
 int
-flush_buffers()
+flush_buffers(void)
 {
 	return (0);
 }
@@ -220,7 +213,7 @@ int	pipefdp2c[2];
 int	pipefdc2p[2];
 
 void
-init_pipes()
+init_pipes(void)
 {
 	if (pipe(pipefdp2c) < 0) {
 		errmsg(_("Cannot create pipe parent to child.\n"));
@@ -233,23 +226,21 @@ init_pipes()
 }
 
 void
-init_parent()
+init_parent(void)
 {
 	close(pipefdp2c[0]);
 	close(pipefdc2p[1]);
 }
 
 void
-init_child()
+init_child(void)
 {
 	close(pipefdp2c[1]);
 	close(pipefdc2p[0]);
 }
 
 int
-semrequest(dummy, semnum)
-	int	dummy;
-	int	semnum;
+semrequest(int dummy, int semnum)
 {
 	if (!global.have_forked)
 		return (0);
@@ -284,10 +275,7 @@ semrequest(dummy, semnum)
 
 /* ARGSUSED */
 int
-semrelease(dummy, semnum, amount)
-	int	dummy;
-	int	semnum;
-	int	amount;
+semrelease(int dummy, int semnum, int amount)
 {
 	if (!global.have_forked)
 		return (0);
@@ -324,7 +312,7 @@ semrelease(dummy, semnum, amount)
 }
 
 void
-semdestroy()
+semdestroy(void)
 {
 	if (global.child_pid == 0) {	/* Child */
 		close(pipefdp2c[1]);
@@ -337,7 +325,7 @@ semdestroy()
 
 
 int
-flush_buffers()
+flush_buffers(void)
 {
 	if ((*total_segments_read) > (*total_segments_written)) {
 		return (write(pipefdc2p[1], "1", 1) != 1);
@@ -352,13 +340,11 @@ flush_buffers()
 
 
 #if defined(HAVE_SHMAT) && (HAVE_SHMAT == 1)
-static int shm_request_nommap	__PR((int size, unsigned char **memptr));
+static int shm_request_nommap(int size, unsigned char **memptr);
 
 /* request a shared memory block */
 static int
-shm_request_nommap(size, memptr)
-	int		size;
-	unsigned char	**memptr;
+shm_request_nommap(int size, unsigned char **memptr)
 {
 	int	ret_val;
 	int	shmflag;
@@ -417,16 +403,14 @@ shm_request_nommap(size, memptr)
 #endif	/* #if defined(HAVE_SHMAT) && (HAVE_SHMAT == 1) */
 
 
-static int shm_request	__PR((int size, unsigned char **memptr));
+static int shm_request(int size, unsigned char **memptr);
 
 #ifdef  USE_USGSHM
 /*
  * request a shared memory block
  */
 static int
-shm_request(size, memptr)
-	int		size;
-	unsigned char	**memptr;
+shm_request(int size, unsigned char **memptr)
 {
 	return (shm_request_nommap(size, memptr));
 }
@@ -435,9 +419,9 @@ shm_request(size, memptr)
 /*
  * release semaphores
  */
-void	free_sem	__PR((void));
+void	free_sem(void);
 void
-free_sem()
+free_sem(void)
 {
 #if defined(HAVE_SEMGET) && defined(USE_SEMAPHORES)
 	int		mycmd;
@@ -464,9 +448,7 @@ int shm_id;
  * request a shared memory block
  */
 static int
-shm_request(size, memptr)
-	int		size;
-	unsigned char	**memptr;
+shm_request(int size, unsigned char **memptr)
 {
 	int	f;
 	char	*addr;
@@ -510,9 +492,7 @@ shm_request(size, memptr)
  * request a shared memory block
  */
 static int
-shm_request(size, memptr)
-	int		size;
-	unsigned char	**memptr;
+shm_request(int size, unsigned char **memptr)
 {
 	char	*addr;
 
@@ -538,9 +518,7 @@ shm_request(size, memptr)
  * request a shared memory block
  */
 static int
-shm_request(size, memptr)
-	int		size;
-	unsigned char	**memptr;
+shm_request(int size, unsigned char **memptr)
 {
 	char	*addr;
 	area_id	aid;	/* positive id of the mapping */
@@ -570,9 +548,7 @@ shm_request(size, memptr)
 #endif
 
 void *
-request_shm_sem(amount_of_sh_mem, pointer)
-	unsigned	amount_of_sh_mem;
-	unsigned char	**pointer;
+request_shm_sem(unsigned amount_of_sh_mem, unsigned char **pointer)
 {
 #if defined(HAVE_SEMGET) && defined(USE_SEMAPHORES)
 	/*

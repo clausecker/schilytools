@@ -74,15 +74,12 @@ typedef struct AIFFHDR {
 
 LOCAL AIFFHDR AiffHdr;
 
-LOCAL int	Format_samplerate	__PR((Ulong rate,
-						Uchar the_rate[10]));
-LOCAL int	InitSound	__PR((int audio, long channels,
-					Ulong rate,
-					long nBitsPerSample,
-					Ulong expected_bytes));
-LOCAL int	ExitSound	__PR((int audio, Ulong nBytesDone));
-LOCAL Ulong	GetHdrSize	__PR((void));
-LOCAL Ulong	InSizeToOutSize	__PR((Ulong BytesToDo));
+LOCAL int	Format_samplerate(Ulong rate, Uchar the_rate[10]);
+LOCAL int	InitSound(int audio, long channels, Ulong rate,
+			long nBitsPerSample, Ulong expected_bytes);
+LOCAL int	ExitSound(int audio, Ulong nBytesDone);
+LOCAL Ulong	GetHdrSize(void);
+LOCAL Ulong	InSizeToOutSize(Ulong BytesToDo);
 
 
 /*
@@ -90,9 +87,7 @@ LOCAL Ulong	InSizeToOutSize	__PR((Ulong BytesToDo));
  * bigendian 10-byte IEEE-754 floating point number
  */
 LOCAL int
-Format_samplerate(rate, the_rate)
-	Ulong	rate;
-	Uchar	the_rate[10];
+Format_samplerate(Ulong rate, Uchar the_rate[10])
 {
 	int	i;
 
@@ -127,12 +122,8 @@ Format_samplerate(rate, the_rate)
 }
 
 LOCAL int
-InitSound(audio, channels, rate, nBitsPerSample, expected_bytes)
-	int	audio;
-	long	channels;
-	Ulong	rate;
-	long	nBitsPerSample;
-	Ulong	expected_bytes;
+InitSound(int audio, long channels, Ulong rate, long nBitsPerSample,
+		Ulong expected_bytes)
 {
 	UINT4	tmp;
 
@@ -171,9 +162,7 @@ InitSound(audio, channels, rate, nBitsPerSample, expected_bytes)
 }
 
 LOCAL int
-ExitSound(audio, nBytesDone)
-	int	audio;
-	Ulong	nBytesDone;
+ExitSound(int audio, Ulong nBytesDone)
 {
 	UINT4	tmp;
 
@@ -205,14 +194,13 @@ ExitSound(audio, nBytesDone)
 }
 
 LOCAL Ulong
-GetHdrSize()
+GetHdrSize(void)
 {
 	return (sizeof (AiffHdr));
 }
 
 LOCAL Ulong
-InSizeToOutSize(BytesToDo)
-	Ulong	BytesToDo;
+InSizeToOutSize(Ulong BytesToDo)
 {
 	return (BytesToDo);
 }
@@ -222,9 +210,8 @@ struct soundfile aiffsound =
 	InitSound,		/* init header method */
 	ExitSound,		/* exit header method */
 	GetHdrSize,		/* report header size method */
-	(int (*) __PR((int audio,
-		Uchar *buf,
-		size_t BytesToDo))) write, /* get sound samples out */
+	(int (*)(int audio, Uchar *buf,
+		size_t BytesToDo)) write, /* get sound samples out */
 	InSizeToOutSize,	/* compressed? output file size */
 	1,			/* needs big endian samples */
 	"AIFF"

@@ -24,11 +24,8 @@ extern	short	samples_to_do;	/* loop variable for conversion */
 extern	int	Halved;		/* interpolate due to non integral divider */
 extern	int	jitterShift;	/* track accumulated jitter */
 
-extern	long		SaveBuffer	__PR((UINT4 *p,
-						unsigned long SecsToDo,
-						unsigned long *BytesDone));
-extern	unsigned char	*synchronize	__PR((UINT4 *p,
-						unsigned SamplesToDo,
-						unsigned TotSamplesDone));
-extern	void		handle_inputendianess __PR((UINT4 *p,
-						unsigned SamplesToDo));
+extern	long		SaveBuffer(UINT4 *p, unsigned long SecsToDo,
+				unsigned long *BytesDone);
+extern	unsigned char	*synchronize(UINT4 *p, unsigned SamplesToDo,
+				unsigned TotSamplesDone);
+extern	void		handle_inputendianess(UINT4 *p, unsigned SamplesToDo);

@@ -30,44 +30,36 @@ static	UConst char sccsid[] =
 #include "sndfile.h"
 #include "global.h"
 
-LOCAL int		InitSound	__PR((int audio, long channels,
-						Ulong rate,
-						long nBitsPerSample,
-						Ulong expected_bytes));
-LOCAL int		ExitSound	__PR((int audio, Ulong nBytesDone));
-LOCAL unsigned long	GetHdrSize	__PR((void));
-LOCAL unsigned long	InSizeToOutSize	__PR((Ulong BytesToDo));
+LOCAL int		InitSound(int audio, long channels, Ulong rate,
+					long nBitsPerSample,
+					Ulong expected_bytes);
+LOCAL int		ExitSound(int audio, Ulong nBytesDone);
+LOCAL unsigned long	GetHdrSize(void);
+LOCAL unsigned long	InSizeToOutSize(Ulong BytesToDo);
 
 /* ARGSUSED */
 LOCAL int
-InitSound(audio, channels, rate, nBitsPerSample, expected_bytes)
-	int	audio;
-	long	channels;
-	Ulong	rate;
-	long	nBitsPerSample;
-	Ulong	expected_bytes;
+InitSound(int audio, long channels, Ulong rate, long nBitsPerSample,
+		Ulong expected_bytes)
 {
 	global.md5offset = 0;
 	return (0);
 }
 
 LOCAL int
-ExitSound(audio, nBytesDone)
-	int	audio;
-	Ulong	nBytesDone;
+ExitSound(int audio, Ulong nBytesDone)
 {
 	return (0);
 }
 
 LOCAL unsigned long
-GetHdrSize()
+GetHdrSize(void)
 {
 	return (0L);
 }
 
 LOCAL unsigned long
-InSizeToOutSize(BytesToDo)
-	Ulong	BytesToDo;
+InSizeToOutSize(Ulong BytesToDo)
 {
 	return (BytesToDo);
 }
@@ -76,9 +68,9 @@ struct soundfile rawsound = {
 	InitSound,
 	ExitSound,
 	GetHdrSize,
-	(int (*) __PR((int audio,
+	(int (*)(int audio,
 		Uchar *buf,
-		size_t BytesToDo))) write, /* get sound samples out */
+		size_t BytesToDo)) write, /* get sound samples out */
 
 	InSizeToOutSize,	/* compressed? output file size */
 	1,			/* needs big endian samples */
