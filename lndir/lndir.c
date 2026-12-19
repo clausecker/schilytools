@@ -99,14 +99,14 @@ in this Software without prior written authorization from The Open Group.
 #define	lstat	stat
 #endif
 
-static void quit __PR((int code, char * fmt, ...));
-static void quiterr __PR((int code, char *s));
-static void msg  __PR((char * fmt, ...));
-static void mperror __PR((char *s));
-static void ovstrcpy __PR((char *p2, char *p1));
-static int  equivalent __PR((char *lname, char *rname, char **p));
-static int dodir __PR((char *fn, struct stat *fs, struct stat *ts, int rel));
-	int main __PR((int ac, char *av[]));
+static void quit(int code, char *fmt, ...);
+static void quiterr(int code, char *s);
+static void msg(char *fmt, ...);
+static void mperror(char *s);
+static void ovstrcpy(char *p2, char *p1);
+static int  equivalent(char *lname, char *rname, char **p);
+static int dodir(char *fn, struct stat *fs, struct stat *ts, int rel);
+	int main(int ac, char *av[]);
 
 #endif	/* !XORG_VERSION */
 
@@ -117,23 +117,11 @@ int with_revinfo = 0;		/* -withrevinfo */
 char *rcurdir;
 char *curdir;
 
-#ifdef	PROTOTYPES
 static void
-quit (int code, char * fmt, ...)
-#else
-static void
-quit (code, fmt, va_alist)
-	int	code;
-	char	*fmt;
-	va_dcl
-#endif
+quit(int code, char *fmt, ...)
 {
     va_list args;
-#ifdef	PROTOTYPES
     va_start(args, fmt);
-#else
-    va_start(args);
-#endif
     vfprintf (stderr, fmt, args);
     va_end(args);
     putc ('\n', stderr);
@@ -141,42 +129,28 @@ quit (code, fmt, va_alist)
 }
 
 static void
-quiterr (code, s)
-	int	code;
-	char	*s;
+quiterr(int code, char *s)
 {
     perror (s);
     exit (code);
 }
 
-#ifdef	PROTOTYPES
 static void
-msg (char * fmt, ...)
-#else
-static void
-msg(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
+msg(char *fmt, ...)
 {
     va_list args;
     if (curdir) {
 	fprintf (stderr, "%s:\n", curdir);
 	curdir = 0;
     }
-#ifdef	PROTOTYPES
     va_start(args, fmt);
-#else
-    va_start(args);
-#endif
     vfprintf (stderr, fmt, args);
     va_end(args);
     putc ('\n', stderr);
 }
 
 static void
-mperror(s)
-	char	*s;
+mperror(char *s)
 {
     if (curdir) {
 	fprintf (stderr, "%s:\n", curdir);
@@ -189,20 +163,15 @@ mperror(s)
  * A strcpy() that works with overlapping buffers
  */
 static void
-ovstrcpy(p2, p1)
-	register char	*p2;
-	register char	*p1;
+ovstrcpy(register char *p2, register char *p1)
 {
 	while ((*p2++ = *p1++) != '\0')
 		;
 }
 
 
-static int 
-equivalent(lname, rname, p)
-	char	*lname;
-	char	*rname;
-	char	**p;
+static int
+equivalent(char *lname, char *rname, char **p)
 {
     char *s;
 
@@ -221,12 +190,11 @@ equivalent(lname, rname, p)
 /* Recursively create symbolic links from the current directory to the "from"
    directory.  Assumes that files described by fs and ts are directories. */
 static int
-dodir (fn, fs, ts, rel)
-	char	*fn;		/* name of "from" directory, either absolute or
-				   relative to cwd */
-	struct stat *fs; 
-	struct stat *ts;	/* stats for the "from" directory and cwd */
-	int	rel;		/* if true, prepend "../" to fn before using */
+dodir(char *fn,		/* name of "from" directory, either absolute or
+			   relative to cwd */
+	struct stat *fs,
+	struct stat *ts, /* stats for the "from" directory and cwd */
+	int rel)	/* if true, prepend "../" to fn before using */
 {
     DIR *df;
     struct dirent *dp;
@@ -417,9 +385,7 @@ dodir (fn, fs, ts, rel)
 }
 
 int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
     char *prog_name = av[0];
     char *fn, *tn;
