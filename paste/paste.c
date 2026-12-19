@@ -47,15 +47,14 @@ LOCAL	char	*line;			/* Output line */
 LOCAL	size_t	linelen = MIN_LINELEN;
 LOCAL	int	linesize = -1;
 
-LOCAL	void	usage	__PR((int exitcode));
-EXPORT	int	main	__PR((int ac, char ** av));
-LOCAL	void	paste	__PR((int n));
-LOCAL	void	spaste	__PR((FILE *f));
-LOCAL	int	parsedelim __PR((char *d));
+LOCAL	void	usage(int exitcode);
+EXPORT	int	main(int ac, char ** av);
+LOCAL	void	paste(int n);
+LOCAL	void	spaste(FILE *f);
+LOCAL	int	parsedelim(char *d);
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	paste [options] file1...filen\n");
 	error("Options:\n");
@@ -69,9 +68,7 @@ usage(exitcode)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	i = 0;			/* Count # of input files */
 
@@ -96,7 +93,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -165,8 +162,7 @@ main(ac, av)
 }
 
 LOCAL void
-paste(n)
-	int	n;		/* # of files to read from */
+paste(int n)		/* # of files to read from */
 {
 	int	k;
 	register char	*lp;	/* pointer to line */
@@ -249,8 +245,7 @@ paste(n)
 }
 
 LOCAL void
-spaste(f)
-	FILE	*f;
+spaste(FILE *f)
 {
 	register int	len;
 	register int	i;
@@ -273,8 +268,7 @@ spaste(f)
 }
 
 LOCAL int
-parsedelim(d)
-	char	*d;
+parsedelim(char *d)
 {
 	int	len = 0;
 	int	c;
