@@ -93,28 +93,28 @@ LOCAL	char	obuf[BUFSIZ];
 #endif
 #endif
 
-LOCAL	void	init_clist	__PR((void));
-LOCAL	char *	tskip		__PR((char *ep));
-LOCAL	char *	tfind		__PR((char *ep, char *ent));
-LOCAL	void	dumplist	__PR((void));
-LOCAL	void	usage		__PR((int ex));
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	void	checkentries	__PR((char *tname, int *slenp));
-LOCAL	char	*type2str	__PR((int type));
-LOCAL	void	checkbad	__PR((char *tname, char *unknown, char *disabled));
-LOCAL	void	outcap		__PR((char *tname, char *unknown, char *disabled, BOOL obsolete_last));
-LOCAL	char *	checkgoto	__PR((char *tname, char *ent, char *cm, int col, int line));
-LOCAL	char *	checkquote	__PR((char *tname, char *s));
-LOCAL	char *	quote		__PR((char *s));
-LOCAL	char *	requote		__PR((char *s));
-LOCAL	void	compile_ent	__PR((char *tname, BOOL	do_tc, BOOL obsolete_last));
-LOCAL	void	read_names	__PR((char *fname, BOOL	do_tc, BOOL obsolete_last));
+LOCAL	void	init_clist(void);
+LOCAL	char *	tskip(char *ep);
+LOCAL	char *	tfind(char *ep, char *ent);
+LOCAL	void	dumplist(void);
+LOCAL	void	usage(int ex);
+EXPORT	int	main(int ac, char **av);
+LOCAL	void	checkentries(char *tname, int *slenp);
+LOCAL	char	*type2str(int type);
+LOCAL	void	checkbad(char *tname, char *unknown, char *disabled);
+LOCAL	void	outcap(char *tname, char *unknown, char *disabled, BOOL obsolete_last);
+LOCAL	char *	checkgoto(char *tname, char *ent, char *cm, int col, int line);
+LOCAL	char *	checkquote(char *tname, char *s);
+LOCAL	char *	quote(char *s);
+LOCAL	char *	requote(char *s);
+LOCAL	void	compile_ent(char *tname, BOOL do_tc, BOOL obsolete_last);
+LOCAL	void	read_names(char *fname, BOOL do_tc, BOOL obsolete_last);
 
 /*
  * Initialize the tc_flags struct member in "caplist".
  */
 LOCAL void
-init_clist()
+init_clist(void)
 {
 	int	i;
 	int	flags = 0;
@@ -195,8 +195,7 @@ init_clist()
  * A copy from the local function libxtermcap:tgetent.c:tskip()
  */
 LOCAL char *
-tskip(ep)
-	register	char	*ep;
+tskip(register char *ep)
 {
 	while (*ep) {
 		if (*ep++ == ':')
@@ -209,9 +208,7 @@ tskip(ep)
  * A copy from the local function libxtermcap:tgetent.c:tfind()
  */
 LOCAL char *
-tfind(ep, ent)
-	register	char	*ep;
-			char	*ent;
+tfind(register char *ep, char *ent)
 {
 	register	char	e0 = ent[0];
 	register	char	e1 = ent[1];
@@ -238,7 +235,7 @@ tfind(ep, ent)
  * Skip all special entries.
  */
 LOCAL void
-dumplist()
+dumplist(void)
 {
 	int	i;
 	int	j;
@@ -286,8 +283,7 @@ dumplist()
 }
 
 LOCAL void
-usage(ex)
-	int	ex;
+usage(int ex)
 {
 	error("Usage: %s\n", get_progname());
 	error("Options:\n");
@@ -313,9 +309,7 @@ usage(ex)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	cac;
 	char	*const *cav;
@@ -352,7 +346,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -499,9 +493,7 @@ main(ac, av)
  * Check entries for correct type and print them
  */
 LOCAL void
-checkentries(tname, slenp)
-	char	*tname;
-	int	*slenp;
+checkentries(char *tname, int *slenp)
 {
 	char	stbuf[10*TBUF];	/* String buffer zum zaehlen */
 	char	*sbp;		/* String buffer Ende */
@@ -670,8 +662,7 @@ checkentries(tname, slenp)
 }
 
 LOCAL char *
-type2str(type)
-	int	type;
+type2str(int type)
 {
 	switch (type & 0x07) {
 
@@ -686,10 +677,7 @@ type2str(type)
  * Check for bad termcap entries
  */
 LOCAL void
-checkbad(tname, unknown, disabled)
-	char	*tname;
-	char	*unknown;
-	char	*disabled;
+checkbad(char *tname, char *unknown, char *disabled)
 {
 	char	ent[3];		/* Space to hold termcap entry */
 	char	*up;		/* Unknown buffer Ende */
@@ -949,11 +937,8 @@ LOCAL char	*itoname[6] = { "0", "C_BOOL", "C_INT", "C_STRING", "C_UNKNOWN", "C_T
 #endif
 
 LOCAL void
-outcap(tname, unknown, disabled, obsolete_last)
-	char	*tname;
-	char	*unknown;
-	char	*disabled;
-	BOOL	obsolete_last;	/* obsolete_last == !inorder */
+outcap(char *tname, char *unknown, char *disabled,
+		BOOL obsolete_last) /* obsolete_last == !inorder */
 {
 	char	stbuf[10*TBUF];	/* String buffer zum zaehlen */
 	char	line[10*TBUF];	/* Fuer Einzelausgabe */
@@ -1266,12 +1251,7 @@ printit:
  * A copy from the local function libxtermcap:tgoto.c:tgoto()
  */
 LOCAL char *
-checkgoto(tname, ent, cm, col, line)
-	char	*tname;
-	char	*ent;
-	char	*cm;
-	int	col;
-	int	line;
+checkgoto(char *tname, char *ent, char *cm, int col, int line)
 {
 	static	char	outbuf[OBUF_SIZE];	/* Where the output goes to */
 		char	xbuf[10];		/* for %. corrections	    */
@@ -1455,9 +1435,7 @@ LOCAL	char	_quotetab[]	= "E^^\\\\n\nr\rt\tb\bf\f";
 #define	isoctal(c)	((c) >= '0' && (c) <= '7')
 
 LOCAL char *
-checkquote(tname, s)
-	char	*tname;
-	char	*s;
+checkquote(char *tname, char *s)
 {
 static			char	out[5*TBUF];
 			char	nm[16];
@@ -1585,8 +1563,7 @@ static			char	out[5*TBUF];
 }
 
 LOCAL char *
-quote(s)
-	char	*s;
+quote(char *s)
 {
 static	char	out[10*TBUF];
 	char	*p1;
@@ -1664,8 +1641,7 @@ static	char	out[10*TBUF];
  */
 
 LOCAL char *
-requote(s)
-	char	*s;
+requote(char *s)
 {
 	char	buf[5*TBUF];
 	char	*bp = buf;
@@ -1675,10 +1651,7 @@ requote(s)
 }
 
 LOCAL void
-compile_ent(tname, do_tc, obsolete_last)
-	char	*tname;
-	BOOL	do_tc;
-	BOOL	obsolete_last;
+compile_ent(char *tname, BOOL do_tc, BOOL obsolete_last)
 {
 	char	unknown[5*TBUF];	/* Buffer fuer "unknown" Entries */
 	char	disabled[5*TBUF];	/* Buffer fuer :..xx: Entries */
@@ -1705,10 +1678,7 @@ compile_ent(tname, do_tc, obsolete_last)
 #define	TINC	1
 
 LOCAL void
-read_names(fname, do_tc, obsolete_last)
-	char	*fname;
-	BOOL	do_tc;
-	BOOL	obsolete_last;
+read_names(char *fname, BOOL do_tc, BOOL obsolete_last)
 {
 			char	nbuf[TMAX];
 			char	rdbuf[TRDBUF];
