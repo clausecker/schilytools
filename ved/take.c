@@ -47,26 +47,24 @@ LOCAL	int	curbuf;			/* index of current take buffer	    */
 LOCAL	Uchar	*curpath;		/* pathname of current take buffer  */
 EXPORT	char	TAKEBUF[] = "TAKE BUF";
 
-EXPORT	void	settakename	__PR((ewin_t *wp, Uchar* name));
-LOCAL	BOOL	settpath	__PR((Uchar* name, int idx));
-LOCAL	int	checktake	__PR((Uchar* name));
-EXPORT	Uchar	*findtake	__PR((ewin_t *wp, Uchar* name));
-EXPORT	void	backuptake	__PR((ewin_t *wp));
-EXPORT	void	loadtake	__PR((ewin_t *wp));
-LOCAL	void	newtake		__PR((Uchar* name));
-LOCAL	void	oldtake		__PR((ewin_t *wp, int idx));
-EXPORT	void	deletetake	__PR((void));
-EXPORT	int	fcopy		__PR((ewin_t *wp, FILE * from, FILE * to, epos_t size,
-						char *fromname, char *toname));
-LOCAL	void	toomany_tbufs	__PR((ewin_t *wp));
+EXPORT	void	settakename(ewin_t *wp, Uchar* name);
+LOCAL	BOOL	settpath(Uchar* name, int idx);
+LOCAL	int	checktake(Uchar* name);
+EXPORT	Uchar	*findtake(ewin_t *wp, Uchar* name);
+EXPORT	void	backuptake(ewin_t *wp);
+EXPORT	void	loadtake(ewin_t *wp);
+LOCAL	void	newtake(Uchar* name);
+LOCAL	void	oldtake(ewin_t *wp, int idx);
+EXPORT	void	deletetake(void);
+EXPORT	int	fcopy(ewin_t *wp, FILE * from, FILE * to, epos_t size,
+						char *fromname, char *toname);
+LOCAL	void	toomany_tbufs(ewin_t *wp);
 
 /*
  * Set the name of the current take buffer
  */
 EXPORT void
-settakename(wp, name)
-	ewin_t	*wp;
-	Uchar	*name;
+settakename(ewin_t *wp, Uchar *name)
 {
 	int	idx;
 	Uchar	*p;
@@ -115,9 +113,7 @@ settakename(wp, name)
  * Set the name of the current take buffer
  */
 LOCAL BOOL
-settpath(name, idx)
-	Uchar	*name;
-	int	idx;
+settpath(Uchar *name, int idx)
 {
 	Uchar	tpath[FNAMESIZE];
 	Uchar	*p;
@@ -144,8 +140,7 @@ settpath(name, idx)
  * Check if a named take buffer exists
  */
 LOCAL int
-checktake(name)
-	Uchar	*name;
+checktake(Uchar *name)
 {
 	int i;
 
@@ -162,9 +157,7 @@ checktake(name)
  * If the named take bufer does not exist, create it - it may be loaded later.
  */
 EXPORT Uchar *
-findtake(wp, name)
-	ewin_t	*wp;
-	Uchar	*name;
+findtake(ewin_t *wp, Uchar *name)
 {
 	int idx;
 
@@ -188,8 +181,7 @@ findtake(wp, name)
  * Backup the current take file to its named take backup
  */
 EXPORT void
-backuptake(wp)
-	ewin_t *wp;
+backuptake(ewin_t *wp)
 {
 	FILE	*f;
 
@@ -206,8 +198,7 @@ backuptake(wp)
  * Reload the current take file from its named take backup
  */
 EXPORT void
-loadtake(wp)
-	ewin_t	*wp;
+loadtake(ewin_t *wp)
 {
 	if (maxbuf) 				/* Paranoia */
 		oldtake(wp, curbuf);
@@ -217,8 +208,7 @@ loadtake(wp)
  * Create a new named take buffer
  */
 LOCAL void
-newtake(name)
-	Uchar	*name;
+newtake(Uchar *name)
 {
 	settpath(name, maxbuf);
 	takesize = 0;
@@ -230,9 +220,7 @@ newtake(name)
  * Reload the current take file from a specific named take backup
  */
 LOCAL void
-oldtake(wp, idx)
-	ewin_t	*wp;
-	int	idx;
+oldtake(ewin_t *wp, int idx)
 {
 	FILE	*f;
 
@@ -251,7 +239,7 @@ oldtake(wp, idx)
  * Delete all named take buffers
  */
 EXPORT void
-deletetake()
+deletetake(void)
 {
 	int i;
 
@@ -265,13 +253,8 @@ deletetake()
  * Copy one open file into another empty file
  */
 EXPORT int
-fcopy(wp, from, to, size, fromname, toname)
-	ewin_t 	*wp;
-	FILE	*from;
-	FILE	*to;
-	epos_t 	size;
-	char 	*fromname;
-	char	*toname;
+fcopy(ewin_t *wp, FILE *from, FILE *to, epos_t size, char *fromname,
+		char *toname)
 {
 	Uchar	buf[BUFSIZ < 8192 ? 8192 : BUFSIZ];
 	int	amount;
@@ -291,8 +274,7 @@ fcopy(wp, from, to, size, fromname, toname)
 }
 
 LOCAL void
-toomany_tbufs(wp)
-	ewin_t	*wp;
+toomany_tbufs(ewin_t *wp)
 {
 	writeerr(wp, "TOO MANY TAKE BUFFERS");
 }

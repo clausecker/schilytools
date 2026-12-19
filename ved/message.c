@@ -90,24 +90,24 @@ LOCAL	ecnt_t	maxmsgnum = (ecnt_t)1;	/* how big a displayed # can be */
 #define	errorsize (wp->llen-errorplace)	/* actual length of the errorstring */
 #define	nameerrsize (wp->llen-nameplace) /* actual length of the name+errorstring */
 
-EXPORT	void	initmessage	__PR((ewin_t *wp));
-EXPORT	void	initmsgsize	__PR((ewin_t *wp));
-EXPORT	void	writemsg	__PR((ewin_t *wp, char *str, ...));
-EXPORT	void	writenum	__PR((ewin_t *wp, ecnt_t num));
-EXPORT	void	writetake	__PR((ewin_t *wp, Uchar *str));
-EXPORT	void	namemsg		__PR((Uchar* name));
-EXPORT	void	writeerr	__PR((ewin_t *wp, char *str, ...));
-EXPORT	void	writeserr	__PR((ewin_t *wp, char *str, ...));
-LOCAL	void	_writeerr	__PR((ewin_t *wp, BOOL dobeep, char *str, va_list args));
-EXPORT	void	write_errno	__PR((ewin_t *wp, char *msg, ...));
-EXPORT	void	defaultinfo	__PR((ewin_t *wp, Uchar *str));
-EXPORT	void	defaulterr	__PR((ewin_t *wp, Uchar *str));
-LOCAL	void	errdefault	__PR((void));
-EXPORT	void	refreshmsg	__PR((ewin_t *wp));
-EXPORT	void	refreshsysline	__PR((ewin_t *wp));
-EXPORT	void	write_systemline __PR((ewin_t *wp));
-EXPORT	void	abortmsg	__PR((ewin_t *wp));
-EXPORT	void	nomarkmsg	__PR((ewin_t *wp));
+EXPORT	void	initmessage(ewin_t *wp);
+EXPORT	void	initmsgsize(ewin_t *wp);
+EXPORT	void	writemsg(ewin_t *wp, char *str, ...);
+EXPORT	void	writenum(ewin_t *wp, ecnt_t num);
+EXPORT	void	writetake(ewin_t *wp, Uchar *str);
+EXPORT	void	namemsg(Uchar* name);
+EXPORT	void	writeerr(ewin_t *wp, char *str, ...);
+EXPORT	void	writeserr(ewin_t *wp, char *str, ...);
+LOCAL	void	_writeerr(ewin_t *wp, BOOL dobeep, char *str, va_list args);
+EXPORT	void	write_errno(ewin_t *wp, char *msg, ...);
+EXPORT	void	defaultinfo(ewin_t *wp, Uchar *str);
+EXPORT	void	defaulterr(ewin_t *wp, Uchar *str);
+LOCAL	void	errdefault(void);
+EXPORT	void	refreshmsg(ewin_t *wp);
+EXPORT	void	refreshsysline(ewin_t *wp);
+EXPORT	void	write_systemline(ewin_t *wp);
+EXPORT	void	abortmsg(ewin_t *wp);
+EXPORT	void	nomarkmsg(ewin_t *wp);
 
 
 /*---------------------------------------------------------------------------
@@ -119,8 +119,7 @@ EXPORT	void	nomarkmsg	__PR((ewin_t *wp));
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-initmessage(wp)
-	ewin_t	*wp;
+initmessage(ewin_t *wp)
 {
 	infostr[0] = '\0';
 	namestr[0] = '\0';
@@ -141,8 +140,7 @@ initmessage(wp)
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-initmsgsize(wp)
-	ewin_t	*wp;
+initmsgsize(ewin_t *wp)
 {
 	register int	maxnumplaces;
 	register int	i;
@@ -188,16 +186,8 @@ initmsgsize(wp)
 +---------------------------------------------------------------------------*/
 
 /* PRINTFLIKE2 */
-#ifdef	PROTOTYPES
 EXPORT void
 writemsg(ewin_t *wp, char *str, ...)
-#else
-EXPORT void
-writemsg(wp, str, va_alist)
-	ewin_t	*wp;
-	char	*str;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	len = 0;
@@ -210,11 +200,7 @@ writemsg(wp, str, va_alist)
 		infostr[0] = '\0';
 		updatemsg = 1;
 	} else {
-#ifdef	PROTOTYPES
 		va_start(args, str);
-#else
-		va_start(args);
-#endif
 		len = snprintf(C infostr, sizeof (infostr), "%r", str, args);
 		va_end(args);
 		updatemsg = 1;
@@ -258,9 +244,7 @@ writemsg(wp, str, va_alist)
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-writenum(wp, num)
-	ewin_t	*wp;
-	ecnt_t	num;
+writenum(ewin_t *wp, ecnt_t num)
 {
 	if (num < (ecnt_t)0)
 		numstr[0] = '\0';
@@ -281,9 +265,7 @@ writenum(wp, num)
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-writetake(wp, str)
-	ewin_t	*wp;
-	Uchar	*str;
+writetake(ewin_t *wp, Uchar *str)
 {
 	snprintf(C takestr, sizeof (takestr), " \\:%s", str);
 	MOVE_CURSOR_ABS(wp, 0, takeplace);
@@ -299,8 +281,7 @@ writetake(wp, str)
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-namemsg(name)
-	Uchar	*name;
+namemsg(Uchar *name)
 {
 	snprintf(C namestr, sizeof (namestr), " %s", C name);
 }
@@ -318,24 +299,12 @@ namemsg(name)
 +---------------------------------------------------------------------------*/
 
 /* PRINTFLIKE2 */
-#ifdef	PROTOTYPES
 EXPORT void
 writeerr(ewin_t *wp, char *str, ...)
-#else
-EXPORT void
-writeerr(wp, str, va_alist)
-	ewin_t	*wp;
-	char	*str;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, str);
-#else
-	va_start(args);
-#endif
 	_writeerr(wp, TRUE, str, args);
 	va_end(args);
 }
@@ -353,24 +322,12 @@ writeerr(wp, str, va_alist)
 +---------------------------------------------------------------------------*/
 
 /* PRINTFLIKE2 */
-#ifdef	PROTOTYPES
 EXPORT void
 writeserr(ewin_t *wp, char *str, ...)
-#else
-EXPORT void
-writeserr(wp, str, va_alist)
-	ewin_t	*wp;
-	char	*str;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, str);
-#else
-	va_start(args);
-#endif
 	_writeerr(wp, FALSE, str, args);
 	va_end(args);
 }
@@ -388,11 +345,7 @@ writeserr(wp, str, va_alist)
 +---------------------------------------------------------------------------*/
 
 LOCAL void
-_writeerr(wp, dobeep, str, args)
-	ewin_t	*wp;
-	BOOL	dobeep;
-	char	*str;
-	va_list	args;
+_writeerr(ewin_t *wp, BOOL dobeep, char *str, va_list args)
 {
 	int	len = 0;
 
@@ -441,16 +394,8 @@ _writeerr(wp, dobeep, str, args)
 +---------------------------------------------------------------------------*/
 
 /* PRINTFLIKE2 */
-#ifdef	PROTOTYPES
 EXPORT void
 write_errno(ewin_t *wp, char *msg, ...)
-#else
-EXPORT void
-write_errno(wp, msg, va_alist)
-	ewin_t	*wp;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 	char	buf[100];
@@ -462,11 +407,7 @@ write_errno(wp, msg, va_alist)
 	if (errstr == NULL)
 		errstr = "";
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	len = snprintf(buf, sizeof (buf), "%r: %s", msg, args, errstr);
 	va_end(args);
 
@@ -475,11 +416,7 @@ write_errno(wp, msg, va_alist)
 		return;
 	}
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	snprintf(buf, sizeof (buf), "(%d) %r: %s", err, msg, args, errstr);
 	va_end(args);
 	writeerr(wp, "%s", buf);
@@ -495,9 +432,7 @@ write_errno(wp, msg, va_alist)
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-defaultinfo(wp, str)
-	ewin_t	*wp;
-	Uchar	*str;
+defaultinfo(ewin_t *wp, Uchar *str)
 {
 	if (str == NULL)
 		DefInfostr[0] = '\0';
@@ -517,9 +452,7 @@ defaultinfo(wp, str)
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-defaulterr(wp, str)
-	ewin_t	*wp;
-	Uchar	*str;
+defaulterr(ewin_t *wp, Uchar *str)
 {
 	if (str == 0) {
 		DefErrorstr[0] = '\0';
@@ -540,7 +473,7 @@ defaulterr(wp, str)
 +---------------------------------------------------------------------------*/
 
 LOCAL void
-errdefault()
+errdefault(void)
 {
 	if (*DefErrorstr == '\0') {
 		errorstr[0] = '\0';
@@ -563,8 +496,7 @@ errdefault()
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-refreshmsg(wp)
-	ewin_t	*wp;
+refreshmsg(ewin_t *wp)
 {
 	updatesysline = 0;
 	CURSOR_HOME(wp);
@@ -579,8 +511,7 @@ refreshmsg(wp)
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-refreshsysline(wp)
-	ewin_t	*wp;
+refreshsysline(ewin_t *wp)
 {
 	if (updatesysline) {
 		refreshmsg(wp);
@@ -602,8 +533,7 @@ refreshsysline(wp)
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-write_systemline(wp)
-	ewin_t	*wp;
+write_systemline(ewin_t *wp)
 {
 	if (updatemsg) {
 		strncpy(C infostr, C DefInfostr, sizeof (infostr));
@@ -627,15 +557,13 @@ write_systemline(wp)
 }
 
 EXPORT void
-abortmsg(wp)
-	ewin_t	*wp;
+abortmsg(ewin_t *wp)
 {
 	writeerr(wp, "ABORTED");
 }
 
 EXPORT void
-nomarkmsg(wp)
-	ewin_t	*wp;
+nomarkmsg(ewin_t *wp)
 {
 	writeerr(wp, "No Mark !");
 }

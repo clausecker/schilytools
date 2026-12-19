@@ -69,23 +69,23 @@ LOCAL	long	sumfull;
 LOCAL	int	maxbuffers = MAXBUFFERS;
 LOCAL	int	numbuffers;
 
-EXPORT	void	initbuffers	__PR((ewin_t *wp, int nbuf));
-EXPORT	void	termbuffers	__PR((ewin_t *wp));
-LOCAL	void	getheader	__PR((ewin_t *wp));
-LOCAL	echar_t	*getbuffer	__PR((ewin_t *wp));
-LOCAL	BOOL	releasebuffer	__PR((ewin_t *wp, headr_t *linkp));
-EXPORT	headr_t	*addbuffer	__PR((ewin_t *wp, headr_t *prev));
-EXPORT	headr_t	*deletebuffer	__PR((ewin_t *wp, headr_t *linkp));
-EXPORT	void	splitbuffer	__PR((ewin_t *wp, headr_t *linkp, int pos));
-EXPORT	void	compressbuffer	__PR((ewin_t *wp, headr_t *linkp));
-LOCAL	int	bufswapin	__PR((ewin_t *wp, headr_t *linkp));
+EXPORT	void	initbuffers(ewin_t *wp, int nbuf);
+EXPORT	void	termbuffers(ewin_t *wp);
+LOCAL	void	getheader(ewin_t *wp);
+LOCAL	echar_t	*getbuffer(ewin_t *wp);
+LOCAL	BOOL	releasebuffer(ewin_t *wp, headr_t *linkp);
+EXPORT	headr_t	*addbuffer(ewin_t *wp, headr_t *prev);
+EXPORT	headr_t	*deletebuffer(ewin_t *wp, headr_t *linkp);
+EXPORT	void	splitbuffer(ewin_t *wp, headr_t *linkp, int pos);
+EXPORT	void	compressbuffer(ewin_t *wp, headr_t *linkp);
+LOCAL	int	bufswapin(ewin_t *wp, headr_t *linkp);
 #ifdef	__needed__
-LOCAL	int	bufreadin	__PR((ewin_t *wp, headr_t *linkp));
+LOCAL	int	bufreadin(ewin_t *wp, headr_t *linkp);
 #endif
-EXPORT	void	readybuffer	__PR((ewin_t *wp, headr_t *linkp));
-LOCAL	void	buf_mruhead	__PR((headr_t *linkp));
-LOCAL	void	buf_remruhead	__PR((headr_t *linkp));
-EXPORT	void	bufdebug	__PR((ewin_t *wp));
+EXPORT	void	readybuffer(ewin_t *wp, headr_t *linkp);
+LOCAL	void	buf_mruhead(headr_t *linkp);
+LOCAL	void	buf_remruhead(headr_t *linkp);
+EXPORT	void	bufdebug(ewin_t *wp);
 
 /*
  * Init the paged virtual buffers.
@@ -94,9 +94,7 @@ EXPORT	void	bufdebug	__PR((ewin_t *wp));
  * The swap file file is opened and then a new (needed) buffer is added.
 */
 EXPORT void
-initbuffers(wp, nbuf)
-	ewin_t	*wp;
-	int	nbuf;
+initbuffers(ewin_t *wp, int nbuf)
 {
 	headr_t	*hp;
 
@@ -133,8 +131,7 @@ initbuffers(wp, nbuf)
  */
 /* ARGSUSED */
 EXPORT void
-termbuffers(wp)
-	ewin_t	*wp;
+termbuffers(ewin_t *wp)
 {
 	if (--nbheads > 0) {
 		/*
@@ -162,8 +159,7 @@ sumwrite, sumfull, sumsize/sumwrite, sumsize/BUFFERSIZE*100/sumwrite);
  * else get some new headers and give them new swap file positions.
  */
 LOCAL void
-getheader(wp)
-	ewin_t	*wp;
+getheader(ewin_t *wp)
 {
 	register headr_t *hp;
 	static	int	amt = 32;
@@ -199,8 +195,7 @@ getheader(wp)
  * case is the first in the least recently used chain.
  */
 LOCAL echar_t *
-getbuffer(wp)
-	ewin_t	*wp;
+getbuffer(ewin_t *wp)
 {
 	register headr_t *linkp = lru;
 		echar_t	*buf;
@@ -240,9 +235,7 @@ getbuffer(wp)
  * If the buffer is modified, back it up to the swapfile before.
  */
 LOCAL BOOL
-releasebuffer(wp, linkp)
-		ewin_t	*wp;
-	register headr_t *linkp;
+releasebuffer(ewin_t *wp, register headr_t *linkp)
 {
 #ifdef	DEBUG
 	cdbg("releasebuffer(%p)", (void *)linkp);
@@ -280,9 +273,7 @@ sumsize += linkp->size;
  * Read a buffer from the swapfile.
  */
 LOCAL int
-bufswapin(wp, linkp)
-		ewin_t	*wp;
-	register headr_t *linkp;
+bufswapin(ewin_t *wp, register headr_t *linkp)
 {
 	/*
 	 * Try to avoid seeks if possible.
@@ -306,9 +297,7 @@ bufswapin(wp, linkp)
  * starting to edit a new file.
  */
 LOCAL int
-bufreadin(wp, linkp)
-		ewin_t	*wp;
-	register headr_t *linkp;
+bufreadin(ewin_t *wp, register headr_t *linkp)
 {
 	/*
 	 * Try to avoid seeks if possible.
@@ -333,9 +322,7 @@ bufreadin(wp, linkp)
  * Make it the most recently used one.
  */
 EXPORT void
-readybuffer(wp, linkp)
-		ewin_t	*wp;
-	register headr_t *linkp;
+readybuffer(ewin_t *wp, register headr_t *linkp)
 {
 #ifdef	DEBUG
 	cdbg("readybuffer(%p)", (void *)linkp);
@@ -364,9 +351,7 @@ readybuffer(wp, linkp)
  * If no memory could be allocated, raise a software signal and return NULL.
  */
 EXPORT headr_t *
-addbuffer(wp, prev)
-	ewin_t	*wp;
-	headr_t	*prev;
+addbuffer(ewin_t *wp, headr_t *prev)
 {
 	register headr_t *newlinkp = NULL;
 	register headr_t *next;
@@ -423,9 +408,7 @@ if (newlinkp->fpos == (off_t)-1) {
  * If there was only one header return it, else return 'linkp->prev'.
  */
 EXPORT headr_t *
-deletebuffer(wp, linkp)
-		ewin_t	*wp;
-	register headr_t *linkp;
+deletebuffer(ewin_t *wp, register headr_t *linkp)
 {
 	headr_t	*next = linkp->next;
 	headr_t	*prev = linkp->prev;
@@ -484,10 +467,7 @@ deletebuffer(wp, linkp)
  * Put a gap at the beginning of the new buffer.
  */
 EXPORT void
-splitbuffer(wp, linkp, pos)
-		ewin_t	*wp;
-	register headr_t *linkp;
-	int	pos;
+splitbuffer(ewin_t *wp, register headr_t *linkp, int pos)
 {
 	register headr_t *newlinkp = NULL;
 	register echar_t *from;
@@ -524,9 +504,7 @@ splitbuffer(wp, linkp, pos)
  * Loop until the next buffer has no leading gap.
  */
 EXPORT void
-compressbuffer(wp, linkp)
-		ewin_t	*wp;
-	register headr_t *linkp;
+compressbuffer(ewin_t *wp, register headr_t *linkp)
 {
 	register echar_t *from;
 	register echar_t *to;
@@ -596,8 +574,7 @@ again:
  * Make 'linkp' the most recently used header
  */
 LOCAL void
-buf_mruhead(linkp)
-	register headr_t *linkp;
+buf_mruhead(register headr_t *linkp)
 {
 	/*
 	 * If linkp is already the most recently used header, we are done.
@@ -633,8 +610,7 @@ buf_mruhead(linkp)
  * May be called even if the header is not in the mru/lru chain.
  */
 LOCAL void
-buf_remruhead(linkp)
-	register headr_t *linkp;
+buf_remruhead(register headr_t *linkp)
 {
 	register headr_t *nextr = linkp->nextr;
 	register headr_t *prevr = linkp->prevr;
@@ -663,8 +639,7 @@ buf_remruhead(linkp)
  * Print buffer debug statistics
  */
 EXPORT void
-bufdebug(wp)
-	ewin_t *wp;
+bufdebug(ewin_t *wp)
 {
 	long	i = 0;
 	headr_t	*p = wp->bhead;
@@ -683,8 +658,7 @@ bufdebug(wp)
 
 /* ARGSUSED */
 EXPORT void
-bufdebug(wp)
-	ewin_t *wp;
+bufdebug(ewin_t *wp)
 {
 }
 

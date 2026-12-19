@@ -209,40 +209,40 @@ LOCAL	int	passoffset = 0;		/* set with findpos() and left alone */
 
 LOCAL	epos_t	lastdot = -1L;
 
-EXPORT	void	update		__PR((ewin_t *wp));
-EXPORT	void	setwindow	__PR((ewin_t *wp));
-EXPORT	void	newwindow	__PR((ewin_t *wp));
-LOCAL	epos_t	getnewwindow	__PR((ewin_t *wp));
-LOCAL	BOOL	setcurpos	__PR((ewin_t *wp, epos_t ldot));
-LOCAL	BOOL	onscreen	__PR((ewin_t *wp, cpos_t * cp));
-EXPORT	int	getindent	__PR((ewin_t *wp));
-EXPORT	void	setpos		__PR((ewin_t *wp));
-EXPORT	BOOL	setcursor	__PR((ewin_t *wp));
-LOCAL	void	mappos		__PR((ewin_t *wp, cpos_t * cp));
-EXPORT	epos_t	countpos	__PR((ewin_t *wp, epos_t old, epos_t new,
-					cpos_t * cp));
-LOCAL	epos_t	getcol		__PR((ewin_t *wp, epos_t begin, int maxcol,
-					cpos_t * cp));
-EXPORT	epos_t	findcol		__PR((ewin_t *wp, int col, epos_t begin));
-LOCAL	epos_t	findmatch	__PR((ewin_t *wp, epos_t begin, cpos_t * a,
-					cpos_t * b));
-EXPORT	void	dispup		__PR((ewin_t *wp, epos_t old, epos_t new));
-LOCAL	void	dispdel		__PR((ewin_t *wp, epos_t old, epos_t new));
-LOCAL	void	dispins		__PR((ewin_t *wp, epos_t old, epos_t new));
-EXPORT	int	realvp		__PR((ewin_t *wp, cpos_t * cp));
-EXPORT	int	realhp		__PR((ewin_t *wp, cpos_t * cp));
-LOCAL	void	typescn		__PR((ewin_t *wp, epos_t begin, int col,
-					epos_t end));
-LOCAL	epos_t	typescx		__PR((ewin_t *wp, epos_t begin, int col,
-					epos_t end));
-LOCAL	void	typerest	__PR((ewin_t *wp, epos_t begin, cpos_t * cp));
-EXPORT	void	typescreen	__PR((ewin_t *wp, epos_t begin, int col,
-					epos_t end));
-LOCAL	BOOL	outch		__PR((ewin_t *wp, int c));
-LOCAL	BOOL	outnl		__PR((ewin_t *wp, BOOL  nlflg));
-LOCAL	BOOL	outtab		__PR((ewin_t *wp));
-LOCAL	BOOL	siaddchar	__PR((ewin_t *wp, int c));
-LOCAL	void	insert_pad	__PR((ewin_t *wp, int size));
+EXPORT	void	update(ewin_t *wp);
+EXPORT	void	setwindow(ewin_t *wp);
+EXPORT	void	newwindow(ewin_t *wp);
+LOCAL	epos_t	getnewwindow(ewin_t *wp);
+LOCAL	BOOL	setcurpos(ewin_t *wp, epos_t ldot);
+LOCAL	BOOL	onscreen(ewin_t *wp, cpos_t * cp);
+EXPORT	int	getindent(ewin_t *wp);
+EXPORT	void	setpos(ewin_t *wp);
+EXPORT	BOOL	setcursor(ewin_t *wp);
+LOCAL	void	mappos(ewin_t *wp, cpos_t * cp);
+EXPORT	epos_t	countpos(ewin_t *wp, epos_t old, epos_t new,
+					cpos_t * cp);
+LOCAL	epos_t	getcol(ewin_t *wp, epos_t begin, int maxcol,
+					cpos_t * cp);
+EXPORT	epos_t	findcol(ewin_t *wp, int col, epos_t begin);
+LOCAL	epos_t	findmatch(ewin_t *wp, epos_t begin, cpos_t * a,
+					cpos_t * b);
+EXPORT	void	dispup(ewin_t *wp, epos_t old, epos_t new);
+LOCAL	void	dispdel(ewin_t *wp, epos_t old, epos_t new);
+LOCAL	void	dispins(ewin_t *wp, epos_t old, epos_t new);
+EXPORT	int	realvp(ewin_t *wp, cpos_t * cp);
+EXPORT	int	realhp(ewin_t *wp, cpos_t * cp);
+LOCAL	void	typescn(ewin_t *wp, epos_t begin, int col,
+					epos_t end);
+LOCAL	epos_t	typescx(ewin_t *wp, epos_t begin, int col,
+					epos_t end);
+LOCAL	void	typerest(ewin_t *wp, epos_t begin, cpos_t * cp);
+EXPORT	void	typescreen(ewin_t *wp, epos_t begin, int col,
+					epos_t end);
+LOCAL	BOOL	outch(ewin_t *wp, int c);
+LOCAL	BOOL	outnl(ewin_t *wp, BOOL  nlflg);
+LOCAL	BOOL	outtab(ewin_t *wp);
+LOCAL	BOOL	siaddchar(ewin_t *wp, int c);
+LOCAL	void	insert_pad(ewin_t *wp, int size);
 
 
 /*---------------------------------------------------------------------------
@@ -252,8 +252,7 @@ LOCAL	void	insert_pad	__PR((ewin_t *wp, int size));
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-update(wp)
-	ewin_t	*wp;
+update(ewin_t *wp)
 {
 	if (wp->dot >= wp->window && setcurpos(wp, lastdot))
 		setcursor(wp);
@@ -270,8 +269,7 @@ update(wp)
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-setwindow(wp)
-	ewin_t	*wp;
+setwindow(ewin_t *wp)
 {
 	epos_t	save = wp->window;
 
@@ -296,8 +294,7 @@ setwindow(wp)
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-newwindow(wp)
-	ewin_t	*wp;
+newwindow(ewin_t *wp)
 {
 	DBG(("newwindow"));
 
@@ -314,7 +311,7 @@ newwindow(wp)
 #ifdef OLD
 
 LOCAL epos_t
-getnewwindow()
+getnewwindow(void)
 {
 	return (revline(dot, optline));
 }
@@ -329,8 +326,7 @@ getnewwindow()
 +---------------------------------------------------------------------------*/
 
 LOCAL epos_t
-getnewwindow(wp)
-	ewin_t	*wp;
+getnewwindow(ewin_t *wp)
 {
 		cpos_t	c;
 	register epos_t	newwin;
@@ -374,9 +370,7 @@ getnewwindow(wp)
 +---------------------------------------------------------------------------*/
 
 LOCAL BOOL
-setcurpos(wp, ldot)
-	ewin_t	*wp;
-	epos_t	ldot;
+setcurpos(ewin_t *wp, epos_t ldot)
 {
 	DBG(("setcurpos dot: %lld ldot: %lld", (Llong)wp->dot, (Llong)ldot));
 
@@ -397,9 +391,7 @@ setcurpos(wp, ldot)
 +---------------------------------------------------------------------------*/
 
 LOCAL BOOL
-onscreen(wp, cp)
-	ewin_t	*wp;
-	cpos_t	*cp;
+onscreen(ewin_t *wp, cpos_t *cp)
 {
 	register int	v = realvp(wp, cp);
 
@@ -416,8 +408,7 @@ onscreen(wp, cp)
 +---------------------------------------------------------------------------*/
 
 EXPORT int
-getindent(wp)
-	ewin_t	*wp;
+getindent(ewin_t *wp)
 {
 	cpos_t	c;
 	BOOL		save;
@@ -448,8 +439,7 @@ getindent(wp)
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-setpos(wp)
-	ewin_t	*wp;
+setpos(ewin_t *wp)
 {
 	cursor.vp = 1;
 	cursor.hp = 0;
@@ -464,8 +454,7 @@ setpos(wp)
 +---------------------------------------------------------------------------*/
 
 EXPORT BOOL
-setcursor(wp)
-	ewin_t	*wp;
+setcursor(ewin_t *wp)
 {
 	int	v;
 
@@ -492,9 +481,7 @@ setcursor(wp)
 +---------------------------------------------------------------------------*/
 
 LOCAL void
-mappos(wp, cp)
-		ewin_t	*wp;
-	register cpos_t	*cp;
+mappos(ewin_t *wp, register cpos_t *cp)
 {
 	cp->vp = realvp(wp, cp) + 1;
 	cp->hp = 0;
@@ -509,11 +496,7 @@ mappos(wp, cp)
 +---------------------------------------------------------------------------*/
 
 EXPORT epos_t
-countpos(wp, old, new, cp)
-		ewin_t	*wp;
-		epos_t	old;
-		epos_t	new;
-	register cpos_t	*cp;
+countpos(ewin_t *wp, epos_t old, epos_t new, register cpos_t *cp)
 {
 	register headr_t *rpasslink;	/* state for getnext - these should */
 	register int	rpassoffset;	/* set by any caller and left alone */
@@ -562,11 +545,7 @@ countpos(wp, old, new, cp)
 +---------------------------------------------------------------------------*/
 
 LOCAL epos_t
-getcol(wp, begin, maxcol, cp)
-		ewin_t	*wp;
-		epos_t	begin;
-	register int	maxcol;
-	register cpos_t	*cp;
+getcol(ewin_t *wp, epos_t begin, register int maxcol, register cpos_t *cp)
 {
 	register headr_t *rpasslink;	/* state for getnext - these should */
 	register int	rpassoffset;	/* set by any caller and left alone */
@@ -614,10 +593,7 @@ getcol(wp, begin, maxcol, cp)
 +---------------------------------------------------------------------------*/
 
 EXPORT epos_t
-findcol(wp, col, begin)
-		ewin_t	*wp;
-	register int	col;
-	register epos_t	begin;
+findcol(ewin_t *wp, register int col, register epos_t begin)
 {
 	cpos_t a;
 
@@ -647,11 +623,7 @@ LOCAL	BOOL	linewrap;	/* The changes caused a diffrent vpos    */
 +---------------------------------------------------------------------------*/
 
 LOCAL epos_t
-findmatch(wp, begin, a, b)
-		ewin_t	*wp;
-		epos_t	begin;
-	register cpos_t	*a;
-	register cpos_t	*b;
+findmatch(ewin_t *wp, epos_t begin, register cpos_t *a, register cpos_t *b)
 {
 	register headr_t *rpasslink;	/* state for getnext - these should */
 	register int	rpassoffset;	/* set by any caller and left alone */
@@ -702,7 +674,8 @@ findmatch(wp, begin, a, b)
 +---------------------------------------------------------------------------*/
 
 #ifndef	nomatch
-nomatch(hp1, hp2)
+LOCAL int
+nomatch(int hp1, int hp2)
 {
 	if (linewrap)
 		return (hp1 || hp2);
@@ -721,10 +694,7 @@ LOCAL	int	gotshorter;	/* There were visible deletions on screen */
 |
 +---------------------------------------------------------------------------*/
 EXPORT void
-dispup(wp, old, new)
-	ewin_t	*wp;
-	epos_t	old;
-	epos_t	new;
+dispup(ewin_t *wp, epos_t old, epos_t new)
 {
 	FDBG(("  dispup (%lld, %lld) P: %d.%d %s", (Llong)old, (Llong)new,
 					cpos.vp, cpos.hp,
@@ -747,10 +717,7 @@ dispup(wp, old, new)
 +---------------------------------------------------------------------------*/
 
 LOCAL void
-dispdel(wp, old, new)
-	ewin_t	*wp;
-	epos_t	old;
-	epos_t	new;
+dispdel(ewin_t *wp, epos_t old, epos_t new)
 {
 	epos_t	save = old;
 	epos_t	skip;
@@ -907,10 +874,7 @@ out:
 +---------------------------------------------------------------------------*/
 
 LOCAL void
-dispins(wp, old, new)
-	ewin_t	*wp;
-	epos_t	old;
-	epos_t	new;
+dispins(ewin_t *wp, epos_t old, epos_t new)
 {
 	epos_t	save = old;
 	int	size;
@@ -1020,9 +984,7 @@ dispins(wp, old, new)
 +---------------------------------------------------------------------------*/
 
 EXPORT int
-realvp(wp, cp)
-		ewin_t	*wp;
-	register cpos_t	*cp;
+realvp(ewin_t *wp, register cpos_t *cp)
 {
 #ifdef	MARKWRAP
 	return (cp->hp >= (wp->llen+wp->markwrap) ?
@@ -1044,9 +1006,7 @@ realvp(wp, cp)
 +---------------------------------------------------------------------------*/
 
 EXPORT int
-realhp(wp, cp)
-	ewin_t	*wp;
-	cpos_t	*cp;
+realhp(ewin_t *wp, cpos_t *cp)
 {
 	register int	h = cp->hp;
 
@@ -1069,11 +1029,7 @@ realhp(wp, cp)
 +---------------------------------------------------------------------------*/
 
 LOCAL void
-typescn(wp, begin, col, end)
-	ewin_t	*wp;
-	epos_t	begin;
-	int	col;
-	epos_t	end;
+typescn(ewin_t *wp, epos_t begin, int col, epos_t end)
 {
 	epos_t	lpos;
 
@@ -1096,11 +1052,7 @@ LOCAL	int	lcol;			/* Remembered last typed column. */
 +---------------------------------------------------------------------------*/
 
 LOCAL epos_t
-typescx(wp, begin, col, end)
-		ewin_t	*wp;
-	register epos_t	begin;
-		int	col;
-		epos_t	end;
+typescx(ewin_t *wp, register epos_t begin, int col, epos_t end)
 {
 	register headr_t *rpasslink;	/* state for getnext - these should */
 	register int	rpassoffset;	/* set by any caller and left alone */
@@ -1183,10 +1135,7 @@ typescx(wp, begin, col, end)
  * wird nichts ausgegeben.
  */
 LOCAL void
-typerest(wp, begin, cp)
-		ewin_t	*wp;
-	register epos_t	begin;
-	register cpos_t	*cp;
+typerest(ewin_t *wp, register epos_t begin, register cpos_t *cp)
 {
 	register headr_t *rpasslink;	/* state for getnext - these should */
 	register int	rpassoffset;	/* set by any caller and left alone */
@@ -1248,11 +1197,7 @@ out:
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-typescreen(wp, begin, col, end)
-		ewin_t	*wp;
-	register epos_t	begin;
-		int	col;
-		epos_t	end;
+typescreen(ewin_t *wp, register epos_t begin, int col, epos_t end)
 {
 	gotshorter	= TRUE;
 	linewrap	= FALSE;
@@ -1278,9 +1223,7 @@ LOCAL	int	lastmark;
 +---------------------------------------------------------------------------*/
 
 LOCAL BOOL
-outch(wp, c)
-	ewin_t	*wp;
-	Uchar	c;
+outch(ewin_t *wp, int c)
 {
 /*cdbg("llen: %d xxx: %d\n", wp->llen, (wp->llen+markwrap-1));*/
 #ifdef	MARKWRAP
@@ -1358,9 +1301,7 @@ out:
 +---------------------------------------------------------------------------*/
 
 LOCAL BOOL
-outnl(wp, nlflg)
-	ewin_t	*wp;
-	BOOL	nlflg;
+outnl(ewin_t *wp, BOOL nlflg)
 {
 	if (!b_auto_right_margin || cpos.vp < wp->psize || cpos.hp < wp->llen)
 		addchar((Uchar) (wp->visible ? '$' : ' '));
@@ -1391,8 +1332,7 @@ outnl(wp, nlflg)
 +---------------------------------------------------------------------------*/
 
 LOCAL BOOL
-outtab(wp)
-	ewin_t	*wp;
+outtab(ewin_t *wp)
 {
 	register int	rtabstop = wp->tabstop;
 
@@ -1413,9 +1353,7 @@ outtab(wp)
 +---------------------------------------------------------------------------*/
 
 LOCAL BOOL
-siaddchar(wp, c)
-	ewin_t	*wp;
-	Uchar	c;
+siaddchar(ewin_t *wp, int c)
 {
 	char	str[2];
 	int	smark = markon;
@@ -1458,9 +1396,7 @@ siaddchar(wp, c)
 +---------------------------------------------------------------------------*/
 
 LOCAL void
-insert_pad(wp, size)
-	ewin_t	*wp;
-	int	size;
+insert_pad(ewin_t *wp, int size)
 {
 		char	padding[256];
 	register int	idx;

@@ -30,15 +30,15 @@ static	UConst char sccsid[] =
 #include <schily/signal.h>
 #include <schily/errno.h>
 
-EXPORT	BOOL	bakbuf		__PR((ewin_t *wp, BOOL force));
-EXPORT	BOOL	writebuf	__PR((ewin_t *wp, BOOL force));
-EXPORT	void	vbackup		__PR((ewin_t *wp));
-EXPORT	void	vquit		__PR((ewin_t *wp));
-EXPORT	void	eexit		__PR((ewin_t *wp));
-EXPORT	void	vsusp		__PR((ewin_t *wp));
-LOCAL	void	suspendme	__PR((ewin_t *wp));
+EXPORT	BOOL	bakbuf(ewin_t *wp, BOOL force);
+EXPORT	BOOL	writebuf(ewin_t *wp, BOOL force);
+EXPORT	void	vbackup(ewin_t *wp);
+EXPORT	void	vquit(ewin_t *wp);
+EXPORT	void	eexit(ewin_t *wp);
+EXPORT	void	vsusp(ewin_t *wp);
+LOCAL	void	suspendme(ewin_t *wp);
 #ifndef	JOS
-LOCAL	int	suspend		__PR((int p));
+LOCAL	int	suspend(int p);
 #endif
 
 
@@ -47,9 +47,7 @@ LOCAL	int	suspend		__PR((int p));
  * create a backup file if 'nobak' is not set.
  */
 EXPORT BOOL
-bakbuf(wp, force)
-	ewin_t	*wp;
-	BOOL	force;
+bakbuf(ewin_t *wp, BOOL force)
 {
 		Uchar	backup[FNAMESIZE+4];	/* += strlen(".bak");	*/
 	register Uchar	*t;
@@ -104,9 +102,7 @@ bakbuf(wp, force)
  * do not reate a backup file, write into the currently edited file.
  */
 EXPORT BOOL
-writebuf(wp, force)
-	ewin_t	*wp;
-	BOOL	force;
+writebuf(ewin_t *wp, BOOL force)
 {
 	FILE	*outfile;
 	BOOL	ret = TRUE;
@@ -165,8 +161,7 @@ writebuf(wp, force)
  * create a backup file if required.
  */
 EXPORT void
-vbackup(wp)
-	ewin_t	*wp;
+vbackup(ewin_t *wp)
 {
 	int	c;
 
@@ -203,8 +198,7 @@ vbackup(wp)
  * Quit the editor, ask if the current buffer should be saved.
  */
 EXPORT void
-vquit(wp)
-	ewin_t	*wp;
+vquit(ewin_t *wp)
 {
 	int	c;
 
@@ -247,8 +241,7 @@ vquit(wp)
  * delete temporary files.
  */
 EXPORT void
-eexit(wp)
-	ewin_t	*wp;
+eexit(ewin_t *wp)
 {
 	rsttmodes(wp);
 	tmpcleanup(wp, TRUE);
@@ -259,8 +252,7 @@ eexit(wp)
  * Suspend the editor, ask if the current buffer should be saved.
  */
 EXPORT void
-vsuspend(wp)
-	ewin_t	*wp;
+vsuspend(ewin_t *wp)
 {
 #if	defined(SIGSTOP) || defined(JOS)
 	int	c;
@@ -309,8 +301,7 @@ vsuspend(wp)
  */
 #if	defined(SIGSTOP) || defined(JOS)
 LOCAL void
-suspendme(wp)
-	ewin_t	*wp;
+suspendme(ewin_t *wp)
 {
 	rsttmodes(wp);
 	suspend(0);
@@ -324,8 +315,7 @@ suspendme(wp)
  */
 #ifndef	JOS
 LOCAL int
-suspend(p)
-	int	p;
+suspend(int p)
 {
 #ifdef	SIGSTOP
 	return (kill(p, SIGSTOP));

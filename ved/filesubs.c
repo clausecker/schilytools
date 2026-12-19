@@ -28,17 +28,17 @@ static	UConst char sccsid[] =
 #include <schily/errno.h>
 #include "ved.h"
 
-EXPORT	void	lockfile	__PR((ewin_t *wp, char *filename));
-EXPORT	void	writelockmsg	__PR((ewin_t *wp));
-LOCAL	int	check_lock	__PR((void));
-EXPORT	int	lockfd		__PR((int f));
-LOCAL	int	lock_fcntl	__PR((int f));
-EXPORT	int	getfmodes	__PR((Uchar* name));
-EXPORT	long	gftime		__PR((char *file));
-EXPORT	BOOL	readable	__PR((Uchar* name));
-EXPORT	BOOL	writable	__PR((Uchar* name));
-EXPORT	BOOL	wrtcheck	__PR((ewin_t *wp, BOOL  err));
-EXPORT	BOOL	modcheck	__PR((ewin_t *wp));
+EXPORT	void	lockfile(ewin_t *wp, char *filename);
+EXPORT	void	writelockmsg(ewin_t *wp);
+LOCAL	int	check_lock(void);
+EXPORT	int	lockfd(int f);
+LOCAL	int	lock_fcntl(int f);
+EXPORT	int	getfmodes(Uchar* name);
+EXPORT	long	gftime(char *file);
+EXPORT	BOOL	readable(Uchar* name);
+EXPORT	BOOL	writable(Uchar* name);
+EXPORT	BOOL	wrtcheck(ewin_t *wp, BOOL  err);
+EXPORT	BOOL	modcheck(ewin_t *wp);
 
 /*
  * Used when no locking interface is available.
@@ -54,9 +54,7 @@ EXPORT	BOOL	modcheck	__PR((ewin_t *wp));
  * Lock the current default file.
  */
 EXPORT void
-lockfile(wp, filename)
-	ewin_t	*wp;
-	char	*filename;
+lockfile(ewin_t *wp, char *filename)
 {
 	int	f = open(filename, O_RDWR);
 	int	ret;
@@ -95,8 +93,7 @@ lockfile(wp, filename)
  * the system line is cleared.
  */
 EXPORT void
-writelockmsg(wp)
-	ewin_t	*wp;
+writelockmsg(ewin_t *wp)
 {
 	if ((wp->eflags & (FREADONLY|FNOLOCK)) == (FREADONLY|FNOLOCK))
 		writeerr(wp, "FILE ALREADY LOCKED");
@@ -110,7 +107,7 @@ writelockmsg(wp)
  * Check whether the lock was successful.
  */
 LOCAL int
-check_lock()
+check_lock(void)
 {
 	/*
 	 * We need to distinguish a lock not being available for the file
@@ -130,8 +127,7 @@ check_lock()
  * Do the actual file locking.
  */
 EXPORT int
-lockfd(f)
-	int	f;
+lockfd(int f)
 {
 	int	ret	= LOCK_CANNOT;
 	BOOL	didlock	= FALSE;
@@ -215,8 +211,7 @@ lockfd(f)
 }
 
 LOCAL int
-lock_fcntl(f)
-	int	f;
+lock_fcntl(int f)
 {
 #ifdef	HAVE_FCNTL_LOCKF
 	struct flock fl;
@@ -253,8 +248,7 @@ lock_fcntl(f)
  * Get the file permissions
  */
 EXPORT int
-getfmodes(name)
-	Uchar	*name;
+getfmodes(Uchar *name)
 {
 	FILEDESC	fd;
 
@@ -267,9 +261,7 @@ getfmodes(name)
  * Set the file permissions in UNIX flavor
  */
 int
-chmod(name, modes)
-	char	*name;
-	int	modes;
+chmod(char *name, int modes)
 {
 	FILE	*f;
 
@@ -287,8 +279,7 @@ chmod(name, modes)
  * Get the file permissions
  */
 EXPORT int
-getfmodes(name)
-	Uchar	*name;
+getfmodes(Uchar *name)
 {
 	struct stat	fd;
 
@@ -308,8 +299,7 @@ getfmodes(name)
  * Get the time of last modification for a file.
  */
 EXPORT long
-gftime(file)
-	char	*file;
+gftime(char *file)
 {
 	STATBUF	stbuf;
 
@@ -327,8 +317,7 @@ gftime(file)
  * Return if the file is readable
  */
 EXPORT BOOL
-readable(name)
-	Uchar	*name;
+readable(Uchar *name)
 {
 	int	ret;
 
@@ -343,8 +332,7 @@ readable(name)
  * Return if the file is writable
  */
 EXPORT BOOL
-writable(name)
-	Uchar	*name;
+writable(Uchar *name)
 {
 	int	ret;
 
@@ -368,9 +356,7 @@ writable(name)
  * write the appropriate message and return if we would be allowed to write.
  */
 EXPORT BOOL
-wrtcheck(wp, err)
-	ewin_t	*wp;
-	BOOL	err;
+wrtcheck(ewin_t *wp, BOOL err)
 {
 	int	ronly = ReadOnly;
 
@@ -392,8 +378,7 @@ wrtcheck(wp, err)
  * Check if the file has been modified more recent than our copy.
  */
 EXPORT BOOL
-modcheck(wp)
-	ewin_t	*wp;
+modcheck(ewin_t *wp)
 {
 	long	ftime;
 

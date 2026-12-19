@@ -54,19 +54,19 @@ LOCAL	Uchar	*tmpdir;		/* Standard tmp file dir prefix	    */
 LOCAL	Uchar	*ftmpdir = UC "/tmp";	/* Fast tmp directory if available  */
 LOCAL	Uchar	*tmppre = UC "ved";	/* Filename prefix for all tmp files */
 
-LOCAL	void	findtmpdir	__PR((void));
-EXPORT	FILE	*tmpfopen	__PR((ewin_t *wp, Uchar *name, char *mode));
-EXPORT	void	tmpsetup	__PR((void));
-EXPORT	void	takepath	__PR((Uchar *pathname, int pathsize, Uchar *name));
-EXPORT	void	tmpopen		__PR((ewin_t *wp));
-LOCAL	void	tmpdelete	__PR((void));
-EXPORT	void	tmpcleanup	__PR((ewin_t *wp, BOOL force));
+LOCAL	void	findtmpdir(void);
+EXPORT	FILE	*tmpfopen(ewin_t *wp, Uchar *name, char *mode);
+EXPORT	void	tmpsetup(void);
+EXPORT	void	takepath(Uchar *pathname, int pathsize, Uchar *name);
+EXPORT	void	tmpopen(ewin_t *wp);
+LOCAL	void	tmpdelete(void);
+EXPORT	void	tmpcleanup(ewin_t *wp, BOOL force);
 
 /*
  * Find tmp directory prefix for this edit session.
  */
 LOCAL void
-findtmpdir()
+findtmpdir(void)
 {
 	char	**tp;
 	char	*ft;
@@ -103,10 +103,7 @@ findtmpdir()
  * Open a tmp file and make set private access permissions.
  */
 EXPORT FILE *
-tmpfopen(wp, name, mode)
-	ewin_t	*wp;
-	Uchar	*name;
-	char	*mode;
+tmpfopen(ewin_t *wp, Uchar *name, char *mode)
 {
 	FILE	*f;
 
@@ -121,7 +118,7 @@ tmpfopen(wp, name, mode)
  * at start time of an editing session.
  */
 EXPORT void
-tmpsetup()
+tmpsetup(void)
 {
 	if (tmpdir == NULL)
 		findtmpdir();
@@ -140,10 +137,7 @@ tmpsetup()
  * Set up the pathname of a take buffer.
  */
 EXPORT void
-takepath(pathname, pathsize, name)
-	Uchar	*pathname;
-	int	pathsize;
-	Uchar	*name;
+takepath(Uchar *pathname, int pathsize, Uchar *name)
 {
 	snprintf(C pathname, pathsize, "%s/%sT%s.%d", tmpdir, tmppre, name, pid);
 }
@@ -152,8 +146,7 @@ takepath(pathname, pathsize, name)
  * Open several tmp files at startup.
  */
 EXPORT void
-tmpopen(wp)
-	ewin_t	*wp;
+tmpopen(ewin_t *wp)
 {
 	delfile = tmpfopen(wp, delname, "cwrtb");
 	rubfile = tmpfopen(wp, rubname, "cwrtb");
@@ -164,7 +157,7 @@ tmpopen(wp)
  * Close and remove several tmp files.
  */
 LOCAL void
-tmpdelete()
+tmpdelete(void)
 {
 	if (execname[0] != '\0')
 		unlink(C execname);
@@ -194,9 +187,7 @@ tmpdelete()
  * Close and remove all tmporary files of VED.
  */
 EXPORT void
-tmpcleanup(wp, force)
-	ewin_t	*wp;
-	BOOL	force;
+tmpcleanup(ewin_t *wp, BOOL force)
 {
 	if (force || wp->modflg == 0) {
 		termbuffers(wp);

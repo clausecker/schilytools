@@ -93,28 +93,28 @@ LOCAL	Uchar	*markbuf;	/* write ptr for printing alt video	    */
 
 EXPORT	iobuf_t	_bb;
 
-EXPORT	echar_t	gchar		__PR((ewin_t *wp));
-EXPORT	echar_t	nigchar		__PR((ewin_t *wp));
-LOCAL	int	inchar		__PR((ewin_t *wp));
-EXPORT	int	getnextc	__PR((ewin_t *wp));
-EXPORT	int	nigetnextc	__PR((ewin_t *wp));
-EXPORT	void	flushprot	__PR((ewin_t *wp));
-EXPORT	void	deleteprot	__PR((void));
-EXPORT	void	newprot		__PR((ewin_t *wp));
-EXPORT	void	openrecoverfile	__PR((ewin_t *wp, char *name));
-EXPORT	Uchar*	getrecoverfile	__PR((epos_t *posp, int *colp));
-EXPORT	int	putoutchar	__PR((int c));
-LOCAL	void	pchar		__PR((int c));
-EXPORT	void	addchar		__PR((int c));
-EXPORT	void	onmark		__PR((void));
-EXPORT	void	offmark		__PR((void));
-EXPORT	void	addstr		__PR((Uchar *s));
-EXPORT	void	output		__PR((Uchar *s));
-EXPORT	void	printfield	__PR((Uchar *str, int len));
-EXPORT	void	printstring	__PR((Uchar *str, int nchars));
-EXPORT	void	ringbell	__PR((void));
-EXPORT	int	_bflush		__PR((int c));
-EXPORT	int	_bufflush	__PR((void));
+EXPORT	echar_t	gchar(ewin_t *wp);
+EXPORT	echar_t	nigchar(ewin_t *wp);
+LOCAL	int	inchar(ewin_t *wp);
+EXPORT	int	getnextc(ewin_t *wp);
+EXPORT	int	nigetnextc(ewin_t *wp);
+EXPORT	void	flushprot(ewin_t *wp);
+EXPORT	void	deleteprot(void);
+EXPORT	void	newprot(ewin_t *wp);
+EXPORT	void	openrecoverfile(ewin_t *wp, char *name);
+EXPORT	Uchar*	getrecoverfile(epos_t *posp, int *colp);
+EXPORT	int	putoutchar(int c);
+LOCAL	void	pchar(int c);
+EXPORT	void	addchar(int c);
+EXPORT	void	onmark(void);
+EXPORT	void	offmark(void);
+EXPORT	void	addstr(Uchar *s);
+EXPORT	void	output(Uchar *s);
+EXPORT	void	printfield(Uchar *str, int len);
+EXPORT	void	printstring(Uchar *str, int nchars);
+EXPORT	void	ringbell(void);
+EXPORT	int	_bflush(int c);
+EXPORT	int	_bufflush(void);
 
 /*---------------------------------------------------------------------------
 |
@@ -133,8 +133,7 @@ EXPORT	int	_bufflush	__PR((void));
  * Never returns EOF since EOF ic checked here.
  */
 EXPORT echar_t
-gchar(wp)
-	ewin_t	*wp;
+gchar(ewin_t *wp)
 {
 	int	c;
 #if	MB_LEN_MAX > 1
@@ -222,8 +221,7 @@ extern	int	intrchar;
  * Never returns EOF since EOF ic checked in gchar().
  */
 EXPORT echar_t
-nigchar(wp)
-	ewin_t	*wp;
+nigchar(ewin_t *wp)
 {
 static	sigjmps_t	gcjmp;
 	sigjmps_t	*savjp = sjp;
@@ -250,9 +248,7 @@ static	sigjmps_t	gcjmp;
  * terminal inpout (see explanation im map.c).
  */
 LOCAL int
-inchar(wp)
-	ewin_t	*wp;
-/*int nextc()*/
+inchar(ewin_t *wp)
 {
 	register int	c;
 
@@ -287,9 +283,7 @@ LOCAL	long	pmodflg;
  * recover buffer anymore.
  */
 EXPORT int
-getnextc(wp)
-	ewin_t	*wp;
-/*int inchar()*/
+getnextc(ewin_t *wp)
 {
 	int	c;
 
@@ -350,8 +344,7 @@ getnextc(wp)
  * to a usable input character.
  */
 EXPORT int
-nigetnextc(wp)
-	ewin_t	*wp;
+nigetnextc(ewin_t *wp)
 {
 static	sigjmps_t	nxjmp;
 	sigjmps_t	*savjp = sjp;
@@ -372,8 +365,7 @@ static	sigjmps_t	nxjmp;
  * Flush the recover protocol file
  */
 EXPORT void
-flushprot(wp)
-	ewin_t	*wp;
+flushprot(ewin_t *wp)
 {
 	filewrite(protfile, C protbuf, protp - protbuf);
 	fflush(protfile);
@@ -385,7 +377,7 @@ flushprot(wp)
  * Close and delete the current recover protocol file
  */
 EXPORT void
-deleteprot()
+deleteprot(void)
 {
 	if (protfile)
 		fclose(protfile);
@@ -398,8 +390,7 @@ deleteprot()
  * Open/create a new recover protocol file.
  */
 EXPORT void
-newprot(wp)
-	ewin_t	*wp;
+newprot(ewin_t *wp)
 {
 		_RBUF	nbuf;
 	register Uchar	*rbuf;
@@ -432,9 +423,7 @@ newprot(wp)
  * Open the recover protocol file for read access.
  */
 EXPORT void
-openrecoverfile(wp, name)
-	ewin_t	*wp;
-	char	*name;
+openrecoverfile(ewin_t *wp, char *name)
 {
 	rec_name = UC name;
 	rec_file = opencomerr(wp, rec_name, "rb");
@@ -445,9 +434,7 @@ openrecoverfile(wp, name)
  * cursor column at start of the crashed edit session.
  */
 EXPORT Uchar *
-getrecoverfile(posp, colp)
-	epos_t	*posp;
-	int	*colp;
+getrecoverfile(epos_t *posp, int *colp)
 {
 	_RBUF	rbuf;
 	char	*p;
@@ -490,8 +477,7 @@ getrecoverfile(posp, colp)
  * Does not maintain 'cpos' values.
  */
 EXPORT int
-putoutchar(c)
-	Uchar	c;
+putoutchar(int c)
 {
 	return (putchar(c));
 }
@@ -510,8 +496,7 @@ putoutchar(c)
  * macro. It uses our private increased buffering instead.
  */
 LOCAL void
-pchar(c)
-	Uchar	c;
+pchar(int c)
 {
 #ifdef	_pchar
 	_pchar(c);
@@ -531,8 +516,7 @@ pchar(c)
  * External interface to pchar() that handles alternate video properly
  */
 EXPORT void
-addchar(c)
-	Uchar	c;
+addchar(int c)
 {
 	if (markon) {
 		if (c == '\n') {
@@ -559,7 +543,7 @@ addchar(c)
  * Call this to start writing in aternate video
  */
 EXPORT void
-onmark()
+onmark(void)
 {
 	if (! f_alternate_video)
 		return;
@@ -571,7 +555,7 @@ onmark()
  * Call this to stop writing in aternate video and flush the altvideo buffer
  */
 EXPORT void
-offmark()
+offmark(void)
 {
 	if (! markon)
 		return;
@@ -585,8 +569,7 @@ offmark()
  */
 #ifdef	__used__
 EXPORT void
-addstr(s)
-	register Uchar	*s;
+addstr(register Uchar *s)
 {
 	while (*s) {
 		addchar(*s++);
@@ -598,8 +581,7 @@ addstr(s)
  * String interface for pchar()
  */
 EXPORT void
-output(s)
-	register Uchar	*s;
+output(register Uchar *s)
 {
 	while (*s) {
 		pchar(*s++);
@@ -614,9 +596,7 @@ output(s)
  * padding with space characters.
  */
 EXPORT void
-printfield(str, len)
-	register Uchar	*str;
-	register int	len;
+printfield(register Uchar *str, register int len)
 {
 	extern   Uchar	*ctab[];
 	register Uchar	*s;
@@ -639,9 +619,7 @@ printfield(str, len)
  * Use pchar() to output the character to maintain 'cpos' values.
  */
 EXPORT void
-printstring(str, len)
-	register Uchar	*str;
-	register int	len;
+printstring(register Uchar *str, register int len)
 {
 	extern   Uchar	*ctab[];
 	register Uchar	*s;
@@ -658,7 +636,7 @@ printstring(str, len)
  * Ring the bell on screen
  */
 EXPORT void
-ringbell()
+ringbell(void)
 {
 	if (streql(getenv("BEEP"), "off"))
 		return;
@@ -670,8 +648,7 @@ ringbell()
  * Flush our private outpout buffer, take next character as arg
  */
 EXPORT int
-_bflush(c)
-	Uchar	c;
+_bflush(int c)
 {
 	if (_bb._ptr)
 		filewrite(stdout, C _bb._buf, BFSIZE - ++_bb._count);
@@ -685,7 +662,7 @@ _bflush(c)
  * Flush our private outpout buffer (no arg version)
  */
 EXPORT int
-_bufflush()
+_bufflush(void)
 {
 	if (_bb._ptr)
 		filewrite(stdout, C _bb._buf, BFSIZE - _bb._count);

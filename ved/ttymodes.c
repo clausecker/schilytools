@@ -62,17 +62,16 @@ extern	char	NONL;		/* Terminal don't needs linefeed on CR	*/
 extern	char	UPPERCASE;	/* Terminal is upper case only		*/
 extern	short	ospeed;
 
-EXPORT	void	get_modes	__PR((ewin_t *wp));
-EXPORT	void	set_modes	__PR((void));
-LOCAL	void	set_ttymodes	__PR((void));
-EXPORT	void	set_oldmodes	__PR((void));
+EXPORT	void	get_modes(ewin_t *wp);
+EXPORT	void	set_modes(void);
+LOCAL	void	set_ttymodes(void);
+EXPORT	void	set_oldmodes(void);
 
 /*
  * Get old (pre editing) tty modes from driver
  */
 EXPORT void
-get_modes(wp)
-	ewin_t	*wp;
+get_modes(ewin_t *wp)
 {
 #ifndef	tos
 #ifdef	JOS
@@ -137,7 +136,7 @@ get_modes(wp)
  * Set-up editing tty modes and then set the tty driver to editing mode
  */
 EXPORT void
-set_modes()
+set_modes(void)
 {
 #ifndef	tos
 #ifdef	JOS
@@ -231,7 +230,7 @@ set_modes()
  * Set tty modes to editing tty modes
  */
 LOCAL void
-set_ttymodes()
+set_ttymodes(void)
 {
 #ifndef	tos
 #ifdef	JOS
@@ -259,7 +258,7 @@ set_ttymodes()
  * Re-set tty modes to saved old modes
  */
 EXPORT void
-set_oldmodes()
+set_oldmodes(void)
 {
 	if (!got_modes)
 		return;

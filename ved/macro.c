@@ -82,21 +82,21 @@ struct m_node {
 
 LOCAL	mac_t	*first_macro;
 
-EXPORT	char *	myhome		__PR((void));
-EXPORT	void	macro_init	__PR((ewin_t *wp));
-EXPORT	void	vxmac		__PR((ewin_t *wp));
-EXPORT	void	vmac		__PR((ewin_t *wp));
-EXPORT	int	gmacro		__PR((void));
-EXPORT	void	vemac		__PR((ewin_t *wp));
-EXPORT	void	macro_reinit	__PR((ewin_t *wp));
-LOCAL	void	add_node	__PR((char *mn, char *ms));
-LOCAL	char *	get_macro	__PR((ewin_t *wp, int c));
+EXPORT	char *	myhome(void);
+EXPORT	void	macro_init(ewin_t *wp);
+EXPORT	void	vxmac(ewin_t *wp);
+EXPORT	void	vmac(ewin_t *wp);
+EXPORT	int	gmacro(void);
+EXPORT	void	vemac(ewin_t *wp);
+EXPORT	void	macro_reinit(ewin_t *wp);
+LOCAL	void	add_node(char *mn, char *ms);
+LOCAL	char *	get_macro(ewin_t *wp, int c);
 
 /*
  * Try to get the user's home directory.
  */
 EXPORT char *
-myhome()
+myhome(void)
 {
 #ifndef	JOS
 	struct	passwd	*pw;
@@ -127,8 +127,7 @@ myhome()
  * Initialize the macro package and load the macro file.
  */
 EXPORT void
-macro_init(wp)
-	ewin_t	*wp;
+macro_init(ewin_t *wp)
 {
 	register FILE	*f;
 	register int	state;	/* 0 == name, 1 == string, 2 == comment */
@@ -214,8 +213,7 @@ macro_init(wp)
  * Look for macro and push it on the macro execution stack if found.
  */
 EXPORT void
-vxmac(wp)
-	ewin_t	*wp;
+vxmac(ewin_t *wp)
 {
 	char	*mac;
 
@@ -243,8 +241,7 @@ vxmac(wp)
  * Execute the temporary macro (set by ESC : macro ... )
  */
 EXPORT void
-vmac(wp)
-	ewin_t	*wp;
+vmac(ewin_t *wp)
 {
 	extern char	mstr[];
 
@@ -265,7 +262,7 @@ vmac(wp)
  * Handle recursion properly.
  */
 EXPORT int
-gmacro()
+gmacro(void)
 {
 	char	c;
 
@@ -291,8 +288,7 @@ gmacro()
  */
 /* ARGSUSED */
 EXPORT void
-vemac(wp)
-	ewin_t	*wp;
+vemac(ewin_t *wp)
 {
 	static	char	command[129];
 
@@ -312,8 +308,7 @@ vemac(wp)
  * Called from execcmds.c
  */
 EXPORT void
-macro_reinit(wp)
-	ewin_t	*wp;
+macro_reinit(ewin_t *wp)
 {
 	if (mac_init == 1) {
 		macro_init(wp);
@@ -325,9 +320,7 @@ macro_reinit(wp)
  * Add a new macro to the list of known macros.
  */
 LOCAL void
-add_node(mn, ms)
-	char	*mn;
-	char	*ms;
+add_node(char *mn, char *ms)
 {
 	register mac_t	*np;
 	register mac_t	*tn;
@@ -413,9 +406,7 @@ add_node(mn, ms)
  * Return the mapped string on success, else return NULL.
  */
 LOCAL char *
-get_macro(wp, c)
-	ewin_t	*wp;
-	Uchar	c;
+get_macro(ewin_t *wp, int c)
 {
 		char	m_name[M_NAMELEN + 1];
 	register mac_t	*tn;

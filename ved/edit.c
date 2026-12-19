@@ -28,8 +28,8 @@ static	UConst char sccsid[] =
 #include <schily/setjmp.h>
 #include <schily/jmpdefs.h>
 
-extern	void	(*nctab[NCTAB])	__PR((ewin_t *));
-extern	void	(*chartab[NCTAB][256])	__PR((ewin_t *));
+extern	void	(*nctab[NCTAB])(ewin_t *);
+extern	void	(*chartab[NCTAB][256])(ewin_t *);
 extern	int	ctabidx;	/* The table idx where we take commands from */
 
 LOCAL	sigjmp_buf	jmp;
@@ -37,13 +37,12 @@ extern	sigjmps_t	*sjp;
 
 extern	long	charstyped;
 
-LOCAL	void	intr		__PR((int sig));
-EXPORT	void	edit		__PR((ewin_t *wp));
+LOCAL	void	intr(int sig);
+EXPORT	void	edit(ewin_t *wp);
 
 /* ARGSUSED */
 LOCAL void
-intr(sig)
-	int	sig;
+intr(int sig)
 {
 	signal(SIGINT, intr);
 	if (sjp)
@@ -53,10 +52,9 @@ intr(sig)
 }
 
 EXPORT void
-edit(wp)
-	ewin_t	*wp;
+edit(ewin_t *wp)
 {
-	register void	(*f)			__PR((ewin_t *));
+	register void	(*f)(ewin_t *);
 	register echar_t c;
 	register Uchar	cc;		/* Used to index the binding arrays */
 	register epos_t sdot;

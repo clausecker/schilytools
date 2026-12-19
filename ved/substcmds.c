@@ -31,10 +31,10 @@ static	UConst char sccsid[] =
 
 LOCAL	BOOL	subverbose;
 
-EXPORT	void	subst		__PR((ewin_t *wp, Uchar* cmd, int cmdlen));
-LOCAL	void	substitute	__PR((ewin_t *wp, Uchar* from, long fromlen, Uchar* to, long tolen));
-LOCAL	BOOL	simpleto	__PR((Uchar* s, long len));
-LOCAL	void	catsub		__PR((ewin_t *wp, Uchar* old, long oldlen, Uchar* to, long tolen));
+EXPORT	void	subst(ewin_t *wp, Uchar* cmd, int cmdlen);
+LOCAL	void	substitute(ewin_t *wp, Uchar* from, long fromlen, Uchar* to, long tolen);
+LOCAL	BOOL	simpleto(Uchar* s, long len);
+LOCAL	void	catsub(ewin_t *wp, Uchar* old, long oldlen, Uchar* to, long tolen);
 
 /*
  * This is the external callable subsitution command routine.
@@ -42,10 +42,7 @@ LOCAL	void	catsub		__PR((ewin_t *wp, Uchar* old, long oldlen, Uchar* to, long to
  * Syntax is: ESC: sub /old/new/v
  */
 EXPORT void
-subst(wp, cmd, cmdlen)
-	ewin_t	*wp;
-	Uchar	*cmd;
-	int	cmdlen;
+subst(ewin_t *wp, Uchar *cmd, int cmdlen)
 {
 	register Uchar	*from;
 	register Uchar	*to;
@@ -103,12 +100,7 @@ subst(wp, cmd, cmdlen)
  * It gets called with pre-parsed strings.
  */
 LOCAL void
-substitute(wp, from, fromlen, to, tolen)
-	ewin_t	*wp;
-	Uchar	*from;
-	long	fromlen;
-	Uchar	*to;
-	long	tolen;
+substitute(ewin_t *wp, Uchar *from, long fromlen, Uchar *to, long tolen)
 {
 /*	epos_t	savedot = dot;*/
 	epos_t	newdot;
@@ -173,9 +165,7 @@ substitute(wp, from, fromlen, to, tolen)
  * that does not require to be expanded via 'catsub()'.
  */
 LOCAL BOOL
-simpleto(s, len)
-	register Uchar	*s;
-	register long	len;
+simpleto(register Uchar *s, register long len)
 {
 	register Uchar	c;
 
@@ -194,12 +184,8 @@ simpleto(s, len)
  * The '&' character in the to string is substituted with the old from string.
  */
 LOCAL void
-catsub(wp, old, oldlen, to, tolen)
-		ewin_t	*wp;
-	register Uchar	*old;
-	register long	oldlen;
-	register Uchar	*to;
-	register long	tolen;
+catsub(ewin_t *wp, register Uchar *old, register long oldlen,
+		register Uchar *to, register long tolen)
 {
 	if (tolen <= 0)
 		return;

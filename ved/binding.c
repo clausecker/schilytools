@@ -26,24 +26,24 @@ static	UConst char sccsid[] =
 #define	CTRL(c)	((c) & 037)
 
 struct funcs {
-	void	(*func)	__PR((ewin_t *));	/* The function pointer	*/
+	void	(*func)(ewin_t *);	/* The function pointer	*/
 	char	*name;				/* The function name	*/
 	Uchar	deftab;				/* The default table	*/
 	Uchar	defmap;				/* The default mapping	*/
 };
 
-EXPORT	void	(*nctab[NCTAB])	__PR((ewin_t *));
-EXPORT	void	(*chartab[NCTAB][256])	__PR((ewin_t *));
+EXPORT	void	(*nctab[NCTAB])(ewin_t *);
+EXPORT	void	(*chartab[NCTAB][256])(ewin_t *);
 EXPORT	int	ctabidx;	/* The table idx where we take commands from */
 
-LOCAL	void	setesctab	__PR((ewin_t *wp));
-LOCAL	void	setalttab	__PR((ewin_t *wp));
-LOCAL	void	saltesctab	__PR((ewin_t *wp));
-LOCAL	void	setx		__PR((ewin_t *wp));
-LOCAL	void	init_table	__PR((void (*tab[256])(ewin_t *), void (*func)(ewin_t *)));
-LOCAL	void	init_chars	__PR((void (*tab[256])(ewin_t *), void (*func)(ewin_t *)));
-EXPORT	void	init_binding	__PR((void));
-EXPORT	void	bindcmd		__PR((ewin_t *wp, Uchar* cmd, int cmdlen));
+LOCAL	void	setesctab(ewin_t *wp);
+LOCAL	void	setalttab(ewin_t *wp);
+LOCAL	void	saltesctab(ewin_t *wp);
+LOCAL	void	setx(ewin_t *wp);
+LOCAL	void	init_table(void (*tab[256])(ewin_t *), void (*func)(ewin_t *));
+LOCAL	void	init_chars(void (*tab[256])(ewin_t *), void (*func)(ewin_t *));
+EXPORT	void	init_binding(void);
+EXPORT	void	bindcmd(ewin_t *wp, Uchar* cmd, int cmdlen);
 
 struct funcs	funcs[] = {
 
@@ -239,8 +239,7 @@ struct funcs	funcs[] = {
  * Next command is an escape command
  */
 LOCAL void
-setesctab(wp)
-	ewin_t	*wp;
+setesctab(ewin_t *wp)
 {
 	ctabidx = ESCTAB;
 	wp->eflags &= ~COLUPDATE;
@@ -250,8 +249,7 @@ setesctab(wp)
  * Next command is an alternate command
  */
 LOCAL void
-setalttab(wp)
-	ewin_t	*wp;
+setalttab(ewin_t *wp)
 {
 	ctabidx = ALTTAB;
 	wp->eflags &= ~COLUPDATE;
@@ -261,16 +259,14 @@ setalttab(wp)
  * Next command is an alternate escape command
  */
 LOCAL void
-saltesctab(wp)
-	ewin_t	*wp;
+saltesctab(ewin_t *wp)
 {
 	ctabidx = AESCTAB;
 	wp->eflags &= ~COLUPDATE;
 }
 
 LOCAL void
-setx(wp)
-	ewin_t	*wp;
+setx(ewin_t *wp)
 {
 	ctabidx = XTAB;
 	wp->eflags &= ~COLUPDATE;
@@ -280,15 +276,12 @@ setx(wp)
 
 #include "btab.c"
 
-LOCAL	void	cmptab		__PR((char *name,
+LOCAL	void	cmptab(char *name,
 					void (*tab[256])(ewin_t *),
-					void (*tab2[256])(ewin_t *)));
+					void (*tab2[256])(ewin_t *));
 
 LOCAL void
-cmptab(name, tab, tab2)
-	char	*name;
-	void	(*tab[256])	__PR((ewin_t *));
-	void	(*tab2[256])	__PR((ewin_t *));
+cmptab(char *name, void (*tab[256])(ewin_t *), void (*tab2[256])(ewin_t *))
 {
 	register int	i;
 
@@ -308,9 +301,7 @@ cmptab(name, tab, tab2)
  * This is used to install "verror()" in all slots.
  */
 LOCAL void
-init_table(tab, func)
-	void	(*tab[256])	__PR((ewin_t *));
-	void	(*func)		__PR((ewin_t *));
+init_table(void (*tab[256])(ewin_t *), void (*func)(ewin_t *))
 {
 	register int	i;
 
@@ -324,9 +315,7 @@ init_table(tab, func)
  * This is used to install "vnorm()", "vsnorm()", "vxmac()".
  */
 LOCAL void
-init_chars(tab, func)
-	void	(*tab[256])	__PR((ewin_t *));
-	void	(*func)		__PR((ewin_t *));
+init_chars(void (*tab[256])(ewin_t *), void (*func)(ewin_t *))
 {
 	register int	i;
 
@@ -339,7 +328,7 @@ init_chars(tab, func)
 }
 
 EXPORT void
-init_binding()
+init_binding(void)
 {
 	int		i;
 	struct	funcs	*fp;
@@ -416,10 +405,7 @@ LOCAL char *tabnames[] = {
 
 /* ARGSUSED */
 EXPORT void
-bindcmd(wp, cmd, cmdlen)
-	ewin_t	*wp;
-	Uchar	*cmd;
-	int	cmdlen;
+bindcmd(ewin_t *wp, Uchar *cmd, int cmdlen)
 {
 	int		i;
 	struct	funcs	*fp;

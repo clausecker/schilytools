@@ -33,26 +33,25 @@ EXPORT	int	sflg = 0;		/* size of search string	    */
 					/* if >0 : search forward,	    */
 					/* if <0 : search backwards	    */
 
-EXPORT	void	vsearch		__PR((ewin_t *wp));
-EXPORT	void	vssearch	__PR((ewin_t *wp));
-LOCAL	void	xsearch		__PR((ewin_t *wp, BOOL domark));
-EXPORT	void	vrsearch	__PR((ewin_t *wp));
-EXPORT	void	vsrsearch	__PR((ewin_t *wp));
-LOCAL	void	xrsearch	__PR((ewin_t *wp, BOOL domark));
-EXPORT	void	vagainsrch	__PR((ewin_t *wp));
-EXPORT	void	vsagainsrch	__PR((ewin_t *wp));
-LOCAL	void	againsearch	__PR((ewin_t *wp, BOOL domark, BOOL rev));
-EXPORT	void	vrevsrch	__PR((ewin_t *wp));
-EXPORT	void	vsrevsrch	__PR((ewin_t *wp));
-LOCAL	void	xreverse	__PR((ewin_t *wp, BOOL domark));
-EXPORT	void	not_found	__PR((ewin_t *wp));
+EXPORT	void	vsearch(ewin_t *wp);
+EXPORT	void	vssearch(ewin_t *wp);
+LOCAL	void	xsearch(ewin_t *wp, BOOL domark);
+EXPORT	void	vrsearch(ewin_t *wp);
+EXPORT	void	vsrsearch(ewin_t *wp);
+LOCAL	void	xrsearch(ewin_t *wp, BOOL domark);
+EXPORT	void	vagainsrch(ewin_t *wp);
+EXPORT	void	vsagainsrch(ewin_t *wp);
+LOCAL	void	againsearch(ewin_t *wp, BOOL domark, BOOL rev);
+EXPORT	void	vrevsrch(ewin_t *wp);
+EXPORT	void	vsrevsrch(ewin_t *wp);
+LOCAL	void	xreverse(ewin_t *wp, BOOL domark);
+EXPORT	void	not_found(ewin_t *wp);
 
 /*
  * Search forwards
  */
 EXPORT void
-vsearch(wp)
-	ewin_t	*wp;
+vsearch(ewin_t *wp)
 {
 	xsearch(wp, FALSE);
 }
@@ -61,8 +60,7 @@ vsearch(wp)
  * Search forwards and set mark at start of found pattern
  */
 EXPORT void
-vssearch(wp)
-	ewin_t	*wp;
+vssearch(ewin_t *wp)
 {
 	xsearch(wp, TRUE);
 }
@@ -72,9 +70,7 @@ vssearch(wp)
  * set mark at start of found pattern if required.
  */
 LOCAL void
-xsearch(wp, domark)
-	ewin_t	*wp;
-	BOOL	domark;
+xsearch(ewin_t *wp, BOOL domark)
 {
 	/* forward search */
 
@@ -103,8 +99,7 @@ xsearch(wp, domark)
  * Search backwards
  */
 EXPORT void
-vrsearch(wp)
-	ewin_t	*wp;
+vrsearch(ewin_t *wp)
 {
 	xrsearch(wp, FALSE);
 }
@@ -113,8 +108,7 @@ vrsearch(wp)
  * Search backwards and set mark at start of found pattern
  */
 EXPORT void
-vsrsearch(wp)
-	ewin_t	*wp;
+vsrsearch(ewin_t *wp)
 {
 	xrsearch(wp, TRUE);
 }
@@ -124,9 +118,7 @@ vsrsearch(wp)
  * set mark at start of found pattern if required.
  */
 LOCAL void
-xrsearch(wp, domark)
-	ewin_t	*wp;
-	BOOL	domark;
+xrsearch(ewin_t *wp, BOOL domark)
 {
 	register int	i;
 	register ecnt_t	n = wp->curnum;
@@ -153,8 +145,7 @@ xrsearch(wp, domark)
  * Repeat the last search in same search direction
  */
 EXPORT void
-vagainsrch(wp)
-	ewin_t	*wp;
+vagainsrch(ewin_t *wp)
 {
 	againsearch(wp, FALSE, FALSE);
 }
@@ -164,8 +155,7 @@ vagainsrch(wp)
  * set mark at start of found pattern if required.
  */
 EXPORT void
-vsagainsrch(wp)
-	ewin_t	*wp;
+vsagainsrch(ewin_t *wp)
 {
 	againsearch(wp, TRUE, FALSE);
 }
@@ -175,10 +165,7 @@ vsagainsrch(wp)
  * set mark at start of found pattern if required.
  */
 LOCAL void
-againsearch(wp, domark, rev)
-	ewin_t	*wp;
-	BOOL	domark;
-	BOOL	rev;
+againsearch(ewin_t *wp, BOOL domark, BOOL rev)
 {
 	register ecnt_t	n = wp->curnum;
 		epos_t	newdot;
@@ -206,8 +193,7 @@ againsearch(wp, domark, rev)
  * Repeat the last search, reverse search direction
  */
 EXPORT void
-vrevsrch(wp)
-	ewin_t	*wp;
+vrevsrch(ewin_t *wp)
 {
 	xreverse(wp, FALSE);
 }
@@ -217,8 +203,7 @@ vrevsrch(wp)
  * and set mark at start of found pattern
  */
 EXPORT void
-vsrevsrch(wp)
-	ewin_t	*wp;
+vsrevsrch(ewin_t *wp)
 {
 	xreverse(wp, TRUE);
 }
@@ -228,9 +213,7 @@ vsrevsrch(wp)
  * set mark at start of found pattern if required.
  */
 LOCAL void
-xreverse(wp, domark)
-	ewin_t	*wp;
-	BOOL	domark;
+xreverse(ewin_t *wp, BOOL domark)
 {
 	againsearch(wp, domark, TRUE);
 }
@@ -239,8 +222,7 @@ xreverse(wp, domark)
  * write not found message
  */
 EXPORT void
-not_found(wp)
-	ewin_t	*wp;
+not_found(ewin_t *wp)
 {
 	writeerr(wp, "NOT FOUND");
 }

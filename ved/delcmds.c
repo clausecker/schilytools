@@ -26,25 +26,23 @@ static	UConst char sccsid[] =
 #include "ved.h"
 #include "movedot.h"
 
-EXPORT	void	delchars	__PR((ewin_t *wp, epos_t numchars));
-EXPORT	void	rubchars	__PR((ewin_t *wp, epos_t numchars));
-EXPORT	void	vdel		__PR((ewin_t *wp));
-EXPORT	void	vrub		__PR((ewin_t *wp));
-EXPORT	void	vwdel		__PR((ewin_t *wp));
-EXPORT	void	vwrub		__PR((ewin_t *wp));
-EXPORT	void	vkill		__PR((ewin_t *wp));
-EXPORT	void	vpkill		__PR((ewin_t *wp));
-EXPORT	void	vskill		__PR((ewin_t *wp));
-EXPORT	void	vundel		__PR((ewin_t *wp));
+EXPORT	void	delchars(ewin_t *wp, epos_t numchars);
+EXPORT	void	rubchars(ewin_t *wp, epos_t numchars);
+EXPORT	void	vdel(ewin_t *wp);
+EXPORT	void	vrub(ewin_t *wp);
+EXPORT	void	vwdel(ewin_t *wp);
+EXPORT	void	vwrub(ewin_t *wp);
+EXPORT	void	vkill(ewin_t *wp);
+EXPORT	void	vpkill(ewin_t *wp);
+EXPORT	void	vskill(ewin_t *wp);
+EXPORT	void	vundel(ewin_t *wp);
 
 /*
  * Delete characters forwards starting at the current cursor position.
  * First save them in the delete buffer if needed.
  */
 EXPORT void
-delchars(wp, nchars)
-	ewin_t	*wp;
-	epos_t nchars;
+delchars(ewin_t *wp, epos_t nchars)
 {
 	if (nchars <= 0)
 		return;
@@ -72,9 +70,7 @@ delchars(wp, nchars)
  * backwards to be able to restore backward deletions correctly.
  */
 EXPORT void
-rubchars(wp, nchars)
-	ewin_t	*wp;
-	epos_t nchars;
+rubchars(ewin_t *wp, epos_t nchars)
 {
 	epos_t	savedot;
 	epos_t	newdot;
@@ -113,8 +109,7 @@ rubchars(wp, nchars)
  * Delete 'curnum' characters atfer the cursor
  */
 EXPORT void
-vdel(wp)
-	ewin_t	*wp;
+vdel(ewin_t *wp)
 {
 	if (wp->dot == wp->eof) {
 		ringbell();
@@ -129,8 +124,7 @@ vdel(wp)
  * Delete 'curnum' characters before the cursor
  */
 EXPORT void
-vrub(wp)
-	ewin_t	*wp;
+vrub(ewin_t *wp)
 {
 	if (wp->dot == 0) {
 		ringbell();
@@ -145,8 +139,7 @@ vrub(wp)
  * Delete 'curnum' words after the cursor
  */
 EXPORT void
-vwdel(wp)
-	ewin_t	*wp;
+vwdel(ewin_t *wp)
 {
 	wp->curnum = forwword(wp, wp->dot, wp->curnum) - wp->dot;
 	vdel(wp);
@@ -156,8 +149,7 @@ vwdel(wp)
  * Delete 'curnum' words before the cursor
  */
 EXPORT void
-vwrub(wp)
-	ewin_t	*wp;
+vwrub(ewin_t *wp)
 {
 	epos_t	pos;
 
@@ -170,8 +162,7 @@ vwrub(wp)
  * Delete from cursor to the end of the 'curnum-1' th line
  */
 EXPORT void
-vkill(wp)
-	ewin_t	*wp;
+vkill(ewin_t *wp)
 {
 	wp->curnum = forwline(wp, wp->dot, wp->curnum) - wp->dot;
 	vdel(wp);
@@ -181,8 +172,7 @@ vkill(wp)
  * Delete from cursor to the end of the 'curnum-1' th paragraph
  */
 EXPORT void
-vpkill(wp)
-	ewin_t	*wp;
+vpkill(ewin_t *wp)
 {
 	wp->curnum = forwpara(wp, wp->dot, wp->curnum) - wp->dot;
 	vdel(wp);
@@ -192,8 +182,7 @@ vpkill(wp)
  * Delete characters in selection (between cursor and mark)
  */
 EXPORT void
-vskill(wp)
-	ewin_t	*wp;
+vskill(ewin_t *wp)
 {
 	if (wp->markvalid) {
 		if (wp->mark > wp->dot) {
@@ -214,8 +203,7 @@ vskill(wp)
  * After doing that, the cursor is between both insertions.
  */
 EXPORT void
-vundel(wp)
-	ewin_t	*wp;
+vundel(ewin_t *wp)
 {
 	wp->curnum = 1;
 	backgetfile(wp, rubfile, rubsize, "RUB BUF");

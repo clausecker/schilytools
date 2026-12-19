@@ -36,7 +36,7 @@ LOCAL	Uchar	symbol[SYMSIZE+1];
 LOCAL	Uchar	*cmdp;
 LOCAL	int	cmdlen;
 
-typedef	void (*function)	__PR((ewin_t *));
+typedef	void (*function)(ewin_t *);
 
 typedef struct {
 	Uchar		*c_name;
@@ -44,37 +44,37 @@ typedef struct {
 	int		c_flag;
 } _CMDTAB, *CMDTAB;
 
-EXPORT	void	vcolon		__PR((ewin_t *wp));
-LOCAL	CMDTAB	lookup		__PR((ewin_t *wp, Uchar* cmd, CMDTAB  cp));
-LOCAL	BOOL	prefix		__PR((Uchar* pref, Uchar* s));
-LOCAL	int	getsym		__PR((void));
-LOCAL	BOOL	get_arg		__PR((ewin_t *wp));
-LOCAL	BOOL	toint		__PR((ewin_t *wp, int *i));
-LOCAL	BOOL	getint		__PR((ewin_t *wp, int *i, int low, int high));
-LOCAL	void	bbind		__PR((ewin_t *wp));
-LOCAL	void	bhelp		__PR((ewin_t *wp));
-LOCAL	void	bmacro		__PR((ewin_t *wp));
-LOCAL	void	bmap		__PR((ewin_t *wp));
-LOCAL	void	bsmarkwrap	__PR((ewin_t *wp));
-LOCAL	void	bnext_file	__PR((ewin_t *wp));
-LOCAL	void	bprev_file	__PR((ewin_t *wp));
-LOCAL	void	bsetcmd		__PR((ewin_t *wp));
-LOCAL	void	bsautoindent	__PR((ewin_t *wp));
-LOCAL	void	bsoptline	__PR((ewin_t *wp));
-LOCAL	void	bspmargin	__PR((ewin_t *wp));
-LOCAL	void	bsllen		__PR((ewin_t *wp));
-LOCAL	void	bsmagic		__PR((ewin_t *wp));
-LOCAL	void	bspsize		__PR((ewin_t *wp));
-LOCAL	void	bstab		__PR((ewin_t *wp));
-LOCAL	void	bstaglen	__PR((ewin_t *wp));
-LOCAL	void	bstags		__PR((ewin_t *wp));
-LOCAL	void	bswrapmargin	__PR((ewin_t *wp));
-LOCAL	void	bsubst		__PR((ewin_t *wp));
-LOCAL	void	btag		__PR((ewin_t *wp));
-LOCAL	void	print_status	__PR((ewin_t *wp));
-LOCAL	void	no_files	__PR((ewin_t *wp));
-EXPORT	void	printscreen	__PR((ewin_t *wp, char *form, ...));
-LOCAL	void	printbool	__PR((ewin_t *wp, BOOL  var, char *name));
+EXPORT	void	vcolon(ewin_t *wp);
+LOCAL	CMDTAB	lookup(ewin_t *wp, Uchar* cmd, CMDTAB  cp);
+LOCAL	BOOL	prefix(Uchar* pref, Uchar* s);
+LOCAL	int	getsym(void);
+LOCAL	BOOL	get_arg(ewin_t *wp);
+LOCAL	BOOL	toint(ewin_t *wp, int *i);
+LOCAL	BOOL	getint(ewin_t *wp, int *i, int low, int high);
+LOCAL	void	bbind(ewin_t *wp);
+LOCAL	void	bhelp(ewin_t *wp);
+LOCAL	void	bmacro(ewin_t *wp);
+LOCAL	void	bmap(ewin_t *wp);
+LOCAL	void	bsmarkwrap(ewin_t *wp);
+LOCAL	void	bnext_file(ewin_t *wp);
+LOCAL	void	bprev_file(ewin_t *wp);
+LOCAL	void	bsetcmd(ewin_t *wp);
+LOCAL	void	bsautoindent(ewin_t *wp);
+LOCAL	void	bsoptline(ewin_t *wp);
+LOCAL	void	bspmargin(ewin_t *wp);
+LOCAL	void	bsllen(ewin_t *wp);
+LOCAL	void	bsmagic(ewin_t *wp);
+LOCAL	void	bspsize(ewin_t *wp);
+LOCAL	void	bstab(ewin_t *wp);
+LOCAL	void	bstaglen(ewin_t *wp);
+LOCAL	void	bstags(ewin_t *wp);
+LOCAL	void	bswrapmargin(ewin_t *wp);
+LOCAL	void	bsubst(ewin_t *wp);
+LOCAL	void	btag(ewin_t *wp);
+LOCAL	void	print_status(ewin_t *wp);
+LOCAL	void	no_files(ewin_t *wp);
+EXPORT	void	printscreen(ewin_t *wp, char *form, ...);
+LOCAL	void	printbool(ewin_t *wp, BOOL  var, char *name);
 
 #define	C_BOOL	1
 
@@ -113,8 +113,7 @@ LOCAL _CMDTAB settab[] = {
  * Parse and execute a colon command
  */
 EXPORT void
-vcolon(wp)
-	ewin_t	*wp;
+vcolon(ewin_t *wp)
 {
 	register	CMDTAB	cp;
 			Uchar	cmdline[NAMESIZE];
@@ -133,10 +132,7 @@ vcolon(wp)
  * Lookup command in command tab
  */
 LOCAL CMDTAB
-lookup(wp, cmd, cp)
-		ewin_t	*wp;
-		Uchar	*cmd;
-	register CMDTAB	cp;
+lookup(ewin_t *wp, Uchar *cmd, register CMDTAB cp)
 {
 			CMDTAB	ocp = cp;
 	register	CMDTAB	found = NULL;
@@ -171,9 +167,7 @@ again:
  * Check if a string starts with a given prefix
  */
 LOCAL BOOL
-prefix(pref, s)
-	Uchar	*pref;
-	Uchar	*s;
+prefix(Uchar *pref, Uchar *s)
 {
 	while (*pref) {
 		if (*pref++ != *s++)
@@ -186,7 +180,7 @@ prefix(pref, s)
  * Get next symbol (word)
  */
 LOCAL int
-getsym()
+getsym(void)
 {
 	register Uchar	*r_cmd = cmdp;
 	register Uchar	*r_sym = symbol;
@@ -206,8 +200,7 @@ getsym()
  * Get next symbol (word) and check if one exists
  */
 LOCAL BOOL
-get_arg(wp)
-	ewin_t	*wp;
+get_arg(ewin_t *wp)
 {
 	if (!getsym()) {
 		writeerr(wp, "NO ARG");
@@ -220,9 +213,7 @@ get_arg(wp)
  * Get integer number, check if valid
  */
 LOCAL BOOL
-toint(wp, i)
-	ewin_t	*wp;
-	int	*i;
+toint(ewin_t *wp, int *i)
 {
 	if (*astoi(C symbol, i) != '\0') {
 		writeerr(wp, "NOT A NUMBER: %s", symbol);
@@ -235,11 +226,7 @@ toint(wp, i)
  * Get integer number with bounds
  */
 LOCAL BOOL
-getint(wp, i, low, high)
-	ewin_t	*wp;
-	int	*i;
-	int	low;
-	int	high;
+getint(ewin_t *wp, int *i, int low, int high)
 {
 	if (!get_arg(wp))
 		return (FALSE);
@@ -258,8 +245,7 @@ getint(wp, i, low, high)
  * Run bind command
  */
 LOCAL void
-bbind(wp)
-	ewin_t	*wp;
+bbind(ewin_t *wp)
 {
 	bindcmd(wp, cmdp, cmdlen);
 }
@@ -268,8 +254,7 @@ bbind(wp)
  * Give online help for colon commands
  */
 LOCAL void
-bhelp(wp)
-	ewin_t	*wp;
+bhelp(ewin_t *wp)
 {
 	register	CMDTAB	cp;
 
@@ -288,8 +273,7 @@ char mstr[128];
  */
 /* ARGSUSED */
 LOCAL void
-bmacro(wp)
-	ewin_t	*wp;
+bmacro(ewin_t *wp)
 {
 	strncpy(mstr, C &cmdp[1], sizeof (mstr));
 	mstr[sizeof (mstr)-1] = '\0';
@@ -299,8 +283,7 @@ bmacro(wp)
  * List current mappings
  */
 LOCAL void
-bmap(wp)
-	ewin_t	*wp;
+bmap(ewin_t *wp)
 {
 	MOVE_CURSOR_ABS(wp, 1, 0);
 	list_map(wp);
@@ -312,8 +295,7 @@ bmap(wp)
  * Set markwrap/no-markwrap
  */
 LOCAL void
-bsmarkwrap(wp)
-	ewin_t	*wp;
+bsmarkwrap(ewin_t *wp)
 {
 	BOOL	save = wp->markwrap;
 
@@ -329,8 +311,7 @@ bsmarkwrap(wp)
  * Change to next file in argument list
  */
 LOCAL void
-bnext_file(wp)
-	ewin_t	*wp;
+bnext_file(ewin_t *wp)
 {
 	if (fileidx >= nfiles-1)
 		no_files(wp);
@@ -344,8 +325,7 @@ bnext_file(wp)
  * Change to previous file in argument list
  */
 LOCAL void
-bprev_file(wp)
-	ewin_t	*wp;
+bprev_file(ewin_t *wp)
 {
 	if (fileidx <= 0)
 		no_files(wp);
@@ -359,8 +339,7 @@ bprev_file(wp)
  * Set function that calls other sub-set function
  */
 LOCAL void
-bsetcmd(wp)
-	ewin_t	*wp;
+bsetcmd(ewin_t *wp)
 {
 	register	CMDTAB	cp;
 
@@ -374,8 +353,7 @@ bsetcmd(wp)
  * Set auto-indent/no-auto-indent
  */
 LOCAL void
-bsautoindent(wp)
-	ewin_t	*wp;
+bsautoindent(ewin_t *wp)
 {
 	wp->autoindent = !prefix(no, symbol);
 }
@@ -384,8 +362,7 @@ bsautoindent(wp)
  * Set optimal line for screen adjust
  */
 LOCAL void
-bsoptline(wp)
-	ewin_t	*wp;
+bsoptline(ewin_t *wp)
 {
 	int	i;
 
@@ -399,8 +376,7 @@ bsoptline(wp)
  * the top or bottom of the screen.
  */
 LOCAL void
-bspmargin(wp)
-	ewin_t	*wp;
+bspmargin(ewin_t *wp)
 {
 	int	i;
 
@@ -412,8 +388,7 @@ bspmargin(wp)
  * Set line-len
  */
 LOCAL void
-bsllen(wp)
-	ewin_t	*wp;
+bsllen(ewin_t *wp)
 {
 	int	save = wp->llen;
 
@@ -427,8 +402,7 @@ bsllen(wp)
  * Set magic/no-magic
  */
 LOCAL void
-bsmagic(wp)
-	ewin_t	*wp;
+bsmagic(ewin_t *wp)
 {
 	wp->magic = !prefix(no, symbol);
 }
@@ -437,8 +411,7 @@ bsmagic(wp)
  * Set page-size
  */
 LOCAL void
-bspsize(wp)
-	ewin_t	*wp;
+bspsize(ewin_t *wp)
 {
 	int	save = wp->psize;
 
@@ -456,8 +429,7 @@ bspsize(wp)
  * Set width of a tab
  */
 LOCAL void
-bstab(wp)
-	ewin_t	*wp;
+bstab(ewin_t *wp)
 {
 	int	save = wp->tabstop;
 
@@ -471,8 +443,7 @@ bstab(wp)
  * Set valig tagstring length
  */
 LOCAL void
-bstaglen(wp)
-	ewin_t	*wp;
+bstaglen(ewin_t *wp)
 {
 	int	i;
 
@@ -484,8 +455,7 @@ bstaglen(wp)
  * Set tag database search path
  */
 LOCAL void
-bstags(wp)
-	ewin_t	*wp;
+bstags(ewin_t *wp)
 {
 	if (!get_arg(wp))
 		return;
@@ -498,8 +468,7 @@ bstags(wp)
  * Set auto-wrapmargin value
  */
 LOCAL void
-bswrapmargin(wp)
-	ewin_t	*wp;
+bswrapmargin(ewin_t *wp)
 {
 	getint(wp, &wp->wrapmargin, 0, wp->llen);
 }
@@ -508,8 +477,7 @@ bswrapmargin(wp)
  * Run substitute command
  */
 LOCAL void
-bsubst(wp)
-	ewin_t	*wp;
+bsubst(ewin_t *wp)
 {
 	subst(wp, cmdp, cmdlen);
 }
@@ -518,8 +486,7 @@ bsubst(wp)
  * Go to tag that was specified on command line
  */
 LOCAL void
-btag(wp)
-	ewin_t	*wp;
+btag(ewin_t *wp)
 {
 	if (!get_arg(wp))
 		return;
@@ -531,8 +498,7 @@ btag(wp)
  * Print a summary of the values of all variables
  */
 LOCAL void
-print_status(wp)
-	ewin_t	*wp;
+print_status(ewin_t *wp)
 {
 	MOVE_CURSOR_ABS(wp, 1, 0);
 	printscreen(wp, "psize: %-10d linelen: %-10d optline: %-10d\n",
@@ -575,8 +541,7 @@ print_status(wp)
  * Print warning at end of ESC : next/prev file list
  */
 LOCAL void
-no_files(wp)
-	ewin_t	*wp;
+no_files(ewin_t *wp)
 {
 	writeerr(wp, "NO MORE FILES");
 }
@@ -586,16 +551,8 @@ no_files(wp)
  * numbers of lines on screen is reached
  */
 /* PRINTFLIKE2 */
-#ifdef	PROTOTYPES
 EXPORT void
 printscreen(ewin_t *wp, char *form, ...)
-#else
-EXPORT void
-printscreen(wp, form, va_alist)
-	ewin_t	*wp;
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	Uchar	temp[NAMESIZE];
@@ -614,11 +571,7 @@ printscreen(wp, form, va_alist)
 		nl = TRUE;
 		tform[slen-1] = '\0';
 	}
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	snprintf(C temp, sizeof (temp), "%r", tform, args);
 	va_end(args);
 	output(temp);
@@ -632,10 +585,7 @@ printscreen(wp, form, va_alist)
  * Print a boolean value
  */
 LOCAL void
-printbool(wp, var, name)
-	ewin_t	*wp;
-	BOOL	var;
-	char	*name;
+printbool(ewin_t *wp, BOOL var, char *name)
 {
 	printscreen(wp, "%s%s\n", var ? "" : "no", name);
 }

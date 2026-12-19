@@ -57,12 +57,12 @@ static	UConst char sccsid[] =
 #include <schily/time.h>
 #include "ved.h"
 
-/*extern	time_t	gftime		__PR((char *file));*/
+/*extern	time_t	gftime(char *file);*/
 /*
  * XXX Bei True64 ist time_t int! Unsere Definition ist long.
  * XXX Pruefen ob es keine Probleme gibt.
  */
-extern	long	gftime		__PR((char *file));
+extern	long	gftime(char *file);
 
 /*
  * Should go away in the near future.
@@ -76,23 +76,23 @@ LOCAL	Uchar	vedtmp[] = ".vedtmp";
 LOCAL	Uchar	uvedtmp[20];
 LOCAL	long	uid	 = -1;
 
-LOCAL	void	vedtmp_name	__PR((void));
-LOCAL	void	write_vedtmp	__PR((ewin_t *wp, FILE *f,
+LOCAL	void	vedtmp_name(void);
+LOCAL	void	write_vedtmp(ewin_t *wp, FILE *f,
 				int (*writefunc)(ewin_t *wp, FILE *  f,
 				void *buf, int len, Uchar* name),
-				BOOL inedit));
-EXPORT	void	put_vedtmp	__PR((ewin_t *wp, BOOL inedit));
-LOCAL	int	read_vedtmp	__PR((ewin_t *wp, char *buf, int len,
-				int *idxp, time_t *ctimep, BOOL inedit));
-EXPORT	BOOL	get_vedtmp	__PR((ewin_t *wp, epos_t *posp, int *colp));
-LOCAL	void	cvt_vedtmp	__PR((Uchar *buf, int amt, epos_t *posp,
-				int *colp, long *datp));
+				BOOL inedit);
+EXPORT	void	put_vedtmp(ewin_t *wp, BOOL inedit);
+LOCAL	int	read_vedtmp(ewin_t *wp, char *buf, int len,
+				int *idxp, time_t *ctimep, BOOL inedit);
+EXPORT	BOOL	get_vedtmp(ewin_t *wp, epos_t *posp, int *colp);
+LOCAL	void	cvt_vedtmp(Uchar *buf, int amt, epos_t *posp,
+				int *colp, long *datp);
 
 /*
  * Create a per user unique name for the .vedtmp file
  */
 LOCAL void
-vedtmp_name()
+vedtmp_name(void)
 {
 	uid = getuid();
 	snprintf(C uvedtmp, sizeof (uvedtmp), "%s.%ld", vedtmp, (long)uid);
@@ -102,12 +102,9 @@ vedtmp_name()
  * Write the .vedtmp file. This is called when the editor is running.
  */
 LOCAL void
-write_vedtmp(wp, f, writefunc, inedit)
-	ewin_t	*wp;
-	FILE	*f;
-	int	(*writefunc) __PR((ewin_t *wp, FILE *  f,
-				void *buf, int len, Uchar* name));
-	BOOL	inedit;
+write_vedtmp(ewin_t *wp, FILE *f,
+		int (*writefunc)(ewin_t *wp, FILE * f, void *buf, int len, Uchar* name),
+		BOOL inedit)
 {
 	Uchar	str[64];
 	int	slen;
@@ -201,9 +198,7 @@ write_vedtmp(wp, f, writefunc, inedit)
  * "inedit" indicates if the editor is in command line mode.
  */
 EXPORT void
-put_vedtmp(wp, inedit)
-	ewin_t	*wp;
-	BOOL	inedit;
+put_vedtmp(ewin_t *wp, BOOL inedit)
 {
 	FILE	*f;
 	epos_t	sdot = wp->dot;
@@ -237,13 +232,8 @@ put_vedtmp(wp, inedit)
  * Open and read the .vedtmp file
  */
 LOCAL int
-read_vedtmp(wp, buf, len, idxp, ctimep, inedit)
-	ewin_t	*wp;
-	char	*buf;
-	int	len;
-	int	*idxp;
-	time_t	*ctimep;
-	BOOL	inedit;
+read_vedtmp(ewin_t *wp, char *buf, int len, int *idxp, time_t *ctimep,
+		BOOL inedit)
 {
 	FILE	*f;
 	Uchar	*tmpname;
@@ -430,10 +420,7 @@ read_vedtmp(wp, buf, len, idxp, ctimep, inedit)
  * from the .vedtmp file
  */
 EXPORT BOOL
-get_vedtmp(wp, posp, colp)
-	ewin_t	*wp;
-	epos_t	*posp;
-	int	*colp;
+get_vedtmp(ewin_t *wp, epos_t *posp, int *colp)
 {
 	int	amt;
 
@@ -451,12 +438,7 @@ get_vedtmp(wp, posp, colp)
  * column and date of last visit.
  */
 LOCAL void
-cvt_vedtmp(buf, amt, posp, colp, datp)
-	Uchar	*buf;
-	int	amt;
-	epos_t	*posp;
-	int	*colp;
-	long	*datp;
+cvt_vedtmp(Uchar *buf, int amt, epos_t *posp, int *colp, long *datp)
 {
 	Llong	pos;
 	int	col;

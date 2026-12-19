@@ -18,9 +18,9 @@
  * file and include the License file CDDL.Schily.txt from this distribution.
  */
 
-extern	epos_t	forwword	__PR((ewin_t *wp, epos_t start, ecnt_t n));
-extern	epos_t	revword		__PR((ewin_t *wp, epos_t start, ecnt_t n));
-extern	epos_t	forwline	__PR((ewin_t *wp, epos_t start, ecnt_t n));
-extern	epos_t	revline		__PR((ewin_t *wp, epos_t start, ecnt_t n));
-extern	epos_t	forwpara	__PR((ewin_t *wp, epos_t start, ecnt_t n));
-extern	epos_t	revpara		__PR((ewin_t *wp, epos_t start, ecnt_t n));
+extern	epos_t	forwword(ewin_t *wp, epos_t start, ecnt_t n);
+extern	epos_t	revword(ewin_t *wp, epos_t start, ecnt_t n);
+extern	epos_t	forwline(ewin_t *wp, epos_t start, ecnt_t n);
+extern	epos_t	revline(ewin_t *wp, epos_t start, ecnt_t n);
+extern	epos_t	forwpara(ewin_t *wp, epos_t start, ecnt_t n);
+extern	epos_t	revpara(ewin_t *wp, epos_t start, ecnt_t n);

@@ -33,23 +33,22 @@ LOCAL	Uchar	*exbptr;	/* current read pointer in xbuffer	*/
 LOCAL	epos_t	exbpos;		/* position foe next extract to xbuffer	*/
 LOCAL	epos_t	exblen;		/* total amount of characters to extract*/
 
-EXPORT	void	vexec		__PR((ewin_t *wp));
-EXPORT	void	vtexec		__PR((ewin_t *wp));
-EXPORT	void	vsexec		__PR((ewin_t *wp));
-LOCAL	void	execcmd		__PR((ewin_t *wp, Uchar(*)(ewin_t *wp)));
-LOCAL	void	doexec		__PR((ewin_t *wp, FILE *f));
-LOCAL	void	execute		__PR((ewin_t *wp));
-EXPORT	int	spawncmd	__PR((ewin_t *wp, char *name, char *arg));
-EXPORT	BOOL	white		__PR((int ch));
-LOCAL	Uchar	exbufgetc	__PR((ewin_t *wp));
-LOCAL	Uchar	extakegetc	__PR((ewin_t *wp));
+EXPORT	void	vexec(ewin_t *wp);
+EXPORT	void	vtexec(ewin_t *wp);
+EXPORT	void	vsexec(ewin_t *wp);
+LOCAL	void	execcmd(ewin_t *wp, Uchar(*)(ewin_t *wp));
+LOCAL	void	doexec(ewin_t *wp, FILE *f);
+LOCAL	void	execute(ewin_t *wp);
+EXPORT	int	spawncmd(ewin_t *wp, char *name, char *arg);
+EXPORT	BOOL	white(int ch);
+LOCAL	Uchar	exbufgetc(ewin_t *wp);
+LOCAL	Uchar	extakegetc(ewin_t *wp);
 
 /*
  * Execute command from commandline.
  */
 EXPORT void
-vexec(wp)
-	ewin_t	*wp;
+vexec(ewin_t *wp)
 {
 	Uchar	cmdline[XBUFSIZE];
 
@@ -64,8 +63,7 @@ vexec(wp)
  * Execute content of current take buffer.
  */
 EXPORT void
-vtexec(wp)
-	ewin_t	*wp;
+vtexec(ewin_t *wp)
 {
 	Uchar	buf[XBUFSIZE + 1];
 
@@ -80,8 +78,7 @@ vtexec(wp)
  * Execute content of selection (between cursor and mark).
  */
 EXPORT void
-vsexec(wp)
-	ewin_t	*wp;
+vsexec(ewin_t *wp)
 {
 	Uchar	buf[XBUFSIZE + 1];
 	epos_t	begin = min(wp->dot, wp->mark);
@@ -104,9 +101,7 @@ vsexec(wp)
  * Execute content of execute-file.
  */
 LOCAL void
-execcmd(wp, nextc)
-	ewin_t	*wp;
-	Uchar (*nextc) __PR((ewin_t *wp));
+execcmd(ewin_t *wp, Uchar (*nextc)(ewin_t *wp))
 {
 	FILE	*f;
 	Uchar	c;
@@ -154,9 +149,7 @@ execcmd(wp, nextc)
 }
 
 LOCAL void
-doexec(wp, f)
-	ewin_t	*wp;
-	FILE	*f;
+doexec(ewin_t *wp, FILE *f)
 {
 	int	c;
 
@@ -211,8 +204,7 @@ doexec(wp, f)
  * Write back the ontent of the current take buffer.
  */
 LOCAL void
-execute(wp)
-	ewin_t	*wp;
+execute(ewin_t *wp)
 {
 	char	*sh;
 
@@ -230,16 +222,13 @@ execute(wp)
  * Do this with default signal handler and default tty modes.
  */
 EXPORT int
-spawncmd(wp, name, arg)
-	ewin_t	*wp;
-	char	*name;
-	char	*arg;
+spawncmd(ewin_t *wp, char *name, char *arg)
 {
 #define	VOID_SIGS
 #ifdef	VOID_SIGS
-	void	(*old) __PR((int));
+	void	(*old)(int);
 #else
-	int	(*old) __PR((int));
+	int	(*old)(int);
 #endif
 	int stat;
 	int newpid;
@@ -282,8 +271,7 @@ spawncmd(wp, name, arg)
  * Check for whitespace characters.
  */
 EXPORT BOOL
-white(ch)
-	Uchar ch;
+white(int ch)
 {
 	if (ch == ' ' || ch == '\t' || ch == '\n' || ch == '\0')
 		return (TRUE);
@@ -296,8 +284,7 @@ white(ch)
  * Refill xbuffer if empty.
  */
 LOCAL Uchar
-exbufgetc(wp)
-	ewin_t	*wp;
+exbufgetc(ewin_t *wp)
 {
 	int	amt;
 
@@ -317,8 +304,7 @@ exbufgetc(wp)
  * Extract one character from current takefile.
  */
 LOCAL Uchar
-extakegetc(wp)
-	ewin_t	*wp;
+extakegetc(ewin_t *wp)
 {
 	int	amt;
 extern	char	TAKEBUF[];

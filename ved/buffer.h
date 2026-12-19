@@ -81,21 +81,21 @@ struct _headr {
 /*
  * buffer.c
  */
-extern	void	initbuffers	__PR((ewin_t *wp, int nbuf));
-extern	void	termbuffers	__PR((ewin_t *wp));
-extern	headr_t	*addbuffer	__PR((ewin_t *wp, headr_t *prev));
-extern	headr_t	*deletebuffer	__PR((ewin_t *wp, headr_t *linkp));
-extern	void	splitbuffer	__PR((ewin_t *wp, headr_t *linkp, int pos));
-extern	void	compressbuffer	__PR((ewin_t *wp, headr_t *linkp));
-extern	void	readybuffer	__PR((ewin_t *wp, headr_t  *linkp));
-extern	void	bufdebug	__PR((ewin_t *wp));
+extern	void	initbuffers(ewin_t *wp, int nbuf);
+extern	void	termbuffers(ewin_t *wp);
+extern	headr_t	*addbuffer(ewin_t *wp, headr_t *prev);
+extern	headr_t	*deletebuffer(ewin_t *wp, headr_t *linkp);
+extern	void	splitbuffer(ewin_t *wp, headr_t *linkp, int pos);
+extern	void	compressbuffer(ewin_t *wp, headr_t *linkp);
+extern	void	readybuffer(ewin_t *wp, headr_t  *linkp);
+extern	void	bufdebug(ewin_t *wp);
 
 /*
  * storage.c
  */
-extern	void	clearifwpos	__PR((ewin_t *wp, headr_t *this));
-extern	void	findpos		__PR((ewin_t *wp, epos_t pos,
+extern	void	clearifwpos(ewin_t *wp, headr_t *this);
+extern	void	findpos(ewin_t *wp, epos_t pos,
 					headr_t ** returnlink,
-					int *returnpos));
+					int *returnpos);
 
 #endif	/* _BUFFER_H */

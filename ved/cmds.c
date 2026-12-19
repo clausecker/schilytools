@@ -30,34 +30,32 @@ static	UConst char sccsid[] =
 
 LOCAL	BOOL	rawinput;
 
-EXPORT 	void	vnorm		__PR((ewin_t *wp));
-EXPORT	void	vsnorm		__PR((ewin_t *wp));
-EXPORT	void	vnl		__PR((ewin_t *wp));
-EXPORT	void	vsnl		__PR((ewin_t *wp));
-EXPORT	void	verror		__PR((ewin_t *wp));
-EXPORT	void	modified	__PR((ewin_t *wp));
-EXPORT	void	vmode		__PR((ewin_t *wp));
-LOCAL	void	modemsg		__PR((ewin_t *wp, char *msg, BOOL flag));
-LOCAL	void	modeprint	__PR((ewin_t *wp, char *msg, BOOL flag));
-EXPORT	void	vwhere		__PR((ewin_t *wp));
-EXPORT	void	vewhere		__PR((ewin_t *wp));
-EXPORT	void	vswhere		__PR((ewin_t *wp));
-EXPORT	void	vsewhere	__PR((ewin_t *wp));
-LOCAL	epos_t	where		__PR((ewin_t *wp, epos_t loc));
-EXPORT	void	vquote		__PR((ewin_t *wp));
-EXPORT	void	v8cntlq		__PR((ewin_t *wp));
-EXPORT	void	v8quote		__PR((ewin_t *wp));
-LOCAL	int	tocntrl		__PR((int c));
-EXPORT	void	vhex		__PR((ewin_t *wp));
-EXPORT	void	vopen		__PR((ewin_t *wp));
-EXPORT	void	vsopen		__PR((ewin_t *wp));
-EXPORT	void	vhelp		__PR((ewin_t *wp));
-LOCAL	BOOL	dowrap		__PR((ewin_t *wp, int hp));
+EXPORT 	void	vnorm(ewin_t *wp);
+EXPORT	void	vsnorm(ewin_t *wp);
+EXPORT	void	vnl(ewin_t *wp);
+EXPORT	void	vsnl(ewin_t *wp);
+EXPORT	void	verror(ewin_t *wp);
+EXPORT	void	modified(ewin_t *wp);
+EXPORT	void	vmode(ewin_t *wp);
+LOCAL	void	modemsg(ewin_t *wp, char *msg, BOOL flag);
+LOCAL	void	modeprint(ewin_t *wp, char *msg, BOOL flag);
+EXPORT	void	vwhere(ewin_t *wp);
+EXPORT	void	vewhere(ewin_t *wp);
+EXPORT	void	vswhere(ewin_t *wp);
+EXPORT	void	vsewhere(ewin_t *wp);
+LOCAL	epos_t	where(ewin_t *wp, epos_t loc);
+EXPORT	void	vquote(ewin_t *wp);
+EXPORT	void	v8cntlq(ewin_t *wp);
+EXPORT	void	v8quote(ewin_t *wp);
+LOCAL	int	tocntrl(int c);
+EXPORT	void	vhex(ewin_t *wp);
+EXPORT	void	vopen(ewin_t *wp);
+EXPORT	void	vsopen(ewin_t *wp);
+EXPORT	void	vhelp(ewin_t *wp);
+LOCAL	BOOL	dowrap(ewin_t *wp, int hp);
 
 LOCAL BOOL
-dowrap(wp, hp)
-	ewin_t	*wp;
-	int	hp;
+dowrap(ewin_t *wp, int hp)
 {
 	register epos_t save;
 	register ecnt_t	n;
@@ -85,8 +83,7 @@ dowrap(wp, hp)
  * Insert a regular character 'curnum' times, handle overstrike and autowrap
  */
 EXPORT void
-vnorm(wp)
-	ewin_t	*wp;
+vnorm(ewin_t *wp)
 {
 	register epos_t save;
 	register epos_t dels;
@@ -135,8 +132,7 @@ vnorm(wp)
  * Set mark, then insert a regular character 'curnum' times
  */
 EXPORT void
-vsnorm(wp)
-	ewin_t	*wp;
+vsnorm(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vnorm(wp);
@@ -146,8 +142,7 @@ vsnorm(wp)
  * Insert a linefeed character 'curnum' times, handle autoindent if necessary
  */
 EXPORT void
-vnl(wp)
-	ewin_t	*wp;
+vnl(ewin_t *wp)
 {
 	cpos_t		c;
 	BOOL		save;
@@ -198,8 +193,7 @@ vnl(wp)
  * handle autoindent if necessary
  */
 EXPORT void
-vsnl(wp)
-	ewin_t	*wp;
+vsnl(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vnl(wp);
@@ -210,8 +204,7 @@ vsnl(wp)
  */
 /* ARGSUSED */
 EXPORT void
-verror(wp)
-	ewin_t	*wp;
+verror(ewin_t *wp)
 {
 	ringbell();
 }
@@ -220,8 +213,7 @@ verror(wp)
  * Increment modified flag, set defaultinfo on first modification
  */
 EXPORT void
-modified(wp)
-	ewin_t	*wp;
+modified(ewin_t *wp)
 {
 	if (wp->modflg++ == 0)
 		defaultinfo(wp, UC "*");
@@ -238,8 +230,7 @@ modified(wp)
  *	r:	Reset to default mode
  */
 EXPORT void
-vmode(wp)
-	ewin_t	*wp;
+vmode(ewin_t *wp)
 {
 	Uchar ch;
 
@@ -296,19 +287,13 @@ vmode(wp)
 }
 
 LOCAL void
-modemsg(wp, msg, flag)
-	ewin_t	*wp;
-	char	*msg;
-	BOOL	flag;
+modemsg(ewin_t *wp, char *msg, BOOL flag)
 {
 	writemsg(wp, "%s mode %s", msg, flag?"on":"off");
 }
 
 LOCAL void
-modeprint(wp, msg, flag)
-	ewin_t	*wp;
-	char	*msg;
-	BOOL	flag;
+modeprint(ewin_t *wp, char *msg, BOOL flag)
 {
 	printscreen(wp, "%s mode %s\n", msg, flag?"on":"off");
 }
@@ -317,8 +302,7 @@ modeprint(wp, msg, flag)
  * Count and print the number of lines from top of file to cursor
  */
 EXPORT void
-vwhere(wp)
-	ewin_t	*wp;
+vwhere(ewin_t *wp)
 {
 	writemsg(wp, "+Line: %lld", (Llong)where(wp, wp->dot));
 }
@@ -327,8 +311,7 @@ vwhere(wp)
  * Count and print the number of lines from end of file to cursor
  */
 EXPORT void
-vewhere(wp)
-	ewin_t	*wp;
+vewhere(ewin_t *wp)
 {
 	writemsg(wp, "-Line: %lld", (Llong)(where(wp, wp->eof) - where(wp, wp->dot) + 1));
 }
@@ -337,8 +320,7 @@ vewhere(wp)
  * Count and print the number of lines from top of file to mark
  */
 EXPORT void
-vswhere(wp)
-	ewin_t	*wp;
+vswhere(ewin_t *wp)
 {
 	if (wp->markvalid)
 		writemsg(wp, "+Line: %lld", (Llong)where(wp, wp->mark));
@@ -350,8 +332,7 @@ vswhere(wp)
  * Count and print the number of lines from end of file to mark
  */
 EXPORT void
-vsewhere(wp)
-	ewin_t	*wp;
+vsewhere(ewin_t *wp)
 {
 	if (wp->markvalid)
 		writemsg(wp, "-Line: %lld", (Llong)(where(wp, wp->eof) - where(wp, wp->mark) + 1));
@@ -363,9 +344,7 @@ vsewhere(wp)
  * Count the number of lines from top of file to location
  */
 LOCAL epos_t
-where(wp, loc)
-		ewin_t	*wp;
-	register epos_t loc;
+where(ewin_t *wp, register epos_t loc)
 {
 	register epos_t newdot = (epos_t)0;
 	register epos_t	line = 0;
@@ -384,8 +363,7 @@ where(wp, loc)
  * Quote next character to control character and insert it 'curnum' times
  */
 EXPORT void
-vquote(wp)
-	ewin_t	*wp;
+vquote(ewin_t *wp)
 {
 	writemsg(wp, "^ Quote:");
 	flush();
@@ -401,8 +379,7 @@ vquote(wp)
  * Quote next character to 8 bit control character and insert it 'curnum' times
  */
 EXPORT void
-v8cntlq(wp)
-	ewin_t	*wp;
+v8cntlq(ewin_t *wp)
 {
 	writemsg(wp, "~^ Quote:");
 	flush();
@@ -417,8 +394,7 @@ v8cntlq(wp)
  * Quote next character to 8 bit character and insert it 'curnum' times
  */
 EXPORT void
-v8quote(wp)
-	ewin_t	*wp;
+v8quote(ewin_t *wp)
 {
 	writemsg(wp, "~ Quote:");
 	flush();
@@ -434,8 +410,7 @@ v8quote(wp)
  * XXX or on a world where the low 7 bits are ASCII compatible.
  */
 LOCAL int
-tocntrl(c)
-	register Uchar c;
+tocntrl(register int c)
 {
 	if (c == '?')
 		return (DEL);
@@ -459,8 +434,7 @@ tocntrl(c)
  * Quote next character from hex input and insert it 'curnum' times
  */
 EXPORT void
-vhex(wp)
-	ewin_t	*wp;
+vhex(ewin_t *wp)
 {
 	int	i;
 	char	hbuf[5];
@@ -482,8 +456,7 @@ vhex(wp)
  * XXX is this the right way ? It is in the manual ?!?
  */
 EXPORT void
-vopen(wp)
-	ewin_t	*wp;
+vopen(ewin_t *wp)
 {
 	wp->lastch = '\n';
 	vnorm(wp);
@@ -496,8 +469,7 @@ vopen(wp)
  * XXX is this the right way ? It is in the manual ?!?
  */
 EXPORT void
-vsopen(wp)
-	ewin_t	*wp;
+vsopen(ewin_t *wp)
 {
 	vopen(wp);
 	setmark(wp, wp->dot+wp->curnum);
@@ -507,8 +479,7 @@ vsopen(wp)
  * Edit vedhelp file
  */
 EXPORT void
-vhelp(wp)
-	ewin_t	*wp;
+vhelp(ewin_t *wp)
 {
 	if (! getcmdchar(wp, "yY", "HELP?(Y/N) "))
 		return;

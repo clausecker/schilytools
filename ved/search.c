@@ -52,23 +52,21 @@ static	UConst char sccsid[] =
 
 #define	SEARCHSIZE 4096
 
-EXPORT	BOOL	issimple	__PR((Uchar* pattern, int length));
-LOCAL	epos_t	searchchar	__PR((ewin_t *wp, epos_t begin, int ch));
-EXPORT	epos_t	srevchar	__PR((ewin_t *wp, epos_t begin, int ch));
-EXPORT	epos_t	search		__PR((ewin_t *wp, epos_t begin, Uchar* pattern, int patsize, BOOL domark));
-EXPORT	epos_t	reverse		__PR((ewin_t *wp, epos_t begin, Uchar* pattern, int patsize, BOOL domark));
-LOCAL	BOOL	simplesearch	__PR((Uchar* searchstr, int searchlen, Uchar* pattern, int patlen, Uchar** beginp, Uchar** endp));
-LOCAL	BOOL	simplereverse	__PR((Uchar* searchstr, int searchlen, Uchar* pattern, int patlen, Uchar** beginp, Uchar** endp));
-LOCAL	epos_t	searchdone	__PR((ewin_t *wp, epos_t start, epos_t ret, BOOL domark));
+EXPORT	BOOL	issimple(Uchar* pattern, int length);
+LOCAL	epos_t	searchchar(ewin_t *wp, epos_t begin, int ch);
+EXPORT	epos_t	srevchar(ewin_t *wp, epos_t begin, int ch);
+EXPORT	epos_t	search(ewin_t *wp, epos_t begin, Uchar* pattern, int patsize, BOOL domark);
+EXPORT	epos_t	reverse(ewin_t *wp, epos_t begin, Uchar* pattern, int patsize, BOOL domark);
+LOCAL	BOOL	simplesearch(Uchar* searchstr, int searchlen, Uchar* pattern, int patlen, Uchar** beginp, Uchar** endp);
+LOCAL	BOOL	simplereverse(Uchar* searchstr, int searchlen, Uchar* pattern, int patlen, Uchar** beginp, Uchar** endp);
+LOCAL	epos_t	searchdone(ewin_t *wp, epos_t start, epos_t ret, BOOL domark);
 
 /*
  * Check if the pattern contains special characters of the pattern matcher.
  * Do not look for characters that may be used only inside of a character set.
  */
 EXPORT BOOL
-issimple(pattern, length)
-	register Uchar	*pattern;
-	register int	length;
+issimple(register Uchar *pattern, register int length)
 {
 	while (length-- > 0) {
 		switch (*pattern++) {
@@ -87,10 +85,7 @@ issimple(pattern, length)
  * Search forwards for a one character 'pattern'.
  */
 LOCAL epos_t
-searchchar(wp, begin, ch)
-	ewin_t	*wp;
-	epos_t	begin;
-	Uchar	ch;
+searchchar(ewin_t *wp, epos_t begin, int ch)
 {
 	register headr_t	*linkp;
 	register Uchar		*stuff;
@@ -121,10 +116,7 @@ searchchar(wp, begin, ch)
  * Search backwards for a one character 'pattern'.
  */
 EXPORT epos_t
-srevchar(wp, begin, ch)
-	ewin_t	*wp;
-	epos_t	begin;
-	Uchar	ch;
+srevchar(ewin_t *wp, epos_t begin, int ch)
 {
 	register headr_t	*linkp;
 	register Uchar		*stuff;
@@ -155,12 +147,7 @@ srevchar(wp, begin, ch)
  * Search forwards for 'pattern' doing the appropriate optimizations.
  */
 EXPORT epos_t
-search(wp, begin, pattern, patsize, domark)
-	ewin_t	*wp;
-	epos_t	begin;
-	Uchar	*pattern;
-	int	patsize;
-	BOOL	domark;
+search(ewin_t *wp, epos_t begin, Uchar *pattern, int patsize, BOOL domark)
 {
 	Uchar	searchstr[SEARCHSIZE + 1];
 	int	aux[SEARCHSIZE];	/* Nobody should be able to type such*/
@@ -279,12 +266,7 @@ search(wp, begin, pattern, patsize, domark)
  * Decrement 'begin' first to make sure we will not find the same place twice.
  */
 EXPORT epos_t
-reverse(wp, begin, pattern, patsize, domark)
-	ewin_t	*wp;
-	epos_t	begin;
-	Uchar	*pattern;
-	int	patsize;
-	BOOL	domark;
+reverse(ewin_t *wp, epos_t begin, Uchar *pattern, int patsize, BOOL domark)
 {
 	Uchar	searchstr[SEARCHSIZE + 1];
 	int	aux[SEARCHSIZE];	/* Nobody should be able to type such*/
@@ -386,13 +368,8 @@ reverse(wp, begin, pattern, patsize, domark)
  * endp points to character the after the last matching character.
  */
 LOCAL BOOL
-simplesearch(searchstr, searchlen, pattern, patlen, beginp, endp)
-	Uchar	*searchstr;	/* buffer to be searched	   */
-	int	searchlen;	/* length of buffer to be searched */
-	Uchar	*pattern;	/* search pattern		   */
-	int	patlen;		/* length of search pattern	   */
-	Uchar	**beginp;	/* start 'return' value		   */
-	Uchar	**endp;		/* end 'return' value		   */
+simplesearch(Uchar *searchstr, int searchlen, Uchar *pattern, int patlen,
+		Uchar **beginp, Uchar **endp)
 {
 	register Uchar	*str;
 	register Uchar	*pat;
@@ -429,13 +406,8 @@ simplesearch(searchstr, searchlen, pattern, patlen, beginp, endp)
  * endp points to character the after the last matching character.
  */
 LOCAL BOOL
-simplereverse(searchstr, searchlen, pattern, patlen, beginp, endp)
-		Uchar	*searchstr;	/* buffer to be searched	   */
-	register int	searchlen;	/* length of buffer to be searched */
-		Uchar	*pattern;	/* search pattern		   */
-		int	patlen;		/* length of search pattern	   */
-		Uchar	**beginp;	/* start 'return' value		   */
-		Uchar	**endp;		/* end 'return' value		   */
+simplereverse(Uchar *searchstr, register int searchlen, Uchar *pattern,
+		int patlen, Uchar **beginp, Uchar **endp)
 {
 	register Uchar	*str;
 	register Uchar	*pat;
@@ -468,11 +440,7 @@ simplereverse(searchstr, searchlen, pattern, patlen, beginp, endp)
  * found pattern if wanted.
  */
 LOCAL epos_t
-searchdone(wp, start, ret, domark)
-	ewin_t	*wp;
-	epos_t	start;
-	epos_t	ret;
-	BOOL	domark;
+searchdone(ewin_t *wp, epos_t start, epos_t ret, BOOL domark)
 {
 	if (domark)
 		setmark(wp, start);

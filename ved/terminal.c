@@ -74,39 +74,38 @@ char f_scr_up		= 0;	/* Function scroll up			*/
 char f_scr_down		= 0;	/* Function scroll down			*/
 
 #ifdef SIGWINCH
-LOCAL	void	winch		__PR((int signo));
+LOCAL	void	winch(int signo);
 #endif
-EXPORT	Uchar	*t_start	__PR((ewin_t *wp));
-EXPORT	void	t_begin		__PR((void));
-EXPORT	void	t_done		__PR((void));
-EXPORT	void	t_error		__PR((ewin_t *wp, char *s));
-EXPORT	void	t_home		__PR((ewin_t *wp));
-EXPORT	void	t_left		__PR((ewin_t *wp, int n));
-EXPORT	void	t_right		__PR((ewin_t *wp, int n));
-EXPORT	void	t_up		__PR((ewin_t *wp, int n));
-EXPORT	void	t_down		__PR((ewin_t *wp, int n));
-EXPORT	void	t_move		__PR((ewin_t *wp, int row, int col));
-EXPORT	void	t_move_abs	__PR((ewin_t *wp, int row, int col));
-EXPORT	void	t_clear		__PR((ewin_t *wp));
-EXPORT	void	t_cleos		__PR((ewin_t *wp));
-EXPORT	void	t_cleol		__PR((ewin_t *wp));
-EXPORT	void	t__cleol	__PR((ewin_t *wp, int do_move));
-EXPORT	void	t_insch		__PR((ewin_t *wp, char *str));
-EXPORT	void	t_insln		__PR((ewin_t *wp, int n));
-EXPORT	void	t_delch		__PR((ewin_t *wp, int n));
-EXPORT	void	t_delln		__PR((ewin_t *wp, int n));
-EXPORT	void	t_alt		__PR((char *str));
-EXPORT	void	t_setscroll	__PR((ewin_t *wp, int beg, int end));
-EXPORT	void	t_scrup		__PR((ewin_t *wp, int n));
-EXPORT	void	t_scrdown	__PR((ewin_t *wp, int n));
+EXPORT	Uchar	*t_start(ewin_t *wp);
+EXPORT	void	t_begin(void);
+EXPORT	void	t_done(void);
+EXPORT	void	t_error(ewin_t *wp, char *s);
+EXPORT	void	t_home(ewin_t *wp);
+EXPORT	void	t_left(ewin_t *wp, int n);
+EXPORT	void	t_right(ewin_t *wp, int n);
+EXPORT	void	t_up(ewin_t *wp, int n);
+EXPORT	void	t_down(ewin_t *wp, int n);
+EXPORT	void	t_move(ewin_t *wp, int row, int col);
+EXPORT	void	t_move_abs(ewin_t *wp, int row, int col);
+EXPORT	void	t_clear(ewin_t *wp);
+EXPORT	void	t_cleos(ewin_t *wp);
+EXPORT	void	t_cleol(ewin_t *wp);
+EXPORT	void	t__cleol(ewin_t *wp, int do_move);
+EXPORT	void	t_insch(ewin_t *wp, char *str);
+EXPORT	void	t_insln(ewin_t *wp, int n);
+EXPORT	void	t_delch(ewin_t *wp, int n);
+EXPORT	void	t_delln(ewin_t *wp, int n);
+EXPORT	void	t_alt(char *str);
+EXPORT	void	t_setscroll(ewin_t *wp, int beg, int end);
+EXPORT	void	t_scrup(ewin_t *wp, int n);
+EXPORT	void	t_scrdown(ewin_t *wp, int n);
 
 /*
  * Support for run-time window size changes.
  */
 #ifdef SIGWINCH
 LOCAL void
-winch(signo)
-	int	signo;
+winch(int signo)
 {
 #if	defined(TIOCGWINSZ) || defined(TIOCGSIZE)
 		extern	ewin_t	rootwin;
@@ -183,8 +182,7 @@ winch(signo)
  *		!= NULL	- error message
  */
 EXPORT Uchar *
-t_start(wp)
-	ewin_t	*wp;
+t_start(ewin_t *wp)
 {
 	Uchar	*emsg;
 
@@ -244,7 +242,7 @@ t_start(wp)
  * This is the function that is intended to be called from upper level.
  */
 EXPORT void
-t_begin()
+t_begin(void)
 {
 	tty_init();
 }
@@ -254,7 +252,7 @@ t_begin()
  * This is the function that is intended to be called from upper level.
  */
 EXPORT void
-t_done()
+t_done(void)
 {
 	tty_term();
 }
@@ -264,9 +262,7 @@ t_done()
  * not available with the current terminal.
  */
 EXPORT void
-t_error(wp, s)
-	ewin_t	*wp;
-	char	*s;
+t_error(ewin_t *wp, char *s)
 {
 	if (f_move_cursor) {
 		writemsg(wp, "missing terminal cap: %s ", s);
@@ -283,8 +279,7 @@ t_error(wp, s)
  * Do not the emulated t_move(). It may not always work correctly.
  */
 EXPORT void
-t_home(wp)
-	ewin_t	*wp;
+t_home(ewin_t *wp)
 {
 	if (TTYhome) {
 		(*TTYhome)();
@@ -301,9 +296,7 @@ t_home(wp)
  * Be smart and use the function that will emmit the fewest number of chars.
  */
 EXPORT void
-t_left(wp, n)
-		ewin_t	*wp;
-	register int	n;
+t_left(ewin_t *wp, register int n)
 {
 	if (n > cpos.hp)
 		n = cpos.hp;
@@ -322,9 +315,7 @@ t_left(wp, n)
  * Be smart and use the function that will emmit the fewest number of chars.
  */
 EXPORT void
-t_right(wp, n)
-		ewin_t	*wp;
-	register int	n;
+t_right(ewin_t *wp, register int n)
 {
 	if (n > wp->llen - cpos.hp)
 		n = wp->llen - cpos.hp;
@@ -343,9 +334,7 @@ t_right(wp, n)
  * Be smart and use the function that will emmit the fewest number of chars.
  */
 EXPORT void
-t_up(wp, n)
-		ewin_t	*wp;
-	register int	n;
+t_up(ewin_t *wp, register int n)
 {
 	if (n > cpos.vp)
 		n = cpos.vp;
@@ -364,9 +353,7 @@ t_up(wp, n)
  * Be smart and use the function that will emmit the fewest number of chars.
  */
 EXPORT void
-t_down(wp, n)
-		ewin_t	*wp;
-	register int	n;
+t_down(ewin_t *wp, register int n)
 {
 	if (n > wp->psize - cpos.vp)
 		n = wp->psize - cpos.vp;
@@ -384,10 +371,7 @@ t_down(wp, n)
  * Move cursor. Try to use relative cursor movement if possible.
  */
 EXPORT void
-t_move(wp, row, col)	/* y , x */
-		ewin_t	*wp;
-	register int	row;
-	register int	col;
+t_move(ewin_t *wp, register int row, register int col)
 {
 	register int	size;
 
@@ -423,10 +407,7 @@ t_move(wp, row, col)	/* y , x */
  * Move cursor. Only absolute cursor movement allowed.
  */
 EXPORT void
-t_move_abs(wp, row, col)	/* y , x */
-	ewin_t	*wp;
-	int	row;
-	int	col;
+t_move_abs(ewin_t *wp, int row, int col)
 {
 	if (TTYcursor) {
 		(*TTYcursor)(cpos.vp = row, cpos.hp = col);
@@ -443,8 +424,7 @@ t_move_abs(wp, row, col)	/* y , x */
  * Clear screen.
  */
 EXPORT void
-t_clear(wp)
-	ewin_t	*wp;
+t_clear(ewin_t *wp)
 {
 	if (TTYclrscreen) {
 		(*TTYclrscreen)(wp);
@@ -462,8 +442,7 @@ t_clear(wp)
  * Be smart and use emulation if necessary.
  */
 EXPORT void
-t_cleos(wp)
-	ewin_t	*wp;
+t_cleos(ewin_t *wp)
 {
 	if (TTYclr_endscr) {
 		(*TTYclr_endscr)(wp);
@@ -494,8 +473,7 @@ t_cleos(wp)
  * Clear from cursor to end of line.
  */
 EXPORT void
-t_cleol(wp)
-	ewin_t	*wp;
+t_cleol(ewin_t *wp)
 {
 	t__cleol(wp, 1);
 }
@@ -505,9 +483,7 @@ t_cleol(wp)
  * Be smart and use emulation if necessary.
  */
 EXPORT void
-t__cleol(wp, do_move)
-	ewin_t	*wp;
-	int	do_move;
+t__cleol(ewin_t *wp, int do_move)
 {
 	if (TTYclrendln) {
 		(*TTYclrendln)();
@@ -538,10 +514,7 @@ t__cleol(wp, do_move)
  * Insert n chars.
  */
 EXPORT void
-t_insch(wp, str)
-	ewin_t	*wp;
-	char	*str;
-
+t_insch(ewin_t *wp, char *str)
 {
 	if (TTYinschars) {
 		(*TTYinschars)(str);
@@ -555,9 +528,7 @@ t_insch(wp, str)
  * Insert n lines.
  */
 EXPORT void
-t_insln(wp, n)
-	ewin_t	*wp;
-	int	n;
+t_insln(ewin_t *wp, int n)
 {
 	if (n <= 0)
 		return;
@@ -578,9 +549,7 @@ t_insln(wp, n)
  * Delete n chars.
  */
 EXPORT void
-t_delch(wp, n)
-	ewin_t	*wp;
-	int	n;
+t_delch(ewin_t *wp, int n)
 {
 	if (n <= 0)
 		return;
@@ -594,9 +563,7 @@ t_delch(wp, n)
  * Delete n lines.
  */
 EXPORT void
-t_delln(wp, n)
-	ewin_t	*wp;
-	int	n;
+t_delln(ewin_t *wp, int n)
 {
 	if (n <= 0)
 		return;
@@ -620,8 +587,7 @@ t_delln(wp, n)
  * Output 'string' in stand-out mode.
  */
 EXPORT void
-t_alt(str)
-	char	*str;
+t_alt(char *str)
 {
 	if (TTYaltvideo)
 		(*TTYaltvideo)(str);
@@ -633,10 +599,7 @@ t_alt(str)
  * Set scrolling region.
  */
 EXPORT void
-t_setscroll(wp, beg, end)
-		ewin_t	*wp;
-	register int	beg;
-	register int	end;
+t_setscroll(ewin_t *wp, register int beg, register int end)
 {
 	if (end > wp->psize)
 		end = wp->psize;
@@ -655,9 +618,7 @@ t_setscroll(wp, beg, end)
  * Scroll content of current scrolling region up.
  */
 EXPORT void
-t_scrup(wp, n)
-		ewin_t	*wp;
-	register int	n;
+t_scrup(ewin_t *wp, register int n)
 {
 	if (n > wp->psize - cpos.vp)
 		n = wp->psize - cpos.vp;
@@ -675,9 +636,7 @@ t_scrup(wp, n)
  * Scroll content of current scrolling region down.
  */
 EXPORT void
-t_scrdown(wp, n)
-		ewin_t	*wp;
-	register int	n;
+t_scrdown(ewin_t *wp, register int n)
 {
 	if (n > cpos.vp)
 		n = cpos.vp;

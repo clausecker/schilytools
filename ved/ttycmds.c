@@ -50,25 +50,25 @@ static	UConst char sccsid[] =
 #include "ttys.h"
 #include <schily/termcap.h>
 
-LOCAL	int (*sputchar)		__PR((int c))	= 0;	/* scr putc for tputs*/
+LOCAL	int (*sputchar)(int c)	= 0;	/* scr putc for tputs*/
 
-EXPORT	void (*TTYclrscreen)	__PR((ewin_t *wp))	= 0;	/* clr screen */
-EXPORT	void (*TTYclr_endscr)	__PR((ewin_t *wp))	= 0;	/* clr to end of scr */
-EXPORT	void (*TTYclrendln)	__PR((void))	= 0;	/* clr to end of line*/
-EXPORT	void (*TTYdelchars)	__PR((int))	= 0;	/* delete chars */
-EXPORT	void (*TTYdellines)	__PR((int))	= 0;	/* delete lines */
-EXPORT	void (*TTYinschars)	__PR((char *))	= 0;	/* insert chars */
-EXPORT	void (*TTYinslines)	__PR((int))	= 0;	/* insert lines */
-EXPORT	void (*TTYaltvideo)	__PR((char *))	= 0;	/* alternate video */
-EXPORT	void (*TTYhome)		__PR((void))	= 0;	/* cursor home */
-EXPORT	void (*TTYup)		__PR((int))	= 0;	/* cursor up */
-EXPORT	void (*TTYdown)		__PR((int))	= 0;	/* cursor down */
-EXPORT	void (*TTYleft)		__PR((int))	= 0;	/* cursor left */
-EXPORT	void (*TTYright)	__PR((int))	= 0;	/* cursor right */
-EXPORT	void (*TTYcursor)	__PR((int y, int x)) = 0; /* move cursor abs */
-EXPORT	void (*TTYsscroll)	__PR((int, int)) = 0;	/* set scroll region */
-EXPORT	void (*TTYsup)		__PR((int))	= 0;	/* scroll up */
-EXPORT	void (*TTYsdown)	__PR((int))	= 0;	/* scroll down */
+EXPORT	void (*TTYclrscreen)(ewin_t *wp)	= 0;	/* clr screen */
+EXPORT	void (*TTYclr_endscr)(ewin_t *wp)	= 0;	/* clr to end of scr */
+EXPORT	void (*TTYclrendln)(void)	= 0;	/* clr to end of line*/
+EXPORT	void (*TTYdelchars)(int)	= 0;	/* delete chars */
+EXPORT	void (*TTYdellines)(int)	= 0;	/* delete lines */
+EXPORT	void (*TTYinschars)(char *)	= 0;	/* insert chars */
+EXPORT	void (*TTYinslines)(int)	= 0;	/* insert lines */
+EXPORT	void (*TTYaltvideo)(char *)	= 0;	/* alternate video */
+EXPORT	void (*TTYhome)(void)	= 0;	/* cursor home */
+EXPORT	void (*TTYup)(int)	= 0;	/* cursor up */
+EXPORT	void (*TTYdown)(int)	= 0;	/* cursor down */
+EXPORT	void (*TTYleft)(int)	= 0;	/* cursor left */
+EXPORT	void (*TTYright)(int)	= 0;	/* cursor right */
+EXPORT	void (*TTYcursor)(int y, int x) = 0; /* move cursor abs */
+EXPORT	void (*TTYsscroll)(int, int) = 0;	/* set scroll region */
+EXPORT	void (*TTYsup)(int)	= 0;	/* scroll up */
+EXPORT	void (*TTYsdown)(int)	= 0;	/* scroll down */
 
 
 LOCAL	char	_stbuf[1024];	/* storage for the decoded termcap entries */
@@ -223,49 +223,49 @@ LOCAL	char	**tfkeys[] = {
 		&K10, &K11, &K12, &K13, &K14, &K15, &K16, &K17, &K18, &K19,
 		};
 
-EXPORT	char *	tty_start	__PR((int (*)(int c)));
-LOCAL	void	tputstr		__PR((char *s));
-EXPORT	char **	tty_entry	__PR((void));
-EXPORT	void	tty_init	__PR((void));
-EXPORT	void	tty_term	__PR((void));
-EXPORT	char *	tty_fkey	__PR((int n));
-EXPORT	int	tty_pagesize	__PR((void));
-EXPORT	int	tty_linelength	__PR((void));
-LOCAL	void	cur_abs		__PR((int y, int x));
-LOCAL	void	cl_screen	__PR((ewin_t *wp));
-LOCAL	void	cl_e_screen	__PR((ewin_t *wp));
-LOCAL	void	cl_e_line	__PR((void));
-LOCAL	void	home_cursor	__PR((void));
-LOCAL	void	up_S		__PR((int n));
-LOCAL	void	up_M		__PR((int n));
-LOCAL	void	down_S		__PR((int n));
-LOCAL	void	down_M		__PR((int n));
-LOCAL	void	left_S		__PR((int n));
-LOCAL	void	left_M		__PR((int n));
-LOCAL	void	right_S		__PR((int n));
-LOCAL	void	right_M		__PR((int n));
-LOCAL	void	del_c_S		__PR((int n));
-LOCAL	void	del_c_M		__PR((int n));
-LOCAL	void	del_l_S		__PR((int n));
-LOCAL	void	del_l_M		__PR((int n));
-LOCAL	void	ins_c_S		__PR((char *str));
-LOCAL	void	ins_c_M		__PR((char *str));
-LOCAL	void	ins_str		__PR((char *str));
-LOCAL	void	ins_l_S		__PR((int n));
-LOCAL	void	ins_l_M		__PR((int n));
+EXPORT	char *	tty_start(int (*)(int c));
+LOCAL	void	tputstr(char *s);
+EXPORT	char **	tty_entry(void);
+EXPORT	void	tty_init(void);
+EXPORT	void	tty_term(void);
+EXPORT	char *	tty_fkey(int n);
+EXPORT	int	tty_pagesize(void);
+EXPORT	int	tty_linelength(void);
+LOCAL	void	cur_abs(int y, int x);
+LOCAL	void	cl_screen(ewin_t *wp);
+LOCAL	void	cl_e_screen(ewin_t *wp);
+LOCAL	void	cl_e_line(void);
+LOCAL	void	home_cursor(void);
+LOCAL	void	up_S(int n);
+LOCAL	void	up_M(int n);
+LOCAL	void	down_S(int n);
+LOCAL	void	down_M(int n);
+LOCAL	void	left_S(int n);
+LOCAL	void	left_M(int n);
+LOCAL	void	right_S(int n);
+LOCAL	void	right_M(int n);
+LOCAL	void	del_c_S(int n);
+LOCAL	void	del_c_M(int n);
+LOCAL	void	del_l_S(int n);
+LOCAL	void	del_l_M(int n);
+LOCAL	void	ins_c_S(char *str);
+LOCAL	void	ins_c_M(char *str);
+LOCAL	void	ins_str(char *str);
+LOCAL	void	ins_l_S(int n);
+LOCAL	void	ins_l_M(int n);
 #ifdef	__needed__
-LOCAL	void	alt_S_Svideo	__PR((char *str));
+LOCAL	void	alt_S_Svideo(char *str);
 #endif
-LOCAL	void	alt_S_video	__PR((char *str));
-LOCAL	void	alt_B_video	__PR((char *str));
-LOCAL	void	alt_U_video	__PR((char *str));
-LOCAL	void	sscr		__PR((int b, int e));
-LOCAL	void	sup_S		__PR((int n));
-LOCAL	void	sup_M		__PR((int n));
-LOCAL	void	sdown_S		__PR((int n));
-LOCAL	void	sdown_M		__PR((int n));
-LOCAL	void	gettc		__PR((void));
-LOCAL	void	setupttycmds	__PR((void));
+LOCAL	void	alt_S_video(char *str);
+LOCAL	void	alt_B_video(char *str);
+LOCAL	void	alt_U_video(char *str);
+LOCAL	void	sscr(int b, int e);
+LOCAL	void	sup_S(int n);
+LOCAL	void	sup_M(int n);
+LOCAL	void	sdown_S(int n);
+LOCAL	void	sdown_M(int n);
+LOCAL	void	gettc(void);
+LOCAL	void	setupttycmds(void);
 
 
 /*
@@ -282,8 +282,7 @@ LOCAL	void	setupttycmds	__PR((void));
  *	!= NULL	- pointer to string with error message
  */
 EXPORT char *
-tty_start(outchar)
-	int (*outchar) __PR((int c));
+tty_start(int (*outchar)(int c))
 {
 		int	ret;
 	static	char	noterm[] = "unknown";
@@ -369,8 +368,7 @@ tty_start(outchar)
 }
 
 LOCAL void
-tputstr(s)
-	register char	*s;
+tputstr(register char *s)
 {
 	while (*s) {
 		if (*s == '\n')
@@ -383,7 +381,7 @@ tputstr(s)
  * Return space to be used by tgetstr()
  */
 EXPORT char **
-tty_entry()
+tty_entry(void)
 {
 	return (&stbp);
 }
@@ -392,7 +390,7 @@ tty_entry()
  * Put Terminal into a mode useful for the TERMCAP packet.
  */
 EXPORT void
-tty_init()
+tty_init(void)
 {
 	if (!XT) GT = 0;		/* Do not use tabs if destructive */
 
@@ -409,7 +407,7 @@ tty_init()
  * Restore Terminal mode to general purpose mode.
  */
 EXPORT void
-tty_term()
+tty_term(void)
 {
 	if (VE && sputchar)
 		tputs(VE, 0, sputchar);
@@ -424,8 +422,7 @@ tty_term()
  * Return decoded strings for function keys.
  */
 EXPORT char *
-tty_fkey(n)
-	int	n;
+tty_fkey(int n)
 {
 	if (n >= 0 && n < (sizeof (tfkeys)/sizeof (tfkeys[0])))
 		return (*tfkeys[n]);
@@ -436,7 +433,7 @@ tty_fkey(n)
  * Return pagesize from TERMCAP entry for TERM.
  */
 EXPORT int
-tty_pagesize()
+tty_pagesize(void)
 {
 	return (pagesize);
 }
@@ -445,7 +442,7 @@ tty_pagesize()
  * Return linelength from TERMCAP entry for TERM.
  */
 EXPORT int
-tty_linelength()
+tty_linelength(void)
 {
 	return (linelength);
 }
@@ -454,9 +451,7 @@ tty_linelength()
  * move cursor absolute (Y/row/vpos, X/col/hpos)
  */
 LOCAL void
-cur_abs(y, x)
-	int	y;
-	int	x;
+cur_abs(int y, int x)
 {
 	tputs(tgoto(CM, x, y), 0, sputchar);
 }
@@ -465,8 +460,7 @@ cur_abs(y, x)
  * clear screen
  */
 LOCAL void
-cl_screen(wp)
-	ewin_t	*wp;
+cl_screen(ewin_t *wp)
 {
 	tputs(CL, wp->psize, sputchar);
 }
@@ -475,8 +469,7 @@ cl_screen(wp)
  * clear from cursor to end of screen
  */
 LOCAL void
-cl_e_screen(wp)
-	ewin_t	*wp;
+cl_e_screen(ewin_t *wp)
 {
 	tputs(CD, wp->psize-cpos.vp, sputchar);
 }
@@ -485,7 +478,7 @@ cl_e_screen(wp)
  * clear from cursor to end of line
  */
 LOCAL void
-cl_e_line()
+cl_e_line(void)
 {
 	tputs(CE, 1, sputchar);
 }
@@ -494,7 +487,7 @@ cl_e_line()
  * home cursor
  */
 LOCAL void
-home_cursor()
+home_cursor(void)
 {
 	tputs(HO, 0, sputchar);
 }
@@ -503,8 +496,7 @@ home_cursor()
  * cursor up - using non parameter mode
  */
 LOCAL void
-up_S(n)
-	register int n;
+up_S(register int n)
 {
 	while (--n >= 0)
 		tputs(UP, 0, sputchar);
@@ -514,8 +506,7 @@ up_S(n)
  * cursor up - parameter mode
  */
 LOCAL void
-up_M(n)
-	int	n;
+up_M(int n)
 {
 	tputs(tgoto(UP_PARM, 0, n), n, sputchar);
 }
@@ -524,8 +515,7 @@ up_M(n)
  * cursor down - using non parameter mode
  */
 LOCAL void
-down_S(n)
-	register int n;
+down_S(register int n)
 {
 	while (--n >= 0)
 		tputs(DO, 0, sputchar);
@@ -535,8 +525,7 @@ down_S(n)
  * cursor down - parameter mode
  */
 LOCAL void
-down_M(n)
-	int	n;
+down_M(int n)
 {
 	tputs(tgoto(DOWN_PARM, 0, n), n, sputchar);
 }
@@ -545,8 +534,7 @@ down_M(n)
  * cursor left - using non parameter mode
  */
 LOCAL void
-left_S(n)
-	register int n;
+left_S(register int n)
 {
 	while (--n >= 0)
 		tputs(BC, 0, sputchar);
@@ -556,8 +544,7 @@ left_S(n)
  * cursor left - parameter mode
  */
 LOCAL void
-left_M(n)
-	int	n;
+left_M(int n)
 {
 	tputs(tgoto(LEFT_PARM, 0, n), n, sputchar);
 }
@@ -566,8 +553,7 @@ left_M(n)
  * cursor right - using non parameter mode
  */
 LOCAL void
-right_S(n)
-	register int n;
+right_S(register int n)
 {
 	while (--n >= 0)
 		tputs(ND, 0, sputchar);
@@ -577,8 +563,7 @@ right_S(n)
  * cursor right - parameter mode
  */
 LOCAL void
-right_M(n)
-	int	n;
+right_M(int n)
 {
 	tputs(tgoto(RIGHT_PARM, 0, n), n, sputchar);
 }
@@ -587,8 +572,7 @@ right_M(n)
  * delete chars - using non parameter mode
  */
 LOCAL void
-del_c_S(n)
-	register int n;
+del_c_S(register int n)
 {
 	while (--n >= 0)
 		tputs(DC, 0, sputchar);
@@ -598,8 +582,7 @@ del_c_S(n)
  * delete chars - parameter mode
  */
 LOCAL void
-del_c_M(n)
-	int	n;
+del_c_M(int n)
 {
 	tputs(tgoto(DC_PARM, 0, n), n, sputchar);
 }
@@ -608,8 +591,7 @@ del_c_M(n)
  * delete lines - using non parameter mode
  */
 LOCAL void
-del_l_S(n)
-	register int n;
+del_l_S(register int n)
 {
 	while (--n >= 0)
 		tputs(DL, 0, sputchar);
@@ -619,8 +601,7 @@ del_l_S(n)
  * delete lines - parameter mode
  */
 LOCAL void
-del_l_M(n)
-	int	n;
+del_l_M(int n)
 {
 	tputs(tgoto(DL_PARM, 0, n), n, sputchar);
 }
@@ -629,8 +610,7 @@ del_l_M(n)
  * insert chars - using non parameter mode
  */
 LOCAL void
-ins_c_S(str)
-	register char *str;
+ins_c_S(register char *str)
 {
 	while (*str) {
 		tputs(IC, 0, sputchar);
@@ -642,8 +622,7 @@ ins_c_S(str)
  * insert chars - parameter mode
  */
 LOCAL void
-ins_c_M(str)
-	char *str;
+ins_c_M(char *str)
 {
 	int	n = strlen(str);
 
@@ -655,8 +634,7 @@ ins_c_M(str)
  * insert string
  */
 LOCAL void
-ins_str(str)
-	char *str;
+ins_str(char *str)
 {
 	tputs(IM, 0, sputchar);
 	tputstr(str);
@@ -667,8 +645,7 @@ ins_str(str)
  * insert lines - using non parameter mode
  */
 LOCAL void
-ins_l_S(n)
-	register int n;
+ins_l_S(register int n)
 {
 	while (--n >= 0)
 		tputs(AL, 0, sputchar);
@@ -678,8 +655,7 @@ LOCAL void
 /*
  * insert lines - parameter mode
  */
-ins_l_M(n)
-	int	n;
+ins_l_M(int n)
 {
 	tputs(tgoto(AL_PARM, 0, n), n, sputchar);
 }
@@ -690,8 +666,7 @@ ins_l_M(n)
  * XXX is this function possible with termcap?
  */
 LOCAL void
-alt_S_Svideo(str)
-	register char *str;
+alt_S_Svideo(register char *str)
 {
 	while (*str) {
 /*		tputs(SO XXX, 0, sputchar);*/
@@ -704,8 +679,7 @@ alt_S_Svideo(str)
  * alternate video - using Standout Mode
  */
 LOCAL void
-alt_S_video(str)
-	register char *str;
+alt_S_video(register char *str)
 {
 	tputs(SO, 0, sputchar);
 	tputstr(str);
@@ -716,8 +690,7 @@ alt_S_video(str)
  * alternate video - using Bold Mode
  */
 LOCAL void
-alt_B_video(str)
-	register char *str;
+alt_B_video(register char *str)
 {
 	tputs(MD, 0, sputchar);
 	tputstr(str);
@@ -728,8 +701,7 @@ alt_B_video(str)
  * alternate video - using Underline Mode
  */
 LOCAL void
-alt_U_video(str)
-	register char *str;
+alt_U_video(register char *str)
 {
 	tputs(US, 0, sputchar);
 	tputstr(str);
@@ -740,9 +712,7 @@ alt_U_video(str)
  * set scroll region
  */
 LOCAL void
-sscr(b, e)
-	int	b;
-	int	e;
+sscr(int b, int e)
 {
 	tputs(tgoto(CS, e, b), 0, sputchar);
 }
@@ -751,8 +721,7 @@ sscr(b, e)
  * scroll up - using non parameter mode
  */
 LOCAL void
-sup_S(n)
-	register int n;
+sup_S(register int n)
 {
 	while (--n >= 0)
 		tputs(SF, 0, sputchar);
@@ -762,8 +731,7 @@ sup_S(n)
  * scroll up - parameter mode
  */
 LOCAL void
-sup_M(n)
-	int	n;
+sup_M(int n)
 {
 	tputs(tgoto(SF_PARM, 0, n), n, sputchar);
 }
@@ -772,8 +740,7 @@ sup_M(n)
  * scroll down - using non parameter mode
  */
 LOCAL void
-sdown_S(n)
-	register int n;
+sdown_S(register int n)
 {
 	while (--n >= 0)
 		tputs(SR, 0, sputchar);
@@ -783,8 +750,7 @@ sdown_S(n)
  * scroll down - parameter mode
  */
 LOCAL void
-sdown_M(n)
-	int	n;
+sdown_M(int n)
 {
 	tputs(tgoto(SR_PARM, 0, n), n, sputchar);
 }
@@ -793,7 +759,7 @@ sdown_M(n)
  * Get Flags and Strings from Termcap Entry
  */
 LOCAL void
-gettc()
+gettc(void)
 {
 	register char	*np;
 	register char	**fp;
@@ -878,7 +844,7 @@ gettc()
 }
 
 LOCAL void
-setupttycmds()
+setupttycmds(void)
 {
 #ifdef CURSOR
 		char	*ku;

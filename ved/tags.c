@@ -45,21 +45,20 @@ LOCAL	Uchar	dotdot[NAMESIZE] =
 LOCAL	int	dotdotlen;
 LOCAL	int	taglevel;
 
-LOCAL	FILE	*tagfsearch	__PR((void));
-LOCAL	FILE	*tagfopen	__PR((void));
-EXPORT	int	gettag		__PR((Uchar** name));
-EXPORT	epos_t	searchtag	__PR((ewin_t *wp, epos_t opos));
-LOCAL	void	ts_push		__PR((ewin_t *wp));
-LOCAL	void	ts_pop		__PR((void));
-EXPORT	void	vtag		__PR((ewin_t *wp));
-EXPORT	void	gototag		__PR((ewin_t *wp, Uchar* tag));
-EXPORT	void	vrtag		__PR((ewin_t *wp));
-LOCAL	int	l_breakline	__PR((char *linebuf, int delim, char **array, int len));
+LOCAL	FILE	*tagfsearch(void);
+LOCAL	FILE	*tagfopen(void);
+EXPORT	int	gettag(Uchar** name);
+EXPORT	epos_t	searchtag(ewin_t *wp, epos_t opos);
+LOCAL	void	ts_push(ewin_t *wp);
+LOCAL	void	ts_pop(void);
+EXPORT	void	vtag(ewin_t *wp);
+EXPORT	void	gototag(ewin_t *wp, Uchar* tag);
+EXPORT	void	vrtag(ewin_t *wp);
+LOCAL	int	l_breakline(char *linebuf, int delim, char **array, int len);
 
 #ifdef nono
-main(ac, av)
-	int	ac;
-	char	*av[];
+int
+main(int ac, char *av[])
 {
 	register FILE	*f;
 	char	*array[3];
@@ -132,7 +131,7 @@ main(ac, av)
  * Search the tags file. Start at the current directory level.
  */
 LOCAL FILE *
-tagfsearch()
+tagfsearch(void)
 {
 	register FILE	*f = 0;
 	register Uchar	*p = &dotdot[dotdotlen];
@@ -152,7 +151,7 @@ tagfsearch()
  * Open the tag database. Use the path information in the 'tags' string.
  */
 LOCAL FILE *
-tagfopen()
+tagfopen(void)
 {
 	register FILE	*f = 0;
 	register Uchar	*p = tags;
@@ -188,8 +187,7 @@ tagfopen()
  * Find a named entry in the tag database
  */
 EXPORT int
-gettag(name)
-	Uchar	**name;
+gettag(Uchar **name)
 {
 	register FILE	*f;
 		char	*array[3];
@@ -302,9 +300,7 @@ gettag(name)
  * from the tag database.
  */
 EXPORT epos_t
-searchtag(wp, opos)
-	ewin_t	*wp;
-	epos_t	opos;
+searchtag(ewin_t *wp, epos_t opos)
 {
 		epos_t	pos;
 		BOOL	forw;
@@ -365,8 +361,7 @@ LOCAL	tstack	*tstackp;
  * Low level push tag stack routine
  */
 LOCAL void
-ts_push(wp)
-	ewin_t	*wp;
+ts_push(ewin_t *wp)
 {
 	register tstack	*tsp;
 
@@ -387,7 +382,7 @@ ts_push(wp)
  * Low level pop tag stack routine
  */
 LOCAL void
-ts_pop()
+ts_pop(void)
 {
 	register tstack	*tsp;
 
@@ -403,8 +398,7 @@ ts_pop()
  * Go to tag found on current cursor position
  */
 EXPORT void
-vtag(wp)
-	ewin_t	*wp;
+vtag(ewin_t *wp)
 {
 	Uchar	tbuf[512];
 	epos_t	pos;
@@ -430,9 +424,7 @@ extern	Uchar	notinword[];
  * Go to named tag
  */
 EXPORT void
-gototag(wp, tag)
-	ewin_t	*wp;
-	Uchar	*tag;
+gototag(ewin_t *wp, Uchar *tag)
 {
 	epos_t	pos;
 	BOOL	newfile = FALSE;
@@ -461,8 +453,7 @@ gototag(wp, tag)
  * Pop the tag stack
  */
 EXPORT void
-vrtag(wp)
-	ewin_t	*wp;
+vrtag(ewin_t *wp)
 {
 	BOOL	newfile = FALSE;
 
@@ -496,11 +487,8 @@ vrtag(wp)
  */
 
 LOCAL int
-l_breakline(linebuf, delim, array, len)
-		char	*linebuf;	/* source line, */
-	register char	delim;		/* broken at every delimiter, */
-	register char	*array[];	/* and returned in these */
-	register int	len;		/* the (maximum) number of pointers */
+l_breakline(char *linebuf, register int delim, register char *array[],
+		register int len)
 {
 	register char	*bp = linebuf;
 	register char	*ep;

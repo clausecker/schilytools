@@ -27,54 +27,52 @@ static	UConst char sccsid[] =
 #include "movedot.h"
 #include "terminal.h"
 
-EXPORT	BOOL	dosnl		__PR((ewin_t *wp, epos_t pos));
-EXPORT	void	vforw		__PR((ewin_t *wp));
-EXPORT	void	vsforw		__PR((ewin_t *wp));
-EXPORT	void	vwforw		__PR((ewin_t *wp));
-EXPORT	void	vswforw		__PR((ewin_t *wp));
-EXPORT	void	vrev		__PR((ewin_t *wp));
-EXPORT	void	vsrev		__PR((ewin_t *wp));
-EXPORT	void	vwrev		__PR((ewin_t *wp));
-EXPORT	void	vswrev		__PR((ewin_t *wp));
-EXPORT	void	vup		__PR((ewin_t *wp));
-EXPORT	void	vsup		__PR((ewin_t *wp));
-EXPORT	void	vpup		__PR((ewin_t *wp));
-EXPORT	void	vspup		__PR((ewin_t *wp));
-EXPORT	void	vdown		__PR((ewin_t *wp));
-EXPORT	void	vsdown		__PR((ewin_t *wp));
-EXPORT	void	vpdown		__PR((ewin_t *wp));
-EXPORT	void	vspdwn		__PR((ewin_t *wp));
-EXPORT	void	vpageup		__PR((ewin_t *wp));
-EXPORT	void	vspageup	__PR((ewin_t *wp));
-EXPORT	void	vpagedwn	__PR((ewin_t *wp));
-EXPORT	void	vspagedwn	__PR((ewin_t *wp));
-EXPORT	void	vend		__PR((ewin_t *wp));
-EXPORT	void	vsend		__PR((ewin_t *wp));
-EXPORT	void	vpend		__PR((ewin_t *wp));
-EXPORT	void	vspend		__PR((ewin_t *wp));
-EXPORT	void	vbegin		__PR((ewin_t *wp));
-EXPORT	void	vsbegin		__PR((ewin_t *wp));
-EXPORT	void	vpbegin		__PR((ewin_t *wp));
-EXPORT	void	vspbegin	__PR((ewin_t *wp));
-EXPORT	void	vtop		__PR((ewin_t *wp));
-EXPORT	void	vstop		__PR((ewin_t *wp));
-EXPORT	void	vbottom		__PR((ewin_t *wp));
-EXPORT	void	vsbottom	__PR((ewin_t *wp));
-EXPORT	void	vadjwin		__PR((ewin_t *wp));
-EXPORT	void	vredisp		__PR((ewin_t *wp));
-EXPORT	void	vltopwin	__PR((ewin_t *wp));
-LOCAL	epos_t	srchbrack	__PR((ewin_t *wp, epos_t begin, int ch, epos_t (*)(ewin_t *wp, epos_t, Uchar *, int, int)));
-LOCAL	epos_t	searchbrack	__PR((ewin_t *wp, epos_t begin, int ch));
-EXPORT	void	vbrack		__PR((ewin_t *wp));
+EXPORT	BOOL	dosnl(ewin_t *wp, epos_t pos);
+EXPORT	void	vforw(ewin_t *wp);
+EXPORT	void	vsforw(ewin_t *wp);
+EXPORT	void	vwforw(ewin_t *wp);
+EXPORT	void	vswforw(ewin_t *wp);
+EXPORT	void	vrev(ewin_t *wp);
+EXPORT	void	vsrev(ewin_t *wp);
+EXPORT	void	vwrev(ewin_t *wp);
+EXPORT	void	vswrev(ewin_t *wp);
+EXPORT	void	vup(ewin_t *wp);
+EXPORT	void	vsup(ewin_t *wp);
+EXPORT	void	vpup(ewin_t *wp);
+EXPORT	void	vspup(ewin_t *wp);
+EXPORT	void	vdown(ewin_t *wp);
+EXPORT	void	vsdown(ewin_t *wp);
+EXPORT	void	vpdown(ewin_t *wp);
+EXPORT	void	vspdwn(ewin_t *wp);
+EXPORT	void	vpageup(ewin_t *wp);
+EXPORT	void	vspageup(ewin_t *wp);
+EXPORT	void	vpagedwn(ewin_t *wp);
+EXPORT	void	vspagedwn(ewin_t *wp);
+EXPORT	void	vend(ewin_t *wp);
+EXPORT	void	vsend(ewin_t *wp);
+EXPORT	void	vpend(ewin_t *wp);
+EXPORT	void	vspend(ewin_t *wp);
+EXPORT	void	vbegin(ewin_t *wp);
+EXPORT	void	vsbegin(ewin_t *wp);
+EXPORT	void	vpbegin(ewin_t *wp);
+EXPORT	void	vspbegin(ewin_t *wp);
+EXPORT	void	vtop(ewin_t *wp);
+EXPORT	void	vstop(ewin_t *wp);
+EXPORT	void	vbottom(ewin_t *wp);
+EXPORT	void	vsbottom(ewin_t *wp);
+EXPORT	void	vadjwin(ewin_t *wp);
+EXPORT	void	vredisp(ewin_t *wp);
+EXPORT	void	vltopwin(ewin_t *wp);
+LOCAL	epos_t	srchbrack(ewin_t *wp, epos_t begin, int ch, epos_t (*)(ewin_t *wp, epos_t, Uchar *, int, int));
+LOCAL	epos_t	searchbrack(ewin_t *wp, epos_t begin, int ch);
+EXPORT	void	vbrack(ewin_t *wp);
 
 /*
  * Check if dot points to a DOS CR-LF combination.
  * Dot in this case points to the LF character.
  */
 EXPORT BOOL
-dosnl(wp, pos)
-	ewin_t	*wp;
-	epos_t	pos;
+dosnl(ewin_t *wp, epos_t pos)
 {
 	Uchar	b[2+1];	/* \r\n\0 */
 
@@ -92,8 +90,7 @@ dosnl(wp, pos)
  * Move cursor forwards 'curnum' characters
  */
 EXPORT void
-vforw(wp)
-	ewin_t	*wp;
+vforw(ewin_t *wp)
 {
 	if (wp->dot == wp->eof) {
 		ringbell();
@@ -112,8 +109,7 @@ vforw(wp)
  * Set mark, then move cursor forwards 'curnum' characters
  */
 EXPORT void
-vsforw(wp)
-	ewin_t	*wp;
+vsforw(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vforw(wp);
@@ -123,8 +119,7 @@ vsforw(wp)
  * Move cursor forwards 'curnum' words
  */
 EXPORT void
-vwforw(wp)
-	ewin_t	*wp;
+vwforw(ewin_t *wp)
 {
 	if (wp->dot == wp->eof) {
 		ringbell();
@@ -137,8 +132,7 @@ vwforw(wp)
  * Set mark, then move cursor forwards 'curnum' words
  */
 EXPORT void
-vswforw(wp)
-	ewin_t	*wp;
+vswforw(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vwforw(wp);
@@ -148,8 +142,7 @@ vswforw(wp)
  * Move cursor backwards 'curnum' characters
  */
 EXPORT void
-vrev(wp)
-	ewin_t	*wp;
+vrev(ewin_t *wp)
 {
 	if (wp->dot == 0) {
 		ringbell();
@@ -168,8 +161,7 @@ vrev(wp)
  * Set mark, then move cursor backwards 'curnum' characters
  */
 EXPORT void
-vsrev(wp)
-	ewin_t	*wp;
+vsrev(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vrev(wp);
@@ -179,8 +171,7 @@ vsrev(wp)
  * Move cursor backwards 'curnum' words
  */
 EXPORT void
-vwrev(wp)
-	ewin_t	*wp;
+vwrev(ewin_t *wp)
 {
 	if (wp->dot == 0) {
 		ringbell();
@@ -197,8 +188,7 @@ vwrev(wp)
  * Set mark, then move cursor backwards 'curnum' words
  */
 EXPORT void
-vswrev(wp)
-	ewin_t	*wp;
+vswrev(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vwrev(wp);
@@ -208,8 +198,7 @@ vswrev(wp)
  * Move cursor up 'curnum' lines
  */
 EXPORT void
-vup(wp)
-	ewin_t	*wp;
+vup(ewin_t *wp)
 {
 	epos_t	savedot = wp->dot;
 
@@ -232,8 +221,7 @@ vup(wp)
  * Set mark, then move cursor up 'curnum' lines
  */
 EXPORT void
-vsup(wp)
-	ewin_t	*wp;
+vsup(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vup(wp);
@@ -243,8 +231,7 @@ vsup(wp)
  * Move cursor up 'curnum' paragraphs
  */
 EXPORT void
-vpup(wp)
-	ewin_t	*wp;
+vpup(ewin_t *wp)
 {
 	if (wp->dot == 0) {
 		ringbell();
@@ -265,8 +252,7 @@ vpup(wp)
  * Set mark, then move cursor up 'curnum' paragraphs
  */
 EXPORT void
-vspup(wp)
-	ewin_t	*wp;
+vspup(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vpup(wp);
@@ -276,8 +262,7 @@ vspup(wp)
  * Move cursor down 'curnum' lines
  */
 EXPORT void
-vdown(wp)
-	ewin_t	*wp;
+vdown(ewin_t *wp)
 {
 	if (wp->dot == wp->eof) {
 		ringbell();
@@ -295,8 +280,7 @@ vdown(wp)
  * Set mark, then move cursor down 'curnum' lines
  */
 EXPORT void
-vsdown(wp)
-	ewin_t	*wp;
+vsdown(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vdown(wp);
@@ -306,8 +290,7 @@ vsdown(wp)
  * Move cursor down 'curnum' paragraphs
  */
 EXPORT void
-vpdown(wp)
-	ewin_t	*wp;
+vpdown(ewin_t *wp)
 {
 	if (wp->dot == wp->eof) {
 		ringbell();
@@ -320,8 +303,7 @@ vpdown(wp)
  * Set mark, then move cursor down 'curnum' paragraphs
  */
 EXPORT void
-vspdwn(wp)
-	ewin_t	*wp;
+vspdwn(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vpdown(wp);
@@ -331,8 +313,7 @@ vspdwn(wp)
  * Move cursor up 'curnum' pages
  */
 EXPORT void
-vpageup(wp)
-	ewin_t	*wp;
+vpageup(ewin_t *wp)
 {
 	if (wp->dot == 0) {
 		ringbell();
@@ -351,8 +332,7 @@ vpageup(wp)
  * Set mark, then move cursor up 'curnum' pages
  */
 EXPORT void
-vspageup(wp)
-	ewin_t	*wp;
+vspageup(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vpageup(wp);
@@ -362,8 +342,7 @@ vspageup(wp)
  * Move cursor down 'curnum' pages
  */
 EXPORT void
-vpagedwn(wp)
-	ewin_t	*wp;
+vpagedwn(ewin_t *wp)
 {
 	if (wp->dot >= wp->eof) {
 		ringbell();
@@ -382,8 +361,7 @@ vpagedwn(wp)
  * Set mark, then move cursor down 'curnum' pages
  */
 EXPORT void
-vspagedwn(wp)
-	ewin_t	*wp;
+vspagedwn(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vpagedwn(wp);
@@ -397,8 +375,7 @@ vspagedwn(wp)
  * we must go back one character even if 'curnum' is '1'.
  */
 EXPORT void
-vend(wp)
-	ewin_t	*wp;
+vend(ewin_t *wp)
 {
 	wp->dot = search(wp, wp->dot, UC "\n", 1, 0);
 	if (wp->dot > wp->eof)
@@ -412,8 +389,7 @@ vend(wp)
  * then go back 'curnum' characters
  */
 EXPORT void
-vsend(wp)
-	ewin_t	*wp;
+vsend(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vend(wp);
@@ -424,8 +400,7 @@ vsend(wp)
  * then go back 'curnum-1' words
  */
 EXPORT void
-vpend(wp)
-	ewin_t	*wp;
+vpend(ewin_t *wp)
 {
 	wp->dot = forwpara(wp, wp->dot, (ecnt_t)1);
 	/*
@@ -443,8 +418,7 @@ vpend(wp)
  * then go back 'curnum-1' words
  */
 EXPORT void
-vspend(wp)
-	ewin_t	*wp;
+vspend(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vpend(wp);
@@ -455,8 +429,7 @@ vspend(wp)
  * then go forwards 'curnum' characters
  */
 EXPORT void
-vbegin(wp)
-	ewin_t	*wp;
+vbegin(ewin_t *wp)
 {
 	wp->dot = revline(wp, wp->dot, (ecnt_t)1);
 	wp->curnum--;
@@ -468,8 +441,7 @@ vbegin(wp)
  * then go forwards 'curnum' characters
  */
 EXPORT void
-vsbegin(wp)
-	ewin_t	*wp;
+vsbegin(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vbegin(wp);
@@ -480,8 +452,7 @@ vsbegin(wp)
  * then go forwards 'curnum-1' words
  */
 EXPORT void
-vpbegin(wp)
-	ewin_t	*wp;
+vpbegin(ewin_t *wp)
 {
 	wp->dot = revpara(wp, wp->dot, (ecnt_t)1);
 	wp->curnum--;
@@ -493,8 +464,7 @@ vpbegin(wp)
  * then go forwards 'curnum-1' words
  */
 EXPORT void
-vspbegin(wp)
-	ewin_t	*wp;
+vspbegin(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vpbegin(wp);
@@ -506,8 +476,7 @@ vspbegin(wp)
  * If 'curnum' if > 0, move cursor to line 'curnum' from top of file
  */
 EXPORT void
-vtop(wp)
-	ewin_t	*wp;
+vtop(ewin_t *wp)
 {
 	if (wp->dot == 0 && wp->curnum == 1)
 		ringbell();
@@ -520,8 +489,7 @@ vtop(wp)
  * If 'curnum' if > 0, move cursor to line 'curnum' from top of file
  */
 EXPORT void
-vstop(wp)
-	ewin_t	*wp;
+vstop(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vtop(wp);
@@ -533,8 +501,7 @@ vstop(wp)
  * If 'curnum' if > 0, move cursor backwards 'curnum' lines from end of file
  */
 EXPORT void
-vbottom(wp)
-	ewin_t	*wp;
+vbottom(ewin_t *wp)
 {
 	if (wp->curnum <= 1) {
 		if (wp->dot == wp->eof)
@@ -554,8 +521,7 @@ vbottom(wp)
  * If 'curnum' if > 0, move cursor backwards 'curnum' lines from end of file
  */
 EXPORT void
-vsbottom(wp)
-	ewin_t	*wp;
+vsbottom(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 	vbottom(wp);
@@ -565,8 +531,7 @@ vsbottom(wp)
  * Adjust window
  */
 EXPORT void
-vadjwin(wp)
-	ewin_t	*wp;
+vadjwin(ewin_t *wp)
 {
 	setwindow(wp);
 }
@@ -575,8 +540,7 @@ vadjwin(wp)
  * Redisplay window content
  */
 EXPORT void
-vredisp(wp)
-	ewin_t	*wp;
+vredisp(ewin_t *wp)
 {
 	CLEAR_SCREEN(wp);
 	refreshmsg(wp);
@@ -588,8 +552,7 @@ vredisp(wp)
  * Make current line be the top line in window
  */
 EXPORT void
-vltopwin(wp)
-	ewin_t	*wp;
+vltopwin(ewin_t *wp)
 {
 	wp->dot = forwline(wp, wp->dot, (ecnt_t)(wp->optline -1));
 	update(wp);
@@ -612,11 +575,8 @@ struct br {
  * Find matching bracket
  */
 LOCAL epos_t
-srchbrack(wp, begin, ch, sfunc)
-	ewin_t	*wp;
-	epos_t	begin;
-	Uchar	ch;
-	epos_t	(*sfunc) __PR((ewin_t *wp, epos_t, Uchar *, int, int));
+srchbrack(ewin_t *wp, epos_t begin, int ch,
+		epos_t (*sfunc)(ewin_t *wp, epos_t, Uchar *, int, int))
 {
 	Uchar	b[2];
 	Uchar	*spat;
@@ -649,10 +609,7 @@ srchbrack(wp, begin, ch, sfunc)
  * Search for matching backet, check if we need to search forwards or backwards
  */
 LOCAL epos_t
-searchbrack(wp, begin, ch)
-	ewin_t	*wp;
-	epos_t	begin;
-	Uchar	ch;
+searchbrack(ewin_t *wp, epos_t begin, int ch)
 {
 	BOOL	omagic;
 
@@ -671,8 +628,7 @@ searchbrack(wp, begin, ch)
  * Move cursor to matching bracket
  */
 EXPORT void
-vbrack(wp)
-	ewin_t	*wp;
+vbrack(ewin_t *wp)
 {
 	Uchar	b[2];
 	epos_t	newdot;

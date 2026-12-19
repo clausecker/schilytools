@@ -28,21 +28,20 @@ static	UConst char sccsid[] =
 #include "terminal.h"
 #include <schily/wait.h>
 
-EXPORT	void	vread		__PR((ewin_t *wp));
-EXPORT	void	vwrite		__PR((ewin_t *wp));
-LOCAL	BOOL	shellspecial	__PR((Uchar *pattern, int length));
-LOCAL	int	glob		__PR((ewin_t *wp, Uchar* buf));
-EXPORT	void	vchange		__PR((ewin_t *wp));
-EXPORT	BOOL	change_file	__PR((ewin_t *wp, Uchar* file));
-EXPORT	void	fchange		__PR((ewin_t *wp, Uchar* file));
-EXPORT	void	vswrite		__PR((ewin_t *wp));
+EXPORT	void	vread(ewin_t *wp);
+EXPORT	void	vwrite(ewin_t *wp);
+LOCAL	BOOL	shellspecial(Uchar *pattern, int length);
+LOCAL	int	glob(ewin_t *wp, Uchar* buf);
+EXPORT	void	vchange(ewin_t *wp);
+EXPORT	BOOL	change_file(ewin_t *wp, Uchar* file);
+EXPORT	void	fchange(ewin_t *wp, Uchar* file);
+EXPORT	void	vswrite(ewin_t *wp);
 
 /*
  * Read a file into the current buffer
  */
 EXPORT void
-vread(wp)
-	ewin_t	*wp;
+vread(ewin_t *wp)
 {
 	register epos_t	savedot = wp->dot;
 	int	len;
@@ -65,8 +64,7 @@ vread(wp)
  * Write current buffer to a file.
  */
 EXPORT void
-vwrite(wp)
-	ewin_t	*wp;
+vwrite(ewin_t *wp)
 {
 	FILE	*f;
 	int	len;
@@ -93,9 +91,7 @@ vwrite(wp)
  * expand filenames.
  */
 LOCAL BOOL
-shellspecial(pattern, length)
-	register Uchar *pattern;
-	register int length;
+shellspecial(register Uchar *pattern, register int length)
 {
 	while (length-- > 0) {
 		switch (*pattern++) {
@@ -111,9 +107,7 @@ shellspecial(pattern, length)
  * Let shell do filename globbing - pipe buffer through shell.
  */
 LOCAL int
-glob(wp, buf)
-	ewin_t	*wp;
-	Uchar	*buf;
+glob(ewin_t *wp, Uchar *buf)
 {
 #ifdef	HAVE_FORK
 	FILE	*pp[2];
@@ -170,8 +164,7 @@ glob(wp, buf)
  * Replace the current file in current buffer
  */
 EXPORT void
-vchange(wp)
-	ewin_t	*wp;
+vchange(ewin_t *wp)
 {
 	int	len;
 	Uchar	name[FNAMESIZE];
@@ -195,9 +188,7 @@ vchange(wp)
  * Ask the user if and how the old file should be written back.
  */
 EXPORT BOOL
-change_file(wp, file)
-	ewin_t	*wp;
-	Uchar	*file;
+change_file(ewin_t *wp, Uchar *file)
 {
 	int	c;
 
@@ -240,9 +231,7 @@ change_file(wp, file)
  * Replace the content of the buffer with new file and put new file on screen.
  */
 EXPORT void
-fchange(wp, file)
-	ewin_t	*wp;
-	Uchar *file;
+fchange(ewin_t *wp, Uchar *file)
 {
 	/*
 	 * Delete the old file.
@@ -288,8 +277,7 @@ fchange(wp, file)
  * Save the content of the current selection (between cursor and mark) to file.
  */
 EXPORT void
-vswrite(wp)
-	ewin_t	*wp;
+vswrite(ewin_t *wp)
 {
 	FILE	*f;
 	int	len;

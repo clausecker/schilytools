@@ -29,15 +29,13 @@ static	UConst char sccsid[] =
 EXPORT	Uchar	csize[256];
 EXPORT	Uchar	*ctab[256];
 
-LOCAL	Uchar	*cmakestr	__PR((ewin_t *wp, Uchar* s));
-EXPORT	void	init_charset	__PR((ewin_t *wp));
-LOCAL	void	init_csize	__PR((ewin_t *wp));
-LOCAL	void	init_ctab	__PR((ewin_t *wp));
+LOCAL	Uchar	*cmakestr(ewin_t *wp, Uchar* s);
+EXPORT	void	init_charset(ewin_t *wp);
+LOCAL	void	init_csize(ewin_t *wp);
+LOCAL	void	init_ctab(ewin_t *wp);
 
 LOCAL Uchar *
-cmakestr(wp, s)
-		ewin_t	*wp;
-	register Uchar	*s;
+cmakestr(ewin_t *wp, register Uchar *s)
 {
 		Uchar	*tmp;
 	register Uchar	*s1;
@@ -51,16 +49,14 @@ cmakestr(wp, s)
 }
 
 EXPORT void
-init_charset(wp)
-	ewin_t	*wp;
+init_charset(ewin_t *wp)
 {
 	init_ctab(wp);
 	init_csize(wp);
 }
 
 LOCAL void
-init_csize(wp)
-	ewin_t	*wp;
+init_csize(ewin_t *wp)
 {
 	register unsigned c;
 	register Uchar	*rcsize = csize;
@@ -87,8 +83,7 @@ LOCAL char eightpre[] = "~ ";
 LOCAL char eightctlpre[] = "~^ ";
 
 LOCAL void
-init_ctab(wp)
-	ewin_t	*wp;
+init_ctab(ewin_t *wp)
 {
 	register unsigned c;
 	register Uchar	*p;

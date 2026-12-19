@@ -26,21 +26,19 @@ static	UConst char sccsid[] =
 
 #include "ved.h"
 
-EXPORT	void	setmark		__PR((ewin_t *wp, epos_t newmark));
-EXPORT	void	resetmark	__PR((ewin_t *wp));
-LOCAL	void	displaymark	__PR((ewin_t *wp));
-EXPORT	void	vjumpmark	__PR((ewin_t *wp));
-EXPORT	void	vexchmarkdot	__PR((ewin_t *wp));
-EXPORT	void	vclearmark	__PR((ewin_t *wp));
-EXPORT	void	vsetmark	__PR((ewin_t *wp));
+EXPORT	void	setmark(ewin_t *wp, epos_t newmark);
+EXPORT	void	resetmark(ewin_t *wp);
+LOCAL	void	displaymark(ewin_t *wp);
+EXPORT	void	vjumpmark(ewin_t *wp);
+EXPORT	void	vexchmarkdot(ewin_t *wp);
+EXPORT	void	vclearmark(ewin_t *wp);
+EXPORT	void	vsetmark(ewin_t *wp);
 
 /*
  * Set the mark to a position and display it
  */
 EXPORT void
-setmark(wp, newmark)
-	ewin_t	*wp;
-	epos_t	newmark;
+setmark(ewin_t *wp, epos_t newmark)
 {
 	if (wp->markvalid)
 		resetmark(wp);
@@ -55,8 +53,7 @@ setmark(wp, newmark)
  * Clear (unvalidate) the mark and display the change
  */
 EXPORT void
-resetmark(wp)
-	ewin_t	*wp;
+resetmark(ewin_t *wp)
 {
 	wp->markvalid = 0;
 	displaymark(wp);
@@ -67,8 +64,7 @@ resetmark(wp)
  * status of the mark.
  */
 LOCAL void
-displaymark(wp)
-	ewin_t	*wp;
+displaymark(ewin_t *wp)
 {
 	epos_t	savedot = wp->dot;
 
@@ -91,8 +87,7 @@ displaymark(wp)
  * Set the cursor to the position of the mark
  */
 EXPORT void
-vjumpmark(wp)
-	ewin_t	*wp;
+vjumpmark(ewin_t *wp)
 {
 	if (! wp->markvalid) {
 		nomarkmsg(wp);
@@ -105,8 +100,7 @@ vjumpmark(wp)
  * Exchange the positions of the cursor and the mark
  */
 EXPORT void
-vexchmarkdot(wp)
-	ewin_t	*wp;
+vexchmarkdot(ewin_t *wp)
 {
 	epos_t	savedot = wp->dot;
 
@@ -122,8 +116,7 @@ vexchmarkdot(wp)
  * Clear (unvalidate) the mark
  */
 EXPORT void
-vclearmark(wp)
-	ewin_t	*wp;
+vclearmark(ewin_t *wp)
 {
 	if (wp->markvalid)
 		resetmark(wp);
@@ -134,8 +127,7 @@ vclearmark(wp)
  * Set the mark to the position of the cursor
  */
 EXPORT void
-vsetmark(wp)
-	ewin_t	*wp;
+vsetmark(ewin_t *wp)
 {
 	setmark(wp, wp->dot);
 }

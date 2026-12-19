@@ -42,29 +42,29 @@
  * are done in the upper layers.
  */
 
-extern	void (*TTYclrscreen)	__PR((ewin_t *wp));	/* clr screen */
-extern	void (*TTYclr_endscr)	__PR((ewin_t *wp));	/* clr to end of scr */
-extern	void (*TTYclrendln)	__PR((void));		/* clr to end of line*/
-extern	void (*TTYdelchars)	__PR((int));		/* delete chars */
-extern	void (*TTYdellines)	__PR((int));		/* delete lines */
-extern	void (*TTYinschars)	__PR((char *));		/* insert chars */
-extern	void (*TTYinslines)	__PR((int));		/* insert lines */
-extern	void (*TTYaltvideo)	__PR((char *));		/* alternate video */
-extern	void (*TTYhome)		__PR((void));		/* cursor home */
-extern	void (*TTYup)		__PR((int));		/* cursor up */
-extern	void (*TTYdown)		__PR((int));		/* cursor down */
-extern	void (*TTYleft)		__PR((int));		/* cursor left */
-extern	void (*TTYright)	__PR((int));		/* cursor right */
-extern	void (*TTYcursor)	__PR((int y, int x));	/* move cursor abs */
-extern	void (*TTYsscroll)	__PR((int, int));	/* set scroll region */
-extern	void (*TTYsup)		__PR((int));		/* scroll up */
-extern	void (*TTYsdown)	__PR((int));		/* scroll down */
+extern	void (*TTYclrscreen)(ewin_t *wp);	/* clr screen */
+extern	void (*TTYclr_endscr)(ewin_t *wp);	/* clr to end of scr */
+extern	void (*TTYclrendln)(void);		/* clr to end of line*/
+extern	void (*TTYdelchars)(int);		/* delete chars */
+extern	void (*TTYdellines)(int);		/* delete lines */
+extern	void (*TTYinschars)(char *);		/* insert chars */
+extern	void (*TTYinslines)(int);		/* insert lines */
+extern	void (*TTYaltvideo)(char *);		/* alternate video */
+extern	void (*TTYhome)(void);		/* cursor home */
+extern	void (*TTYup)(int);		/* cursor up */
+extern	void (*TTYdown)(int);		/* cursor down */
+extern	void (*TTYleft)(int);		/* cursor left */
+extern	void (*TTYright)(int);		/* cursor right */
+extern	void (*TTYcursor)(int y, int x);	/* move cursor abs */
+extern	void (*TTYsscroll)(int, int);	/* set scroll region */
+extern	void (*TTYsup)(int);		/* scroll up */
+extern	void (*TTYsdown)(int);		/* scroll down */
 
 
-extern	char *	tty_start	__PR((int (*)(int c)));
-extern	char **	tty_entry	__PR((void));
-extern	void	tty_init	__PR((void));
-extern	void	tty_term	__PR((void));
-extern	char *	tty_fkey	__PR((int n));
-extern	int	tty_pagesize	__PR((void));
-extern	int	tty_linelength	__PR((void));
+extern	char *	tty_start(int (*)(int c));
+extern	char **	tty_entry(void);
+extern	void	tty_init(void);
+extern	void	tty_term(void);
+extern	char *	tty_fkey(int n);
+extern	int	tty_pagesize(void);
+extern	int	tty_linelength(void);

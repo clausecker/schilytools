@@ -30,9 +30,9 @@ static	UConst char sccsid[] =
 
 EXPORT	long	charstyped;
 
-EXPORT	void	vedstartstats	__PR((void));
-EXPORT	void	vedstopstats	__PR((void));
-EXPORT	void	vedstatistics	__PR((void));
+EXPORT	void	vedstartstats(void);
+EXPORT	void	vedstopstats(void);
+EXPORT	void	vedstatistics(void);
 
 #ifdef	VED_STATS
 
@@ -55,7 +55,7 @@ LOCAL	struct tms	etms;
 #endif
 
 EXPORT void
-vedstartstats()
+vedstartstats(void)
 {
 #ifdef	HAVE_TIMES
 	times(&stms);
@@ -63,7 +63,7 @@ vedstartstats()
 }
 
 EXPORT void
-vedstopstats()
+vedstopstats(void)
 {
 #ifdef	HAVE_TIMES
 	times(&etms);
@@ -71,7 +71,7 @@ vedstopstats()
 }
 
 EXPORT void
-vedstatistics()
+vedstatistics(void)
 {
 #ifdef	HAVE_TIMES
 	struct tms	tms;
@@ -137,17 +137,17 @@ vedstatistics()
 #else
 
 EXPORT void
-vedstartstats()
+vedstartstats(void)
 {
 }
 
 EXPORT void
-vedstopstats()
+vedstopstats(void)
 {
 }
 
 EXPORT void
-vedstatistics()
+vedstatistics(void)
 {
 }
 

@@ -72,19 +72,18 @@ LOCAL	Uchar bufferout[BUFSIZ]; /* To inhibit line buffering on stdout	    */
 
 EXPORT	ewin_t	rootwin;
 
-LOCAL	void	usage		__PR((int exitcode));
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	int	handlesignal	__PR((void));
-LOCAL	void	hupintr		__PR((int sig));
-LOCAL	void	exintr		__PR((int sig));
-EXPORT	void	settmodes	__PR((ewin_t *wp));
-EXPORT	void	rsttmodes	__PR((ewin_t *wp));
-LOCAL	Uchar	*gethelpfile	__PR((void));
-LOCAL	Uchar	*_gethelpfile	__PR((char *name));
+LOCAL	void	usage(int exitcode);
+EXPORT	int	main(int ac, char **av);
+LOCAL	int	handlesignal(void);
+LOCAL	void	hupintr(int sig);
+LOCAL	void	exintr(int sig);
+EXPORT	void	settmodes(ewin_t *wp);
+EXPORT	void	rsttmodes(ewin_t *wp);
+LOCAL	Uchar	*gethelpfile(void);
+LOCAL	Uchar	*_gethelpfile(char *name);
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	ved [options]  [filename_1...filename_n]\n");
 	error("Options:\n");
@@ -117,9 +116,7 @@ LOCAL	char	opts[] =
 "help,version,readonly+,r+,vhelp,vedhelp,v,buffers#,b#,nobak,n,nolock,raw8,dos,d,nodos,tag,t,wrapmargin#,w#,maxlinelen#,maxll#,+#LL,s*,edtmp,e,Recover,R";
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	epos_t		pos = (epos_t)0;
 	int		cac;
@@ -150,7 +147,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -450,7 +447,7 @@ main(ac, av)
  * Handle a software signal, do a clean exit.
  */
 LOCAL int
-handlesignal()
+handlesignal(void)
 {
 	rsttmodes(&rootwin);	/* XXX -> (ewin_t *)0 ??? */
 	return (0);
@@ -462,8 +459,7 @@ handlesignal()
  */
 /* ARGSUSED */
 LOCAL void
-hupintr(sig)
-	int	sig;
+hupintr(int sig)
 {
 	set_oldmodes();
 	tmpcleanup(&rootwin, FALSE);	/* XXX -> (ewin_t *)0 ??? */
@@ -478,8 +474,7 @@ hupintr(sig)
  */
 /* ARGSUSED */
 LOCAL void
-exintr(sig)
-	int	sig;
+exintr(int sig)
 {
 	eexit(&rootwin);	/* XXX -> (ewin_t *)0 ??? */
 	exit(EX_BAD);
@@ -490,8 +485,7 @@ exintr(sig)
  * and set editing terminal state.
  */
 EXPORT void
-settmodes(wp)
-	ewin_t	*wp;
+settmodes(ewin_t *wp)
 {
 	get_modes(wp);
 	set_modes();
@@ -503,8 +497,7 @@ settmodes(wp)
  * and reset tty modes to saved values.
  */
 EXPORT void
-rsttmodes(wp)
-	ewin_t	*wp;
+rsttmodes(ewin_t *wp)
 {
 	if (wp == NULL)
 		wp = &rootwin;
@@ -525,7 +518,7 @@ rsttmodes(wp)
  * Assume that the file is ... bin/../man/help/ved.hlp
  */
 LOCAL Uchar *
-gethelpfile()
+gethelpfile(void)
 {
 	Uchar	*hfile = HELPFILE;
 	Uchar	*name;
@@ -541,8 +534,7 @@ gethelpfile()
 }
 
 LOCAL Uchar *
-_gethelpfile(name)
-	char	*name;
+_gethelpfile(char *name)
 {
 	char	*path = getenv("PATH");
 	Uchar	*nbuf = curfname;	/* Construct path in curfname space */

@@ -32,9 +32,9 @@ static	UConst char sccsid[] =
 #include <schily/varargs.h>
 #include <schily/schily.h>
 
-EXPORT	void	cdbg		__PR((char *fmt, ...));
-EXPORT	int	writecons	__PR((char *s));
-EXPORT	long	getcaller	__PR((void));
+EXPORT	void	cdbg(char *fmt, ...);
+EXPORT	int	writecons(char *s);
+EXPORT	long	getcaller(void);
 
 #ifndef	DEBUG
 #define	DEBUG
@@ -61,24 +61,13 @@ EXPORT	long	getcaller	__PR((void));
  * Do formatted debugging output to the console
  */
 /* PRINTFLIKE1 */
-#ifdef	PROTOTYPES
 EXPORT void
 cdbg(char *fmt, ...)
-#else
-EXPORT void
-cdbg(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	char	buf[200];
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	snprintf(buf, sizeof (buf), "%r", fmt, args);
 	va_end(args);
 	(void) writecons(buf);
@@ -91,8 +80,7 @@ cdbg(fmt, va_alist)
  * configurations on Linux where (void) write() results in a warning.
  */
 EXPORT int
-writecons(s)
-	char	*s;
+writecons(char *s)
 {
 	static	int	f;
 		char	*cname;
@@ -117,7 +105,7 @@ writecons(s)
  */
 #ifdef	DEBUG_CALLER
 EXPORT long
-getcaller()
+getcaller(void)
 {
 	/*
 	 * Return saved pc of previous frame to getcaller()
@@ -131,7 +119,7 @@ getcaller()
 }
 #else
 EXPORT long
-getcaller()
+getcaller(void)
 {
 	return (0);
 }
@@ -140,27 +128,19 @@ getcaller()
 #else
 
 /* ARGSUSED */
-#ifdef	PROTOTYPES
 EXPORT void
 cdbg(char *fmt, ...)
-#else
-EXPORT void
-cdbg(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 }
 
 /* ARGSUSED */
 EXPORT int
-writecons(s)
-	char	*s;
+writecons(char *s)
 {
 }
 
 EXPORT long
-getcaller()
+getcaller(void)
 {
 	return (0);
 }

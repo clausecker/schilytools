@@ -28,19 +28,19 @@ static	UConst char sccsid[] =
 LOCAL	ecnt_t	mult = (ecnt_t)4;
 LOCAL	ecnt_t	maxnum = (ecnt_t)0;
 
-EXPORT	void	initnum		__PR((void));
-EXPORT	void	vmult		__PR((ewin_t *wp));
-EXPORT	void	vsmult		__PR((ewin_t *wp));
-EXPORT	void	vnum		__PR((ewin_t *wp));
-LOCAL	void	enumbad		__PR((ewin_t *wp));
-LOCAL	void	enumoverflow	__PR((ewin_t *wp));
-LOCAL	void	enumnegative	__PR((ewin_t *wp));
+EXPORT	void	initnum(void);
+EXPORT	void	vmult(ewin_t *wp);
+EXPORT	void	vsmult(ewin_t *wp);
+EXPORT	void	vnum(ewin_t *wp);
+LOCAL	void	enumbad(ewin_t *wp);
+LOCAL	void	enumoverflow(ewin_t *wp);
+LOCAL	void	enumnegative(ewin_t *wp);
 
 /*
  *  Multiply number with mult.
  */
 EXPORT void
-initnum()
+initnum(void)
 {
 	ecnt_t	n;
 	ecnt_t	on;
@@ -70,8 +70,7 @@ initnum()
  *  Multiply number with mult.
  */
 EXPORT void
-vmult(wp)
-	ewin_t	*wp;
+vmult(ewin_t *wp)
 {
 	if ((wp->eflags & KEEPDEL) != 0)
 		wp->eflags |= DELDONE;
@@ -90,8 +89,7 @@ vmult(wp)
  * Set mult.
  */
 EXPORT void
-vsmult(wp)
-	ewin_t	*wp;
+vsmult(ewin_t *wp)
 {
 	Llong l;
 	ecnt_t	n;
@@ -120,8 +118,7 @@ vsmult(wp)
  * XXX If we bind this to something else than ESC[0-9], we have to rethink.
  */
 EXPORT void
-vnum(wp)
-	ewin_t	*wp;
+vnum(ewin_t *wp)
 {
 	Llong	l;
 	ecnt_t	n;
@@ -148,22 +145,19 @@ vnum(wp)
 }
 
 LOCAL void
-enumbad(wp)
-	ewin_t	*wp;
+enumbad(ewin_t *wp)
 {
 	writeerr(wp, "Bad Number");
 }
 
 LOCAL void
-enumoverflow(wp)
-	ewin_t	*wp;
+enumoverflow(ewin_t *wp)
 {
 	writeerr(wp, "Number Overflow!");
 }
 
 LOCAL void
-enumnegative(wp)
-	ewin_t	*wp;
+enumnegative(ewin_t *wp)
 {
 	writeerr(wp, "Must be Positive");
 }

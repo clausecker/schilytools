@@ -74,30 +74,30 @@ static	UConst char sccsid[] =
 #define	wp_gaplink(p)	((headr_t *)((p)->gaplink))
 #define	wp_winlink(p)	((headr_t *)((p)->winlink))
 
-EXPORT	void	insert		__PR((ewin_t *wp, Uchar* str, long size));
-EXPORT	void	delete		__PR((ewin_t *wp, epos_t size));
-EXPORT	void	rubout		__PR((ewin_t *wp, epos_t size));
-EXPORT	BOOL	loadfile	__PR((ewin_t *wp, Uchar* filename, BOOL newdefault));
-EXPORT	BOOL	savefile	__PR((ewin_t *wp, epos_t begin, epos_t end, FILE * f, char *name));
-EXPORT	BOOL	backsavefile	__PR((ewin_t *wp, epos_t begin, epos_t end, FILE * f, char *name));
-EXPORT	void	getfile		__PR((ewin_t *wp, FILE * f, epos_t size, char *name));
-EXPORT	void	backgetfile	__PR((ewin_t *wp, FILE * f, epos_t size, char *name));
-LOCAL	void	reversebuffer	__PR((Uchar* from, Uchar* to, long size));
-EXPORT	BOOL	isdos		__PR((ewin_t *wp));
-EXPORT	int	extract		__PR((ewin_t *wp, epos_t begin, Uchar *str, int size));
-EXPORT	int	extr_line	__PR((ewin_t *wp, epos_t begin, char *str, int size));
-EXPORT	int	retractline	__PR((ewin_t *wp, epos_t begin, char *str, int size));
-LOCAL	void	movegap		__PR((ewin_t *wp, epos_t pos));
-EXPORT	void	clearifwpos	__PR((ewin_t *wp, headr_t *this));
-EXPORT	void	clearwpos	__PR((ewin_t *wp));
-EXPORT	void	backwpos	__PR((ewin_t *wp));
-EXPORT	void	findwpos	__PR((ewin_t *wp, epos_t new));
-EXPORT	void	findpos		__PR((ewin_t *wp, epos_t pos, headr_t ** returnlinkp, int *returnoff));
+EXPORT	void	insert(ewin_t *wp, Uchar* str, long size);
+EXPORT	void	delete(ewin_t *wp, epos_t size);
+EXPORT	void	rubout(ewin_t *wp, epos_t size);
+EXPORT	BOOL	loadfile(ewin_t *wp, Uchar* filename, BOOL newdefault);
+EXPORT	BOOL	savefile(ewin_t *wp, epos_t begin, epos_t end, FILE * f, char *name);
+EXPORT	BOOL	backsavefile(ewin_t *wp, epos_t begin, epos_t end, FILE * f, char *name);
+EXPORT	void	getfile(ewin_t *wp, FILE * f, epos_t size, char *name);
+EXPORT	void	backgetfile(ewin_t *wp, FILE * f, epos_t size, char *name);
+LOCAL	void	reversebuffer(Uchar* from, Uchar* to, long size);
+EXPORT	BOOL	isdos(ewin_t *wp);
+EXPORT	int	extract(ewin_t *wp, epos_t begin, Uchar *str, int size);
+EXPORT	int	extr_line(ewin_t *wp, epos_t begin, char *str, int size);
+EXPORT	int	retractline(ewin_t *wp, epos_t begin, char *str, int size);
+LOCAL	void	movegap(ewin_t *wp, epos_t pos);
+EXPORT	void	clearifwpos(ewin_t *wp, headr_t *this);
+EXPORT	void	clearwpos(ewin_t *wp);
+EXPORT	void	backwpos(ewin_t *wp);
+EXPORT	void	findwpos(ewin_t *wp, epos_t new);
+EXPORT	void	findpos(ewin_t *wp, epos_t pos, headr_t ** returnlinkp, int *returnoff);
 #ifdef	FASTPOS
 #ifdef	CHECKPOS
-LOCAL	void	ckfindpos	__PR((ewin_t *wp, epos_t pos, headr_t ** returnlinkp, int *returnoff));
+LOCAL	void	ckfindpos(ewin_t *wp, epos_t pos, headr_t ** returnlinkp, int *returnoff);
 #endif
-LOCAL	void	rfindpos	__PR((ewin_t *wp, epos_t pos, headr_t ** returnlinkp, int *returnoff));
+LOCAL	void	rfindpos(ewin_t *wp, epos_t pos, headr_t ** returnlinkp, int *returnoff);
 #endif
 
 /*
@@ -105,10 +105,7 @@ LOCAL	void	rfindpos	__PR((ewin_t *wp, epos_t pos, headr_t ** returnlinkp, int *r
  * Then put the dot after the inserted characters.
  */
 EXPORT void
-insert(wp, str, size)
-		ewin_t	*wp;
-	register Uchar	*str;
-	register long	size;
+insert(ewin_t *wp, register Uchar *str, register long size)
 {
 	register Uchar	*to;
 	register long 	n = size;
@@ -161,9 +158,7 @@ insert(wp, str, size)
  * Leave 'dot' at the old position.
  */
 EXPORT void
-delete(wp, size)
-	ewin_t	*wp;
-	epos_t	size;
+delete(ewin_t *wp, epos_t size)
 {
 	register headr_t *next;
 	register epos_t	n;
@@ -223,9 +218,7 @@ delete(wp, size)
  * Then move the dot back 'size' characters.
  */
 EXPORT void
-rubout(wp, size)
-	ewin_t	*wp;
-	epos_t	size;
+rubout(ewin_t *wp, epos_t size)
 {
 	register epos_t	n;
 		epos_t	savedot = wp->dot;
@@ -269,10 +262,7 @@ rubout(wp, size)
  * Load the content of a file at dot position.
  */
 EXPORT BOOL
-loadfile(wp, filename, newdefault)
-	ewin_t	*wp;
-	Uchar	*filename;
-	BOOL	newdefault;	/* if true: this is the currenlty edited file*/
+loadfile(ewin_t *wp, Uchar *filename, BOOL newdefault)
 {
 	FILE	*infile;
 	Uchar	str[BUFSIZ < 8192 ? 8192 : BUFSIZ];
@@ -368,12 +358,7 @@ again:
  * Save a part of the current buffer into a file.
  */
 EXPORT BOOL
-savefile(wp, begin, end, f, name)
-	ewin_t	*wp;
-	epos_t	begin;
-	epos_t	end;
-	FILE	*f;
-	char	*name;
+savefile(ewin_t *wp, epos_t begin, epos_t end, FILE *f, char *name)
 {
 	register headr_t *linkp = wp->bhead;
 		headr_t *passlinkp;
@@ -419,12 +404,7 @@ savefile(wp, begin, end, f, name)
  * Save a part of the current buffer into a file, write the buffer backwards.
  */
 EXPORT BOOL
-backsavefile(wp, begin, end, f, name)
-	ewin_t	*wp;
-	epos_t	begin;
-	epos_t	end;
-	FILE	*f;
-	char	*name;
+backsavefile(ewin_t *wp, epos_t begin, epos_t end, FILE *f, char *name)
 {
 	register headr_t *linkp;
 		headr_t *passlinkp;
@@ -481,11 +461,7 @@ backsavefile(wp, begin, end, f, name)
  * The dot position remains at the old position.
  */
 EXPORT void
-getfile(wp, f, size, name)
-	ewin_t	*wp;
-	FILE	*f;
-	epos_t	size;
-	char	*name;
+getfile(ewin_t *wp, FILE *f, epos_t size, char *name)
 {
 	Uchar	buf[BUFSIZ];
 	epos_t 	left;
@@ -521,11 +497,7 @@ getfile(wp, f, size, name)
  * Then put the dot after the inserted characters.
  */
 EXPORT void
-backgetfile(wp, f, size, name)
-	ewin_t	*wp;
-	FILE	*f;
-	epos_t 	size;
-	char	*name;
+backgetfile(ewin_t *wp, FILE *f, epos_t size, char *name)
 {
 	Uchar	buf[BUFSIZ];
 	Uchar	rbuf[BUFSIZ];
@@ -560,10 +532,7 @@ backgetfile(wp, f, size, name)
  * Reverse the content of a buffer while copying it to another location
  */
 LOCAL void
-reversebuffer(from, to, size)
-	register Uchar	*from;
-	register Uchar	*to;
-		long	size;
+reversebuffer(register Uchar *from, register Uchar *to, long size)
 {
 	to += (size-1);
 	while (--size >= 0)
@@ -575,8 +544,7 @@ reversebuffer(from, to, size)
  * it is using DOS newlines.
  */
 EXPORT BOOL
-isdos(wp)
-	ewin_t	*wp;
+isdos(ewin_t *wp)
 {
 	register headr_t *linkp;
 		headr_t *passlinkp;
@@ -626,11 +594,7 @@ isdos(wp)
  *	 to hold up to size + 1 characters.
  */
 EXPORT int
-extract(wp, begin, str, size)
-	ewin_t	*wp;
-	epos_t	begin;
-	Uchar	*str;
-	int	size;
+extract(ewin_t *wp, epos_t begin, Uchar *str, int size)
 {
 	register headr_t *linkp;
 		headr_t *passlinkp;
@@ -678,11 +642,7 @@ extract(wp, begin, str, size)
  *	 to hold up to size + 1 characters.
  */
 EXPORT int
-extr_line(wp, begin, str, size)
-	ewin_t	*wp;
-	epos_t	begin;
-	char	*str;
-	int	size;
+extr_line(ewin_t *wp, epos_t begin, char *str, int size)
 {
 	register headr_t *linkp;
 		headr_t *passlinkp;
@@ -735,11 +695,7 @@ extr_line(wp, begin, str, size)
  *	 to hold up to size + 1 characters.
  */
 EXPORT int
-retractline(wp, begin, str, size)
-	ewin_t	*wp;
-	epos_t	begin;			/* Start searching backw. from here */
-	char	*str;
-	int	size;
+retractline(ewin_t *wp, epos_t begin, char *str, int size)
 {
 	epos_t newpos;
 
@@ -772,9 +728,7 @@ retractline(wp, begin, str, size)
  * already at the right position (see first return).
  */
 LOCAL void
-movegap(wp, pos)
-	ewin_t	*wp;
-	epos_t	pos;
+movegap(ewin_t *wp, epos_t pos)
 {
 #ifdef	DEBUG
 	cdbg("movegap(%lld) gaplink: %p", (Llong)pos, (void *)wp_gaplink(wp));
@@ -795,9 +749,7 @@ movegap(wp, pos)
  * must invalidate winlink.
  */
 EXPORT void
-clearifwpos(wp, this)
-	ewin_t	*wp;
-	headr_t		*this;
+clearifwpos(ewin_t *wp, headr_t *this)
 {
 #ifdef	FASTPOS
 	if (this == wp->winlink)
@@ -815,8 +767,7 @@ clearifwpos(wp, this)
  *	2)	vor 'winoff' eingefügt oder gelöscht wird
  */
 EXPORT void
-clearwpos(wp)
-	ewin_t	*wp;
+clearwpos(ewin_t *wp)
 {
 #ifdef	XPOSDEBUG
 	writeerr(wp, "winlink: %p winpos: %lld winoff: %lld",
@@ -839,8 +790,7 @@ clearwpos(wp)
  */
 /* ARGSUSED */
 EXPORT void
-backwpos(wp)
-	ewin_t	*wp;
+backwpos(ewin_t *wp)
 {
 	/*
 	 * Das geht nicht!!! Es ist hier nur als Anregung.
@@ -858,9 +808,7 @@ backwpos(wp)
  * Find current window start position.
  */
 EXPORT void
-findwpos(wp, new)
-	ewin_t	*wp;
-	epos_t	new;
+findwpos(ewin_t *wp, epos_t new)
 {
 	int	xp;
 
@@ -875,8 +823,7 @@ findwpos(wp, new)
  * Find current window start position (dummy).
  */
 EXPORT void
-findwpos(new)
-	epos_t	new;
+findwpos(epos_t new)
 {
 }
 
@@ -886,11 +833,8 @@ findwpos(new)
  * Find link pointer and offset in found buffer for 'pos'.
  */
 EXPORT void
-findpos(wp, pos, returnlinkp, returnoff)
-		ewin_t	*wp;
-	register epos_t	pos;
-	headr_t		**returnlinkp;	/* To return found link header */
-	int		*returnoff;	/* To return found link offset */
+findpos(ewin_t *wp, register epos_t pos, headr_t **returnlinkp,
+		int *returnoff)
 {
 	register headr_t	*linkp = wp->bhead;
 #ifdef	FASTPOS
@@ -1011,11 +955,8 @@ checkpos:
  * checks for diffs.
  */
 LOCAL void
-ckfindpos(wp, pos, returnlinkp, returnoff)
-		ewin_t	*wp;
-	register epos_t	pos;
-	headr_t		**returnlinkp;	/* To return found link header */
-	int		*returnoff;	/* To return found link offset */
+ckfindpos(ewin_t *wp, register epos_t pos, headr_t **returnlinkp,
+		int *returnoff)
 {
 	register headr_t	*linkp = wp->bhead;
 
@@ -1054,11 +995,8 @@ ckfindpos(wp, pos, returnlinkp, returnoff)
  * This is a version that only counts backwards from winlink.
  */
 LOCAL void
-rfindpos(wp, pos, returnlinkp, returnoff)
-		ewin_t	*wp;
-	register epos_t pos;
-	headr_t		**returnlinkp;	/* To return found link header */
-	int		*returnoff;	/* To return found link offset */
+rfindpos(ewin_t *wp, register epos_t pos, headr_t **returnlinkp,
+		int *returnoff)
 {
 	register headr_t	*linkp;
 	register epos_t		linkpos;

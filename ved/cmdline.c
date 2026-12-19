@@ -28,23 +28,22 @@ static	UConst char sccsid[] =
 #include "terminal.h"
 #include <schily/varargs.h>
 
-EXPORT	void	wait_for_confirm __PR((ewin_t *wp));
-EXPORT	void	wait_continue	__PR((ewin_t *wp));
-EXPORT	int	getcmdchar	__PR((ewin_t *wp, char *ans, char *msg, ...));
-EXPORT	int	getcmdline	__PR((ewin_t *wp, Uchar *result, int len, char *msg, ...));
-EXPORT	int	getccmdline	__PR((ewin_t *wp, int c, Uchar *result, int len, char *msg, ...));
-LOCAL	int	_getcmdline	__PR((ewin_t *wp, int ch, Uchar *result, int len, char *msg, va_list args));
-LOCAL	Uchar	mygchar		__PR((ewin_t *wp));
-LOCAL	void	backspace	__PR((int size));
-LOCAL	void	space		__PR((int size));
+EXPORT	void	wait_for_confirm(ewin_t *wp);
+EXPORT	void	wait_continue(ewin_t *wp);
+EXPORT	int	getcmdchar(ewin_t *wp, char *ans, char *msg, ...);
+EXPORT	int	getcmdline(ewin_t *wp, Uchar *result, int len, char *msg, ...);
+EXPORT	int	getccmdline(ewin_t *wp, int c, Uchar *result, int len, char *msg, ...);
+LOCAL	int	_getcmdline(ewin_t *wp, int ch, Uchar *result, int len, char *msg, va_list args);
+LOCAL	Uchar	mygchar(ewin_t *wp);
+LOCAL	void	backspace(int size);
+LOCAL	void	space(int size);
 
 /*
  * Allow the user to read the current screen before returning
  * to the edit session.
  */
 EXPORT void
-wait_for_confirm(wp)
-	ewin_t	*wp;
+wait_for_confirm(ewin_t *wp)
 {
 	output(UC "TYPE ANY CHAR TO RETURN TO EDITOR");
 	CLEAR_TO_EOF_LINE(wp);
@@ -56,8 +55,7 @@ wait_for_confirm(wp)
  * Wait for the user to allow us to output the next page.
  */
 EXPORT void
-wait_continue(wp)
-	ewin_t	*wp;
+wait_continue(ewin_t *wp)
 {
 	output(UC "TYPE ANY CHAR TO CONTINUE");
 	CLEAR_TO_EOF_LINE(wp);
@@ -73,17 +71,8 @@ wait_continue(wp)
  * The calling routine is responsable for evaluating any non-abort input.
  */
 /* PRINTFLIKE3 */
-#ifdef	PROTOTYPES
 EXPORT int
 getcmdchar(ewin_t *wp, char *ans, char *msg, ...)
-#else
-EXPORT int
-getcmdchar(wp, ans, msg, va_alist)
-	ewin_t	*wp;
-	char	*ans;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 	Uchar	c;
@@ -92,11 +81,7 @@ getcmdchar(wp, ans, msg, va_alist)
 
 	writemsg(wp, "");
 	CURSOR_HOME(wp);
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	snprintf(tbuf, sizeof (tbuf), "%r", msg, args);
 	va_end(args);
 	output(UC tbuf);
@@ -108,11 +93,7 @@ getcmdchar(wp, ans, msg, va_alist)
 	else if (ans != NULL && strchr(ans, c))
 		ret = c;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	writemsg(wp, "%.20r%c", msg, args, (ret? c : ' '));
 	va_end(args);
 	if (!ret)
@@ -126,27 +107,13 @@ getcmdchar(wp, ans, msg, va_alist)
  * First character of input is not yet known.
  */
 /* PRINTFLIKE4 */
-#ifdef	PROTOTYPES
 EXPORT int
 getcmdline(ewin_t *wp, Uchar *result, int len, char *msg, ...)
-#else
-EXPORT int
-getcmdline(wp, result, len, msg, va_alist)
-	ewin_t	*wp;
-	Uchar	*result;
-	int	len;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	ret =  _getcmdline(wp, -1, result, len, msg, args);
 	va_end(args);
 
@@ -158,28 +125,13 @@ getcmdline(wp, result, len, msg, va_alist)
  * First character of input is not yet known.
  */
 /* PRINTFLIKE5 */
-#ifdef	PROTOTYPES
 EXPORT int
 getccmdline(ewin_t *wp, int c, Uchar *result, int len, char *msg, ...)
-#else
-EXPORT int
-getccmdline(wp, c, result, len, msg, va_alist)
-	ewin_t	*wp;
-	int	c;
-	Uchar	*result;
-	int	len;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	ret =  _getcmdline(wp, c, result, len, msg, args);
 	va_end(args);
 
@@ -192,13 +144,8 @@ getccmdline(wp, c, result, len, msg, va_alist)
  * Return number of characters read.
  */
 LOCAL int
-_getcmdline(wp, ch, result, len, msg, args)
-	ewin_t	*wp;
-	int	ch;
-	Uchar	*result;
-	register int len;
-	char	*msg;
-	va_list	args;
+_getcmdline(ewin_t *wp, int ch, Uchar *result, register int len, char *msg,
+		va_list args)
 {
 	extern   Uchar csize[];
 	register Uchar *rcsize = csize;
@@ -282,8 +229,7 @@ _getcmdline(wp, ch, result, len, msg, args)
  * Close input line if environment SLASH is off and a slash was seen.
  */
 LOCAL Uchar
-mygchar(wp)
-	ewin_t	*wp;
+mygchar(ewin_t *wp)
 {
 	register Uchar c = nigchar(wp);
 
@@ -296,8 +242,7 @@ mygchar(wp)
  * Write 'size' backspaces
  */
 LOCAL void
-backspace(size)
-	int	size;
+backspace(int size)
 {
 	while (size-- > 0)
 		putoutchar('\b');
@@ -307,8 +252,7 @@ backspace(size)
  * Write 'size' spaces
  */
 LOCAL void
-space(size)
-	int	size;
+space(int size)
 {
 	while (size-- > 0)
 		putoutchar(' ');

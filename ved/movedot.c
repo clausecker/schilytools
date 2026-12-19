@@ -44,31 +44,28 @@ LOCAL	Uchar	newline[] = "\n";
 LOCAL	Uchar	notnewline[] = "[^\n]";
 LOCAL	Uchar	dosnotnewline[] = "[^\r\n]";
 
-EXPORT	epos_t	forwword	__PR((ewin_t *wp, epos_t begin, ecnt_t n));
-EXPORT	epos_t	revword		__PR((ewin_t *wp, epos_t begin, ecnt_t n));
-EXPORT	epos_t	forwline	__PR((ewin_t *wp, epos_t begin, ecnt_t n));
-EXPORT	epos_t	revline		__PR((ewin_t *wp, epos_t begin, ecnt_t n));
-EXPORT	epos_t	forwpara	__PR((ewin_t *wp, epos_t begin, ecnt_t n));
-EXPORT	epos_t	revpara		__PR((ewin_t *wp, epos_t begin, ecnt_t n));
-LOCAL	epos_t	move_forward	__PR((ewin_t *wp, epos_t begin, ecnt_t n,
-				epos_t (*func)(ewin_t *wp, epos_t begin)));
-LOCAL	epos_t	move_reverse	__PR((ewin_t *wp, epos_t begin, ecnt_t n,
-				epos_t (*func)(ewin_t *wp, epos_t begin)));
-LOCAL	epos_t	searchword	__PR((ewin_t *wp, epos_t begin));
-LOCAL	epos_t	srevword	__PR((ewin_t *wp, epos_t begin));
-LOCAL	epos_t	searchline	__PR((ewin_t *wp, epos_t begin));
-LOCAL	epos_t	srevline	__PR((ewin_t *wp, epos_t begin));
-LOCAL	epos_t	searchpara	__PR((ewin_t *wp, epos_t begin));
-LOCAL	epos_t	srevpara	__PR((ewin_t *wp, epos_t begin));
+EXPORT	epos_t	forwword(ewin_t *wp, epos_t begin, ecnt_t n);
+EXPORT	epos_t	revword(ewin_t *wp, epos_t begin, ecnt_t n);
+EXPORT	epos_t	forwline(ewin_t *wp, epos_t begin, ecnt_t n);
+EXPORT	epos_t	revline(ewin_t *wp, epos_t begin, ecnt_t n);
+EXPORT	epos_t	forwpara(ewin_t *wp, epos_t begin, ecnt_t n);
+EXPORT	epos_t	revpara(ewin_t *wp, epos_t begin, ecnt_t n);
+LOCAL	epos_t	move_forward(ewin_t *wp, epos_t begin, ecnt_t n,
+				epos_t (*func)(ewin_t *wp, epos_t begin));
+LOCAL	epos_t	move_reverse(ewin_t *wp, epos_t begin, ecnt_t n,
+				epos_t (*func)(ewin_t *wp, epos_t begin));
+LOCAL	epos_t	searchword(ewin_t *wp, epos_t begin);
+LOCAL	epos_t	srevword(ewin_t *wp, epos_t begin);
+LOCAL	epos_t	searchline(ewin_t *wp, epos_t begin);
+LOCAL	epos_t	srevline(ewin_t *wp, epos_t begin);
+LOCAL	epos_t	searchpara(ewin_t *wp, epos_t begin);
+LOCAL	epos_t	srevpara(ewin_t *wp, epos_t begin);
 
 /*
  * Move forwards 'n' words from 'begin'. Stop at the beginning of the word.
  */
 EXPORT epos_t
-forwword(wp, begin, n)
-	ewin_t	*wp;
-	epos_t	begin;
-	ecnt_t	n;
+forwword(ewin_t *wp, epos_t begin, ecnt_t n)
 {
 	if (n <= 0)
 		return (begin);
@@ -82,10 +79,7 @@ forwword(wp, begin, n)
  * beginning of this word.
  */
 EXPORT epos_t
-revword(wp, begin, n)
-	ewin_t	*wp;
-	epos_t	begin;
-	ecnt_t	n;
+revword(ewin_t *wp, epos_t begin, ecnt_t n)
 {
 	if (n <= 0)
 		return (begin);
@@ -100,10 +94,7 @@ revword(wp, begin, n)
  * Move forwards 'n' lines from 'begin'. Stop at the beginning of the line.
  */
 EXPORT epos_t
-forwline(wp, begin, n)
-	ewin_t	*wp;
-	epos_t	begin;
-	ecnt_t	n;
+forwline(ewin_t *wp, epos_t begin, ecnt_t n)
 {
 	if (n <= 0)
 		return (begin);
@@ -117,10 +108,7 @@ forwline(wp, begin, n)
  * beginning of this line.
  */
 EXPORT epos_t
-revline(wp, begin, n)
-	ewin_t	*wp;
-	epos_t	begin;
-	ecnt_t	n;
+revline(ewin_t *wp, epos_t begin, ecnt_t n)
 {
 	if (n <= 0)
 		return (begin);
@@ -136,10 +124,7 @@ revline(wp, begin, n)
  * Stop at the beginning of the parapragph.
  */
 EXPORT epos_t
-forwpara(wp, begin, n)
-	ewin_t	*wp;
-	epos_t	begin;
-	ecnt_t	n;
+forwpara(ewin_t *wp, epos_t begin, ecnt_t n)
 {
 	if (n <= 0)
 		return (begin);
@@ -155,10 +140,7 @@ forwpara(wp, begin, n)
  * beginning of this paragraph.
  */
 EXPORT epos_t
-revpara(wp, begin, n)
-	ewin_t	*wp;
-	epos_t	begin;
-	ecnt_t	n;
+revpara(ewin_t *wp, epos_t begin, ecnt_t n)
 {
 	if (n <= 0)
 		return (begin);
@@ -180,11 +162,8 @@ revpara(wp, begin, n)
  * Need to do search in 'magic' mode.
  */
 LOCAL epos_t
-move_forward(wp, begin, n, func)
-	ewin_t	*wp;
-	epos_t	begin;
-	ecnt_t	n;
-	register epos_t (*func) __PR((ewin_t *wp, epos_t begin));
+move_forward(ewin_t *wp, epos_t begin, ecnt_t n,
+		register epos_t (*func)(ewin_t *wp, epos_t begin))
 {
 	register epos_t	newdot = begin;
 		BOOL	omagic = wp->magic;
@@ -206,11 +185,8 @@ move_forward(wp, begin, n, func)
  * Need to do search in 'magic' mode.
  */
 LOCAL epos_t
-move_reverse(wp, begin, n, func)
-	ewin_t	*wp;
-	epos_t	begin;
-	ecnt_t	n;
-	register epos_t (*func) __PR((ewin_t *wp, epos_t begin));
+move_reverse(ewin_t *wp, epos_t begin, ecnt_t n,
+		register epos_t (*func)(ewin_t *wp, epos_t begin))
 {
 	register epos_t	newdot = begin;
 		BOOL	omagic = wp->magic;
@@ -233,9 +209,7 @@ move_reverse(wp, begin, n, func)
  * This only works in 'magic' mode.
  */
 LOCAL epos_t
-searchword(wp, begin)
-	ewin_t	*wp;
-	epos_t	begin;
+searchword(ewin_t *wp, epos_t begin)
 {
 	begin = search(wp, begin, whitespace, sizeof (whitespace)-1, 0);
 	begin = search(wp, begin, notwhitespace, sizeof (notwhitespace)-1, 0);
@@ -251,9 +225,7 @@ searchword(wp, begin)
  * This only works in 'magic' mode.
  */
 LOCAL epos_t
-srevword(wp, begin)
-	ewin_t	*wp;
-	epos_t	begin;
+srevword(ewin_t *wp, epos_t begin)
 {
 	begin = reverse(wp, begin, notwhitespace, sizeof (notwhitespace)-1, 0);
 	return (reverse(wp, begin, whitespace, sizeof (whitespace)-1, 0));
@@ -264,9 +236,7 @@ srevword(wp, begin)
  * May only work in 'magic' mode in future.
  */
 LOCAL epos_t
-searchline(wp, begin)
-	ewin_t	*wp;
-	epos_t	begin;
+searchline(ewin_t *wp, epos_t begin)
 {
 	return (search(wp, begin, newline, sizeof (newline)-1, 0));
 }
@@ -277,9 +247,7 @@ searchline(wp, begin)
  * May only work in 'magic' mode in future.
  */
 LOCAL epos_t
-srevline(wp, begin)
-	ewin_t	*wp;
-	epos_t	begin;
+srevline(ewin_t *wp, epos_t begin)
 {
 	return (reverse(wp, begin, newline, sizeof (newline)-1, 0));
 }
@@ -290,9 +258,7 @@ srevline(wp, begin)
  * This only works in 'magic' mode.
  */
 LOCAL epos_t
-searchpara(wp, begin)
-	ewin_t	*wp;
-	epos_t	begin;
+searchpara(ewin_t *wp, epos_t begin)
 {
 	epos_t	prev;
 	BOOL	wasdos;
@@ -337,9 +303,7 @@ searchpara(wp, begin)
  * This only works in 'magic' mode.
  */
 LOCAL epos_t
-srevpara(wp, begin)
-	ewin_t	*wp;
-	epos_t	begin;
+srevpara(ewin_t *wp, epos_t begin)
 {
 	epos_t	prev;
 	BOOL	wasdos;

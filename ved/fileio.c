@@ -27,27 +27,26 @@ static	UConst char sccsid[] =
 #include <schily/fcntl.h>
 #include <schily/varargs.h>
 
-EXPORT	int	stmpfmodes	__PR((Uchar *name));
-EXPORT	FILE	*openerrmsg	__PR((Uchar *name, char *mode));
-EXPORT	FILE	*opencomerr	__PR((ewin_t *wp, Uchar *name, char *mode));
-EXPORT	FILE	*opensyserr	__PR((ewin_t *wp, Uchar *name, char *mode));
-EXPORT	int	readsyserr	__PR((ewin_t *wp, FILE * f, void *buf, int len,
-								Uchar *name));
-EXPORT	int	writesyserr	__PR((ewin_t *wp, FILE * f, void *buf, int len,
-								Uchar *name));
-EXPORT	int	writebsyserr	__PR((ewin_t *wp, FILE * f, void *buf, int len,
-								Uchar *name));
-EXPORT	int	writeerrmsg	__PR((ewin_t *wp, FILE * f, void *buf, int len,
-								Uchar *name));
-EXPORT	void	exitcomerr	__PR((ewin_t *wp, char *fmt, ...));
-EXPORT	void	excomerrno	__PR((ewin_t *wp, int err, char *fmt, ...));
+EXPORT	int	stmpfmodes(Uchar *name);
+EXPORT	FILE	*openerrmsg(Uchar *name, char *mode);
+EXPORT	FILE	*opencomerr(ewin_t *wp, Uchar *name, char *mode);
+EXPORT	FILE	*opensyserr(ewin_t *wp, Uchar *name, char *mode);
+EXPORT	int	readsyserr(ewin_t *wp, FILE * f, void *buf, int len,
+								Uchar *name);
+EXPORT	int	writesyserr(ewin_t *wp, FILE * f, void *buf, int len,
+								Uchar *name);
+EXPORT	int	writebsyserr(ewin_t *wp, FILE * f, void *buf, int len,
+								Uchar *name);
+EXPORT	int	writeerrmsg(ewin_t *wp, FILE * f, void *buf, int len,
+								Uchar *name);
+EXPORT	void	exitcomerr(ewin_t *wp, char *fmt, ...);
+EXPORT	void	excomerrno(ewin_t *wp, int err, char *fmt, ...);
 
 /*
  * Make temporary files readable only by the user.
  */
 EXPORT int
-stmpfmodes(name)
-	Uchar	*name;
+stmpfmodes(Uchar *name)
 {
 	if (chmod(C name, 0600) < 0)
 		return (-1);
@@ -59,9 +58,7 @@ stmpfmodes(name)
  * Used only during startup of ved.
  */
 EXPORT FILE *
-openerrmsg(name, mode)
-	Uchar	*name;
-	char	*mode;
+openerrmsg(Uchar *name, char *mode)
 {
 	FILE	*f;
 
@@ -75,10 +72,7 @@ openerrmsg(name, mode)
  * Used only during startup and exit of ved.
  */
 EXPORT FILE *
-opencomerr(wp, name, mode)
-	ewin_t	*wp;
-	Uchar	*name;
-	char	*mode;
+opencomerr(ewin_t *wp, Uchar *name, char *mode)
 {
 	FILE	*f;
 
@@ -92,10 +86,7 @@ opencomerr(wp, name, mode)
  * Used only when the terminal is in edit mode.
  */
 EXPORT FILE *
-opensyserr(wp, name, mode)
-	ewin_t	*wp;
-	Uchar	*name;
-	char	*mode;
+opensyserr(ewin_t *wp, Uchar *name, char *mode)
 {
 	FILE	*f;
 
@@ -109,12 +100,7 @@ opensyserr(wp, name, mode)
  * Used only when the terminal is in edit mode.
  */
 EXPORT int
-readsyserr(wp, f, buf, len, name)
-	ewin_t	*wp;
-	FILE	*f;
-	void	*buf;
-	int	len;
-	Uchar	*name;
+readsyserr(ewin_t *wp, FILE *f, void *buf, int len, Uchar *name)
 {
 	int	result;
 
@@ -128,12 +114,7 @@ readsyserr(wp, f, buf, len, name)
  * Used only when the terminal is in edit mode.
  */
 EXPORT int
-writesyserr(wp, f, buf, len, name)
-	ewin_t	*wp;
-	FILE	*f;
-	void	*buf;
-	int	len;
-	Uchar	*name;
+writesyserr(ewin_t *wp, FILE *f, void *buf, int len, Uchar *name)
 {
 	int	result;
 
@@ -148,12 +129,7 @@ writesyserr(wp, f, buf, len, name)
  * XXX Buffered version only used in edtmops.c
  */
 EXPORT int
-writebsyserr(wp, f, buf, len, name)
-	ewin_t	*wp;
-	FILE	*f;
-	void	*buf;
-	int	len;
-	Uchar	*name;
+writebsyserr(ewin_t *wp, FILE *f, void *buf, int len, Uchar *name)
 {
 	int	result;
 
@@ -169,12 +145,7 @@ writebsyserr(wp, f, buf, len, name)
  */
 /* ARGSUSED */
 EXPORT int
-writeerrmsg(wp, f, buf, len, name)
-	ewin_t	*wp;
-	FILE	*f;
-	void	*buf;
-	int	len;
-	Uchar	*name;
+writeerrmsg(ewin_t *wp, FILE *f, void *buf, int len, Uchar *name)
 {
 	int	result;
 
@@ -188,27 +159,15 @@ writeerrmsg(wp, f, buf, len, name)
  * Use system error number.
  */
 /* PRINTFLIKE2 */
-#ifdef	PROTOTYPES
 EXPORT void
 exitcomerr(ewin_t *wp, char *fmt, ...)
-#else
-EXPORT void
-exitcomerr(wp, fmt, va_alist)
-	ewin_t	*wp;
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 
 	int err = geterrno();
 	rsttmodes(wp);
 	tmpcleanup(wp, FALSE);
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	comerrno(err, "%r", fmt, args);
 	va_end(args);
 }
@@ -218,27 +177,14 @@ exitcomerr(wp, fmt, va_alist)
  * Use user privided error number.
  */
 /* PRINTFLIKE3 */
-#ifdef	PROTOTYPES
 EXPORT void
 excomerrno(ewin_t *wp, int err, char *fmt, ...)
-#else
-EXPORT void
-excomerrno(wp, err, fmt, va_alist)
-	ewin_t	*wp;
-	int	err;
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 
 	rsttmodes(wp);
 	tmpcleanup(wp, FALSE);
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	comerrno(err, "%r", fmt, args);
 	va_end(args);
 }
