@@ -8,6 +8,7 @@ static	UConst char sccsid[] =
  *	extract files from archive
  *
  *	Copyright (c) 1985-2020 J. Schilling
+ *	Copyright (c) 2026 the schilytools team
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -30,6 +31,7 @@ static	UConst char sccsid[] =
 #include "table.h"
 #include <schily/dirent.h>	/* XXX Wegen S_IFLNK */
 #include <schily/unistd.h>
+#include <schily/stat.h>
 #include <schily/fcntl.h>
 #include <schily/string.h>
 #include <schily/jmpdefs.h>	/* For __fjmalloc() */
@@ -176,6 +178,8 @@ EXPORT	int	xt_file(FINFO * info,
 					void *arg, long amt, char *text);
 EXPORT	void	skip_slash(FINFO * info);
 LOCAL	BOOL	has_dotdot(char *name);
+LOCAL	BOOL	path_has_symlink_parent(char *name);
+LOCAL	BOOL	link_target_depth_ok(char *name, char *lname);
 LOCAL	BOOL	inside_tree(FINFO * info);
 
 #ifdef COPY_LINKS_DELAYED
@@ -471,17 +475,9 @@ extracti(FINFO *info, imap_t *imp)
 		void_file(info);
 		return (FALSE);
 	}
-	if (secure_links && (is_link(info) || is_symlink(info)) &&
-	    (info->f_lname[0] == '/' || has_dotdot(info->f_lname))) {
-		if (info->f_lname[0] != '/') {
-			/*
-			 * Absolute paths are always a problem, but symlinks
-			 * should be allowed as long as they do not point
-			 * outside the current tree.
-			 */
-			if (inside_tree(info))
-				goto link_ok;
-		}
+	if (secure_links && (is_link(info) || is_symlink(info))) {
+		if (inside_tree(info))
+			goto link_ok;
 		if (!errhidden(E_LSECURITY, info->f_lname)) {
 			if (!errwarnonly(E_LSECURITY, info->f_lname))
 				xstats.s_lsecurity++;
@@ -2150,6 +2146,9 @@ skip_slash(FINFO *info)
 
 #if PATH_DELIM == '\\' || defined(IS_CYGWIN)
 #define	NEED_BACKSLASH
+#define	IS_SLASH(c)	((c) == '/' || (c) == '\\')
+#else
+#define	IS_SLASH(c)	((c) == '/')
 #endif
 
 LOCAL BOOL
@@ -2186,80 +2185,246 @@ has_dotdot(char *name)
 	return (FALSE);
 }
 
+/*
+ * Check whether any parent directory component of name is a symbolic link.
+ * Returns TRUE on unexpected stat errors or allocation failure.
+ */
+LOCAL BOOL
+path_has_symlink_parent(char *name)
+{
+#ifdef	S_IFLNK
+	struct stat	sb;
+	char		_buf[PATH_MAX+1];
+	char		*buf = _buf;
+	char		*p;
+	char		*e;
+	char		saved;
+	size_t		len;
+	BOOL		has_sep = FALSE;
+	BOOL		ret = FALSE;
+
+	for (p = name; *p != '\0'; p++) {
+		if (IS_SLASH(*p)) {
+			has_sep = TRUE;
+			break;
+		}
+	}
+	if (!has_sep)
+		return (FALSE);
+
+	len = strlen(name) + 1;
+	if (len > sizeof (_buf)) {
+		buf = __jmalloc(len, "name buffer", JM_RETURN);
+		if (buf == NULL)
+			return (TRUE);
+	}
+	strcpy(buf, name);
+
+	p = buf;
+	while (*p != '\0') {
+		while (IS_SLASH(*p))
+			p++;
+		if (*p == '\0')
+			break;
+		e = p;
+		while (*e != '\0' && !IS_SLASH(*e))
+			e++;
+		if (*e == '\0')
+			break;		/* Final component */
+		if (e == p + 1 && p[0] == '.') {
+			p = e + 1;
+			continue;
+		}
+		saved = *e;
+		*e = '\0';
+		while (lstatat(buf, &sb, AT_SYMLINK_NOFOLLOW) < 0) {
+			int	err = geterrno();
+
+			if (err == EINTR)
+				continue;
+			if (is_enoent(err) || err == ENOTDIR) {
+				ret = FALSE;
+				goto out;
+			}
+			ret = TRUE;
+			goto out;
+		}
+		if (S_ISLNK(sb.st_mode)) {
+			ret = TRUE;
+			goto out;
+		}
+		*e = saved;
+		p = e + 1;
+	}
+out:
+	if (buf != _buf)
+		free(buf);
+	return (ret);
+#else
+	return (FALSE);
+#endif
+}
+
+/*
+ * Check that a relative symlink target lname placed at name can never escape
+ * the current working directory. Only leading '..' components (ignoring '.')
+ * are permitted, up to the normalized depth of dirname(name); any '..'
+ * appearing after a normal path component is rejected so chains of symlinks
+ * cannot combine to escape regardless of archive ordering.
+ */
+LOCAL BOOL
+link_target_depth_ok(char *name, char *lname)
+{
+	char	*p;
+	char	*start;
+	char	*q;
+	size_t	clen;
+	size_t	depth = 0;
+	size_t	up = 0;
+	BOOL	seen_normal = FALSE;
+
+	if (lname[0] == '\0' || IS_SLASH(lname[0]))
+		return (FALSE);
+
+	/*
+	 * Compute normalized depth of dirname(name).
+	 */
+	p = name;
+	while (*p != '\0') {
+		while (IS_SLASH(*p))
+			p++;
+		if (*p == '\0')
+			break;
+		start = p;
+		while (*p != '\0' && !IS_SLASH(*p))
+			p++;
+		clen = p - start;
+		q = p;
+		while (IS_SLASH(*q))
+			q++;
+		if (*q == '\0')
+			break;		/* Basename */
+		if (clen == 1 && start[0] == '.')
+			continue;
+		if (clen == 2 && start[0] == '.' && start[1] == '.') {
+			if (depth == 0)
+				return (FALSE);
+			depth--;
+		} else {
+			depth++;
+		}
+	}
+
+	/*
+	 * Validate lname: allow '..' only as a leading prefix with count <= depth.
+	 */
+	p = lname;
+	while (*p != '\0') {
+		while (IS_SLASH(*p))
+			p++;
+		if (*p == '\0')
+			break;
+		start = p;
+		while (*p != '\0' && !IS_SLASH(*p))
+			p++;
+		clen = p - start;
+		if (clen == 1 && start[0] == '.')
+			continue;
+		if (clen == 2 && start[0] == '.' && start[1] == '.') {
+			if (seen_normal)
+				return (FALSE);
+			if (++up > depth)
+				return (FALSE);
+		} else {
+			seen_normal = TRUE;
+		}
+	}
+
+	return (TRUE);
+}
+
 LOCAL BOOL
 inside_tree(FINFO *info)
 {
-	char	_rpath[PATH_MAX+1];
-	char	_npath[PATH_MAX+1];
-	char	*rpath = _rpath;
-	char	*npath = _npath;
-	char	*p;
-	size_t	len;
-	int	nlen;			/* Solaris resolvepath() returns int */
-	BOOL	ret = FALSE;
 extern	const	char	*wdir;
 
-	/*
-	 * If we are in the root directory, any unusual pathname is critical.
-	 */
-	if (wdir != NULL && wdir[0] == '/' && wdir[1] == '\0')
+	if (info->f_lname[0] == '\0' || IS_SLASH(info->f_lname[0]))
 		return (FALSE);
 
-	if (info->f_namelen > 0)
-		len = info->f_namelen;
-	else
-		len = strlen(info->f_name);
-
-	if (info->f_lnamelen > 0)
-		len += info->f_lnamelen;
-	else
-		len += strlen(info->f_lname);
-
-	if (++len > sizeof (_rpath)) {
-		rpath = __jmalloc(len, "name buffer", JM_RETURN);
-		if (rpath == NULL)
+	if (is_link(info)) {
+#if defined(S_IFLNK) && defined(HAVE_READLINK)
+		struct stat	sb;
+		char		_ltgt[PATH_MAX+1];
+		char		*ltgt = _ltgt;
+		size_t		lsize = sizeof (_ltgt);
+		int		rlen;
+		BOOL		ok;
+#endif
+		/*
+		 * Hard link targets are relative to cwd, not dirname(f_name).
+		 */
+		if (has_dotdot(info->f_lname))
 			return (FALSE);
-	}
-	if (len > sizeof (_npath)) {
-		npath = __jmalloc(len, "name buffer", JM_RETURN);
-		if (npath == NULL)
-			goto out;
+		if (path_has_symlink_parent(info->f_name) ||
+		    path_has_symlink_parent(info->f_lname)) {
+			return (FALSE);
+		}
+#if defined(S_IFLNK) && defined(HAVE_READLINK)
+		while (lstatat(info->f_lname, &sb, AT_SYMLINK_NOFOLLOW) < 0) {
+			int	err = geterrno();
+
+			if (err == EINTR)
+				continue;
+			if (is_enoent(err) || err == ENOTDIR)
+				return (TRUE);
+			return (FALSE);
+		}
+		if (S_ISLNK(sb.st_mode)) {
+			/*
+			 * If the hard link source is a symlink, verify its
+			 * target is safe at the destination's depth.
+			 */
+			if (sb.st_size > INT_MAX - 2)
+				return (FALSE);
+			if (sb.st_size >= 0 && (size_t)sb.st_size + 2 > lsize) {
+				lsize = (size_t)sb.st_size + 2;
+				ltgt = __jmalloc(lsize, "link target buffer",
+							JM_RETURN);
+				if (ltgt == NULL)
+					return (FALSE);
+			}
+			rlen = lreadlink(info->f_lname, ltgt, lsize);
+			if (rlen < 0 || (size_t)rlen >= lsize) {
+				if (ltgt != _ltgt)
+					free(ltgt);
+				return (FALSE);
+			}
+			ltgt[rlen] = '\0';
+			if (has_dotdot(ltgt) &&
+			    wdir != NULL && wdir[0] == '/' && wdir[1] == '\0') {
+				ok = FALSE;
+			} else {
+				ok = link_target_depth_ok(info->f_name, ltgt);
+			}
+			if (ltgt != _ltgt)
+				free(ltgt);
+			return (ok);
+		}
+#endif
+		return (TRUE);
 	}
 
 	/*
-	 * Create combined path name.
+	 * If we are in the root directory, any unusual symlink is critical.
 	 */
-	if (info->f_lname[0] != '/') {
-		strcpy(rpath, info->f_name);
-		p = strrchr(rpath, '/');
-		if (p == NULL)
-			rpath[0] = '\0';
-		else
-			*++p = '\0';
-	} else {
-		rpath[0] = '\0';
+	if (has_dotdot(info->f_lname) &&
+	    wdir != NULL && wdir[0] == '/' && wdir[1] == '\0') {
+		return (FALSE);
 	}
-	strcat(rpath, info->f_lname);
+	if (!link_target_depth_ok(info->f_name, info->f_lname))
+		return (FALSE);
+	if (path_has_symlink_parent(info->f_name))
+		return (FALSE);
 
-	/*
-	 * Normalize combined path name.
-	 */
-	nlen = resolvenpath(rpath, npath, len);
-	if (nlen < 0)
-		goto out;
-	npath[nlen] = '\0';
-
-	/*
-	 * Check if it points outside our working directory.
-	 */
-	if (npath[0] != '/' && !has_dotdot(npath))
-		ret = TRUE;
-
-out:
-	if (rpath != _rpath)
-		free(rpath);
-	if (npath != _npath)
-		free(npath);
-
-	return (ret);
+	return (TRUE);
 }
