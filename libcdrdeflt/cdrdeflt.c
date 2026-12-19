@@ -31,13 +31,15 @@ static	UConst char sccsid[] =
 #include <schily/schily.h>
 #include "cdrdeflt.h"
 
-LOCAL	int	open_cdrdefaults __PR((void));
-EXPORT	void	cdr_defaults	__PR((char **devp, int *speedp, long *fsp, long *bufsizep, char **drvoptp));
-LOCAL	void	cdr_xdefaults	__PR((char **devp, int *speedp, long *fsp, long *bufsizep, char **drvoptp));
-LOCAL	char *	strsv		__PR((char *s));
+LOCAL	int	open_cdrdefaults(void);
+EXPORT	void	cdr_defaults(char **devp, int *speedp, long *fsp,
+				long *bufsizep, char **drvoptp);
+LOCAL	void	cdr_xdefaults(char **devp, int *speedp, long *fsp,
+				long *bufsizep, char **drvoptp);
+LOCAL	char *	strsv(char *s);
 
 LOCAL int
-open_cdrdefaults()
+open_cdrdefaults(void)
 {
 	/*
 	 * WARNING you are only allowed to change this filename if you also
@@ -55,12 +57,11 @@ open_cdrdefaults()
 }
 
 EXPORT void
-cdr_defaults(devp, speedp, fsp, bufsizep, drvoptp)
-	char	**devp;					/* dev=		*/
-	int	*speedp;				/* speed=	*/
-	long	*fsp;					/* fs=		*/
-	long	*bufsizep;				/* ts=		*/
-	char	**drvoptp;				/* driveropts=	*/
+cdr_defaults(char **devp,	/* dev=		*/
+		int *speedp,	/* speed=	*/
+		long *fsp,	/* fs=		*/
+		long *bufsizep,	/* ts=		*/
+		char **drvoptp)	/* driveropts=	*/
 {
 	char	*dev	= NULL;
 	int	speed	= 0;
@@ -166,12 +167,11 @@ cdr_defaults(devp, speedp, fsp, bufsizep, drvoptp)
  * All args except "drvoptp" are granted to be non NULL pointers.
  */
 LOCAL void
-cdr_xdefaults(devp, speedp, fsp, bufsizep, drvoptp)
-	char	**devp;					/* dev=		*/
-	int	*speedp;				/* speed=	*/
-	long	*fsp;					/* fs=		*/
-	long	*bufsizep;				/* ts=		*/
-	char	**drvoptp;				/* driveropts=	*/
+cdr_xdefaults(char **devp,	/* dev=		*/
+		int *speedp,	/* speed=	*/
+		long *fsp,	/* fs=		*/
+		long *bufsizep,	/* ts=		*/
+		char **drvoptp)	/* driveropts=	*/
 {
 	char	dname[256];
 	char	*p = *devp;
@@ -262,8 +262,7 @@ cdr_xdefaults(devp, speedp, fsp, bufsizep, drvoptp)
 }
 
 LOCAL char *
-strsv(s)
-	char	*s;
+strsv(char *s)
 {
 	char	*p;
 	int len = strlen(s);

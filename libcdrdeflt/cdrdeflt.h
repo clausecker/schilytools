@@ -23,6 +23,7 @@
 /*
  * defaults.c
  */
-extern	void	cdr_defaults	__PR((char **devp, int *speedp, long *fsp, long *bufsizep, char **drvoptp));
+extern	void	cdr_defaults(char **devp, int *speedp, long *fsp,
+				long *bufsizep, char **drvoptp);
 
 #endif	/* _CDRDEFLT_H */
