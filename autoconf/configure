@@ -24908,12 +24908,16 @@ done
 fi
 
 
+ac_dev_tty_cached=no
+if test "${ac_cv_file__dev_tty+set}" = set; then
+	ac_dev_tty_cached=yes
+fi
 for ac_file in /dev/tty /dev/null /dev/zero
 do
  
 ac_safe=`echo "$ac_file" | sed 'y%./+-%__p_%'` 
 echo $ac_n "checking for $ac_file""... $ac_c" 1>&6
-echo "configure:24917: checking for $ac_file" >&5
+echo "configure:24921: checking for $ac_file" >&5
 if eval "test \"`echo '$''{'ac_cv_file_$ac_safe'+set}'`\" = set"; then
   echo $ac_n "(cached) $ac_c" 1>&6
 else
@@ -24921,7 +24925,7 @@ else
     { echo "configure: error: can not run test program while cross compiling" 1>&2; exit 1; }
 else
   cat > conftest.$ac_ext <<EOF
-#line 24925 "configure"
+#line 24929 "configure"
 #include "confdefs.h"
 
 #include <sys/types.h>
@@ -24935,7 +24939,7 @@ main()
 	return(stat("$ac_file", &sb) < 0);
 }
 EOF
-if { { eval echo configure:24939: \"$ac_link\" ;} 1>&5; { eval $ac_link ;} 2>&5; } && test -s conftest${ac_exeext} && ($rmtcall ./conftest${ac_xexeext}; exit) 2>/dev/null
+if { { eval echo configure:24943: \"$ac_link\" ;} 1>&5; { eval $ac_link ;} 2>&5; } && test -s conftest${ac_exeext} && ($rmtcall ./conftest${ac_xexeext}; exit) 2>/dev/null
 then
   eval ac_cv_file_$ac_safe=yes
 else
@@ -24962,12 +24966,52 @@ else
 fi
 done
 
+if test .$ac_cv_file__dev_tty = .no; then
+if test .$ac_dev_tty_cached = .no; then
+	echo $ac_n "checking if _PATH_TTY is defined in paths.h""... $ac_c" 1>&6
+echo "configure:24973: checking if _PATH_TTY is defined in paths.h" >&5
+if eval "test \"`echo '$''{'ac_cv_have__path_tty'+set}'`\" = set"; then
+  echo $ac_n "(cached) $ac_c" 1>&6
+else
+  cat > conftest.$ac_ext <<EOF
+#line 24978 "configure"
+#include "confdefs.h"
+#include <paths.h>
+int main() {
+#ifndef _PATH_TTY
+choke me;
+#endif
+; return 0; }
+EOF
+if { { eval echo configure:24987: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
+  rm -rf conftest*
+  ac_cv_have__path_tty=yes
+else
+  echo "configure: failed program was:" >&5
+  cat conftest.$ac_ext >&5
+  rm -rf conftest*
+  ac_cv_have__path_tty=no
+fi
+rm -f conftest*
+fi
+
+echo "$ac_t""$ac_cv_have__path_tty" 1>&6
+	if test .$ac_cv_have__path_tty = .yes; then
+		echo "$ac_t""Presuming /dev/tty exists because _PATH_TTY is defined in <paths.h>." 1>&6
+		ac_cv_file__dev_tty=yes
+		cat >> confdefs.h <<\EOF
+#define HAVE__DEV_TTY 1
+EOF
+
+	fi
+fi
+fi
 for ac_file in /dev/stdin /dev/stdout /dev/stderr
 do
  
 ac_safe=`echo "$ac_file" | sed 'y%./+-%__p_%'` 
 echo $ac_n "checking for $ac_file""... $ac_c" 1>&6
-echo "configure:24971: checking for $ac_file" >&5
+echo "configure:25015: checking for $ac_file" >&5
 if eval "test \"`echo '$''{'ac_cv_file_$ac_safe'+set}'`\" = set"; then
   echo $ac_n "(cached) $ac_c" 1>&6
 else
@@ -24975,7 +25019,7 @@ else
     { echo "configure: error: can not run test program while cross compiling" 1>&2; exit 1; }
 else
   cat > conftest.$ac_ext <<EOF
-#line 24979 "configure"
+#line 25023 "configure"
 #include "confdefs.h"
 
 #include <sys/types.h>
@@ -24989,7 +25033,7 @@ main()
 	return(stat("$ac_file", &sb) < 0);
 }
 EOF
-if { { eval echo configure:24993: \"$ac_link\" ;} 1>&5; { eval $ac_link ;} 2>&5; } && test -s conftest${ac_exeext} && ($rmtcall ./conftest${ac_xexeext}; exit) 2>/dev/null
+if { { eval echo configure:25037: \"$ac_link\" ;} 1>&5; { eval $ac_link ;} 2>&5; } && test -s conftest${ac_exeext} && ($rmtcall ./conftest${ac_xexeext}; exit) 2>/dev/null
 then
   eval ac_cv_file_$ac_safe=yes
 else
@@ -25021,7 +25065,7 @@ do
  
 ac_safe=`echo "$ac_file" | sed 'y%./+-%__p_%'` 
 echo $ac_n "checking for $ac_file""... $ac_c" 1>&6
-echo "configure:25025: checking for $ac_file" >&5
+echo "configure:25069: checking for $ac_file" >&5
 if eval "test \"`echo '$''{'ac_cv_file_$ac_safe'+set}'`\" = set"; then
   echo $ac_n "(cached) $ac_c" 1>&6
 else
@@ -25029,7 +25073,7 @@ else
     { echo "configure: error: can not run test program while cross compiling" 1>&2; exit 1; }
 else
   cat > conftest.$ac_ext <<EOF
-#line 25033 "configure"
+#line 25077 "configure"
 #include "confdefs.h"
 
 #include <sys/types.h>
@@ -25043,7 +25087,7 @@ main()
 	return(stat("$ac_file", &sb) < 0);
 }
 EOF
-if { { eval echo configure:25047: \"$ac_link\" ;} 1>&5; { eval $ac_link ;} 2>&5; } && test -s conftest${ac_exeext} && ($rmtcall ./conftest${ac_xexeext}; exit) 2>/dev/null
+if { { eval echo configure:25091: \"$ac_link\" ;} 1>&5; { eval $ac_link ;} 2>&5; } && test -s conftest${ac_exeext} && ($rmtcall ./conftest${ac_xexeext}; exit) 2>/dev/null
 then
   eval ac_cv_file_$ac_safe=yes
 else
@@ -25075,7 +25119,7 @@ do
  
 ac_safe=`echo "$ac_file" | sed 'y%./+-%__p_%'` 
 echo $ac_n "checking for $ac_file""... $ac_c" 1>&6
-echo "configure:25079: checking for $ac_file" >&5
+echo "configure:25123: checking for $ac_file" >&5
 if eval "test \"`echo '$''{'ac_cv_file_$ac_safe'+set}'`\" = set"; then
   echo $ac_n "(cached) $ac_c" 1>&6
 else
@@ -25083,7 +25127,7 @@ else
     { echo "configure: error: can not run test program while cross compiling" 1>&2; exit 1; }
 else
   cat > conftest.$ac_ext <<EOF
-#line 25087 "configure"
+#line 25131 "configure"
 #include "confdefs.h"
 
 #include <sys/types.h>
@@ -25097,7 +25141,7 @@ main()
 	return(stat("$ac_file", &sb) < 0);
 }
 EOF
-if { { eval echo configure:25101: \"$ac_link\" ;} 1>&5; { eval $ac_link ;} 2>&5; } && test -s conftest${ac_exeext} && ($rmtcall ./conftest${ac_xexeext}; exit) 2>/dev/null
+if { { eval echo configure:25145: \"$ac_link\" ;} 1>&5; { eval $ac_link ;} 2>&5; } && test -s conftest${ac_exeext} && ($rmtcall ./conftest${ac_xexeext}; exit) 2>/dev/null
 then
   eval ac_cv_file_$ac_safe=yes
 else
@@ -25130,7 +25174,7 @@ do
  
 ac_safe=`echo "$ac_file" | sed 'y%./+-%__p_%'` 
 echo $ac_n "checking for symlink $ac_file""... $ac_c" 1>&6
-echo "configure:25134: checking for symlink $ac_file" >&5
+echo "configure:25178: checking for symlink $ac_file" >&5
 if eval "test \"`echo '$''{'ac_cv_file_$ac_safe'+set}'`\" = set"; then
   echo $ac_n "(cached) $ac_c" 1>&6
 else
@@ -25138,7 +25182,7 @@ else
     { echo "configure: error: can not run test program while cross compiling" 1>&2; exit 1; }
 else
   cat > conftest.$ac_ext <<EOF
-#line 25142 "configure"
+#line 25186 "configure"
 #include "confdefs.h"
 
 #include <sys/types.h>
@@ -25158,7 +25202,7 @@ main()
 #endif
 }
 EOF
-if { { eval echo configure:25162: \"$ac_link\" ;} 1>&5; { eval $ac_link ;} 2>&5; } && test -s conftest${ac_exeext} && ($rmtcall ./conftest${ac_xexeext}; exit) 2>/dev/null
+if { { eval echo configure:25206: \"$ac_link\" ;} 1>&5; { eval $ac_link ;} 2>&5; } && test -s conftest${ac_exeext} && ($rmtcall ./conftest${ac_xexeext}; exit) 2>/dev/null
 then
   eval ac_cv_file_$ac_safe=yes
 else
@@ -25190,7 +25234,7 @@ do
  
 ac_safe=`echo "$ac_file" | sed 'y%./+-%__p_%'` 
 echo $ac_n "checking for $ac_file""... $ac_c" 1>&6
-echo "configure:25194: checking for $ac_file" >&5
+echo "configure:25238: checking for $ac_file" >&5
 if eval "test \"`echo '$''{'ac_cv_file_$ac_safe'+set}'`\" = set"; then
   echo $ac_n "(cached) $ac_c" 1>&6
 else
@@ -25198,7 +25242,7 @@ else
     { echo "configure: error: can not run test program while cross compiling" 1>&2; exit 1; }
 else
   cat > conftest.$ac_ext <<EOF
-#line 25202 "configure"
+#line 25246 "configure"
 #include "confdefs.h"
 
 #include <sys/types.h>
@@ -25212,7 +25256,7 @@ main()
 	return(stat("$ac_file", &sb) < 0);
 }
 EOF
-if { { eval echo configure:25216: \"$ac_link\" ;} 1>&5; { eval $ac_link ;} 2>&5; } && test -s conftest${ac_exeext} && ($rmtcall ./conftest${ac_xexeext}; exit) 2>/dev/null
+if { { eval echo configure:25260: \"$ac_link\" ;} 1>&5; { eval $ac_link ;} 2>&5; } && test -s conftest${ac_exeext} && ($rmtcall ./conftest${ac_xexeext}; exit) 2>/dev/null
 then
   eval ac_cv_file_$ac_safe=yes
 else
@@ -25246,12 +25290,12 @@ if test ."$UNAME" = .Linux; then
 
 
 echo $ac_n "checking if Linux include file linux/ext2_fs.h is broken""... $ac_c" 1>&6
-echo "configure:25250: checking if Linux include file linux/ext2_fs.h is broken" >&5
+echo "configure:25294: checking if Linux include file linux/ext2_fs.h is broken" >&5
 if eval "test \"`echo '$''{'ac_cv_broken_linux_ext2_fs_h'+set}'`\" = set"; then
   echo $ac_n "(cached) $ac_c" 1>&6
 else
   cat > conftest.$ac_ext <<EOF
-#line 25255 "configure"
+#line 25299 "configure"
 #include "confdefs.h"
 
 #if defined(__linux__) || defined(__linux) || defined(linux)
@@ -25261,7 +25305,7 @@ int main() {
 
 ; return 0; }
 EOF
-if { { eval echo configure:25265: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
+if { { eval echo configure:25309: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
   rm -rf conftest*
   ac_cv_broken_linux_ext2_fs_h=no
 else
@@ -25281,13 +25325,13 @@ EOF
 
 fi
 echo $ac_n "checking if Linux include file /usr/src/linux/include/linux/ext2_fs.h is broken""... $ac_c" 1>&6
-echo "configure:25285: checking if Linux include file /usr/src/linux/include/linux/ext2_fs.h is broken" >&5
+echo "configure:25329: checking if Linux include file /usr/src/linux/include/linux/ext2_fs.h is broken" >&5
 if eval "test \"`echo '$''{'ac_cv_broken_src_linux_ext2_fs_h'+set}'`\" = set"; then
   echo $ac_n "(cached) $ac_c" 1>&6
 else
   ___CPPFLAGS=$CPPFLAGS; CPPFLAGS="-I/usr/src/linux/include $CPPFLAGS"
 		cat > conftest.$ac_ext <<EOF
-#line 25291 "configure"
+#line 25335 "configure"
 #include "confdefs.h"
 
 #if defined(__linux__) || defined(__linux) || defined(linux)
@@ -25297,7 +25341,7 @@ int main() {
 
 ; return 0; }
 EOF
-if { { eval echo configure:25301: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
+if { { eval echo configure:25345: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
   rm -rf conftest*
   ac_cv_broken_src_linux_ext2_fs_h=no
 else
@@ -25335,12 +25379,12 @@ else
 	ac_cv_usable_linux_ext2_fs_h=no
 fi
 echo $ac_n "checking if Linux include file scsi/scsi.h is broken""... $ac_c" 1>&6
-echo "configure:25339: checking if Linux include file scsi/scsi.h is broken" >&5
+echo "configure:25383: checking if Linux include file scsi/scsi.h is broken" >&5
 if eval "test \"`echo '$''{'ac_cv_broken_scsi_scsi_h'+set}'`\" = set"; then
   echo $ac_n "(cached) $ac_c" 1>&6
 else
   cat > conftest.$ac_ext <<EOF
-#line 25344 "configure"
+#line 25388 "configure"
 #include "confdefs.h"
 
 #if defined(__linux__) || defined(__linux) || defined(linux)
@@ -25350,7 +25394,7 @@ int main() {
 
 ; return 0; }
 EOF
-if { { eval echo configure:25354: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
+if { { eval echo configure:25398: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
   rm -rf conftest*
   ac_cv_broken_scsi_scsi_h=no
 else
@@ -25370,13 +25414,13 @@ EOF
 
 fi
 echo $ac_n "checking if Linux include file /usr/src/linux/include/scsi/scsi.h is broken""... $ac_c" 1>&6
-echo "configure:25374: checking if Linux include file /usr/src/linux/include/scsi/scsi.h is broken" >&5
+echo "configure:25418: checking if Linux include file /usr/src/linux/include/scsi/scsi.h is broken" >&5
 if eval "test \"`echo '$''{'ac_cv_broken_src_scsi_scsi_h'+set}'`\" = set"; then
   echo $ac_n "(cached) $ac_c" 1>&6
 else
   ___CPPFLAGS=$CPPFLAGS; CPPFLAGS="-I/usr/src/linux/include $CPPFLAGS"
                 cat > conftest.$ac_ext <<EOF
-#line 25380 "configure"
+#line 25424 "configure"
 #include "confdefs.h"
 
 #if defined(__linux__) || defined(__linux) || defined(linux)
@@ -25386,7 +25430,7 @@ int main() {
 
 ; return 0; }
 EOF
-if { { eval echo configure:25390: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
+if { { eval echo configure:25434: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
   rm -rf conftest*
   ac_cv_broken_src_scsi_scsi_h=no
 else
@@ -25407,12 +25451,12 @@ EOF
 
 fi
 echo $ac_n "checking if Linux include file scsi/sg.h is broken""... $ac_c" 1>&6
-echo "configure:25411: checking if Linux include file scsi/sg.h is broken" >&5
+echo "configure:25455: checking if Linux include file scsi/sg.h is broken" >&5
 if eval "test \"`echo '$''{'ac_cv_broken_scsi_sg_h'+set}'`\" = set"; then
   echo $ac_n "(cached) $ac_c" 1>&6
 else
   cat > conftest.$ac_ext <<EOF
-#line 25416 "configure"
+#line 25460 "configure"
 #include "confdefs.h"
 
 #if defined(__linux__) || defined(__linux) || defined(linux)
@@ -25423,7 +25467,7 @@ int main() {
 
 ; return 0; }
 EOF
-if { { eval echo configure:25427: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
+if { { eval echo configure:25471: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
   rm -rf conftest*
   ac_cv_broken_scsi_sg_h=no
 else
@@ -25443,13 +25487,13 @@ EOF
 
 fi
 echo $ac_n "checking if Linux include file /usr/src/linux/include/scsi/sg.h is broken""... $ac_c" 1>&6
-echo "configure:25447: checking if Linux include file /usr/src/linux/include/scsi/sg.h is broken" >&5
+echo "configure:25491: checking if Linux include file /usr/src/linux/include/scsi/sg.h is broken" >&5
 if eval "test \"`echo '$''{'ac_cv_broken_src_scsi_sg_h'+set}'`\" = set"; then
   echo $ac_n "(cached) $ac_c" 1>&6
 else
   ___CPPFLAGS=$CPPFLAGS; CPPFLAGS="-I/usr/src/linux/include $CPPFLAGS"
                 cat > conftest.$ac_ext <<EOF
-#line 25453 "configure"
+#line 25497 "configure"
 #include "confdefs.h"
 
 #if defined(__linux__) || defined(__linux) || defined(linux)
@@ -25460,7 +25504,7 @@ int main() {
 
 ; return 0; }
 EOF
-if { { eval echo configure:25464: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
+if { { eval echo configure:25508: \"$ac_compile\" ;} 1>&5; { eval $ac_compile ;} 2>&5; }; then
   rm -rf conftest*
   ac_cv_broken_src_scsi_sg_h=no
 else
@@ -25512,7 +25556,7 @@ fi	# Linux only tests
 
 if test ".$UNAME" = ".SunOS"; then
 	echo $ac_n "checking for manual page style on Solaris Systems""... $ac_c" 1>&6
-echo "configure:25516: checking for manual page style on Solaris Systems" >&5
+echo "configure:25560: checking for manual page style on Solaris Systems" >&5
 	if test -f /usr/share/man/man8/Intro.8; then
 		solaris_manstyle=bsd
 	else
