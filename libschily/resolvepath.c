@@ -6,6 +6,7 @@
  *	not require the file to exist.
  *
  *	Copyright (c) 2011-2019 J. Schilling
+ *	Copyright (c) 2026 the schilytools team
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -212,51 +213,75 @@ register 	char	*e;
 				lname[len] = '\0';
 			else
 				lname[sizeof (lname)-1] = '\0';
-			*b = '\0';
-			len += strlen(buf) + 1;
-			{
-#ifdef	HAVE_DYN_ARRAYS
-			char bx[len];
-#else
-			char *bx = malloc(len);
-			if (bx == NULL)
-				return (-1);
-#endif
-			strcatl(bx, buf, lname, (char *)0);
-			/*
-			 * Check whether we are in a symlink loop.
-			 * This is when the path does not change or when
-			 * we have too many symlinks in the path.
-			 */
 #define	MAX_NEST	1024
-			if (depth > MAX_NEST || strcmp(path, bx) == 0) {
-				*b = c;
+			if (lname[0] == '/') {
+				/*
+				 * Absolute symlink target replaces the prefix
+				 * accumulated in buf so far.
+				 */
+				if (depth > MAX_NEST ||
+				    strcmp(path, lname) == 0) {
+					if (depth > MAX_NEST ||
+					    (flags & RSPF_EXIST)) {
+#ifdef	ELOOP
+						seterrno(ELOOP);
+#else
+						seterrno(EINVAL);
+#endif
+						return (-1);
+					}
+					return (strlen(buf));
+				}
+				flags &= 0xFF;		/* Mask off depth counter */
+				flags |= depth << 8;	/* Add new depth counter  */
+				len = pathresolve(lname, lname, buf, buf,
+								bufsiz, flags);
+			} else {
+				*b = '\0';
+				len += strlen(buf) + 1;
+				{
+#ifdef	HAVE_DYN_ARRAYS
+				char bx[len];
+#else
+				char *bx = malloc(len);
+				if (bx == NULL)
+					return (-1);
+#endif
+				strcatl(bx, buf, lname, (char *)0);
+				/*
+				 * Check whether we are in a symlink loop.
+				 * This is when the path does not change or when
+				 * we have too many symlinks in the path.
+				 */
+				if (depth > MAX_NEST || strcmp(path, bx) == 0) {
+					*b = c;
+#ifndef	HAVE_DYN_ARRAYS
+					free(bx);
+#endif
+					/*
+					 * The Solaris syscall returns ELOOP in this
+					 * case, so do we...
+					 */
+					if (depth > MAX_NEST || (flags & RSPF_EXIST)) {
+#ifdef	ELOOP
+						seterrno(ELOOP);
+#else
+						seterrno(EINVAL);
+#endif
+						return (-1);
+					}
+					return (strlen(buf));
+				}
+				if (b > &buf[1] && b[-1] == '/')
+					--b;
+				flags &= 0xFF;		/* Mask off depth counter */
+				flags |= depth << 8;	/* Add new depth counter  */
+				len = pathresolve(bx, bx + (b - buf), buf, b,
+								bufsiz, flags);
 #ifndef	HAVE_DYN_ARRAYS
 				free(bx);
 #endif
-				/*
-				 * The Solaris syscall returns ELOOP in this
-				 * case, so do we...
-				 */
-				if (depth > MAX_NEST || (flags & RSPF_EXIST)) {
-#ifdef	ELOOP
-					seterrno(ELOOP);
-#else
-					seterrno(EINVAL);
-#endif
-					return (-1);
 				}
-				return (strlen(buf));
-			}
-			if (b > &buf[1] && b[-1] == '/')
-				--b;
-			flags &= 0xFF;		/* Mask off depth counter */
-			flags |= depth << 8;	/* Add new depth counter  */
-			len = pathresolve(bx, bx + (b - buf), buf, b,
-								bufsiz, flags);
-#ifndef	HAVE_DYN_ARRAYS
-			free(bx);
-#endif
 			}
 			if (len < 0) {
 				return (-1);
