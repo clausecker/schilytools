@@ -460,8 +460,7 @@ jan1(const int yr)
  * value is based on January.
  */
 static int
-gregoff(y)
-	int	y;
+gregoff(int y)
 {
 	int	d = 0;
 
@@ -475,8 +474,7 @@ gregoff(y)
 }
 
 static int
-parsegreg(ep)
-	char	*ep;
+parsegreg(char *ep)
 {
 	char	*p = ep;
 	long	y;
@@ -548,14 +546,14 @@ load_months(void)
 }
 
 static void
-badmonth()
+badmonth(void)
 {
 	(void) fprintf(stderr, gettext("%s: bad month\n"), myname);
 	usage();
 }
 
 static void
-badyear()
+badyear(void)
 {
 	(void) fprintf(stderr, gettext("%s: bad year\n"), myname);
 	usage();
