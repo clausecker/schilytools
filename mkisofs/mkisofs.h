@@ -189,9 +189,9 @@ struct file_hash {
  */
 struct output_fragment {
 	struct output_fragment *of_next;
-	int		(*of_size)	__PR((UInt32_t));
-	int		(*of_generate)	__PR((void));
-	int		(*of_write)	__PR((FILE *));
+	int		(*of_size)(UInt32_t);
+	int		(*of_generate)(void);
+	int		(*of_write)(FILE *);
 	char		*of_name;			/* Textual description */
 	unsigned int	of_start_extent;		/* For consist check */
 };
@@ -477,82 +477,82 @@ extern int	do_sort;
 #endif /* SORTING */
 
 /* tree.c */
-extern int stat_filter __PR((char *, struct stat *));
-extern int lstat_filter __PR((char *, struct stat *));
-extern int sort_tree __PR((struct directory *));
-extern void attach_dot_entries __PR((struct directory * dirnode,
-					struct stat * this_stat,
-					struct stat * parent_stat));
+extern int stat_filter(char *, struct stat *);
+extern int lstat_filter(char *, struct stat *);
+extern int sort_tree(struct directory *);
+extern void attach_dot_entries(struct directory *dirnode,
+					struct stat *this_stat,
+					struct stat *parent_stat);
 extern struct directory *
-		find_or_create_directory __PR((struct directory *,
+		find_or_create_directory(struct directory *,
 				char *,
-				struct directory_entry * self, int));
-extern void	finish_cl_pl_entries __PR((void));
-extern int	scan_directory_tree __PR((struct directory * this_dir,
+				struct directory_entry *self, int);
+extern void	finish_cl_pl_entries(void);
+extern int	scan_directory_tree(struct directory *this_dir,
 				char *path,
-				struct directory_entry * self));
+				struct directory_entry *self);
 
-extern int	insert_file_entry __PR((struct directory *, char *,
-				char *, struct stat *, int));
+extern int	insert_file_entry(struct directory *, char *,
+				char *, struct stat *, int);
 
 extern	struct directory_entry *
-		dup_directory_entry	__PR((struct directory_entry *s_entry));
-extern void generate_iso9660_directories __PR((struct directory *, FILE *));
-extern void dump_tree __PR((struct directory * node));
-extern struct directory_entry *search_tree_file __PR((struct
-				directory * node, char *filename));
-extern void init_fstatbuf __PR((void));
+		dup_directory_entry(struct directory_entry *s_entry);
+extern void generate_iso9660_directories(struct directory *, FILE *);
+extern void dump_tree(struct directory *node);
+extern struct directory_entry *search_tree_file(struct directory *node,
+				char *filename);
+extern void init_fstatbuf(void);
 extern struct stat root_statbuf;
 extern struct stat fstatbuf;
 
 /* eltorito.c */
-extern void init_boot_catalog __PR((const char *path));
-extern void insert_boot_cat __PR((void));
-extern void get_boot_entry	__PR((void));
-extern int  new_boot_entry	__PR((void));
-extern void ex_boot_enoent	__PR((char *msg, char *pname));
+extern void init_boot_catalog(const char *path);
+extern void insert_boot_cat(void);
+extern void get_boot_entry(void);
+extern int  new_boot_entry(void);
+extern void ex_boot_enoent(char *msg, char *pname);
 
 /* boot.c */
-extern int sparc_boot_label __PR((char *label));
-extern int sunx86_boot_label __PR((char *label));
-extern int scan_sparc_boot __PR((char *files));
-extern int scan_sunx86_boot __PR((char *files));
-extern int make_sun_label __PR((void));
-extern int make_sunx86_label __PR((void));
+extern int sparc_boot_label(char *label);
+extern int sunx86_boot_label(char *label);
+extern int scan_sparc_boot(char *files);
+extern int scan_sunx86_boot(char *files);
+extern int make_sun_label(void);
+extern int make_sunx86_label(void);
 
 /* isonum.c */
-extern void set_721 __PR((void *, UInt32_t));
-extern void set_722 __PR((void *, UInt32_t));
-extern void set_723 __PR((void *, UInt32_t));
-extern void set_731 __PR((void *, UInt32_t));
-extern void set_732 __PR((void *, UInt32_t));
-extern void set_733 __PR((void *, UInt32_t));
+extern void set_721(void *, UInt32_t);
+extern void set_722(void *, UInt32_t);
+extern void set_723(void *, UInt32_t);
+extern void set_731(void *, UInt32_t);
+extern void set_732(void *, UInt32_t);
+extern void set_733(void *, UInt32_t);
 
-extern UInt32_t get_711 __PR((void *));
-extern UInt32_t get_721 __PR((void *));
-extern UInt32_t get_723 __PR((void *));
-extern UInt32_t get_731 __PR((void *));
-extern UInt32_t get_732 __PR((void *));
-extern UInt32_t get_733 __PR((void *));
+extern UInt32_t get_711(void *);
+extern UInt32_t get_721(void *);
+extern UInt32_t get_723(void *);
+extern UInt32_t get_731(void *);
+extern UInt32_t get_732(void *);
+extern UInt32_t get_733(void *);
 
 /* write.c */
-extern int sort_directory __PR((struct directory_entry **, int));
-extern void generate_one_directory __PR((struct directory *, FILE *));
-extern void memcpy_max __PR((char *, char *, int));
-extern int oneblock_size __PR((UInt32_t starting_extent));
+extern int sort_directory(struct directory_entry **, int);
+extern void generate_one_directory(struct directory *, FILE *);
+extern void memcpy_max(char *, char *, int);
+extern int oneblock_size(UInt32_t starting_extent);
 extern struct iso_primary_descriptor vol_desc;
-extern void xfwrite __PR((void *buffer, int size, int count, FILE * file, int submode, BOOL islast));
-extern void outputlist_insert __PR((struct output_fragment * frag));
+extern void xfwrite(void *buffer, int size, int count, FILE *file, int submode, BOOL islast);
+extern void outputlist_insert(struct output_fragment *frag);
 
 #ifdef APPLE_HYB
-extern Ulong get_adj_size __PR((int Csize));
-extern int adj_size __PR((int Csize, UInt32_t start_extent, int extra));
-extern void adj_size_other __PR((struct directory * dpnt));
-extern int insert_padding_file __PR((int size));
-extern int gen_mac_label __PR((struct deferred_write *));
+extern Ulong get_adj_size(int Csize);
+extern int adj_size(int Csize, UInt32_t start_extent, int extra);
+extern void adj_size_other(struct directory *dpnt);
+extern int insert_padding_file(int size);
+extern int gen_mac_label(struct deferred_write *);
 
 #ifdef PREP_BOOT
-extern void gen_prepboot_label __PR((unsigned char *));
+extern void gen_prepboot_label(unsigned char *);
 
 #endif	/* PREP_BOOT */
 #endif	/* APPLE_HYB */
@@ -561,122 +561,122 @@ extern void gen_prepboot_label __PR((unsigned char *));
 
 extern FILE	*in_image;
 extern BOOL	ignerr;
-extern int open_merge_image __PR((char *path));
-extern int close_merge_image __PR((void));
+extern int open_merge_image(char *path);
+extern int close_merge_image(void);
 extern struct iso_directory_record *
-			merge_isofs __PR((char *path));
-extern unsigned char	*parse_xa __PR((unsigned char *pnt, int *lenp,
-				struct directory_entry * dpnt));
-extern int	rr_flags	__PR((struct iso_directory_record *idr));
-extern int merge_previous_session __PR((struct directory *,
-				struct iso_directory_record *, char *, char *));
-extern int get_session_start __PR((int *));
+			merge_isofs(char *path);
+extern unsigned char	*parse_xa(unsigned char *pnt, int *lenp,
+				struct directory_entry *dpnt);
+extern int	rr_flags(struct iso_directory_record *idr);
+extern int merge_previous_session(struct directory *,
+				struct iso_directory_record *, char *, char *);
+extern int get_session_start(int *);
 
 /* joliet.c */
 #ifdef	UDF
-extern	void	convert_to_unicode	__PR((unsigned char *buffer,
-			int size, char *source, siconvt_t *inls));
-extern	int	joliet_strlen		__PR((const char *string, size_t maxlen,
-						siconvt_t *inls));
+extern	void	convert_to_unicode(unsigned char *buffer,
+			int size, char *source, siconvt_t *inls);
+extern	int	joliet_strlen(const char *string, size_t maxlen,
+						siconvt_t *inls);
 #endif
-extern void conv_charset __PR((unsigned char *to, size_t *tosizep,
+extern void conv_charset(unsigned char *to, size_t *tosizep,
 				unsigned char *from, size_t *fromsizep,
 				siconvt_t *,
-				siconvt_t *));
-extern int joliet_sort_tree __PR((struct directory * node));
+				siconvt_t *);
+extern int joliet_sort_tree(struct directory *node);
 
 /* match.c */
-extern int matches __PR((char *));
-extern int add_match __PR((char *));
+extern int matches(char *);
+extern int add_match(char *);
 
 /* files.c */
-struct dirent	*readdir_add_files __PR((char **, char *, DIR *));
+struct dirent	*readdir_add_files(char **, char *, DIR *);
 
 /* name.c */
 
-extern void iso9660_check	__PR((struct iso_directory_record *idr, struct directory_entry *ndr));
-extern int iso9660_file_length __PR((const char *name,
-				struct directory_entry * sresult, int flag));
+extern void iso9660_check(struct iso_directory_record *idr, struct directory_entry *ndr);
+extern int iso9660_file_length(const char *name,
+				struct directory_entry *sresult, int flag);
 
 /* various */
-extern int iso9660_date __PR((char *, time_t));
-extern int iso9660_ldate __PR((char *, time_t, int, int));
-extern void add_hash __PR((struct directory_entry *));
-extern struct file_hash *find_hash __PR((struct directory_entry *spnt));
+extern int iso9660_date(char *, time_t);
+extern int iso9660_ldate(char *, time_t, int, int);
+extern void add_hash(struct directory_entry *);
+extern struct file_hash *find_hash(struct directory_entry *spnt);
 
-extern void flush_hash __PR((void));
-extern void add_directory_hash __PR((dev_t, ino_t));
-extern struct file_hash *find_directory_hash __PR((dev_t, ino_t));
-extern void flush_file_hash __PR((void));
-extern int delete_file_hash __PR((struct directory_entry *));
-extern struct directory_entry *find_file_hash __PR((char *));
-extern void add_file_hash __PR((struct directory_entry *));
+extern void flush_hash(void);
+extern void add_directory_hash(dev_t, ino_t);
+extern struct file_hash *find_directory_hash(dev_t, ino_t);
+extern void flush_file_hash(void);
+extern int delete_file_hash(struct directory_entry *);
+extern struct directory_entry *find_file_hash(char *);
+extern void add_file_hash(struct directory_entry *);
 
-extern int	generate_xa_rr_attributes __PR((char *, char *,
+extern int	generate_xa_rr_attributes(char *, char *,
 				struct directory_entry *,
 				struct stat *, struct stat *,
-				int deep_flag));
-extern char	*generate_rr_extension_record __PR((char *id,
+				int deep_flag);
+extern char	*generate_rr_extension_record(char *id,
 				char *descriptor,
-				char *source, int *size));
+				char *source, int *size);
 
-extern int	check_prev_session __PR((struct directory_entry **, int len,
+extern int	check_prev_session(struct directory_entry **, int len,
 				struct directory_entry *,
 				struct stat *,
 				struct stat *,
-				struct directory_entry **));
+				struct directory_entry **);
 
-extern void	match_cl_re_entries __PR((void));
-extern void	finish_cl_pl_for_prev_session __PR((void));
-extern char	*find_rr_attribute __PR((unsigned char *pnt, int len, char *attr_type));
+extern void	match_cl_re_entries(void);
+extern void	finish_cl_pl_for_prev_session(void);
+extern char	*find_rr_attribute(unsigned char *pnt, int len, char *attr_type);
 
-extern void	udf_set_extattr_macresfork __PR((unsigned char *buf, off_t size, unsigned rba));
-extern void	udf_set_extattr_freespace __PR((unsigned char *buf, off_t size, unsigned rba));
-extern int	udf_get_symlinkcontents __PR((char *, char *, off_t *));
+extern void	udf_set_extattr_macresfork(unsigned char *buf, off_t size, unsigned rba);
+extern void	udf_set_extattr_freespace(unsigned char *buf, off_t size, unsigned rba);
+extern int	udf_get_symlinkcontents(char *, char *, off_t *);
 
 /* inode.c */
-extern	void	do_inode		__PR((struct directory *dpnt));
-extern	void	do_dir_nlink		__PR((struct directory *dpnt));
+extern	void	do_inode(struct directory *dpnt);
+extern	void	do_dir_nlink(struct directory *dpnt);
 
 #ifdef APPLE_HYB
 /* volume.c */
-extern int make_mac_volume __PR((struct directory * dpnt, UInt32_t start_extent));
-extern int write_fork __PR((hfsfile * hfp, long tot));
+extern int make_mac_volume(struct directory *dpnt, UInt32_t start_extent);
+extern int write_fork(hfsfile *hfp, long tot);
 
 /* apple.c */
 
-extern void del_hfs_info __PR((struct hfs_info *));
-extern int get_hfs_dir __PR((char *, char *, struct directory_entry *));
-extern int get_hfs_info __PR((char *, char *, struct directory_entry *));
-extern int get_hfs_rname __PR((char *, char *, char *));
-extern int hfs_exclude __PR((char *));
-extern void print_hfs_info __PR((struct directory_entry *));
-extern void hfs_init __PR((char *, unsigned short, unsigned int));
-extern void delete_rsrc_ent __PR((struct directory_entry *));
-extern void clean_hfs __PR((void));
-extern void perr __PR((char *));
-extern void set_root_info __PR((char *));
-extern int file_is_resource __PR((char *fname, int hfstype));
-extern int hfs_excludepath __PR((char *));
+extern void del_hfs_info(struct hfs_info *);
+extern int get_hfs_dir(char *, char *, struct directory_entry *);
+extern int get_hfs_info(char *, char *, struct directory_entry *);
+extern int get_hfs_rname(char *, char *, char *);
+extern int hfs_exclude(char *);
+extern void print_hfs_info(struct directory_entry *);
+extern void hfs_init(char *, unsigned short, unsigned int);
+extern void delete_rsrc_ent(struct directory_entry *);
+extern void clean_hfs(void);
+extern void perr(char *);
+extern void set_root_info(char *);
+extern int file_is_resource(char *fname, int hfstype);
+extern int hfs_excludepath(char *);
 
 /* desktop.c */
 
-extern int make_desktop __PR((hfsvol *, int));
+extern int make_desktop(hfsvol *, int);
 
 /* mac_label.c */
 
 #ifdef	_MAC_LABEL_H
 #ifdef PREP_BOOT
-extern void	gen_prepboot_label __PR((MacLabel * mac_label));
+extern void	gen_prepboot_label(MacLabel *mac_label);
 #endif
-extern int	gen_mac_label __PR((defer *));
+extern int	gen_mac_label(defer *);
 #endif
-extern int	autostart __PR((void));
+extern int	autostart(void);
 
 /* libfile */
 
-extern char	*get_magic_match __PR((const char *));
-extern void	clean_magic __PR((void));
+extern char	*get_magic_match(const char *);
+extern void	clean_magic(void);
 
 #endif	/* APPLE_HYB */
 
@@ -685,8 +685,8 @@ extern void	clean_magic __PR((void));
  * The callback function for treewalk() from walk.c
  */
 #ifdef	_SCHILY_WALK_H
-EXPORT	int	walkfunc	__PR((char *nm, struct stat *fs, int type,
-					struct WALK *state));
+EXPORT	int	walkfunc(char *nm, struct stat *fs, int type,
+					struct WALK *state);
 #endif
 #endif
 
@@ -727,9 +727,9 @@ extern	BOOL	rrip112;
 extern	BOOL	long_rr_time;	/* TRUE: use long (17 Byte) time format	    */
 extern	BOOL	noatime;	/* Whether not to include file access time  */
 
-extern char	*findgequal	__PR((char *));
-extern void	*e_malloc	__PR((size_t));
-extern char	*e_strdup	__PR((const char *));
+extern char	*findgequal(char *);
+extern void	*e_malloc(size_t);
+extern char	*e_strdup(const char *);
 
 /*
  * Note: always use these macros to avoid problems.

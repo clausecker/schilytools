@@ -124,83 +124,83 @@ static unsigned volume_set_id[2] = { 0, 0 };
 
 /**************** SIZE ****************/
 
-LOCAL unsigned long getperms __PR((mode_t mode));
-LOCAL unsigned long getflags __PR((mode_t mode));
-LOCAL unsigned int directory_size __PR((struct directory *dpnt));
-LOCAL void	assign_udf_directory_addresses __PR((struct directory *dpnt));
-LOCAL void	assign_udf_file_entry_addresses __PR((struct directory *dpnt));
-LOCAL int	udf_vol_recognition_area_size __PR((UInt32_t starting_extent));
-LOCAL int	udf_main_seq_size __PR((UInt32_t starting_extent));
-LOCAL int	udf_main_seq_copy_size __PR((UInt32_t starting_extent));
-LOCAL int	udf_integ_seq_size __PR((UInt32_t starting_extent));
-LOCAL int	udf_end_anchor_vol_desc_size __PR((UInt32_t starting_extent));
-LOCAL int	udf_file_set_desc_size __PR((UInt32_t starting_extent));
-LOCAL int	udf_dirtree_size __PR((UInt32_t starting_extent));
-LOCAL int	udf_file_entries_size __PR((UInt32_t starting_extent));
-LOCAL int	udf_pad_to_sector_32_size __PR((UInt32_t starting_extent));
-LOCAL int	udf_pad_to_sector_256_size __PR((UInt32_t starting_extent));
-LOCAL int	udf_padend_avdp_size __PR((UInt32_t starting_extent));
-LOCAL unsigned int crc_ccitt __PR((unsigned char *buf, unsigned int len));
-LOCAL void	set16 __PR((udf_Uint16 *dst, unsigned int src));
-LOCAL void	set32 __PR((udf_Uint32 *dst, unsigned int src));
-LOCAL void	set64 __PR((udf_Uint64 *dst, ULlong src));
-LOCAL int	set_ostaunicode __PR((unsigned char *dst, int dst_size, char *src));
-LOCAL void	set_extent __PR((udf_extent_ad *ext, UInt32_t lba, unsigned int length_bytes));
-LOCAL void	set_dstring __PR((udf_dstring *dst, char *src, int n));
-LOCAL void	set_charspec __PR((udf_charspec *dst));
-LOCAL void	set_impl_ident __PR((udf_EntityID *ent));
-LOCAL void	set_tag __PR((udf_tag *t, unsigned int tid, UInt32_t lba, int crc_length));
-LOCAL void	set_timestamp_from_timespec __PR((udf_timestamp	*ts, timesp *tsp));
-LOCAL void	set_timestamp_from_iso_date __PR((udf_timestamp *ts, const char *iso_date_raw));
-LOCAL void	set_timestamp_from_time_t __PR((udf_timestamp *ts, time_t t));
-LOCAL void	set_anchor_volume_desc_pointer __PR((unsigned char *buf, UInt32_t lba));
-LOCAL void	set_primary_vol_desc __PR((unsigned char *buf, UInt32_t lba));
-LOCAL void	set_impl_use_vol_desc __PR((unsigned char *buf, UInt32_t lba));
-LOCAL void	set_partition_desc __PR((unsigned char *buf, UInt32_t lba));
-LOCAL void	set_domain_ident __PR((udf_EntityID *ent));
-LOCAL void	set_logical_vol_desc __PR((unsigned char *buf, UInt32_t lba));
-LOCAL void	set_unallocated_space_desc __PR((unsigned char *buf, UInt32_t lba));
-LOCAL void	set_terminating_desc __PR((unsigned char *buf, UInt32_t lba));
-LOCAL void	set_logical_vol_integrity_desc __PR((unsigned char *buf, UInt32_t lba));
-LOCAL void	set_file_set_desc __PR((unsigned char *buf, UInt32_t rba));
-LOCAL int	set_file_ident_desc __PR((unsigned char *, UInt32_t, char *, int, UInt32_t, unsigned));
-LOCAL void	set_file_entry __PR((unsigned char *buf, UInt32_t rba, UInt32_t file_rba,
+LOCAL unsigned long getperms(mode_t mode);
+LOCAL unsigned long getflags(mode_t mode);
+LOCAL unsigned int directory_size(struct directory *dpnt);
+LOCAL void	assign_udf_directory_addresses(struct directory *dpnt);
+LOCAL void	assign_udf_file_entry_addresses(struct directory *dpnt);
+LOCAL int	udf_vol_recognition_area_size(UInt32_t starting_extent);
+LOCAL int	udf_main_seq_size(UInt32_t starting_extent);
+LOCAL int	udf_main_seq_copy_size(UInt32_t starting_extent);
+LOCAL int	udf_integ_seq_size(UInt32_t starting_extent);
+LOCAL int	udf_end_anchor_vol_desc_size(UInt32_t starting_extent);
+LOCAL int	udf_file_set_desc_size(UInt32_t starting_extent);
+LOCAL int	udf_dirtree_size(UInt32_t starting_extent);
+LOCAL int	udf_file_entries_size(UInt32_t starting_extent);
+LOCAL int	udf_pad_to_sector_32_size(UInt32_t starting_extent);
+LOCAL int	udf_pad_to_sector_256_size(UInt32_t starting_extent);
+LOCAL int	udf_padend_avdp_size(UInt32_t starting_extent);
+LOCAL unsigned int crc_ccitt(unsigned char *buf, unsigned int len);
+LOCAL void	set16(udf_Uint16 *dst, unsigned int src);
+LOCAL void	set32(udf_Uint32 *dst, unsigned int src);
+LOCAL void	set64(udf_Uint64 *dst, ULlong src);
+LOCAL int	set_ostaunicode(unsigned char *dst, int dst_size, char *src);
+LOCAL void	set_extent(udf_extent_ad *ext, UInt32_t lba, unsigned int length_bytes);
+LOCAL void	set_dstring(udf_dstring *dst, char *src, int n);
+LOCAL void	set_charspec(udf_charspec *dst);
+LOCAL void	set_impl_ident(udf_EntityID *ent);
+LOCAL void	set_tag(udf_tag *t, unsigned int tid, UInt32_t lba, int crc_length);
+LOCAL void	set_timestamp_from_timespec(udf_timestamp *ts, timesp *tsp);
+LOCAL void	set_timestamp_from_iso_date(udf_timestamp *ts, const char *iso_date_raw);
+LOCAL void	set_timestamp_from_time_t(udf_timestamp *ts, time_t t);
+LOCAL void	set_anchor_volume_desc_pointer(unsigned char *buf, UInt32_t lba);
+LOCAL void	set_primary_vol_desc(unsigned char *buf, UInt32_t lba);
+LOCAL void	set_impl_use_vol_desc(unsigned char *buf, UInt32_t lba);
+LOCAL void	set_partition_desc(unsigned char *buf, UInt32_t lba);
+LOCAL void	set_domain_ident(udf_EntityID *ent);
+LOCAL void	set_logical_vol_desc(unsigned char *buf, UInt32_t lba);
+LOCAL void	set_unallocated_space_desc(unsigned char *buf, UInt32_t lba);
+LOCAL void	set_terminating_desc(unsigned char *buf, UInt32_t lba);
+LOCAL void	set_logical_vol_integrity_desc(unsigned char *buf, UInt32_t lba);
+LOCAL void	set_file_set_desc(unsigned char *buf, UInt32_t rba);
+LOCAL int	set_file_ident_desc(unsigned char *, UInt32_t, char *, int, UInt32_t, unsigned);
+LOCAL void	set_file_entry(unsigned char *buf, UInt32_t rba, UInt32_t file_rba,
 			off_t length, int is_directory,
 			unsigned link_count, unsigned unique_id, hfsdirent *hfs_ent,
-			unsigned long res_log_block, struct directory_entry *de));
-LOCAL void	udf_size_panic	__PR((int n));
-LOCAL void	set_macvolume_filed_entry __PR((unsigned char *buf, UInt32_t rba, UInt32_t file_rba,
+			unsigned long res_log_block, struct directory_entry *de);
+LOCAL void	udf_size_panic(int n);
+LOCAL void	set_macvolume_filed_entry(unsigned char *buf, UInt32_t rba, UInt32_t file_rba,
 			unsigned length, int is_directory,
 			unsigned link_count, unsigned unique_id, hfsdirent *hfs_ent,
-			struct directory_entry *de));
-LOCAL void	set_attr_file_entry __PR((unsigned char *buf, unsigned rba, unsigned file_rba,
+			struct directory_entry *de);
+LOCAL void	set_attr_file_entry(unsigned char *buf, unsigned rba, unsigned file_rba,
 			off_t length, int is_directory,
 			unsigned link_count, unsigned unique_id, hfsdirent *hfs_ent,
-			struct directory_entry *de));
-LOCAL void	set_filed_entry __PR((unsigned char *buf, unsigned rba, unsigned file_rba,
+			struct directory_entry *de);
+LOCAL void	set_filed_entry(unsigned char *buf, unsigned rba, unsigned file_rba,
 			unsigned length, int is_directory,
 			unsigned link_count, unsigned unique_id, hfsdirent *hfs_ent,
-			struct directory_entry *de));
-LOCAL unsigned int directory_link_count __PR((struct directory *dpnt));
-LOCAL void	write_one_udf_directory __PR((struct directory *dpnt, FILE *outfile));
-LOCAL void	write_udf_directories __PR((struct directory *dpnt, FILE *outfile));
-LOCAL void	write_udf_file_entries __PR((struct directory *dpnt, FILE *outfile));
-LOCAL int	udf_vol_recognition_area_write __PR((FILE *out));
-LOCAL int	udf_main_seq_write __PR((FILE *out));
-LOCAL int	udf_integ_seq_write __PR((FILE *out));
-LOCAL int	udf_anchor_vol_desc_write __PR((FILE *out));
-LOCAL int	udf_file_set_desc_write __PR((FILE *out));
-LOCAL int	udf_dirtree_write __PR((FILE *out));
-LOCAL int	udf_file_entries_write __PR((FILE *out));
-LOCAL int	pad_to __PR((UInt32_t last_extent_to_write, FILE *out));
-LOCAL int	udf_pad_to_sector_32_write __PR((FILE *out));
-LOCAL int	udf_pad_to_sector_256_write __PR((FILE *out));
-LOCAL int	udf_padend_avdp_write __PR((FILE *out));
+			struct directory_entry *de);
+LOCAL unsigned int directory_link_count(struct directory *dpnt);
+LOCAL void	write_one_udf_directory(struct directory *dpnt, FILE *outfile);
+LOCAL void	write_udf_directories(struct directory *dpnt, FILE *outfile);
+LOCAL void	write_udf_file_entries(struct directory *dpnt, FILE *outfile);
+LOCAL int	udf_vol_recognition_area_write(FILE *out);
+LOCAL int	udf_main_seq_write(FILE *out);
+LOCAL int	udf_integ_seq_write(FILE *out);
+LOCAL int	udf_anchor_vol_desc_write(FILE *out);
+LOCAL int	udf_file_set_desc_write(FILE *out);
+LOCAL int	udf_dirtree_write(FILE *out);
+LOCAL int	udf_file_entries_write(FILE *out);
+LOCAL int	pad_to(UInt32_t last_extent_to_write, FILE *out);
+LOCAL int	udf_pad_to_sector_32_write(FILE *out);
+LOCAL int	udf_pad_to_sector_256_write(FILE *out);
+LOCAL int	udf_padend_avdp_write(FILE *out);
 
-EXPORT void	udf_set_extattr_freespace __PR((unsigned char *buf, off_t size, unsigned rba));
-EXPORT void	udf_set_extattr_macresfork __PR((unsigned char *buf, off_t size, unsigned rba));
-EXPORT int	assign_dvd_weights __PR((char *name, struct directory *this_dir, int val));
-EXPORT int	udf_get_symlinkcontents __PR((char *filename, char *contents, off_t *size));
+EXPORT void	udf_set_extattr_freespace(unsigned char *buf, off_t size, unsigned rba);
+EXPORT void	udf_set_extattr_macresfork(unsigned char *buf, off_t size, unsigned rba);
+EXPORT int	assign_dvd_weights(char *name, struct directory *this_dir, int val);
+EXPORT int	udf_get_symlinkcontents(char *filename, char *contents, off_t *size);
 
 /*
  * get file access modes
@@ -208,12 +208,7 @@ EXPORT int	udf_get_symlinkcontents __PR((char *filename, char *contents, off_t *
  * this is just to make sure
  */
 LOCAL unsigned long
-#ifdef	PROTOTYPES
 getperms(mode_t mode)
-#else
-getperms(mode)
-	mode_t	mode;
-#endif
 {
 	long m = 0;
 
@@ -267,12 +262,7 @@ getperms(mode)
  * The result is not stored in the UDF permisson but in the flags.
  */
 LOCAL unsigned long
-#ifdef	PROTOTYPES
 getflags(mode_t mode)
-#else
-getflags(mode)
-	mode_t	mode;
-#endif
 {
 	long f = 0;
 
@@ -287,8 +277,7 @@ getflags(mode)
 }
 
 LOCAL unsigned
-directory_size(dpnt)
-	struct directory	*dpnt;
+directory_size(struct directory *dpnt)
 {
 	unsigned size_in_bytes;
 	struct directory_entry *de;
@@ -311,8 +300,7 @@ directory_size(dpnt)
 }
 
 LOCAL void
-assign_udf_directory_addresses(dpnt)
-	struct directory	*dpnt;
+assign_udf_directory_addresses(struct directory *dpnt)
 {
 	if (!(dpnt->dir_flags & INHIBIT_UDF_ENTRY)) {
 		dpnt->self->udf_file_entry_sector = last_extent;
@@ -327,8 +315,7 @@ assign_udf_directory_addresses(dpnt)
 }
 
 LOCAL void
-assign_udf_file_entry_addresses(dpnt)
-	struct directory	*dpnt;
+assign_udf_file_entry_addresses(struct directory *dpnt)
 {
 	if (!(dpnt->dir_flags & INHIBIT_UDF_ENTRY)) {
 		struct directory_entry *de;
@@ -358,16 +345,14 @@ assign_udf_file_entry_addresses(dpnt)
 /****************************/
 
 LOCAL int
-udf_vol_recognition_area_size(starting_extent)
-	UInt32_t	starting_extent;
+udf_vol_recognition_area_size(UInt32_t starting_extent)
 {
 	last_extent = starting_extent+3;
 	return (0);
 }
 
 LOCAL int
-udf_main_seq_size(starting_extent)
-	UInt32_t	starting_extent;
+udf_main_seq_size(UInt32_t starting_extent)
 {
 	lba_main_seq = starting_extent;
 	last_extent = starting_extent + UDF_MAIN_SEQ_LENGTH;
@@ -375,8 +360,7 @@ udf_main_seq_size(starting_extent)
 }
 
 LOCAL int
-udf_main_seq_copy_size(starting_extent)
-	UInt32_t	starting_extent;
+udf_main_seq_copy_size(UInt32_t starting_extent)
 {
 	lba_main_seq_copy = starting_extent;
 	last_extent = starting_extent + UDF_MAIN_SEQ_LENGTH;
@@ -384,8 +368,7 @@ udf_main_seq_copy_size(starting_extent)
 }
 
 LOCAL int
-udf_integ_seq_size(starting_extent)
-	UInt32_t	starting_extent;
+udf_integ_seq_size(UInt32_t starting_extent)
 {
 	lba_integ_seq = starting_extent;
 	last_extent = starting_extent + UDF_INTEG_SEQ_LENGTH;
@@ -393,8 +376,7 @@ udf_integ_seq_size(starting_extent)
 }
 
 LOCAL int
-udf_end_anchor_vol_desc_size(starting_extent)
-	UInt32_t	starting_extent;
+udf_end_anchor_vol_desc_size(UInt32_t starting_extent)
 {
 	lba_end_anchor_vol_desc = starting_extent;
 	last_extent = starting_extent+1;
@@ -402,8 +384,7 @@ udf_end_anchor_vol_desc_size(starting_extent)
 }
 
 LOCAL int
-udf_file_set_desc_size(starting_extent)
-	UInt32_t	starting_extent;
+udf_file_set_desc_size(UInt32_t starting_extent)
 {
 	lba_udf_partition_start = starting_extent;
 	last_extent = starting_extent+2;
@@ -411,8 +392,7 @@ udf_file_set_desc_size(starting_extent)
 }
 
 LOCAL int
-udf_dirtree_size(starting_extent)
-	UInt32_t	starting_extent;
+udf_dirtree_size(UInt32_t starting_extent)
 {
 	num_udf_directories = 0;
 	assign_udf_directory_addresses(root);
@@ -420,8 +400,7 @@ udf_dirtree_size(starting_extent)
 }
 
 LOCAL int
-udf_file_entries_size(starting_extent)
-	UInt32_t	starting_extent;
+udf_file_entries_size(UInt32_t starting_extent)
 {
 	num_udf_files = 0;
 	assign_udf_file_entry_addresses(root);
@@ -430,8 +409,7 @@ udf_file_entries_size(starting_extent)
 }
 
 LOCAL int
-udf_pad_to_sector_32_size(starting_extent)
-	UInt32_t	starting_extent;
+udf_pad_to_sector_32_size(UInt32_t starting_extent)
 {
 	if (last_extent < session_start+32)
 		last_extent = session_start+32;
@@ -439,8 +417,7 @@ udf_pad_to_sector_32_size(starting_extent)
 }
 
 LOCAL int
-udf_pad_to_sector_256_size(starting_extent)
-	UInt32_t	starting_extent;
+udf_pad_to_sector_256_size(UInt32_t starting_extent)
 {
 	if (last_extent < session_start+256)
 		last_extent = session_start+256;
@@ -448,8 +425,7 @@ udf_pad_to_sector_256_size(starting_extent)
 }
 
 LOCAL int
-udf_padend_avdp_size(starting_extent)
-	UInt32_t	starting_extent;
+udf_padend_avdp_size(UInt32_t starting_extent)
 {
 	lba_end_anchor_vol_desc = starting_extent;
 
@@ -463,9 +439,7 @@ udf_padend_avdp_size(starting_extent)
 /**************** WRITE ****************/
 
 LOCAL unsigned
-crc_ccitt(buf, len)
-	unsigned char	*buf;
-	unsigned	len;
+crc_ccitt(unsigned char *buf, unsigned len)
 {
 	const unsigned poly = 0x11021;
 static	unsigned short lookup[256];
@@ -497,18 +471,14 @@ static	unsigned short lookup[256];
 #define	set8(dst, src)	do { *(dst) = (src); } while (0)
 
 LOCAL void
-set16(dst, src)
-	udf_Uint16	*dst;
-	unsigned int	src;
+set16(udf_Uint16 *dst, unsigned int src)
 {
 	dst->l = (char)(src);
 	dst->h = (char)(src>>8);
 }
 
 LOCAL void
-set32(dst, src)
-	udf_Uint32	*dst;
-	unsigned	src;
+set32(udf_Uint32 *dst, unsigned src)
 {
 	dst->l  = (char)(src);
 	dst->ml = (char)(src>>8);
@@ -517,9 +487,7 @@ set32(dst, src)
 }
 
 LOCAL void
-set64(dst, src)
-	udf_Uint64	*dst;
-	ULlong 		src;
+set64(udf_Uint64 *dst, ULlong src)
 {
 	ULlong ll1;
 	ULlong ll2;
@@ -537,10 +505,7 @@ set64(dst, src)
 }
 
 LOCAL int
-set_ostaunicode(dst, dst_size, src)
-	unsigned char	*dst;
-	int		dst_size;
-	char		*src;
+set_ostaunicode(unsigned char *dst, int dst_size, char *src)
 {
 	unsigned char buf[1024];
 	int i;
@@ -573,45 +538,33 @@ set_ostaunicode(dst, dst_size, src)
 }
 
 LOCAL void
-set_extent(ext, lba, length_bytes)
-	udf_extent_ad	*ext;
-	UInt32_t	lba;
-	unsigned	length_bytes;
+set_extent(udf_extent_ad *ext, UInt32_t lba, unsigned length_bytes)
 {
 	set32(&ext->extent_length, length_bytes);
 	set32(&ext->extent_location, lba);
 }
 
 LOCAL void
-set_dstring(dst, src, n)
-	udf_dstring	*dst;
-	char		*src;
-	int		n;
+set_dstring(udf_dstring *dst, char *src, int n)
 {
 	dst[n-1] = set_ostaunicode((Uchar *)dst, n-1, src);
 }
 
 LOCAL void
-set_charspec(dst)
-	udf_charspec	*dst;
+set_charspec(udf_charspec *dst)
 {
 	/*set8(&dst->character_set_type, 0);*/
 	memcpy(dst->character_set_info, "OSTA Compressed Unicode", 23);
 }
 
 LOCAL void
-set_impl_ident(ent)
-	udf_EntityID	*ent;
+set_impl_ident(udf_EntityID *ent)
 {
 	strcpy((char *)ent->ident, "*mkisofs");
 }
 
 LOCAL void
-set_tag(t, tid, lba, crc_length)
-	udf_tag	*t;
-	unsigned	tid;
-	UInt32_t	lba;
-	int		crc_length;
+set_tag(udf_tag *t, unsigned tid, UInt32_t lba, int crc_length)
 {
 	unsigned char checksum;
 	int i;
@@ -629,9 +582,7 @@ set_tag(t, tid, lba, crc_length)
 }
 
 LOCAL void
-set_timestamp_from_timespec(ts, tsp)
-	udf_timestamp	*ts;
-	timesp		*tsp;
+set_timestamp_from_timespec(udf_timestamp *ts, timesp *tsp)
 {
 	struct tm	*tmp = gmtime(&tsp->tv_sec);
 	int		usec = tsp->tv_nsec / 1000;
@@ -650,9 +601,7 @@ set_timestamp_from_timespec(ts, tsp)
 }
 
 LOCAL void
-set_timestamp_from_iso_date(ts, iso_date_raw)
-	udf_timestamp	*ts;
-	const char	*iso_date_raw;
+set_timestamp_from_iso_date(udf_timestamp *ts, const char *iso_date_raw)
 {
 	struct {
 		unsigned char years_since_1900;
@@ -675,9 +624,7 @@ set_timestamp_from_iso_date(ts, iso_date_raw)
 }
 
 LOCAL void
-set_timestamp_from_time_t(ts, t)
-	udf_timestamp	*ts;
-	time_t		t;
+set_timestamp_from_time_t(udf_timestamp *ts, time_t t)
 {
 	char iso_date[7];
 	iso9660_date(iso_date, t);
@@ -686,9 +633,7 @@ set_timestamp_from_time_t(ts, t)
 
 
 LOCAL void
-set_anchor_volume_desc_pointer(buf, lba)
-	unsigned char	*buf;
-	UInt32_t	lba;
+set_anchor_volume_desc_pointer(unsigned char *buf, UInt32_t lba)
 {
 	udf_anchor_volume_desc_ptr *avdp = (udf_anchor_volume_desc_ptr *)buf;
 	set_extent(&avdp->main_volume_desc_seq_extent,
@@ -699,9 +644,7 @@ set_anchor_volume_desc_pointer(buf, lba)
 }
 
 LOCAL void
-set_primary_vol_desc(buf, lba)
-	unsigned char	*buf;
-	UInt32_t	lba;
+set_primary_vol_desc(unsigned char *buf, UInt32_t lba)
 {
 	char temp[17];
 
@@ -729,9 +672,7 @@ set_primary_vol_desc(buf, lba)
 }
 
 LOCAL void
-set_impl_use_vol_desc(buf, lba)
-	unsigned char	*buf;
-	UInt32_t	lba;
+set_impl_use_vol_desc(unsigned char *buf, UInt32_t lba)
 {
 	udf_impl_use_volume_desc *iuvd = (udf_impl_use_volume_desc *)buf;
 	set32(&iuvd->volume_desc_seq_number, 1);
@@ -749,9 +690,7 @@ set_impl_use_vol_desc(buf, lba)
 }
 
 LOCAL void
-set_partition_desc(buf, lba)
-	unsigned char	*buf;
-	UInt32_t	lba;
+set_partition_desc(unsigned char *buf, UInt32_t lba)
 {
 	udf_partition_desc *pd = (udf_partition_desc *)buf;
 	set32(&pd->volume_desc_seq_number, 2);
@@ -768,17 +707,14 @@ set_partition_desc(buf, lba)
 }
 
 LOCAL void
-set_domain_ident(ent)
-	udf_EntityID	*ent;
+set_domain_ident(udf_EntityID *ent)
 {
 	strcpy((char *)ent->ident, "*OSTA UDF Compliant");
 	memcpy(ent->ident_suffix, "\002\001\003", 3);
 }
 
 LOCAL void
-set_logical_vol_desc(buf, lba)
-	unsigned char	*buf;
-	UInt32_t	lba;
+set_logical_vol_desc(unsigned char *buf, UInt32_t lba)
 {
 	udf_logical_volume_desc *lvd = (udf_logical_volume_desc *)buf;
 	set32(&lvd->volume_desc_seq_number, 3);
@@ -804,9 +740,7 @@ set_logical_vol_desc(buf, lba)
 }
 
 LOCAL void
-set_unallocated_space_desc(buf, lba)
-	unsigned char	*buf;
-	UInt32_t	lba;
+set_unallocated_space_desc(unsigned char *buf, UInt32_t lba)
 {
 	udf_unallocated_space_desc *usd = (udf_unallocated_space_desc *)buf;
 	set32(&usd->volume_desc_seq_number, 4);
@@ -815,18 +749,14 @@ set_unallocated_space_desc(buf, lba)
 }
 
 LOCAL void
-set_terminating_desc(buf, lba)
-	unsigned char	*buf;
-	UInt32_t	lba;
+set_terminating_desc(unsigned char *buf, UInt32_t lba)
 {
 	udf_terminating_desc *td = (udf_terminating_desc *)buf;
 	set_tag(&td->desc_tag, UDF_TAGID_TERMINATING_DESC, lba, 512);
 }
 
 LOCAL void
-set_logical_vol_integrity_desc(buf, lba)
-	unsigned char	*buf;
-	UInt32_t	lba;
+set_logical_vol_integrity_desc(unsigned char *buf, UInt32_t lba)
 {
 	udf_logical_volume_integrity_desc *lvid =
 				(udf_logical_volume_integrity_desc *)buf;
@@ -853,9 +783,7 @@ set_logical_vol_integrity_desc(buf, lba)
 }
 
 LOCAL void
-set_file_set_desc(buf, rba)
-	unsigned char	*buf;
-	UInt32_t	rba;
+set_file_set_desc(unsigned char *buf, UInt32_t rba)
 {
 	udf_file_set_desc *fsd = (udf_file_set_desc *)buf;
 
@@ -883,13 +811,8 @@ set_file_set_desc(buf, rba)
 }
 
 LOCAL int
-set_file_ident_desc(buf, rba, name, is_directory, file_entry_rba, unique_id)
-	unsigned char	*buf;
-	UInt32_t	rba;
-	char		*name;
-	int		is_directory;
-	UInt32_t	file_entry_rba;
-	unsigned	unique_id;
+set_file_ident_desc(unsigned char *buf, UInt32_t rba, char *name,
+		int is_directory, UInt32_t file_entry_rba, unsigned unique_id)
 {
 	udf_file_ident_desc *fid = (udf_file_ident_desc *)buf;
 	int length_of_file_ident, length, padded_length;
@@ -919,34 +842,10 @@ set_file_ident_desc(buf, rba, name, is_directory, file_entry_rba, unique_id)
 }
 
 LOCAL void
-#ifdef PROTOTYPES
-set_file_entry(unsigned char *buf,
-	UInt32_t rba,
-	UInt32_t file_rba,
-	off_t length,
-	int is_directory,
-	unsigned link_count,
-	unsigned unique_id,
-
-	hfsdirent *hfs_ent,
-	unsigned long res_log_block,
-	struct directory_entry *de)
-#else
-set_file_entry(buf, rba, file_rba, length, is_directory, link_count,
-		unique_id, hfs_ent,
-		res_log_block, de)
-	unsigned char	*buf;
-	UInt32_t	rba;
-	UInt32_t	file_rba;
-	off_t		length;
-	int		is_directory;
-	unsigned	link_count;
-	unsigned	unique_id;
-
-	hfsdirent	*hfs_ent;
-	unsigned long	res_log_block;
-	struct directory_entry *de;
-#endif
+set_file_entry(unsigned char *buf, UInt32_t rba, UInt32_t file_rba,
+		off_t length, int is_directory, unsigned link_count,
+		unsigned unique_id, hfsdirent *hfs_ent,
+		unsigned long res_log_block, struct directory_entry *de)
 {
 	udf_short_ad	*allocation_desc;
 	unsigned	chunk;
@@ -1190,8 +1089,7 @@ set_file_entry(buf, rba, file_rba, length, is_directory, link_count,
 }
 
 LOCAL void
-udf_size_panic(n)
-	int	n;
+udf_size_panic(int n)
 {
 	comerrno(EX_BAD,
 		_("Panic: UDF file size error, too many extents (%d).\n"), n);
@@ -1199,29 +1097,10 @@ udf_size_panic(n)
 
 
 LOCAL void
-#ifdef PROTOTYPES
-set_macvolume_filed_entry(unsigned char *buf,
-	UInt32_t rba,
-	UInt32_t file_rba,
-	unsigned length,
-	int is_directory,
-	unsigned link_count,
-	unsigned unique_id,
-	hfsdirent *hfs_ent,
-	struct directory_entry	*de
-)
-#else
-set_macvolume_filed_entry(buf, rba, file_rba, length, is_directory, link_count, unique_id, hfs_ent, de)
-	unsigned char	*buf;
-	UInt32_t	rba;
-	UInt32_t	file_rba;
-	unsigned	length;
-	int		is_directory;
-	unsigned	link_count;
-	unsigned	unique_id;
-	hfsdirent	*hfs_ent;
-	struct directory_entry	*de;
-#endif
+set_macvolume_filed_entry(unsigned char *buf, UInt32_t rba, UInt32_t file_rba,
+		unsigned length, int is_directory, unsigned link_count,
+		unsigned unique_id, hfsdirent *hfs_ent,
+		struct directory_entry *de)
 {
 	udf_short_ad	*allocation_desc;
 	unsigned	chunk;
@@ -1393,29 +1272,10 @@ set_macvolume_filed_entry(buf, rba, file_rba, length, is_directory, link_count, 
 }
 
 LOCAL void
-#ifdef	PROTOTYPES
-set_attr_file_entry(unsigned char *buf,
-	unsigned rba,
-	unsigned file_rba,
-	off_t length,
-	int is_directory,
-	unsigned link_count,
-	unsigned unique_id,
-	hfsdirent *hfs_ent,
-	struct directory_entry	*de
-)
-#else
-set_attr_file_entry(buf, rba, file_rba, length, is_directory, link_count, unique_id, hfs_ent, de)
-	unsigned char *buf;
-	unsigned rba;
-	unsigned file_rba;
-	off_t length;
-	int is_directory;
-	unsigned link_count;
-	unsigned unique_id;
-	hfsdirent *hfs_ent;
-	struct directory_entry	*de;
-#endif
+set_attr_file_entry(unsigned char *buf, unsigned rba, unsigned file_rba,
+		off_t length, int is_directory, unsigned link_count,
+		unsigned unique_id, hfsdirent *hfs_ent,
+		struct directory_entry *de)
 {
 	udf_short_ad	*allocation_desc;
 	unsigned	chunk;
@@ -1505,28 +1365,10 @@ set_attr_file_entry(buf, rba, file_rba, length, is_directory, link_count, unique
 }
 
 LOCAL void
-#ifdef	PROTOTYPES
-set_filed_entry(unsigned char *buf,
-	unsigned rba,
-	unsigned file_rba,
-	unsigned length,
-	int is_directory,
-	unsigned link_count,
-	unsigned unique_id,
-	hfsdirent *hfs_ent,
-	struct directory_entry	*de)
-#else
-set_filed_entry(buf, rba, file_rba, length, is_directory, link_count, unique_id, hfs_ent, de)
-	unsigned char *buf;
-	unsigned rba;
-	unsigned file_rba;
-	unsigned length;
-	int is_directory;
-	unsigned link_count;
-	unsigned unique_id;
-	hfsdirent *hfs_ent;
-	struct directory_entry	*de;
-#endif
+set_filed_entry(unsigned char *buf, unsigned rba, unsigned file_rba,
+		unsigned length, int is_directory, unsigned link_count,
+		unsigned unique_id, hfsdirent *hfs_ent,
+		struct directory_entry *de)
 {
 	udf_short_ad	*allocation_desc;
 	unsigned	chunk;
@@ -1700,8 +1542,7 @@ set_filed_entry(buf, rba, file_rba, length, is_directory, link_count, unique_id,
 }
 
 LOCAL unsigned
-directory_link_count(dpnt)
-	struct directory	*dpnt;
+directory_link_count(struct directory *dpnt)
 {
 	/*
 	 * The link count is equal to 1 (for the parent) plus the
@@ -1728,9 +1569,7 @@ directory_link_count(dpnt)
 }
 
 LOCAL void
-write_one_udf_directory(dpnt, outfile)
-	struct directory	*dpnt;
-	FILE			*outfile;
+write_one_udf_directory(struct directory *dpnt, FILE *outfile)
 {
 	unsigned size_in_bytes, padded_size_in_bytes;
 	struct directory_entry *de;
@@ -1845,9 +1684,7 @@ write_one_udf_directory(dpnt, outfile)
 }
 
 LOCAL void
-write_udf_directories(dpnt, outfile)
-	struct directory	*dpnt;
-	FILE			*outfile;
+write_udf_directories(struct directory *dpnt, FILE *outfile)
 {
 	if (!(dpnt->dir_flags & INHIBIT_UDF_ENTRY)) {
 		write_one_udf_directory(dpnt, outfile);
@@ -1860,9 +1697,7 @@ write_udf_directories(dpnt, outfile)
 }
 
 LOCAL void
-write_udf_file_entries(dpnt, outfile)
-	struct directory	*dpnt;
-	FILE			*outfile;
+write_udf_file_entries(struct directory *dpnt, FILE *outfile)
 {
 	Uchar			buf[SECTOR_SIZE];
 	unsigned long		logical_block = 0;
@@ -1956,8 +1791,7 @@ write_udf_file_entries(dpnt, outfile)
 /****************************/
 
 LOCAL int
-udf_vol_recognition_area_write(out)
-	FILE	*out;
+udf_vol_recognition_area_write(FILE *out)
 {
 static	const char *identifiers[3] = { "BEA01", "NSR02", "TEA01" };
 	int i;
@@ -1976,8 +1810,7 @@ static	const char *identifiers[3] = { "BEA01", "NSR02", "TEA01" };
 }
 
 LOCAL int
-udf_main_seq_write(out)
-	FILE	*out;
+udf_main_seq_write(FILE *out)
 {
 	Uchar buf[SECTOR_SIZE];
 	int i;
@@ -2025,8 +1858,7 @@ udf_main_seq_write(out)
 }
 
 LOCAL int
-udf_integ_seq_write(out)
-	FILE	*out;
+udf_integ_seq_write(FILE *out)
 {
 	Uchar buf[SECTOR_SIZE*UDF_INTEG_SEQ_LENGTH];
 
@@ -2041,8 +1873,7 @@ udf_integ_seq_write(out)
 }
 
 LOCAL int
-udf_anchor_vol_desc_write(out)
-	FILE	*out;
+udf_anchor_vol_desc_write(FILE *out)
 {
 	Uchar buf[SECTOR_SIZE];
 
@@ -2053,8 +1884,7 @@ udf_anchor_vol_desc_write(out)
 }
 
 LOCAL int
-udf_file_set_desc_write(out)
-	FILE	*out;
+udf_file_set_desc_write(FILE *out)
 {
 	Uchar buf[SECTOR_SIZE*2];
 
@@ -2071,25 +1901,21 @@ udf_file_set_desc_write(out)
 }
 
 LOCAL int
-udf_dirtree_write(out)
-	FILE	*out;
+udf_dirtree_write(FILE *out)
 {
 	write_udf_directories(root, out);
 	return (0);
 }
 
 LOCAL int
-udf_file_entries_write(out)
-	FILE	*out;
+udf_file_entries_write(FILE *out)
 {
 	write_udf_file_entries(root, out);
 	return (0);
 }
 
 LOCAL int
-pad_to(last_extent_to_write, out)
-	UInt32_t	last_extent_to_write;
-	FILE		*out;
+pad_to(UInt32_t last_extent_to_write, FILE *out)
 {
 	char buf[SECTOR_SIZE];
 	memset(buf, 0, sizeof (buf));
@@ -2101,22 +1927,19 @@ pad_to(last_extent_to_write, out)
 }
 
 LOCAL int
-udf_pad_to_sector_32_write(out)
-	FILE	*out;
+udf_pad_to_sector_32_write(FILE *out)
 {
 	return (pad_to(session_start+32, out));
 }
 
 LOCAL int
-udf_pad_to_sector_256_write(out)
-	FILE	*out;
+udf_pad_to_sector_256_write(FILE *out)
 {
 	return (pad_to(session_start+256, out));
 }
 
 LOCAL int
-udf_padend_avdp_write(out)
-	FILE	*out;
+udf_padend_avdp_write(FILE *out)
 {
 	Uchar	buf[SECTOR_SIZE];
 	UInt32_t last_extent_to_write = (last_extent_written+31) & ~15;
@@ -2133,10 +1956,7 @@ udf_padend_avdp_write(out)
 }
 
 EXPORT void
-udf_set_extattr_freespace(buf, size, rba)
-	unsigned char *buf;
-	off_t size;
-	unsigned rba;
+udf_set_extattr_freespace(unsigned char *buf, off_t size, unsigned rba)
 {
 	unsigned short	checksum;
 	int	i;
@@ -2179,10 +1999,7 @@ udf_set_extattr_freespace(buf, size, rba)
 }
 
 EXPORT void
-udf_set_extattr_macresfork(buf, size, rba)
-	unsigned char *buf;
-	off_t size;
-	unsigned rba;
+udf_set_extattr_macresfork(unsigned char *buf, off_t size, unsigned rba)
 {
 	unsigned short	checksum;
 	int	i;
@@ -2259,10 +2076,7 @@ struct output_fragment udf_padend_avdp_frag = { NULL, udf_padend_avdp_size, NULL
  * weight. This obviously needs to be tested.
  */
 EXPORT int
-assign_dvd_weights(name, this_dir, val)
-	char			*name;
-	struct directory	*this_dir;
-	int			val;
+assign_dvd_weights(char *name, struct directory *this_dir, int val)
 {
 	int ts_number;
 	int segment;
@@ -2360,12 +2174,10 @@ struct ts_info_rec {
  * returns NULL on failure
  */
 LOCAL inline struct ts_info_rec *
-parse_ts_info  __PR((const char *name, struct ts_info_rec *info));
+parse_ts_info(const char *name, struct ts_info_rec *info);
 
 LOCAL inline struct ts_info_rec *
-parse_ts_info(name, info)
-	const char *name;
-	struct ts_info_rec *info;
+parse_ts_info(const char *name, struct ts_info_rec *info)
 {
 	if (!(is_digit(name[4]) && is_digit(name[5]) && is_digit(name[7])))
 		return (NULL);
@@ -2397,12 +2209,10 @@ parse_ts_info(name, info)
  * returns the index of the found string, or -1 if not found
  */
 LOCAL inline int
-search_array __PR((const char *const array[], const char *str));
+search_array(const char *const array[], const char *str);
 
 LOCAL inline int
-search_array(array, str)
-	const char *const array[];
-	const char *str;
+search_array(const char *const array[], const char *str)
 {
 	int idx = 0;
 	const char *curr = array[idx];
@@ -2501,13 +2311,10 @@ static const struct dvd_spec_dir_rec dvd_spec_dirs[] =
  *
  * Note: JACKET_P files would be easy to add (if they require special sorts handling)
  */
-EXPORT int assign_dvd_weights __PR((char *name, struct directory *this_dir, int val));
+EXPORT int assign_dvd_weights(char *name, struct directory *this_dir, int val);
 
 EXPORT int
-assign_dvd_weights(name, this_dir, val)
-	char			*name;
-	struct directory	*this_dir;
-	int			val;
+assign_dvd_weights(char *name, struct directory *this_dir, int val)
 {
 	const int SORT_BASE =		20000;
 	const int SORT_TYPE_SIZE =	5000;
@@ -2602,10 +2409,7 @@ assign_dvd_weights(name, this_dir, val)
 #endif
 
 EXPORT int
-udf_get_symlinkcontents(filename, contents, size)
-	char	*filename;
-	char	*contents;
-	off_t	*size;
+udf_get_symlinkcontents(char *filename, char *contents, off_t *size)
 {
 #ifdef	HAVE_READLINK
 	int	nchar = -1;

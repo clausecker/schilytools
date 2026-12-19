@@ -55,65 +55,65 @@ static	UConst char sccsid[] =
 typedef struct directory_entry dir_ent;
 
 /* routines for getting HFS names and info */
-EXPORT	void	del_hfs_info	__PR((struct hfs_info *hfs_info));
-EXPORT	void	set_root_info	__PR((char *name));
-EXPORT	int	get_hfs_dir	__PR((char *wname, char *dname, dir_ent	*s_entry));
-EXPORT	int	get_hfs_info	__PR((char *wname, char	*dname, dir_ent	*s_entry));
-EXPORT	int	get_hfs_rname	__PR((char *wname, char *dname, char *rname));
-EXPORT	int	hfs_exclude	__PR((char *d_name));
-EXPORT	int	hfs_excludepath	__PR((char *path));
-EXPORT	void	print_hfs_info	__PR((dir_ent *s_entry));
-EXPORT	int	file_is_resource __PR((char *fname, int hfstype));
-EXPORT	void	hfs_init	__PR((char *name, Ushort fdflags, Uint hfs_select));
-EXPORT	void	delete_rsrc_ent	__PR((dir_ent *s_entry));
-EXPORT	void	clean_hfs	__PR((void));
-EXPORT	void	perr		__PR((char *a));
+EXPORT	void	del_hfs_info(struct hfs_info *hfs_info);
+EXPORT	void	set_root_info(char *name);
+EXPORT	int	get_hfs_dir(char *wname, char *dname, dir_ent *s_entry);
+EXPORT	int	get_hfs_info(char *wname, char *dname, dir_ent *s_entry);
+EXPORT	int	get_hfs_rname(char *wname, char *dname, char *rname);
+EXPORT	int	hfs_exclude(char *d_name);
+EXPORT	int	hfs_excludepath(char *path);
+EXPORT	void	print_hfs_info(dir_ent *s_entry);
+EXPORT	int	file_is_resource(char *fname, int hfstype);
+EXPORT	void	hfs_init(char *name, Ushort fdflags, Uint hfs_select);
+EXPORT	void	delete_rsrc_ent(dir_ent *s_entry);
+EXPORT	void	clean_hfs(void);
+EXPORT	void	perr(char *a);
 #ifndef	HAVE_STRCASECMP
-LOCAL	int	strcasecmp	__PR((const char *s1, const char *s2));
+LOCAL	int	strcasecmp(const char *s1, const char *s2);
 #endif
-LOCAL	int	get_none_dir	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_none_info	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_cap_dir	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_cap_info	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_es_dir	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_es_info	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_dbl_dir	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_dbl_info	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_mb_info	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_sgl_info	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_fe_dir	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_fe_info	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_sgi_dir	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_sgi_info	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_sfm_info	__PR((char *, char *, dir_ent *, int));
+LOCAL	int	get_none_dir(char *, char *, dir_ent *, int);
+LOCAL	int	get_none_info(char *, char *, dir_ent *, int);
+LOCAL	int	get_cap_dir(char *, char *, dir_ent *, int);
+LOCAL	int	get_cap_info(char *, char *, dir_ent *, int);
+LOCAL	int	get_es_dir(char *, char *, dir_ent *, int);
+LOCAL	int	get_es_info(char *, char *, dir_ent *, int);
+LOCAL	int	get_dbl_dir(char *, char *, dir_ent *, int);
+LOCAL	int	get_dbl_info(char *, char *, dir_ent *, int);
+LOCAL	int	get_mb_info(char *, char *, dir_ent *, int);
+LOCAL	int	get_sgl_info(char *, char *, dir_ent *, int);
+LOCAL	int	get_fe_dir(char *, char *, dir_ent *, int);
+LOCAL	int	get_fe_info(char *, char *, dir_ent *, int);
+LOCAL	int	get_sgi_dir(char *, char *, dir_ent *, int);
+LOCAL	int	get_sgi_info(char *, char *, dir_ent *, int);
+LOCAL	int	get_sfm_info(char *, char *, dir_ent *, int);
 
 #ifdef IS_MACOS_X
-LOCAL	int	get_xhfs_dir	__PR((char *, char *, dir_ent *, int));
-LOCAL	int	get_xhfs_info	__PR((char *, char *, dir_ent *, int));
+LOCAL	int	get_xhfs_dir(char *, char *, dir_ent *, int);
+LOCAL	int	get_xhfs_info(char *, char *, dir_ent *, int);
 #else
 #define	get_xhfs_dir	get_none_dir
 #define	get_xhfs_info	get_none_info
 #endif /* IS_MACOS_X */
 #define	OSX_RES_FORK_SUFFIX	"/..namedfork/rsrc"
 
-LOCAL	int	is_pathcomponent	__PR((char *, char *));
+LOCAL	int	is_pathcomponent(char *, char *);
 
-LOCAL	void	set_ct		__PR((hfsdirent *, char *, char *));
-LOCAL	void	set_Dinfo	__PR((byte *, hfsdirent *));
-LOCAL	void	set_Finfo	__PR((byte *, hfsdirent *));
-LOCAL	void	cstrncpy	__PR((char *, char *, int));
-LOCAL	unsigned char dehex	__PR((char));
-LOCAL	unsigned char hex2char	__PR((char *));
-LOCAL	void	hstrncpy	__PR((unsigned char *, char *, size_t));
-LOCAL	int	read_info_file	__PR((char *, void *, int));
+LOCAL	void	set_ct(hfsdirent *, char *, char *);
+LOCAL	void	set_Dinfo(byte *, hfsdirent *);
+LOCAL	void	set_Finfo(byte *, hfsdirent *);
+LOCAL	void	cstrncpy(char *, char *, int);
+LOCAL	unsigned char dehex(char);
+LOCAL	unsigned char hex2char(char *);
+LOCAL	void	hstrncpy(unsigned char *, char *, size_t);
+LOCAL	int	read_info_file(char *, void *, int);
 
-/*LOCAL	unsigned short	calc_mb_crc	__PR((unsigned char *, long, unsigned short));*/
-LOCAL	struct hfs_info *get_hfs_fe_info __PR((struct hfs_info *, char *));
-LOCAL	struct hfs_info *get_hfs_sgi_info __PR((struct hfs_info *, char *));
-LOCAL	struct hfs_info *match_key	__PR((struct hfs_info *, char *));
+/*LOCAL	unsigned short	calc_mb_crc(unsigned char *, long, unsigned short);*/
+LOCAL	struct hfs_info *get_hfs_fe_info(struct hfs_info *, char *);
+LOCAL	struct hfs_info *get_hfs_sgi_info(struct hfs_info *, char *);
+LOCAL	struct hfs_info *match_key(struct hfs_info *, char *);
 
-LOCAL	int	get_hfs_itype	__PR((char *, char *, char *));
-LOCAL	void	map_ext		__PR((char *, char **, char **, short *, char *));
+LOCAL	int	get_hfs_itype(char *, char *, char *);
+LOCAL	void	map_ext(char *, char **, char **, short *, char *);
 
 LOCAL	afpmap	**map;		/* list of mappings */
 LOCAL	afpmap	*defmap;	/* the default mapping */
@@ -132,9 +132,9 @@ struct hfs_type {	/* Types of various HFS Unix files */
 	int	flags;	/* special flags */
 	char	*info;	/* finderinfo name */
 	char	*rsrc;	/* resource fork name */
-	int	(*get_info) __PR((char *, char *, dir_ent *, int)); /* finderinfo */
+	int	(*get_info)(char *, char *, dir_ent *, int); /* finderinfo */
 								    /*	function */
-	int	(*get_dir) __PR((char *, char *, dir_ent *, int));  /* directory */
+	int	(*get_dir)(char *, char *, dir_ent *, int);  /* directory */
 								    /* name */
 								    /* function */
 	char	*desc;	/* description */
@@ -224,9 +224,7 @@ LOCAL	unsigned short mb_magic[] = {
 
 #ifndef	HAVE_STRCASECMP
 LOCAL int
-strcasecmp(s1, s2)
-	const char	*s1;
-	const char	*s2;
+strcasecmp(const char *s1, const char *s2)
 {
 	while (tolower(*s1) == tolower(*s2)) {
 		if (*s1 == 0)
@@ -245,10 +243,7 @@ strcasecmp(s1, s2)
  */
 
 LOCAL void
-set_ct(hfs_ent, c, t)
-	hfsdirent	*hfs_ent;
-	char		*c;
-	char		*t;
+set_ct(hfsdirent *hfs_ent, char *c, char *t)
 {
 	memset(hfs_ent->u.file.type, ' ', CT_SIZE);
 	memset(hfs_ent->u.file.creator, ' ', CT_SIZE);
@@ -266,10 +261,7 @@ set_ct(hfs_ent, c, t)
  *	':' is replaced by '%' and string is terminated with '\0'
  */
 LOCAL void
-cstrncpy(t, f, c)
-	char		*t;
-	char		*f;
-	int		c;
+cstrncpy(char *t, char *f, int c)
 {
 	while (c-- && *f) {
 		switch (*f) {
@@ -294,15 +286,8 @@ cstrncpy(t, f, c)
  *
  *	Taken from linux/fs/hfs/trans.c by Paul H. Hargrove
  */
-#ifdef	PROTOTYPES
 LOCAL unsigned char
 dehex(char c)
-#else
-LOCAL unsigned char
-dehex(c)
-	char	c;
-
-#endif
 {
 	if ((c >= '0') && (c <= '9')) {
 		return (c - '0');
@@ -318,8 +303,7 @@ dehex(c)
 }
 
 LOCAL unsigned char
-hex2char(s)
-	char		*s;
+hex2char(char *s)
 {
 	unsigned char	i1;
 	unsigned char	i2;
@@ -353,10 +337,7 @@ hex2char(s)
  *
  */
 LOCAL void
-hstrncpy(t, f, tlen)
-	unsigned char	*t;
-	char		*f;
-	size_t		tlen;	/* The to-length */
+hstrncpy(unsigned char *t, char *f, size_t tlen)
 {
 	unsigned char	o;
 	size_t		slen = strlen(f);
@@ -397,8 +378,7 @@ hstrncpy(t, f, tlen)
  *	not used at the moment ...
  */
 LOCAL char
-basename(a)
-	char	*a;
+basename(char *a)
 {
 	char	*b;
 
@@ -413,9 +393,7 @@ basename(a)
  *	set_Dinfo: set directory info
  */
 LOCAL void
-set_Dinfo(ptr, ent)
-	byte		*ptr;
-	hfsdirent	*ent;
+set_Dinfo(byte *ptr, hfsdirent *ent)
 {
 	Dinfo	*dinfo = (Dinfo *)ptr;
 
@@ -457,9 +435,7 @@ set_Dinfo(ptr, ent)
  *	set_Finfo: set file info
  */
 LOCAL void
-set_Finfo(ptr, ent)
-	byte		*ptr;
-	hfsdirent	*ent;
+set_Finfo(byte *ptr, hfsdirent *ent)
 {
 	Finfo	*finfo = (Finfo *)ptr;
 
@@ -486,11 +462,7 @@ set_Finfo(ptr, ent)
  *	get_none_dir: ordinary Unix directory
  */
 LOCAL int
-get_none_dir(hname, dname, s_entry, ret)
-	char		*hname;
-	char		*dname;
-	dir_ent		*s_entry;
-	int		ret;
+get_none_dir(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	/* just copy the given name */
 	hstrncpy((unsigned char *) (s_entry->hfs_ent->name),
@@ -503,11 +475,7 @@ get_none_dir(hname, dname, s_entry, ret)
  *	get_none_info: ordinary Unix file - try to map extension
  */
 LOCAL int
-get_none_info(hname, dname, s_entry, ret)
-	char		*hname;
-	char		*dname;
-	dir_ent		*s_entry;
-	int		ret;
+get_none_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	char		*t,
 			*c;
@@ -528,10 +496,7 @@ get_none_info(hname, dname, s_entry, ret)
  *			or directory
  */
 LOCAL int
-read_info_file(name, info, len)
-	char		*name;	/* finderinfo filename */
-	void		*info;	/* info buffer */
-	int		len;	/* length of above */
+read_info_file(char *name, void *info, int len)
 {
 	FILE		*fp;
 	int		num;
@@ -554,11 +519,7 @@ read_info_file(name, info, len)
  *	get_cap_dir: get the CAP name for a directory
  */
 LOCAL int
-get_cap_dir(hname, dname, s_entry, ret)
-	char		*hname;		/* whole path */
-	char		*dname;		/* this dir name */
-	dir_ent		*s_entry;	/* directory entry */
-	int		ret;
+get_cap_dir(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	FileInfo	info;		/* finderinfo struct */
 	int		num = -1;	/* bytes read */
@@ -590,11 +551,7 @@ get_cap_dir(hname, dname, s_entry, ret)
  *	get_cap_info:	get CAP finderinfo for a file
  */
 LOCAL int
-get_cap_info(hname, dname, s_entry, ret)
-	char		*hname;		/* whole path */
-	char		*dname;		/* this dir name */
-	dir_ent		*s_entry;	/* directory entry */
-	int		ret;
+get_cap_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	FileInfo	info;		/* finderinfo struct */
 	int		num = -1;	/* bytes read */
@@ -653,11 +610,7 @@ get_cap_info(hname, dname, s_entry, ret)
  *	<psylvstr@interaccess.com>
  */
 LOCAL int
-get_es_dir(hname, dname, s_entry, ret)
-	char		*hname;		/* whole path */
-	char		*dname;		/* this dir name */
-	dir_ent		*s_entry;	/* directory entry */
-	int		ret;
+get_es_dir(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	es_FileInfo	*einfo;		/* EtherShare info struct */
 	us_FileInfo	*uinfo;		/* UShare info struct */
@@ -713,11 +666,7 @@ get_es_dir(hname, dname, s_entry, ret)
  *	<psylvstr@interaccess.com>
  */
 LOCAL int
-get_es_info(hname, dname, s_entry, ret)
-	char		*hname;		/* whole path */
-	char		*dname;		/* this dir name */
-	dir_ent		*s_entry;	/* directory entry */
-	int		ret;
+get_es_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	es_FileInfo	*einfo;		/* EtherShare info struct */
 	us_FileInfo	*uinfo;		/* UShare info struct */
@@ -806,17 +755,8 @@ get_es_info(hname, dname, s_entry, ret)
  *   Modified by Jim Van Verth to use the magic array for efficiency.
  */
 #ifdef	__used__
-#ifdef	PROTOTYPES
 LOCAL unsigned short
 calc_mb_crc(unsigned char *p, long len, unsigned short seed)
-#else
-LOCAL unsigned short
-calc_mb_crc(p, len, seed)
-	unsigned char	*p;
-	long		len;
-	unsigned short	seed;
-
-#endif
 {
 	unsigned short	hold;	/* crc computed so far */
 	long		i;	/* index into data */
@@ -833,11 +773,7 @@ calc_mb_crc(p, len, seed)
 #endif	/* __used__ */
 
 LOCAL int
-get_mb_info(hname, dname, s_entry, ret)
-	char		*hname;		/* whole path */
-	char		*dname;		/* this dir name */
-	dir_ent		*s_entry;	/* directory entry */
-	int		ret;
+get_mb_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	mb_info		*info;		/* finderinfo struct */
 	char		*c;
@@ -971,11 +907,7 @@ get_mb_info(hname, dname, s_entry, ret)
  *	Based on code from cvt2cap.c (c) May 1988, Paul Campbell
  */
 LOCAL int
-get_dbl_dir(hname, dname, s_entry, ret)
-	char		*hname;		/* whole path */
-	char		*dname;		/* this dir name */
-	dir_ent		*s_entry;	/* directory entry */
-	int		ret;
+get_dbl_dir(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	FileInfo	info;		/* finderinfo struct */
 	a_hdr		*hp;
@@ -1105,11 +1037,7 @@ get_dbl_dir(hname, dname, s_entry, ret)
  *	Based on code from cvt2cap.c (c) May 1988, Paul Campbell
  */
 LOCAL int
-get_dbl_info(hname, dname, s_entry, ret)
-	char		*hname;		/* whole path */
-	char		*dname;		/* this dir name */
-	dir_ent		*s_entry;	/* directory entry */
-	int		ret;
+get_dbl_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	FileInfo	info;		/* finderinfo struct */
 	a_hdr		*hp;
@@ -1272,11 +1200,7 @@ get_dbl_info(hname, dname, s_entry, ret)
  *	Based on code from cvt2cap.c (c) May 1988, Paul Campbell
  */
 LOCAL int
-get_sgl_info(hname, dname, s_entry, ret)
-	char		*hname;		/* whole path */
-	char		*dname;		/* this dir name */
-	dir_ent		*s_entry;	/* directory entry */
-	int		ret;
+get_sgl_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	FileInfo	*info = 0;	/* finderinfo struct */
 	a_hdr		*hp;
@@ -1438,9 +1362,7 @@ static	a_entry		*entries;
  *	with v2.2 and above.
  */
 LOCAL struct hfs_info *
-get_hfs_fe_info(hfs_info, name)
-	struct hfs_info	*hfs_info;
-	char		*name;
+get_hfs_fe_info(struct hfs_info *hfs_info, char *name)
 {
 	FILE		*fp;
 	int		fe_num,
@@ -1539,9 +1461,7 @@ get_hfs_fe_info(hfs_info, name)
  *		file.
  */
 LOCAL struct hfs_info *
-get_hfs_sgi_info(hfs_info, name)
-	struct hfs_info	*hfs_info;
-	char		*name;
+get_hfs_sgi_info(struct hfs_info *hfs_info, char *name)
 {
 	FILE		*fp;
 	sgi_info	info;
@@ -1575,8 +1495,7 @@ get_hfs_sgi_info(hfs_info, name)
  *	del_hfs_info: delete the info list and recover memory
  */
 EXPORT void
-del_hfs_info(hfs_info)
-	struct hfs_info	*hfs_info;
+del_hfs_info(struct hfs_info *hfs_info)
 {
 	struct hfs_info	*hfs_info1;
 
@@ -1597,10 +1516,7 @@ del_hfs_info(hfs_info)
  *		as the key
  */
 LOCAL struct hfs_info *
-match_key(hfs_info, key)
-	struct hfs_info	*hfs_info;
-	char		*key;
-
+match_key(struct hfs_info *hfs_info, char *key)
 {
 	while (hfs_info) {
 		if (strcasecmp(key, hfs_info->keyname) == 0)
@@ -1617,11 +1533,7 @@ match_key(hfs_info, key)
  *	base on probing with od ...
  */
 LOCAL int
-get_fe_dir(hname, dname, s_entry, ret)
-	char		*hname;		/* whole path */
-	char		*dname;		/* this dir name */
-	dir_ent		*s_entry;	/* directory entry */
-	int		ret;
+get_fe_dir(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	struct hfs_info	*hfs_info;
 	hfsdirent	*hfs_ent = s_entry->hfs_ent;
@@ -1659,11 +1571,7 @@ get_fe_dir(hname, dname, s_entry, ret)
  *	<mrwesq@earthlink.net>
  */
 LOCAL int
-get_fe_info(hname, dname, s_entry, ret)
-	char	*hname;		/* whole path */
-	char	*dname;		/* this dir name */
-	dir_ent	*s_entry;	/* directory entry */
-	int	ret;
+get_fe_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	struct hfs_info	*hfs_info;
 	hfsdirent	*hfs_ent = s_entry->hfs_ent;
@@ -1727,11 +1635,7 @@ get_fe_info(hname, dname, s_entry, ret)
  *	base on probing with od ...
  */
 LOCAL int
-get_sgi_dir(hname, dname, s_entry, ret)
-	char	*hname;		/* whole path */
-	char	*dname;		/* this dir name */
-	dir_ent	*s_entry;	/* directory entry */
-	int	ret;
+get_sgi_dir(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	struct hfs_info	*hfs_info;
 	hfsdirent	*hfs_ent = s_entry->hfs_ent;
@@ -1770,11 +1674,7 @@ get_sgi_dir(hname, dname, s_entry, ret)
  *	base on probing with od ...
  */
 LOCAL int
-get_sgi_info(hname, dname, s_entry, ret)
-	char	*hname;		/* whole path */
-	char	*dname;		/* this dir name */
-	dir_ent	*s_entry;	/* directory entry */
-	int	ret;
+get_sgi_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	struct hfs_info	*hfs_info;
 	hfsdirent	*hfs_ent = s_entry->hfs_ent;
@@ -1823,11 +1723,7 @@ LOCAL	byte	sfm_magic[4] = {0x41, 0x46, 0x50, 0x00};
 LOCAL	byte	sfm_version[4] = {0x00, 0x00, 0x01, 0x00};
 
 LOCAL int
-get_sfm_info(hname, dname, s_entry, ret)
-	char	*hname;		/* whole path */
-	char	*dname;		/* this dir name */
-	dir_ent	*s_entry;	/* directory entry */
-	int	ret;
+get_sfm_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	sfm_info	info;	/* finderinfo struct */
 	int		num = -1; /* bytes read */
@@ -1874,11 +1770,7 @@ get_sfm_info(hname, dname, s_entry, ret)
  *	instead of info for the data file.
  */
 LOCAL int
-get_xhfs_dir(hname, dname, s_entry, ret)
-	char		*hname;		/* whole path */
-	char		*dname;		/* this dir name */
-	dir_ent		*s_entry;	/* directory entry */
-	int		ret;
+get_xhfs_dir(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	int		err;
 	hfsdirent	*hfs_ent = s_entry->hfs_ent;
@@ -1947,11 +1839,7 @@ get_xhfs_dir(hname, dname, s_entry, ret)
  *	instead of info for the data file.
  */
 LOCAL int
-get_xhfs_info(hname, dname, s_entry, ret)
-	char		*hname;		/* whole path */
-	char		*dname;		/* this dir name */
-	dir_ent		*s_entry;	/* directory entry */
-	int		ret;
+get_xhfs_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
 	int		err;
 	hfsdirent	*hfs_ent = s_entry->hfs_ent;
@@ -2046,10 +1934,7 @@ get_xhfs_info(hname, dname, s_entry, ret)
  *	get_hfs_itype: get the type of HFS info for a file
  */
 LOCAL int
-get_hfs_itype(wname, dname, htmp)
-	char	*wname;
-	char	*dname;
-	char	*htmp;
+get_hfs_itype(char *wname, char *dname, char *htmp)
 {
 	int	wlen,
 		i;
@@ -2103,8 +1988,7 @@ get_hfs_itype(wname, dname, htmp)
  *	set_root_info: set the root folder hfs_ent from given file
  */
 EXPORT void
-set_root_info(name)
-	char	*name;
+set_root_info(char *name)
 {
 	dir_ent		*s_entry;
 	hfsdirent	*hfs_ent;
@@ -2134,10 +2018,7 @@ set_root_info(name)
  *	get_hfs_dir: set the HFS directory name
  */
 EXPORT int
-get_hfs_dir(wname, dname, s_entry)
-	char	*wname;
-	char	*dname;
-	dir_ent	*s_entry;
+get_hfs_dir(char *wname, char *dname, dir_ent *s_entry)
 {
 	int	type;
 
@@ -2154,10 +2035,7 @@ get_hfs_dir(wname, dname, s_entry)
  *	get_hfs_info: set the HFS info for a file
  */
 EXPORT int
-get_hfs_info(wname, dname, s_entry)
-	char	*wname;
-	char	*dname;
-	dir_ent	*s_entry;
+get_hfs_info(char *wname, char *dname, dir_ent *s_entry)
 {
 	int	type,
 		wlen,
@@ -2227,10 +2105,7 @@ get_hfs_info(wname, dname, s_entry)
  *	the 'info' filename is OK ...
  */
 EXPORT int
-get_hfs_rname(wname, dname, rname)
-	char	*wname;
-	char	*dname;
-	char	*rname;
+get_hfs_rname(char *wname, char *dname, char *rname)
 {
 	int	wlen,
 		type,
@@ -2338,8 +2213,7 @@ get_hfs_rname(wname, dname, rname)
  *		     These files/directories are processed later ...
  */
 EXPORT int
-hfs_exclude(d_name)
-	char	*d_name;
+hfs_exclude(char *d_name)
 {
 	/* we don't exclude "." and ".." */
 	if (strcmp(d_name, ".") == 0)
@@ -2469,9 +2343,7 @@ hfs_exclude(d_name)
  *		<path>. Return 1 if yes and 0 otherwise.
  */
 LOCAL int
-is_pathcomponent(path, compare)
-	char	*path;
-	char	*compare;
+is_pathcomponent(char *path, char *compare)
 {
 	char	*p, *q;
 	char	*r = path;
@@ -2491,8 +2363,7 @@ is_pathcomponent(path, compare)
  *		     These files/directories are processed later ...
  */
 EXPORT int
-hfs_excludepath(path)
-	char	*path;
+hfs_excludepath(char *path)
 {
 	/* do not add the following to our list of dir entries */
 	if (DO_CAP & hselect) {
@@ -2626,8 +2497,7 @@ hfs_excludepath(path)
  *
  */
 EXPORT void
-print_hfs_info(s_entry)
-	dir_ent	*s_entry;
+print_hfs_info(dir_ent *s_entry)
 {
 	fprintf(stderr, _("Name: %s\n"), s_entry->whole_name);
 	fprintf(stderr, _("\tFile type: %s\n"), hfs_types[s_entry->hfs_type].desc);
@@ -2649,9 +2519,7 @@ print_hfs_info(s_entry)
 
 /* test if passed file is a resource file */
 EXPORT int
-file_is_resource(fname, hfstype)
-	char	*fname;
-	int	hfstype;
+file_is_resource(char *fname, int hfstype)
 {
 	char	compare[2048];
 
@@ -2700,17 +2568,8 @@ file_is_resource(fname, hfstype)
  *	hfs_init: sets up the mapping list from the afpfile as well
  *		 the default mapping (with or without) an afpfile
  */
-#ifdef	PROTOTYPES
 EXPORT void
 hfs_init(char *name, Ushort fdflags, Uint hfs_select)
-#else
-EXPORT void
-hfs_init(name, fdflags, hfs_select)
-	char	*name;		/* afpfile name */
-	Ushort	fdflags;	/* default finder flags */
-	Uint	hfs_select;	/* select certain mac files */
-
-#endif
 {
 	FILE	*fp;		/* File pointer */
 	int	count = NUMMAP;	/* max number of entries */
@@ -2865,12 +2724,8 @@ hfs_init(name, fdflags, hfs_select)
  *	map_ext: map a files extension with the list to get type/creator
  */
 LOCAL void
-map_ext(name, type, creator, fdflags, whole_name)
-	char	*name;		/* filename */
-	char	**type;		/* set type */
-	char	**creator;	/* set creator */
-	short	*fdflags;	/* set finder flags */
-	char	*whole_name;
+map_ext(char *name, char **type, char **creator, short *fdflags,
+		char *whole_name)
 {
 	int	i;		/* loop counter */
 	int	len;		/* filename length */
@@ -2948,8 +2803,7 @@ map_ext(name, type, creator, fdflags, whole_name)
 }
 
 EXPORT void
-delete_rsrc_ent(s_entry)
-	dir_ent	*s_entry;
+delete_rsrc_ent(dir_ent *s_entry)
 {
 	dir_ent	*s_entry1 = s_entry->next;
 
@@ -2966,7 +2820,7 @@ delete_rsrc_ent(s_entry)
 }
 
 EXPORT void
-clean_hfs()
+clean_hfs(void)
 {
 	if (map)
 		free(map);
@@ -2983,8 +2837,7 @@ clean_hfs()
  * is no system error code.
  */
 EXPORT void
-perr(a)
-	char	*a;
+perr(char *a)
 {
 	if (a)
 		comerr("%s\n", _(a));
@@ -3000,8 +2853,7 @@ perr(a)
  * Convert 2 bytes in big-endian format into local host format
  */
 EXPORT short
-d_getw(p)
-	Uchar	*p;
+d_getw(Uchar *p)
 {
 	return ((short)((p[0] << 8) | p[1]));
 }
@@ -3010,8 +2862,7 @@ d_getw(p)
  * Convert 4 bytes in big-endian format into local host format
  */
 EXPORT long
-d_getl(p)
-	Uchar	*p;
+d_getl(Uchar *p)
 {
 	return ((long)((p[0] << 24) | (p[1] << 16) | (p[2] <<  8) | p[3]));
 }
@@ -3030,7 +2881,7 @@ LOCAL unsigned long tzdiff = TZNONE;
  * Calculate the timezone difference between local time and UTC
  */
 LOCAL void
-inittzdiff()
+inittzdiff(void)
 {
 	time_t		now;
 	struct tm	tm;
@@ -3054,8 +2905,7 @@ inittzdiff()
  * Convert Macintosh time to UNIX time
  */
 EXPORT unsigned long
-d_toutime(secs)
-	unsigned long	secs;
+d_toutime(unsigned long secs)
 {
 	time_t utime = secs;
 
@@ -3069,8 +2919,7 @@ d_toutime(secs)
  * Convert Apple Double v2 time to UNIX time
  */
 EXPORT unsigned long
-d_dtoutime(secs)
-	long		secs;
+d_dtoutime(long secs)
 {
 	time_t utime = secs;
 

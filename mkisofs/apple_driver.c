@@ -33,13 +33,12 @@ static	char sccsid[] =
 #include "mac_label.h"
 #include <schily/schily.h>
 
-EXPORT	UInt32_t	get_732	__PR((void *vp));
-EXPORT	UInt32_t	get_722	__PR((void *vp));
-EXPORT	int		main	__PR((int argc, char **argv));
+EXPORT	UInt32_t	get_732(void *vp);
+EXPORT	UInt32_t	get_722(void *vp);
+EXPORT	int		main(int argc, char **argv);
 
 EXPORT UInt32_t
-get_732(vp)
-	void	*vp;
+get_732(void *vp)
 {
 	Uchar	*p = vp;
 
@@ -50,8 +49,7 @@ get_732(vp)
 }
 
 EXPORT UInt32_t
-get_722(vp)
-	void	*vp;
+get_722(void *vp)
 {
 	Uchar	*p = vp;
 
@@ -60,9 +58,7 @@ get_722(vp)
 }
 
 EXPORT int
-main(argc, argv)
-	int	argc;
-	char	**argv;
+main(int argc, char **argv)
 {
 	FILE		*fp;
 	MacLabel	*mac_label;
@@ -96,7 +92,7 @@ main(argc, argv)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#ifdef	PROTOTYPES
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");

@@ -74,18 +74,18 @@ LOCAL	struct termios	newtty;
 #endif
 #endif
 
-LOCAL void	reset_tty	__PR((void));
-LOCAL void	set_tty		__PR((void));
-LOCAL void	onsusp		__PR((int sig));
-LOCAL void	crsr2		__PR((int row, int col));
-LOCAL void	readblock	__PR((void));
-LOCAL void	showblock	__PR((int flag));
-LOCAL int	getbyte		__PR((void));
-LOCAL void	usage		__PR((int excode));
-EXPORT int	main		__PR((int argc, char *argv[]));
+LOCAL void	reset_tty(void);
+LOCAL void	set_tty(void);
+LOCAL void	onsusp(int sig);
+LOCAL void	crsr2(int row, int col);
+LOCAL void	readblock(void);
+LOCAL void	showblock(int flag);
+LOCAL int	getbyte(void);
+LOCAL void	usage(int excode);
+EXPORT int	main(int argc, char *argv[]);
 
 LOCAL void
-reset_tty()
+reset_tty(void)
 {
 #ifdef USE_V7_TTY
 	if (ioctl(STDIN_FILENO, TIOCSETN, &savetty) == -1) {
@@ -106,7 +106,7 @@ reset_tty()
 }
 
 LOCAL void
-set_tty()
+set_tty(void)
 {
 #ifdef USE_V7_TTY
 	if (ioctl(STDIN_FILENO, TIOCSETN, &newtty) == -1) {
@@ -131,8 +131,7 @@ set_tty()
  * Come here when we get a suspend signal from the terminal
  */
 LOCAL void
-onsusp(sig)
-	int	sig;
+onsusp(int sig)
 {
 #ifdef	SIGTTOU
 	/* ignore SIGTTOU so we don't get stopped if csh grabs the tty */
@@ -156,15 +155,13 @@ onsusp(sig)
 
 
 LOCAL void
-crsr2(row, col)
-	int	row;
-	int	col;
+crsr2(int row, int col)
 {
 	printf("\033[%d;%dH", row, col);
 }
 
 LOCAL void
-readblock()
+readblock(void)
 {
 	off_t	dpos = file_addr - sec_addr;
 
@@ -183,8 +180,7 @@ readblock()
 }
 
 LOCAL void
-showblock(flag)
-	int	flag;
+showblock(int flag)
 {
 	unsigned int	k;
 	int		i;
@@ -225,7 +221,7 @@ showblock(flag)
 }
 
 LOCAL int
-getbyte()
+getbyte(void)
 {
 	char	c1;
 
@@ -237,8 +233,7 @@ getbyte()
 }
 
 LOCAL void
-usage(excode)
-	int	excode;
+usage(int excode)
 {
 	errmsgno(EX_BAD, _("Usage: %s [options] [image]\n"),
 						get_progname());
@@ -254,9 +249,7 @@ usage(excode)
 }
 
 EXPORT int
-main(argc, argv)
-	int	argc;
-	char	*argv[];
+main(int argc, char *argv[])
 {
 	int	cac;
 	char	* const *cav;
@@ -284,7 +277,7 @@ main(argc, argv)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -390,7 +383,7 @@ main(argc, argv)
 #ifdef	SIGTSTP
 	signal(SIGTSTP, onsusp);
 #endif
-	on_comerr((void(*)__PR((int, void *)))reset_tty, NULL);
+	on_comerr((void (*)(int, void *))reset_tty, NULL);
 
 	do {
 		if (file_addr < (off_t)0) file_addr = (off_t)0;

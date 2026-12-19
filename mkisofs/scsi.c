@@ -51,15 +51,12 @@ static	UConst char sccsid[] =
 LOCAL	SCSI	*scgp;
 LOCAL	long	bufsize;		/* The size of the transfer buffer */
 
-EXPORT	int	readsecs	__PR((UInt32_t startsecno, void *buffer, int sectorcount));
-EXPORT	int	scsidev_open	__PR((char *path));
-EXPORT	int	scsidev_close	__PR((void));
+EXPORT	int	readsecs(UInt32_t startsecno, void *buffer, int sectorcount);
+EXPORT	int	scsidev_open(char *path);
+EXPORT	int	scsidev_close(void);
 
 EXPORT int
-readsecs(startsecno, buffer, sectorcount)
-	UInt32_t startsecno;
-	void	*buffer;
-	int	sectorcount;
+readsecs(UInt32_t startsecno, void *buffer, int sectorcount)
 {
 	int	f;
 	int	secsize;	/* The drive's SCSI sector size		*/
@@ -126,8 +123,7 @@ readsecs(startsecno, buffer, sectorcount)
 }
 
 EXPORT int
-scsidev_open(path)
-	char	*path;
+scsidev_open(char *path)
 {
 	char	errstr[80];
 	char	*buf;	/* ignored, bit OS/2 ASPI layer needs memory which */
@@ -171,7 +167,7 @@ scsidev_open(path)
 }
 
 EXPORT int
-scsidev_close()
+scsidev_close(void)
 {
 	if (in_image == NULL) {
 		return (scg_close(scgp));

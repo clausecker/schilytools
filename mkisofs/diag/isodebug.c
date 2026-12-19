@@ -113,13 +113,12 @@ EXPORT	FILE		*infile = NULL;
 EXPORT	BOOL		ignerr = FALSE;
 LOCAL	int		vol_desc_sum;
 
-LOCAL void	usage		__PR((int excode));
-LOCAL char	*isodinfo	__PR((FILE *f));
-EXPORT int	main		__PR((int argc, char *argv[]));
+LOCAL void	usage(int excode);
+LOCAL char	*isodinfo(FILE *f);
+EXPORT int	main(int argc, char *argv[]);
 
 LOCAL void
-usage(excode)
-	int	excode;
+usage(int excode)
 {
 	errmsgno(EX_BAD, _("Usage: %s [options] image\n"),
 						get_progname());
@@ -135,8 +134,7 @@ usage(excode)
 }
 
 LOCAL char *
-isodinfo(f)
-	FILE	*f;
+isodinfo(FILE *f)
 {
 static	struct iso9660_voldesc		vd;
 	struct iso9660_pr_voldesc	*vp;
@@ -229,9 +227,7 @@ static	struct iso9660_voldesc		vd;
 }
 
 EXPORT int
-main(argc, argv)
-	int	argc;
-	char	*argv[];
+main(int argc, char *argv[])
 {
 	int	cac;
 	char	* const *cav;
@@ -258,7 +254,7 @@ main(argc, argv)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");

@@ -199,67 +199,60 @@ LOCAL struct todo	*todo_idr = NULL;
 LOCAL struct todo	**todo_pp = &todo_idr;
 
 
-LOCAL	int	isonum_721	__PR((char * p));
-LOCAL	int	isonum_723	__PR((char * p));
-LOCAL	int	isonum_731	__PR((char * p));
-LOCAL	int	isonum_732	__PR((char * p));
-LOCAL	int	isonum_733	__PR((unsigned char * p));
-LOCAL	void	printchars	__PR((char *s, int n, BOOL ucs));
-LOCAL	char	*sdate		__PR((char *dp));
-LOCAL	void	dump_pathtab	__PR((int block, int size));
-LOCAL	int	parse_rr	__PR((unsigned char * pnt, int len,
-					int cont_flag));
-LOCAL	void	find_rr		__PR((struct iso_directory_record * idr,
-					Uchar **pntp, int *lenp));
-LOCAL	int	dump_rr		__PR((struct iso_directory_record * idr));
-LOCAL	BOOL	dump_stat	__PR((char *rootname,
-					struct iso_directory_record * idr,
-					char *fname,
-					int extent));
-LOCAL	void	extract		__PR((char *rootname,
-					struct iso_directory_record * idr,
-					char *fname));
-LOCAL	void	extract_file	__PR((int f,
-					struct iso_directory_record * idr,
-					char *fname));
-LOCAL	void	parse_cl_dir	__PR((struct iso_directory_record *idr,
-					int extent));
-LOCAL	BOOL	parse_de	__PR((struct iso_directory_record *idr));
-LOCAL	void	parse_dir	__PR((struct todo *dp,
-					char * rootname, int extent, int len));
-LOCAL	void	usage		__PR((int excode));
-EXPORT	int	main		__PR((int argc, char *argv[]));
-LOCAL	void	list_vd		__PR((struct iso_primary_descriptor *vp, BOOL ucs));
-LOCAL	void	list_locales	__PR((void));
-LOCAL	void	printf_bootinfo	__PR((FILE *f, int bootcat_offset));
-LOCAL	char	*arch_name	__PR((int val));
-LOCAL	char	*boot_name	__PR((int val));
-LOCAL	char	*bootmedia_name	__PR((int val));
-LOCAL	int	time_cvt	__PR((unsigned char *dp, int len));
-LOCAL	time_t	iso9660_time	__PR((unsigned char *date, int *hsecp,
-					BOOL longfmt));
+LOCAL	int	isonum_721(char *p);
+LOCAL	int	isonum_723(char *p);
+LOCAL	int	isonum_731(char *p);
+LOCAL	int	isonum_732(char *p);
+LOCAL	int	isonum_733(unsigned char *p);
+LOCAL	void	printchars(char *s, int n, BOOL ucs);
+LOCAL	char	*sdate(char *dp);
+LOCAL	void	dump_pathtab(int block, int size);
+LOCAL	int	parse_rr(unsigned char *pnt, int len, int cont_flag);
+LOCAL	void	find_rr(struct iso_directory_record *idr,
+				Uchar **pntp, int *lenp);
+LOCAL	int	dump_rr(struct iso_directory_record *idr);
+LOCAL	BOOL	dump_stat(char *rootname,
+				struct iso_directory_record *idr,
+				char *fname, int extent);
+LOCAL	void	extract(char *rootname,
+				struct iso_directory_record *idr,
+				char *fname);
+LOCAL	void	extract_file(int f,
+				struct iso_directory_record *idr,
+				char *fname);
+LOCAL	void	parse_cl_dir(struct iso_directory_record *idr, int extent);
+LOCAL	BOOL	parse_de(struct iso_directory_record *idr);
+LOCAL	void	parse_dir(struct todo *dp, char *rootname,
+				int extent, int len);
+LOCAL	void	usage(int excode);
+EXPORT	int	main(int argc, char *argv[]);
+LOCAL	void	list_vd(struct iso_primary_descriptor *vp, BOOL ucs);
+LOCAL	void	list_locales(void);
+LOCAL	void	printf_bootinfo(FILE *f, int bootcat_offset);
+LOCAL	char	*arch_name(int val);
+LOCAL	char	*boot_name(int val);
+LOCAL	char	*bootmedia_name(int val);
+LOCAL	int	time_cvt(unsigned char *dp, int len);
+LOCAL	time_t	iso9660_time(unsigned char *date, int *hsecp, BOOL longfmt);
 #ifdef	USE_FIND
-LOCAL	int	getfind		__PR((char *arg, long *valp,
-					int *pac, char *const **pav));
-LOCAL	BOOL	find_stat	__PR((char *rootname,
-					struct iso_directory_record * idr,
-					char *fname,
-					int extent));
+LOCAL	int	getfind(char *arg, long *valp,
+				int *pac, char *const **pav);
+LOCAL	BOOL	find_stat(char *rootname,
+				struct iso_directory_record *idr,
+				char *fname, int extent);
 #endif
 
 
 
 LOCAL int
-isonum_721(p)
-	char	*p;
+isonum_721(char *p)
 {
 	return ((p[0] & 0xff)
 		| ((p[1] & 0xff) << 8));
 }
 
 LOCAL int
-isonum_723(p)
-	char * p;
+isonum_723(char *p)
 {
 #if 0
 	if (p[0] != p[3] || p[1] != p[2]) {
@@ -271,8 +264,7 @@ isonum_723(p)
 }
 
 LOCAL int
-isonum_731(p)
-	char	*p;
+isonum_731(char *p)
 {
 	return ((p[0] & 0xff)
 		| ((p[1] & 0xff) << 8)
@@ -281,8 +273,7 @@ isonum_731(p)
 }
 
 LOCAL int
-isonum_732(p)
-	char	*p;
+isonum_732(char *p)
 {
 	return ((p[3] & 0xff)
 		| ((p[2] & 0xff) << 8)
@@ -291,17 +282,13 @@ isonum_732(p)
 }
 
 LOCAL int
-isonum_733(p)
-	unsigned char	*p;
+isonum_733(unsigned char *p)
 {
 	return (isonum_731((char *)p));
 }
 
 LOCAL void
-printchars(s, n, ucs)
-	char	*s;
-	int	n;
-	BOOL	ucs;
+printchars(char *s, int n, BOOL ucs)
 {
 	int	i;
 	char	*p;
@@ -343,8 +330,7 @@ printchars(s, n, ucs)
  * Print date info from PVD
  */
 LOCAL char *
-sdate(dp)
-	char	*dp;
+sdate(char *dp)
 {
 	static	char	d[30];
 
@@ -365,9 +351,7 @@ sdate(dp)
 }
 
 LOCAL void
-dump_pathtab(block, size)
-	int	block;
-	int	size;
+dump_pathtab(int block, int size)
 {
 	unsigned char	*buf;
 	int		offset;
@@ -469,10 +453,7 @@ dump_pathtab(block, size)
 }
 
 LOCAL int
-parse_rr(pnt, len, cont_flag)
-	unsigned char	*pnt;
-	int		len;
-	int		cont_flag;
+parse_rr(unsigned char *pnt, int len, int cont_flag)
 {
 	int slen;
 	int xlen;
@@ -682,10 +663,7 @@ parse_rr(pnt, len, cont_flag)
 }
 
 LOCAL void
-find_rr(idr, pntp, lenp)
-	struct iso_directory_record *idr;
-	Uchar	**pntp;
-	int	*lenp;
+find_rr(struct iso_directory_record *idr, Uchar **pntp, int *lenp)
 {
 	struct iso_xa_dir_record *xadp;
 	int len;
@@ -716,8 +694,7 @@ find_rr(idr, pntp, lenp)
 }
 
 LOCAL int
-dump_rr(idr)
-	struct iso_directory_record *idr;
+dump_rr(struct iso_directory_record *idr)
 {
 	int len;
 	unsigned char * pnt;
@@ -735,11 +712,8 @@ LOCAL char		*months[12] = {"Jan", "Feb", "Mar", "Apr",
  * or for all files if there was no find rule.
  */
 LOCAL BOOL
-dump_stat(rootname, idr, fname, extent)
-	char	*rootname;
-	struct iso_directory_record *idr;
-	char	*fname;
-	int	extent;
+dump_stat(char *rootname, struct iso_directory_record *idr, char *fname,
+		int extent)
 {
 	int	i;
 	int	off = 0;
@@ -835,10 +809,7 @@ dump_stat(rootname, idr, fname, extent)
 }
 
 LOCAL void
-extract(rootname, idr, fname)
-	char				*rootname;
-	struct iso_directory_record	*idr;
-	char				*fname;
+extract(char *rootname, struct iso_directory_record *idr, char *fname)
 {
 	int		f;
 	struct timespec	times[2];
@@ -983,10 +954,7 @@ setmode:
 }
 
 LOCAL void
-extract_file(f, idr, fname)
-	int				f;
-	struct iso_directory_record	*idr;
-	char				*fname;
+extract_file(int f, struct iso_directory_record *idr, char *fname)
 {
 	int		extent, len, tlen;
 	unsigned char	buff[20480];
@@ -1014,9 +982,7 @@ extract_file(f, idr, fname)
 
 
 LOCAL void
-parse_cl_dir(idr, extent)
-	struct iso_directory_record	*idr;
-	int				extent;
+parse_cl_dir(struct iso_directory_record *idr, int extent)
 {
 	char				cl_name_buf[256*3];
 
@@ -1034,8 +1000,7 @@ parse_cl_dir(idr, extent)
 }
 
 LOCAL BOOL
-parse_de(idr)
-	struct iso_directory_record	*idr;
+parse_de(struct iso_directory_record *idr)
 {
 	unsigned char	uc;
 
@@ -1150,11 +1115,9 @@ parse_de(idr)
 }
 
 LOCAL void
-parse_dir(dp, rootname, extent, len)
-	struct todo	*dp;
-	char	*rootname;
-	int	extent;			/* Directory extent */
-	int	len;			/* Directory size   */
+parse_dir(struct todo *dp, char *rootname,
+		int extent,		/* Directory extent */
+		int len)		/* Directory size   */
 {
 	struct todo 	*td;
 	int		i;
@@ -1348,8 +1311,7 @@ static	int	nlen = 0;
 }
 
 LOCAL void
-usage(excode)
-	int	excode;
+usage(int excode)
 {
 #ifdef	USE_FIND
 	errmsgno(EX_BAD, _("Usage: %s [options] -i filename [-find [[find expr.]]\n"), get_progname());
@@ -1383,9 +1345,7 @@ usage(excode)
 }
 
 EXPORT int
-main(argc, argv)
-	int	argc;
-	char	*argv[];
+main(int argc, char *argv[])
 {
 	int	cac;
 	char	* const *cav;
@@ -1431,7 +1391,7 @@ main(argc, argv)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -1960,9 +1920,7 @@ setcharset:
 }
 
 LOCAL void
-list_vd(vp, ucs)
-	struct iso_primary_descriptor	*vp;
-	BOOL				ucs;
+list_vd(struct iso_primary_descriptor *vp, BOOL ucs)
 {
 	struct iso_directory_record	*idr = (struct iso_directory_record *)
 						vp->root_directory_record;
@@ -2033,7 +1991,7 @@ list_vd(vp, ucs)
 }
 
 LOCAL void
-list_locales()
+list_locales(void)
 {
 	int	n;
 
@@ -2058,9 +2016,7 @@ list_locales()
 #include <schily/intcvt.h>
 
 LOCAL void
-printf_bootinfo(f, bootcat_offset)
-	FILE	*f;
-	int	bootcat_offset;
+printf_bootinfo(FILE *f, int bootcat_offset)
 {
 	int					s = 0;
 	int					i;
@@ -2105,8 +2061,7 @@ printf_bootinfo(f, bootcat_offset)
 }
 
 LOCAL char *
-arch_name(val)
-	int	val;
+arch_name(int val)
 {
 	switch (val) {
 
@@ -2124,8 +2079,7 @@ arch_name(val)
 }
 
 LOCAL char *
-boot_name(val)
-	int	val;
+boot_name(int val)
 {
 	switch (val) {
 
@@ -2139,8 +2093,7 @@ boot_name(val)
 }
 
 LOCAL char *
-bootmedia_name(val)
-	int	val;
+bootmedia_name(int val)
 {
 	switch (val) {
 
@@ -2160,9 +2113,7 @@ bootmedia_name(val)
 }
 
 LOCAL int
-time_cvt(dp, len)
-	unsigned char	*dp;
-	int		len;
+time_cvt(unsigned char *dp, int len)
 {
 	int	ret;
 
@@ -2174,10 +2125,7 @@ time_cvt(dp, len)
 }
 
 LOCAL time_t
-iso9660_time(date, hsecp, longfmt)
-	unsigned char	*date;
-	int		*hsecp;
-	BOOL		longfmt;
+iso9660_time(unsigned char *date, int *hsecp, BOOL longfmt)
 {
 	time_t	t;
 	int	y;
@@ -2229,11 +2177,9 @@ iso9660_time(date, hsecp, longfmt)
 #ifdef	USE_FIND
 /* ARGSUSED */
 LOCAL int
-getfind(arg, valp, pac, pav)
-	char	*arg;
-	long	*valp;	/* Not used until we introduce a ptr to opt struct */
-	int	*pac;
-	char	*const	**pav;
+getfind(char *arg,
+		long *valp,	/* Not used until we introduce a ptr to opt struct */
+		int *pac, char *const **pav)
 {
 	do_find = TRUE;
 	find_ac = *pac;
@@ -2246,11 +2192,8 @@ getfind(arg, valp, pac, pav)
  * Called from dump_stat()
  */
 LOCAL BOOL
-find_stat(rootname, idr, fname, extent)
-	char	*rootname;
-	struct iso_directory_record *idr;
-	char	*fname;
-	int	extent;
+find_stat(char *rootname, struct iso_directory_record *idr, char *fname,
+		int extent)
 {
 	BOOL	ret;
 	int	rlen;

@@ -88,84 +88,84 @@ LOCAL	BOOL	atnl = TRUE;
 	char	*hfs_error = __("no error");
 #endif
 
-LOCAL	int	xawrite		__PR((void *buffer, int size, int count,
-					FILE *file, int submode, BOOL islast));
-EXPORT	void	xfwrite		__PR((void *buffer, int size, int count,
-					FILE *file, int submode, BOOL islast));
-LOCAL 	int	assign_directory_addresses __PR((struct directory *node));
+LOCAL	int	xawrite(void *buffer, int size, int count,
+					FILE *file, int submode, BOOL islast);
+EXPORT	void	xfwrite(void *buffer, int size, int count,
+					FILE *file, int submode, BOOL islast);
+LOCAL	int	assign_directory_addresses(struct directory *node);
 #if defined(APPLE_HYB) || defined(USE_LARGEFILES)
-LOCAL 	void	write_one_file	__PR((char *filename, off_t size,
+LOCAL	void	write_one_file(char *filename, off_t size,
 					FILE *outfile, off_t off,
-					int isrfile, unsigned rba));
+					int isrfile, unsigned rba);
 #else
-LOCAL 	void	write_one_file	__PR((char *filename, off_t size,
-					FILE *outfile));
+LOCAL	void	write_one_file(char *filename, off_t size,
+					FILE *outfile);
 #endif
 #ifdef UDF
-LOCAL	void	write_udf_symlink	__PR((char *filename, off_t size,
-					FILE *outfile));
+LOCAL	void	write_udf_symlink(char *filename, off_t size,
+					FILE *outfile);
 #endif
-LOCAL 	void	write_files	__PR((FILE *outfile));
+LOCAL	void	write_files(FILE *outfile);
 #if 0
-LOCAL 	void	dump_filelist	__PR((void));
+LOCAL	void	dump_filelist(void);
 #endif
-LOCAL 	int	compare_dirs	__PR((const void *rr, const void *ll));
-EXPORT	int	sort_directory	__PR((struct directory_entry **sort_dir,
-						int rr));
-LOCAL 	int	root_gen	__PR((void));
-LOCAL 	BOOL	assign_file_addresses __PR((struct directory *dpnt, BOOL isnest));
-LOCAL 	void	free_one_directory  __PR((struct directory *dpnt));
-LOCAL 	void	free_directories __PR((struct directory *dpnt));
-EXPORT	void	generate_one_directory __PR((struct directory *dpnt,
-						FILE *outfile));
-LOCAL 	void	build_pathlist	__PR((struct directory *node));
-LOCAL 	int	compare_paths	__PR((void const *r, void const *l));
-LOCAL 	int	generate_path_tables __PR((void));
-EXPORT	void	memcpy_max	__PR((char *to, char *from, int max));
-EXPORT	void	outputlist_insert __PR((struct output_fragment *frag));
-LOCAL 	int	file_write	__PR((FILE *outfile));
-LOCAL 	int	pvd_write	__PR((FILE *outfile));
-LOCAL 	int	xpvd_write	__PR((FILE *outfile));
-LOCAL 	int	evd_write	__PR((FILE *outfile));
-LOCAL 	int	vers_write	__PR((FILE *outfile));
-LOCAL 	int	graftcp		__PR((char *to, char *from, char *ep));
-LOCAL 	int	pathcp		__PR((char *to, char *from, char *ep));
-LOCAL 	int	pathtab_write	__PR((FILE *outfile));
-LOCAL 	int	exten_write	__PR((FILE *outfile));
-EXPORT	int	oneblock_size	__PR((UInt32_t starting_extent));
-LOCAL 	int	pathtab_size	__PR((UInt32_t starting_extent));
-LOCAL 	int	startpad_size	__PR((UInt32_t starting_extent));
-LOCAL 	int	interpad_size	__PR((UInt32_t starting_extent));
-LOCAL 	int	endpad_size	__PR((UInt32_t starting_extent));
-LOCAL 	int	file_gen	__PR((void));
-LOCAL 	int	dirtree_dump	__PR((void));
-LOCAL 	int	dirtree_fixup	__PR((UInt32_t starting_extent));
-LOCAL 	int	dirtree_size	__PR((UInt32_t starting_extent));
-LOCAL 	int	ext_size	__PR((UInt32_t starting_extent));
-LOCAL 	int	dirtree_write	__PR((FILE *outfile));
-LOCAL 	int	dirtree_cleanup	__PR((FILE *outfile));
-LOCAL 	int	startpad_write	__PR((FILE *outfile));
-LOCAL 	int	interpad_write	__PR((FILE *outfile));
-LOCAL 	int	endpad_write	__PR((FILE *outfile));
+LOCAL	int	compare_dirs(const void *rr, const void *ll);
+EXPORT	int	sort_directory(struct directory_entry **sort_dir,
+						int rr);
+LOCAL	int	root_gen(void);
+LOCAL	BOOL	assign_file_addresses(struct directory *dpnt, BOOL isnest);
+LOCAL	void	free_one_directory(struct directory *dpnt);
+LOCAL	void	free_directories(struct directory *dpnt);
+EXPORT	void	generate_one_directory(struct directory *dpnt,
+						FILE *outfile);
+LOCAL	void	build_pathlist(struct directory *node);
+LOCAL	int	compare_paths(void const *r, void const *l);
+LOCAL	int	generate_path_tables(void);
+EXPORT	void	memcpy_max(char *to, char *from, int max);
+EXPORT	void	outputlist_insert(struct output_fragment *frag);
+LOCAL	int	file_write(FILE *outfile);
+LOCAL	int	pvd_write(FILE *outfile);
+LOCAL	int	xpvd_write(FILE *outfile);
+LOCAL	int	evd_write(FILE *outfile);
+LOCAL	int	vers_write(FILE *outfile);
+LOCAL	int	graftcp(char *to, char *from, char *ep);
+LOCAL	int	pathcp(char *to, char *from, char *ep);
+LOCAL	int	pathtab_write(FILE *outfile);
+LOCAL	int	exten_write(FILE *outfile);
+EXPORT	int	oneblock_size(UInt32_t starting_extent);
+LOCAL	int	pathtab_size(UInt32_t starting_extent);
+LOCAL	int	startpad_size(UInt32_t starting_extent);
+LOCAL	int	interpad_size(UInt32_t starting_extent);
+LOCAL	int	endpad_size(UInt32_t starting_extent);
+LOCAL	int	file_gen(void);
+LOCAL	int	dirtree_dump(void);
+LOCAL	int	dirtree_fixup(UInt32_t starting_extent);
+LOCAL	int	dirtree_size(UInt32_t starting_extent);
+LOCAL	int	ext_size(UInt32_t starting_extent);
+LOCAL	int	dirtree_write(FILE *outfile);
+LOCAL	int	dirtree_cleanup(FILE *outfile);
+LOCAL	int	startpad_write(FILE *outfile);
+LOCAL	int	interpad_write(FILE *outfile);
+LOCAL	int	endpad_write(FILE *outfile);
 #ifdef APPLE_HYB
-LOCAL 	int	hfs_pad;
-LOCAL 	int	hfs_get_parms	__PR((char *key));
-LOCAL 	void	hfs_file_gen	__PR((UInt32_t start_extent));
-LOCAL 	void	gen_prepboot	__PR((void));
-EXPORT	Ulong	get_adj_size	__PR((int Csize));
-EXPORT	int	adj_size	__PR((int Csize, UInt32_t start_extent, int extra));
-EXPORT	void	adj_size_other	__PR((struct directory *dpnt));
-LOCAL 	int	hfs_hce_write	__PR((FILE *outfile));
-EXPORT	int	insert_padding_file __PR((int size));
+LOCAL	int	hfs_pad;
+LOCAL	int	hfs_get_parms(char *key);
+LOCAL	void	hfs_file_gen(UInt32_t start_extent);
+LOCAL	void	gen_prepboot(void);
+EXPORT	Ulong	get_adj_size(int Csize);
+EXPORT	int	adj_size(int Csize, UInt32_t start_extent, int extra);
+EXPORT	void	adj_size_other(struct directory *dpnt);
+LOCAL	int	hfs_hce_write(FILE *outfile);
+EXPORT	int	insert_padding_file(int size);
 #endif	/* APPLE_HYB */
 
 #ifdef SORTING
-LOCAL 	int	compare_sort	__PR((const void *rr, const void *ll));
-LOCAL 	void	reassign_link_addresses	__PR((struct directory *dpnt));
-LOCAL 	int	sort_file_addresses __PR((void));
+LOCAL	int	compare_sort(const void *rr, const void *ll);
+LOCAL	void	reassign_link_addresses(struct directory *dpnt);
+LOCAL	int	sort_file_addresses(void);
 #endif /* SORTING */
 
-LOCAL	void	goto_nl		__PR((void));
+LOCAL	void	goto_nl(void);
 
 /*
  * Routines to actually write the disc.  We write sequentially so that
@@ -174,13 +174,7 @@ LOCAL	void	goto_nl		__PR((void));
 #define	FILL_SPACE(X)	memset(vol_desc.X, ' ', sizeof (vol_desc.X))
 
 EXPORT void
-xfwrite(buffer, size, count, file, submode, islast)
-	void	*buffer;
-	int	size;
-	int	count;
-	FILE	*file;
-	int	submode;
-	BOOL	islast;
+xfwrite(void *buffer, int size, int count, FILE *file, int submode, BOOL islast)
 {
 	/*
 	 * This is a hack that could be made better.
@@ -251,13 +245,7 @@ xfwrite(buffer, size, count, file, submode, islast)
 }
 
 LOCAL int
-xawrite(buffer, size, count, file, submode, islast)
-	void	*buffer;
-	int	size;
-	int	count;
-	FILE	*file;
-	int	submode;
-	BOOL	islast;
+xawrite(void *buffer, int size, int count, FILE *file, int submode, BOOL islast)
 {
 	register char	*p = buffer;
 	register int	amt = size * count;
@@ -325,8 +313,7 @@ EXPORT	struct timeval tv_begun;
  * goes in front of them
  */
 LOCAL int
-assign_directory_addresses(node)
-	struct directory	*node;
+assign_directory_addresses(struct directory *node)
 {
 	int		dir_size;
 	struct directory *dpnt;
@@ -369,19 +356,11 @@ assign_directory_addresses(node)
 
 #if defined(APPLE_HYB) || defined(USE_LARGEFILES)
 LOCAL void
-write_one_file(filename, size, outfile, off, isrfile, rba)
-	char		*filename;
-	off_t		size;
-	FILE		*outfile;
-	off_t		off;
-	int		isrfile;
-	unsigned	rba;
+write_one_file(char *filename, off_t size, FILE *outfile, off_t off,
+		int isrfile, unsigned rba)
 #else
 LOCAL void
-write_one_file(filename, size, outfile)
-	char		*filename;
-	off_t		size;
-	FILE		*outfile;
+write_one_file(char *filename, off_t size, FILE *outfile)
 #endif	/* APPLE_HYB || USE_LARGEFILES */
 {
 	/*
@@ -560,10 +539,7 @@ static	char		buffer[SECTOR_SIZE * NSECT];
 
 #ifdef UDF
 LOCAL void
-write_udf_symlink(filename, size, outfile)
-	char		*filename;
-	off_t		size;
-	FILE		*outfile;
+write_udf_symlink(char *filename, off_t size, FILE *outfile)
 {
 	static	char	buffer[SECTOR_SIZE * NSECT];
 	off_t		remain = sizeof (buffer);
@@ -591,8 +567,7 @@ write_udf_symlink(filename, size, outfile)
 #endif
 
 LOCAL void
-write_files(outfile)
-	FILE	*outfile;
+write_files(FILE *outfile)
 {
 	struct deferred_write	*dwpnt,
 				*dwnext;
@@ -688,7 +663,7 @@ write_files(outfile)
 
 #if 0
 LOCAL void
-dump_filelist()
+dump_filelist(void)
 {
 	struct deferred_write *dwpnt;
 
@@ -703,9 +678,7 @@ dump_filelist()
 #endif
 
 LOCAL int
-compare_dirs(rr, ll)
-	const void	*rr;
-	const void	*ll;
+compare_dirs(const void *rr, const void *ll)
 {
 	char		*rpnt,
 			*lpnt;
@@ -834,9 +807,7 @@ compare_dirs(rr, ll)
  * Notes:		Returns 0 if OK, returns > 0 if an error occurred.
  */
 EXPORT int
-sort_directory(sort_dir, rr)
-	struct directory_entry **sort_dir;
-	int		rr;
+sort_directory(struct directory_entry **sort_dir, int rr)
 {
 	int		dcount = 0;
 	int		xcount = 0;
@@ -888,13 +859,8 @@ sort_directory(sort_dir, rr)
 		/* only sort the non-hidden entries */
 		sort_goof = 0;
 		is_rr_dir = rr;
-#ifdef PROTOTYPES
 		qsort(sortlist, dcount, sizeof (struct directory_entry *),
-			(int (*) (const void *, const void *)) compare_dirs);
-#else
-		qsort(sortlist, dcount, sizeof (struct directory_entry *),
-			compare_dirs);
-#endif
+			(int (*)(const void *, const void *))compare_dirs);
 
 		/*
 		 * Now reassemble the linked list in the proper sorted order
@@ -915,7 +881,7 @@ sort_directory(sort_dir, rr)
 }
 
 LOCAL int
-root_gen()
+root_gen(void)
 {
 	init_fstatbuf();
 
@@ -938,9 +904,7 @@ root_gen()
  *	sorts deferred_write entries based on the sort weight
  */
 LOCAL int
-compare_sort(rr, ll)
-	const void	*rr;
-	const void	*ll;
+compare_sort(const void *rr, const void *ll)
 {
 	struct deferred_write	**r;
 	struct deferred_write	**l;
@@ -963,8 +927,7 @@ compare_sort(rr, ll)
  *	files that may have been sorted
  */
 LOCAL void
-reassign_link_addresses(dpnt)
-	struct directory	*dpnt;
+reassign_link_addresses(struct directory *dpnt)
 {
 	struct directory_entry	*s_entry;
 	struct file_hash	*s_hash;
@@ -995,7 +958,7 @@ reassign_link_addresses(dpnt)
  *	sort files in order of the given sort weight
  */
 LOCAL int
-sort_file_addresses()
+sort_file_addresses(void)
 {
 	struct deferred_write	*dwpnt;
 	struct deferred_write	**sortlist;
@@ -1030,12 +993,8 @@ sort_file_addresses()
 		sortlist[i] = dwpnt;
 
 	/* sort the list */
-#ifdef PROTOTYPES
 	qsort(sortlist, num, sizeof (struct deferred_write *),
 		(int (*)(const void *, const void *))compare_sort);
-#else
-	qsort(sortlist, num, sizeof (struct deferred_write *), compare_sort);
-#endif
 
 	/* reconstruct the linked list */
 	for (i = 0; i < num-1; i++) {
@@ -1102,9 +1061,7 @@ sort_file_addresses()
 
 
 LOCAL BOOL
-assign_file_addresses(dpnt, isnest)
-	struct directory	*dpnt;
-	BOOL			isnest;
+assign_file_addresses(struct directory *dpnt, BOOL isnest)
 {
 	struct directory *finddir;
 	struct directory_entry *s_entry;
@@ -1497,8 +1454,7 @@ assign_file_addresses(dpnt, isnest)
 } /* assign_file_addresses(... */
 
 LOCAL void
-free_one_directory(dpnt)
-	struct directory	*dpnt;
+free_one_directory(struct directory *dpnt)
 {
 	struct directory_entry *s_entry;
 	struct directory_entry *s_entry_d;
@@ -1547,8 +1503,7 @@ free_one_directory(dpnt)
 } /* free_one_directory(... */
 
 LOCAL void
-free_directories(dpnt)
-	struct directory	*dpnt;
+free_directories(struct directory *dpnt)
 {
 	while (dpnt) {
 		free_one_directory(dpnt);
@@ -1559,9 +1514,7 @@ free_directories(dpnt)
 }
 
 EXPORT void
-generate_one_directory(dpnt, outfile)
-	struct directory	*dpnt;
-	FILE			*outfile;
+generate_one_directory(struct directory *dpnt, FILE *outfile)
 {
 	unsigned int	ce_address = 0;
 	char		*ce_buffer;
@@ -1734,8 +1687,7 @@ generate_one_directory(dpnt, outfile)
 } /* generate_one_directory(... */
 
 LOCAL void
-build_pathlist(node)
-	struct directory	*node;
+build_pathlist(struct directory *node)
 {
 	struct directory *dpnt;
 
@@ -1753,9 +1705,7 @@ build_pathlist(node)
 } /* build_pathlist(... */
 
 LOCAL int
-compare_paths(r, l)
-	void const	*r;
-	void const	*l;
+compare_paths(void const *r, void const *l)
 {
 	struct directory const *ll = *(struct directory * const *) l;
 	struct directory const *rr = *(struct directory * const *) r;
@@ -1771,7 +1721,7 @@ compare_paths(r, l)
 } /* compare_paths(... */
 
 LOCAL int
-generate_path_tables()
+generate_path_tables(void)
 {
 	struct directory_entry *de = NULL;
 	struct directory *dpnt;
@@ -1802,15 +1752,9 @@ generate_path_tables()
 
 	do {
 		fix = 0;
-#ifdef PROTOTYPES
 		qsort(&pathlist[1], next_path_index - 1,
 			sizeof (struct directory *),
-			(int (*) (const void *, const void *)) compare_paths);
-#else
-		qsort(&pathlist[1], next_path_index - 1,
-			sizeof (struct directory *),
-			compare_paths);
-#endif
+			(int (*)(const void *, const void *))compare_paths);
 
 		for (j = 1; j < next_path_index; j++) {
 			if (pathlist[j]->path_index != j) {
@@ -1900,10 +1844,7 @@ generate_path_tables()
 } /* generate_path_tables(... */
 
 EXPORT void
-memcpy_max(to, from, max)
-	char	*to;
-	char	*from;
-	int	max;
+memcpy_max(char *to, char *from, int max)
 {
 	int	n = strlen(from);
 
@@ -1915,8 +1856,7 @@ memcpy_max(to, from, max)
 } /* memcpy_max(... */
 
 EXPORT void
-outputlist_insert(frag)
-	struct output_fragment *frag;
+outputlist_insert(struct output_fragment *frag)
 {
 	struct output_fragment *nfrag;
 
@@ -1933,8 +1873,7 @@ outputlist_insert(frag)
 }
 
 LOCAL int
-file_write(outfile)
-	FILE	*outfile;
+file_write(FILE *outfile)
 {
 	Uint	should_write;
 
@@ -2058,8 +1997,7 @@ file_write(outfile)
  * Function to write the PVD for the disc.
  */
 LOCAL int
-pvd_write(outfile)
-	FILE	*outfile;
+pvd_write(FILE *outfile)
 {
 	char		iso_time[17];
 	int		should_write;
@@ -2203,8 +2141,7 @@ extern	ldate		effective_date;
  * Function to write the Extended PVD for the disc.
  */
 LOCAL int
-xpvd_write(outfile)
-	FILE	*outfile;
+xpvd_write(FILE *outfile)
 {
 	vol_desc.type[0] = ISO_VD_SUPPLEMENTARY;
 	vol_desc.version[0] = 2;
@@ -2220,8 +2157,7 @@ xpvd_write(outfile)
  * Function to write the EVD for the disc.
  */
 LOCAL int
-evd_write(outfile)
-	FILE	*outfile;
+evd_write(FILE *outfile)
 {
 	struct iso_primary_descriptor evol_desc;
 
@@ -2245,8 +2181,7 @@ evd_write(outfile)
  * mkisofs version includes correct inode information.
  */
 LOCAL int
-vers_write(outfile)
-	FILE	*outfile;
+vers_write(FILE *outfile)
 {
 	char		vers[SECTOR_SIZE+1];
 	int		X_ac;
@@ -2317,10 +2252,7 @@ vers_write(outfile)
  * Avoid to write unwanted information into the version info string.
  */
 LOCAL int
-graftcp(to, from, ep)
-	char	*to;
-	char	*from;
-	char	*ep;
+graftcp(char *to, char *from, char *ep)
 {
 	int	len = strlen(from);
 	char	*node = NULL;
@@ -2343,10 +2275,7 @@ graftcp(to, from, ep)
 }
 
 LOCAL int
-pathcp(to, from, ep)
-	char	*to;
-	char	*from;
-	char	*ep;
+pathcp(char *to, char *from, char *ep)
 {
 	int	len = strlen(from);
 	char	*p;
@@ -2379,8 +2308,7 @@ pathcp(to, from, ep)
  * Function to write the path table for the disc.
  */
 LOCAL int
-pathtab_write(outfile)
-	FILE	*outfile;
+pathtab_write(FILE *outfile)
 {
 	/* Next we write the path tables */
 	xfwrite(path_table_l, path_blocks << 11, 1, outfile, 0, FALSE);
@@ -2394,8 +2322,7 @@ pathtab_write(outfile)
 }
 
 LOCAL int
-exten_write(outfile)
-	FILE	*outfile;
+exten_write(FILE *outfile)
 {
 	xfwrite(extension_record, SECTOR_SIZE, 1, outfile, 0, FALSE);
 	last_extent_written++;
@@ -2406,8 +2333,7 @@ exten_write(outfile)
  * Functions to describe padding block at the start of the disc.
  */
 EXPORT int
-oneblock_size(starting_extent)
-	UInt32_t	starting_extent;
+oneblock_size(UInt32_t starting_extent)
 {
 	last_extent++;
 	return (0);
@@ -2417,8 +2343,7 @@ oneblock_size(starting_extent)
  * Functions to describe path table size.
  */
 LOCAL int
-pathtab_size(starting_extent)
-	UInt32_t	starting_extent;
+pathtab_size(UInt32_t starting_extent)
 {
 	path_table[0] = starting_extent;
 
@@ -2433,8 +2358,7 @@ pathtab_size(starting_extent)
  * Functions to describe padding blocks before PVD.
  */
 LOCAL int
-startpad_size(starting_extent)
-	UInt32_t	starting_extent;
+startpad_size(UInt32_t starting_extent)
 {
 	last_extent = session_start + 16;
 	return (0);
@@ -2444,8 +2368,7 @@ startpad_size(starting_extent)
  * Functions to describe padding blocks between sections.
  */
 LOCAL int
-interpad_size(starting_extent)
-	UInt32_t	starting_extent;
+interpad_size(UInt32_t starting_extent)
 {
 	int	emod = 0;
 
@@ -2463,8 +2386,7 @@ interpad_size(starting_extent)
  * Functions to describe padding blocks at end of disk.
  */
 LOCAL int
-endpad_size(starting_extent)
-	UInt32_t	starting_extent;
+endpad_size(UInt32_t starting_extent)
 {
 	starting_extent += 150;			/* 150 pad blocks (post gap) */
 	last_extent = starting_extent;
@@ -2472,7 +2394,7 @@ endpad_size(starting_extent)
 }
 
 LOCAL int
-file_gen()
+file_gen(void)
 {
 #ifdef APPLE_HYB
 	UInt32_t	start_extent = last_extent;	/* orig ISO files start */
@@ -2520,7 +2442,7 @@ file_gen()
 }
 
 LOCAL int
-dirtree_dump()
+dirtree_dump(void)
 {
 	if (verbose > 2) {
 		dump_tree(root);
@@ -2529,8 +2451,7 @@ dirtree_dump()
 }
 
 LOCAL int
-dirtree_fixup(starting_extent)
-	UInt32_t	starting_extent;
+dirtree_fixup(UInt32_t starting_extent)
 {
 	if (use_RockRidge && reloc_dir)
 		finish_cl_pl_entries();
@@ -2544,16 +2465,14 @@ dirtree_fixup(starting_extent)
 }
 
 LOCAL int
-dirtree_size(starting_extent)
-	UInt32_t	starting_extent;
+dirtree_size(UInt32_t starting_extent)
 {
 	assign_directory_addresses(root);
 	return (0);
 }
 
 LOCAL int
-ext_size(starting_extent)
-	UInt32_t	starting_extent;
+ext_size(UInt32_t starting_extent)
 {
 	extern int		extension_record_size;
 	struct directory_entry *s_entry;
@@ -2569,24 +2488,21 @@ ext_size(starting_extent)
 }
 
 LOCAL int
-dirtree_write(outfile)
-	FILE	*outfile;
+dirtree_write(FILE *outfile)
 {
 	generate_iso9660_directories(root, outfile);
 	return (0);
 }
 
 LOCAL int
-dirtree_cleanup(outfile)
-	FILE	*outfile;
+dirtree_cleanup(FILE *outfile)
 {
 	free_directories(root);
 	return (0);
 }
 
 LOCAL int
-startpad_write(outfile)
-	FILE	*outfile;
+startpad_write(FILE *outfile)
 {
 	char	buffer[SECTOR_SIZE];
 	int	i;
@@ -2605,8 +2521,7 @@ startpad_write(outfile)
 }
 
 LOCAL int
-interpad_write(outfile)
-	FILE	*outfile;
+interpad_write(FILE *outfile)
 {
 	char	buffer[SECTOR_SIZE];
 	int	i;
@@ -2629,8 +2544,7 @@ interpad_write(outfile)
 }
 
 LOCAL int
-endpad_write(outfile)
-	FILE	*outfile;
+endpad_write(FILE *outfile)
 {
 	char	buffer[SECTOR_SIZE];
 	int	i;
@@ -2652,8 +2566,7 @@ endpad_write(outfile)
  */
 
 LOCAL int
-hfs_get_parms(key)
-	char	*key;
+hfs_get_parms(char *key)
 {
 	int	ret = 0;
 	char	*p;
@@ -2673,8 +2586,7 @@ hfs_get_parms(key)
  *	hfs_file_gen:	set up "fake" HFS volume using the ISO9660 tree
  */
 LOCAL void
-hfs_file_gen(start_extent)
-	UInt32_t	start_extent;
+hfs_file_gen(UInt32_t start_extent)
 {
 	int	Csize;	/* clump size for HFS vol */
 	int	loop;
@@ -2822,7 +2734,7 @@ hfs_file_gen(start_extent)
 
 #ifdef PREP_BOOT
 LOCAL void
-gen_prepboot()
+gen_prepboot(void)
 {
 	/*
 	 * we need to allocate the hce struct since hce->hfs_map is used to
@@ -2847,8 +2759,7 @@ gen_prepboot()
  *			allocation block size for each file
  */
 EXPORT Ulong
-get_adj_size(Csize)
-	int	Csize;
+get_adj_size(int Csize)
 {
 	struct deferred_write *dw;
 	Ulong		size = 0;
@@ -2877,10 +2788,7 @@ get_adj_size(Csize)
  *			based on the HFS allocation block size
  */
 EXPORT int
-adj_size(Csize, start_extent, extra)
-	int	Csize;
-	UInt32_t	start_extent;
-	int	extra;
+adj_size(int Csize, UInt32_t start_extent, int extra)
 {
 	struct deferred_write *dw;
 	struct directory_entry *s_entry;
@@ -2932,8 +2840,7 @@ adj_size(Csize, start_extent, extra)
  *			entry of it's own
  */
 EXPORT void
-adj_size_other(dpnt)
-	struct directory	*dpnt;
+adj_size_other(struct directory *dpnt)
 {
 	struct directory_entry *s_entry;
 	struct file_hash *s_hash;
@@ -2977,8 +2884,7 @@ adj_size_other(dpnt)
  *	hfs_hce_write:	write out the HFS header stuff
  */
 LOCAL int
-hfs_hce_write(outfile)
-	FILE	*outfile;
+hfs_hce_write(FILE *outfile)
 {
 	char	buffer[SECTOR_SIZE];
 	int	n = 0;
@@ -3019,8 +2925,7 @@ hfs_hce_write(outfile)
  *	XXX If we ever need to write more then 2 GB, make size off_t
  */
 EXPORT int
-insert_padding_file(size)
-	int	size;
+insert_padding_file(int size)
 {
 	struct deferred_write *dwpnt;
 
@@ -3067,7 +2972,7 @@ insert_padding_file(size)
 }
 
 LOCAL void
-goto_nl()
+goto_nl(void)
 {
 	if (!atnl)
 		fputc('\n', stderr);

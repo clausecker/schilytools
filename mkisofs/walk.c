@@ -36,11 +36,7 @@ static	UConst char sccsid[] =
  * The callback function for treewalk()
  */
 EXPORT int
-walkfunc(nm, fs, type, state)
-	char		*nm;
-	struct stat	*fs;
-	int		type;
-	struct WALK	*state;
+walkfunc(char *nm, struct stat *fs, int type, struct WALK *state)
 {
 	if (type == WALK_NS) {
 		errmsg(_("Cannot stat '%s'.\n"), nm);

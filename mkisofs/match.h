@@ -32,31 +32,31 @@
 #define	MAX_MAT		5
 #endif /* APPLE_HYB */
 
-extern int	gen_add_match	__PR((char *fn, int n));
-extern int	add_match	__PR((char *fn));
-extern int	i_add_match	__PR((char *fn));
-extern int	h_add_match	__PR((char *fn));
-extern int	j_add_match	__PR((char *fn));
-extern int	u_add_match	__PR((char *fn));
-extern int	hfs_add_match	__PR((char *fn));
-extern int	gen_matches	__PR((char *fn, int n));
-extern void	gen_add_list	__PR((char *fn, int n));
-extern int	add_list	__PR((char *fn));
-extern int	i_add_list	__PR((char *fn));
-extern int	h_add_list	__PR((char *fn));
-extern int	j_add_list	__PR((char *fn));
-extern int	u_add_list	__PR((char *fn));
-extern int	hfs_add_list	__PR((char *fn));
-extern int	gen_ishidden	__PR((int n));
-extern void	gen_del_match	__PR((int n));
+extern int	gen_add_match(char *fn, int n);
+extern int	add_match(char *fn);
+extern int	i_add_match(char *fn);
+extern int	h_add_match(char *fn);
+extern int	j_add_match(char *fn);
+extern int	u_add_match(char *fn);
+extern int	hfs_add_match(char *fn);
+extern int	gen_matches(char *fn, int n);
+extern void	gen_add_list(char *fn, int n);
+extern int	add_list(char *fn);
+extern int	i_add_list(char *fn);
+extern int	h_add_list(char *fn);
+extern int	j_add_list(char *fn);
+extern int	u_add_list(char *fn);
+extern int	hfs_add_list(char *fn);
+extern int	gen_ishidden(int n);
+extern void	gen_del_match(int n);
 
 #ifdef SORTING
-extern int	add_sort_match	__PR((char *fn, int val));
-extern int	add_sort_list	__PR((const char *fn, void *valp,
+extern int	add_sort_match(char *fn, int val);
+extern int	add_sort_list(const char *fn, void *valp,
 					int *pac, char *const **pav,
-					const char *opt));
-extern int	sort_matches	__PR((char *fn, int val));
-extern void	del_sort	__PR((void));
+					const char *opt);
+extern int	sort_matches(char *fn, int val);
+extern void	del_sort(void);
 #endif /* SORTING */
 
 extern int	match_igncase;

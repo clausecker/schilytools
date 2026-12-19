@@ -46,20 +46,19 @@ static	UConst char sccsid[] =
 
 LOCAL hfsvol  *vol_save = 0;	/* used to "destroy" an HFS volume */
 
-LOCAL	int	AlcSiz		__PR((Ulong));
-LOCAL	int	XClpSiz		__PR((Ulong));
-LOCAL	int	get_vol_size	__PR((int));
-EXPORT	int	write_fork	__PR((hfsfile * hfp, long tot));
-EXPORT	int	make_mac_volume	__PR((struct directory *, UInt32_t));
-LOCAL	int	copy_to_mac_vol	__PR((hfsvol *, struct directory *));
-LOCAL void	set_dir_info	__PR((hfsvol *, struct directory *));
+LOCAL	int	AlcSiz(Ulong);
+LOCAL	int	XClpSiz(Ulong);
+LOCAL	int	get_vol_size(int);
+EXPORT	int	write_fork(hfsfile *hfp, long tot);
+EXPORT	int	make_mac_volume(struct directory *, UInt32_t);
+LOCAL	int	copy_to_mac_vol(hfsvol *, struct directory *);
+LOCAL	void	set_dir_info(hfsvol *, struct directory *);
 
 /*
  *	AlcSiz: find allocation size for given volume size
  */
 LOCAL int
-AlcSiz(vlen)
-	Ulong	vlen;
+AlcSiz(Ulong vlen)
 {
 	int	lpa,
 		drAlBlkSiz;
@@ -81,8 +80,7 @@ AlcSiz(vlen)
  *	XClpSiz: find the default size of the catalog/extent file
  */
 LOCAL int
-XClpSiz(vlen)
-	Ulong	vlen;
+XClpSiz(Ulong vlen)
 {
 	int	olpa,
 		lpa,
@@ -125,8 +123,7 @@ XClpSiz(vlen)
  *	get_vol_size: get the size of the volume including the extent/catalog
  */
 LOCAL int
-get_vol_size(vblen)
-	int	vblen;
+get_vol_size(int vblen)
 {
 	int	drXTClpSiz;
 	int	drAlBlkSiz;
@@ -160,9 +157,7 @@ get_vol_size(vblen)
  *	libhfs).
  */
 EXPORT int
-write_fork(hfp, tot)
-	hfsfile	*hfp;
-	long	tot;
+write_fork(hfsfile *hfp, long tot)
 {
 	char		blk[HFS_BLOCKSZ];
 	unsigned short	start;
@@ -203,9 +198,7 @@ write_fork(hfp, tot)
  *	padding.
  */
 EXPORT int
-make_mac_volume(dpnt, start_extent)
-	struct directory	*dpnt;
-	UInt32_t		start_extent;
+make_mac_volume(struct directory *dpnt, UInt32_t start_extent)
 {
 	char	vol_name[HFS_MAX_VLEN + 1];	/* Mac volume name */
 	hfsvol	*vol;			/* Mac volume */
@@ -340,9 +333,7 @@ make_mac_volume(dpnt, start_extent)
  *	routine.
  */
 LOCAL int
-copy_to_mac_vol(vol, node)
-	hfsvol		*vol;
-	struct directory *node;
+copy_to_mac_vol(hfsvol *vol, struct directory *node)
 {
 	struct directory_entry	*s_entry;	/* ISO directory entry */
 	struct directory_entry	*s_entry1;	/* tmp ISO directory entry */
@@ -677,9 +668,7 @@ copy_to_mac_vol(vol, node)
 #define	ICON	"Icon"
 
 LOCAL void
-set_dir_info(vol, de)
-	hfsvol			*vol;
-	struct directory	*de;
+set_dir_info(hfsvol *vol, struct directory *de)
 {
 	hfsdirent	*ent = de->hfs_ent;
 	hfsdirent	ent1;

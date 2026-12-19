@@ -43,17 +43,15 @@ static	UConst char sccsid[] =
 #include "ifo_read.h"
 #include "bswap.h"
 
-LOCAL	ifo_handle_t	*ifoReadVTSI	__PR((int file, ifo_handle_t *ifofile));
-LOCAL	ifo_handle_t	*ifoReadVGMI	__PR((int file, ifo_handle_t *ifofile));
-EXPORT	ifo_handle_t	*ifoOpen		__PR((dvd_reader_t *dvd, int title));
-LOCAL	void		ifoFree_TT_SRPT	__PR((ifo_handle_t *ifofile));
-EXPORT	void		ifoClose	__PR((ifo_handle_t *ifofile));
+LOCAL	ifo_handle_t	*ifoReadVTSI(int file, ifo_handle_t *ifofile);
+LOCAL	ifo_handle_t	*ifoReadVGMI(int file, ifo_handle_t *ifofile);
+EXPORT	ifo_handle_t	*ifoOpen(dvd_reader_t *dvd, int title);
+LOCAL	void		ifoFree_TT_SRPT(ifo_handle_t *ifofile);
+EXPORT	void		ifoClose(ifo_handle_t *ifofile);
 
 
 LOCAL ifo_handle_t *
-ifoReadVTSI(file, ifofile)
-	int file;
-	ifo_handle_t	*ifofile;
+ifoReadVTSI(int file, ifo_handle_t *ifofile)
 {
 	off_t offset;
 	UInt32_t sector;
@@ -162,9 +160,7 @@ ifoReadVTSI(file, ifofile)
 
 
 LOCAL ifo_handle_t *
-ifoReadVGMI(file, ifofile)
-	int file;
-	ifo_handle_t	*ifofile;
+ifoReadVGMI(int file, ifo_handle_t *ifofile)
 {
 	off_t	offset;
 	Uint	counter;
@@ -353,9 +349,7 @@ ifoReadVGMI(file, ifofile)
 }
 
 EXPORT ifo_handle_t *
-ifoOpen(dvd, title)
-	dvd_reader_t *dvd;
-	int title;
+ifoOpen(dvd_reader_t *dvd, int title)
 {
 	/* The main ifofile structure */
 	ifo_handle_t *ifofile;
@@ -413,8 +407,7 @@ ifoOpen(dvd, title)
 }
 
 LOCAL void
-ifoFree_TT_SRPT(ifofile)
-	ifo_handle_t *ifofile;
+ifoFree_TT_SRPT(ifo_handle_t *ifofile)
 {
 	if (!ifofile)
 		return;
@@ -429,8 +422,7 @@ ifoFree_TT_SRPT(ifofile)
 }
 
 EXPORT void
-ifoClose(ifofile)
-	ifo_handle_t	*ifofile;
+ifoClose(ifo_handle_t *ifofile)
 {
 
 	if (!ifofile)

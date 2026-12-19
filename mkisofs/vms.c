@@ -23,7 +23,7 @@ static	char sccsid[] =
 static struct RAB	*rab;		/* used for external mailfiles */
 static int		rms_status;
 
-static
+static void
 error_exit(char *text)
 {
 	fprintf(stderr, "%s\n", text);
@@ -233,7 +233,7 @@ closedir(int context)
 	dircontext[context] = 0;
 }
 
-static
+static int
 open_file(char *fn)
 {
 	/*
@@ -266,8 +266,8 @@ open_file(char *fn)
 	return (1);
 }
 
-static
-close_file(struct RAB * prab)
+static void
+close_file(struct RAB *prab)
 {
 	rms_status = sys$close(prab->rab$l_fab);
 	free(prab->rab$l_fab);

@@ -85,35 +85,35 @@ struct diraddr {
 	int		addr;
 };
 
-LOCAL int	isonum_721	__PR((char * p));
-LOCAL int	isonum_723	__PR((char * p));
-LOCAL int	isonum_711	__PR((char * p));
-LOCAL int	isonum_731	__PR((char * p));
+LOCAL int	isonum_721(char *p);
+LOCAL int	isonum_723(char *p);
+LOCAL int	isonum_711(char *p);
+LOCAL int	isonum_731(char *p);
 #if 0
-LOCAL int	isonum_722	__PR((char * p));
+LOCAL int	isonum_722(char *p);
 #endif
-LOCAL int	isonum_732	__PR((char * p));
-LOCAL int	isonum_733	__PR((char * p));
-LOCAL int	parse_rr	__PR((unsigned char * pnt, int len, int cont_flag));
-LOCAL void	find_rr		__PR((struct iso_directory_record * idr, Uchar **pntp, int *lenp));
-LOCAL int	dump_rr		__PR((struct iso_directory_record * idr));
-LOCAL void	check_tree	__PR((struct diraddr *dirs, off_t file_addr, int file_size, off_t parent_addr));
+LOCAL int	isonum_732(char *p);
+LOCAL int	isonum_733(char *p);
+LOCAL int	parse_rr(unsigned char *pnt, int len, int cont_flag);
+LOCAL void	find_rr(struct iso_directory_record *idr, Uchar **pntp, int *lenp);
+LOCAL int	dump_rr(struct iso_directory_record *idr);
+LOCAL void	check_tree(struct diraddr *dirs, off_t file_addr, int file_size,
+				off_t parent_addr);
 #if 0
-LOCAL void	check_path_tables __PR((int typel_extent, int typem_extent, int path_table_size));
+LOCAL void	check_path_tables(int typel_extent, int typem_extent,
+				int path_table_size);
 #endif
-LOCAL void	usage		__PR((int excode));
-EXPORT int	main		__PR((int argc, char *argv[]));
+LOCAL void	usage(int excode);
+EXPORT int	main(int argc, char *argv[]);
 
 LOCAL int
-isonum_721(p)
-	char	*p;
+isonum_721(char *p)
 {
 	return ((p[0] & 0xff) | ((p[1] & 0xff) << 8));
 }
 
 LOCAL int
-isonum_723(p)
-	char	*p;
+isonum_723(char *p)
 {
 #if 0
 	if (p[0] != p[3] || p[1] != p[2]) {
@@ -125,15 +125,13 @@ isonum_723(p)
 }
 
 LOCAL int
-isonum_711(p)
-	char	*p;
+isonum_711(char *p)
 {
 	return (*p & 0xff);
 }
 
 LOCAL int
-isonum_731(p)
-	char	*p;
+isonum_731(char *p)
 {
 	return ((p[0] & 0xff)
 		| ((p[1] & 0xff) << 8)
@@ -143,8 +141,7 @@ isonum_731(p)
 
 #if 0
 LOCAL int
-isonum_722(p)
-	char	*p;
+isonum_722(char *p)
 {
 	return ((p[1] & 0xff)
 		| ((p[0] & 0xff) << 8));
@@ -152,8 +149,7 @@ isonum_722(p)
 #endif
 
 LOCAL int
-isonum_732(p)
-	char	*p;
+isonum_732(char *p)
 {
 	return ((p[3] & 0xff)
 		| ((p[2] & 0xff) << 8)
@@ -162,8 +158,7 @@ isonum_732(p)
 }
 
 LOCAL int
-isonum_733(p)
-	char	*p;
+isonum_733(char *p)
 {
 	return (isonum_731(p));
 }
@@ -174,10 +169,7 @@ int	rr_goof;
 
 
 LOCAL int
-parse_rr(pnt, len, cont_flag)
-	unsigned char	*pnt;
-	int		len;
-	int		cont_flag;
+parse_rr(unsigned char *pnt, int len, int cont_flag)
 {
 	int		slen;
 	int		ncount;
@@ -352,10 +344,7 @@ parse_rr(pnt, len, cont_flag)
 }
 
 LOCAL void
-find_rr(idr, pntp, lenp)
-	struct iso_directory_record *idr;
-	Uchar	**pntp;
-	int	*lenp;
+find_rr(struct iso_directory_record *idr, Uchar **pntp, int *lenp)
 {
 	struct iso_xa_dir_record *xadp;
 	int len;
@@ -386,8 +375,7 @@ find_rr(idr, pntp, lenp)
 }
 
 LOCAL int
-dump_rr(idr)
-	struct iso_directory_record *idr;
+dump_rr(struct iso_directory_record *idr)
 {
 	int len;
 	unsigned char * pnt;
@@ -403,11 +391,8 @@ LOCAL int	dir_size_count = 0;
 LOCAL int	ngoof = 0;
 
 LOCAL void
-check_tree(dirs, file_addr, file_size, parent_addr)
-	struct diraddr *dirs;
-	off_t	file_addr;
-	int	file_size;
-	off_t	parent_addr;
+check_tree(struct diraddr *dirs, off_t file_addr, int file_size,
+		off_t parent_addr)
 {
 	unsigned char	buffer[2048];
 	unsigned int	k;
@@ -635,10 +620,7 @@ struct path_table_info {
 
 #if 0
 LOCAL void
-check_path_tables(typel_extent, typem_extent, path_table_size)
-	int	typel_extent;
-	int	typem_extent;
-	int	path_table_size;
+check_path_tables(int typel_extent, int typem_extent, int path_table_size)
 {
 	int	count;
 	int	j;
@@ -717,8 +699,7 @@ check_path_tables(typel_extent, typem_extent, path_table_size)
 #endif
 
 LOCAL void
-usage(excode)
-	int	excode;
+usage(int excode)
 {
 	errmsgno(EX_BAD, _("Usage: %s [options] image\n"),
 						get_progname());
@@ -734,9 +715,7 @@ usage(excode)
 }
 
 EXPORT int
-main(argc, argv)
-	int	argc;
-	char	*argv[];
+main(int argc, char *argv[])
 {
 	int	cac;
 	char	* const *cav;
@@ -770,7 +749,7 @@ main(argc, argv)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");

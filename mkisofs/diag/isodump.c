@@ -82,25 +82,24 @@ LOCAL int blocksize;
 
 #define	PAGE	sizeof (buffer)
 
-LOCAL int	isonum_731	__PR((char * p));
-LOCAL int	isonum_721	__PR((char * p));
-LOCAL int	isonum_723	__PR((char * p));
-LOCAL int	isonum_733	__PR((char * p));
-LOCAL void	reset_tty	__PR((void));
-LOCAL void	set_tty		__PR((void));
-LOCAL void	onsusp		__PR((int signo));
-LOCAL void	crsr2		__PR((int row, int col));
-LOCAL int	parse_rr	__PR((unsigned char * pnt, int len, int cont_flag));
-LOCAL void	find_rr		__PR((struct iso_directory_record * idr, Uchar **pntp, int *lenp));
-LOCAL int	dump_rr		__PR((struct iso_directory_record * idr));
-LOCAL void	showblock	__PR((int flag));
-LOCAL int	getbyte		__PR((void));
-LOCAL void	usage		__PR((int excode));
-EXPORT int	main		__PR((int argc, char *argv[]));
+LOCAL int	isonum_731(char *p);
+LOCAL int	isonum_721(char *p);
+LOCAL int	isonum_723(char *p);
+LOCAL int	isonum_733(char *p);
+LOCAL void	reset_tty(void);
+LOCAL void	set_tty(void);
+LOCAL void	onsusp(int signo);
+LOCAL void	crsr2(int row, int col);
+LOCAL int	parse_rr(unsigned char *pnt, int len, int cont_flag);
+LOCAL void	find_rr(struct iso_directory_record *idr, Uchar **pntp, int *lenp);
+LOCAL int	dump_rr(struct iso_directory_record *idr);
+LOCAL void	showblock(int flag);
+LOCAL int	getbyte(void);
+LOCAL void	usage(int excode);
+EXPORT int	main(int argc, char *argv[]);
 
 LOCAL int
-isonum_731(p)
-	char	*p;
+isonum_731(char *p)
 {
 	return ((p[0] & 0xff)
 		| ((p[1] & 0xff) << 8)
@@ -109,15 +108,13 @@ isonum_731(p)
 }
 
 LOCAL int
-isonum_721(p)
-	char	*p;
+isonum_721(char *p)
 {
 	return ((p[0] & 0xff) | ((p[1] & 0xff) << 8));
 }
 
 LOCAL int
-isonum_723(p)
-	char	*p;
+isonum_723(char *p)
 {
 #if 0
 	if (p[0] != p[3] || p[1] != p[2]) {
@@ -130,8 +127,7 @@ isonum_723(p)
 
 
 LOCAL int
-isonum_733(p)
-	char *p;
+isonum_733(char *p)
 {
 	return (isonum_731(p));
 }
@@ -147,7 +143,7 @@ LOCAL	struct termios newtty;
 #endif
 
 LOCAL void
-reset_tty()
+reset_tty(void)
 {
 #ifdef USE_V7_TTY
 	if (ioctl(STDIN_FILENO, TIOCSETN, &savetty) == -1) {
@@ -168,7 +164,7 @@ reset_tty()
 }
 
 LOCAL void
-set_tty()
+set_tty(void)
 {
 #ifdef USE_V7_TTY
 	if (ioctl(STDIN_FILENO, TIOCSETN, &newtty) == -1) {
@@ -191,8 +187,7 @@ set_tty()
 /* Come here when we get a suspend signal from the terminal */
 
 LOCAL void
-onsusp(signo)
-	int	signo;
+onsusp(int signo)
 {
 #ifdef	SIGTTOU
 	/* ignore SIGTTOU so we don't get stopped if csh grabs the tty */
@@ -217,18 +212,13 @@ onsusp(signo)
 
 
 LOCAL void
-crsr2(row, col)
-	int	row;
-	int	col;
+crsr2(int row, int col)
 {
 	printf("\033[%d;%dH", row, col);
 }
 
 LOCAL int
-parse_rr(pnt, len, cont_flag)
-	unsigned char	*pnt;
-	int		len;
-	int		cont_flag;
+parse_rr(unsigned char *pnt, int len, int cont_flag)
 {
 	int		slen;
 	int		ncount;
@@ -405,10 +395,7 @@ parse_rr(pnt, len, cont_flag)
 }
 
 LOCAL void
-find_rr(idr, pntp, lenp)
-	struct iso_directory_record *idr;
-	Uchar	**pntp;
-	int	*lenp;
+find_rr(struct iso_directory_record *idr, Uchar **pntp, int *lenp)
 {
 	struct iso_xa_dir_record *xadp;
 	int len;
@@ -439,8 +426,7 @@ find_rr(idr, pntp, lenp)
 }
 
 LOCAL int
-dump_rr(idr)
-	struct iso_directory_record *idr;
+dump_rr(struct iso_directory_record *idr)
 {
 	int		len;
 	unsigned char	*pnt;
@@ -451,8 +437,7 @@ dump_rr(idr)
 
 
 LOCAL void
-showblock(flag)
-	int	flag;
+showblock(int flag)
 {
 	int	i;
 	int	j;
@@ -512,7 +497,7 @@ showblock(flag)
 }
 
 LOCAL int
-getbyte()
+getbyte(void)
 {
 	char	c1;
 
@@ -524,8 +509,7 @@ getbyte()
 }
 
 LOCAL void
-usage(excode)
-	int	excode;
+usage(int excode)
 {
 	errmsgno(EX_BAD, _("Usage: %s [options] image\n"),
 						get_progname());
@@ -541,9 +525,7 @@ usage(excode)
 }
 
 EXPORT int
-main(argc, argv)
-	int	argc;
-	char	*argv[];
+main(int argc, char *argv[])
 {
 	int	cac;
 	char	* const *cav;
@@ -572,7 +554,7 @@ main(argc, argv)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -701,7 +683,7 @@ main(argc, argv)
 #ifdef	SIGTSTP
 	signal(SIGTSTP, onsusp);
 #endif
-	on_comerr((void(*)__PR((int, void *)))reset_tty, NULL);
+	on_comerr((void (*)(int, void *))reset_tty, NULL);
 
 	do {
 		if (file_addr < 0)

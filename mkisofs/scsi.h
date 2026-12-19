@@ -23,11 +23,11 @@
 /*
  * Implemented inside multi.c in case that USE_SCG has not been defined.
  */
-extern int	readsecs	__PR((UInt32_t startsecno, void *buffer, int sectorcount));
+extern int	readsecs(UInt32_t startsecno, void *buffer, int sectorcount);
 
 #ifdef	USE_SCG
-extern int	scsidev_open	__PR((char *path));
-extern int	scsidev_close	__PR((void));
+extern int	scsidev_open(char *path);
+extern int	scsidev_close(void);
 #endif
 
 #endif	/* _SCSI_H */
