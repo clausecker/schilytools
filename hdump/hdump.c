@@ -53,17 +53,7 @@ static	UConst char sccsid[] =
 #include <schily/wchar.h>	/* wchar_t		*/
 #include <schily/wctype.h>	/* For iswprint()	*/
 
-/*
- * K&R cpp does not permit us to use spaces in the K&R concat method below,
- * so we are forced to use the special CSTYLED comment in order to keep the
- * indentation lint program "cstyle" quiet.
- */
-#if	defined(PROTOTYPES)
 #define	CONCAT(a, b)	a##b
-#else
-			/* CSTYLED */
-#define	CONCAT(a, b)	a/**/b
-#endif
 
 #define	octdig(x)	(x >= '0' && x <= '7')
 #ifndef	TRUE
@@ -86,8 +76,8 @@ typedef struct dstate {
 	int	excode;		/* The exit code for delayed errors	*/
 } dst_t;
 
-typedef	int	(*pfun)	__PR((const char *fmt, void *valp));
-typedef	int	(*pbfun)__PR((int cnt, char *buf, dst_t *dstp));
+typedef	int	(*pfun)(const char *fmt, void *valp);
+typedef	int	(*pbfun)(int cnt, char *buf, dst_t *dstp);
 
 typedef struct pr pr_t;
 struct pr {
@@ -100,28 +90,17 @@ struct pr {
 	pr_t	*pr_next;
 };
 
-/*
- * The K&R CONCAT does not permit us to put a space after the after the comma
- * in a CONCAT() call, so we are forced to use the special CSTYLED comment in
- * order to keep the indentation lint program "cstyle" quiet.
- */
 #define	DEF_PR(name, width, type, format)				\
-			/* CSTYLED */					\
-		LOCAL int CONCAT(pr_,name) __PR((const char *fmt, void *vp));\
+		LOCAL int CONCAT(pr_, name)(const char *fmt, void *vp);	\
 		LOCAL int						\
-			/* CSTYLED */					\
-		CONCAT(pr_,name) (fmt, vp)				\
-			const char *fmt;				\
-			void	*vp;					\
+		CONCAT(pr_, name)(const char *fmt, void *vp)		\
 		{							\
 			return (printf(fmt, *(type *)vp));		\
 		}							\
-				/* CSTYLED */				\
-		LOCAL	pr_t	CONCAT(d_,name) = { sizeof (type),	\
+		LOCAL	pr_t	CONCAT(d_, name) = { sizeof (type),	\
 					width,				\
 					format,				\
-					/* CSTYLED */			\
-					CONCAT(pr_,name),		\
+					CONCAT(pr_, name),		\
 					0,				\
 					0, 0 }
 
@@ -144,43 +123,43 @@ LOCAL BOOL	tflag = FALSE;	/* -t was seen, POSIX interface requested  */
 LOCAL BOOL	lenflag = FALSE; /* A bytecount limiting argument was seen */
 LOCAL BOOL	vflag = FALSE;	/* -v show all input data		   */
 
-LOCAL	void	usage	__PR((int exitcode));
-LOCAL	const char *filename __PR((const char *name));
-EXPORT	int	main	__PR((int ac, char **av));
-LOCAL	void	checkfill __PR((dst_t *dstp));
-LOCAL	int	gettype	__PR((const char *arg, void *valp));
-LOCAL	void	add_dout __PR((pr_t *this));
-LOCAL	int	add_out	__PR((const char *arg, long *valp));
-LOCAL	int	add_fmt	__PR((const char *arg, long *valp));
-LOCAL	int	opt_b	__PR((const char *arg, long *valp));
-LOCAL	int	opt_c	__PR((const char *arg, long *valp));
-LOCAL	int	opt_d	__PR((const char *arg, long *valp));
-LOCAL	int	opt_l	__PR((const char *arg, long *valp));
-LOCAL	int	opt_o	__PR((const char *arg, long *valp));
-LOCAL	int	opt_u	__PR((const char *arg, long *valp));
-LOCAL	void	dump	__PR((off_t len, dst_t *dstp));
-LOCAL	void	prbuf	__PR((int cnt, char *obuf, dst_t *dstp));
-LOCAL	int	prasc	__PR((int cnt, char *buf, dst_t *dstp));
-LOCAL	int	prch	__PR((int cnt, char *buf, dst_t *dstp));
-LOCAL	int	prmbch	__PR((int cnt, char *buf, dst_t *dstp));
-LOCAL	int	prcbytes __PR((int cnt, char *buf, dst_t *dstp));
-LOCAL	int	prbbytes __PR((int cnt, char *buf, dst_t *dstp));
-LOCAL	int	prascii	__PR((int cnt, char *buf, dst_t *dstp));
-LOCAL	int	prlong	__PR((int cnt, char *buf, dst_t *dstp));
-LOCAL	int	prshort	__PR((int cnt, char *buf, dst_t *dstp));
-LOCAL	BOOL	bufeql	__PR((long *b1, long *b2, int cnt));
-LOCAL	Llong	myatoll	__PR((char *s));
-LOCAL	int	read_input __PR((dst_t *dstp, char *bp, int cnt));
-LOCAL	BOOL	open_next __PR((dst_t *dstp));
-LOCAL	off_t	advance	__PR((dst_t *dstp, off_t xpos));
-LOCAL	off_t	doadvance __PR((FILE *f, off_t xpos, BOOL is_last));
-LOCAL	off_t	doskip	__PR((FILE *f, off_t xpos));
-LOCAL	BOOL	out_ispipe __PR((void));
-LOCAL	int	ptype	__PR((const char *arg));
-LOCAL	int	illsize	__PR((int size));
-LOCAL	int	illfsize __PR((int size));
-LOCAL	int	illtype	__PR((int type));
-LOCAL	void	setaddrfmt __PR((int Aflag, int lradix));
+LOCAL	void	usage(int exitcode);
+LOCAL	const char *filename(const char *name);
+EXPORT	int	main(int ac, char **av);
+LOCAL	void	checkfill(dst_t *dstp);
+LOCAL	int	gettype(const char *arg, void *valp);
+LOCAL	void	add_dout(pr_t *this);
+LOCAL	int	add_out(const char *arg, long *valp);
+LOCAL	int	add_fmt(const char *arg, long *valp);
+LOCAL	int	opt_b(const char *arg, long *valp);
+LOCAL	int	opt_c(const char *arg, long *valp);
+LOCAL	int	opt_d(const char *arg, long *valp);
+LOCAL	int	opt_l(const char *arg, long *valp);
+LOCAL	int	opt_o(const char *arg, long *valp);
+LOCAL	int	opt_u(const char *arg, long *valp);
+LOCAL	void	dump(off_t len, dst_t *dstp);
+LOCAL	void	prbuf(int cnt, char *obuf, dst_t *dstp);
+LOCAL	int	prasc(int cnt, char *buf, dst_t *dstp);
+LOCAL	int	prch(int cnt, char *buf, dst_t *dstp);
+LOCAL	int	prmbch(int cnt, char *buf, dst_t *dstp);
+LOCAL	int	prcbytes(int cnt, char *buf, dst_t *dstp);
+LOCAL	int	prbbytes(int cnt, char *buf, dst_t *dstp);
+LOCAL	int	prascii(int cnt, char *buf, dst_t *dstp);
+LOCAL	int	prlong(int cnt, char *buf, dst_t *dstp);
+LOCAL	int	prshort(int cnt, char *buf, dst_t *dstp);
+LOCAL	BOOL	bufeql(long *b1, long *b2, int cnt);
+LOCAL	Llong	myatoll(char *s);
+LOCAL	int	read_input(dst_t *dstp, char *bp, int cnt);
+LOCAL	BOOL	open_next(dst_t *dstp);
+LOCAL	off_t	advance(dst_t *dstp, off_t xpos);
+LOCAL	off_t	doadvance(FILE *f, off_t xpos, BOOL is_last);
+LOCAL	off_t	doskip(FILE *f, off_t xpos);
+LOCAL	BOOL	out_ispipe(void);
+LOCAL	int	ptype(const char *arg);
+LOCAL	int	illsize(int size);
+LOCAL	int	illfsize(int size);
+LOCAL	int	illtype(int type);
+LOCAL	void	setaddrfmt(int Aflag, int lradix);
 
 /*
  * These output descriptors are object oriented.
@@ -282,8 +261,7 @@ LOCAL	pr_t	**pr_tail = &pr_root;
 
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error(_(
 	"Usage:	%s [options] [file] [[+]starting address[.][b|B]%s]\n"),
@@ -329,8 +307,7 @@ usage(exitcode)
 
 #include <schily/string.h>
 LOCAL const char *
-filename(name)
-	const char	*name;
+filename(const char *name)
 {
 	char	*p;
 
@@ -340,9 +317,7 @@ filename(name)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	off_t	len = (off_t)0;
 	char	*options =
@@ -375,7 +350,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#ifdef	PROTOTYPES
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -588,8 +563,7 @@ main(ac, av)
  * align the output according to the POSIX standard.
  */
 LOCAL void
-checkfill(dstp)
-	dst_t	*dstp;
+checkfill(dst_t *dstp)
 {
 	pr_t	*dp;
 	int	kgv = 1;
@@ -636,9 +610,7 @@ checkfill(dstp)
  */
 /* ARGSUSED */
 LOCAL int
-gettype(arg, valp)
-	const	char	*arg;
-		void	*valp;
+gettype(const char *arg, void *valp)
 {
 	tflag = TRUE;
 	return (ptype(arg));
@@ -648,8 +620,7 @@ gettype(arg, valp)
  * Append an output definition to our current list.
  */
 LOCAL void
-add_dout(this)
-	pr_t	*this;
+add_dout(pr_t *this)
 {
 	pr_t	*new = malloc(sizeof (*new));
 
@@ -668,9 +639,7 @@ add_dout(this)
  */
 /* ARGSUSED */
 LOCAL int
-add_out(arg, valp)
-	const	char	*arg;
-		long	*valp;
+add_out(const char *arg, long *valp)
 {
 	add_dout((pr_t *)valp);
 	return (1);
@@ -682,9 +651,7 @@ add_out(arg, valp)
  */
 /* ARGSUSED */
 LOCAL int
-add_fmt(arg, valp)
-	const	char	*arg;
-		long	*valp;
+add_fmt(const char *arg, long *valp)
 {
 	return (ptype((char *)valp));
 }
@@ -694,9 +661,7 @@ add_fmt(arg, valp)
  */
 /* ARGSUSED */
 LOCAL int
-opt_b(arg, valp)
-	const	char	*arg;
-		long	*valp;
+opt_b(const char *arg, long *valp)
 {
 	if (is_od || tflag)
 		return (ptype("o1"));
@@ -709,9 +674,7 @@ opt_b(arg, valp)
  */
 /* ARGSUSED */
 LOCAL int
-opt_c(arg, valp)
-	const	char	*arg;
-		long	*valp;
+opt_c(const char *arg, long *valp)
 {
 	if (is_od || tflag) {
 		if (is_xpg4)
@@ -729,9 +692,7 @@ opt_c(arg, valp)
  */
 /* ARGSUSED */
 LOCAL int
-opt_d(arg, valp)
-	const	char	*arg;
-		long	*valp;
+opt_d(const char *arg, long *valp)
 {
 	if (is_od || tflag)
 		return (ptype("u2"));
@@ -744,9 +705,7 @@ opt_d(arg, valp)
  */
 /* ARGSUSED */
 LOCAL int
-opt_l(arg, valp)
-	const	char	*arg;
-		long	*valp;
+opt_l(const char *arg, long *valp)
 {
 	if (is_od)
 		return (-1);	/* -l is illegal for od(1) */
@@ -759,9 +718,7 @@ opt_l(arg, valp)
  */
 /* ARGSUSED */
 LOCAL int
-opt_o(arg, valp)
-	const	char	*arg;
-		long	*valp;
+opt_o(const char *arg, long *valp)
 {
 	if (is_od || tflag)
 		return (ptype("o2"));
@@ -774,9 +731,7 @@ opt_o(arg, valp)
  */
 /* ARGSUSED */
 LOCAL int
-opt_u(arg, valp)
-	const	char	*arg;
-		long	*valp;
+opt_u(const char *arg, long *valp)
 {
 	if (is_od)
 		return (-1);	/* -u is illegal for od(1) */
@@ -785,9 +740,7 @@ opt_u(arg, valp)
 }
 
 LOCAL void
-dump(len, dstp)
-	register off_t	len;
-		dst_t	*dstp;
+dump(register off_t len, dst_t *dstp)
 {
 		char	obuf[4 * 24];	/* 1x align 2x main buffer 1x ahead */
 	register char	*buf;
@@ -841,10 +794,7 @@ dump(len, dstp)
 }
 
 LOCAL void
-prbuf(cnt, obuf, dstp)
-		int	cnt;
-	register char	*obuf;
-		dst_t	*dstp;
+prbuf(int cnt, register char *obuf, dst_t *dstp)
 {
 	register	pr_t	*dp;
 
@@ -905,10 +855,7 @@ LOCAL char *ascii_names[] = {
  */
 /* ARGSUSED */
 LOCAL int
-prasc(cnt, buf, dstp)
-	register int	cnt;
-	register char	*buf;
-		dst_t	*dstp;
+prasc(register int cnt, register char *buf, dst_t *dstp)
 {
 	register short	i;
 
@@ -924,10 +871,7 @@ prasc(cnt, buf, dstp)
  */
 /* ARGSUSED */
 LOCAL int
-prch(cnt, buf, dstp)
-	register int	cnt;
-	register char	*buf;
-		dst_t	*dstp;
+prch(register int cnt, register char *buf, dst_t *dstp)
 {
 	register short	i;
 	register Uchar	c;
@@ -958,10 +902,7 @@ prch(cnt, buf, dstp)
  * The character type is selected from LC_CTYPE.
  */
 LOCAL int
-prmbch(cnt, buf, dstp)
-	register int	cnt;
-	register char	*buf;
-		dst_t	*dstp;
+prmbch(register int cnt, register char *buf, dst_t *dstp)
 {
 	register short	i = 0;
 	register int	n;
@@ -1033,10 +974,7 @@ again:
  */
 /* ARGSUSED */
 LOCAL int
-prcbytes(cnt, buf, dstp)
-	register int	cnt;
-	register char	*buf;
-		dst_t	*dstp;
+prcbytes(register int cnt, register char *buf, dst_t *dstp)
 {
 	register short i;
 
@@ -1056,10 +994,7 @@ prcbytes(cnt, buf, dstp)
  */
 /* ARGSUSED */
 LOCAL int
-prbbytes(cnt, buf, dstp)
-	register int	cnt;
-	register char	*buf;
-		dst_t	*dstp;
+prbbytes(register int cnt, register char *buf, dst_t *dstp)
 {
 	register short i;
 
@@ -1085,10 +1020,7 @@ prbbytes(cnt, buf, dstp)
  */
 /* ARGSUSED */
 LOCAL int
-prascii(cnt, buf, dstp)
-	register int	cnt;
-	register char	*buf;
-		dst_t	*dstp;
+prascii(register int cnt, register char *buf, dst_t *dstp)
 {
 	register short	i;
 	register short	n = dstp->blocksize;
@@ -1126,10 +1058,7 @@ prascii(cnt, buf, dstp)
  */
 /* ARGSUSED */
 LOCAL int
-prlong(cnt, buf, dstp)
-	int	cnt;
-	char	*buf;
-	dst_t	*dstp;
+prlong(int cnt, char *buf, dst_t *dstp)
 {
 			/* LINTED */
 	register long	*obuf = (long *)buf;
@@ -1164,10 +1093,7 @@ last:
  */
 /* ARGSUSED */
 LOCAL int
-prshort(cnt, buf, dstp)
-	int	cnt;
-	char	*buf;
-	dst_t	*dstp;
+prshort(int cnt, char *buf, dst_t *dstp)
 {
 			/* LINTED */
 	register short	*obuf = (short *)buf;
@@ -1198,10 +1124,7 @@ last:
 }
 
 LOCAL BOOL
-bufeql(b1, b2, cnt)
-	register long	*b1;
-	register long	*b2;
-		int	cnt;
+bufeql(register long *b1, register long *b2, int cnt)
 {
 	register int	i;
 	static	int	dont_print = -1;
@@ -1220,8 +1143,7 @@ bufeql(b1, b2, cnt)
 }
 
 LOCAL Llong
-myatoll(s)
-	char	*s;
+myatoll(char *s)
 {
 	char	*p;
 	Llong	val = 0;
@@ -1268,10 +1190,7 @@ myatoll(s)
 }
 
 LOCAL int
-read_input(dstp, bp, cnt)
-	register dst_t	*dstp;
-	register char	*bp;
-	register int	cnt;
+read_input(register dst_t *dstp, register char *bp, register int cnt)
 {
 	register int	amt;
 	register int	total = 0;
@@ -1298,8 +1217,7 @@ read_input(dstp, bp, cnt)
 }
 
 LOCAL BOOL
-open_next(dstp)
-	dst_t	*dstp;
+open_next(dst_t *dstp)
 {
 	FILE	*f;
 	char	*inname;
@@ -1366,9 +1284,7 @@ open_next(dstp)
  * Seek/skip bytes and return the number of unskipped bytes
  */
 LOCAL off_t
-advance(dstp, xpos)
-	dst_t	*dstp;
-	off_t	xpos;
+advance(dst_t *dstp, off_t xpos)
 {
 	off_t	newpos = xpos;
 
@@ -1384,10 +1300,7 @@ advance(dstp, xpos)
  * Seek/skip bytes and return the number of unskipped bytes
  */
 LOCAL off_t
-doadvance(f, xpos, is_last)
-	FILE	*f;
-	off_t	xpos;
-	BOOL	is_last;
+doadvance(FILE *f, off_t xpos, BOOL is_last)
 {
 	struct stat sb;
 
@@ -1432,9 +1345,7 @@ doadvance(f, xpos, is_last)
  * Skip bytes and return the number of unskipped bytes
  */
 LOCAL off_t
-doskip(f, xpos)
-	FILE	*f;
-	off_t	xpos;
+doskip(FILE *f, off_t xpos)
 {
 	char	sbuf[BUFSIZ];
 	int	amt;
@@ -1452,7 +1363,7 @@ doskip(f, xpos)
 }
 
 LOCAL BOOL
-out_ispipe()
+out_ispipe(void)
 {
 	struct stat sb;
 
@@ -1487,8 +1398,7 @@ LOCAL char	ldoubletype[3]	= { 'L', '\0' };
  * POSIX type string to output conversion.
  */
 LOCAL int
-ptype(arg)
-	const	char	*arg;
+ptype(const char *arg)
 {
 	int	type;
 	int	size;
@@ -1678,8 +1588,7 @@ ptype(arg)
 }
 
 LOCAL int
-illsize(size)
-	int	size;
+illsize(int size)
 {
 	errmsgno(EX_BAD,
 		_("Illegal size '%c', use C, S, I, L, 1, 2, 4 or 8.\n"),
@@ -1688,8 +1597,7 @@ illsize(size)
 }
 
 LOCAL int
-illfsize(size)
-	int	size;
+illfsize(int size)
 {
 	errmsgno(EX_BAD,
 		_("Illegal size '%c', use F, D L, 4 or 8.\n"),
@@ -1698,8 +1606,7 @@ illfsize(size)
 }
 
 LOCAL int
-illtype(type)
-	int	type;
+illtype(int type)
 {
 	errmsgno(EX_BAD,
 #ifndef	NO_FLOATINGPOINT
@@ -1712,9 +1619,7 @@ illtype(type)
 }
 
 LOCAL void
-setaddrfmt(Aflag, lradix)
-	int	Aflag;
-	int	lradix;
+setaddrfmt(int Aflag, int lradix)
 {
 	char	*llfmt;			/* Address format off_t -> Llong   */
 	char	*lfmt;			/* Address format off_t -> long	   */
