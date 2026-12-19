@@ -40,10 +40,10 @@ extern "C" {
  * See also libport.h
  */
 #ifndef	HAVE_BASENAME
-extern	char		*basename	__PR((char *name));
+extern	char		*basename(char *name);
 #endif
 #ifndef	HAVE_DIRNAME
-extern	char		*dirname	__PR((char *name));
+extern	char		*dirname(char *name);
 #endif
 
 #ifdef	__cplusplus

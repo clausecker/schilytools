@@ -82,11 +82,11 @@ extern "C" {
  */
 #if !defined(__MINGW32__)
 #ifndef	HAVE_GETHOSTNAME
-extern	int		gethostname	__PR((char *name, int namelen));
+extern	int		gethostname(char *name, int namelen);
 #endif
 #endif
 #ifndef	HAVE_GETDOMAINNAME
-extern	int		getdomainname	__PR((char *name, int namelen));
+extern	int		getdomainname(char *name, int namelen);
 #endif
 
 #ifdef	__SUNOS4
@@ -94,8 +94,8 @@ extern	int		getdomainname	__PR((char *name, int namelen));
  * Define prototypes for POSIX standard functions that are missing on SunOS-4.x
  * to make compilation smooth.
  */
-extern	int		gethostname	__PR((char *name, int namelen));
-extern	int		getdomainname	__PR((char *name, int namelen));
+extern	int		gethostname(char *name, int namelen);
+extern	int		getdomainname(char *name, int namelen);
 #endif	/* __SUNOS4 */
 
 #ifdef	__cplusplus

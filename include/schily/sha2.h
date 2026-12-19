@@ -90,42 +90,39 @@ typedef struct _SHA2_CTX {
 extern "C" {
 #endif
 
-extern void SHA256Init		__PR((SHA2_CTX *));
-extern void SHA256Transform	__PR((UInt32_t state[8],
-					const UInt8_t [SHA256_BLOCK_LENGTH]));
-extern void SHA256Update	__PR((SHA2_CTX *, const UInt8_t *, size_t));
-extern void SHA256Pad		__PR((SHA2_CTX *));
-extern void SHA256Final		__PR((UInt8_t [SHA256_DIGEST_LENGTH],
-					SHA2_CTX *));
-extern char *SHA256End		__PR((SHA2_CTX *, char *));
-extern char *SHA256File		__PR((const char *, char *));
-extern char *SHA256FileChunk	__PR((const char *, char *, off_t, off_t));
-extern char *SHA256Data		__PR((const UInt8_t *, size_t, char *));
+extern void SHA256Init(SHA2_CTX *);
+extern void SHA256Transform(UInt32_t state[8],
+				const UInt8_t [SHA256_BLOCK_LENGTH]);
+extern void SHA256Update(SHA2_CTX *, const UInt8_t *, size_t);
+extern void SHA256Pad(SHA2_CTX *);
+extern void SHA256Final(UInt8_t [SHA256_DIGEST_LENGTH], SHA2_CTX *);
+extern char *SHA256End(SHA2_CTX *, char *);
+extern char *SHA256File(const char *, char *);
+extern char *SHA256FileChunk(const char *, char *, off_t, off_t);
+extern char *SHA256Data(const UInt8_t *, size_t, char *);
 
 #ifdef	HAVE_LONGLONG
-extern void SHA384Init		__PR((SHA2_CTX *));
-extern void SHA384Transform	__PR((UInt64_t state[8],
-					const UInt8_t [SHA384_BLOCK_LENGTH]));
-extern void SHA384Update	__PR((SHA2_CTX *, const UInt8_t *, size_t));
-extern void SHA384Pad		__PR((SHA2_CTX *));
-extern void SHA384Final		__PR((UInt8_t [SHA384_DIGEST_LENGTH],
-					SHA2_CTX *));
-extern char *SHA384End		__PR((SHA2_CTX *, char *));
-extern char *SHA384File		__PR((const char *, char *));
-extern char *SHA384FileChunk	__PR((const char *, char *, off_t, off_t));
-extern char *SHA384Data		__PR((const UInt8_t *, size_t, char *));
+extern void SHA384Init(SHA2_CTX *);
+extern void SHA384Transform(UInt64_t state[8],
+				const UInt8_t [SHA384_BLOCK_LENGTH]);
+extern void SHA384Update(SHA2_CTX *, const UInt8_t *, size_t);
+extern void SHA384Pad(SHA2_CTX *);
+extern void SHA384Final(UInt8_t [SHA384_DIGEST_LENGTH], SHA2_CTX *);
+extern char *SHA384End(SHA2_CTX *, char *);
+extern char *SHA384File(const char *, char *);
+extern char *SHA384FileChunk(const char *, char *, off_t, off_t);
+extern char *SHA384Data(const UInt8_t *, size_t, char *);
 
-extern void SHA512Init		__PR((SHA2_CTX *));
-extern void SHA512Transform	__PR((UInt64_t state[8],
-					const UInt8_t [SHA512_BLOCK_LENGTH]));
-extern void SHA512Update	__PR((SHA2_CTX *, const UInt8_t *, size_t));
-extern void SHA512Pad		__PR((SHA2_CTX *));
-extern void SHA512Final		__PR((UInt8_t [SHA512_DIGEST_LENGTH],
-					SHA2_CTX *));
-extern char *SHA512End		__PR((SHA2_CTX *, char *));
-extern char *SHA512File		__PR((const char *, char *));
-extern char *SHA512FileChunk	__PR((const char *, char *, off_t, off_t));
-extern char *SHA512Data		__PR((const UInt8_t *, size_t, char *));
+extern void SHA512Init(SHA2_CTX *);
+extern void SHA512Transform(UInt64_t state[8],
+				const UInt8_t [SHA512_BLOCK_LENGTH]);
+extern void SHA512Update(SHA2_CTX *, const UInt8_t *, size_t);
+extern void SHA512Pad(SHA2_CTX *);
+extern void SHA512Final(UInt8_t [SHA512_DIGEST_LENGTH], SHA2_CTX *);
+extern char *SHA512End(SHA2_CTX *, char *);
+extern char *SHA512File(const char *, char *);
+extern char *SHA512FileChunk(const char *, char *, off_t, off_t);
+extern char *SHA512Data(const UInt8_t *, size_t, char *);
 #endif
 
 #ifdef	__cplusplus

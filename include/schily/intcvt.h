@@ -60,11 +60,7 @@
 
 #define	a_to_3_byte(a)		a_to_u_3_byte(a) /* XXX signed version? */
 
-#ifdef	__STDC__
-#	define	__TOP_4BYTE	0xFF000000UL
-#else
-#	define	__TOP_4BYTE	0xFF000000
-#endif
+#define	__TOP_4BYTE	0xFF000000UL
 
 #define	a_to_u_4_byte(a)	((Ulong) \
 				((((Uchar*)a)[3]		& 0xFF) | \

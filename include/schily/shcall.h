@@ -33,12 +33,12 @@ extern "C" {
 #endif
 
 #ifndef	__sqfun_t_defined
-typedef	int	(*sqfun_t)	__PR((void *arg));
+typedef	int	(*sqfun_t)(void *arg);
 #define	__sqfun_t_defined
 #endif
 
 #ifndef	__cbfun_t_defined
-typedef	int	(*cbfun_t)	__PR((int ac, char  **argv));
+typedef	int	(*cbfun_t)(int ac, char **argv);
 #define	__cbfun_t_defined
 #endif
 
@@ -57,8 +57,8 @@ typedef struct {
 #define	__squit_t_defined
 #endif
 
-typedef	int	(*shcall)	__PR((int ac, char **av, char **ev,
-					FILE *std[3], squit_t *__quit));
+typedef	int	(*shcall)(int ac, char **av, char **ev,
+				FILE *std[3], squit_t *__quit);
 
 #ifdef	__cplusplus
 }

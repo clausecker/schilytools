@@ -105,11 +105,10 @@ extern "C" {
 
 #define	E_ALL		(~(UInt32_t)(E_DIFF|E_ABORT))
 
-extern	int	errconfig	__PR((char *name));
-extern	BOOL	errhidden	__PR((int etype, const char *fname));
-extern	BOOL	errwarnonly	__PR((int etype, const char *fname));
-extern	BOOL	errabort	__PR((int etype, const char *fname,
-					BOOL doexit));
+extern	int	errconfig(char *name);
+extern	BOOL	errhidden(int etype, const char *fname);
+extern	BOOL	errwarnonly(int etype, const char *fname);
+extern	BOOL	errabort(int etype, const char *fname, BOOL doexit);
 
 #ifdef	__cplusplus
 }

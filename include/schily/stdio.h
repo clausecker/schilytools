@@ -120,8 +120,8 @@ struct SCHILY__FILE_TAG {
 
 #define	putc_unlocked(x, p)	__putc_unlocked(x, (struct SCHILY__FILE_TAG *)p)
 
-extern int	__filbuf __PR((FILE *));
-extern int	__flsbuf __PR((int, FILE *));
+extern int	__filbuf(FILE *);
+extern int	__flsbuf(int, FILE *);
 
 #else	/* !defined(__SVR4) && defined(__sun) && defined(_LP64) */
 #undef	FAST_GETC_PUTC

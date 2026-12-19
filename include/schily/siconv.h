@@ -53,10 +53,10 @@ struct siconv_table {
 #define	sic_c2uni(t, c)	((t)->sic_cs2uni[c])
 #define	sic_uni2c(t, c)	((t)->sic_uni2cs[((c) >> 8) & 0xFF][(c) & 0xFF])
 
-extern int		sic_list		__PR((FILE *));
-extern siconvt_t	*sic_open		__PR((char *));
-extern const char	*sic_base		__PR((void));
-extern int 		sic_close		__PR((siconvt_t *));
+extern int		sic_list(FILE *);
+extern siconvt_t	*sic_open(char *);
+extern const char	*sic_base(void);
+extern int		sic_close(siconvt_t *);
 
 #ifdef	__cplusplus
 }

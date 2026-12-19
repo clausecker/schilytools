@@ -74,18 +74,6 @@ extern "C" {
 #define	LOCAL	static
 #define	FAST	register
 
-#ifndef	PROTOTYPES
-#	ifndef	const
-#		define	const
-#	endif
-#	ifndef	signed
-#		define	signed
-#	endif
-#	ifndef	volatile
-#		define	volatile
-#	endif
-#endif	/* PROTOTYPES */
-
 /*
  *	standard type definitions
  *

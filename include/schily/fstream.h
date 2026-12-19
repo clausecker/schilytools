@@ -72,26 +72,26 @@ struct fstream {
 	fstream	*fstr_pushed;	/* Chain of pushed strcutures		*/
 	CHAR	*fstr_bp;	/* The current pointer to coocked input */
 	CHAR	*fstr_buf;	/* The current buffer for coocked input */
-	int 	(*fstr_func) __PR((struct fstream *__out, FILE *__in));
-	int	(*fstr_rfunc) __PR((struct fstream *__in));
+	int	(*fstr_func)(struct fstream *__out, FILE *__in);
+	int	(*fstr_rfunc)(struct fstream *__in);
 	void	*fstr_auxp;	/* Aux pointer e.g. to detect alias loops */
 	CHAR	fstr_sbuf[STR_SBUF_SIZE + 1];
 };
 
-typedef	int	(*fstr_fun) __PR((struct fstream *, FILE *));
-typedef	int	(*fstr_efun) __PR((char *));
-typedef	int	(*fstr_rfun) __PR((struct fstream *));
+typedef	int	(*fstr_fun)(struct fstream *, FILE *);
+typedef	int	(*fstr_efun)(char *);
+typedef	int	(*fstr_rfun)(struct fstream *);
 
-extern	fstream	*mkfstream	__PR((FILE *f, fstr_fun, fstr_rfun, fstr_efun));
-extern	fstream *fspush		__PR((fstream *fsp, fstr_efun efun));
-extern	fstream *fspop		__PR((fstream *fsp));
-extern	fstream *fspushed	__PR((fstream *fsp));
-extern	void	fsclose		__PR((fstream *fsp));
-extern	FILE	*fssetfile	__PR((fstream *fsp, FILE *f));
-extern	int	fsgetc		__PR((fstream *fsp));
-extern	size_t	fsgetlen	__PR((fstream *fsp));
-extern	void	fspushstr	__PR((fstream *fsp, char *ss));
-extern	void	fspushcha	__PR((fstream *fsp, int c));
+extern	fstream	*mkfstream(FILE *f, fstr_fun, fstr_rfun, fstr_efun);
+extern	fstream *fspush(fstream *fsp, fstr_efun efun);
+extern	fstream *fspop(fstream *fsp);
+extern	fstream *fspushed(fstream *fsp);
+extern	void	fsclose(fstream *fsp);
+extern	FILE	*fssetfile(fstream *fsp, FILE *f);
+extern	int	fsgetc(fstream *fsp);
+extern	size_t	fsgetlen(fstream *fsp);
+extern	void	fspushstr(fstream *fsp, char *ss);
+extern	void	fspushcha(fstream *fsp, int c);
 
 #ifdef	__cplusplus
 }

@@ -36,36 +36,9 @@
 extern "C" {
 #endif
 
-#ifdef	PROTOTYPES
-/*
- * For ANSI C-compilers prefer stdarg.h
- */
-#	ifdef	HAVE_STDARG_H
-#		ifndef	_INCL_STDARG_H
-#		include <stdarg.h>
-#		define	_INCL_STDARG_H
-#		endif
-#	else
-#		ifndef	_INCL_VARARGS_H
-#		include <varargs.h>
-#		define	_INCL_VARARGS_H
-#		endif
-#	endif
-#else
-/*
- * For K&R C-compilers prefer varargs.h
- */
-#	ifdef	HAVE_VARARGS_H
-#		ifndef	_INCL_VARARGS_H
-#		include <varargs.h>
-#		define	_INCL_VARARGS_H
-#		endif
-#	else
-#		ifndef	_INCL_STDARG_H
-#		include <stdarg.h>
-#		define	_INCL_STDARG_H
-#		endif
-#	endif
+#ifndef	_INCL_STDARG_H
+#include <stdarg.h>
+#define	_INCL_STDARG_H
 #endif
 
 #if (defined(__linux__) || defined(__linux) || defined(sun)) && \

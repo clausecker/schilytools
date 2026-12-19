@@ -15,7 +15,7 @@
 extern "C" {
 #endif
 
-extern int	 fnmatch __PR((const char *, const char *, int));
+extern int	fnmatch(const char *, const char *, int);
 
 #ifdef	__cplusplus
 }
@@ -90,7 +90,7 @@ extern "C" {
 #define	FNM_LEADING_DIR	0x20	/* Ignore /<tail> after Imatch. */
 #endif
 
-extern int	 js_fnmatch __PR((const char *, const char *, int));
+extern int	js_fnmatch(const char *, const char *, int);
 
 #if	!defined(HAVE_FNMATCH_IGNORECASE)
 #define	fnmatch	js_fnmatch

@@ -52,7 +52,7 @@ struct utsname {
 };
 
 #ifndef	HAVE_UNAME
-extern	int	uname	__PR((struct utsname *));
+extern	int	uname(struct utsname *);
 #endif
 
 #ifdef	__cplusplus

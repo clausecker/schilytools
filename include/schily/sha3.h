@@ -54,23 +54,19 @@ typedef struct sha3_ctx
 
 /* methods for calculating the hash function */
 
-void rhash_sha3_224_init __PR((sha3_ctx *ctx));
-void rhash_sha3_256_init __PR((sha3_ctx *ctx));
-void rhash_sha3_384_init __PR((sha3_ctx *ctx));
-void rhash_sha3_512_init __PR((sha3_ctx *ctx));
-void rhash_sha3_update __PR((sha3_ctx *ctx,
-				const unsigned char *msg,
-				size_t size));
-void rhash_sha3_final __PR((sha3_ctx *ctx, unsigned char *result));
+void rhash_sha3_224_init(sha3_ctx *ctx);
+void rhash_sha3_256_init(sha3_ctx *ctx);
+void rhash_sha3_384_init(sha3_ctx *ctx);
+void rhash_sha3_512_init(sha3_ctx *ctx);
+void rhash_sha3_update(sha3_ctx *ctx, const unsigned char *msg, size_t size);
+void rhash_sha3_final(sha3_ctx *ctx, unsigned char *result);
 
-void SHA3_224_Init	__PR((SHA3_CTX *ctx));
-void SHA3_256_Init	__PR((SHA3_CTX *ctx));
-void SHA3_384_Init	__PR((SHA3_CTX *ctx));
-void SHA3_512_Init	__PR((SHA3_CTX *ctx));
-void SHA3_Update	__PR((SHA3_CTX *ctx,
-				const unsigned char *msg,
-				size_t size));
-void SHA3_Final		__PR((unsigned char *result, SHA3_CTX *ctx));
+void SHA3_224_Init(SHA3_CTX *ctx);
+void SHA3_256_Init(SHA3_CTX *ctx);
+void SHA3_384_Init(SHA3_CTX *ctx);
+void SHA3_512_Init(SHA3_CTX *ctx);
+void SHA3_Update(SHA3_CTX *ctx, const unsigned char *msg, size_t size);
+void SHA3_Final(unsigned char *result, SHA3_CTX *ctx);
 
 #ifdef USE_KECCAK
 #define	rhash_keccak_224_init	rhash_sha3_224_init
@@ -78,7 +74,7 @@ void SHA3_Final		__PR((unsigned char *result, SHA3_CTX *ctx));
 #define	rhash_keccak_384_init	rhash_sha3_384_init
 #define	rhash_keccak_512_init	rhash_sha3_512_init
 #define	rhash_keccak_update	rhash_sha3_update
-void rhash_keccak_final	__PR((sha3_ctx *ctx, unsigned char *result));
+void rhash_keccak_final(sha3_ctx *ctx, unsigned char *result);
 #endif
 
 #endif	/* HAVE_LONGLONG */

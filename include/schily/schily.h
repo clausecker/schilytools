@@ -144,79 +144,74 @@ extern "C" {
 
 #ifdef	EOF	/* stdio.h has been included */
 
-extern	int	_cvmod __PR((const char *, int *, int *));
-extern	FILE	*_fcons __PR((FILE *, int, int));
-extern	FILE	*fdup __PR((FILE *));
-#if	!defined(fdown) || defined(PROTOTYPES)
-/*
- * We cannot declare fdown() with K&R in case that fdown() has been #define'd
- */
-extern	int	fdown __PR((FILE *));
+extern	int	_cvmod(const char *, int *, int *);
+extern	FILE	*_fcons(FILE *, int, int);
+extern	FILE	*fdup(FILE *);
+#ifndef	fdown
+extern	int	fdown(FILE *);
 #endif
-extern	int	js_fexecl __PR((const char *, FILE *, FILE *, FILE *,
-							const char *, ...));
-extern	int	js_fexecle __PR((const char *, FILE *, FILE *, FILE *,
-							const char *, ...));
+extern	int	js_fexecl(const char *, FILE *, FILE *, FILE *,
+							const char *, ...);
+extern	int	js_fexecle(const char *, FILE *, FILE *, FILE *,
+							const char *, ...);
 		/* 6th arg not const, fexecv forces av[ac] = NULL */
-extern	int	js_fexecv __PR((const char *, FILE *, FILE *, FILE *, int,
-							char **));
-extern	int	js_fexecve __PR((const char *, FILE *, FILE *, FILE *,
-					char * const *, char * const *));
-extern	int	js_fspawnv __PR((FILE *, FILE *, FILE *, int, char * const *));
-extern	int	js_fspawnl __PR((FILE *, FILE *, FILE *, const char *, ...));
-extern	int	js_fspawnv_nowait __PR((FILE *, FILE *, FILE *,
-					const char *, int, char *const*));
-extern	int	js_fgetline __PR((FILE *, char *, int));
+extern	int	js_fexecv(const char *, FILE *, FILE *, FILE *, int, char **);
+extern	int	js_fexecve(const char *, FILE *, FILE *, FILE *,
+					char * const *, char * const *);
+extern	int	js_fspawnv(FILE *, FILE *, FILE *, int, char * const *);
+extern	int	js_fspawnl(FILE *, FILE *, FILE *, const char *, ...);
+extern	int	js_fspawnv_nowait(FILE *, FILE *, FILE *,
+					const char *, int, char *const *);
+extern	int	js_fgetline(FILE *, char *, int);
 #ifdef	FOUND_SIZE_T
-extern	ssize_t	fgetaline __PR((FILE *, char **, size_t *));
-extern	ssize_t	getaline __PR((char **, size_t *));
+extern	ssize_t	fgetaline(FILE *, char **, size_t *);
+extern	ssize_t	getaline(char **, size_t *);
 #endif
-extern	int	fgetstr __PR((FILE *, char *, int));
-extern	int	file_getraise __PR((FILE *));
-extern	void	file_raise __PR((FILE *, int));
-extern	int	fileclose __PR((FILE *));
-extern	FILE	*fileluopen __PR((int, const char *));
-extern	FILE	*fileopen __PR((const char *, const char *));
+extern	int	fgetstr(FILE *, char *, int);
+extern	int	file_getraise(FILE *);
+extern	void	file_raise(FILE *, int);
+extern	int	fileclose(FILE *);
+extern	FILE	*fileluopen(int, const char *);
+extern	FILE	*fileopen(const char *, const char *);
 #ifdef	_SCHILY_TYPES_H
-extern	FILE	*filemopen __PR((const char *, const char *, mode_t));
+extern	FILE	*filemopen(const char *, const char *, mode_t);
 #endif
 #ifdef	FOUND_OFF_T
-extern	off_t	filepos __PR((FILE *));
+extern	off_t	filepos(FILE *);
 #endif
 #ifdef	FOUND_SIZE_T
-extern	ssize_t	fileread __PR((FILE *, void *, size_t));
-extern	ssize_t	ffileread __PR((FILE *, void *, size_t));
+extern	ssize_t	fileread(FILE *, void *, size_t);
+extern	ssize_t	ffileread(FILE *, void *, size_t);
 #endif
-extern	FILE	*filereopen __PR((const char *, const char *, FILE *));
+extern	FILE	*filereopen(const char *, const char *, FILE *);
 #ifdef	FOUND_OFF_T
-extern	int	fileseek __PR((FILE *, off_t));
-extern	off_t	filesize __PR((FILE *));
+extern	int	fileseek(FILE *, off_t);
+extern	off_t	filesize(FILE *);
 #endif
 #ifdef	S_IFMT
-extern	int	filestat __PR((FILE *, struct stat *));
+extern	int	filestat(FILE *, struct stat *);
 #endif
 #ifdef	FOUND_SIZE_T
-extern	ssize_t	filewrite __PR((FILE *, void *, size_t));
-extern	ssize_t	ffilewrite __PR((FILE *, void *, size_t));
+extern	ssize_t	filewrite(FILE *, void *, size_t);
+extern	ssize_t	ffilewrite(FILE *, void *, size_t);
 #endif
-extern	int	flush __PR((void));
-extern	int	fpipe __PR((FILE **));
+extern	int	flush(void);
+extern	int	fpipe(FILE **);
 #ifdef	__never__
-extern	int	fprintf __PR((FILE *, const char *, ...)) __printflike__(2, 3);
+extern	int	fprintf(FILE *, const char *, ...) __printflike__(2, 3);
 #endif
-extern	int	getbroken __PR((FILE *, char *, char, char **, int));
-extern	int	ofindline __PR((FILE *, char, const char *, int,
-							char **, int));
-extern	int	peekc __PR((FILE *));
+extern	int	getbroken(FILE *, char *, char, char **, int);
+extern	int	ofindline(FILE *, char, const char *, int, char **, int);
+extern	int	peekc(FILE *);
 
 #ifdef	__never_def__
 /*
  * We cannot define this or we may get into problems with DOS based systems.
  */
-extern	int	spawnv __PR((FILE *, FILE *, FILE *, int, char * const *));
-extern	int	spawnl __PR((FILE *, FILE *, FILE *, const char *, ...));
-extern	int	spawnv_nowait __PR((FILE *, FILE *, FILE *,
-					const char *, int, char *const*));
+extern	int	spawnv(FILE *, FILE *, FILE *, int, char * const *);
+extern	int	spawnl(FILE *, FILE *, FILE *, const char *, ...);
+extern	int	spawnv_nowait(FILE *, FILE *, FILE *,
+					const char *, int, char *const *);
 #endif	/* __never_def__ */
 #endif	/* EOF */
 
@@ -227,45 +222,43 @@ extern	int	spawnv_nowait __PR((FILE *, FILE *, FILE *,
 #define	RSPF_NOFOLLOW_LAST	0x02	/* Don't follow link in last pathcomp */
 
 #ifdef	FOUND_SIZE_T
-extern	char	*abspath __PR((const char *relp, char *absp, size_t asize));
-extern	char	*absnpath __PR((const char *relp, char *absp, size_t asize));
-extern	char	*absfpath __PR((const char *relp, char *absp, size_t asize,
-				int __flags));
+extern	char	*abspath(const char *relp, char *absp, size_t asize);
+extern	char	*absnpath(const char *relp, char *absp, size_t asize);
+extern	char	*absfpath(const char *relp, char *absp, size_t asize,
+				int __flags);
 #ifndef	HAVE_RESOLVEPATH
-extern	int	resolvepath __PR((const char *__path,
-				char *__buf, size_t __bufsiz));
+extern	int	resolvepath(const char *__path, char *__buf, size_t __bufsiz);
 #endif
-extern	int	resolvenpath __PR((const char *__path,
-				char *__buf, size_t __bufsiz));
-extern	int	resolvefpath __PR((const char *__path,
-				char *__buf, size_t __bufsiz, int __flags));
+extern	int	resolvenpath(const char *__path, char *__buf, size_t __bufsiz);
+extern	int	resolvefpath(const char *__path,
+				char *__buf, size_t __bufsiz, int __flags);
 #endif
 
 #ifdef	_SCHILY_TYPES_H
-extern	int	mkdirs __PR((char *, mode_t));
-extern	int	makedirs __PR((char *, mode_t, int __striplast));
+extern	int	mkdirs(char *, mode_t);
+extern	int	makedirs(char *, mode_t, int __striplast);
 #endif
 
-extern	int	lxchdir	__PR((char *));
+extern	int	lxchdir(char *);
 #ifdef	HAVE_FCHDIR
 #define	fdsetname(fd, name)	(0)
 #define	fdclosename(fd)		(0)
 #else
-extern	int	fdsetname __PR((int fd, const char *name));
-extern	int	fdclosename __PR((int fd));
+extern	int	fdsetname(int fd, const char *name);
+extern	int	fdclosename(int fd);
 #endif
-extern	int	diropen __PR((const char *));
-extern	int	dirrdopen __PR((const char *));
-extern	int	dirclose __PR((int));
+extern	int	diropen(const char *);
+extern	int	dirrdopen(const char *);
+extern	int	dirclose(int);
 
 struct save_wd {
 	int	fd;
 	char	*name;
 };
 
-extern int	savewd	__PR((struct save_wd *sp));
-extern void	closewd	__PR((struct save_wd *sp));
-extern int	restorewd __PR((struct save_wd *sp));
+extern int	savewd(struct save_wd *sp);
+extern void	closewd(struct save_wd *sp);
+extern int	restorewd(struct save_wd *sp);
 
 
 #ifdef	_SCHILY_UTYPES_H
@@ -274,28 +267,28 @@ typedef struct gnmult {
 	Llong	mult;
 } gnmult_t;
 
-extern	int	getllnum __PR((char *arg, Llong *lvalp));
-extern	int	getxnum	 __PR((char *arg, long *valp, gnmult_t *mult));
-extern	int	getllxnum __PR((char *arg, Llong *lvalp, gnmult_t *mult));
+extern	int	getllnum(char *arg, Llong *lvalp);
+extern	int	getxnum(char *arg, long *valp, gnmult_t *mult);
+extern	int	getllxnum(char *arg, Llong *lvalp, gnmult_t *mult);
 
-extern	int	getlltnum  __PR((char *arg, Llong *lvalp));
-extern	int	getxtnum  __PR((char *arg, time_t *valp, gnmult_t *mult));
-extern	int	getllxtnum __PR((char *arg, Llong *lvalp, gnmult_t *mult));
+extern	int	getlltnum(char *arg, Llong *lvalp);
+extern	int	getxtnum(char *arg, time_t *valp, gnmult_t *mult);
+extern	int	getllxtnum(char *arg, Llong *lvalp, gnmult_t *mult);
 #endif
-extern	int	getnum	__PR((char *arg, long *valp));
+extern	int	getnum(char *arg, long *valp);
 #ifdef	_SCHILY_TIME_H
-extern	int	gettnum	__PR((char *arg, time_t *valp));
+extern	int	gettnum(char *arg, time_t *valp);
 #endif
 
 #ifdef	_SCHILY_TIME_H
 
-extern	int		getnstimeofday	__PR((struct timespec *__tp));
-extern	int		setnstimeofday	__PR((struct timespec *__tp));
+extern	int		getnstimeofday(struct timespec *__tp);
+extern	int		setnstimeofday(struct timespec *__tp);
 
 #ifdef	_SCHILY_UTYPES_H
-extern	Llong		mklgmtime	__PR((struct tm *));
+extern	Llong		mklgmtime(struct tm *);
 #endif
-extern	time_t		mkgmtime	__PR((struct tm *));
+extern	time_t		mkgmtime(struct tm *);
 #endif
 
 
@@ -310,55 +303,55 @@ extern	time_t		mkgmtime	__PR((struct tm *));
 #define	GP_FPERM	4	/* TRUE if we implement find -perm	  */
 #define	GP_UMASK	8	/* TRUE if we implement umask		  */
 
-extern	int	getperm	__PR((FILE *f, char *perm, char *opname,
-				mode_t *modep, int smode, int flag));
-extern	void	permtostr	__PR((mode_t mode, char *));
+extern	int	getperm(FILE *f, char *perm, char *opname,
+				mode_t *modep, int smode, int flag);
+extern	void	permtostr(mode_t mode, char *);
 #endif
 #endif
 
 #ifdef	FOUND_SIZE_T
-extern	ssize_t	_niread __PR((int, void *, size_t));
-extern	ssize_t	_niwrite __PR((int, void *, size_t));
-extern	ssize_t	_nixread __PR((int, void *, size_t));
-extern	ssize_t	_nixwrite __PR((int, void *, size_t));
+extern	ssize_t	_niread(int, void *, size_t);
+extern	ssize_t	_niwrite(int, void *, size_t);
+extern	ssize_t	_nixread(int, void *, size_t);
+extern	ssize_t	_nixwrite(int, void *, size_t);
 #endif
-extern	int	_openfd __PR((const char *, int));
-extern	int	on_comerr __PR((void (*fun)(int, void *), void *arg));
+extern	int	_openfd(const char *, int);
+extern	int	on_comerr(void (*fun)(int, void *), void *arg);
 /*PRINTFLIKE1*/
-extern	void	comerr __PR((const char *, ...)) __printflike__(1, 2);
+extern	void	comerr(const char *, ...) __printflike__(1, 2);
 /*PRINTFLIKE2*/
-extern	void	xcomerr	 __PR((int, const char *, ...)) __printflike__(2, 3);
+extern	void	xcomerr(int, const char *, ...) __printflike__(2, 3);
 /*PRINTFLIKE2*/
-extern	void	comerrno __PR((int, const char *, ...)) __printflike__(2, 3);
+extern	void	comerrno(int, const char *, ...) __printflike__(2, 3);
 /*PRINTFLIKE3*/
-extern	void	xcomerrno __PR((int, int, const char *, ...)) __printflike__(3, 4);
+extern	void	xcomerrno(int, int, const char *, ...) __printflike__(3, 4);
 /*PRINTFLIKE1*/
-extern	int	errmsg __PR((const char *, ...)) __printflike__(1, 2);
+extern	int	errmsg(const char *, ...) __printflike__(1, 2);
 /*PRINTFLIKE2*/
-extern	int	errmsgno __PR((int, const char *, ...)) __printflike__(2, 3);
+extern	int	errmsgno(int, const char *, ...) __printflike__(2, 3);
 #ifdef	FOUND_SIZE_T
 /*PRINTFLIKE3*/
-extern	int	serrmsg __PR((char *, size_t, const char *, ...))
+extern	int	serrmsg(char *, size_t, const char *, ...)
 					__printflike__(3, 4);
 /*PRINTFLIKE4*/
-extern	int	serrmsgno __PR((int, char *, size_t, const char *, ...))
+extern	int	serrmsgno(int, char *, size_t, const char *, ...)
 					__printflike__(4, 5);
 #endif
-extern	void	comexit	__PR((int));
-extern	char	*errmsgstr __PR((int));
+extern	void	comexit(int);
+extern	char	*errmsgstr(int);
 
 /*PRINTFLIKE1*/
-extern	void	gtcomerr __PR((const char *, ...)) __printflike__(1, 2);
+extern	void	gtcomerr(const char *, ...) __printflike__(1, 2);
 /*PRINTFLIKE2*/
-extern	void	gtxcomerr __PR((int, const char *, ...)) __printflike__(2, 3);
+extern	void	gtxcomerr(int, const char *, ...) __printflike__(2, 3);
 /*PRINTFLIKE2*/
-extern	void	gtcomerrno __PR((int, const char *, ...)) __printflike__(2, 3);
+extern	void	gtcomerrno(int, const char *, ...) __printflike__(2, 3);
 /*PRINTFLIKE3*/
-extern	void	gtxcomerrno __PR((int, int, const char *, ...)) __printflike__(3, 4);
+extern	void	gtxcomerrno(int, int, const char *, ...) __printflike__(3, 4);
 /*PRINTFLIKE1*/
-extern	int	gterrmsg __PR((const char *, ...)) __printflike__(1, 2);
+extern	int	gterrmsg(const char *, ...) __printflike__(1, 2);
 /*PRINTFLIKE2*/
-extern	int	gterrmsgno __PR((int, const char *, ...)) __printflike__(2, 3);
+extern	int	gterrmsgno(int, const char *, ...) __printflike__(2, 3);
 
 #ifdef	GT_COMERR
 #define	comerr		gtcomerr
@@ -371,41 +364,41 @@ extern	int	gterrmsgno __PR((int, const char *, ...)) __printflike__(2, 3);
 
 #ifdef	EOF	/* stdio.h has been included */
 /*PRINTFLIKE2*/
-extern	void	fcomerr		__PR((FILE *, const char *, ...))
+extern	void	fcomerr(FILE *, const char *, ...)
 					__printflike__(2, 3);
 /*PRINTFLIKE3*/
-extern	void	fxcomerr	__PR((FILE *, int, const char *, ...))
+extern	void	fxcomerr(FILE *, int, const char *, ...)
 					__printflike__(3, 4);
 /*PRINTFLIKE3*/
-extern	void	fcomerrno	__PR((FILE *, int, const char *, ...))
+extern	void	fcomerrno(FILE *, int, const char *, ...)
 					__printflike__(3, 4);
 /*PRINTFLIKE4*/
-extern	void	fxcomerrno	__PR((FILE *, int, int, const char *, ...))
+extern	void	fxcomerrno(FILE *, int, int, const char *, ...)
 					__printflike__(4, 5);
 /*PRINTFLIKE2*/
-extern	int	ferrmsg		__PR((FILE *, const char *, ...))
+extern	int	ferrmsg(FILE *, const char *, ...)
 					__printflike__(2, 3);
 /*PRINTFLIKE3*/
-extern	int	ferrmsgno	__PR((FILE *, int, const char *, ...))
+extern	int	ferrmsgno(FILE *, int, const char *, ...)
 					__printflike__(3, 4);
 
 /*PRINTFLIKE2*/
-extern	void	fgtcomerr	__PR((FILE *, const char *, ...))
+extern	void	fgtcomerr(FILE *, const char *, ...)
 					__printflike__(2, 3);
 /*PRINTFLIKE3*/
-extern	void	fgtxcomerr	__PR((FILE *, int, const char *, ...))
+extern	void	fgtxcomerr(FILE *, int, const char *, ...)
 					__printflike__(3, 4);
 /*PRINTFLIKE3*/
-extern	void	fgtcomerrno	__PR((FILE *, int, const char *, ...))
+extern	void	fgtcomerrno(FILE *, int, const char *, ...)
 					__printflike__(3, 4);
 /*PRINTFLIKE4*/
-extern	void	fgtxcomerrno	__PR((FILE *, int, int, const char *, ...))
+extern	void	fgtxcomerrno(FILE *, int, int, const char *, ...)
 					__printflike__(4, 5);
 /*PRINTFLIKE2*/
-extern	int	fgterrmsg	__PR((FILE *, const char *, ...))
+extern	int	fgterrmsg(FILE *, const char *, ...)
 					__printflike__(2, 3);
 /*PRINTFLIKE3*/
-extern	int	fgterrmsgno	__PR((FILE *, int, const char *, ...))
+extern	int	fgterrmsgno(FILE *, int, const char *, ...)
 					__printflike__(3, 4);
 
 #ifdef	GT_COMERR
@@ -425,15 +418,14 @@ extern	int	fgterrmsgno	__PR((FILE *, int, const char *, ...))
 #define	COMERR_EXIT	1	/* Exit program, map (X % 256) != X to -64 */
 #define	COMERR_EXCODE	2	/* Exit program, do not map exit codes	*/
 /*PRINTFLIKE5*/
-extern	int	_comerr		__PR((FILE *, int, int, int,
-						const char *, va_list));
+extern	int	_comerr(FILE *, int, int, int, const char *, va_list);
 #endif	/* _SCHILY_VARARGS_H */
 #endif	/* EOF */
 
 /*PRINTFLIKE1*/
-extern	int	error __PR((const char *, ...)) __printflike__(1, 2);
+extern	int	error(const char *, ...) __printflike__(1, 2);
 /*PRINTFLIKE1*/
-extern	int	gterror __PR((const char *, ...)) __printflike__(1, 2);
+extern	int	gterror(const char *, ...) __printflike__(1, 2);
 
 #ifdef	GT_ERROR
 #undef	error
@@ -441,52 +433,51 @@ extern	int	gterror __PR((const char *, ...)) __printflike__(1, 2);
 #endif
 
 #ifdef	FOUND_SIZE_T
-extern	char	*fillbytes __PR((void *, ssize_t, char));
-extern	char	*zerobytes __PR((void *, ssize_t));
-extern	char	*findbytes __PR((const void *, ssize_t, char));
+extern	char	*fillbytes(void *, ssize_t, char);
+extern	char	*zerobytes(void *, ssize_t);
+extern	char	*findbytes(const void *, ssize_t, char);
 #endif
-extern	char	*findinpath __PR((char *__name, int __mode,
-					BOOL __plain_file, char *__path));
-extern	int	findline __PR((const char *, char, const char *,
-							int, char **, int));
-extern	int	js_getline __PR((char *, int));
-extern	int	getstr __PR((char *, int));
-extern	int	breakline __PR((char *, char, char **, int));
-extern	int	getallargs __PR((int *, char * const**, const char *, ...));
-extern	int	getargs __PR((int *, char * const**, const char *, ...));
-extern	int	getfiles __PR((int *, char * const**, const char *));
-extern	char	*astoi __PR((const char *, int *));
-extern	char	*astol __PR((const char *, long *));
-extern	char	*astolb __PR((const char *, long *, int base));
+extern	char	*findinpath(char *__name, int __mode,
+					BOOL __plain_file, char *__path);
+extern	int	findline(const char *, char, const char *, int, char **, int);
+extern	int	js_getline(char *, int);
+extern	int	getstr(char *, int);
+extern	int	breakline(char *, char, char **, int);
+extern	int	getallargs(int *, char * const **, const char *, ...);
+extern	int	getargs(int *, char * const **, const char *, ...);
+extern	int	getfiles(int *, char * const **, const char *);
+extern	char	*astoi(const char *, int *);
+extern	char	*astol(const char *, long *);
+extern	char	*astolb(const char *, long *, int base);
 #ifdef	_SCHILY_UTYPES_H
-extern	char	*astoll __PR((const char *, Llong *));
-extern	char	*astollb __PR((const char *, Llong *, int));
-extern	char	*astoull __PR((const char *, Ullong *));
-extern	char	*astoullb __PR((const char *, Ullong *, int));
+extern	char	*astoll(const char *, Llong *);
+extern	char	*astollb(const char *, Llong *, int);
+extern	char	*astoull(const char *, Ullong *);
+extern	char	*astoullb(const char *, Ullong *, int);
 #endif
 
-extern	int		patcompile __PR((const unsigned char *, int, int *));
-extern	unsigned char	*patmatch __PR((const unsigned char *, const int *,
+extern	int		patcompile(const unsigned char *, int, int *);
+extern	unsigned char	*patmatch(const unsigned char *, const int *,
 					const unsigned char *,
-					int, int, int, int[]));
-extern	unsigned char	*patlmatch __PR((const unsigned char *, const int *,
+					int, int, int, int[]);
+extern	unsigned char	*patlmatch(const unsigned char *, const int *,
 					const unsigned char *,
-					int, int, int, int[]));
+					int, int, int, int[]);
 
 #ifdef	__never__
-extern	int	printf __PR((const char *, ...)) __printflike__(1, 2);
+extern	int	printf(const char *, ...) __printflike__(1, 2);
 #endif
 #ifdef	FOUND_SIZE_T
-extern	char	*movebytes __PR((const void *, void *, ssize_t));
-extern	char	*movecbytes __PR((const void *, void *, int, size_t));
+extern	char	*movebytes(const void *, void *, ssize_t);
+extern	char	*movecbytes(const void *, void *, int, size_t);
 #endif
 
-extern	void	save_args __PR((int, char **));
-extern	int	saved_ac __PR((void));
-extern	char	**saved_av __PR((void));
-extern	char	*saved_av0 __PR((void));
-extern	char	*searchfileinpath __PR((char *__name, int __mode,
-					int __file_mode, char *__path));
+extern	void	save_args(int, char **);
+extern	int	saved_ac(void);
+extern	char	**saved_av(void);
+extern	char	*saved_av0(void);
+extern	char	*searchfileinpath(char *__name, int __mode,
+					int __file_mode, char *__path);
 #define	SIP_ANY_FILE	0x00	/* Search for any file type		*/
 #define	SIP_PLAIN_FILE	0x01	/* Search for plain files - not dirs	*/
 #define	SIP_NO_PATH	0x10	/* Do not do PATH search		*/
@@ -495,94 +486,89 @@ extern	char	*searchfileinpath __PR((char *__name, int __mode,
 #define	SIP_TYPE_MASK	0x0F	/* Mask file type related bits		*/
 
 #ifndef	seterrno
-extern	int	seterrno __PR((int));
+extern	int	seterrno(int);
 #endif
-extern	void	set_progname __PR((const char *));
-extern	char	*get_progname __PR((void));
-extern	char	*get_progpath __PR((void));
-extern	char	*getexecpath __PR((void));
+extern	void	set_progname(const char *);
+extern	char	*get_progname(void);
+extern	char	*get_progpath(void);
+extern	char	*getexecpath(void);
 
-extern	void	setfp __PR((void * const *));
-extern	int	wait_chld __PR((int));		/* for fspawnv_nowait() */
-extern	int	geterrno __PR((void));
-extern	void	raisecond __PR((const char *, long));
+extern	void	setfp(void * const *);
+extern	int	wait_chld(int);		/* for fspawnv_nowait() */
+extern	int	geterrno(void);
+extern	void	raisecond(const char *, long);
 #ifdef	__never__
 /*
  * sprintf() may be declared incorrectly somewhere else
  * e.g. in old BSD include files
  */
-extern	int	sprintf __PR((char *, const char *, ...));
+extern	int	sprintf(char *, const char *, ...);
 #endif
-extern	char	*ovstrcpy __PR((char *, const char *));
-extern	char	*strcatl __PR((char *, ...));
+extern	char	*ovstrcpy(char *, const char *);
+extern	char	*strcatl(char *, ...);
 #ifdef	FOUND_SIZE_T
-extern	size_t	strlcatl __PR((char *, size_t, ...));
+extern	size_t	strlcatl(char *, size_t, ...);
 #endif
-extern	int	streql __PR((const char *, const char *));
+extern	int	streql(const char *, const char *);
 #ifdef	_SCHILY_WCHAR_H
-extern	wchar_t	*wcscatl __PR((wchar_t *, ...));
+extern	wchar_t	*wcscatl(wchar_t *, ...);
 #ifdef	FOUND_SIZE_T
-extern	size_t	wcslcatl __PR((wchar_t *, size_t, ...));
+extern	size_t	wcslcatl(wchar_t *, size_t, ...);
 #endif
-extern	int	wcseql __PR((const wchar_t *, const wchar_t *));
+extern	int	wcseql(const wchar_t *, const wchar_t *);
 #endif
 #ifdef	va_arg
-extern	int	format __PR((void (*)(char, void *), void *, const char *,
-							va_list));
-extern	int	fprformat __PR((void *, const char *, va_list));
+extern	int	format(void (*)(char, void *), void *, const char *, va_list);
+extern	int	fprformat(void *, const char *, va_list);
 #else
-extern	int	format __PR((void (*)(char, void *), void *, const char *, void *));
-extern	int	fprformat __PR((void *, const char *, void *));
+extern	int	format(void (*)(char, void *), void *, const char *, void *);
+extern	int	fprformat(void *, const char *, void *);
 #endif
 
-extern	int	ftoes __PR((char *, double, int, int));
-extern	int	ftofs __PR((char *, double, int, int));
+extern	int	ftoes(char *, double, int, int);
+extern	int	ftofs(char *, double, int, int);
 #ifdef	HAVE_LONGDOUBLE
-extern	int	qftoes __PR((char *, long double, int, int));
-extern	int	qftofs __PR((char *, long double, int, int));
+extern	int	qftoes(char *, long double, int, int);
+extern	int	qftofs(char *, long double, int, int);
 #endif
 
 /*PRINTFLIKE1*/
-extern	int	js_error __PR((const char *, ...)) __printflike__(1, 2);
+extern	int	js_error(const char *, ...) __printflike__(1, 2);
 /*PRINTFLIKE2*/
-extern	int	js_dprintf	__PR((int, const char *, ...))
-							__printflike__(2, 3);
+extern	int	js_dprintf(int, const char *, ...) __printflike__(2, 3);
 #ifdef	EOF	/* stdio.h has been included */
 /*PRINTFLIKE2*/
-extern	int	js_fprintf	__PR((FILE *, const char *, ...))
-							__printflike__(2, 3);
+extern	int	js_fprintf(FILE *, const char *, ...) __printflike__(2, 3);
 #endif	/* EOF */
 /*PRINTFLIKE1*/
-extern	int	js_printf	__PR((const char *, ...)) __printflike__(1, 2);
+extern	int	js_printf(const char *, ...) __printflike__(1, 2);
 #ifdef	FOUND_SIZE_T
 /*PRINTFLIKE3*/
-extern	int	js_snprintf	__PR((char *, size_t, const char *, ...))
+extern	int	js_snprintf(char *, size_t, const char *, ...)
 							__printflike__(3, 4);
 #endif
 /*PRINTFLIKE2*/
-extern	int	js_sprintf	__PR((char *, const char *, ...))
-							__printflike__(2, 3);
+extern	int	js_sprintf(char *, const char *, ...) __printflike__(2, 3);
 
 #ifdef	EOF	/* stdio.h has been included */
 /*PRINTFLIKE2*/
-extern	int	fgtprintf	__PR((FILE *, const char *, ...))
-							__printflike__(2, 3);
+extern	int	fgtprintf(FILE *, const char *, ...) __printflike__(2, 3);
 #endif	/* EOF */
 /*PRINTFLIKE1*/
-extern	int	gtprintf	__PR((const char *, ...)) __printflike__(1, 2);
+extern	int	gtprintf(const char *, ...) __printflike__(1, 2);
 
 #ifdef	FOUND_SIZE_T
-extern	void	swabbytes	__PR((void *, ssize_t));
+extern	void	swabbytes(void *, ssize_t);
 #endif
-extern	char	**getmainfp	__PR((void));
-extern	char	**getavp	__PR((void));
-extern	char	*getav0		__PR((void));
-extern	void	**getfp		__PR((void));
-extern	int	flush_reg_windows __PR((int));
+extern	char	**getmainfp(void);
+extern	char	**getavp(void);
+extern	char	*getav0(void);
+extern	void	**getfp(void);
+extern	int	flush_reg_windows(int);
 #ifdef	FOUND_SIZE_T
-extern	ssize_t	cmpbytes	__PR((const void *, const void *, ssize_t));
-extern	int	cmpmbytes	__PR((const void *, const void *, ssize_t));
-extern	ssize_t	cmpnullbytes	__PR((const void *, ssize_t));
+extern	ssize_t	cmpbytes(const void *, const void *, ssize_t);
+extern	int	cmpmbytes(const void *, const void *, ssize_t);
+extern	ssize_t	cmpnullbytes(const void *, ssize_t);
 #endif
 
 #ifdef	nonono
@@ -590,22 +576,22 @@ extern	ssize_t	cmpnullbytes	__PR((const void *, ssize_t));
 /*
  * To allow this, we need to figure out how to do autoconfiguration for off64_t
  */
-extern	FILE	*_fcons64	__PR((FILE *, int, int));
-extern	FILE	*fdup64		__PR((FILE *));
-extern	FILE	*fileluopen64	__PR((int, const char *));
-extern	FILE	*fileopen64	__PR((const char *, const char *));
+extern	FILE	*_fcons64(FILE *, int, int);
+extern	FILE	*fdup64(FILE *);
+extern	FILE	*fileluopen64(int, const char *);
+extern	FILE	*fileopen64(const char *, const char *);
 #ifdef	FOUND_OFF_T
-extern	off64_t	filepos64	__PR((FILE *));
+extern	off64_t	filepos64(FILE *);
 #endif
-extern	FILE	*filereopen64	__PR((const char *, const char *, FILE *));
+extern	FILE	*filereopen64(const char *, const char *, FILE *);
 #ifdef	FOUND_OFF_T
-extern	int	fileseek64	__PR((FILE *, off64_t));
-extern	off64_t	filesize64	__PR((FILE *));
+extern	int	fileseek64(FILE *, off64_t);
+extern	off64_t	filesize64(FILE *);
 #endif
 #ifdef	S_IFMT
-extern	int	filestat64	__PR((FILE *, struct stat *));
+extern	int	filestat64(FILE *, struct stat *);
 #endif
-extern	int	_openfd64	__PR((const char *, int));
+extern	int	_openfd64(const char *, int);
 #endif
 #endif
 
@@ -662,12 +648,12 @@ extern	int	_openfd64	__PR((const char *, int));
 #define	fspawnl		js_fspawnl
 #endif
 
-extern	int	js_mexval	__PR((int exval));
+extern	int	js_mexval(int exval);
 #ifdef	FOUND_SIZE_T
-extern	void	*js_malloc	__PR((size_t size, char *msg));
-extern	void	*js_realloc	__PR((void *ptr, size_t size, char *msg));
+extern	void	*js_malloc(size_t size, char *msg);
+extern	void	*js_realloc(void *ptr, size_t size, char *msg);
 #endif
-extern	char	*js_savestr	__PR((const char *s));
+extern	char	*js_savestr(const char *s);
 
 #ifdef	_SCHILY_JMPDEFS_H
 
@@ -679,23 +665,23 @@ extern	char	*js_savestr	__PR((const char *s));
 #define	JM_EXIT		((sigjmps_t *)-1) /* Call comexit(errno) instead */
 #define	JM_RETURN	((sigjmps_t *)0)  /* Return instead		 */
 
-extern	int	js_jmexval	__PR((int exval));
+extern	int	js_jmexval(int exval);
 #ifdef	FOUND_SIZE_T
-extern	void	*js_jmalloc	__PR((size_t size, char *msg, sigjmps_t *jmp));
-extern	void	*js_jrealloc	__PR((void *ptr, size_t size, char *msg,
-							sigjmps_t *jmp));
+extern	void	*js_jmalloc(size_t size, char *msg, sigjmps_t *jmp);
+extern	void	*js_jrealloc(void *ptr, size_t size, char *msg,
+							sigjmps_t *jmp);
 #endif
-extern	char	*js_jsavestr	__PR((const char *s, sigjmps_t *jmp));
+extern	char	*js_jsavestr(const char *s, sigjmps_t *jmp);
 
-extern	int	js_fjmexval	__PR((int exval));
+extern	int	js_fjmexval(int exval);
 #ifdef	EOF	/* stdio.h has been included */
 #ifdef	FOUND_SIZE_T
-extern	void	*js_fjmalloc	__PR((FILE *f, size_t size, char *msg,
-						sigjmps_t *jmp));
-extern	void	*js_fjrealloc	__PR((FILE *f, void *ptr, size_t size,
-						char *msg, sigjmps_t *jmp));
+extern	void	*js_fjmalloc(FILE *f, size_t size, char *msg,
+						sigjmps_t *jmp);
+extern	void	*js_fjrealloc(FILE *f, void *ptr, size_t size,
+						char *msg, sigjmps_t *jmp);
 #endif
-extern	char	*js_fjsavestr	__PR((FILE *f, const char *s, sigjmps_t *jmp));
+extern	char	*js_fjsavestr(FILE *f, const char *s, sigjmps_t *jmp);
 #endif	/* EOF */
 #endif	/* _SCHILY_JMPDEFS_H */
 

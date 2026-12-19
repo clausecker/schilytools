@@ -37,17 +37,15 @@ typedef struct {
 extern "C" {
 #endif
 
-extern	void	SHA1Init	__PR((SHA1_CTX *));
-extern	void	SHA1Pad		__PR((SHA1_CTX *));
-extern	void	SHA1Transform	__PR((UInt32_t [5],
-					const UInt8_t [SHA1_BLOCK_LENGTH]));
-extern	void	SHA1Update	__PR((SHA1_CTX *, const UInt8_t *, size_t));
-extern	void	SHA1Final	__PR((UInt8_t [SHA1_DIGEST_LENGTH],
-					SHA1_CTX *));
-extern	char	*SHA1End	__PR((SHA1_CTX *, char *));
-extern	char	*SHA1File	__PR((const char *, char *));
-extern	char	*SHA1FileChunk	__PR((const char *, char *, off_t, off_t));
-extern	char	*SHA1Data	__PR((const UInt8_t *, size_t, char *));
+extern	void	SHA1Init(SHA1_CTX *);
+extern	void	SHA1Pad(SHA1_CTX *);
+extern	void	SHA1Transform(UInt32_t [5], const UInt8_t [SHA1_BLOCK_LENGTH]);
+extern	void	SHA1Update(SHA1_CTX *, const UInt8_t *, size_t);
+extern	void	SHA1Final(UInt8_t [SHA1_DIGEST_LENGTH], SHA1_CTX *);
+extern	char	*SHA1End(SHA1_CTX *, char *);
+extern	char	*SHA1File(const char *, char *);
+extern	char	*SHA1FileChunk(const char *, char *, off_t, off_t);
+extern	char	*SHA1Data(const UInt8_t *, size_t, char *);
 
 #ifdef	__cplusplus
 }

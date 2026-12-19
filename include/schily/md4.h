@@ -41,16 +41,15 @@ typedef struct MD4Context {
 extern "C" {
 #endif
 
-extern void	 MD4Init	__PR((MD4_CTX *));
-extern void	 MD4Update	__PR((MD4_CTX *, const void *, size_t));
-extern void	 MD4Pad		__PR((MD4_CTX *));
-extern void	 MD4Final	__PR((UInt8_t [MD4_DIGEST_LENGTH], MD4_CTX *));
-extern void	 MD4Transform	__PR((UInt32_t [4],
-					const UInt8_t [MD4_BLOCK_LENGTH]));
-extern char	*MD4End		__PR((MD4_CTX *, char *));
-extern char	*MD4File	__PR((const char *, char *));
-extern char	*MD4FileChunk	__PR((const char *, char *, off_t, off_t));
-extern char	*MD4Data	__PR((const UInt8_t *, size_t, char *));
+extern void	 MD4Init(MD4_CTX *);
+extern void	 MD4Update(MD4_CTX *, const void *, size_t);
+extern void	 MD4Pad(MD4_CTX *);
+extern void	 MD4Final(UInt8_t [MD4_DIGEST_LENGTH], MD4_CTX *);
+extern void	 MD4Transform(UInt32_t [4], const UInt8_t [MD4_BLOCK_LENGTH]);
+extern char	*MD4End(MD4_CTX *, char *);
+extern char	*MD4File(const char *, char *);
+extern char	*MD4FileChunk(const char *, char *, off_t, off_t);
+extern char	*MD4Data(const UInt8_t *, size_t, char *);
 
 #ifdef	__cplusplus
 }

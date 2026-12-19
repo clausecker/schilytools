@@ -143,14 +143,14 @@ extern	char	**environ;
  * wrong prototype is in io.h). Avoid to redefine the broken MS stuff with
  * correct prototypes.
  */
-extern	int	access	__PR((const char *, int));
-extern	int	close	__PR((int));
-extern	int	dup	__PR((int));
-extern	int	dup2	__PR((int, int));
-extern	int	link	__PR((const char *, const char *));
-extern	int	read	__PR((int, void *, size_t));
-extern	int	unlink	__PR((const char *));
-extern	int	write	__PR((int, const void *, size_t));
+extern	int	access(const char *, int);
+extern	int	close(int);
+extern	int	dup(int);
+extern	int	dup2(int, int);
+extern	int	link(const char *, const char *);
+extern	int	read(int, void *, size_t);
+extern	int	unlink(const char *);
+extern	int	write(int, const void *, size_t);
 #endif
 #if !defined(_MSC_VER) && !defined(__MINGW32__)
 /*
@@ -158,7 +158,7 @@ extern	int	write	__PR((int, const void *, size_t));
  * wrong prototype is in stdlib.h). Avoid to redefine the broken MS stuff with
  * correct prototypes.
  */
-extern	void	_exit	__PR((int));
+extern	void	_exit(int);
 #endif
 #endif
 

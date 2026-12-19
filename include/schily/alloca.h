@@ -56,11 +56,7 @@ extern "C" {
 					/*
 					 * predefined by HP cc +Olibcalls
 					 */
-#					ifdef	PROTOTYPES
-						extern void *alloca();
-#					else
-						extern char *alloca();
-#					endif
+					extern void *alloca();
 #ifdef	__cplusplus
 }
 #endif

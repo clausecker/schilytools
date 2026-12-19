@@ -110,10 +110,10 @@ extern "C" {
 #endif
 
 #ifndef	HAVE_WCTYPE
-extern	wctype_t	wctype		__PR((const char *));
+extern	wctype_t	wctype(const char *);
 #endif
 #ifndef	HAVE_ISWCTYPE
-extern	int		iswctype	__PR((wint_t, wctype_t));
+extern	int		iswctype(wint_t, wctype_t);
 #endif
 
 #ifdef	__cplusplus

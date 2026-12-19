@@ -31,12 +31,12 @@
 extern "C" {
 #endif
 
-extern	BOOL	ic_nameuid	__PR((char *name, int namelen, uid_t uid));
-extern	BOOL	ic_uidname	__PR((char *name, int namelen, uid_t *uidp));
-extern	BOOL	ic_namegid	__PR((char *name, int namelen, gid_t gid));
-extern	BOOL 	ic_gidname	__PR((char *name, int namelen, gid_t *gidp));
-extern	uid_t	ic_uid_nobody	__PR((void));
-extern	gid_t	ic_gid_nobody	__PR((void));
+extern	BOOL	ic_nameuid(char *name, int namelen, uid_t uid);
+extern	BOOL	ic_uidname(char *name, int namelen, uid_t *uidp);
+extern	BOOL	ic_namegid(char *name, int namelen, gid_t gid);
+extern	BOOL	ic_gidname(char *name, int namelen, gid_t *gidp);
+extern	uid_t	ic_uid_nobody(void);
+extern	gid_t	ic_gid_nobody(void);
 
 #ifdef	__cplusplus
 }

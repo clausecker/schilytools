@@ -55,20 +55,11 @@ extern "C" {
 #define	HIBITS		((short)(1 << (BITS(short) - 1)))
 #endif
 
-#if defined(__STDC__)
 #ifndef	HIBITI
 #define	HIBITI		(1U << (BITS(int) - 1))
 #endif
 #ifndef	HIBITL
 #define	HIBITL		(1UL << (BITS(long) - 1))
-#endif
-#else
-#ifndef	HIBITI
-#define	HIBITI		((unsigned)1 << (BITS(int) - 1))
-#endif
-#ifndef	HIBITL
-#define	HIBITL		(1L << (BITS(long) - 1))
-#endif
 #endif
 
 #ifndef	MAXSHORT

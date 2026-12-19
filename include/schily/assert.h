@@ -37,11 +37,7 @@
 #ifdef	NDEBUG
 #define	assert(ignore)	((void) 0)
 #else
-#if	defined(__STDC__)
 #define	assert(exp) (void)((exp) || (__assert(#exp, __FILE__, __LINE__), 0))
-#else
-#define	assert(exp) (void)((exp) || (__assert("exp", __FILE__, __LINE__), 0))
-#endif
 #endif
 
 #endif	/* !HAVE_ASSERT_H */

@@ -40,7 +40,7 @@ extern "C" {
 #endif
 
 #ifdef JOS
-	extern char	*gwd();
+	extern char	*gwd(char *);
 #	define		getcwd(b, len)	gwd(b)
 #else
 #	ifndef	HAVE_GETCWD

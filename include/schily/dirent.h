@@ -210,9 +210,9 @@ typedef struct _dirent {
 #endif
 	} DIR;
 
-extern	DIR		*opendir __PR((const char *));
-extern	int		closedir __PR((DIR *));
-extern	struct dirent	*readdir __PR((DIR *));
+extern	DIR		*opendir(const char *);
+extern	int		closedir(DIR *);
+extern	struct dirent	*readdir(DIR *);
 
 #endif	/* NEED_READDIR */
 

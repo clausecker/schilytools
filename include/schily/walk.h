@@ -86,12 +86,12 @@ extern "C" {
 #define	WALK_SLN	7	/* Symbolic Link points to nonexistent file */
 
 #ifndef	__sqfun_t_defined
-typedef	int	(*sqfun_t)	__PR((void *arg));
+typedef	int	(*sqfun_t)(void *arg);
 #define	__sqfun_t_defined
 #endif
 
 #ifndef	__cbfun_t_defined
-typedef	int	(*cbfun_t)	__PR((int ac, char  **argv));
+typedef	int	(*cbfun_t)(int ac, char **argv);
 #define	__cbfun_t_defined
 #endif
 
@@ -132,19 +132,18 @@ struct WALK {
 #define	WALK_WF_CHMOD	8192	/* (*walkfun)(): changed st_mode */
 #define	WALK_WF_CHTIME	16384	/* (*walkfun)(): changed st_mtime or st_ctime */
 
-typedef	int	(*walkfun)	__PR((char *_nm, struct stat *_fs, int _type,
-						struct WALK *_state));
+typedef	int	(*walkfun)(char *_nm, struct stat *_fs, int _type,
+				struct WALK *_state);
 
-extern	int	treewalk	__PR((char *_nm, walkfun _fn,
-						struct WALK *_state));
-extern	void	walkinitstate	__PR((struct WALK *_state));
-extern	void	*walkopen	__PR((struct WALK *_state));
-extern	int	walkgethome	__PR((struct WALK *_state));
-extern	int	walkhome	__PR((struct WALK *_state));
-extern	int	walkcwd		__PR((struct WALK *_state));
-extern	int	walkclose	__PR((struct WALK *_state));
-extern	size_t	walknlen	__PR((struct WALK *_state));
-extern	void	walksname	__PR((char *_nm, struct WALK *_state));
+extern	int	treewalk(char *_nm, walkfun _fn, struct WALK *_state);
+extern	void	walkinitstate(struct WALK *_state);
+extern	void	*walkopen(struct WALK *_state);
+extern	int	walkgethome(struct WALK *_state);
+extern	int	walkhome(struct WALK *_state);
+extern	int	walkcwd(struct WALK *_state);
+extern	int	walkclose(struct WALK *_state);
+extern	size_t	walknlen(struct WALK *_state);
+extern	void	walksname(char *_nm, struct WALK *_state);
 
 #ifdef	__cplusplus
 }

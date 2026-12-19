@@ -53,9 +53,9 @@ extern "C" {
 #endif
 
 #ifndef	seterrno
-extern	int	seterrno __PR((int));
+extern	int	seterrno(int);
 #endif
-extern	int	geterrno __PR((void));
+extern	int	geterrno(void);
 
 #ifdef	__cplusplus
 }

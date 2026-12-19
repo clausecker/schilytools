@@ -32,18 +32,20 @@ typedef struct {
 #define BLAKE2S_128_DIGEST_LENGTH 16
 #define BLAKE2S_256_DIGEST_LENGTH 32
 
-extern int	BLAKE2s_Init	__PR((BLAKE2s_CTX *ctx, size_t outlen,
-				      const void *key, size_t keylen));
-extern void	BLAKE2s_Update	__PR((BLAKE2s_CTX *ctx,
-				      const void *in, size_t inlen));
-extern void	BLAKE2s_Final	__PR((BLAKE2s_CTX *ctx, void *out));
+extern int	BLAKE2s_Init(BLAKE2s_CTX *ctx, size_t outlen,
+				const void *key, size_t keylen);
+extern void	BLAKE2s_Update(BLAKE2s_CTX *ctx,
+				const void *in, size_t inlen);
+extern void	BLAKE2s_Final(BLAKE2s_CTX *ctx, void *out);
 
 /* Convenience functions for mdigest(1L) */
-extern int	BLAKE2s_128_Init	__PR((BLAKE2s_CTX *ctx));
-extern int	BLAKE2s_256_Init	__PR((BLAKE2s_CTX *ctx));
+extern int	BLAKE2s_128_Init(BLAKE2s_CTX *ctx);
+extern int	BLAKE2s_256_Init(BLAKE2s_CTX *ctx);
 
-extern void	BLAKE2s_128_Final	__PR((UInt8_t[BLAKE2S_128_DIGEST_LENGTH], BLAKE2s_CTX *ctx));
-extern void	BLAKE2s_256_Final	__PR((UInt8_t[BLAKE2S_256_DIGEST_LENGTH], BLAKE2s_CTX *ctx));
+extern void	BLAKE2s_128_Final(UInt8_t[BLAKE2S_128_DIGEST_LENGTH],
+				BLAKE2s_CTX *ctx);
+extern void	BLAKE2s_256_Final(UInt8_t[BLAKE2S_256_DIGEST_LENGTH],
+				BLAKE2s_CTX *ctx);
 
 #ifdef	HAVE_LONGLONG
 
@@ -62,18 +64,20 @@ typedef struct {
 #define BLAKE2B_256_DIGEST_LENGTH 32
 #define BLAKE2B_512_DIGEST_LENGTH 64
 
-extern int	BLAKE2b_Init	__PR((BLAKE2b_CTX *ctx, size_t outlen,
-				      const void *key, size_t keylen));
-extern void	BLAKE2b_Update	__PR((BLAKE2b_CTX *ctx,
-				      const void *in, size_t inlen));
-extern void	BLAKE2b_Final	__PR((BLAKE2b_CTX *ctx, void *out));
+extern int	BLAKE2b_Init(BLAKE2b_CTX *ctx, size_t outlen,
+				const void *key, size_t keylen);
+extern void	BLAKE2b_Update(BLAKE2b_CTX *ctx,
+				const void *in, size_t inlen);
+extern void	BLAKE2b_Final(BLAKE2b_CTX *ctx, void *out);
 
 /* Convenience functions for mdigest(1L) */
-extern int	BLAKE2b_256_Init	__PR((BLAKE2b_CTX *ctx));
-extern int	BLAKE2b_512_Init	__PR((BLAKE2b_CTX *ctx));
+extern int	BLAKE2b_256_Init(BLAKE2b_CTX *ctx);
+extern int	BLAKE2b_512_Init(BLAKE2b_CTX *ctx);
 
-extern void	BLAKE2b_256_Final	__PR((UInt8_t[BLAKE2B_256_DIGEST_LENGTH], BLAKE2b_CTX *ctx));
-extern void	BLAKE2b_512_Final	__PR((UInt8_t[BLAKE2B_512_DIGEST_LENGTH], BLAKE2b_CTX *ctx));
+extern void	BLAKE2b_256_Final(UInt8_t[BLAKE2B_256_DIGEST_LENGTH],
+				BLAKE2b_CTX *ctx);
+extern void	BLAKE2b_512_Final(UInt8_t[BLAKE2B_512_DIGEST_LENGTH],
+				BLAKE2b_CTX *ctx);
 
 #endif	/* HAVE_LONGLONG */
 

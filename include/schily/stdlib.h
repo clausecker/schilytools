@@ -45,16 +45,16 @@ extern "C" {
 #endif
 
 #if !defined(_INCL_STDLIB_H) && !defined(_INCL_POSIX_MALLOC_H)
-extern	char	*malloc();
-extern	char	*realloc();
+extern	void	*malloc(size_t);
+extern	void	*realloc(void *, size_t);
 #endif
 
 #if	defined(OS390) || defined(__MVS__)
-extern	void	*valloc __PR((size_t));
+extern	void	*valloc(size_t);
 #endif
 
 #ifndef	_INCL_STDLIB_H
-extern	double	atof();
+extern	double	atof(const char *);
 #endif
 
 #ifdef	__cplusplus

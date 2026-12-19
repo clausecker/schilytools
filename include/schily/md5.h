@@ -41,16 +41,15 @@ typedef struct MD5Context {
 extern "C" {
 #endif
 
-extern void	 MD5Init	__PR((MD5_CTX *));
-extern void	 MD5Update	__PR((MD5_CTX *, const void *, size_t));
-extern void	 MD5Pad		__PR((MD5_CTX *));
-extern void	 MD5Final	__PR((UInt8_t [MD5_DIGEST_LENGTH], MD5_CTX *));
-extern void	 MD5Transform	__PR((UInt32_t [4],
-					const UInt8_t [MD5_BLOCK_LENGTH]));
-extern char	*MD5End		__PR((MD5_CTX *, char *));
-extern char	*MD5File	__PR((const char *, char *));
-extern char	*MD5FileChunk	__PR((const char *, char *, off_t, off_t));
-extern char	*MD5Data	__PR((const UInt8_t *, size_t, char *));
+extern void	 MD5Init(MD5_CTX *);
+extern void	 MD5Update(MD5_CTX *, const void *, size_t);
+extern void	 MD5Pad(MD5_CTX *);
+extern void	 MD5Final(UInt8_t [MD5_DIGEST_LENGTH], MD5_CTX *);
+extern void	 MD5Transform(UInt32_t [4], const UInt8_t [MD5_BLOCK_LENGTH]);
+extern char	*MD5End(MD5_CTX *, char *);
+extern char	*MD5File(const char *, char *);
+extern char	*MD5FileChunk(const char *, char *, off_t, off_t);
+extern char	*MD5Data(const UInt8_t *, size_t, char *);
 
 #ifdef	__cplusplus
 }

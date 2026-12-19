@@ -66,12 +66,12 @@ extern "C" {
  */
 #ifndef	HAVE_SNPRINTF
 /*PRINTFLIKE3*/
-extern	int	snprintf __PR((char *, size_t, const char *, ...))
+extern	int	snprintf(char *, size_t, const char *, ...)
 					__printflike__(3, 4);
 #endif
 #ifndef	HAVE_VSNPRINTF
 #ifdef	_SCHILY_VARARGS_H
-extern	int	vsnprintf __PR((char *, size_t, const char *, va_list));
+extern	int	vsnprintf(char *, size_t, const char *, va_list);
 #endif
 #endif
 #endif
@@ -79,273 +79,258 @@ extern	int	vsnprintf __PR((char *, size_t, const char *, va_list));
 #ifdef	EOF		/* stdio.h has been included */
 #ifdef	FOUND_SIZE_T
 #ifndef	HAVE_GETDELIM
-extern	ssize_t	getdelim	__PR((char **, size_t *, int, FILE *));
+extern	ssize_t	getdelim(char **, size_t *, int, FILE *);
 #endif
 #endif
 #endif
 
 #ifndef	HAVE_GETHOSTID
-extern	long		gethostid	__PR((void));
+extern	long		gethostid(void);
 #endif
 #ifndef	HAVE_GETPAGESIZE
-extern	int		getpagesize	__PR((void));
+extern	int		getpagesize(void);
 #endif
 #ifndef	HAVE_USLEEP
-extern	int		usleep		__PR((int usec));
+extern	int		usleep(int usec);
 #endif
 
 #ifndef	HAVE_STRCASECMP
-extern	int		strcasecmp	__PR((const char *, const char *));
+extern	int		strcasecmp(const char *, const char *);
 #endif
 #ifdef	FOUND_SIZE_T
 #ifndef	HAVE_STRNCASECMP
-extern 	int		strncasecmp	__PR((const char *, const char *,
-						size_t));
+extern	int		strncasecmp(const char *, const char *, size_t);
 #endif
 #endif
 
 #ifndef	HAVE_STRCAT
-extern	char		*strcat		__PR((char *s1, const char *s2));
+extern	char		*strcat(char *s1, const char *s2);
 #endif
 #ifndef	HAVE_STRCHR
-extern	char		*strchr		__PR((const char *s1, int c));
+extern	char		*strchr(const char *s1, int c);
 #endif
 #ifndef	HAVE_STRCMP
-extern	int		strcmp		__PR((const char *s1, const char *s2));
+extern	int		strcmp(const char *s1, const char *s2);
 #endif
 #ifndef	HAVE_STRCPY
-extern	char		*strcpy		__PR((char *s1, const char *s2));
+extern	char		*strcpy(char *s1, const char *s2);
 #endif
 #if	!defined(HAVE_STRDUP) || defined(__SVR4)
-extern	char		*strdup		__PR((const char *s));
+extern	char		*strdup(const char *s);
 #endif
 #ifdef	FOUND_SIZE_T
 #ifndef	HAVE_STRNDUP
-extern	char		*strndup	__PR((const char *s, size_t len));
+extern	char		*strndup(const char *s, size_t len);
 #endif
 #ifndef	HAVE_STRLEN
-extern	size_t		strlen		__PR((const char *s));
+extern	size_t		strlen(const char *s);
 #endif
 #ifndef	HAVE_STRNLEN
-extern	size_t		strnlen		__PR((const char *s, size_t len));
+extern	size_t		strnlen(const char *s, size_t len);
 #endif
 #ifndef	HAVE_STRLCAT
-extern	size_t		strlcat		__PR((char *s1, const char *s2,
-							size_t len));
+extern	size_t		strlcat(char *s1, const char *s2, size_t len);
 #endif
 #ifndef	HAVE_STRLCPY
-extern	size_t		strlcpy		__PR((char *s1, const char *s2,
-							size_t len));
+extern	size_t		strlcpy(char *s1, const char *s2, size_t len);
 #endif
 #ifndef	HAVE_STRNCAT
-extern	char		*strncat	__PR((char *s1, const char *s2,
-							size_t len));
+extern	char		*strncat(char *s1, const char *s2, size_t len);
 #endif
 #ifndef	HAVE_STRNCMP
-extern	int		strncmp		__PR((const char *s1, const char *s2,
-							size_t len));
+extern	int		strncmp(const char *s1, const char *s2, size_t len);
 #endif
 #ifndef	HAVE_STRNCPY
-extern	char		*strncpy	__PR((char *s1, const char *s2,
-							size_t len));
+extern	char		*strncpy(char *s1, const char *s2, size_t len);
 #endif
 #endif	/* FOUND_SIZE_T */
 #ifndef	HAVE_STRRCHR
-extern	char		*strrchr	__PR((const char *s1, int c));
+extern	char		*strrchr(const char *s1, int c);
 #endif
 
 #ifndef	HAVE_STRSTR
-extern	char		*strstr		__PR((const char *s1, const char *s2));
+extern	char		*strstr(const char *s1, const char *s2);
 #endif
 
 #ifdef	_SCHILY_WCHAR_H
 #ifndef	HAVE_WCSCAT
-extern	wchar_t		*wcscat		__PR((wchar_t *s1, const wchar_t *s2));
+extern	wchar_t		*wcscat(wchar_t *s1, const wchar_t *s2);
 #endif
 #ifndef	HAVE_WCSCHR
-extern	wchar_t		*wcschr		__PR((const wchar_t *s1, wchar_t c));
+extern	wchar_t		*wcschr(const wchar_t *s1, wchar_t c);
 #endif
 #ifndef	HAVE_WCSCMP
-extern	int		wcscmp		__PR((const wchar_t *s1,
-							const wchar_t *s2));
+extern	int		wcscmp(const wchar_t *s1, const wchar_t *s2);
 #endif
 #ifndef	HAVE_WCSCPY
-extern	wchar_t		*wcscpy		__PR((wchar_t *s1, const wchar_t *s2));
+extern	wchar_t		*wcscpy(wchar_t *s1, const wchar_t *s2);
 #endif
 #ifndef	HAVE_WCSDUP
-extern	wchar_t		*wcsdup		__PR((const wchar_t *s));
+extern	wchar_t		*wcsdup(const wchar_t *s);
 #endif
 #ifdef	FOUND_SIZE_T
 #ifndef	HAVE_WCSNDUP
-extern	wchar_t		*wcsndup	__PR((const wchar_t *s, size_t len));
+extern	wchar_t		*wcsndup(const wchar_t *s, size_t len);
 #endif
 #ifndef	HAVE_WCSLEN
-extern	size_t		wcslen		__PR((const wchar_t *s));
+extern	size_t		wcslen(const wchar_t *s);
 #endif
 #ifndef	HAVE_WCSNLEN
-extern	size_t		wcsnlen		__PR((const wchar_t *s, size_t len));
+extern	size_t		wcsnlen(const wchar_t *s, size_t len);
 #endif
 #ifndef	HAVE_WCSLCAT
-extern	size_t		wcslcat		__PR((wchar_t *s1, const wchar_t *s2,
-							size_t len));
+extern	size_t		wcslcat(wchar_t *s1, const wchar_t *s2, size_t len);
 #endif
 #ifndef	HAVE_WCSLCPY
-extern	size_t		wcslcpy		__PR((wchar_t *s1, const wchar_t *s2,
-							size_t len));
+extern	size_t		wcslcpy(wchar_t *s1, const wchar_t *s2, size_t len);
 #endif
 #ifndef	HAVE_WCSNCAT
-extern	wchar_t		*wcsncat	__PR((wchar_t *s1, const wchar_t *s2,
-							size_t len));
+extern	wchar_t		*wcsncat(wchar_t *s1, const wchar_t *s2, size_t len);
 #endif
 #ifndef	HAVE_WCSNCMP
-extern	int		wcsncmp		__PR((const wchar_t *s1,
-							const wchar_t *s2,
-							size_t len));
+extern	int		wcsncmp(const wchar_t *s1, const wchar_t *s2,
+					size_t len);
 #endif
 #ifndef	HAVE_WCSNCPY
-extern	wchar_t		*wcsncpy	__PR((wchar_t *s1, const wchar_t *s2,
-							size_t len));
+extern	wchar_t		*wcsncpy(wchar_t *s1, const wchar_t *s2, size_t len);
 #endif
 #endif	/* FOUND_SIZE_T */
 #ifndef	HAVE_WCSRCHR
-extern	wchar_t		*wcsrchr	__PR((const wchar_t *s1, wchar_t c));
+extern	wchar_t		*wcsrchr(const wchar_t *s1, wchar_t c);
 #endif
 
 #ifndef	HAVE_WCSSTR
-extern	wchar_t		*wcsstr		__PR((const wchar_t *s1,
-							const wchar_t *s2));
+extern	wchar_t		*wcsstr(const wchar_t *s1, const wchar_t *s2);
 #endif
 #ifndef	HAVE_WCSTOL
-extern	long		wcstol		__PR((const wchar_t *nptr,
-							wchar_t **endptr,
-							int base));
+extern	long		wcstol(const wchar_t *nptr, wchar_t **endptr,
+					int base);
 #endif
 #endif	/* _SCHILY_WCHAR_H */
 
 #ifndef	HAVE_RENAME
-extern	int		rename		__PR((const char *__old,
-							const char *__new));
+extern	int		rename(const char *__old, const char *__new);
 #endif
 
 /*
  * XXX Note: libgen.h / -lgen on Solaris contain eaccess()
  */
 #ifndef	HAVE_EACCESS
-extern	int		eaccess		__PR((const char *name, int mode));
+extern	int		eaccess(const char *name, int mode);
 #endif
 
 /*
  * See also libgen.h
  */
 #ifndef	HAVE_BASENAME
-extern	char		*basename	__PR((char *name));
+extern	char		*basename(char *name);
 #endif
 #ifndef	HAVE_DIRNAME
-extern	char		*dirname	__PR((char *name));
+extern	char		*dirname(char *name);
 #endif
 
 #ifndef	HAVE_TIMEGM
 #if	defined(_SCHILY_TIME_H)
-extern	time_t		timegm		__PR((struct tm *));
+extern	time_t		timegm(struct tm *);
 #endif
 #endif
 
 #ifndef	HAVE_GETUID
-extern	uid_t	getuid	__PR((void));
+extern	uid_t	getuid(void);
 #endif
 #ifndef	HAVE_GETEUID
-extern	uid_t	geteuid	__PR((void));
+extern	uid_t	geteuid(void);
 #endif
 #ifndef	HAVE_SETUID
-extern	int	setuid	__PR((uid_t uid));
+extern	int	setuid(uid_t uid);
 #endif
 #ifndef	HAVE_SETEUID
-extern	int	seteuid	__PR((uid_t uid));
+extern	int	seteuid(uid_t uid);
 #endif
 
 #ifndef	HAVE_GETGID
-extern	gid_t	getgid	__PR((void));
+extern	gid_t	getgid(void);
 #endif
 #ifndef	HAVE_GETEGID
-extern	gid_t	getegid	__PR((void));
+extern	gid_t	getegid(void);
 #endif
 #ifndef	HAVE_SETGID
-extern	int	setgid	__PR((gid_t gid));
+extern	int	setgid(gid_t gid);
 #endif
 #ifndef	HAVE_SETEGID
-extern	int	setegid	__PR((gid_t gid));
+extern	int	setegid(gid_t gid);
 #endif
 
 #ifndef	HAVE_GETPWNAM
-extern	struct passwd *getpwnam __PR((const char *name));
+extern	struct passwd *getpwnam(const char *name);
 #endif
 #ifndef	HAVE_GETPWENT
-extern	struct passwd *getpwent __PR((void));
+extern	struct passwd *getpwent(void);
 #endif
 #ifndef	HAVE_GETPWUID
-extern	struct passwd *getpwuid __PR((uid_t uid));
+extern	struct passwd *getpwuid(uid_t uid);
 #endif
 #ifndef	HAVE_SETPWENT
-extern	void		setpwent __PR((void));
+extern	void		setpwent(void);
 #endif
 #ifndef	HAVE_ENDPWENT
-extern	void		endpwent __PR((void));
+extern	void		endpwent(void);
 #endif
 
 
 #ifndef	HAVE_GETGRNAM
-extern	struct group	*getgrnam __PR((const char *name));
+extern	struct group	*getgrnam(const char *name);
 #endif
 #ifndef	HAVE_GETGRENT
-extern	struct group	*getgrent __PR((void));
+extern	struct group	*getgrent(void);
 #endif
 #ifndef	HAVE_GETGRGID
-extern	struct group	*getgrgid __PR((gid_t gid));
+extern	struct group	*getgrgid(gid_t gid);
 #endif
 #ifndef	HAVE_SETGRENT
-extern	void		setgrent __PR((void));
+extern	void		setgrent(void);
 #endif
 #ifndef	HAVE_ENDGRENT
-extern	void		endgrent __PR((void));
+extern	void		endgrent(void);
 #endif
 
 #ifndef	HAVE_FCHDIR
-extern	int		fchdir __PR((int fd));
+extern	int		fchdir(int fd);
 #endif
 #ifndef	HAVE_OPENAT
 #if	defined(HAVE_LARGEFILES)
 #	define	openat		openat64
 #endif
-extern	int		openat __PR((int fd, const char *name, int oflag, ...));
+extern	int		openat(int fd, const char *name, int oflag, ...);
 #endif
 
 
 #ifndef	HAVE_GETTIMEOFDAY
 #ifdef	_SCHILY_TIME_H
-extern	int		gettimeofday __PR((struct timeval *__tp, void *__tzp));
+extern	int		gettimeofday(struct timeval *__tp, void *__tzp);
 #endif
 #endif
 
 #ifndef	HAVE_FACCESSAT
-extern	int		faccessat __PR((int fd, const char *name,
-					int amode, int flag));
+extern	int		faccessat(int fd, const char *name,
+					int amode, int flag);
 #endif
 #ifndef	HAVE_FCHMODAT
-extern	int		fchmodat __PR((int fd, const char *name,
-					mode_t mode, int flag));
+extern	int		fchmodat(int fd, const char *name,
+					mode_t mode, int flag);
 #endif
 #ifndef	HAVE_LCHMOD
-extern	int		lchmod __PR((const char *name, mode_t mode));
+extern	int		lchmod(const char *name, mode_t mode);
 #endif
 
 #ifndef	HAVE_FCHOWNAT
-extern	int		fchownat __PR((int fd, const char *name,
-					uid_t owner, gid_t group, int flag));
+extern	int		fchownat(int fd, const char *name,
+					uid_t owner, gid_t group, int flag);
 #endif
 
 #ifndef	HAVE_FDOPENDIR
 #ifdef _SCHILY_DIRENT_H
-extern	DIR		*fdopendir __PR((int fd));
+extern	DIR		*fdopendir(int fd);
 #endif
 #endif
 
@@ -354,80 +339,79 @@ extern	DIR		*fdopendir __PR((int fd));
 #if	defined(HAVE_LARGEFILES)
 #	define	fstatat		fstatat64
 #endif
-extern	int		fstatat __PR((int fd, const char *name,
-					struct stat *sbuf, int flag));
+extern	int		fstatat(int fd, const char *name,
+					struct stat *sbuf, int flag);
 #endif
 #endif	/* _SCHILY_STAT_H */
 #ifdef	_SCHILY_TIME_H
 #ifndef	HAVE_FUTIMENS
-extern	int		futimens __PR((int fd,
-					const struct timespec __times__[2]));
+extern	int		futimens(int fd, const struct timespec __times__[2]);
 #endif
 #ifndef	HAVE_FUTIMESAT
-extern	int		futimesat __PR((int fd, const char *name,
-					const struct timeval __times__[2]));
+extern	int		futimesat(int fd, const char *name,
+					const struct timeval __times__[2]);
 #endif
 #ifndef	HAVE_LUTIMENS
-extern	int		lutimens __PR((const char *name,
-					const struct timespec __times__[2]));
+extern	int		lutimens(const char *name,
+					const struct timespec __times__[2]);
 #endif
 #endif	/* _SCHILY_TIME_H */
 #ifndef	HAVE_LINKAT
-extern	int		linkat __PR((int fd1, const char *name1,
-					int fd2, const char *name2, int flag));
+extern	int		linkat(int fd1, const char *name1,
+					int fd2, const char *name2, int flag);
 #endif
 #ifndef	HAVE_MKDIRAT
-extern	int		mkdirat __PR((int fd, const char *name, mode_t mode));
+extern	int		mkdirat(int fd, const char *name, mode_t mode);
 #endif
 #ifndef	HAVE_MKFIFO
-extern	int		mkfifo __PR((const char *name, mode_t mode));
+extern	int		mkfifo(const char *name, mode_t mode);
 #endif
 #ifndef	HAVE_MKFIFOAT
-extern	int		mkfifoat __PR((int fd, const char *name, mode_t mode));
+extern	int		mkfifoat(int fd, const char *name, mode_t mode);
 #endif
 #ifndef	HAVE_MKNODAT
-extern	int		mknodat __PR((int fd, const char *name,
-					mode_t mode, dev_t dev));
+extern	int		mknodat(int fd, const char *name,
+					mode_t mode, dev_t dev);
 #endif
 #ifndef	HAVE_READLINKAT
-extern	ssize_t		readlinkat __PR((int fd, const char *name,
-					char *lbuf, size_t lbufsize));
+extern	ssize_t		readlinkat(int fd, const char *name,
+					char *lbuf, size_t lbufsize);
 #endif
 #ifndef	HAVE_RENAMEAT
-extern	int		renameat __PR((int oldfd, const char *__old,
-					int newfd, const char *__new));
+extern	int		renameat(int oldfd, const char *__old,
+					int newfd, const char *__new);
 #endif
 #ifndef	HAVE_SYMLINKAT
-extern	int		symlinkat __PR((const char *content,
-					int fd, const char *name));
+extern	int		symlinkat(const char *content,
+					int fd, const char *name);
 #endif
 #ifndef	HAVE_UNLINKAT
-extern	int		unlinkat __PR((int fd, const char *name, int flag));
+extern	int		unlinkat(int fd, const char *name, int flag);
 #endif
 #ifdef	_SCHILY_TIME_H
 #ifndef	HAVE_UTIMENS
-extern	int		utimens __PR((const char *name,
-					const struct timespec __times__[2]));
+extern	int		utimens(const char *name,
+					const struct timespec __times__[2]);
 #endif
 #ifndef	HAVE_UTIMENSAT
-extern	int		utimensat __PR((int fd, const char *name,
+extern	int		utimensat(int fd, const char *name,
 					const struct timespec __times__[2],
-					int flag));
+					int flag);
 #endif
 #endif	/* _SCHILY_TIME_H */
 
 #ifndef	HAVE_PUTENV
-extern	int		putenv		__PR((char *new));
+extern	int		putenv(char *new);
 #endif
 #ifndef	HAVE_UNSETENV
-extern	int		unsetenv	__PR((const char *name));
+extern	int		unsetenv(const char *name);
 #endif
 
 #ifndef	HAVE_WAITID
 #ifdef	_SCHILY_WAIT_H
 #define	waitid		js_waitid
-extern	int		waitid		__PR((idtype_t idtype, id_t id,
-						siginfo_t *infop, int opts));
+extern	int		waitid(idtype_t idtype, id_t id,
+					siginfo_t *infop, int opts);
 #endif
 #endif
 

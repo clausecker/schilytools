@@ -44,12 +44,12 @@ extern "C" {
 #endif
 
 #ifndef	__sqfun_t_defined
-typedef	int	(*sqfun_t)	__PR((void *arg));
+typedef	int	(*sqfun_t)(void *arg);
 #define	__sqfun_t_defined
 #endif
 
 #ifndef	__cbfun_t_defined
-typedef	int	(*cbfun_t)	__PR((int ac, char  **argv));
+typedef	int	(*cbfun_t)(int ac, char **argv);
 #define	__cbfun_t_defined
 #endif
 
@@ -108,30 +108,30 @@ typedef struct {
 #endif
 
 
-extern	void	find_argsinit	__PR((finda_t *fap));
-extern	void	find_sqinit	__PR((squit_t *quit));
-extern	void	find_timeinit	__PR((time_t __now));
-extern	findn_t	*find_printnode	__PR((void));
-extern	findn_t	*find_addprint	__PR((findn_t *np, finda_t *fap));
-extern	void	find_free	__PR((findn_t *t, finda_t *fap));
-extern	int	find_token	__PR((char *__word));
-extern	char	*find_tname	__PR((int op));
-extern	findn_t	*find_parse	__PR((finda_t *fap));
-extern	void	find_firstprim	__PR((int *pac, char *const **pav));
+extern	void	find_argsinit(finda_t *fap);
+extern	void	find_sqinit(squit_t *quit);
+extern	void	find_timeinit(time_t __now);
+extern	findn_t	*find_printnode(void);
+extern	findn_t	*find_addprint(findn_t *np, finda_t *fap);
+extern	void	find_free(findn_t *t, finda_t *fap);
+extern	int	find_token(char *__word);
+extern	char	*find_tname(int op);
+extern	findn_t	*find_parse(finda_t *fap);
+extern	void	find_firstprim(int *pac, char *const **pav);
 
-extern	BOOL	find_primary	__PR((findn_t *t, int op));
-extern	BOOL	find_pname	__PR((findn_t *t, char *__word));
-extern	BOOL	find_hasprint	__PR((findn_t *t));
-extern	BOOL	find_hasexec	__PR((findn_t *t));
-extern	BOOL	find_expr	__PR((char *f, char *ff, struct stat *fs,
-					struct WALK *state, findn_t *t));
+extern	BOOL	find_primary(findn_t *t, int op);
+extern	BOOL	find_pname(findn_t *t, char *__word);
+extern	BOOL	find_hasprint(findn_t *t);
+extern	BOOL	find_hasexec(findn_t *t);
+extern	BOOL	find_expr(char *f, char *ff, struct stat *fs,
+				struct WALK *state, findn_t *t);
 
-extern	int	find_plusflush	__PR((void *p, struct WALK *state));
-extern	void	find_usage	__PR((FILE *f));
-extern	char	*find_strvers	__PR((void));
-extern	int	find_vers	__PR((void));
-extern	int	find_main	__PR((int ac, char **av, char **ev,
-					FILE *std[3], squit_t *__quit));
+extern	int	find_plusflush(void *p, struct WALK *state);
+extern	void	find_usage(FILE *f);
+extern	char	*find_strvers(void);
+extern	int	find_vers(void);
+extern	int	find_main(int ac, char **av, char **ev,
+				FILE *std[3], squit_t *__quit);
 
 #ifdef	__cplusplus
 }

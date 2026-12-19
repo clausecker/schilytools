@@ -52,28 +52,28 @@ extern "C" {
  * shedit_putenv():	set up pointer to local putenv() from the shell
  * shedit_igneof():	set up pointer to local ignoreeof() from the shell
  */
-extern	int	shedit_egetc	__PR((void));
-extern	size_t	shedit_getlen	__PR((void));
-extern	int	shedit_getdelim	__PR((void));
-extern	void	shedit_treset	__PR((void));
-extern	void	shedit_bhist	__PR((int **intrcpp));
-extern	void	shedit_bshist	__PR((int **intrpp));
-extern	void	shedit_append_line __PR((char *linep, unsigned int len,
-						unsigned int pos));
-extern	void	shedit_chghistory __PR((char *__val));
-extern	void	shedit_histrange __PR((unsigned *firstp,
-					unsigned *lastp, unsigned *nextp));
-extern	void	shedit_remap	__PR((void));
-extern	void	shedit_list_map	__PR((int *f));
-extern	int	shedit_del_map	__PR((char *from));
-extern	int	shedit_add_map	__PR((char *from, char *to, char *comment));
-extern	void	shedit_getenv	__PR((char *(*genv)(char *name)));
-extern	void	shedit_putenv	__PR((void (*penv) (char *name)));
-extern	void	shedit_igneof	__PR((BOOL (*ieof) (void)));
-extern	void	shedit_setprompts __PR((int promptidx, int nprompts,
-							char *newprompts[]));
-extern	void	shedit_spromptidx __PR((int promptidx));
-extern	int	shedit_gpromptidx __PR((void));
+extern	int	shedit_egetc(void);
+extern	size_t	shedit_getlen(void);
+extern	int	shedit_getdelim(void);
+extern	void	shedit_treset(void);
+extern	void	shedit_bhist(int **intrcpp);
+extern	void	shedit_bshist(int **intrpp);
+extern	void	shedit_append_line(char *linep, unsigned int len,
+					unsigned int pos);
+extern	void	shedit_chghistory(char *__val);
+extern	void	shedit_histrange(unsigned *firstp,
+					unsigned *lastp, unsigned *nextp);
+extern	void	shedit_remap(void);
+extern	void	shedit_list_map(int *f);
+extern	int	shedit_del_map(char *from);
+extern	int	shedit_add_map(char *from, char *to, char *comment);
+extern	void	shedit_getenv(char *(*genv)(char *name));
+extern	void	shedit_putenv(void (*penv)(char *name));
+extern	void	shedit_igneof(BOOL (*ieof)(void));
+extern	void	shedit_setprompts(int promptidx, int nprompts,
+					char *newprompts[]);
+extern	void	shedit_spromptidx(int promptidx);
+extern	int	shedit_gpromptidx(void);
 
 #define	SHEDIT_NPROMPTS	2	/* Number of supported prompts		*/
 
@@ -88,13 +88,13 @@ extern	int	shedit_gpromptidx __PR((void));
 #define	HI_PRETTYP	16	/* Pretty Type non-printable chars	*/
 #define	HI_ANSI_NL	32	/* Convert ASCII newlines to ANSI nl	*/
 
-extern	int	shedit_history		__PR((int *f, int **intrcpp, int flg,
-					int _first, int _last, char *_subst));
-extern	int	shedit_search_history	__PR((int **intrcpp, int flg,
-					int _first, char *_pat));
-extern	int	shedit_remove_history	__PR((int **intrcpp, int flg,
-					int _first, char *_pat));
-extern	int	shedit_read_history	__PR((int *f, int **intrcpp, int flg));
+extern	int	shedit_history(int *f, int **intrcpp, int flg,
+				int _first, int _last, char *_subst);
+extern	int	shedit_search_history(int **intrcpp, int flg,
+				int _first, char *_pat);
+extern	int	shedit_remove_history(int **intrcpp, int flg,
+				int _first, char *_pat);
+extern	int	shedit_read_history(int *f, int **intrcpp, int flg);
 #ifdef	__cplusplus
 }
 #endif

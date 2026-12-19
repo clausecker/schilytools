@@ -89,16 +89,16 @@ extern "C" {
 #endif
 
 #ifndef	HAVE_DLOPEN
-extern	void	*dlopen	__PR((const char *__pathname, int mode));
+extern	void	*dlopen(const char *__pathname, int mode);
 #endif
 #ifndef	HAVE_DLCLOSE
-extern	int	dlclose	__PR((void *__handle));
+extern	int	dlclose(void *__handle);
 #endif
 #ifndef	HAVE_DLSYM
-extern	void	*dlsym	__PR((void  *__handle, const char *name));
+extern	void	*dlsym(void *__handle, const char *name);
 #endif
 #ifndef	HAVE_DLERROR
-extern	char	*dlerror __PR((void));
+extern	char	*dlerror(void);
 #endif
 
 #ifdef	__cplusplus

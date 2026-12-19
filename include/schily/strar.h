@@ -173,25 +173,25 @@ typedef	FINFO	strar;
 #define	OM_WRITE	2
 #define	OM_ARFD		4
 
-extern	int	strar_open	__PR((strar *s, const char *name, int arfd,
-					int mode, const char *codeset));
-extern	int	strar_close	__PR((strar *s));
-extern	void	strar_init	__PR((strar *s));
-extern	void	strar_reset	__PR((strar *s));
-extern	void	strar_archtype	__PR((strar *s));
-extern	void	strar_eof	__PR((strar *s));
-extern	int	strar_send	__PR((strar *s, const char *name));
-extern	int	strar_st_send	__PR((strar *s, struct stat *sp));
-extern	void	strar_list_file	__PR((strar *s));
-extern	void	strar_vprint	__PR((strar *s));
-extern	int	strar_receive	__PR((strar *s, int (*func)(strar *)));
+extern	int	strar_open(strar *s, const char *name, int arfd,
+				int mode, const char *codeset);
+extern	int	strar_close(strar *s);
+extern	void	strar_init(strar *s);
+extern	void	strar_reset(strar *s);
+extern	void	strar_archtype(strar *s);
+extern	void	strar_eof(strar *s);
+extern	int	strar_send(strar *s, const char *name);
+extern	int	strar_st_send(strar *s, struct stat *sp);
+extern	void	strar_list_file(strar *s);
+extern	void	strar_vprint(strar *s);
+extern	int	strar_receive(strar *s, int (*func)(strar *));
 
-extern	int	strar_hparse	__PR((strar *s));
-extern	int	strar_get	__PR((strar *s));
-extern	int	strar_skip	__PR((strar *s));
+extern	int	strar_hparse(strar *s);
+extern	int	strar_get(strar *s);
+extern	int	strar_skip(strar *s);
 
-extern	int	strar_setnowarn	__PR((int val));
-extern	void	strar_xbreset	__PR((void));
+extern	int	strar_setnowarn(int val);
+extern	void	strar_xbreset(void);
 
 #ifdef	__cplusplus
 }

@@ -80,10 +80,10 @@ extern "C" {
  */
 #define	FLAGPARSED	  1		/* Flag was sucessfully parsed	*/
 
-typedef	int	(*getargfun)	__PR((const char *__arg, void *__valp));
-typedef	int	(*getpargfun)	__PR((const char *__arg, void *__valp,
-						int *__pac, char *const **__pav,
-						const char *__opt));
+typedef	int	(*getargfun)(const char *__arg, void *__valp);
+typedef	int	(*getpargfun)(const char *__arg, void *__valp,
+				int *__pac, char *const **__pav,
+				const char *__opt);
 
 #define	NO_ARGFUN	(getargpfun)0
 
@@ -135,22 +135,22 @@ struct ga_props {
 /*
  * Keep in sync with schily.h
  */
-extern	int	getallargs __PR((int *, char * const**, const char *, ...));
-extern	int	getargs __PR((int *, char * const**, const char *, ...));
-extern	int	getfiles __PR((int *, char * const**, const char *));
-extern	char	*getargerror __PR((int));
+extern	int	getallargs(int *, char * const **, const char *, ...);
+extern	int	getargs(int *, char * const **, const char *, ...);
+extern	int	getfiles(int *, char * const **, const char *);
+extern	char	*getargerror(int);
 
 /*
  * The new list versions of the functions need struct ga_props and thus need
  * getargs.h
  */
-extern	int	getlallargs __PR((int *, char * const**, struct ga_props *,
-						const char *, ...));
-extern	int	getlargs __PR((int *, char * const**, struct ga_props *,
-						const char *, ...));
-extern	int	getlfiles __PR((int *, char * const**, struct ga_props *,
-						const char *));
-extern	int	_getarginit __PR((struct ga_props *, size_t, UInt32_t));
+extern	int	getlallargs(int *, char * const **, struct ga_props *,
+				const char *, ...);
+extern	int	getlargs(int *, char * const **, struct ga_props *,
+				const char *, ...);
+extern	int	getlfiles(int *, char * const **, struct ga_props *,
+				const char *);
+extern	int	_getarginit(struct ga_props *, size_t, UInt32_t);
 
 #define	getarginit(p, f)	_getarginit(p, sizeof (struct ga_props), f)
 
@@ -158,12 +158,12 @@ extern	int	_getarginit __PR((struct ga_props *, size_t, UInt32_t));
  * The vector versions of the functions need struct ga_flags and thus need
  * getargs.h
  */
-extern	int	getvallargs __PR((int *, char * const**, struct ga_props *,
-						struct ga_flags *));
-extern	int	getvargs __PR((int *, char * const**, struct ga_props *,
-						struct ga_flags *));
-extern	int	getvfiles __PR((int *, char * const**, struct ga_props *,
-						struct ga_flags *));
+extern	int	getvallargs(int *, char * const **, struct ga_props *,
+				struct ga_flags *);
+extern	int	getvargs(int *, char * const **, struct ga_props *,
+				struct ga_flags *);
+extern	int	getvfiles(int *, char * const **, struct ga_props *,
+				struct ga_flags *);
 
 #ifdef	__cplusplus
 }

@@ -57,13 +57,13 @@ extern "C" {
 #define	ISOFF(flags, mask)	(((flags) & (mask)) != (mask))
 #endif
 
-extern	int	defltopen	__PR((const char *name));
-extern	int	defltclose	__PR((void));
-extern	int	defltsect	__PR((const char *name));
-extern	int	defltfirst	__PR((void));
-extern	char	*defltread	__PR((const char *name));
-extern	char	*defltnext	__PR((const char *name));
-extern	int	defltcntl	__PR((int cmd, int flags));
+extern	int	defltopen(const char *name);
+extern	int	defltclose(void);
+extern	int	defltsect(const char *name);
+extern	int	defltfirst(void);
+extern	char	*defltread(const char *name);
+extern	char	*defltnext(const char *name);
+extern	int	defltcntl(int cmd, int flags);
 
 #ifdef	__cplusplus
 }

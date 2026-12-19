@@ -78,29 +78,27 @@ extern "C" {
 
 #define	MAXPAT	128	/* Max length of pattern for opatmatch()/opatlmatch() */
 
-extern	int	    patcompile	__PR((const unsigned char *__pat, int __patlen,
-						int *__aux));
+extern	int		patcompile(const unsigned char *__pat, int __patlen,
+					int *__aux);
 
-extern	unsigned char *opatmatch	__PR((const unsigned char *__pat,
-						const int *__aux,
-						const  unsigned char *__str,
-						int __soff, int __slen,
-						int __alt));
-extern	unsigned char *opatlmatch __PR((const unsigned char *__pat,
-						const int *__aux,
-						const  unsigned char *__str,
-						int __soff, int __slen,
-						int __alt));
-extern	unsigned char *patmatch	__PR((const unsigned char *__pat,
-						const int *__aux,
-						const  unsigned char *__str,
-						int __soff, int __slen,
-						int __alt, int __state[]));
-extern	unsigned char *patlmatch __PR((const unsigned char *__pat,
-						const int *__aux,
-						const  unsigned char *__str,
-						int __soff, int __slen,
-						int __alt, int __state[]));
+extern	unsigned char	*opatmatch(const unsigned char *__pat,
+					const int *__aux,
+					const unsigned char *__str,
+					int __soff, int __slen, int __alt);
+extern	unsigned char	*opatlmatch(const unsigned char *__pat,
+					const int *__aux,
+					const unsigned char *__str,
+					int __soff, int __slen, int __alt);
+extern	unsigned char	*patmatch(const unsigned char *__pat,
+					const int *__aux,
+					const unsigned char *__str,
+					int __soff, int __slen,
+					int __alt, int __state[]);
+extern	unsigned char	*patlmatch(const unsigned char *__pat,
+					const int *__aux,
+					const unsigned char *__str,
+					int __soff, int __slen,
+					int __alt, int __state[]);
 
 #ifdef	__cplusplus
 }
@@ -112,27 +110,27 @@ extern	unsigned char *patlmatch __PR((const unsigned char *__pat,
 extern "C" {
 #endif
 
-extern	int	patwcompile	__PR((const wchar_t *__pat, int __patlen,
-						int *__aux));
-extern	wchar_t	*patwmatch	__PR((const wchar_t *__pat, const int *__aux,
-						const  wchar_t *__str,
-						int __soff, int __slen,
-						int __alt, int __state[]));
-extern	wchar_t	*patwlmatch	__PR((const wchar_t *__pat, const int *__aux,
-						const  wchar_t *__str,
-						int __soff, int __slen,
-						int __alt, int __state[]));
+extern	int		patwcompile(const wchar_t *__pat, int __patlen,
+					int *__aux);
+extern	wchar_t		*patwmatch(const wchar_t *__pat, const int *__aux,
+					const wchar_t *__str,
+					int __soff, int __slen,
+					int __alt, int __state[]);
+extern	wchar_t		*patwlmatch(const wchar_t *__pat, const int *__aux,
+					const wchar_t *__str,
+					int __soff, int __slen,
+					int __alt, int __state[]);
 
-extern	unsigned char *patmbmatch __PR((const wchar_t *__pat,
-						const int *__aux,
-						const  unsigned char *__str,
-						int __soff, int __slen,
-						int __alt, int __state[]));
-extern	unsigned char *patmblmatch __PR((const wchar_t *__pat,
-						const int *__aux,
-						const  unsigned char *__str,
-						int __soff, int __slen,
-						int __alt, int __state[]));
+extern	unsigned char	*patmbmatch(const wchar_t *__pat,
+					const int *__aux,
+					const unsigned char *__str,
+					int __soff, int __slen,
+					int __alt, int __state[]);
+extern	unsigned char	*patmblmatch(const wchar_t *__pat,
+					const int *__aux,
+					const unsigned char *__str,
+					int __soff, int __slen,
+					int __alt, int __state[]);
 
 
 #ifdef	__cplusplus

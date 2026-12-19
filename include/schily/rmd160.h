@@ -51,17 +51,16 @@ typedef struct RMD160Context {
 	UInt8_t  buffer[RMD160_BLOCK_LENGTH];	/* input buffer */
 } RMD160_CTX;
 
-extern void	 RMD160Init	__PR((RMD160_CTX *));
-extern void	 RMD160Transform __PR((UInt32_t [5],
-					const UInt8_t [RMD160_BLOCK_LENGTH]));
-extern void	 RMD160Update	__PR((RMD160_CTX *, const UInt8_t *, size_t));
-extern void	 RMD160Pad	__PR((RMD160_CTX *));
-extern void	 RMD160Final	__PR((UInt8_t [RMD160_DIGEST_LENGTH],
-					RMD160_CTX *));
-extern char	*RMD160End	__PR((RMD160_CTX *, char *));
-extern char	*RMD160File	__PR((const char *, char *));
-extern char	*RMD160FileChunk __PR((const char *, char *, off_t, off_t));
-extern char	*RMD160Data	__PR((const UInt8_t *, size_t, char *));
+extern void	 RMD160Init(RMD160_CTX *);
+extern void	 RMD160Transform(UInt32_t [5],
+				const UInt8_t [RMD160_BLOCK_LENGTH]);
+extern void	 RMD160Update(RMD160_CTX *, const UInt8_t *, size_t);
+extern void	 RMD160Pad(RMD160_CTX *);
+extern void	 RMD160Final(UInt8_t [RMD160_DIGEST_LENGTH], RMD160_CTX *);
+extern char	*RMD160End(RMD160_CTX *, char *);
+extern char	*RMD160File(const char *, char *);
+extern char	*RMD160FileChunk(const char *, char *, off_t, off_t);
+extern char	*RMD160Data(const UInt8_t *, size_t, char *);
 
 #ifdef	__cplusplus
 }

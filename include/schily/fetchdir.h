@@ -45,16 +45,15 @@
 extern "C" {
 #endif
 
-extern	char	*fetchdir	__PR((char *dir, size_t *entp, size_t *lenp,
-					ino_t **inop));
-extern	char	*dfetchdir	__PR((DIR *dir, char *__dirname, size_t *entp,
-					size_t *lenp, ino_t **inop));
-extern	int	fdircomp	__PR((const void *p1, const void *p2));
-extern	char	**sortdir	__PR((char *dir, size_t *entp));
-extern	int	cmpdir		__PR((size_t ents1, size_t ents2,
-					char **ep1, char **ep2,
-					char **oa, char **od,
-					size_t *alenp, size_t *dlenp));
+extern	char	*fetchdir(char *dir, size_t *entp, size_t *lenp, ino_t **inop);
+extern	char	*dfetchdir(DIR *dir, char *__dirname, size_t *entp,
+				size_t *lenp, ino_t **inop);
+extern	int	fdircomp(const void *p1, const void *p2);
+extern	char	**sortdir(char *dir, size_t *entp);
+extern	int	cmpdir(size_t ents1, size_t ents2,
+				char **ep1, char **ep2,
+				char **oa, char **od,
+				size_t *alenp, size_t *dlenp);
 
 #ifdef	__cplusplus
 }
