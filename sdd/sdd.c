@@ -17,7 +17,7 @@ static	UConst char sccsid[] =
  *	variables that should not overflow.
  *
  *	Copyright (c) 1984-2021 J. Schilling
- *	Copyright (c) 2022      the schilytools team
+ *	Copyright (c) 2022, 2026 the schilytools team
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -526,12 +526,17 @@ main(int ac, char *av[])
 		setbuf(fin, NULL);
 		file_raise(fin, FALSE);
 		infile = "stdin";
-		if (ivsize != 0 || ovsize != 0)
+		if (ivsize != 0 || ovsize != 0) {
+			if ((tty = opentty()) == (FILE *)NULL) {
 #ifdef	HAVE__DEV_TTY
-			tty = openfile("/dev/tty", "r");
+				comerr("Can't open '/dev/tty'.\n");
 #else
-			tty = stderr;
+				comerrno(EX_BAD,
+				"No tty available when reading from stdin.\n");
 #endif
+			}
+			file_raise(tty, FALSE);
+		}
 	}
 	if (outfile) {
 		if (rmtout) {
@@ -857,7 +862,7 @@ next(char *fname, char *inout, int fd, long pos, int volnum)
 						inout, volnum, fname);
 	(void) fflush(stderr);
 	while (getc(tty) != '\n')
-		if (feof(tty))
+		if (feof(tty) || ferror(tty))
 			return (FALSE);
 	error("Working on %s volume # %d of '%s'.\n", inout, volnum, fname);
 	if (fd == ifd)
