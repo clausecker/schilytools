@@ -43,10 +43,7 @@ static	UConst char sccsid[] =
  *	UNIX shell
  */
 
-#ifdef __STDC__
-const
-#endif
-unsigned char	_ctype1[] =
+const unsigned char	_ctype1[] =
 {
 /*	000	001	002	003	004	005	006	007	*/
 	_EOF,	0,	0,	0,	0,	0,	0,	0,
@@ -95,10 +92,7 @@ unsigned char	_ctype1[] =
 	0,	0,	0,	0,	_BAR,	0,	0,	0
 };
 
-#ifdef __STDC__
-const
-#endif
-unsigned char	_ctype2[] =
+const unsigned char	_ctype2[] =
 {
 /*	000	001	002	003	004	005	006	007	*/
 	0,	0,	0,	0,	0,	0,	0,	0,

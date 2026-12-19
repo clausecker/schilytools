@@ -328,8 +328,6 @@ extern "C" {
 
 #include	<setjmp.h>
 
-#define	PROTOTYPES
-#define	__PR(a)	a
 #define	EXPORT
 #define	LOCAL	static
 
@@ -379,16 +377,16 @@ extern "C" {
 #endif
 
 #ifdef	RETSIGTYPE	/* From schily/mconfig.h */
-typedef	RETSIGTYPE	(*sigtype) __PR((int));
+typedef	RETSIGTYPE	(*sigtype)(int);
 typedef	RETSIGTYPE	sigret;
 
 #else	/* RETSIGTYPE */
 #define	VOID_SIGS
 #ifdef	VOID_SIGS
-typedef	void	(*sigtype) __PR((int));
+typedef	void	(*sigtype)(int);
 typedef	void	sigret;
 #else
-typedef	int	(*sigtype) __PR((int));
+typedef	int	(*sigtype)(int);
 typedef	int	sigret;
 #endif	/* VOID_SIGS */
 #endif	/* RETSIGTYPE */
@@ -457,45 +455,45 @@ extern char 		*optarg;
 /*
  * args.c
  */
-extern	void		prversion	__PR((void));
-extern	int		options		__PR((int argc, unsigned char **argv));
-extern	void		setopts		__PR((void));
-extern	void		setargs		__PR((unsigned char *argi[]));
-extern	struct dolnod	*freeargs	__PR((struct dolnod *blk));
-extern	void		clearup		__PR((void));
-extern	struct dolnod	*savargs	__PR((int funcnt));
-extern	void 		restorargs	__PR((struct dolnod *olddolh,
-							int funcnt));
-extern	struct dolnod	*useargs	__PR((void));
-extern	int		optval		__PR((unsigned char *flagc));
-extern	unsigned char	*lookopt	__PR((unsigned char *name));
+extern	void		prversion(void);
+extern	int		options(int argc, unsigned char **argv);
+extern	void		setopts(void);
+extern	void		setargs(unsigned char *argi[]);
+extern	struct dolnod	*freeargs(struct dolnod *blk);
+extern	void		clearup(void);
+extern	struct dolnod	*savargs(int funcnt);
+extern	void 		restorargs(struct dolnod *olddolh,
+							int funcnt);
+extern	struct dolnod	*useargs(void);
+extern	int		optval(unsigned char *flagc);
+extern	unsigned char	*lookopt(unsigned char *name);
 
 /*
  * blok.c
  */
-extern	void	addblok		__PR((unsigned int));
+extern	void	addblok(unsigned int);
 #ifdef	DO_SYSALLOC
-extern	void	chkmem		__PR((void));
+extern	void	chkmem(void);
 #endif
 
 /*
  * bltin.c
  */
-extern	void	builtin		__PR((int type, int argc, unsigned char **argv,
-						struct trenod *t, int xflags));
+extern	void	builtin(int type, int argc, unsigned char **argv,
+						struct trenod *t, int xflags);
 
 /*
  * cmd.c
  */
-extern	struct trenod *makefork	__PR((int flgs, struct trenod *i));
-extern	struct trenod *cmd	__PR((int sym, int flg));
+extern	struct trenod *makefork(int flgs, struct trenod *i);
+extern	struct trenod *cmd(int sym, int flg);
 
 /*
  * echo.c
  */
-extern	int	echo		__PR((int argc, unsigned char **argv));
-extern unsigned char *escape_char __PR((unsigned char *cp, unsigned char *res,
-					int echomode));
+extern	int	echo(int argc, unsigned char **argv);
+extern unsigned char *escape_char(unsigned char *cp, unsigned char *res,
+					int echomode);
 
 
 /*
@@ -505,64 +503,64 @@ extern unsigned char *escape_char __PR((unsigned char *cp, unsigned char *res,
  * support the "command" builtin, we need to be able to prevent the exit
  * on error (or longjmp to prompt) behavior via (flags & noexit) != 0.
  */
-extern	void	error		__PR((const char *s));
-extern	void	failed_real	__PR((int err, unsigned char *s1,
+extern	void	error(const char *s);
+extern	void	failed_real(int err, unsigned char *s1,
 						const char *s2,
-						unsigned char *s3));
-extern	void	failure_real	__PR((int err, unsigned char *s1,
+						unsigned char *s3);
+extern	void	failure_real(int err, unsigned char *s1,
 						const char *s2,
 						unsigned char *s3,
-						int gflag));
+						int gflag);
 
-extern	void	exvalsh		__PR((int xno));
-extern	void	exitsh		__PR((int xno)) __NORETURN;
+extern	void	exvalsh(int xno);
+extern	void	exitsh(int xno) __NORETURN;
 #ifdef	DO_DOT_SH_PARAMS
-extern	void	exval_clear	__PR((void));
-extern	void	exval_sig	__PR((void));
-extern	void	exval_set	__PR((int xno));
+extern	void	exval_clear(void);
+extern	void	exval_sig(void);
+extern	void	exval_set(int xno);
 #else
 #define	exval_clear()
 #define	exval_sig()
 #define	exval_set(a)
 #endif
-extern	void	rmtemp		__PR((struct ionod *base));
-extern	void	rmfunctmp	__PR((struct ionod *base));
+extern	void	rmtemp(struct ionod *base);
+extern	void	rmfunctmp(struct ionod *base);
 
 
 /*
  * expand.c
  */
-extern	int	expand		__PR((unsigned char *as, int rcnt));
-extern	void	makearg		__PR((struct argnod *));
+extern	int	expand(unsigned char *as, int rcnt);
+extern	void	makearg(struct argnod *);
 
 /*
  * fault.c
  */
-extern	void	done		__PR((int sig)) __NORETURN;
-extern	void	fault		__PR((int sig));
-extern	int	handle		__PR((int sig, sigtype func));
-extern	void	stdsigs		__PR((void));
-extern	void	oldsigs		__PR((int dofree));
+extern	void	done(int sig) __NORETURN;
+extern	void	fault(int sig);
+extern	int	handle(int sig, sigtype func);
+extern	void	stdsigs(void);
+extern	void	oldsigs(int dofree);
 #ifdef	HAVE_VFORK
-extern	void	restoresigs	__PR((void));
+extern	void	restoresigs(void);
 #endif
-extern	void	chktrap		__PR((void));
-extern	void	systrap		__PR((int argc, char **argv));
-extern	void	sh_sleep	__PR((unsigned int ticks));
-extern	void 	init_sigval	 __PR((void));
+extern	void	chktrap(void);
+extern	void	systrap(int argc, char **argv);
+extern	void	sh_sleep(unsigned int ticks);
+extern	void 	init_sigval(void);
 
 
 /*
  * func.c
  */
-extern	void	freefunc	__PR((struct namnod  *n));
-extern	void	freetree	__PR((struct trenod  *n));
-extern	void	prcmd		__PR((struct trenod *t));
-extern	void	prtree		__PR((struct trenod *t, char *label));
-extern	void	prf		__PR((struct trenod *t));
+extern	void	freefunc(struct namnod  *n);
+extern	void	freetree(struct trenod  *n);
+extern	void	prcmd(struct trenod *t);
+extern	void	prtree(struct trenod *t, char *label);
+extern	void	prf(struct trenod *t);
 
 #ifndef	HAVE_GMATCH
-extern	int	gmatch		__PR((const char *, const char *));
+extern	int	gmatch(const char *, const char *);
 #else
 #ifdef	HAVE_LIBGEN_H
 #include <libgen.h>
@@ -572,86 +570,86 @@ extern	int	gmatch		__PR((const char *, const char *));
 /*
  * hashserv.c
  */
-extern	short	pathlook	__PR((unsigned char *com, int flg,
-						struct argnod *arg));
-extern	void	zaphash		__PR((void));
-extern	void	zapcd		__PR((void));
-extern	void	hashpr		__PR((void));
-extern	void	set_dotpath	__PR((void));
-extern	void	hash_func	__PR((unsigned char *name));
-extern	void	func_unhash	__PR((unsigned char *name));
-extern	short	hash_cmd	__PR((unsigned char *name));
-extern	int	what_is_path	__PR((unsigned char *name, int verbose));
-extern	int	chk_access	__PR((unsigned char *name,
-						mode_t mode, int regflag));
+extern	short	pathlook(unsigned char *com, int flg,
+						struct argnod *arg);
+extern	void	zaphash(void);
+extern	void	zapcd(void);
+extern	void	hashpr(void);
+extern	void	set_dotpath(void);
+extern	void	hash_func(unsigned char *name);
+extern	void	func_unhash(unsigned char *name);
+extern	short	hash_cmd(unsigned char *name);
+extern	int	what_is_path(unsigned char *name, int verbose);
+extern	int	chk_access(unsigned char *name,
+						mode_t mode, int regflag);
 
 /*
  * hashcmd.c
  */
-extern	void	hashcmd		__PR((void));
+extern	void	hashcmd(void);
 
 /*
  * io.c
  */
-extern	void	initf		__PR((int fd));
-extern	int	estabf		__PR((unsigned char *s));
-extern	void	push		__PR((struct fileblk *af));
-extern	int	pop		__PR((void));
-extern	int	poptemp		__PR((void));
-extern	int	gpoptemp	__PR((void));
-extern	void	chkpipe		__PR((int *pv));
-extern	int	chkopen		__PR((unsigned char *idf, int mode));
-extern	void	renamef		__PR((int f1, int f2));
-extern	int	create		__PR((unsigned char *s, int iof));
-extern	int	tmpfil		__PR((struct tempblk *tb));
-extern	void	copy		__PR((struct ionod *ioparg));
-extern	int	link_iodocs	__PR((struct ionod *i));
-extern	void	swap_iodoc_nm	__PR((struct ionod *i));
-extern	int	savefd		__PR((int fd));
-extern	void	restore		__PR((int last));
+extern	void	initf(int fd);
+extern	int	estabf(unsigned char *s);
+extern	void	push(struct fileblk *af);
+extern	int	pop(void);
+extern	int	poptemp(void);
+extern	int	gpoptemp(void);
+extern	void	chkpipe(int *pv);
+extern	int	chkopen(unsigned char *idf, int mode);
+extern	void	renamef(int f1, int f2);
+extern	int	create(unsigned char *s, int iof);
+extern	int	tmpfil(struct tempblk *tb);
+extern	void	copy(struct ionod *ioparg);
+extern	int	link_iodocs(struct ionod *i);
+extern	void	swap_iodoc_nm(struct ionod *i);
+extern	int	savefd(int fd);
+extern	void	restore(int last);
 
 /*
  * jobs.c
  */
-extern	char	*code2str	__PR((int code));
-extern	void	collect_fg_job	__PR((void));
-extern	void	freejobs	__PR((void));
-extern	int	settgid		__PR((pid_t new, pid_t expexted));
-extern	void	startjobs	__PR((void));
-extern	int	endjobs		__PR((int check_if));
-extern	void	allocjob	__PR((char *_cmd, unsigned char *cwd,
-							int monitor));
-extern	void	clearjobs	__PR((void));
-extern	void	makejob		__PR((int monitor, int fg));
+extern	char	*code2str(int code);
+extern	void	collect_fg_job(void);
+extern	void	freejobs(void);
+extern	int	settgid(pid_t new, pid_t expexted);
+extern	void	startjobs(void);
+extern	int	endjobs(int check_if);
+extern	void	allocjob(char *_cmd, unsigned char *cwd,
+							int monitor);
+extern	void	clearjobs(void);
+extern	void	makejob(int monitor, int fg);
 /*
  * This is a partial type declaration for struct job. After this line,
  * we may use struct job * in a parameter list.
  */
 extern	struct job *
-		postjob		__PR((pid_t pid, int fg, int blt));
-extern	void	deallocjob	__PR((struct job *jp));
-extern	void	clearcurjob	__PR((void));
-extern	void	*curjob		__PR((void));
-extern	pid_t	curpgid		__PR((void));
-extern	void	setjobpgid	__PR((pid_t pgid));
-extern	void	setjobfd	__PR((int fd, int sfd));
-extern	void	resetjobfd	__PR((void));
-extern	void	sysjobs		__PR((int argc, unsigned char *argv[]));
-extern	void	sysfgbg		__PR((int argc, char *argv[]));
-extern	void	syswait		__PR((int argc, char *argv[]));
-extern	void	sysstop		__PR((int argc, char *argv[]));
-extern	void	syskill		__PR((int argc, char *argv[]));
-extern	void	syssusp		__PR((int argc, char *argv[]));
-extern	void	syspgrp		__PR((int argc, char *argv[]));
-extern	int	sysprintf	__PR((int argc, unsigned char *argv[]));
-extern	void	hupforegnd	__PR((void));
-extern	pid_t	wait_status	__PR((pid_t id,
-					int *codep, int *statusp, int opts));
-extern	void	prtime		__PR((struct job *jp));
+		postjob(pid_t pid, int fg, int blt);
+extern	void	deallocjob(struct job *jp);
+extern	void	clearcurjob(void);
+extern	void	*curjob(void);
+extern	pid_t	curpgid(void);
+extern	void	setjobpgid(pid_t pgid);
+extern	void	setjobfd(int fd, int sfd);
+extern	void	resetjobfd(void);
+extern	void	sysjobs(int argc, unsigned char *argv[]);
+extern	void	sysfgbg(int argc, char *argv[]);
+extern	void	syswait(int argc, char *argv[]);
+extern	void	sysstop(int argc, char *argv[]);
+extern	void	syskill(int argc, char *argv[]);
+extern	void	syssusp(int argc, char *argv[]);
+extern	void	syspgrp(int argc, char *argv[]);
+extern	int	sysprintf(int argc, unsigned char *argv[]);
+extern	void	hupforegnd(void);
+extern	pid_t	wait_status(pid_t id,
+					int *codep, int *statusp, int opts);
+extern	void	prtime(struct job *jp);
 #ifndef	HAVE_GETRUSAGE
-extern	int	getrusage	__PR((int who, struct rusage *r_usage));
+extern	int	getrusage(int who, struct rusage *r_usage);
 #endif
-extern	void	shmcreate	__PR((void));
+extern	void	shmcreate(void);
 
 /*
  * macro.c
@@ -662,147 +660,147 @@ extern	void	shmcreate	__PR((void));
 #define	M_ARITH		8	/* $(()) was expanded		*/
 #define	M_SPLIT		(M_PARM|M_COMMAND|M_DOLAT|M_ARITH)
 #define	M_NOCOMSUBST	0x100	/* Do not expand ` ` and $()	*/
-extern	unsigned char *macro	__PR((unsigned char *as));
-extern	unsigned char *_macro	__PR((unsigned char *as));
-extern	void	subst		__PR((int in, int ot));
+extern	unsigned char *macro(unsigned char *as);
+extern	unsigned char *_macro(unsigned char *as);
+extern	void	subst(int in, int ot);
 
 /*
  * main.c
  */
-extern	void	chkpr		__PR((void));
-extern	void	settmp		__PR((void));
-extern	void	chkmail		__PR((void));
-extern	void	setmail		__PR((unsigned char *));
+extern	void	chkpr(void);
+extern	void	settmp(void);
+extern	void	chkmail(void);
+extern	void	setmail(unsigned char *);
 #define	setmode		set_imode	/* Conflicts w. FreeBSD libc function */
-extern	void	setmode		__PR((int prof));
-extern	void	secpolicy_print __PR((int level, const char *msg));
+extern	void	setmode(int prof);
+extern	void	secpolicy_print(int level, const char *msg);
 
 /*
  * name.c
  */
-extern	int	syslook		__PR((unsigned char *w,
+extern	int	syslook(unsigned char *w,
 						const struct sysnod syswds[],
-						int n));
+						int n);
 extern	const struct sysnod *
-		sysnlook	__PR((unsigned char *w,
-					const struct sysnod syswds[], int n));
-extern	void	setlist		__PR((struct argnod *arg, int xp));
-extern	void	setname		__PR((unsigned char *nam, int xp));
-extern	void	replace		__PR((unsigned char **a, unsigned char *v));
-extern	void	dfault		__PR((struct namnod *n, unsigned char *v));
-extern	void	assign		__PR((struct namnod *n, unsigned char *v));
-extern	int	readvar		__PR((int namec, unsigned char **names));
-extern	void	assnum		__PR((unsigned char **p, long i));
-extern	unsigned char *make	__PR((unsigned char *v));
-extern	struct namnod *lookup	__PR((unsigned char *nam));
-extern	void	namscan		__PR((void (*fn)(struct namnod *n)));
-extern	void	printfunc	__PR((struct namnod *n));
-extern	void	printnam	__PR((struct namnod *n));
+		sysnlook(unsigned char *w,
+					const struct sysnod syswds[], int n);
+extern	void	setlist(struct argnod *arg, int xp);
+extern	void	setname(unsigned char *nam, int xp);
+extern	void	replace(unsigned char **a, unsigned char *v);
+extern	void	dfault(struct namnod *n, unsigned char *v);
+extern	void	assign(struct namnod *n, unsigned char *v);
+extern	int	readvar(int namec, unsigned char **names);
+extern	void	assnum(unsigned char **p, long i);
+extern	unsigned char *make(unsigned char *v);
+extern	struct namnod *lookup(unsigned char *nam);
+extern	void	namscan(void (*fn)(struct namnod *n));
+extern	void	printfunc(struct namnod *n);
+extern	void	printnam(struct namnod *n);
 #ifdef	DO_LINENO
-extern	unsigned char *linenoval __PR((void));
+extern	unsigned char *linenoval(void);
 #endif
-extern	void	printro		__PR((struct namnod *n));
-extern	void	printpro	__PR((struct namnod *n));
-extern	void	printexp	__PR((struct namnod *n));
-extern	void	printpexp	__PR((struct namnod *n));
-extern	void	printlocal	__PR((struct namnod *n));
-extern	void	exportenv	__PR((struct namnod *n));
-extern	void	deexportenv	__PR((struct namnod *n));
-extern	void	pushval		__PR((struct namnod *n, void *t));
-extern	void	popvars		__PR((void));
-extern	void	poplvars	__PR((void));
-extern	void	popval		__PR((struct namnod *n));
-extern	void	setup_env	__PR((void));
-extern	unsigned char **local_setenv __PR((int flg));
-extern	unsigned char **get_envptr __PR((void));
-extern	struct namnod *findnam	__PR((unsigned char *nam));
+extern	void	printro(struct namnod *n);
+extern	void	printpro(struct namnod *n);
+extern	void	printexp(struct namnod *n);
+extern	void	printpexp(struct namnod *n);
+extern	void	printlocal(struct namnod *n);
+extern	void	exportenv(struct namnod *n);
+extern	void	deexportenv(struct namnod *n);
+extern	void	pushval(struct namnod *n, void *t);
+extern	void	popvars(void);
+extern	void	poplvars(void);
+extern	void	popval(struct namnod *n);
+extern	void	setup_env(void);
+extern	unsigned char **local_setenv(int flg);
+extern	unsigned char **get_envptr(void);
+extern	struct namnod *findnam(unsigned char *nam);
 
 #define	UNSET_FUNC	1
 #define	UNSET_VAR	2
-extern	void	unset_name	__PR((unsigned char *name, int uflg));
+extern	void	unset_name(unsigned char *name, int uflg);
 #ifdef INTERACTIVE
-extern	char	*getcurenv	__PR((char *name));
-extern	void	ev_insert	__PR((char *name));
+extern	char	*getcurenv(char *name);
+extern	void	ev_insert(char *name);
 #endif
 
 /*
  * print.c
  */
-extern	void	prp		__PR((void));
-extern	void	prs		__PR((unsigned char *as));
-extern	void	prc		__PR((unsigned char c));
-extern	void	prwc		__PR((wchar_t c));
-extern	void	clock2tv	__PR((clock_t t, struct timeval	*tp));
-extern	void	prt		__PR((long t));
-extern	void	prtv		__PR((struct timeval *tp, int digs, int lf));
-extern	void	prn		__PR((int n));
-extern	void	itos		__PR((int n));
-extern	void	sitos		__PR((int n));
-extern	int	stoi		__PR((unsigned char *icp));
-extern	int	stosi		__PR((unsigned char *icp));
-extern	int	sltos		__PR((long n));
-extern	int	slltos		__PR((Intmax_t n));
-extern	int	ltos		__PR((long n));
+extern	void	prp(void);
+extern	void	prs(unsigned char *as);
+extern	void	prc(unsigned char c);
+extern	void	prwc(wchar_t c);
+extern	void	clock2tv(clock_t t, struct timeval	*tp);
+extern	void	prt(long t);
+extern	void	prtv(struct timeval *tp, int digs, int lf);
+extern	void	prn(int n);
+extern	void	itos(int n);
+extern	void	sitos(int n);
+extern	int	stoi(unsigned char *icp);
+extern	int	stosi(unsigned char *icp);
+extern	int	sltos(long n);
+extern	int	slltos(Intmax_t n);
+extern	int	ltos(long n);
 
-extern	void	flushb		__PR((void));
-extern	void	unprs_buff	__PR((int));
-extern	void	prc_buff	__PR((unsigned char c));
-extern	int	prs_buff	__PR((unsigned char *s));
-extern	void	prs_cntl	__PR((unsigned char *s));
-extern	void	qprs_buff	__PR((unsigned char *s));
-extern	void	prull_buff	__PR((UIntmax_t lc));
-extern	void	prl_buff	__PR((long l));
-extern	void	prn_buff	__PR((int n));
-extern	int	setb		__PR((int fd));
-extern	unsigned char *endb	__PR((void));
+extern	void	flushb(void);
+extern	void	unprs_buff(int);
+extern	void	prc_buff(unsigned char c);
+extern	int	prs_buff(unsigned char *s);
+extern	void	prs_cntl(unsigned char *s);
+extern	void	qprs_buff(unsigned char *s);
+extern	void	prull_buff(UIntmax_t lc);
+extern	void	prl_buff(long l);
+extern	void	prn_buff(int n);
+extern	int	setb(int fd);
+extern	unsigned char *endb(void);
 
 
 /*
  * pwd.c
  */
-extern	int	lchdir		__PR((char *path));
-extern	int	sh_hop_dirs	__PR((char *name, char **np));
-extern	int	lstatat		__PR((char *name, struct stat *buf, int flag));
-extern	void	cwd		__PR((unsigned char *dir,
-					unsigned char *cwdbase));
-extern	int	cwdrel2abs	__PR((void));
-extern	unsigned char *cwdget	__PR((int cdflg));
-extern	unsigned char *cwdset	__PR((void));
-extern	void	cwdprint	__PR((int cdflg));
-extern	void	ocwdnod		__PR((void));
-extern	struct argnod *push_dir	__PR((unsigned char *name));
-extern	struct argnod *pop_dir	__PR((int offset));
-extern	void	init_dirs	__PR((void));
-extern	int	pr_dirs		__PR((int minlen, int cdflg));
+extern	int	lchdir(char *path);
+extern	int	sh_hop_dirs(char *name, char **np);
+extern	int	lstatat(char *name, struct stat *buf, int flag);
+extern	void	cwd(unsigned char *dir,
+					unsigned char *cwdbase);
+extern	int	cwdrel2abs(void);
+extern	unsigned char *cwdget(int cdflg);
+extern	unsigned char *cwdset(void);
+extern	void	cwdprint(int cdflg);
+extern	void	ocwdnod(void);
+extern	struct argnod *push_dir(unsigned char *name);
+extern	struct argnod *pop_dir(int offset);
+extern	void	init_dirs(void);
+extern	int	pr_dirs(int minlen, int cdflg);
 
 /*
  * service.c
  */
-extern	short		initio	__PR((struct ionod *iop, int save));
-extern	unsigned char *simple	__PR((unsigned char *s));
-extern	unsigned char *getpath	__PR((unsigned char *s));
-extern	int		pathopen __PR((unsigned char *path,
-						unsigned char *name));
-extern	unsigned char *catpath	__PR((unsigned char *path,
-						unsigned char *name));
-extern	unsigned char *nextpath	__PR((unsigned char *path));
-extern	void		execa	__PR((unsigned char *at[], short pos,
+extern	short		initio(struct ionod *iop, int save);
+extern	unsigned char *simple(unsigned char *s);
+extern	unsigned char *getpath(unsigned char *s);
+extern	int		pathopen(unsigned char *path,
+						unsigned char *name);
+extern	unsigned char *catpath(unsigned char *path,
+						unsigned char *name);
+extern	unsigned char *nextpath(unsigned char *path);
+extern	void		execa(unsigned char *at[], short pos,
 						int isvfork,
-						unsigned char *av0));
-extern	void		trim	__PR((unsigned char *at));
-extern	void		trims	__PR((unsigned char *at));
-extern	unsigned char *mactrim	__PR((unsigned char *at));
-extern	unsigned char **scan	__PR((int argn));
-extern	int 		getarg	__PR((struct comnod *ac));
+						unsigned char *av0);
+extern	void		trim(unsigned char *at);
+extern	void		trims(unsigned char *at);
+extern	unsigned char *mactrim(unsigned char *at);
+extern	unsigned char **scan(int argn);
+extern	int 		getarg(struct comnod *ac);
 
-extern	void	suspacct	__PR((void));
-extern	void	preacct		__PR((unsigned char *cmdadr));
-extern	void	doacct		__PR((void));
+extern	void	suspacct(void);
+extern	void	preacct(unsigned char *cmdadr);
+extern	void	doacct(void);
 
 /*
  * setbrk.c
  */
-extern	unsigned char *setbrk	__PR((int));
+extern	unsigned char *setbrk(int);
 
 /*
  * stak.c
@@ -833,52 +831,52 @@ extern	unsigned char *setbrk	__PR((int));
 				staktop -= (l);			\
 			} } while (0);
 
-extern	void		*alloc		__PR((size_t));
-extern	void		free		__PR((void *ap));
-extern	void		libc_free	__PR((void *ap));
-extern	unsigned char *getstak		__PR((Intptr_t asize));
-extern	unsigned char *locstak		__PR((void));
-extern	unsigned char *growstak		__PR((unsigned char *newtop));
-extern	unsigned char *savstak		__PR((void));
-extern	unsigned char *endstak		__PR((unsigned char *argp));
-extern	void		tdystak		__PR((unsigned char *x,
-							struct ionod *iosav));
-extern	void		stakchk		__PR((void));
-extern	unsigned char *cpystak		__PR((unsigned char *));
-extern	unsigned char *movstrstak	__PR((unsigned char *a,
-							unsigned char *b));
-extern	unsigned char *memcpystak	__PR((unsigned char *s1,
+extern	void		*alloc(size_t);
+extern	void		free(void *ap);
+extern	void		libc_free(void *ap);
+extern	unsigned char *getstak(Intptr_t asize);
+extern	unsigned char *locstak(void);
+extern	unsigned char *growstak(unsigned char *newtop);
+extern	unsigned char *savstak(void);
+extern	unsigned char *endstak(unsigned char *argp);
+extern	void		tdystak(unsigned char *x,
+							struct ionod *iosav);
+extern	void		stakchk(void);
+extern	unsigned char *cpystak(unsigned char *);
+extern	unsigned char *movstrstak(unsigned char *a,
+							unsigned char *b);
+extern	unsigned char *memcpystak(unsigned char *s1,
 							unsigned char *s2,
-							int n));
+							int n);
 
 /*
  * strexpr.c
  */
-extern	Intmax_t	strexpr	__PR((unsigned char *arg, int *errp));
+extern	Intmax_t	strexpr(unsigned char *arg, int *errp);
 
 /*
  * string.c
  */
-extern	unsigned char *movstr	__PR((unsigned char *a, unsigned char *b));
-extern	int		any	__PR((wchar_t c, unsigned char *s));
-extern	int		anys	__PR((unsigned char *c, unsigned char *s));
-extern	int		clen	__PR((unsigned char *c));
-extern	int		cf	__PR((unsigned char *s1, unsigned char *s2));
-extern	int		length	__PR((unsigned char *as));
-extern	unsigned char *movstrn	__PR((unsigned char *a,
-						unsigned char *b, int n));
+extern	unsigned char *movstr(unsigned char *a, unsigned char *b);
+extern	int		any(wchar_t c, unsigned char *s);
+extern	int		anys(unsigned char *c, unsigned char *s);
+extern	int		clen(unsigned char *c);
+extern	int		cf(unsigned char *s1, unsigned char *s2);
+extern	int		length(unsigned char *as);
+extern	unsigned char *movstrn(unsigned char *a,
+						unsigned char *b, int n);
 
 /*
  * signames.c
  */
 #ifndef	HAVE_STRSIGNAL
-extern	char	*strsignal	__PR((int sig));
+extern	char	*strsignal(int sig);
 #endif
 #ifndef	HAVE_STR2SIG
-extern	int	str2sig		__PR((const char *s, int *sigp));
+extern	int	str2sig(const char *s, int *sigp);
 #endif
 #ifndef	HAVE_SIG2STR
-extern	int	sig2str		__PR((int sig, char *s));
+extern	int	sig2str(int sig, char *s);
 #endif
 #ifndef	SIG2STR_MAX		/* From Solaris signal.h */
 #define	SIG2STR_MAX	32
@@ -887,82 +885,82 @@ extern	int	sig2str		__PR((int sig, char *s));
 /*
  * test.c
  */
-extern	int	test		__PR((int argn, unsigned char *com[]));
+extern	int	test(int argn, unsigned char *com[]);
 #ifdef	DO_SYSATEXPR
-extern	void	expr		__PR((int argn, unsigned char *com[]));
+extern	void	expr(int argn, unsigned char *com[]);
 #endif
 
 /*
  * ulimit.c
  */
-extern	void	sysulimit	__PR((int argc, unsigned char **argv));
+extern	void	sysulimit(int argc, unsigned char **argv);
 
 /*
  * umask.c
  */
-extern	void	sysumask	__PR((int argc, char **argv));
+extern	void	sysumask(int argc, char **argv);
 
 /*
  * alias.c
  */
 #ifdef	DO_SYSALIAS
-extern	void	sysalias	__PR((int argc, unsigned char **argv));
-extern	void	sysunalias	__PR((int argc, unsigned char **argv));
+extern	void	sysalias(int argc, unsigned char **argv);
+extern	void	sysunalias(int argc, unsigned char **argv);
 #endif
 
 /*
  * builtin.c
  */
 #ifdef	DO_SYSBUILTIN
-extern	void	sysbuiltin	__PR((int argc, unsigned char **argv));
-extern	struct sysnod2 *sh_findbuiltin	__PR((unsigned char *name));
+extern	void	sysbuiltin(int argc, unsigned char **argv);
+extern	struct sysnod2 *sh_findbuiltin(unsigned char *name);
 #endif
 
 /*
  * find.c
  */
 #ifdef	DO_SYSFIND
-extern	int	sysfind		__PR((int argc, Uchar **argv, bosh_t *));
+extern	int	sysfind(int argc, Uchar **argv, bosh_t *);
 #endif
 
 /*
  * optget.c
  */
-extern	void	optinit		__PR((struct optv *optv));
-extern	int	optget		__PR((int argc, unsigned char **argv,
+extern	void	optinit(struct optv *optv);
+extern	int	optget(int argc, unsigned char **argv,
 					struct optv *optv,
-					const char *optstring));
-extern	void	optbad		__PR((int argc, unsigned char **argv,
-					struct optv *optv));
-extern	int	optnext		__PR((int argc, unsigned char **argv,
+					const char *optstring);
+extern	void	optbad(int argc, unsigned char **argv,
+					struct optv *optv);
+extern	int	optnext(int argc, unsigned char **argv,
 					struct optv *optv,
 					const char *optstring,
-					const char *use));
-extern	int	optskip		__PR((int argc, unsigned char **argv,
-					const char *use));
+					const char *use);
+extern	int	optskip(int argc, unsigned char **argv,
+					const char *use);
 
 /*
  * word.c
  */
-extern	int		word	__PR((void));
-extern	unsigned char	*match_arith	__PR((unsigned char *argp));
-extern	unsigned int	skipwc	__PR((void));
-extern	unsigned int	nextwc	__PR((void));
-extern	unsigned char	*readw	__PR((wchar_t d));
-extern	unsigned int	readwc	__PR((void));
-extern	int		isbinary __PR((struct fileblk *f));
-extern	unsigned char	*do_tilde __PR((unsigned char *arg));
+extern	int		word(void);
+extern	unsigned char	*match_arith(unsigned char *argp);
+extern	unsigned int	skipwc(void);
+extern	unsigned int	nextwc(void);
+extern	unsigned char	*readw(wchar_t d);
+extern	unsigned int	readwc(void);
+extern	int		isbinary(struct fileblk *f);
+extern	unsigned char	*do_tilde(unsigned char *arg);
 
 /*
  * xec.c
  */
-extern	int	execute		__PR((struct trenod *argt, int xflags,
+extern	int	execute(struct trenod *argt, int xflags,
 						int errorflg,
-						int *pf1, int *pf2));
-extern	unsigned char *ps_macro	__PR((unsigned char *as, int perm));
-extern	void	execexp		__PR((unsigned char *s, Intptr_t f,
-						int xflags));
-extern	int	callsh		__PR((int ac, char **av));
+						int *pf1, int *pf2);
+extern	unsigned char *ps_macro(unsigned char *as, int perm);
+extern	void	execexp(unsigned char *s, Intptr_t f,
+						int xflags);
+extern	int	callsh(int ac, char **av);
 
 
 #define		_cf(a, b)	cf((unsigned char *)(a), (unsigned char *)(b))
@@ -1045,14 +1043,6 @@ extern struct argnod	*gchain;
 
 /* stak stuff */
 #include		"stak.h"
-
-/*
- * If non-ANSI C, make const go away.  We bring it back
- * at the end of the file to avoid side-effects.
- */
-#ifndef __STDC__
-#define	const
-#endif
 
 /* string constants */
 extern const char		atline[];
@@ -1437,7 +1427,7 @@ extern int			ucb_builtins;
 #define		exitset()	(retex = ex, retval = exitval)
 
 /* Multibyte characters */
-unsigned char *readw	__PR((wchar_t));
+unsigned char *readw(wchar_t);
 #define	MULTI_BYTE_MAX MB_LEN_MAX
 
 /*

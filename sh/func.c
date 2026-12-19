@@ -50,36 +50,34 @@ static	UConst char sccsid[] =
 
 #include	<schily/fcntl.h>
 
-	void	freefunc	__PR((struct namnod  *n));
-	void	freetree	__PR((struct trenod *));
-static void	free_arg	__PR((struct argnod *));
-static void	freeio		__PR((struct ionod *));
-static void	freereg		__PR((struct regnod *));
-static	void	prbgnlst	__PR((void));
-static	void	prendlst	__PR((void));
-	void	prcmd		__PR((struct trenod *t));
+	void	freefunc(struct namnod  *n);
+	void	freetree(struct trenod *);
+static void	free_arg(struct argnod *);
+static void	freeio(struct ionod *);
+static void	freereg(struct regnod *);
+static	void	prbgnlst(void);
+static	void	prendlst(void);
+	void	prcmd(struct trenod *t);
 #ifdef	PARSE_DEBUG
-	void	prct		__PR((struct trenod *t));
-	void	prnt		__PR((struct trenod *t));
+	void	prct(struct trenod *t);
+	void	prnt(struct trenod *t);
 #endif
-	void	prf		__PR((struct trenod *t));
+	void	prf(struct trenod *t);
 #ifdef	DO_QS_CONVERT
-static	int	issqstr		__PR((const unsigned char *s));
-static	void	prs_sqstr	__PR((const unsigned char *s));
+static	int	issqstr(const unsigned char *s);
+static	void	prs_sqstr(const unsigned char *s);
 #endif
-static void	prarg		__PR((struct argnod *argp));
-static void	prio		__PR((struct ionod *iop));
+static void	prarg(struct argnod *argp);
+static void	prio(struct ionod *iop);
 
 void
-freefunc(n)
-	struct namnod	*n;
+freefunc(struct namnod *n)
 {
 	freetree((struct trenod *)(n->funcval));
 }
 
 void
-freetree(t)
-	struct trenod	*t;
+freetree(struct trenod *t)
 {
 	if (t) {
 		int type = t->tretyp & COMMSK;
@@ -168,8 +166,7 @@ freetree(t)
 }
 
 static void
-free_arg(argp)
-	struct argnod	*argp;
+free_arg(struct argnod *argp)
 {
 	struct argnod	*sav;
 
@@ -181,8 +178,7 @@ free_arg(argp)
 }
 
 static void
-freeio(iop)
-	struct ionod	*iop;
+freeio(struct ionod *iop)
 {
 	struct ionod *sav;
 
@@ -217,8 +213,7 @@ freeio(iop)
 }
 
 static void
-freereg(regp)
-	struct regnod	*regp;
+freereg(struct regnod *regp)
 {
 	struct regnod	*sav;
 
@@ -236,7 +231,7 @@ static int nonl = 0;
 static int didnl = 0;
 
 static void
-prbgnlst()
+prbgnlst(void)
 {
 	if (nonl)
 		prc_buff(SPACE);
@@ -245,7 +240,7 @@ prbgnlst()
 }
 
 static void
-prendlst()
+prendlst(void)
 {
 	if (didnl) {
 		didnl = 0;
@@ -258,8 +253,7 @@ prendlst()
 }
 
 void
-prcmd(t)
-	struct trenod	*t;
+prcmd(struct trenod *t)
 {
 	nonl++;
 	didnl = 0;
@@ -269,9 +263,7 @@ prcmd(t)
 
 #ifdef	PARSE_DEBUG
 void
-prtree(t, label)
-	struct trenod	*t;
-	char		*label;
+prtree(struct trenod *t, char *label)
 {
 	int	save_fd;
 
@@ -289,8 +281,7 @@ prtree(t, label)
  * Print Com Type
  */
 void
-prct(t)
-	struct trenod	*t;
+prct(struct trenod *t)
 {
 	int	type;
 
@@ -380,8 +371,7 @@ prct(t)
  * Print Node Type
  */
 void
-prnt(t)
-	struct trenod	*t;
+prnt(struct trenod *t)
 {
 	prs_buff(UC "Node Type: ");
 	prct(t);
@@ -392,8 +382,7 @@ prnt(t)
 #endif
 
 void
-prf(t)
-	struct trenod	*t;
+prf(struct trenod *t)
 {
 	sigchk();
 
@@ -674,8 +663,7 @@ prf(t)
  * All chars in such a string are prepended by '\\'.
  */
 static int
-issqstr(s)
-	const unsigned char *s;
+issqstr(const unsigned char *s)
 {
 	if (*s != '\\')
 		return (FALSE);
@@ -696,8 +684,7 @@ issqstr(s)
  * This converts "\a\b\c" to "'abc'".
  */
 static void
-prs_sqstr(s)
-	const unsigned char *s;
+prs_sqstr(const unsigned char *s)
 {
 	prc_buff('\'');
 	while (*s++) {
@@ -710,8 +697,7 @@ prs_sqstr(s)
 #endif
 
 static void
-prarg(argp)
-	struct argnod	*argp;
+prarg(struct argnod *argp)
 {
 #ifdef	PARSE_DEBUG
 	int i = 0;
@@ -739,8 +725,7 @@ prarg(argp)
 }
 
 static void
-prio(iop)
-	struct ionod	*iop;
+prio(struct ionod *iop)
 {
 	int	iof;
 	unsigned char	*ion;

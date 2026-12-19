@@ -60,32 +60,29 @@ static int	dotpath;		/* PATH index for "::" */
 static int	multrel;		/* Multiple "::" entries exist */
 static struct entry	relcmd;		/* List of "relative" cmds */
 
-	short	pathlook	__PR((unsigned char *com,
-					int flg, struct argnod *arg));
-static void	zapentry	__PR((ENTRY *h));
-	void	zaphash		__PR((void));
-	void	zapcd		__PR((void));
-static void	hashout		__PR((ENTRY *h));
-	void	hashpr		__PR((void));
-	void	set_dotpath	__PR((void));
-	void	hash_func	__PR((unsigned char *name));
-	void	func_unhash	__PR((unsigned char *name));
-	short	hash_cmd	__PR((unsigned char *name));
-	int	what_is_path	__PR((unsigned char *name, int verbose));
-static	int	findpath	__PR((unsigned char *name, int oldpath));
-	int	chk_access	__PR((unsigned char *name,
-					mode_t mode, int regflag));
-static void	pr_path		__PR((unsigned char *name, int count));
-static int	argpath		__PR((struct argnod *arg));
+	short	pathlook(unsigned char *com,
+					int flg, struct argnod *arg);
+static void	zapentry(ENTRY *h);
+	void	zaphash(void);
+	void	zapcd(void);
+static void	hashout(ENTRY *h);
+	void	hashpr(void);
+	void	set_dotpath(void);
+	void	hash_func(unsigned char *name);
+	void	func_unhash(unsigned char *name);
+	short	hash_cmd(unsigned char *name);
+	int	what_is_path(unsigned char *name, int verbose);
+static	int	findpath(unsigned char *name, int oldpath);
+	int	chk_access(unsigned char *name,
+					mode_t mode, int regflag);
+static void	pr_path(unsigned char *name, int count);
+static int	argpath(struct argnod *arg);
 
 /*
  * The central PATH and builtin / function search routine.
  */
 short
-pathlook(com, flg, arg)
-	unsigned char	*com;	/* The command name to look for */
-	int		flg;	/* Whether to manage cache hits */
-	struct argnod	*arg;	/* Additional environment for cmd */
+pathlook(unsigned char *com, int flg, struct argnod *arg)
 {
 	unsigned char	*name = com;
 	ENTRY		*h;
@@ -223,8 +220,7 @@ pathsrch:
  * Remove any PATH related attributes from entry.
  */
 static void
-zapentry(h)
-	ENTRY *h;
+zapentry(ENTRY *h)
 {
 	h->data &= HASHZAP;
 }
@@ -233,7 +229,7 @@ zapentry(h)
  * Remove any PATH related attributes from whole hash database.
  */
 void
-zaphash()
+zaphash(void)
 {
 	hscan(zapentry);
 	relcmd.next = 0;
@@ -243,7 +239,7 @@ zaphash()
  * Mark all relative commands as outdated after a chdir()
  */
 void
-zapcd()
+zapcd(void)
 {
 	ENTRY *ptr = relcmd.next;
 
@@ -258,8 +254,7 @@ zapcd()
  * Print hash attributes for entry.
  */
 static void
-hashout(h)
-	ENTRY *h;
+hashout(ENTRY *h)
 {
 	sigchk();
 
@@ -286,7 +281,7 @@ hashout(h)
  * Print hash statistics.
  */
 void
-hashpr()
+hashpr(void)
 {
 	prs_buff(_gettext("hits	cost	command\n"));
 	hscan(hashout);
@@ -296,7 +291,7 @@ hashpr()
  * Find index of "::" in PATH and remember the result in 'dotpath'.
  */
 void
-set_dotpath()
+set_dotpath(void)
 {
 	unsigned char	*path;
 	int		cnt = 1;
@@ -324,8 +319,7 @@ set_dotpath()
  * Add new function to hash.
  */
 void
-hash_func(name)
-	unsigned char	*name;
+hash_func(unsigned char *name)
 {
 	ENTRY	*h;
 	ENTRY	hentry;
@@ -349,8 +343,7 @@ hash_func(name)
  * Reestablish builtin if function did hide the builtin.
  */
 void
-func_unhash(name)
-	unsigned char	*name;
+func_unhash(unsigned char *name)
 {
 	const struct sysnod	*sn;
 #ifdef	HAVE_LOADABLE_LIBS
@@ -387,8 +380,7 @@ func_unhash(name)
  * Hash search / entry code for "hash" builtin.
  */
 short
-hash_cmd(name)
-	unsigned char *name;
+hash_cmd(unsigned char *name)
 {
 	ENTRY	*h;
 
@@ -421,9 +413,7 @@ hash_cmd(name)
  * Return 0 if found, 1 if not.
  */
 int
-what_is_path(name, verbose)
-	unsigned char	*name;
-	int		verbose;
+what_is_path(unsigned char *name, int verbose)
 {
 	ENTRY	*h;
 	int	cnt;
@@ -583,9 +573,7 @@ checkbuiltin:
  * Start search at 'oldpath'.
  */
 static int
-findpath(name, oldpath)
-	unsigned char	*name;
-	int		oldpath;
+findpath(unsigned char *name, int oldpath)
 {
 	unsigned char	*path;
 	int	count = 1;
@@ -644,16 +632,8 @@ findpath(name, oldpath)
  * 2	Executable but not regular
  * 3	File found but access error
  */
-#ifdef	PROTOTYPES
 int
 chk_access(unsigned char *name, mode_t mode, int regflag)
-#else
-int
-chk_access(name, mode, regflag)
-	unsigned char	*name;		/* The filename */
-	mode_t		mode;		/* F_OK, S_IREAD, S_IWRITE, S_IEXEC */
-	int		regflag;	/* if TRUE: file must be regular */
-#endif
 {
 	static int flag;
 	static uid_t euid;
@@ -712,9 +692,7 @@ chk_access(name, mode, regflag)
  * Print path for command based on command name and index in PATH
  */
 static void
-pr_path(name, count)
-	unsigned char	*name;
-	int		count;
+pr_path(unsigned char *name, int count)
 {
 	unsigned char	*path;
 
@@ -734,8 +712,7 @@ pr_path(name, count)
  * Return 1 if argnode contains a PATH= definition.
  */
 static int
-argpath(arg)
-	struct argnod	*arg;
+argpath(struct argnod *arg)
 {
 	unsigned char	*s;
 	unsigned char	*start;

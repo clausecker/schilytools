@@ -60,31 +60,31 @@ static	UConst char sccsid[] =
 #undef	DO_LOCALALIASES
 #endif
 
-	void		prversion	__PR((void));
-	int		options		__PR((int argc, unsigned char **argv));
-	void		setopts		__PR((void));
-	void		setargs		__PR((unsigned char *argi[]));
-static void		freedolh	__PR((void));
-	struct dolnod	*freeargs	__PR((struct dolnod *blk));
-static struct dolnod	*copyargs	__PR((unsigned char *[], int));
-static	struct dolnod	*clean_args	__PR((struct dolnod *blk));
-	void		clearup		__PR((void));
-	struct dolnod	*savargs	__PR((int funcntp));
-	void		restorargs	__PR((struct dolnod *olddolh,
-							int funcntp));
-	struct dolnod	*useargs	__PR((void));
-static	unsigned char	*lookcopt	__PR((int wc));
+	void		prversion(void);
+	int		options(int argc, unsigned char **argv);
+	void		setopts(void);
+	void		setargs(unsigned char *argi[]);
+static void		freedolh(void);
+	struct dolnod	*freeargs(struct dolnod *blk);
+static struct dolnod	*copyargs(unsigned char *[], int);
+static	struct dolnod	*clean_args(struct dolnod *blk);
+	void		clearup(void);
+	struct dolnod	*savargs(int funcntp);
+	void		restorargs(struct dolnod *olddolh,
+							int funcntp);
+	struct dolnod	*useargs(void);
+static	unsigned char	*lookcopt(int wc);
 #if	defined(DO_SYSALIAS) && \
 	(defined(DO_GLOBALALIASES) || defined(DO_LOCALALIASES))
-static	void		listaliasowner	__PR((int parse, int flagidx));
+static	void		listaliasowner(int parse, int flagidx);
 #endif
 #ifdef	DO_SET_O
-static	void		listopts	__PR((int parse));
+static	void		listopts(int parse);
 #ifdef	DO_HOSTPROMPT
-static	void		hostprompt	__PR((int on));
+static	void		hostprompt(int on);
 #endif
 #ifdef	DO_PS34
-static	void		ps_reset	__PR((void));
+static	void		ps_reset(void);
 #endif
 #endif
 
@@ -331,7 +331,7 @@ unsigned char *shvers;
 #endif
 
 void
-prversion()
+prversion(void)
 {
 	char	vbuf[BUFFERSIZE];
 
@@ -358,9 +358,7 @@ prversion()
 }
 
 int
-options(argc, argv)
-	int		argc;
-	unsigned char	**argv;
+options(int argc, unsigned char **argv)
 {
 	unsigned char *cp;
 	unsigned char **argp = argv;
@@ -727,7 +725,7 @@ again:
  * $- is only constructed from flag values in the basic "flags"
  */
 void
-setopts()
+setopts(void)
 {
 	unsigned char	*flagc;
 	unsigned char	*flagp;
@@ -751,8 +749,7 @@ setopts()
  * sets up positional parameters
  */
 void
-setargs(argi)
-	unsigned char	*argi[];
+setargs(unsigned char *argi[])
 {
 	unsigned char **argp = argi;	/* count args */
 	int argn = 0;
@@ -769,7 +766,7 @@ setargs(argi)
 
 
 static void
-freedolh()
+freedolh(void)
 {
 	unsigned char **argp;
 	struct dolnod *argblk;
@@ -785,8 +782,7 @@ freedolh()
 }
 
 struct dolnod *
-freeargs(blk)
-	struct dolnod *blk;
+freeargs(struct dolnod *blk)
 {
 	unsigned char **argp;
 	struct dolnod *argr = 0;
@@ -817,9 +813,7 @@ freeargs(blk)
 }
 
 static struct dolnod *
-copyargs(from, n)
-	unsigned char	*from[];
-	int		n;
+copyargs(unsigned char *from[], int n)
 {
 	struct dolnod *np = (struct dolnod *)alloc(sizeof (struct dolnod));
 	unsigned char **fp = from;
@@ -838,8 +832,7 @@ copyargs(from, n)
 
 
 static struct dolnod *
-clean_args(blk)
-	struct dolnod *blk;
+clean_args(struct dolnod *blk)
 {
 	unsigned char **argp;
 	struct dolnod *argr = 0;
@@ -861,7 +854,7 @@ clean_args(blk)
 }
 
 void
-clearup()
+clearup(void)
 {
 	/*
 	 * force `for' $* lists to go away
@@ -911,8 +904,7 @@ clearup()
  */
 
 struct dolnod *
-savargs(funcntp)
-	int	funcntp;
+savargs(int funcntp)
 {
 	if (!funcntp) {
 		globdolh = dolh;
@@ -930,9 +922,7 @@ savargs(funcntp)
  */
 
 void
-restorargs(olddolh, funcntp)
-	struct dolnod	*olddolh;
-	int		funcntp;
+restorargs(struct dolnod *olddolh, int funcntp)
 {
 	if (argfor != olddolh)
 		while ((argfor = clean_args(argfor)) != olddolh && argfor)
@@ -957,7 +947,7 @@ restorargs(olddolh, funcntp)
 }
 
 struct dolnod *
-useargs()
+useargs(void)
 {
 	if (dolh) {
 		if (dolh->doluse++ == 1) {
@@ -969,8 +959,7 @@ useargs()
 }
 
 static unsigned char *
-lookcopt(wc)
-	int		wc;
+lookcopt(int wc)
 {
 	unsigned char *flagc;
 
@@ -984,8 +973,7 @@ lookcopt(wc)
 }
 
 int
-optval(flagc)
-	unsigned char *flagc;
+optval(unsigned char *flagc)
 {
 	unsigned long	fv;
 	unsigned long	*fp;
@@ -1005,8 +993,7 @@ optval(flagc)
 
 #ifdef	DO_SET_O
 unsigned char *
-lookopt(name)
-	unsigned char	*name;
+lookopt(unsigned char *name)
 {
 	unsigned char *flagc;
 
@@ -1025,9 +1012,7 @@ lookopt(name)
 #if	defined(DO_SYSALIAS) && \
 	(defined(DO_GLOBALALIASES) || defined(DO_LOCALALIASES))
 static void
-listaliasowner(parse, flagidx)
-	int	parse;
-	int	flagidx;
+listaliasowner(int parse, int flagidx)
 {
 	uid_t	altuid = ab_getaltowner(GLOBAL_AB);
 
@@ -1051,8 +1036,7 @@ listaliasowner(parse, flagidx)
 #endif
 
 static void
-listopts(parse)
-	int	parse;
+listopts(int parse)
 {
 	unsigned char *flagc;
 	int		len;
@@ -1100,8 +1084,7 @@ listopts(parse)
 #include <schily/utsname.h>
 #include <schily/pwd.h>
 static void
-hostprompt(on)
-	int	on;
+hostprompt(int on)
 {
 #ifdef	HAVE_UNAME
 	struct utsname	un;
@@ -1146,7 +1129,7 @@ hostprompt(on)
  * Reset user specific prompts to their default values.
  */
 static void
-ps_reset()
+ps_reset(void)
 {
 	assign(&ps1nod, UC(geteuid() ? stdprompt : supprompt));
 	assign(&ps2nod, UC readmsg);

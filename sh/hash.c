@@ -73,17 +73,17 @@ static struct node	**table;		/* The hash table */
 static unsigned int	bitsper;		/* Bits per byte */
 static unsigned int	shift;			/* Bits per int - LOG2LEN */
 
-	void	hcreate		__PR((void));
-	void	hscan		__PR((void (*uscan)(ENTRY *)));
-	ENTRY	*hfund		__PR((unsigned char *str));
-	ENTRY	*henter		__PR((ENTRY item));
-static unsigned int crunch	__PR((unsigned char *));
+	void	hcreate(void);
+	void	hscan(void (*uscan)(ENTRY *));
+	ENTRY	*hfund(unsigned char *str);
+	ENTRY	*henter(ENTRY item);
+static unsigned int crunch(unsigned char *);
 
 /*
  * Create the hash table and initialize parameters.
  */
 void
-hcreate()
+hcreate(void)
 {
 	unsigned char c = (unsigned char)~0;	/* A byte full of 1's */
 	int j;
@@ -108,8 +108,7 @@ hcreate()
  * Scan hash table and call 'uscan' function for every entry.
  */
 void
-hscan(uscan)
-	void	(*uscan) __PR((ENTRY *));
+hscan(void (*uscan)(ENTRY *))
 {
 	struct node		*p, *nxt;
 	int				j;
@@ -128,8 +127,7 @@ hscan(uscan)
  * Find hash entry for 'str', return NULL if not found.
  */
 ENTRY *
-hfind(str)
-	unsigned char	*str;
+hfind(unsigned char *str)
 {
 	struct node	*p;
 	struct node	**q;
@@ -164,8 +162,7 @@ hfind(str)
  * Enter new hash node at the place computed by hfind() before.
  */
 ENTRY *
-henter(item)
-	ENTRY item;
+henter(ENTRY item)
 {
 	struct node	*p = (struct node *)alloc(sizeof (struct node));
 
@@ -179,8 +176,7 @@ henter(item)
  * The hash fuction
  */
 static unsigned int
-crunch(key)
-	unsigned char	*key;
+crunch(unsigned char *key)
 {
 	unsigned int	sum = 0;
 	int s;

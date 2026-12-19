@@ -62,28 +62,28 @@ static	UConst char sccsid[] =
 
 #define	ARGMK	01
 
-	short		initio	__PR((struct ionod *iop, int save));
-	unsigned char *simple	__PR((unsigned char *s));
-	unsigned char *getpath	__PR((unsigned char *s));
-	int		pathopen __PR((unsigned char *path,
-						unsigned char *name));
-	unsigned char *catpath	__PR((unsigned char *path,
-						unsigned char *name));
-	unsigned char *nextpath	__PR((unsigned char *path));
-	void		execa	__PR((unsigned char *at[], short pos,
+	short		initio(struct ionod *iop, int save);
+	unsigned char *simple(unsigned char *s);
+	unsigned char *getpath(unsigned char *s);
+	int		pathopen(unsigned char *path,
+						unsigned char *name);
+	unsigned char *catpath(unsigned char *path,
+						unsigned char *name);
+	unsigned char *nextpath(unsigned char *path);
+	void		execa(unsigned char *at[], short pos,
 						int isvfork,
-						unsigned char *av0));
-static unsigned char *execs	__PR((unsigned char *ap, unsigned char *t[],
+						unsigned char *av0);
+static unsigned char *execs(unsigned char *ap, unsigned char *t[],
 						int isvfork,
-						unsigned char *av0));
-	void		trim	__PR((unsigned char *at));
-	void		trims	__PR((unsigned char *at));
-	unsigned char *mactrim	__PR((unsigned char *at));
-	unsigned char **scan	__PR((int argn));
-static void		gsort	__PR((unsigned char *from[],
-						unsigned char *to[]));
-	int		getarg	__PR((struct comnod *ac));
-static int		split	__PR((unsigned char *s));
+						unsigned char *av0);
+	void		trim(unsigned char *at);
+	void		trims(unsigned char *at);
+	unsigned char *mactrim(unsigned char *at);
+	unsigned char **scan(int argn);
+static void		gsort(unsigned char *from[],
+						unsigned char *to[]);
+	int		getarg(struct comnod *ac);
+static int		split(unsigned char *s);
 
 extern short topfd;
 
@@ -92,9 +92,7 @@ extern short topfd;
  * service routines for `execute'
  */
 short
-initio(iop, save)
-	struct ionod	*iop;
-	int		save;
+initio(struct ionod *iop, int save)
 {
 	unsigned char	*ion;
 	int	iof, fd = -1;
@@ -169,8 +167,7 @@ initio(iop, save)
 }
 
 unsigned char *
-simple(s)
-	unsigned char	*s;
+simple(unsigned char *s)
 {
 	unsigned char	*sname;
 
@@ -188,8 +185,7 @@ simple(s)
 }
 
 unsigned char *
-getpath(s)
-	unsigned char	*s;
+getpath(unsigned char *s)
 {
 	unsigned char	*path, *newpath;
 	int pathlen;
@@ -228,9 +224,7 @@ getpath(s)
 }
 
 int
-pathopen(path, name)
-	unsigned char	*path;
-	unsigned char	*name;
+pathopen(unsigned char *path, unsigned char *name)
 {
 	int	f;
 
@@ -254,9 +248,7 @@ pathopen(path, name)
 }
 
 unsigned char *
-catpath(path, name)
-	unsigned char	*path;
-	unsigned char	*name;
+catpath(unsigned char *path, unsigned char *name)
 {
 	/*
 	 * leaves result on top of stack
@@ -290,8 +282,7 @@ catpath(path, name)
 }
 
 unsigned char *
-nextpath(path)
-	unsigned char	*path;
+nextpath(unsigned char *path)
 {
 	unsigned char	*scanp = path;
 
@@ -307,17 +298,8 @@ nextpath(path)
 static const char	*xecmsg;
 static unsigned char	**xecenv;
 
-#ifdef	PROTOTYPES
 void
 execa(unsigned char *at[], short pos, int isvfork, unsigned char *av0)
-#else
-void
-execa(at, pos, isvfork, av0)
-	unsigned char	*at[];
-	short		pos;
-	int		isvfork;
-	unsigned char	*av0;
-#endif
 {
 	unsigned char	*path;
 	unsigned char	**t = at;
@@ -346,11 +328,7 @@ execa(at, pos, isvfork, av0)
 }
 
 static unsigned char *
-execs(ap, t, isvfork, av0)
-	unsigned char	*ap;
-	unsigned char	*t[];
-	int		isvfork;
-	unsigned char	*av0;
+execs(unsigned char *ap, unsigned char *t[], int isvfork, unsigned char *av0)
 {
 	int		pfstatus = NOATTRS;
 	int		oexflag = exflag;
@@ -496,8 +474,7 @@ execs(ap, t, isvfork, av0)
 BOOL		nosubst;
 
 void
-trim(at)
-	unsigned char	*at;
+trim(unsigned char *at)
 {
 	unsigned char	*last;
 	unsigned char	*current;
@@ -548,8 +525,7 @@ trim(at)
 
 /* Same as trim, but only removes backlashes before slashes */
 void
-trims(at)
-	unsigned char	*at;
+trims(unsigned char *at)
 {
 	unsigned char	*last;
 	unsigned char	*current;
@@ -604,8 +580,7 @@ trims(at)
 }
 
 unsigned char *
-mactrim(s)
-	unsigned char	*s;
+mactrim(unsigned char *s)
 {
 	unsigned char	*t = macro(s);
 
@@ -614,8 +589,7 @@ mactrim(s)
 }
 
 unsigned char **
-scan(argn)
-	int	argn;
+scan(int argn)
 {
 	struct argnod *argp =
 			(struct argnod *)(Rcheat(gchain) & ~ARGMK);
@@ -641,9 +615,7 @@ scan(argn)
 }
 
 static void
-gsort(from, to)
-	unsigned char	*from[];
-	unsigned char	*to[];
+gsort(unsigned char *from[], unsigned char *to[])
 {
 	int	k, m, n;
 	int	i, j;
@@ -678,8 +650,7 @@ gsort(from, to)
  * Argument list generation
  */
 int
-getarg(ac)
-	struct comnod	*ac;
+getarg(struct comnod *ac)
 {
 	struct argnod	*argp;
 	int		count = 0;
@@ -696,8 +667,7 @@ getarg(ac)
 }
 
 static int
-split(s)		/* blank interpretation routine */
-	unsigned char	*s;
+split(unsigned char *s)
 {
 	unsigned char	*argp;
 	int		c;
@@ -840,24 +810,23 @@ struct tms buffer;
 static clock_t before;
 static int shaccton;	/* 0 implies do not write record on exit */
 			/* 1 implies write acct record on exit */
-	void suspacct	__PR((void));
-	void preacct	__PR((unsigned char *cmdadrp));
-	void doacct	__PR((void));
-static comp_t compress	__PR((clock_t));
+	void suspacct(void);
+	void preacct(unsigned char *cmdadrp);
+	void doacct(void);
+static comp_t compress(clock_t);
 
 
 /*
  *	suspend accounting until turned on by preacct()
  */
 void
-suspacct()
+suspacct(void)
 {
 	shaccton = 0;
 }
 
 void
-preacct(cmdadrp)
-	unsigned char	*cmdadrp;
+preacct(unsigned char *cmdadrp)
 {
 	if (acctnod.namval && *acctnod.namval) {
 		sabuf.ac_btime = time((time_t *)0);
@@ -871,7 +840,7 @@ preacct(cmdadrp)
 }
 
 void
-doacct()
+doacct(void)
 {
 	int fd;
 	clock_t after;
@@ -896,8 +865,7 @@ doacct()
  */
 
 static comp_t
-compress(t)
-	clock_t	t;
+compress(clock_t t)
 {
 	int exp = 0;
 	int rund = 0;

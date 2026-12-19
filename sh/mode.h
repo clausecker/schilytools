@@ -181,7 +181,7 @@ struct sysnod
 	UInt16_t sysflg;	/* Flag for builtins		*/
 };
 
-typedef  int    (*bftype) __PR((int argc, Uchar *argv[], bosh_t *__bp));
+typedef  int    (*bftype)(int argc, Uchar *argv[], bosh_t *__bp);
 
 struct sysnod2
 {

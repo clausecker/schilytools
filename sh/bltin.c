@@ -68,34 +68,30 @@ static	UConst char sccsid[] =
 #include	<schily/resource.h>
 #include	<schily/wait.h>		/* Needed for CLD_EXITED */
 
-	void	builtin	__PR((int type, int argc, unsigned char **argv,
-					struct trenod *t, int xflags));
+	void	builtin(int type, int argc, unsigned char **argv,
+					struct trenod *t, int xflags);
 #ifdef	DO_POSIX_CD
-static	int	opt_LP	__PR((int argc, unsigned char **argv,
-					int *opts, const char *use));
+static	int	opt_LP(int argc, unsigned char **argv,
+					int *opts, const char *use);
 #endif
-static	int	whatis	__PR((unsigned char *arg, int verbose));
+static	int	whatis(unsigned char *arg, int verbose);
 #ifdef	DO_SYSCOMMAND
-static	void	syscommand __PR((int argc, unsigned char **argv,
-					struct trenod *t, int xflags));
+static	void	syscommand(int argc, unsigned char **argv,
+					struct trenod *t, int xflags);
 #endif
 #if	defined(INTERACTIVE) || defined(DO_SYSFC)
-static	void	syshist	__PR((int argc, unsigned char **argv,
-					struct trenod *t, int xflags));
+static	void	syshist(int argc, unsigned char **argv,
+					struct trenod *t, int xflags);
 #endif
 #ifdef	DO_TILDE
-static unsigned char *etilde	__PR((unsigned char *arg, unsigned char *s));
+static unsigned char *etilde(unsigned char *arg, unsigned char *s);
 #endif
 
 #define	no_pipe	(int *)0
 
 void
-builtin(type, argc, argv, t, xflags)
-	int		type;
-	int		argc;
-	unsigned char	**argv;
-	struct trenod	*t;
-	int		xflags;
+builtin(int type, int argc, unsigned char **argv, struct trenod *t,
+		int xflags)
 {
 	short		fdindex;
 	unsigned char	*a0 = NULL;
@@ -1270,11 +1266,7 @@ out:
 
 #ifdef	DO_POSIX_CD
 static int
-opt_LP(argc, argv, opts, use)
-	int		argc;
-	unsigned char	**argv;
-	int		*opts;
-	const	 char	*use;
+opt_LP(int argc, unsigned char **argv, int *opts, const char *use)
 {
 	struct optv	optv;
 	int		c;
@@ -1321,9 +1313,7 @@ opt_LP(argc, argv, opts, use)
 #endif	/* DO_POSIX_CD */
 
 static int
-whatis(arg, verbose)
-	unsigned char	*arg;
-	int		verbose;
+whatis(unsigned char *arg, int verbose)
 {
 #ifdef	DO_SYSALIAS
 	char		*val;
@@ -1359,11 +1349,7 @@ whatis(arg, verbose)
 
 #ifdef	DO_SYSCOMMAND
 static void
-syscommand(argc, argv, t, xflags)
-	int		argc;
-	unsigned char	**argv;
-	struct trenod	*t;
-	int		xflags;
+syscommand(int argc, unsigned char **argv, struct trenod *t, int xflags)
 {
 	struct optv	optv;
 	int		c;
@@ -1474,11 +1460,7 @@ syscommand(argc, argv, t, xflags)
  * features.
  */
 static void
-syshist(argc, argv, t, xflags)
-	int		argc;
-	unsigned char	**argv;
-	struct trenod	*t;
-	int		xflags;
+syshist(int argc, unsigned char **argv, struct trenod *t, int xflags)
 {
 	struct optv	optv;
 	int		c;
@@ -1670,9 +1652,7 @@ syshist(argc, argv, t, xflags)
 
 #ifdef	DO_TILDE
 static unsigned char *
-etilde(arg, s)
-	unsigned char	*arg;		/* complete encironment entry	*/
-	unsigned char	*s;		/* points to '='		*/
+etilde(unsigned char *arg, unsigned char *s)
 {
 	UIntptr_t	b = relstak();
 	unsigned char	*p;

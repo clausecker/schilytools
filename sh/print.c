@@ -75,36 +75,36 @@ static unsigned char *bufp = buffer;
 static int bindex = 0;
 static int buffd = 1;
 
-	void	prp	__PR((void));
-	void	prs	__PR((unsigned char *as));
-	void	prc	__PR((unsigned char c));
-	void	prwc	__PR((wchar_t c));
-	void	prt	__PR((long t));
-	void	prtv	__PR((struct timeval *tp, int digs, int lf));
-	void	prn	__PR((int n));
-static	void	_itos	__PR((unsigned int n, char *out, size_t	outlen));
-	void	itos	__PR((int n));
-	void	sitos	__PR((int n));
-	int	stoi	__PR((unsigned char *icp));
-	int	ltos	__PR((long n));
+	void	prp(void);
+	void	prs(unsigned char *as);
+	void	prc(unsigned char c);
+	void	prwc(wchar_t c);
+	void	prt(long t);
+	void	prtv(struct timeval *tp, int digs, int lf);
+	void	prn(int n);
+static	void	_itos(unsigned int n, char *out, size_t	outlen);
+	void	itos(int n);
+	void	sitos(int n);
+	int	stoi(unsigned char *icp);
+	int	ltos(long n);
 
-static int ulltos	__PR((UIntmax_t n));
-	void flushb	__PR((void));
-	void unprs_buff	__PR((int));
-	void prc_buff	__PR((unsigned char c));
-	int  prs_buff	__PR((unsigned char *s));
-static unsigned char *octal __PR((unsigned char c, unsigned char *ptr));
-	void prs_cntl	__PR((unsigned char *s));
-	void prull_buff	__PR((UIntmax_t lc));
-	void prn_buff	__PR((int n));
-	int setb	__PR((int fd));
+static int ulltos(UIntmax_t n);
+	void flushb(void);
+	void unprs_buff(int);
+	void prc_buff(unsigned char c);
+	int  prs_buff(unsigned char *s);
+static unsigned char *octal(unsigned char c, unsigned char *ptr);
+	void prs_cntl(unsigned char *s);
+	void prull_buff(UIntmax_t lc);
+	void prn_buff(int n);
+	int setb(int fd);
 
 
 /*
  * printing and io conversion
  */
 void
-prp()
+prp(void)
 {
 	if ((flags & prompt) == 0 && cmdadr) {
 		prs_cntl(cmdadr);
@@ -113,22 +113,15 @@ prp()
 }
 
 void
-prs(as)
-	unsigned char	*as;
+prs(unsigned char *as)
 {
 	if (as) {
 		write(output, as, length(as) - 1);
 	}
 }
 
-#ifdef	PROTOTYPES
 void
 prc(unsigned char c)
-#else
-void
-prc(c)
-	unsigned char	c;
-#endif
 {
 	if (c) {
 		write(output, &c, 1);
@@ -136,14 +129,8 @@ prc(c)
 }
 
 #ifdef	__needed__	/* Was used by readwc() */
-#ifdef	PROTOTYPES
 void
 prwc(wchar_t c)
-#else
-void
-prwc(c)
-	wchar_t	c;
-#endif
 {
 	char	mb[MB_LEN_MAX + 1];
 	int	len;
@@ -164,9 +151,7 @@ prwc(c)
 #endif
 
 void
-clock2tv(t, tp)
-	clock_t		t;
-	struct timeval	*tp;
+clock2tv(clock_t t, struct timeval *tp)
 {
 	int _hz = HZ;	/* HZ may be a macro to a sysconf() call */
 
@@ -179,8 +164,7 @@ clock2tv(t, tp)
 }
 
 void
-prt(t)
-	long	t;	/* t is time in clock ticks, not seconds */
+prt(long t)
 {
 	struct timeval	tv;
 
@@ -191,10 +175,7 @@ prt(t)
 static int	divs[7] = { 1000000, 100000, 10000, 1000, 100, 10, 1 };
 
 void
-prtv(tp, digs, lf)
-	struct timeval	*tp;
-	int		digs;
-	int		lf;	/* Long format */
+prtv(struct timeval *tp, int digs, int lf)
 {
 	int s, hr, min, sec, frac;
 
@@ -242,8 +223,7 @@ prtv(tp, digs, lf)
 }
 
 void
-prn(n)
-	int	n;
+prn(int n)
 {
 	itos(n);
 
@@ -254,10 +234,7 @@ prn(n)
  * Convert unsigned int into "out" buffer.
  */
 static void
-_itos(n, out, outlen)
-	unsigned int	n;
-	char	*out;
-	size_t	outlen;
+_itos(unsigned int n, char *out, size_t outlen)
 {
 	unsigned char buf[NUMBUFLEN];
 	unsigned char *abuf = &buf[NUMBUFLEN-1];
@@ -276,8 +253,7 @@ _itos(n, out, outlen)
  * Convert int into numbuf as if it was an unsigned.
  */
 void
-itos(n)
-	int	n;
+itos(int n)
 {
 	_itos(n, (char *)numbuf, sizeof (numbuf));
 }
@@ -286,8 +262,7 @@ itos(n)
  * Convert signed int into numbuf.
  */
 void
-sitos(n)
-	int	n;
+sitos(int n)
 {
 	char *np = (char *)numbuf;
 
@@ -300,8 +275,7 @@ sitos(n)
 }
 
 int
-stoi(icp)
-	unsigned char	*icp;
+stoi(unsigned char *icp)
 {
 	unsigned char	*cp = icp;
 	int	r = 0;
@@ -326,8 +300,7 @@ stoi(icp)
 }
 
 int
-stosi(icp)
-	unsigned char	*icp;
+stosi(unsigned char *icp)
 {
 	int	sign = 1;
 
@@ -342,8 +315,7 @@ stosi(icp)
  * Convert signed long
  */
 int
-sltos(n)
-	long	n;
+sltos(long n)
 {
 	if (n < 0) {
 		int i;
@@ -360,8 +332,7 @@ sltos(n)
  * Convert signed long long
  */
 int
-slltos(n)
-	Intmax_t	n;
+slltos(Intmax_t n)
 {
 	if (n < 0) {
 		int i;
@@ -375,8 +346,7 @@ slltos(n)
 #endif
 
 int
-ltos(n)
-	long	n;
+ltos(long n)
 {
 	int i;
 
@@ -391,8 +361,7 @@ ltos(n)
 }
 
 static int
-ulltos(n)
-	UIntmax_t	n;
+ulltos(UIntmax_t n)
 {
 	int i;
 
@@ -408,7 +377,7 @@ ulltos(n)
 }
 
 void
-flushb()
+flushb(void)
 {
 	if (bindex) {
 		bufp[bindex] = '\0';
@@ -418,8 +387,7 @@ flushb()
 }
 
 void
-unprs_buff(amt)
-	int	amt;
+unprs_buff(int amt)
 {
 	if (!bindex)
 		return;
@@ -428,14 +396,8 @@ unprs_buff(amt)
 		bindex = 0;
 }
 
-#ifdef	PROTOTYPES
 void
 prc_buff(unsigned char c)
-#else
-void
-prc_buff(c)
-	unsigned char	c;
-#endif
 {
 	if (c) {
 		if (buffd == -1) {
@@ -455,8 +417,7 @@ prc_buff(c)
 }
 
 int
-prs_buff(s)
-	unsigned char	*s;
+prs_buff(unsigned char *s)
 {
 	int len = length(s) - 1;
 
@@ -479,15 +440,8 @@ prs_buff(s)
 	}
 }
 
-#ifdef	PROTOTYPES
 static unsigned char *
 octal(unsigned char c, unsigned char *ptr)
-#else
-static unsigned char *
-octal(c, ptr)
-	unsigned char	c;
-	unsigned char	*ptr;
-#endif
 {
 	*ptr++ = '\\';
 	*ptr++ = ((unsigned int)c >> 6) + '0';
@@ -497,8 +451,7 @@ octal(c, ptr)
 }
 
 void
-prs_cntl(s)
-	unsigned char	*s;
+prs_cntl(unsigned char *s)
 {
 	/*
 	 * Add redzone of MB_LEN_MAX * 4 bytes for octal number + nul
@@ -582,8 +535,7 @@ prs_cntl(s)
  * the list of shell variables in order to be POSIX compliant.
  */
 void
-qprs_buff(s)
-	unsigned char	*s;
+qprs_buff(unsigned char *s)
 {
 	int		n;
 	char		c;
@@ -649,22 +601,19 @@ qprs_buff(s)
 #endif
 
 void
-prull_buff(lc)
-	UIntmax_t	lc;
+prull_buff(UIntmax_t lc)
 {
 	prs_buff(&numbuf[ulltos(lc)]);
 }
 
 void
-prl_buff(l)
-	long	l;
+prl_buff(long l)
 {
 	prs_buff(&numbuf[ltos(l)]);
 }
 
 void
-prn_buff(n)
-	int	n;
+prn_buff(int n)
 {
 	itos(n);
 
@@ -674,8 +623,7 @@ prn_buff(n)
 static unsigned char *locbufp;
 
 int
-setb(fd)
-	int	fd;
+setb(int fd)
 {
 	int ofd;
 
@@ -715,7 +663,7 @@ setb(fd)
  * Hack to get the address of the semi-permanent buffer after setb(-1).
  */
 unsigned char *
-endb()
+endb(void)
 {
 	return (locbufp);
 }

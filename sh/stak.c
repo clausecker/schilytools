@@ -159,45 +159,44 @@ static char	*stkhigh;		/* Highest known addr on stak */
  * Global variables stakbas, staktop, stakbot, stakbsy, brkend see defs.c
  */
 
-static void	*xmalloc	__PR((size_t size));
+static void	*xmalloc(size_t size);
 #ifndef	TOSSGROWING_MACRO
-static void	tossgrowing	__PR((void));
+static void	tossgrowing(void);
 #endif
-static char	*stalloc	__PR((int size));
-static void	grostalloc	__PR((void));
-	unsigned char *getstak	__PR((Intptr_t asize));
+static char	*stalloc(int size);
+static void	grostalloc(void);
+	unsigned char *getstak(Intptr_t asize);
 #ifdef	STAK_DEBUG
-static void	prnln		__PR((long));
+static void	prnln(long);
 #endif
 #if defined(STAK_DEBUG) || defined(FREE_DEBUG) || defined(TOSSCHECK)
-static void	prln		__PR((long));
+static void	prln(long);
 #endif
-	unsigned char *locstak	__PR((void));
-	unsigned char *savstak	__PR((void));
-	unsigned char *endstak	__PR((unsigned char *argp));
-	void	tdystak		__PR((unsigned char *sav, struct ionod *iosav));
+	unsigned char *locstak(void);
+	unsigned char *savstak(void);
+	unsigned char *endstak(unsigned char *argp);
+	void	tdystak(unsigned char *sav, struct ionod *iosav);
 #ifdef	STAK_DEBUG
-	void	*debugstak	__PR((void));
-static void	debugsav	__PR((unsigned char *sav));
+	void	*debugstak(void);
+static void	debugsav(unsigned char *sav);
 #endif
-	void	stakchk		__PR((void));
-static	unsigned char *__growstak __PR((int incr));
-	unsigned char *growstak	__PR((unsigned char *newtop));
-	void	addblok		__PR((unsigned reqd));
-	void	*alloc		__PR((size_t size));
-	void	shfree		__PR((void *ap));
-	unsigned char *cpystak	__PR((unsigned char *newstak));
-	unsigned char *movstrstak	__PR((unsigned char *a,
-						unsigned char *b));
-	unsigned char *memcpystak	__PR((unsigned char *s1,
-						unsigned char *s2, int n));
+	void	stakchk(void);
+static	unsigned char *__growstak(int incr);
+	unsigned char *growstak(unsigned char *newtop);
+	void	addblok(unsigned reqd);
+	void	*alloc(size_t size);
+	void	shfree(void *ap);
+	unsigned char *cpystak(unsigned char *newstak);
+	unsigned char *movstrstak(unsigned char *a,
+						unsigned char *b);
+	unsigned char *memcpystak(unsigned char *s1,
+						unsigned char *s2, int n);
 /*
  * Call malloc() and keep track of stklow / stkhigh to be able to skip
  * unallocated space in shfree():
  */
 static void *
-xmalloc(size)
-	register size_t	size;
+xmalloc(register size_t size)
 {
 	register char	*ret = malloc(size);
 
@@ -251,7 +250,7 @@ xmalloc(size)
 
 #ifndef	tossgrowing
 static void
-tossgrowing()				/* free the growing stack */
+tossgrowing(void)
 {
 	if (stk.topitem != 0) {		/* any growing stack? */
 		Stackblk *nextitem;
@@ -285,8 +284,7 @@ tossgrowing()				/* free the growing stack */
 #endif	/* !tossgrowing */
 
 static char *
-stalloc(size)		/* allocate requested stack space (no frills) */
-	int		size;
+stalloc(int size)
 {
 	Stackblk	*nstk;
 
@@ -313,7 +311,7 @@ stalloc(size)		/* allocate requested stack space (no frills) */
 }
 
 static void
-grostalloc()				/* allocate growing stack */
+grostalloc(void)
 {
 	int	size = BRKINCR;
 
@@ -331,8 +329,7 @@ grostalloc()				/* allocate growing stack */
  * Return new address of stak base.
  */
 unsigned char *
-getstak(asize)
-	Intptr_t	asize;
+getstak(Intptr_t asize)
 {
 	int		staklen;
 	unsigned char	*nstk;
@@ -353,8 +350,7 @@ getstak(asize)
 
 #ifdef	STAK_DEBUG
 static void
-prnln(l)
-	long	l;
+prnln(long l)
 {
 	if (l < 0) {
 		prs((unsigned char *)"-");
@@ -366,8 +362,7 @@ prnln(l)
 
 #if defined(STAK_DEBUG) || defined(FREE_DEBUG) || defined(TOSSCHECK)
 static void
-prln(l)
-	long	l;
+prln(long l)
 {
 	prs(&numbuf[ltos(l)]);
 }
@@ -379,7 +374,7 @@ prln(l)
  * Return new address of stak base.
  */
 unsigned char *
-locstak()
+locstak(void)
 {
 	if (stakend - stakbot < BRKINCR) {
 		TPRS("locstak calling __growstak(");
@@ -397,7 +392,7 @@ locstak()
  * Return new address of stak base.
  */
 unsigned char *
-savstak()
+savstak(void)
 {
 	unsigned char	*ostk;
 	Stackblk	*blk;
@@ -420,8 +415,7 @@ savstak()
  * blk->h.magic = STNMAGICNUM in case of an empty block.
  */
 unsigned char *
-endstak(argp)
-	unsigned char	*argp;
+endstak(unsigned char *argp)
 {
 	unsigned char	*ostk;
 	UIntptr_t	argoff = argp - stakbot;
@@ -446,9 +440,7 @@ endstak(argp)
  * (an old copy of iotemp, which may be zero).
  */
 void
-tdystak(sav, iosav)
-	unsigned char	*sav;
-	struct ionod	*iosav;
+tdystak(unsigned char *sav, struct ionod *iosav)
 {
 	Stackblk	*blk = (Stackblk *)NIL;
 
@@ -501,7 +493,7 @@ tdystak(sav, iosav)
 
 #ifdef	STAK_DEBUG
 void *
-debugstak()
+debugstak(void)
 {
 	Stack	s;
 	int	i = 0;
@@ -522,8 +514,7 @@ debugstak()
 }
 
 static void
-debugsav(sav)
-	unsigned char	*sav;
+debugsav(unsigned char *sav)
 {
 	if (stk.topitem == 0) {
 		/* EMPTY */
@@ -547,7 +538,7 @@ debugsav(sav)
  * Reduce the growing-stack size if possible
  */
 void
-stakchk()
+stakchk(void)
 {
 	if (stakend - staktop > 2*BRKINCR) { /* lots of unused stack headroom */
 		TPRS("stakchk calling __growstak(");
@@ -562,8 +553,7 @@ stakchk()
  * grow the growing stack by "incr".
  */
 static unsigned char *
-__growstak(incr)
-	int		incr;
+__growstak(int incr)
 {
 	int		staklen;
 	unsigned int	topoff;
@@ -664,8 +654,7 @@ __growstak(incr)
  * Return new corrected address for "newtop".
  */
 unsigned char *
-growstak(newtop)
-	unsigned char	*newtop;
+growstak(unsigned char *newtop)
 {
 	UIntptr_t	incr;
 	UIntptr_t	newoff = newtop - stakbot;
@@ -680,8 +669,7 @@ growstak(newtop)
 
 /* ARGSUSED reqd */
 void
-addblok(reqd)				/* called from main at start only */
-	unsigned	reqd;
+addblok(unsigned reqd)
 {
 	USED(reqd);
 	if (stakbot == 0) {
@@ -694,8 +682,7 @@ addblok(reqd)				/* called from main at start only */
  * Heap allocation.
  */
 void *
-alloc(size)
-	size_t	size;
+alloc(size_t size)
 {
 	Heapblk	*p = xmalloc(sizeof (Heapblkhdr) + size);
 
@@ -722,8 +709,7 @@ alloc(size)
  * this permits a quick'n'dirty style of programming to "work".
  */
 void
-shfree(ap)
-	void	*ap;
+shfree(void *ap)
 {
 	char	*p = ap;
 	Heapblk	*blk;
@@ -774,15 +760,14 @@ shfree(ap)
 }
 
 void
-libc_free(ap)
-	void	*ap;
+libc_free(void *ap)
 {
 	free(ap);
 }
 
 #ifdef	DO_SYSALLOC
 void
-chkmem()
+chkmem(void)
 {
 	prs_buff((unsigned char *)"stklow: ");		/* Do not translate */
 	prull_buff((UIntmax_t)(UIntptr_t)stklow);
@@ -816,8 +801,7 @@ chkmem()
  * Return new address of stak base.
  */
 unsigned char *
-cpystak(x)
-	unsigned char	*x;
+cpystak(unsigned char *x)
 {
 	return (endstak(movstrstak(x, locstak())));
 }
@@ -830,9 +814,7 @@ cpystak(x)
  * The stack is kept growable.
  */
 unsigned char *
-movstrstak(a, b)
-	unsigned char	*a;
-	unsigned char	*b;
+movstrstak(unsigned char *a, unsigned char *b)
 {
 	do {
 		if (b >= brkend)
@@ -851,10 +833,7 @@ movstrstak(a, b)
  * The stack is kept growable.
  */
 unsigned char *
-memcpystak(s1, s2, n)
-	unsigned char	*s1;
-	unsigned char	*s2;
-	int		n;
+memcpystak(unsigned char *s1, unsigned char *s2, int n)
 {
 	int amt = n > 0 ? n : 0;
 

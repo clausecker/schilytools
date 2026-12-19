@@ -31,20 +31,16 @@ static	UConst char sccsid[] =
 
 #define	LOCAL	static
 
-LOCAL	int	quitfun	__PR((void *arg));
+LOCAL	int	quitfun(void *arg);
 
 LOCAL int
-quitfun(arg)
-	void	*arg;
+quitfun(void *arg)
 {
 	return (*((int *)arg) != 0);
 }
 
 int
-sysfind(argc, argv, boshp)
-	int	argc;
-	unsigned char	**argv;
-	bosh_t	*boshp;
+sysfind(int argc, unsigned char **argv, bosh_t *boshp)
 {
 	FILE		*std[3];
 	squit_t		quit;
@@ -80,9 +76,7 @@ sysfind(argc, argv, boshp)
  * a dummy to avoid linking against raisecond() from a static libschily.
  */
 void
-raisecond(n, a)
-	const	char	*n;
-	long		a;
+raisecond(const char *n, long a)
 {
 }
 

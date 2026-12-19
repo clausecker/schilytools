@@ -27,12 +27,8 @@ static	UConst char sccsid[] =
 #ifdef	STREX_DEBUG
 #define	ARITH_DEBUG
 #else
-#ifdef	PROTOTYPES
 #ifdef	__problem__	/* Varadic macros have been introduced with C99 */
 #define	fprintf(...)
-#endif
-#else
-#define	fprintf()
 #endif
 #endif
 
@@ -58,23 +54,23 @@ LOCAL	const char	badexpr[]  = "bad expression";
 LOCAL	jmp_buf		exprsyntax;
 
 
-	Intmax_t	strexpr		__PR((unsigned char *arg, int *errp));
+	Intmax_t	strexpr(unsigned char *arg, int *errp);
 #ifdef	NEED_PEEKTOK
-LOCAL	int		peektok		__PR((struct expr *ep));
+LOCAL	int		peektok(struct expr *ep);
 #endif
-LOCAL	int		exprtok		__PR((struct expr *ep));
-LOCAL	Intmax_t	expreval	__PR((struct expr *ep,
-							int precedence));
-LOCAL	Intmax_t	unary		__PR((struct expr *ep, Intmax_t v,
-							int op));
-LOCAL	int		getop		__PR((struct expr *ep));
-LOCAL	UIntmax_t	number		__PR((struct expr *ep,
+LOCAL	int		exprtok(struct expr *ep);
+LOCAL	Intmax_t	expreval(struct expr *ep,
+							int precedence);
+LOCAL	Intmax_t	unary(struct expr *ep, Intmax_t v,
+							int op);
+LOCAL	int		getop(struct expr *ep);
+LOCAL	UIntmax_t	number(struct expr *ep,
 						unsigned char *str,
-						unsigned char **endptr));
-LOCAL	void		efailed		__PR((unsigned char *s1,
-						const char *s2));
+						unsigned char **endptr);
+LOCAL	void		efailed(unsigned char *s1,
+						const char *s2);
 #ifdef	ARITH_DEBUG
-LOCAL	char		*tokname	__PR((int t));
+LOCAL	char		*tokname(int t);
 #endif
 
 /*
@@ -205,9 +201,7 @@ LOCAL struct ops {
  * Returns the result.
  */
 Intmax_t
-strexpr(arg, errp)
-	unsigned char	*arg;
-	int		*errp;
+strexpr(unsigned char *arg, int *errp)
 {
 	struct expr	exp;
 	Intmax_t	ret;
@@ -230,8 +224,7 @@ strexpr(arg, errp)
 
 #ifdef	NEED_PEEKTOK
 LOCAL int
-peektok(ep)
-	struct expr	*ep;
+peektok(struct expr *ep)
 {
 	struct expr	exp;
 
@@ -247,8 +240,7 @@ peektok(ep)
  * into ep->val.
  */
 LOCAL int
-exprtok(ep)
-	struct expr	*ep;
+exprtok(struct expr *ep)
 {
 	int	flag = ep->flags;
 	int	tok = getop(ep);	/* get token */
@@ -348,9 +340,7 @@ exprtok(ep)
  * or TK_EOF.
  */
 LOCAL Intmax_t
-expreval(ep, precedence)
-	struct expr	*ep;
-	int		precedence;
+expreval(struct expr *ep, int precedence)
 {
 	Intmax_t	v;
 	struct namnod	*n;
@@ -589,10 +579,7 @@ expreval(ep, precedence)
 }
 
 LOCAL Intmax_t
-unary(ep, v, op)
-	struct expr	*ep;
-	Intmax_t	v;
-	int		op;
+unary(struct expr *ep, Intmax_t v, int op)
 {
 	if (op == TK_PLUSPLUS || op == TK_MINUSMINUS) {
 		if (ep->var == NULL) {
@@ -627,8 +614,7 @@ unary(ep, v, op)
  * front of the variable/number is returned as a combined token.
  */
 LOCAL int
-getop(ep)
-	struct expr	*ep;
+getop(struct expr *ep)
 {
 	int		i;
 	int		c;
@@ -700,10 +686,7 @@ again:
 }
 
 LOCAL UIntmax_t
-number(ep, str, endptr)
-	struct expr	*ep;
-	unsigned char	*str;
-	unsigned char	**endptr;
+number(struct expr *ep, unsigned char *str, unsigned char **endptr)
 {
 	UIntmax_t	i;
 
@@ -716,9 +699,7 @@ number(ep, str, endptr)
 }
 
 static void
-efailed(s1, s2)
-	unsigned char	*s1;
-	const char	*s2;
+efailed(unsigned char *s1, const char *s2)
 {
 	failed_real(ERROR, s1, s2, NULL);
 	longjmp(exprsyntax, 1);
@@ -726,8 +707,7 @@ efailed(s1, s2)
 
 #ifdef	ARITH_DEBUG
 LOCAL char *
-tokname(t)
-	int	t;
+tokname(int t)
 {
 	int	i;
 

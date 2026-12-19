@@ -71,30 +71,26 @@ static	UConst char sccsid[] =
 #define	SLASH	'/'
 #define	PARTLY	2		/* ncwdname may contain symlinks */
 
-	int	lchdir		__PR((char *path));
+	int	lchdir(char *path);
 #if	defined(IS_SUN) && defined(__SVR4) && defined(DO_CHDIR_LONG)
-static	void	sunos5_cwdfix	__PR((void));
+static	void	sunos5_cwdfix(void);
 #endif
-static	Uchar	*lgetcwd	__PR((void));
-	int	lstatat		__PR((char *name, struct stat *buf, int flag));
-	void	cwd		__PR((unsigned char *dir,
-					unsigned char *cwdbase));
-static	void	cwd2		__PR((int cdflg));
-static	int	cwd3		__PR((struct stat *statp));
+static	Uchar	*lgetcwd(void);
+	int	lstatat(char *name, struct stat *buf, int flag);
+	void	cwd(unsigned char *dir,
+					unsigned char *cwdbase);
+static	void	cwd2(int cdflg);
+static	int	cwd3(struct stat *statp);
 #ifdef	DO_POSIX_CD
-	int	cwdrel2abs	__PR((void));
+	int	cwdrel2abs(void);
 #endif
-	unsigned char *cwdget	__PR((int cdflg));
-	void	cwdprint	__PR((int cdflg));
-static void	rmslash		__PR((unsigned char *string));
-	void	ocwdnod		__PR((void));
-static void	cwdnod		__PR((unsigned char *wdname));
+	unsigned char *cwdget(int cdflg);
+	void	cwdprint(int cdflg);
+static void	rmslash(unsigned char *string);
+	void	ocwdnod(void);
+static void	cwdnod(unsigned char *wdname);
 
-#ifdef __STDC__
 extern const char	longpwd[];
-#else
-extern char	longpwd[];
-#endif
 
 unsigned char *ocwdname;
 unsigned char cwdname[2];		/* Just a place holder for a Nul byte */
@@ -106,8 +102,7 @@ static int	didpwd = FALSE;
  * A chdir() implementation that is able to deal with ENAMETOOLONG.
  */
 int
-lchdir(path)
-	char	*path;
+lchdir(char *path)
 {
 	int	ret = chdir(path);
 #if	defined(ENAMETOOLONG) && defined(DO_CHDIR_LONG)
@@ -151,7 +146,7 @@ lchdir(path)
  * ERANGE until a successfull new chdir() call has been issued.
  */
 static void
-sunos5_cwdfix()
+sunos5_cwdfix(void)
 {
 	int	f = open(".", O_SEARCH|O_DIRECTORY|O_NDELAY);
 
@@ -170,7 +165,7 @@ sunos5_cwdfix()
  * while ephemeral string processing on the string stack is under way.
  */
 static unsigned char *
-lgetcwd()
+lgetcwd(void)
 {
 	unsigned char	*dir = staktop;
 		char	*r;
@@ -212,9 +207,7 @@ retry:
 #if	defined(HAVE_FCHDIR) && \
 	(defined(DO_EXPAND_LONG) || defined(DO_CHDIR_LONG))
 int
-sh_hop_dirs(name, np)
-	char	*name;
-	char	**np;
+sh_hop_dirs(char *name, char **np)
 {
 	char	*p;
 	char	*p2;
@@ -264,10 +257,7 @@ sh_hop_dirs(name, np)
  * A stat() implementation that is able to deal with ENAMETOOLONG.
  */
 int
-lstatat(name, buf, flag)
-	char		*name;
-	struct stat	*buf;
-	int		flag;
+lstatat(char *name, struct stat *buf, int flag)
 {
 #if	defined(HAVE_FCHDIR) && defined(ENAMETOOLONG) && defined(DO_CHDIR_LONG)
 	char	*p;
@@ -309,9 +299,7 @@ lstatat(name, buf, flag)
  * This function is based on string manipulation only.
  */
 void
-cwd(dir, cwdbase)
-	unsigned char	*dir;		/* The new relative directory	   */
-	unsigned char	*cwdbase;	/* Absolute directory base or NULL */
+cwd(unsigned char *dir, unsigned char *cwdbase)
 {
 	unsigned char *pcwd;
 	unsigned char *pdir;
@@ -464,8 +452,7 @@ cwd(dir, cwdbase)
  * and set didpwd = FALSE in case a symlink was seen.
  */
 static void
-cwd2(cdflg)
-	int	cdflg;
+cwd2(int cdflg)
 {
 	struct stat stat1, stat2;
 	/* check if there are any symbolic links in pathname */
@@ -501,8 +488,7 @@ cwd2(cdflg)
  * Set didpwd = FALSE in case a symlink was seen.
  */
 static int
-cwd3(statp)
-	struct stat	*statp;
+cwd3(struct stat *statp)
 {
 	unsigned char *pcwd = ncwdname + 1;
 
@@ -538,7 +524,7 @@ cwd3(statp)
  * This function is based only on string manipulation.
  */
 int
-cwdrel2abs()
+cwdrel2abs(void)
 {
 	unsigned char	*p;
 	unsigned char	*p2;
@@ -597,8 +583,7 @@ out:
  * Internally used by cwdset() below.
  */
 unsigned char *
-cwdget(cdflg)
-	int	cdflg;
+cwdget(int cdflg)
 {
 	unsigned char	*cwdptr = NULL;
 
@@ -637,7 +622,7 @@ cwdget(cdflg)
  * unless it is definitely invalid.
  */
 unsigned char *
-cwdset()
+cwdset(void)
 {
 	if (ncwdname[0] == '\0')
 		cwdget(CHDIR_L);
@@ -651,8 +636,7 @@ cwdset()
  *	Used by the "pwd" builtin.
  */
 void
-cwdprint(cdflg)
-	int	cdflg;
+cwdprint(int cdflg)
 {
 	unsigned char	*cwdptr = ncwdname;
 #ifdef	DO_POSIX_CD
@@ -698,8 +682,7 @@ cwdprint(cdflg)
  *	This routine will remove repeated slashes from string.
  */
 static void
-rmslash(string)
-	unsigned char *string;
+rmslash(unsigned char *string)
 {
 	unsigned char *pstring;
 
@@ -726,7 +709,7 @@ rmslash(string)
  * Update OLDPWD= node
  */
 void
-ocwdnod()
+ocwdnod(void)
 {
 #ifdef	DO_POSIX_CD
 	extern struct namnod opwdnod;
@@ -750,8 +733,7 @@ ocwdnod()
  * Update PWD= node
  */
 static void
-cwdnod(wdname)
-	unsigned char	*wdname;
+cwdnod(unsigned char *wdname)
 {
 	extern struct namnod pwdnod;
 
@@ -777,8 +759,7 @@ cwdnod(wdname)
 static	struct argnod *dirs;
 
 struct argnod *
-push_dir(name)
-	unsigned char	*name;
+push_dir(unsigned char *name)
 {
 	struct argnod	*ret;
 
@@ -790,8 +771,7 @@ push_dir(name)
 }
 
 struct argnod *
-pop_dir(offset)
-	int	offset;
+pop_dir(int offset)
 {
 	int		i = 0;
 	struct argnod	*d = dirs;
@@ -811,7 +791,7 @@ pop_dir(offset)
 }
 
 void
-init_dirs()
+init_dirs(void)
 {
 	if (dirs)
 		return;
@@ -820,9 +800,7 @@ init_dirs()
 }
 
 int
-pr_dirs(minlen, cdflg)
-	int	minlen;
-	int	cdflg;
+pr_dirs(int minlen, int cdflg)
 {
 	struct argnod	*d;
 

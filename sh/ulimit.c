@@ -156,12 +156,10 @@ static struct rlimtab {
 {	0,		NULL,		NULL,	NULL,		0, 0,	},
 };
 
-	void	sysulimit	__PR((int argc, unsigned char **argv));
+	void	sysulimit(int argc, unsigned char **argv);
 
 void
-sysulimit(argc, argv)
-	int		argc;
-	unsigned char	**argv;
+sysulimit(int argc, unsigned char **argv)
 {
 	struct optv optv;
 	unsigned char *args;

@@ -77,10 +77,10 @@ typedef struct entry
 	struct entry	*next;
 } ENTRY;
 
-extern ENTRY	*hfind	__PR((unsigned char *));
-extern ENTRY	*henter	__PR((ENTRY));
-extern void	hcreate	__PR((void));
-extern void	hscan	__PR((void (*uscan)(ENTRY *)));
+extern ENTRY	*hfind(unsigned char *);
+extern ENTRY	*henter(ENTRY);
+extern void	hcreate(void);
+extern void	hscan(void (*uscan)(ENTRY *));
 
 #ifdef	__cplusplus
 }

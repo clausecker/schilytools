@@ -50,20 +50,18 @@ static	UConst char sccsid[] =
 /* ========	general purpose string handling ======== */
 
 
-unsigned char *movstr	__PR((unsigned char *a, unsigned char *b));
-int		any	__PR((wchar_t c, unsigned char *s));
-int		anys	__PR((unsigned char *c, unsigned char *s));
-int		cf	__PR((unsigned char *s1, unsigned char *s2));
-int		length	__PR((unsigned char *as));
-unsigned char *movstrn	__PR((unsigned char *a, unsigned char *b, int n));
+unsigned char *movstr(unsigned char *a, unsigned char *b);
+int		any(wchar_t c, unsigned char *s);
+int		anys(unsigned char *c, unsigned char *s);
+int		cf(unsigned char *s1, unsigned char *s2);
+int		length(unsigned char *as);
+unsigned char *movstrn(unsigned char *a, unsigned char *b, int n);
 
 /*
  * strcpy with arguments reversed and a more useful return value
  */
 unsigned char *
-movstr(a, b)
-	unsigned char	*a;
-	unsigned char	*b;
+movstr(unsigned char *a, unsigned char *b)
 {
 	while ((*b++ = *a++) != '\0')
 		/* LINTED */
@@ -75,9 +73,7 @@ movstr(a, b)
  * simpler form of strchr with arguments reversed
  */
 int
-any(c, s)
-	wchar_t		c;
-	unsigned char	*s;
+any(wchar_t c, unsigned char *s)
 {
 	unsigned int d;
 
@@ -89,9 +85,7 @@ any(c, s)
 }
 
 int
-anys(c, s)
-	unsigned char	*c;
-	unsigned char	*s;
+anys(unsigned char *c, unsigned char *s)
 {
 	wchar_t f, e;
 	wchar_t d;
@@ -120,8 +114,7 @@ anys(c, s)
 
 #ifdef	__needed__
 int
-clen(c)
-	unsigned char	*c;
+clen(unsigned char *c)
 {
 	wchar_t		f;
 	int		n;
@@ -136,9 +129,7 @@ clen(c)
 #endif
 
 int
-cf(s1, s2)
-	unsigned char	*s1;
-	unsigned char	*s2;
+cf(unsigned char *s1, unsigned char *s2)
 {
 	while (*s1++ == *s2)
 		if (*s2++ == 0)
@@ -150,8 +141,7 @@ cf(s1, s2)
  * return size of as, including terminating NUL
  */
 int
-length(as)
-	unsigned char	*as;
+length(unsigned char *as)
 {
 	unsigned char	*s;
 
@@ -163,10 +153,7 @@ length(as)
 }
 
 unsigned char *
-movstrn(a, b, n)
-	unsigned char	*a;
-	unsigned char	*b;
-	int		n;
+movstrn(unsigned char *a, unsigned char *b, int n)
 {
 	while ((n-- > 0) && *a)
 		*b++ = *a++;

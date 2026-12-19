@@ -68,27 +68,26 @@ short topfd;
 
 /* ========	input output and file copying ======== */
 
-	void	initf		__PR((int fd));
-	int	estabf		__PR((unsigned char *s));
-	void	push		__PR((struct fileblk *af));
-	int	pop		__PR((void));
-static	void	pushtemp	__PR((int fd, struct tempblk *tb));
-	int	poptemp		__PR((void));
-	void	chkpipe		__PR((int *pv));
-	int	chkopen		__PR((unsigned char *idf, int mode));
-	void	renamef		__PR((int f1, int f2));
-	int	create		__PR((unsigned char *s, int iof));
-	int	tmpfil		__PR((struct tempblk *tb));
-	void	copy		__PR((struct ionod *ioparg));
-	int	link_iodocs	__PR((struct ionod *i));
-static	int	copy_file	__PR((char *fromname, char *toname));
-	void	swap_iodoc_nm	__PR((struct ionod *i));
-	int	savefd		__PR((int fd));
-	void	restore		__PR((int last));
+	void	initf(int fd);
+	int	estabf(unsigned char *s);
+	void	push(struct fileblk *af);
+	int	pop(void);
+static	void	pushtemp(int fd, struct tempblk *tb);
+	int	poptemp(void);
+	void	chkpipe(int *pv);
+	int	chkopen(unsigned char *idf, int mode);
+	void	renamef(int f1, int f2);
+	int	create(unsigned char *s, int iof);
+	int	tmpfil(struct tempblk *tb);
+	void	copy(struct ionod *ioparg);
+	int	link_iodocs(struct ionod *i);
+static	int	copy_file(char *fromname, char *toname);
+	void	swap_iodoc_nm(struct ionod *i);
+	int	savefd(int fd);
+	void	restore(int last);
 
 void
-initf(fd)
-	int	fd;
+initf(int fd)
 {
 	struct fileblk *f = standin;
 
@@ -107,8 +106,7 @@ initf(fd)
 }
 
 int
-estabf(s)
-	unsigned char	*s;
+estabf(unsigned char *s)
 {
 	struct fileblk *f;
 
@@ -121,8 +119,7 @@ estabf(s)
 }
 
 void
-push(af)
-	struct fileblk	*af;
+push(struct fileblk *af)
 {
 	struct fileblk *f;
 
@@ -138,7 +135,7 @@ push(af)
 }
 
 int
-pop()
+pop(void)
 {
 	struct fileblk *f;
 
@@ -157,9 +154,7 @@ struct tempblk *tmpfptr;
  * We only call pushtemp() with fd >= 0
  */
 static void
-pushtemp(fd, tb)
-	int		fd;
-	struct tempblk	*tb;
+pushtemp(int fd, struct tempblk *tb)
 {
 	tb->fdes = fd;
 	tb->fstak = tmpfptr;
@@ -167,7 +162,7 @@ pushtemp(fd, tb)
 }
 
 int
-poptemp()
+poptemp(void)
 {
 	int	fd = gpoptemp();
 
@@ -182,7 +177,7 @@ poptemp()
  * Get the fd from the fd stack for later use.
  */
 int
-gpoptemp()
+gpoptemp(void)
 {
 	if (tmpfptr) {
 		int	fd = tmpfptr->fdes;
@@ -195,17 +190,14 @@ gpoptemp()
 }
 
 void
-chkpipe(pv)
-	int	*pv;
+chkpipe(int *pv)
 {
 	if (pipe(pv) < 0 || pv[INPIPE] < 0 || pv[OTPIPE] < 0)
 		error(piperr);
 }
 
 int
-chkopen(idf, mode)
-	unsigned char	*idf;
-	int		mode;
+chkopen(unsigned char *idf, int mode)
 {
 	int	rc;
 
@@ -237,9 +229,7 @@ chkopen(idf, mode)
  * accordingly.
  */
 void
-renamef(f1, f2)
-	int	f1;
-	int	f2;
+renamef(int f1, int f2)
 {
 #ifdef RES
 	if (f1 != f2) {
@@ -277,9 +267,7 @@ renamef(f1, f2)
 }
 
 int
-create(s, iof)
-	unsigned char	*s;
-	int		iof;
+create(unsigned char *s, int iof)
 {
 	int	rc;
 #ifdef	O_CREAT
@@ -351,8 +339,7 @@ create(s, iof)
 
 
 int
-tmpfil(tb)
-	struct tempblk	*tb;
+tmpfil(struct tempblk *tb)
 {
 	int fd;
 	int len;
@@ -401,8 +388,7 @@ extern BOOL		nosubst;
 #define			CPYSIZ		512
 
 void
-copy(ioparg)
-	struct ionod	*ioparg;
+copy(struct ionod *ioparg)
 {
 	unsigned char	*cline;		/* Start of current line */
 	unsigned char	*clinep;	/* Current add pointer */
@@ -535,8 +521,7 @@ copy(ioparg)
 }
 
 int
-link_iodocs(i)
-	struct ionod	*i;
+link_iodocs(struct ionod *i)
 {
 	int r;
 	int len;
@@ -586,9 +571,7 @@ link_iodocs(i)
  * If link() fails because it is unimplemented (as on Haiku), we copy the file.
  */
 static int
-copy_file(fromname, toname)
-	char	*fromname;
-	char	*toname;
+copy_file(char *fromname, char *toname)
 {
 	int	fi = open(fromname, O_RDONLY);
 	int	fo;
@@ -615,8 +598,7 @@ copy_file(fromname, toname)
 }
 
 void
-swap_iodoc_nm(i)
-	struct ionod	*i;
+swap_iodoc_nm(struct ionod *i)
 {
 	while (i) {
 		if (i->iofile & IOBARRIER)
@@ -630,8 +612,7 @@ swap_iodoc_nm(i)
 }
 
 int
-savefd(fd)
-	int	fd;
+savefd(int fd)
 {
 	int	f;
 
@@ -642,8 +623,7 @@ savefd(fd)
 }
 
 void
-restore(last)
-	int	last;
+restore(int last)
 {
 	int	i;
 	int	dupfd;

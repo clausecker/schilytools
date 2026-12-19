@@ -106,7 +106,7 @@ struct job
  * From jobs.c:
  */
 #ifdef	DO_TIME
-extern	void	ruget		__PR((struct rusage *rup));
+extern	void	ruget(struct rusage *rup);
 #endif
 
 #endif /* _JOBS_H */

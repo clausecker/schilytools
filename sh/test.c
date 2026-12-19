@@ -67,46 +67,46 @@ static	UConst char sccsid[] =
 #define	AT_SYMLINK_NOFOLLOW	0
 #endif
 #ifndef	HAVE_DECL_STAT
-extern int stat	__PR((const char *, struct stat *));
+extern int stat(const char *, struct stat *);
 #endif
 #ifndef	HAVE_DECL_LSTAT
-extern int lstat __PR((const char *, struct stat *));
+extern int lstat(const char *, struct stat *);
 #endif
 
 #define	exp	_exp	/* Some compilers do not like exp() */
 
-	int	test		__PR((int argn, unsigned char *com[]));
+	int	test(int argn, unsigned char *com[]);
 #ifdef	DO_SYSATEXPR
-	void	expr		__PR((int argn, unsigned char *com[]));
-static	long	aexpr		__PR((struct namnod *n,
-						unsigned char *op, long y));
+	void	expr(int argn, unsigned char *com[]);
+static	long	aexpr(struct namnod *n,
+						unsigned char *op, long y);
 #endif
-static	unsigned char *nxtarg	__PR((int mt));
-static	int	exp		__PR((void));
-static	int	e1		__PR((void));
-static	int	e2		__PR((void));
-static	int	e3		__PR((void));
-static	int	test_unary	__PR((int op, unsigned char *arg));
-static	int	test_binary	__PR((unsigned char *arg1, int op,
-					unsigned char *arg2));
-static	int	ftype		__PR((unsigned char *f, int field));
-static	int	filtyp		__PR((unsigned char *f, int field));
+static	unsigned char *nxtarg(int mt);
+static	int	exp(void);
+static	int	e1(void);
+static	int	e2(void);
+static	int	e3(void);
+static	int	test_unary(int op, unsigned char *arg);
+static	int	test_binary(unsigned char *arg1, int op,
+					unsigned char *arg2);
+static	int	ftype(unsigned char *f, int field);
+static	int	filtyp(unsigned char *f, int field);
 #ifdef	DO_EXT_TEST
-static	int	fsame		__PR((unsigned char *f1, unsigned char *f2));
-static	int	ftime		__PR((unsigned char *f1, unsigned char *f2));
-static	int	fnew		__PR((unsigned char *));
-static	int	fowner		__PR((unsigned char *f, uid_t owner));
-static	int	fgroup		__PR((unsigned char *f, uid_t owner));
+static	int	fsame(unsigned char *f1, unsigned char *f2);
+static	int	ftime(unsigned char *f1, unsigned char *f2);
+static	int	fnew(unsigned char *);
+static	int	fowner(unsigned char *f, uid_t owner);
+static	int	fgroup(unsigned char *f, uid_t owner);
 #endif
-static	int	fsizep		__PR((unsigned char *f));
-static	Intmax_t str2imax	__PR((unsigned char *a));
+static	int	fsizep(unsigned char *f);
+static	Intmax_t str2imax(unsigned char *a);
 
 #undef	failed
 #undef	bfailed
 #define		failed(s1, s2)		bfailed(s1, s2, NULL)
-static	void	bfailed		__PR((unsigned char *s1,
+static	void	bfailed(unsigned char *s1,
 					const char *s2,
-					unsigned char *s3));
+					unsigned char *s3);
 
 #ifdef	DO_POSIX_TEST
 /*
@@ -136,7 +136,6 @@ static jmp_buf	testsyntax;
  * defined(DO_EXT_TEST) && defined(DO_SET_O)	-o
  * normal unaries from old Bourne Shell		Lbcdfghknprstuwxz
  */
-#ifdef	PROTOTYPES
 const char	test_unops[] = "Lbcdfghknprstuwxz"
 #ifdef	DO_POSIX_TEST
 		"eS"
@@ -148,18 +147,9 @@ const char	test_unops[] = "Lbcdfghknprstuwxz"
 		"o"
 #endif
 		"";
-#else	/* !PROTOTYPES */
-#if defined(DO_POSIX_TEST) || defined(DO_EXT_TEST)
-const char	test_unops[] = "LbcdfghknprstuwxzeSCDGNOPo";
-#else
-const char	test_unops[] = "Lbcdfghknprstuwxz";
-#endif
-#endif	/* !PROTOTYPES */
 
 int
-test(argn, com)
-	int		argn;
-	unsigned char	*com[];
+test(int argn, unsigned char *com[])
 {
 #ifdef	DO_POSIX_TEST
 	int	not;
@@ -256,9 +246,7 @@ test(argn, com)
 
 #ifdef	DO_SYSATEXPR
 void
-expr(argn, com)
-	int		argn;
-	unsigned char	*com[];
+expr(int argn, unsigned char *com[])
 {
 	int		incr = 0;
 	struct namnod	*n = NULL;		/* Make GCC happy */
@@ -306,10 +294,7 @@ expr(argn, com)
 }
 
 static long
-aexpr(n, op, y)
-	struct namnod	*n;
-	unsigned char	*op;
-	long		y;
+aexpr(struct namnod *n, unsigned char *op, long y)
 {
 	long		x;
 	char		c = *op;
@@ -347,8 +332,7 @@ aexpr(n, op, y)
 #endif
 
 static unsigned char *
-nxtarg(mt)
-	int	mt;
+nxtarg(int mt)
 {
 	if (ap >= ac) {
 		if (mt) {
@@ -367,7 +351,7 @@ nxtarg(mt)
  */
 /* ARGSUSED */
 static int
-exp()
+exp(void)
 {
 	int	p1;
 	unsigned char	*p2;
@@ -388,7 +372,7 @@ exp()
 }
 
 static int
-e1()
+e1(void)
 {
 	int	p1;
 	unsigned char	*p2;
@@ -403,7 +387,7 @@ e1()
 }
 
 static int
-e2()
+e2(void)
 {
 	if (eq(nxtarg(0), "!"))
 		return (!e3());
@@ -412,7 +396,7 @@ e2()
 }
 
 static int
-e3()
+e3(void)
 {
 	int	p1;
 	unsigned char	*a;
@@ -515,9 +499,7 @@ e3()
 }
 
 static int
-test_unary(op, arg)
-	int		op;
-	unsigned char	*arg;
+test_unary(int op, unsigned char *arg)
 {
 	switch (op) {
 #ifdef	DO_POSIX_TEST
@@ -624,10 +606,7 @@ test_unary(op, arg)
 }
 
 static int
-test_binary(arg1, op, arg2)
-	unsigned char	*arg1;
-	int		op;
-	unsigned char	*arg2;
+test_binary(unsigned char *arg1, int op, unsigned char *arg2)
 {
 	Intmax_t	ll_1 = 0;	/* Avoid warning from silly GCC */
 	Intmax_t	ll_2 = 0;	/* Avoid warning from silly GCC */
@@ -661,9 +640,7 @@ test_binary(arg1, op, arg2)
 }
 
 static int
-ftype(f, field)
-	unsigned char	*f;
-	int		field;
+ftype(unsigned char *f, int field)
 {
 	struct stat statb;
 
@@ -675,9 +652,7 @@ ftype(f, field)
 }
 
 static int
-filtyp(f, field)
-	unsigned char	*f;
-	int		field;
+filtyp(unsigned char *f, int field)
 {
 	struct stat statb;
 	int	flag = (field == S_IFLNK) ? AT_SYMLINK_NOFOLLOW : 0;
@@ -692,9 +667,7 @@ filtyp(f, field)
 
 #ifdef	DO_EXT_TEST
 static int
-fsame(f1, f2)
-	unsigned char	*f1;
-	unsigned char	*f2;
+fsame(unsigned char *f1, unsigned char *f2)
 {
 	struct	stat	statb1;
 	struct	stat	statb2;
@@ -709,9 +682,7 @@ fsame(f1, f2)
 }
 
 static int					/* mod time f1 - mod time f2 */
-ftime(f1, f2)
-	unsigned char	*f1;
-	unsigned char	*f2;
+ftime(unsigned char *f1, unsigned char *f2)
 {
 	struct	stat	statb1;
 	struct	stat	statb2;
@@ -736,8 +707,7 @@ ftime(f1, f2)
 }
 
 static int
-fnew(f)
-	unsigned char	*f;
+fnew(unsigned char *f)
 {
 	struct	stat	statb;
 
@@ -753,9 +723,7 @@ fnew(f)
 }
 
 static int
-fowner(f, owner)
-	unsigned char	*f;
-	uid_t		owner;
+fowner(unsigned char *f, uid_t owner)
 {
 	struct	stat	statb;
 
@@ -765,9 +733,7 @@ fowner(f, owner)
 }
 
 static int
-fgroup(f, group)
-	unsigned char	*f;
-	gid_t		group;
+fgroup(unsigned char *f, gid_t group)
 {
 	struct	stat	statb;
 
@@ -778,8 +744,7 @@ fgroup(f, group)
 #endif
 
 static int
-fsizep(f)
-	unsigned char	*f;
+fsizep(unsigned char *f)
 {
 	struct stat statb;
 
@@ -789,8 +754,7 @@ fsizep(f)
 }
 
 static Intmax_t
-str2imax(a)
-	unsigned char	*a;
+str2imax(unsigned char *a)
 {
 	Intmax_t	i;
 	char		*ep;
@@ -808,10 +772,7 @@ str2imax(a)
 }
 
 static void
-bfailed(s1, s2, s3)
-	unsigned char	*s1;
-	const char	*s2;
-	unsigned char	*s3;
+bfailed(unsigned char *s1, const char *s2, unsigned char *s3)
 {
 #ifdef	DO_POSIX_FAILURE
 	failure_real(ETEST, s1, s2, s3, 0);

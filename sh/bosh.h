@@ -31,8 +31,8 @@ typedef struct bosh {
 	int	intrcnt;			/* Intr ctr for builtin cmds */
 	unsigned long	*flagsp;		/* ptr to set(1) flags	    */
 	unsigned long	*flagsp2;		/* ptr to set(1) flags	    */
-	Uchar **(*get_envptr) __PR((void));	/* Get tmp. env array	    */
-	int	(*callsh) __PR((int ac, char **av)); /* callb. for find -call */
+	Uchar **(*get_envptr)(void);	/* Get tmp. env array	    */
+	int	(*callsh)(int ac, char **av); /* callb. for find -call */
 } bosh_t;
 
 #endif /* _BOSH_H */

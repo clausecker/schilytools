@@ -67,39 +67,39 @@ static	UConst char sccsid[] =
 #include	<schily/pwd.h>
 #endif
 
-	int		word	__PR((void));
-static	unsigned char	*match_word __PR((unsigned char *argp,
+	int		word(void);
+static	unsigned char	*match_word(unsigned char *argp,
 						unsigned int c,
 						unsigned int d,
-						unsigned int *wordcp));
+						unsigned int *wordcp);
 #ifdef	DO_DOL_PAREN
-static	unsigned char	*dolparen	__PR((unsigned char *argp));
-static	unsigned char	*match_cmd	__PR((unsigned char *argp));
-	unsigned char	*match_arith	__PR((unsigned char *argp));
+static	unsigned char	*dolparen(unsigned char *argp);
+static	unsigned char	*match_cmd(unsigned char *argp);
+	unsigned char	*match_arith(unsigned char *argp);
 #endif
-static	unsigned char	*match_literal	__PR((unsigned char *argp));
-static	unsigned char	*match_block __PR((unsigned char *argp,
+static	unsigned char	*match_literal(unsigned char *argp);
+static	unsigned char	*match_block(unsigned char *argp,
 						unsigned int c,
-						unsigned int d));
-	unsigned int	skipwc	__PR((void));
-	unsigned int	nextwc	__PR((void));
-	unsigned char	*readw	__PR((wchar_t d));
-	unsigned int	readwc	__PR((void));
-static int		readb	__PR((struct fileblk *, int, int));
-	int		isbinary __PR((struct fileblk *f));
+						unsigned int d);
+	unsigned int	skipwc(void);
+	unsigned int	nextwc(void);
+	unsigned char	*readw(wchar_t d);
+	unsigned int	readwc(void);
+static int		readb(struct fileblk *, int, int);
+	int		isbinary(struct fileblk *f);
 #ifdef	INTERACTIVE
-static	BOOL		chk_igneof __PR((void));
-static	int		xread	__PR((int f, char *buf, int n));
+static	BOOL		chk_igneof(void);
+static	int		xread(int f, char *buf, int n);
 #endif
 #ifdef	DO_TILDE
-	unsigned char	*do_tilde __PR((unsigned char *arg));
+	unsigned char	*do_tilde(unsigned char *arg);
 #endif
 
 /* ========	character handling for command lines	======== */
 
 
 int
-word()
+word(void)
 {
 	unsigned int	c, d;
 #ifdef	DO_SYSALIAS
@@ -284,11 +284,8 @@ word()
  * Match and copy the next word from the input stream.
  */
 static unsigned char *
-match_word(argp, c, d, wordcp)
-	unsigned char	*argp;		/* Output pointer	*/
-	unsigned int	c;		/* Last read character	*/
-	unsigned int	d;		/* Delimiter or MARK	*/
-	unsigned int	*wordcp;	/* Pointer to return c	*/
+match_word(unsigned char *argp, unsigned int c, unsigned int d,
+		unsigned int *wordcp)
 {
 	unsigned int	cc;
 	unsigned char	*pc;
@@ -396,8 +393,7 @@ extern	int		abegin;
 
 #ifdef	DO_DOL_PAREN
 static unsigned char *
-dolparen(argp)
-	unsigned char	*argp;		/* Output pointer	*/
+dolparen(unsigned char *argp)
 {
 	unsigned int	c;		/* Last read character	*/
 
@@ -421,8 +417,7 @@ dolparen(argp)
 }
 
 static unsigned char *
-match_cmd(argp)
-	unsigned char	*argp;		/* Output pointer	*/
+match_cmd(unsigned char *argp)
 {
 	struct argnod	*arg;
 	struct trenod	*tc;
@@ -475,8 +470,7 @@ match_cmd(argp)
 }
 
 unsigned char *
-match_arith(argp)
-	unsigned char	*argp;		/* Output pointer	*/
+match_arith(unsigned char *argp)
 {
 	int		nest = 2;
 	unsigned int	c;
@@ -531,8 +525,7 @@ match_arith(argp)
  * input stream.
  */
 static unsigned char *
-match_literal(argp)
-	unsigned char	*argp;		/* Output pointer	*/
+match_literal(unsigned char *argp)
 {
 	unsigned int	c;
 	unsigned char	*pc;
@@ -586,10 +579,7 @@ match_literal(argp)
  * input stream.
  */
 static unsigned char *
-match_block(argp, c, d)
-	unsigned char	*argp;		/* Output pointer	*/
-	unsigned int	c;		/* Last read character	*/
-	unsigned int	d;		/* Delimiter		*/
+match_block(unsigned char *argp, unsigned int c, unsigned int d)
 {
 	unsigned int	cc;
 	unsigned char	*pc;
@@ -652,7 +642,7 @@ match_block(argp, c, d)
 }
 
 unsigned int
-skipwc()
+skipwc(void)
 {
 	unsigned int c;
 
@@ -663,7 +653,7 @@ skipwc()
 }
 
 unsigned int
-nextwc()
+nextwc(void)
 {
 	register unsigned int	c, d;
 
@@ -679,8 +669,7 @@ retry:
 }
 
 unsigned char *
-readw(d)
-	wchar_t	d;
+readw(wchar_t d)
 {
 	static unsigned char c[MULTI_BYTE_MAX + 1];
 	int clength;
@@ -703,7 +692,7 @@ readw(d)
 }
 
 unsigned int
-readwc()
+readwc(void)
 {
 	register wchar_t	c;
 	int	len;
@@ -840,10 +829,7 @@ retry:
 }
 
 static int
-readb(f, toread, rest)
-	struct fileblk	*f;
-	int		toread;
-	int		rest;
+readb(struct fileblk *f, int toread, int rest)
 {
 	int	len = 0;
 	int	fflags;
@@ -949,8 +935,7 @@ retry:
  * exfile().
  */
 int
-isbinary(f)
-	struct fileblk	*f;
+isbinary(struct fileblk *f)
 {
 	unsigned char	*p;
 	unsigned char	c;
@@ -984,16 +969,13 @@ isbinary(f)
 
 #ifdef	INTERACTIVE
 static BOOL
-chk_igneof()
+chk_igneof(void)
 {
 	return (flags2 & ignoreeofflg);
 }
 
 static int
-xread(f, buf, n)
-	int	f;
-	char	*buf;
-	int	n;
+xread(int f, char *buf, int n)
 {
 	/*
 	 * If we like to call shedit_egetc() for files other than STDIN_FILENO
@@ -1052,8 +1034,7 @@ xread(f, buf, n)
 
 #ifdef	DO_TILDE
 unsigned char *
-do_tilde(arg)
-	unsigned char	*arg;
+do_tilde(unsigned char *arg)
 {
 	unsigned char	*val = NULL;
 	unsigned char	*u = arg;

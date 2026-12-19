@@ -55,10 +55,6 @@ static	UConst char sccsid[] =
 /*
  * error messages
  */
-#ifndef __STDC__
-#define	const
-#endif
-
 const char	badopt[]	= "bad option(s)";
 const char	mailmsg[]	= "you have mail\n";
 const char	nospace[]	= "no space";

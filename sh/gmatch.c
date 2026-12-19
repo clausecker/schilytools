@@ -39,8 +39,8 @@ static	UConst char sccsid[] =
 #endif
 #define	NOT	'!'	/* might use ^ */
 
-static int cclass	__PR((const char *p, int sub, char **ret));
-	int gmatch	__PR((const char *s, const char *p));
+static int cclass(const char *p, int sub, char **ret);
+	int gmatch(const char *s, const char *p);
 
 #define	nextwc(p, c) \
 		n = mbtowc(&lc, p, MB_LEN_MAX); \
@@ -59,10 +59,7 @@ static int cclass	__PR((const char *p, int sub, char **ret));
 #define	CL_SIZE		32	/* Max size for '[: :]'			*/
 
 static int
-cclass(p, sub, ret)
-	register const char	*p;
-	register int		sub;
-		char		**ret;
+cclass(register const char *p, register int sub, char **ret)
 {
 	register int	c, d, found;
 	register int	not = 0;
@@ -139,9 +136,7 @@ cclass(p, sub, ret)
 }
 
 int
-gmatch(s, p)
-	register const char	*s;	/* The string to match	*/
-	register const char	*p;	/* The pattern		*/
+gmatch(register const char *s, register const char *p)
 {
 		const char *os;
 		const char *bt_s;

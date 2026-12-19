@@ -37,16 +37,16 @@ static	UConst char sccsid[] =
 #define	GP_FPERM	4	/* TRUE if we implement find -perm	  */
 
 #ifdef	DO_UMASK_S
-LOCAL	int	getperm		__PR((char *perm, mode_t *modep,
-							int smode, int flag));
-LOCAL	char	*getsperm	__PR((char *p, mode_t *mp, int smode, int isX));
-LOCAL	mode_t	iswho		__PR((int c));
-LOCAL	int	isop		__PR((int c));
-LOCAL	mode_t	isperm		__PR((int c, int isX));
-LOCAL	int	mval		__PR((mode_t m));
+LOCAL	int	getperm(char *perm, mode_t *modep,
+							int smode, int flag);
+LOCAL	char	*getsperm(char *p, mode_t *mp, int smode, int isX);
+LOCAL	mode_t	iswho(int c);
+LOCAL	int	isop(int c);
+LOCAL	mode_t	isperm(int c, int isX);
+LOCAL	int	mval(mode_t m);
 #endif
-LOCAL	void	promask		__PR((void));
-	void	sysumask	__PR((int argc, char **argv));
+LOCAL	void	promask(void);
+	void	sysumask(int argc, char **argv);
 
 /*
  * This is the mode bit translation code stolen from star...
@@ -111,11 +111,7 @@ LOCAL	void	promask		__PR((void));
 
 #ifdef	DO_UMASK_S
 LOCAL int
-getperm(perm, modep, smode, flag)
-	char	*perm;			/* Perm string to parse		    */
-	mode_t	*modep;			/* The mode result		    */
-	int	smode;			/* The start mode for the computation */
-	int	flag;			/* Flags, see getperm() flag defs */
+getperm(char *perm, mode_t *modep, int smode, int flag)
 {
 	char	*p;
 #ifdef	DO_OCTAL
@@ -149,11 +145,7 @@ getperm(perm, modep, smode, flag)
 }
 
 LOCAL char *
-getsperm(p, mp, smode, isX)
-	char	*p;		/* The perm input string		*/
-	mode_t	*mp;		/* To set the mode			*/
-	int	smode;		/* The start mode for the computation	*/
-	int	isX;		/* -1: Ignore X, 0: no dir/X 1: X OK	*/
+getsperm(char *p, mode_t *mp, int smode, int isX)
 {
 	mode_t	permval = smode;	/* POSIX start value for "find" */
 	mode_t	who;
@@ -246,8 +238,7 @@ nextop:
 }
 
 LOCAL mode_t
-iswho(c)
-	int	c;
+iswho(int c)
 {
 	switch (c) {
 
@@ -265,8 +256,7 @@ iswho(c)
 }
 
 LOCAL int
-isop(c)
-	int	c;		/* The current perm character to parse	*/
+isop(int c)
 {
 	switch (c) {
 
@@ -280,9 +270,7 @@ isop(c)
 }
 
 LOCAL mode_t
-isperm(c, isX)
-	int	c;		/* The current perm character to parse	*/
-	int	isX;		/* -1: Ignore X, 0: no dir/X 1: X OK	*/
+isperm(int c, int isX)
 {
 	switch (c) {
 
@@ -312,14 +300,8 @@ isperm(c, isX)
 static char *umodtab[] =
 {"", "x", "w", "wx", "r", "rx", "rw", "rwx"};
 
-#ifdef	PROTOTYPES
 LOCAL int
 mval(mode_t m)
-#else
-LOCAL int
-mval(m)
-	mode_t	m;
-#endif
 {
 	int	ret = 0;
 
@@ -335,7 +317,7 @@ mval(m)
 #endif	/* DO_UMASK_S */
 
 LOCAL void
-promask()
+promask(void)
 {
 	mode_t	i;
 	int	j;
@@ -349,9 +331,7 @@ promask()
 }
 
 void
-sysumask(argc, argv)
-	int	argc;
-	char	**argv;
+sysumask(int argc, char **argv)
 {
 	char	*a1 = argv[1];
 

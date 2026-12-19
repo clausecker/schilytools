@@ -48,8 +48,6 @@ extern "C" {
 #endif
 #else
 #include <exec_attr.h>
-
-#define	__PR(a)	a
 #endif
 
 #define	PFEXEC		"/usr/bin/pfexec"
@@ -71,10 +69,10 @@ extern "C" {
 /*
  * Shell Policy Interface Functions
  */
-extern void secpolicy_init	__PR((void));
-extern void secpolicy_end	__PR((void));
-extern int secpolicy_pfexec	__PR((const char *, char **, const char **));
-extern void secpolicy_print	__PR((int, const char *));
+extern void secpolicy_init(void);
+extern void secpolicy_end(void);
+extern int secpolicy_pfexec(const char *, char **, const char **);
+extern void secpolicy_print(int, const char *);
 
 
 #ifdef	__cplusplus

@@ -54,19 +54,19 @@ static	UConst char sccsid[] =
 
 /* ========	error handling	======== */
 
-	void error	__PR((const char *s));
-static void failed_body	__PR((unsigned char *s1, const char *s2,
-				unsigned char *s3, int gflag));
-	void failed_real __PR((int err, unsigned char *s1, const char *s2,
-				unsigned char *s3));
-	void failure_real __PR((int err, unsigned char *s1, const char *s2,
+	void error(const char *s);
+static void failed_body(unsigned char *s1, const char *s2,
+				unsigned char *s3, int gflag);
+	void failed_real(int err, unsigned char *s1, const char *s2,
+				unsigned char *s3);
+	void failure_real(int err, unsigned char *s1, const char *s2,
 				unsigned char *s3,
-				int gflag));
-	void exvalsh	__PR((int xno));
-	void exitsh	__PR((int xno));
+				int gflag);
+	void exvalsh(int xno);
+	void exitsh(int xno);
 #ifdef	DO_DOT_SH_PARAMS
-	void rmtemp	__PR((struct ionod *base));
-	void rmfunctmp	__PR((struct ionod *base));
+	void rmtemp(struct ionod *base);
+	void rmfunctmp(struct ionod *base);
 #endif
 
 /*
@@ -78,18 +78,13 @@ static void failed_body	__PR((unsigned char *s1, const char *s2,
  * on error (or longjmp to prompt) behavior via (flags & noexit) != 0.
  */
 void
-error(s)
-	const char	*s;
+error(const char *s)
 {
 	failed_real(ERROR, _gettext(s), NULL, NULL);
 }
 
 static void
-failed_body(s1, s2, s3, gflag)
-	unsigned char	*s1;
-	const char	*s2;
-	unsigned char	*s3;
-	int	gflag;
+failed_body(unsigned char *s1, const char *s2, unsigned char *s3, int gflag)
 {
 	prp();
 	if (gflag)
@@ -115,11 +110,7 @@ failed_body(s1, s2, s3, gflag)
  * on error (or longjmp to prompt) behavior via (flags & noexit) != 0.
  */
 void
-failed_real(err, s1, s2, s3)
-	int		err;
-	unsigned char	*s1;
-	const char	*s2;
-	unsigned char	*s3;
+failed_real(int err, unsigned char *s1, const char *s2, unsigned char *s3)
 {
 	failed_body(s1, s2, s3, 0);
 #if !defined(NO_VFORK) || defined(DO_POSIX_SPEC_BLTIN)
@@ -136,12 +127,8 @@ failed_real(err, s1, s2, s3)
  * Except when "set -e" has been issued, we just set up $? and return.
  */
 void
-failure_real(err, s1, s2, s3, gflag)
-	int		err;
-	unsigned char	*s1;
-	const char	*s2;
-	unsigned char	*s3;
-	int		gflag;
+failure_real(int err, unsigned char *s1, const char *s2, unsigned char *s3,
+		int gflag)
 {
 	failed_body(s1, s2, s3, gflag);
 
@@ -152,8 +139,7 @@ failure_real(err, s1, s2, s3, gflag)
 }
 
 void
-exvalsh(xno)
-	int	xno;
+exvalsh(int xno)
 {
 	flags |= eflag;
 	exitval = xno;
@@ -162,8 +148,7 @@ exvalsh(xno)
 }
 
 void
-exitsh(xno)
-	int	xno;
+exitsh(int xno)
 {
 	/*
 	 * Arrive here from `FATAL' errors
@@ -195,7 +180,7 @@ exitsh(xno)
 
 #ifdef	DO_DOT_SH_PARAMS
 void
-exval_clear()
+exval_clear(void)
 {
 	ex.ex_code = 0;
 	ex.ex_status = 0;
@@ -204,7 +189,7 @@ exval_clear()
 }
 
 void
-exval_sig()
+exval_sig(void)
 {
 	ex.ex_code = CLD_KILLED;
 	ex.ex_status = trapsig;
@@ -213,8 +198,7 @@ exval_sig()
 }
 
 void
-exval_set(xno)
-	int	xno;
+exval_set(int xno)
 {
 	if (ex.ex_code == CLD_EXITED && xno != ex.ex_status) {
 		ex.ex_status = xno;
@@ -239,8 +223,7 @@ exval_set(xno)
  * longer depend on memory order.
  */
 void
-rmtemp(base)
-	struct ionod	*base;
+rmtemp(struct ionod *base)
 {
 	while (iotemp && iotemp != base) {
 		if (iotemp->iofile & IOBARRIER)
@@ -252,8 +235,7 @@ rmtemp(base)
 }
 
 void
-rmfunctmp(base)
-	struct ionod	*base;
+rmfunctmp(struct ionod *base)
 {
 	while (fiotemp && fiotemp != base) {
 		if (fiotemp->iofile & IOBARRIER)

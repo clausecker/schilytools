@@ -62,33 +62,30 @@ const char printfuse[] = "printf format [string ...]";
 const char stardigit[]	= "*1234567890";
 const char *digit	= &stardigit[1];
 
-LOCAL	int	xprp	__PR((unsigned char *fmt, char *p, int *width));
-LOCAL	int	xprc	__PR((unsigned char *fmt, int c, int *width));
-LOCAL	int	xpri	__PR((unsigned char *fmt, Intmax_t i, int *width));
-LOCAL	Uchar	*intfmt	__PR((unsigned char *fmt, int c));
+LOCAL	int	xprp(unsigned char *fmt, char *p, int *width);
+LOCAL	int	xprc(unsigned char *fmt, int c, int *width);
+LOCAL	int	xpri(unsigned char *fmt, Intmax_t i, int *width);
+LOCAL	Uchar	*intfmt(unsigned char *fmt, int c);
 #ifdef	DO_SYSPRINTF_FLOAT
-LOCAL	int	xprd	__PR((unsigned char *fmt, double d, int *width));
+LOCAL	int	xprd(unsigned char *fmt, double d, int *width);
 #endif
-LOCAL	char	*gstr	__PR((unsigned char ***appp));
-LOCAL	char	gchar	__PR((unsigned char ***appp));
-LOCAL	void	grangechk __PR((unsigned char *p, unsigned char *ep));
-LOCAL	Intmax_t strtoc	__PR((unsigned char **epp));
-LOCAL	Intmax_t gintmax __PR((unsigned char ***appp));
-LOCAL	UIntmax_t guintmax __PR((unsigned char ***appp));
+LOCAL	char	*gstr(unsigned char ***appp);
+LOCAL	char	gchar(unsigned char ***appp);
+LOCAL	void	grangechk(unsigned char *p, unsigned char *ep);
+LOCAL	Intmax_t strtoc(unsigned char **epp);
+LOCAL	Intmax_t gintmax(unsigned char ***appp);
+LOCAL	UIntmax_t guintmax(unsigned char ***appp);
 #ifdef	DO_SYSPRINTF_FLOAT
-LOCAL	double	gdouble __PR((unsigned char ***appp));
+LOCAL	double	gdouble(unsigned char ***appp);
 #endif
 
-EXPORT int	bprintf	__PR((const char *form, ...));
+EXPORT int	bprintf(const char *form, ...);
 
 /*
  * Low level support for %s format.
  */
 LOCAL int
-xprp(fmt, p, width)
-	unsigned char	*fmt;
-	char		*p;
-	int		*width;
+xprp(unsigned char *fmt, char *p, int *width)
 {
 	switch (*width) {
 	case 1: return (bprintf(C fmt, p));
@@ -101,10 +98,7 @@ xprp(fmt, p, width)
  * Low level support for %s format.
  */
 LOCAL int
-xprc(fmt, c, width)
-	unsigned char	*fmt;
-	int		c;
-	int		*width;
+xprc(unsigned char *fmt, int c, int *width)
 {
 	switch (*width) {
 	case 1: return (bprintf(C fmt, c));
@@ -118,10 +112,7 @@ xprc(fmt, c, width)
  * We need to modify the format for Intmax_t.
  */
 LOCAL int
-xpri(fmt, i, width)
-	unsigned char	*fmt;
-	Intmax_t	i;
-	int		*width;
+xpri(unsigned char *fmt, Intmax_t i, int *width)
 {
 	switch (*width) {
 	case 1: return (bprintf(C fmt, i));
@@ -135,9 +126,7 @@ xpri(fmt, i, width)
  * as we deal with integers of type maxint_t.
  */
 LOCAL unsigned char *
-intfmt(fmt, c)
-	unsigned char	*fmt;
-	int		c;
+intfmt(unsigned char *fmt, int c)
 {
 	UIntptr_t	ostakoff = relstak();	/* Current staktop offset */
 	char	*p = C movstrstak(fmt, locstak());
@@ -158,10 +147,7 @@ intfmt(fmt, c)
  * Low level support for %[eEfFgG] format.
  */
 LOCAL int
-xprd(fmt, d, width)
-	unsigned char	*fmt;
-	double		d;
-	int		*width;
+xprd(unsigned char *fmt, double d, int *width)
 {
 	switch (*width) {
 	case 1: return (bprintf(C fmt, d));
@@ -175,8 +161,7 @@ xprd(fmt, d, width)
  * Fetch string argument
  */
 LOCAL char *
-gstr(appp)
-	unsigned char	***appp;
+gstr(unsigned char ***appp)
 {
 	if (**appp)
 		return (C *(*appp)++);
@@ -187,8 +172,7 @@ gstr(appp)
  * Fetch char argument
  */
 LOCAL char
-gchar(appp)
-	unsigned char	***appp;
+gchar(unsigned char ***appp)
 {
 	if (**appp)
 		return (**(*appp)++);
@@ -196,9 +180,7 @@ gchar(appp)
 }
 
 LOCAL void
-grangechk(p, ep)
-	unsigned char	*p;
-	unsigned char	*ep;
+grangechk(unsigned char *p, unsigned char *ep)
 {
 	unsigned char	*av0 = UC "printf";
 
@@ -216,8 +198,7 @@ grangechk(p, ep)
  * Fetch "c type argument
  */
 LOCAL Intmax_t
-strtoc(epp)
-	unsigned char	**epp;
+strtoc(unsigned char **epp)
 {
 	unsigned char	*ep = *epp;
 	Intmax_t	val;
@@ -237,8 +218,7 @@ strtoc(epp)
  * Fetch Intmax_t argument
  */
 LOCAL Intmax_t
-gintmax(appp)
-	unsigned char	***appp;
+gintmax(unsigned char ***appp)
 {
 	if (**appp) {
 		unsigned char	*cp = *(*appp)++;
@@ -266,8 +246,7 @@ gintmax(appp)
  * Fetch UIntmax_t argument
  */
 LOCAL UIntmax_t
-guintmax(appp)
-	unsigned char	***appp;
+guintmax(unsigned char ***appp)
 {
 	if (**appp) {
 		unsigned char	*cp = *(*appp)++;
@@ -296,8 +275,7 @@ guintmax(appp)
  * Fetch double argument
  */
 LOCAL double
-gdouble(appp)
-	unsigned char	***appp;
+gdouble(unsigned char ***appp)
 {
 	if (**appp) {
 		unsigned char	*cp = *(*appp)++;
@@ -320,9 +298,7 @@ gdouble(appp)
 
 #ifndef	BOURNE_SHELL
 int
-main(argc, argv)
-	int	argc;
-	char	**argv;
+main(int argc, char **argv)
 {
 	/*
 	 * Need to set this in the standalone version
@@ -338,9 +314,7 @@ main(argc, argv)
 #endif	/* BOURNE_SHELL */
 
 int
-sysprintf(argc, argv)
-	int	argc;
-	unsigned char	**argv;
+sysprintf(int argc, unsigned char **argv)
 {
 	int		ind = optskip(argc, argv, printfuse);
 	unsigned char	*fmt;
@@ -683,30 +657,19 @@ sysprintf(argc, argv)
 #include <schily/varargs.h>
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT int
 bprintf(const char *form, ...)
-#else
-EXPORT int
-bprintf(form, va_alist)
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	cnt;
 
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	/*
 	 * Note that this requires libschily, but on Solaris we can
 	 * use lazy linking via -zlazyload and avoid to link agaist
 	 * libschily as long as the printf(1) builtin is not used.
 	 */
-	cnt = format((void (*)__PR((char, void *)))prc_buff, NULL,
+	cnt = format((void (*)(char, void *))prc_buff, NULL,
 			form, args);
 	va_end(args);
 	return (cnt);

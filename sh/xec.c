@@ -71,22 +71,22 @@ pid_t parent;
 static jmp_buf	forkjmp;	/* To go back to TNOFORK in case of builtins */
 #endif
 
-	int	execute		__PR((struct trenod *argt,
+	int	execute(struct trenod *argt,
 					int xflags, int errorflg,
-					int *pf1, int *pf2));
+					int *pf1, int *pf2);
 #ifdef	DO_PS34
-	unsigned char *ps_macro	__PR((unsigned char *as, int perm));
+	unsigned char *ps_macro(unsigned char *as, int perm);
 #endif
-	void	execexp		__PR((unsigned char *s, Intptr_t f,
-					int xflags));
-static	void	execprint	__PR((unsigned char **));
+	void	execexp(unsigned char *s, Intptr_t f,
+					int xflags);
+static	void	execprint(unsigned char **);
 #ifdef	CASE_XPRINT
-static	void	cprint		__PR((unsigned char *a1,
+static	void	cprint(unsigned char *a1,
 					unsigned char	*a2,
-					unsigned char	*a3));
+					unsigned char	*a3);
 #endif
-static	int	ismonitor	__PR((int xflags));
-static	int	exallocjob	__PR((struct trenod *t, int xflags));
+static	int	ismonitor(int xflags);
+static	int	exallocjob(struct trenod *t, int xflags);
 
 #define	no_pipe	(int *)0
 
@@ -94,12 +94,7 @@ static	int	exallocjob	__PR((struct trenod *t, int xflags));
 
 /*VARARGS3*/
 int
-execute(argt, xflags, errorflg, pf1, pf2)
-	struct trenod	*argt;		/* The cmd tree to eecute	    */
-	int		xflags;		/* Flags to control nested execution */
-	int		errorflg;	/* Shadow copy of current -e state  */
-	int		*pf1;		/* Potential input pipe		    */
-	int		*pf2;		/* Potential output pipe	    */
+execute(struct trenod *argt, int xflags, int errorflg, int *pf1, int *pf2)
 {
 	/*
 	 * `stakbot' is preserved by this routine
@@ -1296,10 +1291,7 @@ out:
 }
 
 void
-execexp(s, f, xflags)
-	unsigned char	*s;
-	Intptr_t	f;
-	int		xflags;
+execexp(unsigned char *s, Intptr_t f, int xflags)
 {
 	struct fileblk	fb;
 
@@ -1327,9 +1319,7 @@ execexp(s, f, xflags)
  * Callback function for find ... -call
  */
 int
-callsh(ac, av)
-	int	ac;
-	char	**av;
+callsh(int ac, char **av)
 {
 	struct dolnod	*olddolh;
 	unsigned char	**olddolv = dolv;
@@ -1368,9 +1358,7 @@ callsh(ac, av)
 
 #ifdef	DO_PS34
 unsigned char *
-ps_macro(as, perm)
-	unsigned char	*as;
-	int		perm;
+ps_macro(unsigned char *as, int perm)
 {
 extern	int		macflag;
 	int		oflags = flags;
@@ -1408,8 +1396,7 @@ extern	int		macflag;
 #endif
 
 static void
-execprint(com)
-	unsigned char	**com;
+execprint(unsigned char **com)
 {
 	int	argn = 0;
 	unsigned char	*s;
@@ -1430,10 +1417,7 @@ execprint(com)
 
 #ifdef	CASE_XPRINT
 static void
-cprint(a1, a2, a3)
-	unsigned char	*a1;
-	unsigned char	*a2;
-	unsigned char	*a3;
+cprint(unsigned char *a1, unsigned char *a2, unsigned char *a3)
 {
 	unsigned char	*com[4];
 
@@ -1447,17 +1431,14 @@ cprint(a1, a2, a3)
 #endif
 
 static int
-ismonitor(xflags)
-	int		xflags;
+ismonitor(int xflags)
 {
 	return (!(xflags & XEC_NOSTOP) &&
 		    (flags&(monitorflg|jcflg|jcoff)) == (monitorflg|jcflg));
 }
 
 static int
-exallocjob(t, xflags)
-	struct trenod	*t;
-	int		xflags;
+exallocjob(struct trenod *t, int xflags)
 {
 	int	monitor = ismonitor(xflags);
 

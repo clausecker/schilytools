@@ -71,43 +71,36 @@ static unsigned char	quoted;	/* used locally */
 #define	COM_BACKQUOTE	0	/* `command`  type command substitution */
 #define	COM_DOL_PAREN	1	/* $(command) type command substitution */
 
-static void	copyto		__PR((unsigned char endch, int trimflag));
-static void	skipto		__PR((unsigned char endch));
+static void	copyto(unsigned char endch, int trimflag);
+static void	skipto(unsigned char endch);
 #ifdef	DO_DOT_SH_PARAMS
-static unsigned char *shvar	__PR((unsigned char *v));
+static unsigned char *shvar(unsigned char *v);
 #endif
-static unsigned int dolname	__PR((unsigned char **argpp,
-					unsigned int c, unsigned int addc));
-static int	getch		__PR((unsigned char endch, int trimflag));
-	unsigned char *macro	__PR((unsigned char *as));
-	unsigned char *_macro	__PR((unsigned char *as));
-static void	comsubst	__PR((int, int));
-	void	subst		__PR((int in, int ot));
-static void	flush		__PR((int));
+static unsigned int dolname(unsigned char **argpp,
+					unsigned int c, unsigned int addc);
+static int	getch(unsigned char endch, int trimflag);
+	unsigned char *macro(unsigned char *as);
+	unsigned char *_macro(unsigned char *as);
+static void	comsubst(int, int);
+	void	subst(int in, int ot);
+static void	flush(int);
 
 #ifdef	DO_SUBSTRING
-static int	mbschars	__PR((unsigned char *v));
-static unsigned char	*prefsubstr __PR((unsigned char *v, unsigned char *pat,
-					int largest));
-static unsigned char	*mbdecr	__PR((unsigned char *s, unsigned char *sp));
-static int		suffsubstr __PR((unsigned char *v, unsigned char *pat,
-					int largest));
+static int	mbschars(unsigned char *v);
+static unsigned char	*prefsubstr(unsigned char *v, unsigned char *pat,
+					int largest);
+static unsigned char	*mbdecr(unsigned char *s, unsigned char *sp);
+static int		suffsubstr(unsigned char *v, unsigned char *pat,
+					int largest);
 #ifdef	__needed__
-static Uchar	*globesc	__PR((Uchar *argp));
+static Uchar	*globesc(Uchar *argp);
 #endif
 #endif
-static void	sizecpy		__PR((int vsize, Uchar *v, int trimflag));
-static Uchar	*trimcpy	__PR((Uchar *argp, int trimflag));
+static void	sizecpy(int vsize, Uchar *v, int trimflag);
+static Uchar	*trimcpy(Uchar *argp, int trimflag);
 
-#ifdef	PROTOTYPES
 static void
 copyto(unsigned char endch, int trimflag)
-#else
-static void
-copyto(endch, trimflag)
-	unsigned char	endch;
-	int		trimflag;
-#endif
 /* trimflag - flag to check if argument will be trimmed */
 {
 	unsigned int	c;
@@ -184,14 +177,8 @@ copyto(endch, trimflag)
 		error(badsub);
 }
 
-#ifdef	PROTOTYPES
 static void
 skipto(unsigned char endch)
-#else
-static void
-skipto(endch)
-	unsigned char	endch;
-#endif
 {
 	/*
 	 * skip chars up to }
@@ -232,8 +219,7 @@ out:
  */
 #ifdef	DO_DOT_SH_PARAMS
 static unsigned char *
-shvar(v)
-	unsigned char	*v;
+shvar(unsigned char *v)
 {
 	if (eq(v, "status")) {			/* exit status */
 		sitos(retex.ex_status);
@@ -317,10 +303,7 @@ shvar(v)
  * of the parser to recover.
  */
 static unsigned int
-dolname(argpp, c, addc)
-	unsigned char	**argpp;
-	unsigned int	c;
-	unsigned int	addc;
+dolname(unsigned char **argpp, unsigned int c, unsigned int addc)
 {
 	unsigned char	*argp;
 
@@ -336,19 +319,8 @@ dolname(argpp, c, addc)
 	return (c);
 }
 
-#ifdef	PROTOTYPES
 static int
 getch(unsigned char endch, int trimflag)
-#else
-static int
-getch(endch, trimflag)
-	unsigned char	endch;
-	/*
-	 * flag to check if an argument is going to be trimmed, here document
-	 * output is never trimmed
-	 */
-	int	trimflag;
-#endif
 {
 	unsigned int	d;
 	/*
@@ -808,8 +780,7 @@ docolon:
 }
 
 unsigned char *
-macro(as)
-	unsigned char	*as;
+macro(unsigned char *as)
 {
 	macflag &= ~M_SPLIT;
 	(void) _macro(as);
@@ -817,8 +788,7 @@ macro(as)
 }
 
 unsigned char *
-_macro(as)
-	unsigned char	*as;
+_macro(unsigned char *as)
 {
 	/*
 	 * Strip "" and do $ substitution
@@ -855,10 +825,7 @@ _macro(as)
 int savpipe = -1;
 
 static void
-comsubst(trimflag, type)
-	int	trimflag;
-	int	type;
-/* trimflag - used to determine if argument will later be trimmed */
+comsubst(int trimflag, int type)
 {
 	/*
 	 * command substn
@@ -1114,9 +1081,7 @@ comsubst(trimflag, type)
 #define	CPYSIZ	512
 
 void
-subst(in, ot)
-	int	in;
-	int	ot;
+subst(int in, int ot)
 {
 	unsigned int	c;
 	struct fileblk	fb;
@@ -1172,8 +1137,7 @@ subst(in, ot)
 }
 
 static void
-flush(ot)
-	int	ot;
+flush(int ot)
 {
 	write(ot, stakbot, staktop - stakbot);
 	if (flags & execpr)
@@ -1183,8 +1147,7 @@ flush(ot)
 
 #ifdef	DO_SUBSTRING
 static int
-mbschars(v)
-	unsigned char	*v;
+mbschars(unsigned char *v)
 {
 	register unsigned char	*s = v;
 		wchar_t		wc;
@@ -1208,10 +1171,7 @@ mbschars(v)
  * Returns pointer to first non-matching character in the string.
  */
 static unsigned char *
-prefsubstr(v, pat, largest)
-	unsigned char	*v;		/* The data value to check	*/
-	unsigned char	*pat;		/* The pattern to match against */
-	int		largest;	/* Whether to match largest str	*/
+prefsubstr(unsigned char *v, unsigned char *pat, int largest)
 {
 	register unsigned char	*s = v;
 	register unsigned char	*r = v;
@@ -1245,9 +1205,7 @@ prefsubstr(v, pat, largest)
  * Currently always called after gmatch() and thus from an intact mbstate.
  */
 static unsigned char *
-mbdecr(s, sp)
-	unsigned char	*s;
-	unsigned char	*sp;
+mbdecr(unsigned char *s, unsigned char *sp)
 {
 	wchar_t		wc;
 	int		len;
@@ -1270,10 +1228,7 @@ mbdecr(s, sp)
  * Returns size of non-matching initial part in the string.
  */
 static int
-suffsubstr(v, pat, largest)
-	unsigned char	*v;		/* The data value to check	*/
-	unsigned char	*pat;		/* The pattern to match against */
-	int		largest;	/* Whether to match largest str	*/
+suffsubstr(unsigned char *v, unsigned char *pat, int largest)
 {
 	register unsigned char	*s = v;
 	register int		size = strlen(C v);
@@ -1296,8 +1251,7 @@ suffsubstr(v, pat, largest)
  */
 #ifdef	__needed__
 static Uchar *
-globesc(argp)
-	Uchar	*argp;
+globesc(Uchar *argp)
 {
 	int		c;
 	int		escflag = FALSE;
@@ -1350,10 +1304,7 @@ globesc(argp)
  * call mbtowc(NULL, NULL, 0)
  */
 static void
-sizecpy(vsize, v, trimflag)
-	int	vsize;
-	Uchar	*v;
-	int	trimflag;
+sizecpy(int vsize, Uchar *v, int trimflag)
 {
 	int	c;
 
@@ -1379,9 +1330,7 @@ sizecpy(vsize, v, trimflag)
 }
 
 static Uchar *
-trimcpy(argp, trimflag)
-	Uchar	*argp;
-	int	trimflag;
+trimcpy(Uchar *argp, int trimflag)
 {
 	int	c;
 

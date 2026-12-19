@@ -66,21 +66,19 @@ static	UConst char sccsid[] =
  * "[...a-z...]" in params matches a through z.
  *
  */
-	int	expand	__PR((unsigned char *as, int rcnt));
-static void	addg	__PR((unsigned char *, unsigned char *,
+	int	expand(unsigned char *as, int rcnt);
+static void	addg(unsigned char *, unsigned char *,
 			    unsigned char *,
-			    unsigned char *));
-	void	makearg	__PR((struct argnod *));
-static	DIR	*lopendir __PR((char *name));
+			    unsigned char *);
+	void	makearg(struct argnod *);
+static	DIR	*lopendir(char *name);
 
 #ifdef	DO_GLOBSKIPDOT
 static char	*dots[] = { ".", ".." };
 #endif
 
 int
-expand(as, rcnt)
-	unsigned char	*as;
-	int		rcnt;
+expand(unsigned char *as, int rcnt)
 {
 	int	count;
 	DIR	*dirf;
@@ -274,11 +272,8 @@ expand(as, rcnt)
 }
 
 static void
-addg(as1, as2, as3, as4)
-	unsigned char	*as1;
-	unsigned char	*as2;
-	unsigned char	*as3;
-	unsigned char	*as4;
+addg(unsigned char *as1, unsigned char *as2, unsigned char *as3,
+		unsigned char *as4)
 {
 	unsigned char	*s1, *s2;
 	int	c;
@@ -343,16 +338,14 @@ addg(as1, as2, as3, as4)
 }
 
 void
-makearg(args)
-	struct argnod	*args;
+makearg(struct argnod *args)
 {
 	args->argnxt = gchain;
 	gchain = args;
 }
 
 static DIR *
-lopendir(name)
-	char	*name;
+lopendir(char *name)
 {
 #if	defined(HAVE_FCHDIR) && defined(DO_EXPAND_LONG)
 	char	*p;

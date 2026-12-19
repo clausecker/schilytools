@@ -28,9 +28,7 @@ static	UConst char sccsid[] =
 #define	LOCAL	static
 
 void
-sysalias(argc, argv)
-	int	argc;
-	unsigned char	**argv;
+sysalias(int argc, unsigned char **argv)
 {
 	struct optv optv;
 	int	c;
@@ -175,9 +173,7 @@ err:
 }
 
 void
-sysunalias(argc, argv)
-	int	argc;
-	unsigned char	**argv;
+sysunalias(int argc, unsigned char **argv)
 {
 	struct optv optv;
 	int	c;

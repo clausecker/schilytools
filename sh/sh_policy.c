@@ -72,14 +72,14 @@ static	UConst char sccsid[] =
 
 static char *username;
 
-	void	secpolicy_init		__PR((void));
-	void	secpolicy_end		__PR((void));
-static char **	secpolicy_set_argv	__PR((char **arg_v));
-static int	secpolicy_getrealpath	__PR((const char *cmd,
-						char *cmd_realpath));
-	int	secpolicy_pfexec	__PR((const char *command,
+	void	secpolicy_init(void);
+	void	secpolicy_end(void);
+static char **	secpolicy_set_argv(char **arg_v);
+static int	secpolicy_getrealpath(const char *cmd,
+						char *cmd_realpath);
+	int	secpolicy_pfexec(const char *command,
 						char **arg_v,
-						const char **xecenv));
+						const char **xecenv);
 
 /*
  * get the ruid and passwd name

@@ -103,11 +103,7 @@
 #define	_IDCH	(T_IDC|T_DIG)		/* Alphanumeric	*/
 #define	_META	(T_SPC|T_DIP|T_MET|T_EOR) /* " |&;<>^()\n" */
 
-extern
-#ifdef __STDC__
-const
-#endif
-unsigned char	_ctype1[];
+extern const unsigned char	_ctype1[];
 
 /* nb these args are not call by value !!!! */
 #define	space(c)	((c < QUOTE) && _ctype1[c]&(T_SPC))
@@ -120,11 +116,7 @@ unsigned char	_ctype1[];
 #define	escchar(c)	((c < QUOTE) && _ctype1[c]&(T_ESC))
 #define	escmeta(c)	((c < QUOTE) && _ctype1[c]&(_META|T_ESC))
 
-extern
-#ifdef __STDC__
-const
-#endif
-unsigned char   _ctype2[];
+extern const unsigned char	_ctype2[];
 
 #define	digit(c)	((c < QUOTE) && _ctype2[c]&(T_DIG))
 #define	dolchar(c)	((c < QUOTE) && \

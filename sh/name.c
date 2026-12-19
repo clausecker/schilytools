@@ -58,64 +58,64 @@ static	UConst char sccsid[] =
 
 extern int	mailchk;
 
-	int	syslook		__PR((unsigned char *w,
-					const struct sysnod syswds[], int n));
+	int	syslook(unsigned char *w,
+					const struct sysnod syswds[], int n);
 	const struct sysnod *
-		sysnlook	__PR((unsigned char *w,
-					const struct sysnod syswds[], int n));
-	void	setlist		__PR((struct argnod *arg, int xp));
-	void	setname		__PR((unsigned char *, int));
-	void	replace		__PR((unsigned char **a, unsigned char *v));
-	void	dfault		__PR((struct namnod *n, unsigned char *v));
-	void	assign		__PR((struct namnod *n, unsigned char *v));
-static void	use		__PR((struct namnod *n));
-static void	set_builtins_path	__PR((void));
-static int	patheq		__PR((unsigned char *component, char *dir));
-	int	readvar		__PR((int namec, unsigned char **names));
-	void	assnum		__PR((unsigned char **p, long i));
-unsigned char	*make		__PR((unsigned char *v));
-struct namnod	*lookup		__PR((unsigned char *nam));
-static	BOOL	chkid		__PR((unsigned char *nam));
-	void	namscan		__PR((void (*fn)(struct namnod *n)));
-static void	namwalk		__PR((struct namnod *));
-	void	printfunc	__PR((struct namnod *n));
-	void	printnam	__PR((struct namnod *n));
+		sysnlook(unsigned char *w,
+					const struct sysnod syswds[], int n);
+	void	setlist(struct argnod *arg, int xp);
+	void	setname(unsigned char *, int);
+	void	replace(unsigned char **a, unsigned char *v);
+	void	dfault(struct namnod *n, unsigned char *v);
+	void	assign(struct namnod *n, unsigned char *v);
+static void	use(struct namnod *n);
+static void	set_builtins_path(void);
+static int	patheq(unsigned char *component, char *dir);
+	int	readvar(int namec, unsigned char **names);
+	void	assnum(unsigned char **p, long i);
+unsigned char	*make(unsigned char *v);
+struct namnod	*lookup(unsigned char *nam);
+static	BOOL	chkid(unsigned char *nam);
+	void	namscan(void (*fn)(struct namnod *n));
+static void	namwalk(struct namnod *);
+	void	printfunc(struct namnod *n);
+	void	printnam(struct namnod *n);
 #ifdef	DO_LINENO
-	unsigned char *linenoval __PR((void));
+	unsigned char *linenoval(void);
 #endif
-	void	printro		__PR((struct namnod *n));
-	void	printpro	__PR((struct namnod *n));
-	void	printexp	__PR((struct namnod *n));
+	void	printro(struct namnod *n);
+	void	printpro(struct namnod *n);
+	void	printexp(struct namnod *n);
 #if !defined(NO_VFORK) || defined(DO_POSIX_SPEC_BLTIN) || defined(DO_SYSLOCAL)
-	void	pushval		__PR((struct namnod *nm, void *t));
+	void	pushval(struct namnod *nm, void *t);
 #endif
 #ifdef	DO_SYSLOCAL
-	void	poplvars	__PR((void));
-static void	_poplvars	__PR((struct namnod *n));
-	void	printlocal	__PR((struct namnod *n));
+	void	poplvars(void);
+static void	_poplvars(struct namnod *n);
+	void	printlocal(struct namnod *n);
 #endif
 #if !defined(NO_VFORK) || defined(DO_POSIX_SPEC_BLTIN)
-	void	popvars		__PR((void));
-static void	_popvars	__PR((struct namnod *n));
+	void	popvars(void);
+static void	_popvars(struct namnod *n);
 #endif
 #if !defined(NO_VFORK) || defined(DO_POSIX_SPEC_BLTIN) || defined(DO_SYSLOCAL)
-	void	popval		__PR((struct namnod *n));
+	void	popval(struct namnod *n);
 #endif
-	void	setup_env	__PR((void));
-static void	countnam	__PR((struct namnod *n));
-static void	pushnam		__PR((struct namnod *n));
-	unsigned char **local_setenv __PR((int flg));
-	unsigned char **get_envptr __PR((void));
-	struct namnod *findnam	__PR((unsigned char *nam));
-	void	unset_name	__PR((unsigned char *name, int uflg));
-static void	dolocale	__PR((char *nm));
+	void	setup_env(void);
+static void	countnam(struct namnod *n);
+static void	pushnam(struct namnod *n);
+	unsigned char **local_setenv(int flg);
+	unsigned char **get_envptr(void);
+	struct namnod *findnam(unsigned char *nam);
+	void	unset_name(unsigned char *name, int uflg);
+static void	dolocale(char *nm);
 
 #ifndef	HAVE_ISASTREAM
-static	int	isastream	__PR((int fd));
+static	int	isastream(int fd);
 #endif
 #ifdef INTERACTIVE
-	char	*getcurenv	__PR((char *name));
-	void	ev_insert	__PR((char *name));
+	char	*getcurenv(char *name);
+	void	ev_insert(char *name);
 #endif
 
 struct namnod ps2nod =			/* PS2= */
@@ -271,10 +271,7 @@ struct namnod *namep = &mchknod;
  * Return numeric identifier for reserved words and builtin commands.
  */
 int
-syslook(w, syswds, n)
-	unsigned char	*w;
-	const struct sysnod	syswds[];
-	int		n;
+syslook(unsigned char *w, const struct sysnod syswds[], int n)
 {
 	const struct sysnod	*res = sysnlook(w, syswds, n);
 
@@ -288,10 +285,7 @@ syslook(w, syswds, n)
  * return sysnod structure.
  */
 const struct sysnod *
-sysnlook(w, syswds, n)
-	unsigned char	*w;
-	const struct sysnod	syswds[];
-	int		n;
+sysnlook(unsigned char *w, const struct sysnod syswds[], int n)
 {
 	int	low;
 	int	high;
@@ -322,9 +316,7 @@ sysnlook(w, syswds, n)
  * exported for the next command.
  */
 void
-setlist(arg, xp)
-	struct argnod	*arg;
-	int		xp;
+setlist(struct argnod *arg, int xp)
 {
 	if (flags & exportflg)
 		xp |= N_EXPORT;
@@ -351,9 +343,7 @@ setlist(arg, xp)
  * does parameter assignments for cases when a NAME=value string exists
  */
 void
-setname(argi, xp)
-	unsigned char	*argi;
-	int		xp;
+setname(unsigned char *argi, int xp)
 {
 	unsigned char *argscan = argi;
 	struct namnod *n;
@@ -396,9 +386,7 @@ setname(argi, xp)
 }
 
 void
-replace(a, v)
-	unsigned char	**a;
-	unsigned char	*v;
+replace(unsigned char **a, unsigned char *v)
 {
 	free(*a);
 	*a = make(v);
@@ -408,9 +396,7 @@ replace(a, v)
  * Assign a default value to a shell variable that is currently unset.
  */
 void
-dfault(n, v)
-	struct namnod	*n;
-	unsigned char	*v;
+dfault(struct namnod *n, unsigned char *v)
 {
 	if (n->namval == 0)
 		assign(n, v);
@@ -420,9 +406,7 @@ dfault(n, v)
  * Unconditionally assign a value to a shell variable.
  */
 void
-assign(n, v)
-	struct namnod	*n;
-	unsigned char	*v;
+assign(struct namnod *n, unsigned char *v)
 {
 	if (n->namflg & N_RDONLY)
 		failed(n->namid, wtfailed);
@@ -458,8 +442,7 @@ assign(n, v)
  * Let the shell use the new value.
  */
 static void
-use(n)
-	struct namnod	*n;
+use(struct namnod *n)
 {
 	if (n == &mchknod) {
 		mailchk = stoi(n->namval);
@@ -478,7 +461,7 @@ use(n)
 }
 
 static void
-set_builtins_path()
+set_builtins_path(void)
 {
 	unsigned char *path;
 
@@ -499,9 +482,7 @@ set_builtins_path()
 }
 
 static int
-patheq(component, dir)
-	unsigned char	*component;
-	char		*dir;
+patheq(unsigned char *component, char *dir)
 {
 	unsigned char	c;
 
@@ -520,9 +501,7 @@ patheq(component, dir)
  * The read(1) builtin.
  */
 int
-readvar(namec, names)
-	int		namec;
-	unsigned char	**names;
+readvar(int namec, unsigned char **names)
 {
 	struct fileblk	fb;
 	struct fileblk *f = &fb;
@@ -539,7 +518,7 @@ readvar(namec, names)
 #else
 	unsigned char	*ifsw;
 #endif
-	unsigned int	(*nextwchar)__PR((void));
+	unsigned int	(*nextwchar)(void);
 	unsigned char	*ifs;
 	BOOL		ifswhite = FALSE;
 #ifdef	DO_SELECT
@@ -734,17 +713,14 @@ readvar(namec, names)
 }
 
 void
-assnum(p, i)
-	unsigned char	**p;
-	long		i;
+assnum(unsigned char **p, long i)
 {
 	int j = ltos(i);
 	replace(p, &numbuf[j]);
 }
 
 unsigned char *
-make(v)
-	unsigned char	*v;
+make(unsigned char *v)
 {
 	unsigned char	*p;
 
@@ -760,8 +736,7 @@ make(v)
  * variable does not yet exist.
  */
 struct namnod *
-lookup(nam)
-	register unsigned char	*nam;
+lookup(register unsigned char *nam)
 {
 	register struct namnod *nscan = namep;
 	struct namnod **prev = NULL;	/* Make stupid GCC happy */
@@ -820,8 +795,7 @@ lookup(nam)
  * contains only letters or digits.
  */
 static BOOL
-chkid(nam)
-	unsigned char	*nam;
+chkid(unsigned char *nam)
 {
 	unsigned char	*cp = nam;
 
@@ -836,20 +810,18 @@ chkid(nam)
 	return (TRUE);
 }
 
-static void (*namfn) __PR((struct namnod *n));
+static void (*namfn)(struct namnod *n);
 static int    namflg;
 
 void
-namscan(fn)
-	void	(*fn) __PR((struct namnod *n));
+namscan(void (*fn)(struct namnod *n))
 {
 	namfn = fn;
 	namwalk(namep);
 }
 
 static void
-namwalk(np)
-	struct namnod	*np;
+namwalk(struct namnod *np)
 {
 	if (np) {
 		namwalk(np->namlft);
@@ -859,8 +831,7 @@ namwalk(np)
 }
 
 void
-printfunc(n)
-	struct namnod	*n;
+printfunc(struct namnod *n)
 {
 	sigchk();
 
@@ -876,8 +847,7 @@ printfunc(n)
 }
 
 void
-printnam(n)
-	struct namnod	*n;
+printnam(struct namnod *n)
 {
 	unsigned char	*s;
 
@@ -912,7 +882,7 @@ printnam(n)
 
 #ifdef	DO_LINENO
 unsigned char *
-linenoval()
+linenoval(void)
 {
 	struct fileblk *f = standin;
 
@@ -939,8 +909,7 @@ linenoval()
 static int namec;
 
 void
-printro(n)
-	struct namnod	*n;
+printro(struct namnod *n)
 {
 	if (n->namflg & N_RDONLY) {
 		prs_buff(_gettext(readonly));
@@ -952,8 +921,7 @@ printro(n)
 
 #ifdef	DO_POSIX_EXPORT
 void
-printpro(n)
-	struct namnod	*n;
+printpro(struct namnod *n)
 {
 	if (n->namflg & N_RDONLY) {
 		unsigned char	*s;
@@ -972,8 +940,7 @@ printpro(n)
 #endif
 
 void
-printexp(n)
-	struct namnod	*n;
+printexp(struct namnod *n)
 {
 	if (n->namflg & N_EXPORT) {
 		prs_buff(_gettext(export));
@@ -985,8 +952,7 @@ printexp(n)
 
 #ifdef	DO_POSIX_EXPORT
 void
-printpexp(n)
-	struct namnod	*n;
+printpexp(struct namnod *n)
 {
 	if (n->namflg & N_EXPORT) {
 		unsigned char	*s;
@@ -1006,15 +972,13 @@ printpexp(n)
 
 #ifdef	DO_POSIX_EXPORT_ENV
 void
-exportenv(n)
-	struct namnod	*n;
+exportenv(struct namnod *n)
 {
 	if (n->namflg & N_ENVNAM)
 		n->namflg |= N_EXPORT;
 }
 void
-deexportenv(n)
-	struct namnod	*n;
+deexportenv(struct namnod *n)
 {
 	if ((n->namflg & (N_ENVNAM|N_EXPORT|N_ENVCHG)) == (N_ENVNAM|N_EXPORT))
 		n->namflg &= ~N_EXPORT;
@@ -1027,9 +991,7 @@ deexportenv(n)
  * preparation of a later change of the node value.
  */
 void
-pushval(n, t)
-	struct namnod	*n;
-	void		*t;
+pushval(struct namnod *n, void *t)
 {
 	struct namnod *nscan = (struct namnod *)alloc(sizeof (*nscan));
 
@@ -1047,14 +1009,13 @@ pushval(n, t)
  * pop local vars
  */
 void
-poplvars()
+poplvars(void)
 {
 	_poplvars(namep);
 }
 
 static void
-_poplvars(np)
-	struct namnod	*np;
+_poplvars(struct namnod *np)
 {
 	if (np) {
 		_poplvars(np->namlft);
@@ -1075,8 +1036,7 @@ _poplvars(np)
 }
 
 void
-printlocal(n)
-	struct namnod	*n;
+printlocal(struct namnod *n)
 {
 	if (n->namflg & N_LOCAL) {
 		unsigned char	*s;
@@ -1096,14 +1056,13 @@ printlocal(n)
 
 #if !defined(NO_VFORK) || defined(DO_POSIX_SPEC_BLTIN)
 void
-popvars()
+popvars(void)
 {
 	_popvars(namep);
 }
 
 static void
-_popvars(np)
-	struct namnod	*np;
+_popvars(struct namnod *np)
 {
 	if (np) {
 		_popvars(np->namlft);
@@ -1119,8 +1078,7 @@ _popvars(np)
  * If the node has a pushed value, restore the original value.
  */
 void
-popval(n)
-	struct namnod	*n;
+popval(struct namnod *n)
 {
 	if (n->nampush) {
 		struct namnod	*p = n->nampush;
@@ -1155,7 +1113,7 @@ popval(n)
 #endif
 
 void
-setup_env()
+setup_env(void)
 {
 	unsigned char **e = (unsigned char **)environ;
 
@@ -1167,8 +1125,7 @@ setup_env()
 static unsigned char **argnam;
 
 static void
-countnam(n)
-	struct namnod	*n;
+countnam(struct namnod *n)
 {
 	if (n->namval)
 		namec++;
@@ -1179,8 +1136,7 @@ countnam(n)
  * local_setenv().
  */
 static void
-pushnam(n)
-	struct namnod	*n;
+pushnam(struct namnod *n)
 {
 	int	flg = n->namflg;
 	unsigned char	*p;
@@ -1228,8 +1184,7 @@ pushnam(n)
  * The allocated memory is free()d before starting the next command.
  */
 unsigned char **
-local_setenv(flg)
-	int	flg;
+local_setenv(int flg)
 {
 	unsigned char	**er;
 
@@ -1249,14 +1204,13 @@ local_setenv(flg)
  * Get a temporary environ, e.g. for a builtin command.
  */
 unsigned char **
-get_envptr()
+get_envptr(void)
 {
 	return (local_setenv(ENV_NOFREE));
 }
 
 struct namnod *
-findnam(nam)
-	unsigned char	*nam;
+findnam(unsigned char *nam)
 {
 	struct namnod	*nscan = namep;
 	int		LR;
@@ -1275,9 +1229,7 @@ findnam(nam)
 }
 
 void
-unset_name(name, uflg)
-	unsigned char	*name;
-	int		uflg;
+unset_name(unsigned char *name, int uflg)
 {
 	struct namnod	*n;
 	unsigned char	call_dolocale = 0;
@@ -1378,8 +1330,7 @@ static char *fake_env[] = {
  * do a setlocale().
  */
 static void
-dolocale(nm)
-	char *nm;
+dolocale(char *nm)
 {
 	char **real_env;
 	struct namnod *n;
@@ -1473,8 +1424,7 @@ dolocale(nm)
 
 #ifndef	HAVE_ISASTREAM
 static int
-isastream(fd)
-	int	fd;
+isastream(int fd)
 {
 	int	ret = 0;
 
@@ -1499,8 +1449,7 @@ isastream(fd)
  * Functions needed by the history editor.
  */
 char *
-getcurenv(name)
-	char	*name;
+getcurenv(char *name)
 {
 	struct namnod *n;
 
@@ -1509,8 +1458,7 @@ getcurenv(name)
 }
 
 void
-ev_insert(name)
-	char	*name;
+ev_insert(char *name)
 {
 	struct namnod	*n;
 	char		*p = strchr(name, '=');

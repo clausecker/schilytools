@@ -51,29 +51,28 @@ static	UConst char sccsid[] =
 
 #include	"sym.h"
 
-static	unsigned char *getstor	__PR((int asize));
-	struct trenod *makefork	__PR((int flgs, struct trenod *i));
-static struct trenod *makelist	__PR((int type, struct trenod *i,
-						struct trenod *r));
-	struct trenod *cmd	__PR((int sym, int flg));
-static	struct trenod *list	__PR((int flg));
-static	struct trenod *term	__PR((int flg));
-static	struct regnod *syncase	__PR((int esym));
-static	struct trenod *item	__PR((BOOL flag));
-static	int	skipnl		__PR((int flag));
-static	struct ionod *inout	__PR((struct ionod *lastio));
-static	void	chkword		__PR((void));
-static	void	chksym		__PR((int sym));
-static	void	prsym		__PR((int sym));
-static	void	synbad		__PR((void));
+static	unsigned char *getstor(int asize);
+	struct trenod *makefork(int flgs, struct trenod *i);
+static struct trenod *makelist(int type, struct trenod *i,
+						struct trenod *r);
+	struct trenod *cmd(int sym, int flg);
+static	struct trenod *list(int flg);
+static	struct trenod *term(int flg);
+static	struct regnod *syncase(int esym);
+static	struct trenod *item(BOOL flag);
+static	int	skipnl(int flag);
+static	struct ionod *inout(struct ionod *lastio);
+static	void	chkword(void);
+static	void	chksym(int sym);
+static	void	prsym(int sym);
+static	void	synbad(void);
 
 int	abegin;
 
 /* ======== storage allocation for functions ======== */
 
 static unsigned char *
-getstor(asize)
-	int asize;
+getstor(int asize)
 {
 	if (fndef)
 		return ((unsigned char *)alloc(asize));
@@ -85,9 +84,7 @@ getstor(asize)
 /* ========	command line decoding	======== */
 
 struct trenod *
-makefork(flgs, i)
-	int	flgs;
-	struct trenod *i;
+makefork(int flgs, struct trenod *i)
 {
 	struct forknod *t;
 
@@ -99,9 +96,7 @@ makefork(flgs, i)
 }
 
 static struct trenod *
-makelist(type, i, r)
-	int	type;
-	struct trenod *i, *r;
+makelist(int type, struct trenod *i, struct trenod *r)
 {
 	struct lstnod *t = 0;
 
@@ -131,9 +126,7 @@ makelist(type, i, r)
  * This method is e.g. used by "eval" and ".".
  */
 struct trenod *
-cmd(sym, flg)
-	int	sym;
-	int		flg;
+cmd(int sym, int flg)
 {
 	struct trenod *i, *e;
 
@@ -182,8 +175,7 @@ cmd(sym, flg)
  *	list || term
  */
 static struct trenod *
-list(flg)
-	int	flg;
+list(int flg)
 {
 	struct trenod *r;
 	int		b;
@@ -199,8 +191,7 @@ list(flg)
  *	item |^ term
  */
 static struct trenod *
-term(flg)
-	int	flg;
+term(int flg)
 {
 	struct trenod *t;
 
@@ -288,8 +279,7 @@ term(flg)
  * case statement, parse things after "case <word> in" here
  */
 static struct regnod *
-syncase(esym)
-	int	esym;
+syncase(int esym)
 {
 #ifdef	DO_POSIX_CASE
 	wdset |= IN_CASE;
@@ -378,14 +368,8 @@ syncase(esym)
  *	case ... in ... esac
  *	begin ... end
  */
-#ifdef	PROTOTYPES
 static struct trenod *
 item(BOOL flag)
-#else
-static struct trenod *
-item(flag)
-	BOOL	flag;
-#endif
 {
 	struct trenod *r;
 	struct ionod *io;
@@ -723,8 +707,7 @@ item(flag)
 
 /* ARGSUSED */
 static int
-skipnl(flag)
-	int	flag;
+skipnl(int flag)
 {
 	while ((reserv++, word() == NL))
 		chkpr();
@@ -736,8 +719,7 @@ skipnl(flag)
 }
 
 static struct ionod *
-inout(lastio)
-	struct ionod *lastio;
+inout(struct ionod *lastio)
 {
 	int	iof;
 	struct ionod *iop;
@@ -804,15 +786,14 @@ inout(lastio)
 }
 
 static void
-chkword()
+chkword(void)
 {
 	if (word())
 		synbad();
 }
 
 static void
-chksym(sym)
-	int	sym;
+chksym(int sym)
 {
 	int	x = sym & wdval;
 
@@ -821,8 +802,7 @@ chksym(sym)
 }
 
 static void
-prsym(sym)
-	int	sym;
+prsym(int sym)
 {
 	if (sym & SYMFLG) {
 		const struct sysnod *sp = reserved;
@@ -843,7 +823,7 @@ prsym(sym)
 }
 
 static void
-synbad()
+synbad(void)
 {
 	prp();
 	prs(_gettext(synmsg));

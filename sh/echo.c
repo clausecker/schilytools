@@ -50,14 +50,12 @@ static	UConst char sccsid[] =
 
 #define	exit(a)	flushb(); return (a)
 
-	int	echo		__PR((int argc, unsigned char **argv));
-unsigned char	*escape_char	__PR((unsigned char *cp, unsigned char *res,
-							int echomode));
+	int	echo(int argc, unsigned char **argv);
+unsigned char	*escape_char(unsigned char *cp, unsigned char *res,
+							int echomode);
 
 int
-echo(argc, argv)
-	int		argc;
-	unsigned char	**argv;
+echo(int argc, unsigned char **argv)
 {
 	unsigned char	*cp;
 	int	i;
@@ -158,10 +156,7 @@ echo(argc, argv)
 }
 
 unsigned char *
-escape_char(cp, res, echomode)
-	unsigned char	*cp;
-	unsigned char	*res;
-	int		echomode;	/* echo mode vs. C mode */
+escape_char(unsigned char *cp, unsigned char *res, int echomode)
 {
 	int		j;
 	int		wd;

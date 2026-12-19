@@ -102,9 +102,9 @@ static	UConst char sccsid[] =
 /*
  * previous signal handler for signal 0 and ERR
  */
-static	void (*psig0_func) __PR((int)) = SIG_ERR;
+static	void (*psig0_func)(int) = SIG_ERR;
 #ifdef	DO_ERR_TRAP
-static	void (*psigerr_func) __PR((int)) = SIG_ERR;
+static	void (*psigerr_func)(int) = SIG_ERR;
 #endif
 
 #if defined(HAVE_STACK_T) && defined(HAVE_SIGALTSTACK)
@@ -113,28 +113,28 @@ static	char sigsegv_stack[SIGSTKSZ];
 #endif
 #endif
 
-static int	ignoring	__PR((int i));
-static void	clrsig		__PR((int i, int dofree));
-	void	done		__PR((int sig));
-	void	fault		__PR((int sig));
-	int	handle		__PR((int sig, sigtype func));
-	void	stdsigs		__PR((void));
-	void	oldsigs		__PR((int dofree));
+static int	ignoring(int i);
+static void	clrsig(int i, int dofree);
+	void	done(int sig);
+	void	fault(int sig);
+	int	handle(int sig, sigtype func);
+	void	stdsigs(void);
+	void	oldsigs(int dofree);
 #ifdef	HAVE_VFORK
-	void	restoresigs	__PR((void));
+	void	restoresigs(void);
 #endif
-	void	chktrap		__PR((void));
-static	int	str2trap	__PR((char *s, int *sig));
+	void	chktrap(void);
+static	int	str2trap(char *s, int *sig);
 #ifdef	DO_POSIX_TRAP
-static	int	trap2str	__PR((int sig, char *buf));
+static	int	trap2str(int sig, char *buf);
 #endif
-static	void	prtrap		__PR((int sig));
-	void	systrap		__PR((int argc, char **argv));
-	void	sh_sleep	__PR((unsigned int ticks));
-static void	sigsegv		__PR((int sig, siginfo_t *sip,
-						ucontext_t *uap));
-static void	set_sigval	__PR((int sig, void (*fun)(int)));
-	void	init_sigval	__PR((void));
+static	void	prtrap(int sig);
+	void	systrap(int argc, char **argv);
+	void	sh_sleep(unsigned int ticks);
+static void	sigsegv(int sig, siginfo_t *sip,
+						ucontext_t *uap);
+static void	set_sigval(int sig, void (*fun)(int));
+	void	init_sigval(void);
 
 static BOOL	sleeping = 0;
 	unsigned char *trapcom[MAXTRAP]; /* array of actions, one per signal */
@@ -185,7 +185,7 @@ static BOOL	trapflg[MAXTRAP] =
  *	 We thus cannot use a pre-initialized table for signal numbers > 3.
  */
 static void (*(
-sigval[MAXTRAP])) __PR((int)) =
+sigval[MAXTRAP]))(int) =
 {
 	0,
 	done,	/* hangup */
@@ -228,8 +228,7 @@ sigval[MAXTRAP])) __PR((int)) =
 };
 
 static int
-ignoring(i)
-	int	i;
+ignoring(int i)
 {
 	struct sigaction act;
 	if (trapflg[i] & SIGIGN)
@@ -243,9 +242,7 @@ ignoring(i)
 }
 
 static void
-clrsig(i, dofree)
-	int	i;
-	int	dofree;
+clrsig(int i, int dofree)
 {
 	if (dofree && trapcom[i] != 0) {
 		free(trapcom[i]);
@@ -270,8 +267,7 @@ clrsig(i, dofree)
 }
 
 void
-done(sig)
-	int	sig;
+done(int sig)
 {
 	unsigned char	*t;
 	int	savxit;
@@ -339,8 +335,7 @@ done(sig)
 }
 
 void
-fault(sig)
-	int	sig;
+fault(int sig)
 {
 	int flag = 0;
 
@@ -373,9 +368,7 @@ fault(sig)
 }
 
 int
-handle(sig, func)
-	int sig;
-	sigtype func;
+handle(int sig, sigtype func)
 {
 	int	ret;
 	struct sigaction act, oact;
@@ -426,7 +419,7 @@ handle(sig, func)
 }
 
 void
-stdsigs()
+stdsigs(void)
 {
 	int	i;
 #if defined(HAVE_STACK_T) && defined(HAVE_SIGALTSTACK)
@@ -486,8 +479,7 @@ stdsigs()
  * flag set in trapflg[i].
  */
 void
-oldsigs(dofree)
-	int	dofree;
+oldsigs(int dofree)
 {
 	int	i;
 	int	f;
@@ -515,7 +507,7 @@ oldsigs(dofree)
 
 #ifdef	HAVE_VFORK
 void
-restoresigs()
+restoresigs(void)
 {
 	int	i;
 	int	f;
@@ -544,7 +536,7 @@ restoresigs()
  * check for traps
  */
 void
-chktrap()
+chktrap(void)
 {
 	int	i = MAXTRAP;
 	unsigned char	*t;
@@ -585,9 +577,7 @@ chktrap()
 }
 
 static int
-str2trap(s, sig)
-	char	*s;
-	int	*sig;
+str2trap(char *s, int *sig)
 {
 	if (strcmp("EXIT", s) == 0) {
 		*sig = EXITTRAP;
@@ -604,9 +594,7 @@ str2trap(s, sig)
 
 #ifdef	DO_POSIX_TRAP
 static int
-trap2str(sig, buf)
-	int	sig;
-	char	*buf;
+trap2str(int sig, char *buf)
 {
 	if (sig == EXITTRAP) {
 		strcpy(buf, "EXIT");
@@ -623,8 +611,7 @@ trap2str(sig, buf)
 #endif
 
 static void
-prtrap(sig)
-	int	sig;
+prtrap(int sig)
 {
 #ifdef	DO_POSIX_TRAP
 	char	buf[SIG2STR_MAX];
@@ -648,9 +635,7 @@ prtrap(sig)
 }
 
 void
-systrap(argc, argv)
-	int	argc;
-	char	**argv;
+systrap(int argc, char **argv)
 {
 	int sig;
 	int		hasp = 0;
@@ -751,8 +736,7 @@ systrap(argc, argv)
 }
 
 void
-sh_sleep(ticks)
-	unsigned int	ticks;
+sh_sleep(unsigned int ticks)
 {
 #ifdef	SIGALRM
 	sigset_t set, oset;
@@ -799,10 +783,7 @@ sh_sleep(ticks)
 
 /* ARGSUSED */
 static void
-sigsegv(sig, sip, uap)
-	int		sig;
-	siginfo_t	*sip;
-	ucontext_t	*uap;
+sigsegv(int sig, siginfo_t *sip, ucontext_t *uap)
 {
 	if (sip == (siginfo_t *)NULL) {
 		/*
@@ -843,16 +824,14 @@ sigsegv(sig, sip, uap)
 }
 
 static void
-set_sigval(sig, fun)
-	int	sig;
-	void	(*fun) __PR((int));
+set_sigval(int sig, void (*fun)(int))
 {
 	if (sig < MAXTRAP)
 		sigval[sig] = fun;
 }
 
 void
-init_sigval()
+init_sigval(void)
 {
 #ifdef	SIGHUP
 	set_sigval(SIGHUP, done);
@@ -891,7 +870,7 @@ init_sigval()
 #endif
 #ifndef	NO_SIGSEGV			/* No sigsegv() for debugging */
 #ifdef	SIGSEGV
-	set_sigval(SIGSEGV, (void (*) __PR((int)))sigsegv);
+	set_sigval(SIGSEGV, (void (*)(int))sigsegv);
 #endif
 #endif
 #ifdef	SIGSYS

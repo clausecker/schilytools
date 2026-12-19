@@ -109,25 +109,22 @@ char **execargs = (char **)(0x7ffffffc);
 char **execargs = (char **)(-2);
 #endif
 
-	int	main		__PR((int c, char *v[], char *e[]));
-static void	exfile		__PR((int prof));
-	void	chkpr		__PR((void));
+	int	main(int c, char *v[], char *e[]);
+static void	exfile(int prof);
+	void	chkpr(void);
 #ifdef	INTERACTIVE
-static void	editpr		__PR((int idx));
+static void	editpr(int idx);
 #endif
-	void	settmp		__PR((void));
-static void	Ldup		__PR((int, int));
-	void	chkmail		__PR((void));
-	void	setmail		__PR((unsigned char *));
-	void	setmode		__PR((int prof));
-	void	secpolicy_print	__PR((int level, const char *msg));
-static	void	bosh_init	__PR((void));
+	void	settmp(void);
+static void	Ldup(int, int);
+	void	chkmail(void);
+	void	setmail(unsigned char *);
+	void	setmode(int prof);
+	void	secpolicy_print(int level, const char *msg);
+static	void	bosh_init(void);
 
 int
-main(c, v, e)
-	int	c;
-	char	*v[];
-	char	*e[];
+main(int c, char *v[], char *e[])
 {
 	int		rflag = ttyflg;
 	int		rsflag = 1;	/* local restricted flag */
@@ -617,8 +614,7 @@ main(c, v, e)
 }
 
 static void
-exfile(prof)
-	int	prof;
+exfile(int prof)
 {
 	time_t	mailtime = 0;	/* Must not be a register variable */
 	time_t	curtime = 0;
@@ -778,7 +774,7 @@ exfile(prof)
  * Print secondary prompt if not using the history editor.
  */
 void
-chkpr()
+chkpr(void)
 {
 	if ((flags & prompt) && standin->fstak == 0) {
 #ifdef	INTERACTIVE
@@ -799,8 +795,7 @@ chkpr()
 
 #ifdef	INTERACTIVE
 static void
-editpr(idx)
-	int	idx;
+editpr(int idx)
 {
 	if (flags2 & vedflg) {
 	static	char *prompts[EDIT_RPOMPTS];
@@ -829,7 +824,7 @@ editpr(idx)
 #endif
 
 void
-settmp()
+settmp(void)
 {
 	int len;
 	serial = 0;
@@ -854,9 +849,7 @@ settmp()
  * dup file descriptor fa to fb, close fa and set fb to close-on-exec
  */
 static void
-Ldup(fa, fb)
-	int	fa;
-	int	fb;
+Ldup(int fa, int fb)
 {
 #ifdef RES
 
@@ -879,7 +872,7 @@ Ldup(fa, fb)
 }
 
 void
-chkmail()
+chkmail(void)
 {
 	unsigned char	*s = mailp;
 	unsigned char	*save;
@@ -934,8 +927,7 @@ chkmail()
 }
 
 void
-setmail(mailpath)
-	unsigned char	*mailpath;
+setmail(unsigned char *mailpath)
 {
 	unsigned char	*s = mailpath;
 	int		cnt = 1;
@@ -962,8 +954,7 @@ setmail(mailpath)
 }
 
 void
-setmode(prof)
-	int	prof;
+setmode(int prof)
 {
 	/*
 	 * decide whether interactive
@@ -998,9 +989,7 @@ setmode(prof)
  * msg must contain '\n' if a new line is to be printed.
  */
 void
-secpolicy_print(level, msg)
-	int		level;
-	const char	*msg;
+secpolicy_print(int level, const char *msg)
 {
 	switch (level) {
 	case SECPOLICY_WARN:
@@ -1014,7 +1003,7 @@ secpolicy_print(level, msg)
 }
 
 static void
-bosh_init()
+bosh_init(void)
 {
 	bosh.intrcnt	= 0;
 	bosh.flagsp	= &flags;

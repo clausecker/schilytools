@@ -203,74 +203,73 @@ static struct job	*jobcur, /* active jobs listed in currency order */
  */
 #define	waitjob	sh_waitjob
 
-static struct job *pgid2job	__PR((pid_t pgid));
-static struct job *str2job	__PR((char *cmdp, char *job, int mustbejob));
-	char	*code2str	__PR((int code));
-static void	freejob		__PR((struct job *jp));
-	void	collect_fg_job	__PR((void));
-static int	statjob		__PR((struct job *jp,
-					siginfo_t *si, pid_t fg, int rc));
-static void	collectjobs	__PR((int wnohang));
-	void	freejobs	__PR((void));
-static void	waitjob		__PR((struct job *jp));
-	int	settgid		__PR((pid_t new, pid_t expexted));
-static void	restartjob	__PR((struct job *jp, int fg));
-static void	printjob	__PR((struct job *jp, int propts));
-	void	startjobs	__PR((void));
-	int	endjobs		__PR((int check_if));
-	void	deallocjob	__PR((struct job *jp));
-	pid_t	curpgid		__PR((void));
-	void	setjobpgid	__PR((pid_t pgid));
-	void	resetjobfd	__PR((void));
-	void	setjobfd	__PR((int fd, int sfd));
-	void	allocjob	__PR((char *cmdp,
-					unsigned char *cwdp, int monitor));
-	void	clearjobs	__PR((void));
-	void	makejob		__PR((int monitor, int fg));
+static struct job *pgid2job(pid_t pgid);
+static struct job *str2job(char *cmdp, char *job, int mustbejob);
+	char	*code2str(int code);
+static void	freejob(struct job *jp);
+	void	collect_fg_job(void);
+static int	statjob(struct job *jp,
+					siginfo_t *si, pid_t fg, int rc);
+static void	collectjobs(int wnohang);
+	void	freejobs(void);
+static void	waitjob(struct job *jp);
+	int	settgid(pid_t new, pid_t expexted);
+static void	restartjob(struct job *jp, int fg);
+static void	printjob(struct job *jp, int propts);
+	void	startjobs(void);
+	int	endjobs(int check_if);
+	void	deallocjob(struct job *jp);
+	pid_t	curpgid(void);
+	void	setjobpgid(pid_t pgid);
+	void	resetjobfd(void);
+	void	setjobfd(int fd, int sfd);
+	void	allocjob(char *cmdp,
+					unsigned char *cwdp, int monitor);
+	void	clearjobs(void);
+	void	makejob(int monitor, int fg);
 	struct job *
-		postjob		__PR((pid_t pid, int fg, int blt));
-	void	sysjobs		__PR((int argc, unsigned char *argv[]));
-	void	sysfgbg		__PR((int argc, char *argv[]));
-	void	syswait		__PR((int argc, char *argv[]));
+		postjob(pid_t pid, int fg, int blt);
+	void	sysjobs(int argc, unsigned char *argv[]);
+	void	sysfgbg(int argc, char *argv[]);
+	void	syswait(int argc, char *argv[]);
 #define	F_KILL		1
 #define	F_KILLPG	2
 #define	F_PGRP		3
 #define	F_SUSPEND	4
-static void	sigv		__PR((char *cmdp, int sig, int f, char *args));
-	void	sysstop		__PR((int argc, char *argv[]));
-static void	listsigs	__PR((void));
+static void	sigv(char *cmdp, int sig, int f, char *args);
+	void	sysstop(int argc, char *argv[]);
+static void	listsigs(void);
 #if	defined(DO_KILL_L_SIG) || defined(DO_GETOPT_UTILS)
-static void	namesigs	__PR((char *argv[]));
+static void	namesigs(char *argv[]);
 #endif
-	void	syskill		__PR((int argc, char *argv[]));
-	void	syssusp		__PR((int argc, char *argv[]));
+	void	syskill(int argc, char *argv[]);
+	void	syssusp(int argc, char *argv[]);
 #ifdef	DO_SYSPGRP
-static void	pr_pgrp		__PR((pid_t pid, pid_t pgrp, pid_t sgrp));
-	void	syspgrp		__PR((int argc, char *argv[]));
+static void	pr_pgrp(pid_t pid, pid_t pgrp, pid_t sgrp);
+	void	syspgrp(int argc, char *argv[]);
 #endif
-	pid_t	wait_status	__PR((pid_t id,
-					int *codep, int *statusp, int opts));
+	pid_t	wait_status(pid_t id,
+					int *codep, int *statusp, int opts);
 #ifdef	DO_TIME
-	void	prtime		__PR((struct job *jp));
-	void	ruget		__PR((struct rusage *rup));
-static	void	ruadd		__PR((struct rusage *ru, struct rusage *ru2));
+	void	prtime(struct job *jp);
+	void	ruget(struct rusage *rup);
+static	void	ruadd(struct rusage *ru, struct rusage *ru2);
 #endif
 #ifndef	HAVE_GETRUSAGE
-	int	getrusage	__PR((int who, struct rusage *r_usage));
+	int	getrusage(int who, struct rusage *r_usage);
 #endif
 #ifndef	HAVE_WAITID
-static	int	waitid		__PR((idtype_t idtype, id_t id,
-					siginfo_t *infop, int opts));
+static	int	waitid(idtype_t idtype, id_t id,
+					siginfo_t *infop, int opts);
 #endif
 #ifdef	DO_TRAP_FROM_WAITID
-static int	didsignal	__PR((siginfo_t	*infop));
-static void	checksigs	__PR((siginfo_t	*infop));
+static int	didsignal(siginfo_t	*infop);
+static void	checksigs(siginfo_t	*infop);
 #endif
 
 #if	!defined(HAVE_TCGETPGRP) && defined(TIOCGPGRP)
 pid_t
-tcgetpgrp(fd)
-	int	fd;
+tcgetpgrp(int fd)
 {
 	pid_t pgid;
 	if (ioctl(fd, TIOCGPGRP, &pgid) == 0)
@@ -281,22 +280,14 @@ tcgetpgrp(fd)
 
 #if	!defined(HAVE_TCSETPGRP) && defined(TIOCSPGRP)
 int
-tcsetpgrp(fd, pgid)
-	int	fd;
-	pid_t	pgid;
+tcsetpgrp(int fd, pid_t pgid)
 {
 	return (ioctl(fd, TIOCSPGRP, &pgid));
 }
 #endif
 
-#ifdef	PROTOTYPES
 static struct job *
 pgid2job(pid_t pgid)
-#else
-static struct job *
-pgid2job(pgid)
-	pid_t	pgid;
-#endif
 {
 	struct job *jp;
 
@@ -308,10 +299,7 @@ pgid2job(pgid)
 }
 
 static struct job *
-str2job(cmdp, job, mustbejob)
-	char	*cmdp;
-	char	*job;
-	int	mustbejob;
+str2job(char *cmdp, char *job, int mustbejob)
 {
 	struct job *jp, *njp;
 	int i;
@@ -373,8 +361,7 @@ str2job(cmdp, job, mustbejob)
 
 #ifdef	DO_DOT_SH_PARAMS
 char *
-code2str(code)
-	int	code;
+code2str(int code)
 {
 	int	i;
 
@@ -387,8 +374,7 @@ code2str(code)
 #endif
 
 static void
-freejob(jp)
-	struct job	*jp;
+freejob(struct job *jp)
 {
 	struct job **njp;
 	struct job **cjp;
@@ -417,7 +403,7 @@ freejob(jp)
  * is done.
  */
 void
-collect_fg_job()
+collect_fg_job(void)
 {
 	struct job	*jp;
 	int		err;
@@ -459,11 +445,7 @@ collect_fg_job()
  * exists, we cannot call getpgid() here anymore.
  */
 static int
-statjob(jp, si, fg, rc)
-	struct job	*jp;	/* Job pointer for this job	    */
-	siginfo_t	*si;	/* Siginfo for the child to stat    */
-	pid_t		fg;	/* Whether this is a foreground job */
-	int		rc;	/* Whether to set "exitcode"	    */
+statjob(struct job *jp, siginfo_t *si, pid_t fg, int rc)
 {
 	int	code = si->si_code;
 	pid_t tgid;
@@ -607,8 +589,7 @@ statjob(jp, si, fg, rc)
  * from builtin() where chktrap() is already called.
  */
 static void
-collectjobs(wnohang)
-	int		wnohang;
+collectjobs(int wnohang)
 {
 	pid_t		pid;
 	struct job	*jp;
@@ -637,7 +618,7 @@ collectjobs(wnohang)
 }
 
 void
-freejobs()
+freejobs(void)
 {
 	struct job *jp;
 
@@ -679,8 +660,7 @@ freejobs()
  * Always called for a foreground job.
  */
 static void
-waitjob(jp)
-	struct job	*jp;
+waitjob(struct job *jp)
 {
 	siginfo_t	si;
 	int		jdone;
@@ -809,9 +789,7 @@ waitjob(jp)
  * current foreground process group is equal to *expected*
  */
 int
-settgid(new, expected)
-	pid_t	new;
-	pid_t	expected;
+settgid(pid_t new, pid_t expected)
 {
 	int	fd = STDIN_FILENO;
 	pid_t	current = tcgetpgrp(fd);
@@ -855,9 +833,7 @@ settgid(new, expected)
 }
 
 static void
-restartjob(jp, fg)
-	struct job	*jp;
-	int		fg;
+restartjob(struct job *jp, int fg)
 {
 	if (jp == NULL)
 		return;
@@ -911,9 +887,7 @@ restartjob(jp, fg)
 }
 
 static void
-printjob(jp, propts)
-	struct job	*jp;
-	int		propts;
+printjob(struct job *jp, int propts)
 {
 	int sp = 0;
 
@@ -1022,7 +996,7 @@ printjob(jp, propts)
  * and after the "exec" builtin
  */
 void
-startjobs()
+startjobs(void)
 {
 	svpgid = mypgid;
 
@@ -1049,8 +1023,7 @@ startjobs()
 }
 
 int
-endjobs(check_if)
-	int	check_if;
+endjobs(int check_if)
 {
 	if ((flags & (jcoff|jcflg)) != jcflg)
 		return (1);
@@ -1091,8 +1064,7 @@ endjobs(check_if)
  * timing of builtin commands.
  */
 void
-deallocjob(jp)
-	struct job	*jp;
+deallocjob(struct job *jp)
 {
 	if (jp == NULL)
 		jp = thisjob;
@@ -1103,7 +1075,7 @@ deallocjob(jp)
 }
 
 void
-clearcurjob()
+clearcurjob(void)
 {
 #ifdef	DO_POSIX_WAIT
 	lastthisjob = thisjob;		/* remember this for fg(1) command */
@@ -1113,7 +1085,7 @@ clearcurjob()
 
 #ifdef	DO_PIPE_PARENT
 void *
-curjob()
+curjob(void)
 {
 	return (thisjob);
 }
@@ -1122,7 +1094,7 @@ curjob()
  * Return current process group id.
  */
 pid_t
-curpgid()
+curpgid(void)
 {
 	if (!thisjob)
 		return (0);
@@ -1133,8 +1105,7 @@ curpgid()
  * Set up "pgid" as process group id in case this has not been done already.
  */
 void
-setjobpgid(pgid)
-	pid_t	pgid;
+setjobpgid(pid_t pgid)
 {
 	if (!thisjob)
 		return;
@@ -1146,16 +1117,14 @@ setjobpgid(pgid)
 }
 
 void
-setjobfd(fd, sfd)
-	int	fd;
-	int	sfd;
+setjobfd(int fd, int sfd)
 {
 	jobfd = fd;
 	jobsfd = sfd;
 }
 
 void
-resetjobfd()
+resetjobfd(void)
 {
 	/*
 	 * Restore stdin in case it was moved away.
@@ -1172,10 +1141,7 @@ resetjobfd()
  * Resulting job slot is in "thisjob".
  */
 void
-allocjob(cmdp, cwdp, monitor)
-	char		*cmdp;
-	unsigned char	*cwdp;
-	int		monitor;
+allocjob(char *cmdp, unsigned char *cwdp, int monitor)
 {
 	struct job *jp, **jpp;
 	int jid, cmdlen, cwdlen;
@@ -1227,7 +1193,7 @@ allocjob(cmdp, cwdp, monitor)
 }
 
 void
-clearjobs()
+clearjobs(void)
 {
 	struct job *jp, *sjp;
 
@@ -1246,9 +1212,7 @@ clearjobs()
 }
 
 void
-makejob(monitor, fg)
-	int	monitor;
-	int	fg;
+makejob(int monitor, int fg)
 {
 	if (monitor) {
 #ifndef	DO_PIPE_PARENT
@@ -1290,10 +1254,7 @@ makejob(monitor, fg)
  * job slot, and wait for the job if in the foreground
  */
 struct job *
-postjob(pid, fg, blt)
-	pid_t	pid;	/* The pid of the new job			*/
-	int	fg;	/* Whether this is a foreground job		*/
-	int	blt;	/* Whether this is a temp slot for a builtin	*/
+postjob(pid_t pid, int fg, int blt)
 {
 	int propts;
 
@@ -1355,9 +1316,7 @@ postjob(pid, fg, blt)
  * the builtin "jobs" command
  */
 void
-sysjobs(argc, argv)
-	int		argc;
-	unsigned char	*argv[];
+sysjobs(int argc, unsigned char *argv[])
 {
 	unsigned char *cmdp = *argv;
 	struct job *jp;
@@ -1438,9 +1397,7 @@ sysjobs(argc, argv)
  */
 /* ARGSUSED */
 void
-sysfgbg(argc, argv)
-	int	argc;
-	char	*argv[];
+sysfgbg(int argc, char *argv[])
 {
 	char	*cmdp = *argv;
 	int	fg = eq("fg", cmdp);
@@ -1483,9 +1440,7 @@ sysfgbg(argc, argv)
  * the builtin "wait" commands
  */
 void
-syswait(argc, argv)
-	int	argc;
-	char	*argv[];
+syswait(int argc, char *argv[])
 {
 	char		*cmdp = *argv;
 	struct job	*jp;
@@ -1572,11 +1527,7 @@ syswait(argc, argv)
  * A leading '-' names a process group id instead of a pricess id.
  */
 static void
-sigv(cmdp, sig, f, args)
-	char	*cmdp;
-	int	sig;
-	int	f;
-	char	*args;
+sigv(char *cmdp, int sig, int f, char *args)
 {
 	int pgrp = 0;
 	int stopme = 0;
@@ -1697,9 +1648,7 @@ sigv(cmdp, sig, f, args)
 }
 
 void
-sysstop(argc, argv)
-	int	argc;
-	char	*argv[];
+sysstop(int argc, char *argv[])
 {
 	char *cmdp = *argv;
 #ifdef	DO_GETOPT_UTILS
@@ -1724,7 +1673,7 @@ sysstop(argc, argv)
  * List all signals on this platform
  */
 static void
-listsigs()
+listsigs(void)
 {
 	int i;
 	int maxtrap = MAX_SIG;	/* MAXTRAP includes traps like ERR */
@@ -1766,8 +1715,7 @@ listsigs()
 
 #if	defined(DO_KILL_L_SIG) || defined(DO_GETOPT_UTILS)
 static void
-namesigs(argv)
-	char	*argv[];
+namesigs(char *argv[])
 {
 	int sig;
 	char buf[SIG2STR_MAX];
@@ -1785,9 +1733,7 @@ namesigs(argv)
 #endif
 
 void
-syskill(argc, argv)
-	int	argc;
-	char	*argv[];
+syskill(int argc, char *argv[])
 {
 	char *cmdp = *argv;
 	int sig = SIGTERM;
@@ -1882,9 +1828,7 @@ optdone:
 }
 
 void
-syssusp(argc, argv)
-	int	argc;
-	char	*argv[];
+syssusp(int argc, char *argv[])
 {
 	char *cmdp = *argv;
 #ifdef	DO_GETOPT_UTILS
@@ -1907,10 +1851,7 @@ syssusp(argc, argv)
 
 #ifdef	DO_SYSPGRP
 static void
-pr_pgrp(pid, pgrp, sgrp)
-	pid_t	pid;
-	pid_t	pgrp;
-	pid_t	sgrp;
+pr_pgrp(pid_t pid, pid_t pgrp, pid_t sgrp)
 {
 	prs_buff(UC "pid: ");
 	prs_buff(&numbuf[ltos((long)pid)]);
@@ -1924,9 +1865,7 @@ pr_pgrp(pid, pgrp, sgrp)
 }
 
 void
-syspgrp(argc, argv)
-	int	argc;
-	char	*argv[];
+syspgrp(int argc, char *argv[])
 {
 	char *cmdp = *argv;
 #ifdef	DO_GETOPT_UTILS
@@ -1989,7 +1928,7 @@ syspgrp(argc, argv)
 #endif
 
 void
-hupforegnd()
+hupforegnd(void)
 {
 	struct job *jp;
 #ifdef	SIGCHLD
@@ -2020,11 +1959,7 @@ hupforegnd()
  * It still allows us to return more than the low 8 bits from exit().
  */
 pid_t
-wait_status(pid, codep, statusp, opts)
-	pid_t		pid;
-	int		*codep;
-	int		*statusp;
-	int		opts;
+wait_status(pid_t pid, int *codep, int *statusp, int opts)
 {
 	siginfo_t	si;
 	pid_t		ret;
@@ -2056,8 +1991,7 @@ wait_status(pid, codep, statusp, opts)
 
 #ifdef	DO_TIME
 void
-prtime(jp)
-	struct job	*jp;
+prtime(struct job *jp)
 {
 	struct timeval	stop;
 	struct rusage	rustop;
@@ -2232,8 +2166,7 @@ out:
 }
 
 void
-ruget(rup)
-	struct rusage	*rup;
+ruget(struct rusage *rup)
 {
 	struct rusage	ruc;
 
@@ -2243,9 +2176,7 @@ ruget(rup)
 }
 
 static void
-ruadd(ru, ru2)
-	struct rusage	*ru;
-	struct rusage	*ru2;
+ruadd(struct rusage *ru, struct rusage *ru2)
 {
 	timeradd(&ru->ru_utime, &ru2->ru_utime);
 	timeradd(&ru->ru_stime, &ru2->ru_stime);
@@ -2276,9 +2207,7 @@ ruadd(ru, ru2)
 
 #ifndef	HAVE_GETRUSAGE
 int
-getrusage(who, r_usage)
-	int		who;
-	struct rusage	*r_usage;
+getrusage(int who, struct rusage *r_usage)
 {
 	int		ret = -1;
 #ifdef	HAVE_TIMES
@@ -2302,11 +2231,7 @@ getrusage(who, r_usage)
 
 #ifndef	HAVE_WAITID
 static int
-waitid(idtype, id, infop, opts)
-	idtype_t	idtype;
-	id_t		id;
-	siginfo_t	*infop;		/* Must be != NULL */
-	int		opts;
+waitid(idtype_t idtype, id_t id, siginfo_t *infop, int opts)
 {
 	int		exstat;
 	pid_t		pid;
@@ -2388,8 +2313,7 @@ waitid(idtype, id, infop, opts)
 
 #ifdef	DO_TRAP_FROM_WAITID
 static int
-didsignal(infop)
-	siginfo_t	*infop;
+didsignal(siginfo_t *infop)
 {
 	if (infop->si_pid == 0)
 		return (FALSE);
@@ -2419,8 +2343,7 @@ didsignal(infop)
 }
 
 static void
-checksigs(infop)
-	siginfo_t	*infop;
+checksigs(siginfo_t *infop)
 {
 	if ((flags & (monitorflg|jcflg|jcoff)) == (monitorflg|jcflg)) {
 		if (didsignal(infop) && infop->si_status) {
@@ -2436,7 +2359,7 @@ checksigs(infop)
 #include <schily/mman.h>
 
 void
-shmcreate()
+shmcreate(void)
 {
 	int	f;
 	char	*addr;
@@ -2471,7 +2394,7 @@ err:
 }
 #else	/* !HAVE_SMMAP */
 void
-shmcreate()
+shmcreate(void)
 {
 static	int	myint;
 

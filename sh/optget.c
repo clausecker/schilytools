@@ -26,8 +26,7 @@ static	UConst char sccsid[] =
 #include "defs.h"
 
 void
-optinit(optv)
-	struct optv	*optv;
+optinit(struct optv *optv)
 {
 #ifdef	__never__
 	optv->opterr = 1;
@@ -49,11 +48,8 @@ optinit(optv)
  * introduced in 1989 for the Bourne Shell (the state variable _sp).
  */
 int
-optget(argc, argv, optv, optstring)
-	int		argc;
-	unsigned char	**argv;
-	struct optv	*optv;
-	const char	*optstring;
+optget(int argc, unsigned char **argv, struct optv *optv,
+		const char *optstring)
 {
 	int	ret;
 	int	savopterr;
@@ -98,10 +94,7 @@ optget(argc, argv, optv, optstring)
  * Routine to complain about bad option arguments.
  */
 void
-optbad(argc, argv, optv)
-	int		argc;
-	unsigned char	**argv;
-	struct optv	*optv;
+optbad(int argc, unsigned char **argv, struct optv *optv)
 {
 	unsigned char	*p;
 	unsigned char	opt[4];
@@ -139,12 +132,8 @@ optbad(argc, argv, optv)
  *		> 0	Option character or option identifier
  */
 int
-optnext(argc, argv, optv, optstring, use)
-	int	argc;
-	unsigned char	**argv;
-	struct optv	*optv;
-	const	 char	*optstring;
-	const	 char	*use;
+optnext(int argc, unsigned char **argv, struct optv *optv,
+		const char *optstring, const char *use)
 {
 	struct optv soptv;
 	int c;
@@ -187,10 +176,7 @@ optnext(argc, argv, optv, optstring, use)
  *		> 0	Arg index for next file type argument.
  */
 int
-optskip(argc, argv, use)
-	int	argc;
-	unsigned char	**argv;
-	const	 char	*use;
+optskip(int argc, unsigned char **argv, const char *use)
 {
 	struct optv optv;
 	int c;

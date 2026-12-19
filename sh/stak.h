@@ -73,7 +73,7 @@
  * for local use only since it hands
  * out a real address for the stack top
  */
-extern unsigned char		*locstak __PR((void));
+extern unsigned char		*locstak(void);
 
 /*
  * Will allocate the item being used and return its
@@ -85,34 +85,34 @@ extern unsigned char		*locstak __PR((void));
  * For use after `locstak' to hand back
  * new stack top and then allocate item
  */
-extern unsigned char		*endstak __PR((unsigned char *));
+extern unsigned char		*endstak(unsigned char *);
 
 /*
  * Copy a string onto the stack and
  * allocate the space.
  */
-extern unsigned char		*cpystak __PR((unsigned char *));
+extern unsigned char		*cpystak(unsigned char *);
 
 /*
  * Copy a string onto the stack, checking for stack overflow
  * as the copy is done.  Same calling sequence as "movstr".
  */
-extern unsigned char		*movstrstak __PR((unsigned char *,
-						unsigned char *));
+extern unsigned char		*movstrstak(unsigned char *,
+						unsigned char *);
 
 /*
  * Move bytes onto the stack, checking for stack overflow
  * as the copy is done.  Same calling sequence as the C
  * library routine "memcpy".
  */
-extern unsigned char		*memcpystak __PR((unsigned char *,
-						unsigned char *, int));
+extern unsigned char		*memcpystak(unsigned char *,
+						unsigned char *, int);
 
 /* Allocate given ammount of stack space */
-extern unsigned char		*getstak __PR((Intptr_t));
+extern unsigned char		*getstak(Intptr_t);
 
 /* Grow the data segment to include a given location */
-extern unsigned char		*growstak __PR((unsigned char *));
+extern unsigned char		*growstak(unsigned char *);
 
 /* Base of the entire stack */
 extern unsigned char		*stakbas;
@@ -127,4 +127,4 @@ extern unsigned char		*stakbot;
 extern unsigned char		*staktop;
 
 /* Used with tdystak */
-extern unsigned char		*savstak __PR((void));
+extern unsigned char		*savstak(void);

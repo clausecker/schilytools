@@ -32,17 +32,15 @@ struct libs {
 	struct libs	*next;
 };
 
-	struct sysnod2 *sh_findbuiltin	__PR((Uchar *name));
-LOCAL	int		sh_addbuiltin	__PR((Uchar *name, bftype func));
-LOCAL	void		sh_rmbuiltin	__PR((Uchar *name));
+	struct sysnod2 *sh_findbuiltin(Uchar *name);
+LOCAL	int		sh_addbuiltin(Uchar *name, bftype func);
+LOCAL	void		sh_rmbuiltin(Uchar *name);
 
 LOCAL	struct sysnod2	*bltins;	/* List of active builtins */
 LOCAL	void		*libs;		/* List of active libraries */
 
 void
-sysbuiltin(argc, argv)
-	int	argc;
-	unsigned char	**argv;
+sysbuiltin(int argc, unsigned char **argv)
 {
 	struct optv optv;
 	int del;
@@ -160,8 +158,7 @@ sysbuiltin(argc, argv)
  * Return sysnod2 ptr for active loadable builtin.
  */
 struct sysnod2 *
-sh_findbuiltin(name)
-	unsigned char	*name;
+sh_findbuiltin(unsigned char *name)
 {
 	struct sysnod2	*bp;
 
@@ -176,9 +173,7 @@ sh_findbuiltin(name)
  * Add new loadable builtin function with command name to active list.
  */
 LOCAL int
-sh_addbuiltin(name, func)
-	unsigned char	*name;
-	bftype		func;
+sh_addbuiltin(unsigned char *name, bftype func)
 {
 	struct sysnod2  *bp = alloc(sizeof (struct sysnod2));
 
@@ -198,8 +193,7 @@ sh_addbuiltin(name, func)
  * Remove loadable builtin function from active list.
  */
 LOCAL void
-sh_rmbuiltin(name)
-	unsigned char	*name;
+sh_rmbuiltin(unsigned char *name)
 {
 	struct sysnod2  *bp;
 	struct sysnod2  *obp;

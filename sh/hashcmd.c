@@ -36,21 +36,21 @@ extern	abidx_t	deftab;		/* Variable is defined in abbrev.c */
 
 LOCAL	int	delim;
 
-EXPORT	void	hashcmd		__PR((void));
-LOCAL	void	abballusage	__PR((void));
-LOCAL	void	abbusage	__PR((int cmdc));
-LOCAL	int	nextch		__PR((void));
-LOCAL	int	skipwhite	__PR((void));
-LOCAL	void	eatline		__PR((void));
-LOCAL	char	*pstring	__PR((int spc));
-LOCAL	char	*nameok		__PR((char *n));
-LOCAL	void	herror		__PR((char *s));
+EXPORT	void	hashcmd(void);
+LOCAL	void	abballusage(void);
+LOCAL	void	abbusage(int cmdc);
+LOCAL	int	nextch(void);
+LOCAL	int	skipwhite(void);
+LOCAL	void	eatline(void);
+LOCAL	char	*pstring(int spc);
+LOCAL	char	*nameok(char *n);
+LOCAL	void	herror(char *s);
 
 /*
  * Parse and execute a hashmark command
  */
 EXPORT void
-hashcmd()
+hashcmd(void)
 {
 	int	cmdc;
 	char	*name;
@@ -206,7 +206,7 @@ hashcmd()
 }
 
 LOCAL void
-abballusage()
+abballusage(void)
 {
 	register int	i;
 	int	save_fd = setb(STDERR_FILENO);
@@ -220,8 +220,7 @@ abballusage()
 }
 
 LOCAL void
-abbusage(cmdc)
-	register int	cmdc;
+abbusage(register int cmdc)
 {
 	register int i;
 
@@ -249,13 +248,13 @@ abbusage(cmdc)
 }
 
 LOCAL int
-nextch()
+nextch(void)
 {
 	return (delim = readwc());
 }
 
 LOCAL int
-skipwhite()
+skipwhite(void)
 {
 	while (delim && space(delim))
 		nextch();
@@ -263,15 +262,14 @@ skipwhite()
 }
 
 LOCAL void
-eatline()
+eatline(void)
 {
 	while (!eolchar(delim))
 		nextch();
 }
 
 LOCAL char *
-pstring(spc)
-	int	spc;
+pstring(int spc)
 {
 	char	buf[1024];
 	char	*p = buf;
@@ -295,8 +293,7 @@ pstring(spc)
 }
 
 LOCAL char *
-nameok(n)
-	char	*n;
+nameok(char *n)
 {
 	if (n == NULL)
 		herror("Missing alias name");
@@ -304,8 +301,7 @@ nameok(n)
 }
 
 LOCAL void
-herror(s)
-	char	*s;
+herror(char *s)
 {
 	int	save_fd = setb(STDERR_FILENO);
 
