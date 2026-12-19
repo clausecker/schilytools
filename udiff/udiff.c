@@ -89,32 +89,28 @@ LOCAL	off_t	noff;		/* Saved seek offset for new file */
 #define	glinep(i, a)	(&((a)[(i)]))
 #define	compare(o, n)	(linecmp(glinep((o), oldfile), glinep((n), newfile)))
 
-LOCAL	void	usage		__PR((int exitcode));
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	const char *filename	__PR((const char *name));
-LOCAL	off_t	readcommon	__PR((FILE *ofp, char *oname,
-				    FILE *nfp, char *nname));
-LOCAL	long	readfile	__PR((FILE *f, char *fname, line **hline));
-LOCAL	void	addline		__PR((char *s, size_t ll, off_t loff, long lc,
-				    line *hline));
-LOCAL	long	hash		__PR((char *s, size_t ll));
-LOCAL	BOOL	linecmp		__PR((line *olp, line *nlp));
-LOCAL	int	diff		__PR((void));
-LOCAL	void	showdel		__PR((long o, long n, long c));
-LOCAL	void	showadd		__PR((long o, long n, long c));
-LOCAL	void	showchange	__PR((long o, long n, long c));
-LOCAL	void	showxchange	__PR((long o, long n, long oc, long nc));
+LOCAL	void	usage(int exitcode);
+EXPORT	int	main(int ac, char **av);
+LOCAL	const char *filename(const char *name);
+LOCAL	off_t	readcommon(FILE *ofp, char *oname, FILE *nfp, char *nname);
+LOCAL	long	readfile(FILE *f, char *fname, line **hline);
+LOCAL	void	addline(char *s, size_t ll, off_t loff, long lc, line *hline);
+LOCAL	long	hash(char *s, size_t ll);
+LOCAL	BOOL	linecmp(line *olp, line *nlp);
+LOCAL	int	diff(void);
+LOCAL	void	showdel(long o, long n, long c);
+LOCAL	void	showadd(long o, long n, long c);
+LOCAL	void	showchange(long o, long n, long c);
+LOCAL	void	showxchange(long o, long n, long oc, long nc);
 
-LOCAL	FILE	*xfileopen	__PR((int idx, char *name, char	*mode));
-LOCAL	int	xfileseek	__PR((int idx, off_t off));
-LOCAL	off_t	xfilepos	__PR((int idx));
-LOCAL	ssize_t	xgetdelim	__PR((char **lineptr, size_t *n,
-				    int delim, int idx));
-LOCAL	ssize_t	xfileread	__PR((int idx, char **lineptr, size_t n));
+LOCAL	FILE	*xfileopen(int idx, char *name, char *mode);
+LOCAL	int	xfileseek(int idx, off_t off);
+LOCAL	off_t	xfilepos(int idx);
+LOCAL	ssize_t	xgetdelim(char **lineptr, size_t *n, int delim, int idx);
+LOCAL	ssize_t	xfileread(int idx, char **lineptr, size_t n);
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	udiff [options] file1 file2\n");
 	error("	-help	Print this help.\n");
@@ -127,9 +123,7 @@ usage(exitcode)
 
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	**av;
+main(int ac, char **av)
 {
 	char	*options = "posix,nmatch#,help,version";
 	BOOL	help = FALSE;
@@ -163,7 +157,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -273,8 +267,7 @@ same:
 
 
 LOCAL const char *
-filename(name)
-	const char	*name;
+filename(const char *name)
 {
 	char	*p;
 
@@ -284,11 +277,7 @@ filename(name)
 }
 
 LOCAL off_t
-readcommon(ofp, oname, nfp, nname)
-	FILE	*ofp;
-	char	*oname;
-	FILE	*nfp;
-	char	*nname;
+readcommon(FILE *ofp, char *oname, FILE *nfp, char *nname)
 {
 	off_t	lineoff = 0;
 	off_t	readoff = 0;
@@ -331,10 +320,7 @@ readcommon(ofp, oname, nfp, nname)
 }
 
 LOCAL long
-readfile(f, fname, hlinep)
-	register FILE	*f;
-		char	*fname;
-		line	**hlinep;
+readfile(register FILE *f, char *fname, line **hlinep)
 {
 	register ssize_t len;
 	register int	lch = -1;	/* Last character from last read line */
@@ -385,12 +371,7 @@ static	int		xgrow = 1024;
 }
 
 LOCAL void
-addline(s, ll, loff, lc, hline)
-	register char	*s;
-	size_t	ll;
-	off_t	loff;
-	long	lc;
-	line	*hline;
+addline(register char *s, size_t ll, off_t loff, long lc, line *hline)
 {
 	line	*lp;
 
@@ -401,9 +382,7 @@ addline(s, ll, loff, lc, hline)
 
 
 LOCAL long
-hash(s, ll)
-	register char	*s;
-	register size_t	ll;
+hash(register char *s, register size_t ll)
 {
 	register long	h;
 
@@ -421,9 +400,7 @@ hash(s, ll)
 
 
 LOCAL BOOL
-linecmp(olp, nlp)
-	line	*olp;
-	line	*nlp;
+linecmp(line *olp, line *nlp)
 {
 	ssize_t	lo;
 	ssize_t	ln;
@@ -462,7 +439,7 @@ linecmp(olp, nlp)
 
 
 LOCAL int
-diff()
+diff(void)
 {
 	register long	oln;
 	register long	nln;
@@ -544,10 +521,7 @@ diff()
 
 
 LOCAL void
-showdel(o, n, c)
-	long	o;
-	long	n;
-	long	c;
+showdel(long o, long n, long c)
 {
 	long	i;
 	line	*lp;
@@ -588,10 +562,7 @@ showdel(o, n, c)
 
 
 LOCAL void
-showadd(o, n, c)
-	long	o;
-	long 	n;
-	long	c;
+showadd(long o, long n, long c)
 {
 	long	i;
 	line	*lp;
@@ -632,10 +603,7 @@ showadd(o, n, c)
 
 
 LOCAL void
-showchange(o, n, c)
-	long	o;
-	long	n;
-	long	c;
+showchange(long o, long n, long c)
 {
 	long	i;
 	line	*lp;
@@ -699,11 +667,7 @@ showchange(o, n, c)
 
 
 LOCAL void
-showxchange(o, n, oc, nc)
-	long	o;
-	long	n;
-	long	oc;
-	long	nc;
+showxchange(long o, long n, long oc, long nc)
 {
 	long	i;
 	line	*lp;
@@ -781,10 +745,7 @@ LOCAL	char	*mmend[2];
 LOCAL	char	*mmnext[2];
 
 LOCAL FILE *
-xfileopen(idx, name, mode)
-	int	idx;
-	char	*name;
-	char	*mode;
+xfileopen(int idx, char *name, char *mode)
 {
 	FILE	*f;
 	struct stat	sb;
@@ -826,9 +787,7 @@ xfileopen(idx, name, mode)
 }
 
 LOCAL int
-xfileseek(idx, off)
-	int	idx;
-	off_t	off;
+xfileseek(int idx, off_t off)
 {
 #ifndef	HAVE_MMAP
 	return (fileseek(xf[idx], off));
@@ -853,8 +812,7 @@ xfileseek(idx, off)
 }
 
 LOCAL off_t
-xfilepos(idx)
-	int	idx;
+xfilepos(int idx)
 {
 #ifndef	HAVE_MMAP
 	return (filepos(xf[idx]));
@@ -867,11 +825,7 @@ xfilepos(idx)
 }
 
 LOCAL ssize_t
-xgetdelim(lineptr, n, delim, idx)
-	char	**lineptr;
-	size_t	*n;
-	int	delim;
-	int	idx;
+xgetdelim(char **lineptr, size_t *n, int delim, int idx)
 {
 #ifndef	HAVE_MMAP
 	return (getdelim(lineptr, n, delim, xf[idx]));
@@ -906,10 +860,7 @@ xgetdelim(lineptr, n, delim, idx)
 }
 
 LOCAL ssize_t
-xfileread(idx, lineptr, n)
-	int	idx;
-	char	**lineptr;
-	size_t	n;
+xfileread(int idx, char **lineptr, size_t n)
 {
 #ifndef	HAVE_MMAP
 	return (fileread(xf[idx], *lineptr, n));
