@@ -75,19 +75,20 @@ LOCAL	int	bflag = 0;
 LOCAL	int	debug = 0;
 LOCAL	int	dosimple = 0;
 
-LOCAL	void	usage		__PR((int exitcode));
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	int	domatch		__PR((FILE *file, char *name, char *pat, int plen, int *aux, int alt, int *state));
-LOCAL	void	strlower	__PR((char *s, int slen));
+LOCAL	void	usage(int exitcode);
+EXPORT	int	main(int ac, char **av);
+LOCAL	int	domatch(FILE *file, char *name, char *pat, int plen,
+			int *aux, int alt, int *state);
+LOCAL	void	strlower(char *s, int slen);
 
-LOCAL	BOOL	issimple	__PR((char *p));
-LOCAL	int	smatch		__PR((char *linep, int llen, char *pat, int plen));
-LOCAL	void	printpat	__PR((char *pat, int plen, int alt, int *aux));
-LOCAL	BOOL	pmatch		__PR((char *linep, int llen, char *pat, int *aux, int alt, int *state));
+LOCAL	BOOL	issimple(char *p);
+LOCAL	int	smatch(char *linep, int llen, char *pat, int plen);
+LOCAL	void	printpat(char *pat, int plen, int alt, int *aux);
+LOCAL	BOOL	pmatch(char *linep, int llen, char *pat, int *aux, int alt,
+			int *state);
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	match [options] pattern [file1...filen]\n");
 	error("Options:\n");
@@ -112,9 +113,7 @@ usage(exitcode)
 }
 
 EXPORT int
-main(ac, av)
-	int ac;
-	char **av;
+main(int ac, char **av)
 {
 	FILE *f;
 	char *pat;
@@ -145,7 +144,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -273,14 +272,8 @@ main(ac, av)
  * Search one file for a pattern.
  */
 LOCAL int
-domatch(f, name, pat, plen, aux, alt, state)
-	register FILE *f;
-	char *name;
-	char *pat;
-	register int plen;
-	int *aux;
-	int alt;
-	int *state;
+domatch(register FILE *f, char *name, char *pat, register int plen,
+		int *aux, int alt, int *state)
 {
 	register char *linep;		/* pointer to fill up line */
 	register char *pbuf = rbuf;	/* pointer to read buffer */
@@ -387,9 +380,7 @@ domatch(f, name, pat, plen, aux, alt, state)
  * Convert a string in place to lower case.
  */
 LOCAL void
-strlower(s, slen)
-	register char	*s;
-	register int	slen;
+strlower(register char *s, register int slen)
 {
 	register Uchar	c;
 
@@ -405,8 +396,7 @@ strlower(s, slen)
  * Check whether the pattern only has non-magic chars.
  */
 LOCAL BOOL
-issimple(p)
-	register char *p;
+issimple(register char *p)
 {
 	while (*p) {
 		if (strchr(mchars, *p++))
@@ -421,11 +411,7 @@ issimple(p)
  * Check one line (or the buffer if no newline was found) for matches.
  */
 LOCAL int
-smatch(linep, llen, pat, plen)
-	register char	*linep;
-	register int	llen;
-		char	*pat;
-		int	plen;
+smatch(register char *linep, register int llen, char *pat, int plen)
 {
 	register char	*lp;		/* Line pointer		*/
 	register char	*pp;		/* Pattern pointer	*/
@@ -489,11 +475,7 @@ smatch(linep, llen, pat, plen)
 }
 
 LOCAL void
-printpat(pat, plen, alt, aux)
-	char	*pat;
-	int	plen;
-	int	alt;
-	int	aux[];
+printpat(char *pat, int plen, int alt, int aux[])
 {
 	register int	i;
 
@@ -514,13 +496,7 @@ printpat(pat, plen, alt, aux)
  * Check one line (or the buffer if no newline was found) for matches.
  */
 LOCAL BOOL
-pmatch(linep, llen, pat, aux, alt, state)
-	char	*linep;
-	int	llen;
-	char	*pat;
-	int	*aux;
-	int	alt;
-	int	*state;
+pmatch(char *linep, int llen, char *pat, int *aux, int alt, int *state)
 {
 	if (igncase) {
 		movebytes(linep, lcasebuf, llen);
