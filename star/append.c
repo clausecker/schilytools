@@ -57,15 +57,15 @@ static struct h_elem {
 static	unsigned	h_size;
 LOCAL	int		cachesize;
 
-EXPORT	void	skipall		__PR((void));
-LOCAL	void	hash_new	__PR((size_t size));
-LOCAL	struct h_elem *uhash_lookup	__PR((FINFO *info));
-LOCAL	void	hash_add	__PR((FINFO *info));
-EXPORT	BOOL	update_newer	__PR((FINFO *info));
-LOCAL	int	hashval		__PR((Uchar *str, Uint maxsize));
+EXPORT	void	skipall(void);
+LOCAL	void	hash_new(size_t size);
+LOCAL	struct h_elem *uhash_lookup(FINFO *info);
+LOCAL	void	hash_add(FINFO *info);
+EXPORT	BOOL	update_newer(FINFO *info);
+LOCAL	int	hashval(Uchar *str, Uint maxsize);
 
 EXPORT void
-skipall()
+skipall(void)
 {
 		FINFO	finfo;
 		TCB	tb;
@@ -105,8 +105,7 @@ skipall()
 #include <schily/string.h>
 
 LOCAL void
-hash_new(size)
-	size_t	size;
+hash_new(size_t size)
 {
 	register	int	i;
 
@@ -118,8 +117,7 @@ hash_new(size)
 }
 
 LOCAL struct h_elem *
-uhash_lookup(info)
-	FINFO	*info;
+uhash_lookup(FINFO *info)
 {
 	register char		*name = info->f_name;
 	register struct h_elem *hp;
@@ -150,8 +148,7 @@ uhash_lookup(info)
 }
 
 LOCAL void
-hash_add(info)
-	FINFO	*info;
+hash_add(FINFO *info)
 {
 	register	int	len;
 	register struct h_elem	*hp;
@@ -209,8 +206,7 @@ hash_add(info)
 }
 
 EXPORT BOOL
-update_newer(info)
-	FINFO	*info;
+update_newer(FINFO *info)
 {
 	register struct h_elem *hp;
 
@@ -230,9 +226,7 @@ update_newer(info)
 }
 
 LOCAL int
-hashval(str, maxsize)
-	register Uchar *str;
-		Uint	maxsize;
+hashval(register Uchar *str, Uint maxsize)
 {
 	register int	sum = 0;
 	register int	i;

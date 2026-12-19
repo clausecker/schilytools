@@ -37,14 +37,13 @@ static	UConst char sccsid[] =
 #include <schily/maxpath.h>
 #include <schily/getcwd.h>
 
-EXPORT	char	*dogetwdir	__PR((BOOL doexit));
-EXPORT	BOOL	dochdir		__PR((const char *dir, BOOL doexit));
+EXPORT	char	*dogetwdir(BOOL doexit);
+EXPORT	BOOL	dochdir(const char *dir, BOOL doexit);
 
 extern	BOOL	debug;		/* -debug has been specified	*/
 
 EXPORT char *
-dogetwdir(doexit)
-	BOOL	doexit;
+dogetwdir(BOOL doexit)
 {
 	char	*dir;
 	char	*ndir;
@@ -64,9 +63,7 @@ dogetwdir(doexit)
 }
 
 EXPORT BOOL
-dochdir(dir, doexit)
-	const	char	*dir;
-	BOOL		doexit;
+dochdir(const char *dir, BOOL doexit)
 {
 	char	*d;
 

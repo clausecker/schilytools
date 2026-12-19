@@ -47,21 +47,20 @@ extern	BOOL		print_artype;
 extern	BOOL		xflag;
 extern	BOOL		nflag;
 
-EXPORT	char	*get_stardefaults __PR((char *name));
-LOCAL	int	open_stardefaults __PR((char *dfltname));
-EXPORT	void	star_defaults	__PR((long *fsp, BOOL *no_fsyncp,
+EXPORT	char	*get_stardefaults(char *name);
+LOCAL	int	open_stardefaults(char *dfltname);
+EXPORT	void	star_defaults(long *fsp, BOOL *no_fsyncp,
 						BOOL *secure_linkp,
-						char *dfltname));
-EXPORT	BOOL	star_darchive	__PR((char *arname, char *dfltname));
+						char *dfltname);
+EXPORT	BOOL	star_darchive(char *arname, char *dfltname);
 #if defined(HAVE_FORK) && !defined(__DJGPP__)
-LOCAL	char	*star_get_cmd_flags	__PR((char *prog_name, char *section));
-EXPORT	char	**get_args_for_helper	__PR((char *alg, char *section,
-						char *dfltflg, char *xtraflg));
+LOCAL	char	*star_get_cmd_flags(char *prog_name, char *section);
+EXPORT	char	**get_args_for_helper(char *alg, char *section,
+						char *dfltflg, char *xtraflg);
 #endif
 
 EXPORT char *
-get_stardefaults(name)
-	char	*name;
+get_stardefaults(char *name)
 {
 	char	*ret;
 
@@ -79,7 +78,7 @@ get_stardefaults(name)
 	 * don't contribute work and don't give support, they are causing extra
 	 * work for me and this way slow down the star development.
 	 */
-#if defined(PROTOTYPES) && defined(INS_RBASE)
+#ifdef	INS_RBASE
 	ret = INS_RBASE "/etc/default/star";
 	while (ret[0] == '/' && ret[1] == '/')
 		ret++;
@@ -90,8 +89,7 @@ get_stardefaults(name)
 }
 
 LOCAL int
-open_stardefaults(dfltname)
-	char	*dfltname;
+open_stardefaults(char *dfltname)
 {
 	/*
 	 * We may later set options here....
@@ -100,11 +98,7 @@ open_stardefaults(dfltname)
 }
 
 EXPORT void
-star_defaults(fsp, no_fsyncp, secure_linkp, dfltname)
-	long	*fsp;
-	BOOL	*no_fsyncp;
-	BOOL	*secure_linkp;
-	char	*dfltname;
+star_defaults(long *fsp, BOOL *no_fsyncp, BOOL *secure_linkp, char *dfltname)
 {
 	BOOL	is_open = FALSE;
 	BOOL	nofsync = FALSE;
@@ -247,9 +241,7 @@ star_defaults(fsp, no_fsyncp, secure_linkp, dfltname)
  *	archive1=/dev/fd0 1 1440 n
  */
 EXPORT BOOL
-star_darchive(arname, dfltname)
-	char	*arname;
-	char	*dfltname;
+star_darchive(char *arname, char *dfltname)
 {
 	char	*p;
 	Llong	llbs	= 0;
@@ -326,8 +318,7 @@ star_darchive(arname, dfltname)
 
 #if defined(HAVE_FORK) && !defined(__DJGPP__)
 LOCAL char *
-star_get_cmd_flags(prog_name, section)
-	char	*prog_name, *section;
+star_get_cmd_flags(char *prog_name, char *section)
 {
 	register int	i;
 	char		*dfltname;
@@ -377,8 +368,7 @@ star_get_cmd_flags(prog_name, section)
  * 	xtraflag = NULL.
  */
 EXPORT char **
-get_args_for_helper(alg, section, dfltflg, xtraflg)
-	char	*alg, *section, *dfltflg, *xtraflg;
+get_args_for_helper(char *alg, char *section, char *dfltflg, char *xtraflg)
 {
 	register int	i, n;
 	char		*flag, *flags, *tokflags, **argv;

@@ -160,67 +160,67 @@ extern	int	intr;
 extern	GINFO	*gip;
 
 
-EXPORT	void	opt_remote	__PR((void));
-EXPORT	BOOL	openremote	__PR((void));
-EXPORT	void	opentape	__PR((void));
-EXPORT	void	closetape	__PR((void));
-EXPORT	void	changetape	__PR((BOOL donext));
-EXPORT	void	runnewvolscript	__PR((int volno, int nindex));
-EXPORT	void	nextitape	__PR((void));
-EXPORT	void	nextotape	__PR((void));
-EXPORT	long	startvol	__PR((char *buf, long amount));
-EXPORT	void	newvolhdr	__PR((char *buf, long amount, BOOL do_fifo));
+EXPORT	void	opt_remote(void);
+EXPORT	BOOL	openremote(void);
+EXPORT	void	opentape(void);
+EXPORT	void	closetape(void);
+EXPORT	void	changetape(BOOL donext);
+EXPORT	void	runnewvolscript(int volno, int nindex);
+EXPORT	void	nextitape(void);
+EXPORT	void	nextotape(void);
+EXPORT	long	startvol(char *buf, long amount);
+EXPORT	void	newvolhdr(char *buf, long amount, BOOL do_fifo);
 #ifdef	FIFO
-LOCAL	void	fbit_ffss	__PR((bitstr_t *name, long startb, long stopb,
-					long *value));
-LOCAL	BOOL	fifo_hpos	__PR((char *buf, off_t *posp));
+LOCAL	void	fbit_ffss(bitstr_t *name, long startb, long stopb,
+					long *value);
+LOCAL	BOOL	fifo_hpos(char *buf, off_t *posp);
 #endif
-EXPORT	void	initbuf		__PR((int nblocks));
-EXPORT	void	markeof		__PR((void));
-EXPORT	void	syncbuf		__PR((void));
-EXPORT	long	peekblock	__PR((char *buf, long amount));
-EXPORT	long	readblock	__PR((char *buf, long amount));
-LOCAL	long	readtblock	__PR((char *buf, long amount));
-LOCAL	void	readbuf		__PR((void));
-EXPORT	ssize_t	readtape	__PR((char *buf, size_t amount));
-EXPORT	void	filltcb		__PR((TCB *ptb));
-EXPORT	void	movetcb		__PR((TCB *from_ptb, TCB *to_ptb));
-EXPORT	void	*get_block	__PR((long amount));
-EXPORT	void	put_block	__PR((long amount));
-EXPORT	char	*writeblock	__PR((char *buf));
-EXPORT	ssize_t	writetape	__PR((char *buf, size_t amount));
-LOCAL	void	writebuf	__PR((long amount));
-LOCAL	void	flushbuf	__PR((void));
-EXPORT	void	writeempty	__PR((void));
-EXPORT	void	weof		__PR((void));
-EXPORT	void	buf_sync	__PR((long size));
-EXPORT	void	buf_drain	__PR((void));
-EXPORT	long	buf_wait	__PR((long amount));
-EXPORT	void	buf_wake	__PR((long amount));
-EXPORT	long	buf_rwait	__PR((long amount));
-EXPORT	void	buf_rwake	__PR((long amount));
-EXPORT	void	buf_resume	__PR((void));
-EXPORT	void	backtape	__PR((void));
-EXPORT	int	mtioctl		__PR((int cmd, int count));
-EXPORT	off_t	mtseek		__PR((off_t offset, int whence));
-EXPORT	void	marktcb		__PR((char *addr));
-EXPORT	Llong	tblocks		__PR((void));
-EXPORT	void	prstats		__PR((void));
-EXPORT	BOOL	checkerrs	__PR((void));
-EXPORT	void	exprstats	__PR((int ret));
-EXPORT	void	excomerrno	__PR((int err, char *fmt, ...)) __printflike__(2, 3);
-EXPORT	void	excomerr	__PR((char *fmt, ...)) __printflike__(1, 2);
-EXPORT	void	die		__PR((int err));
+EXPORT	void	initbuf(int nblocks);
+EXPORT	void	markeof(void);
+EXPORT	void	syncbuf(void);
+EXPORT	long	peekblock(char *buf, long amount);
+EXPORT	long	readblock(char *buf, long amount);
+LOCAL	long	readtblock(char *buf, long amount);
+LOCAL	void	readbuf(void);
+EXPORT	ssize_t	readtape(char *buf, size_t amount);
+EXPORT	void	filltcb(TCB *ptb);
+EXPORT	void	movetcb(TCB *from_ptb, TCB *to_ptb);
+EXPORT	void	*get_block(long amount);
+EXPORT	void	put_block(long amount);
+EXPORT	char	*writeblock(char *buf);
+EXPORT	ssize_t	writetape(char *buf, size_t amount);
+LOCAL	void	writebuf(long amount);
+LOCAL	void	flushbuf(void);
+EXPORT	void	writeempty(void);
+EXPORT	void	weof(void);
+EXPORT	void	buf_sync(long size);
+EXPORT	void	buf_drain(void);
+EXPORT	long	buf_wait(long amount);
+EXPORT	void	buf_wake(long amount);
+EXPORT	long	buf_rwait(long amount);
+EXPORT	void	buf_rwake(long amount);
+EXPORT	void	buf_resume(void);
+EXPORT	void	backtape(void);
+EXPORT	int	mtioctl(int cmd, int count);
+EXPORT	off_t	mtseek(off_t offset, int whence);
+EXPORT	void	marktcb(char *addr);
+EXPORT	Llong	tblocks(void);
+EXPORT	void	prstats(void);
+EXPORT	BOOL	checkerrs(void);
+EXPORT	void	exprstats(int ret);
+EXPORT	void	excomerrno(int err, char *fmt, ...) __printflike__(2, 3);
+EXPORT	void	excomerr(char *fmt, ...) __printflike__(1, 2);
+EXPORT	void	die(int err);
 #ifdef	USE_SIGCLD
-LOCAL	void	cldhandler	__PR((int sig, siginfo_t *sip, void *context));
-LOCAL	void	handlecld	__PR((void));
+LOCAL	void	cldhandler(int sig, siginfo_t *sip, void *context);
+LOCAL	void	handlecld(void);
 #endif
-LOCAL	char	*get_zip_prog	__PR((void));
-LOCAL	void	compressopen	__PR((void));
-LOCAL	void	compressclose	__PR((void));
+LOCAL	char	*get_zip_prog(void);
+LOCAL	void	compressopen(void);
+LOCAL	void	compressclose(void);
 
 EXPORT void
-opt_remote()
+opt_remote(void)
 {
 #ifdef	USE_REMOTE
 	printf(" remote");
@@ -233,7 +233,7 @@ opt_remote()
  * Called from star.c main() and from changetape().
  */
 EXPORT BOOL
-openremote()
+openremote(void)
 {
 	char	host[128];
 	char	lasthost[128];
@@ -284,7 +284,7 @@ openremote()
  * Called from star.c main() and from changetape().
  */
 EXPORT void
-opentape()
+opentape(void)
 {
 	int	n = 0;
 	extern	dev_t	tape_dev;
@@ -510,7 +510,7 @@ opentape()
  * Called from star.c main() and from changetape().
  */
 EXPORT void
-closetape()
+closetape(void)
 {
 	if (isremote) {
 #ifdef	USE_REMOTE
@@ -532,8 +532,7 @@ closetape()
  * Called from nextitape()/nextotape() and fifo_owait().
  */
 EXPORT void
-changetape(donext)
-	BOOL	donext;
+changetape(BOOL donext)
 {
 	char	ans[3];
 	int	nextindex;
@@ -611,9 +610,7 @@ changetape(donext)
 }
 
 EXPORT void
-runnewvolscript(volno, nindex)
-	int	volno;
-	int	nindex;
+runnewvolscript(int volno, int nindex)
 {
 	char	scrbuf[PATH_MAX];
 
@@ -639,7 +636,7 @@ runnewvolscript(volno, nindex)
  * For this reason, we only verify the new volume in the non fifo case.
  */
 EXPORT void
-nextitape()
+nextitape(void)
 {
 #ifdef	FIFO
 	if (use_fifo) {
@@ -669,7 +666,7 @@ nextitape()
  * from the tar process and never from the fifo background process.
  */
 EXPORT void
-nextotape()
+nextotape(void)
 {
 	weof();
 #ifdef	FIFO
@@ -686,9 +683,7 @@ nextotape()
  * Called from writetape()
  */
 EXPORT long
-startvol(buf, amount)
-	char	*buf;		/* The original buffer address		*/
-	long	amount;		/* The related requested transfer count	*/
+startvol(char *buf, long amount)
 {
 	char	*obuf = bigbuf;
 	char	*optr = bigptr;
@@ -767,10 +762,7 @@ extern	m_head	*mp;
 }
 
 EXPORT void
-newvolhdr(buf, amount, do_fifo)
-	char	*buf;		/* The original buffer address		*/
-	long	amount;		/* The related requested transfer count	*/
-	BOOL	do_fifo;
+newvolhdr(char *buf, long amount, BOOL do_fifo)
 {
 extern	m_head	*mp;
 	off_t	scur_size;
@@ -844,11 +836,8 @@ extern	m_head	*mp;
  * Make the macro a function...
  */
 LOCAL void
-fbit_ffss(name, startb, stopb, value)
-	register bitstr_t *name;
-	register long	startb;
-	register long	stopb;
-	register long	*value;
+fbit_ffss(register bitstr_t *name, register long startb, register long stopb,
+		register long *value)
 {
 	bit_lffss(name, startb, stopb, value);
 }
@@ -857,9 +846,7 @@ fbit_ffss(name, startb, stopb, value)
  * Find next header position in FIFO bitmap.
  */
 LOCAL BOOL
-fifo_hpos(buf, posp)
-	char	*buf;
-	off_t	*posp;
+fifo_hpos(char *buf, off_t *posp)
 {
 		long	startb;
 		long	stopb;
@@ -910,8 +897,7 @@ fifo_hpos(buf, posp)
  * called from star.c main().
  */
 EXPORT void
-initbuf(nblocks)
-	int	nblocks;
+initbuf(int nblocks)
 {
 	BOOL	cvolhdr = cflag && (multivol || tsize > 0);
 
@@ -981,7 +967,7 @@ initbuf(nblocks)
  * We need this position for later repositioning when appending to an archive.
  */
 EXPORT void
-markeof()
+markeof(void)
 {
 #ifdef	FIFO
 	if (use_fifo) {
@@ -1004,8 +990,7 @@ markeof()
 }
 
 EXPORT void
-marktcb(addr)
-	char	*addr;
+marktcb(char *addr)
 {
 #ifdef	FIFO
 	extern	m_head  *mp;
@@ -1033,7 +1018,7 @@ marktcb(addr)
  * Called from star.c main() after skipall() is ready.
  */
 EXPORT void
-syncbuf()
+syncbuf(void)
 {
 #ifdef	FIFO
 	if (use_fifo) {
@@ -1062,9 +1047,7 @@ syncbuf()
  * tape block.
  */
 EXPORT long
-peekblock(buf, amount)
-	register char	*buf;
-	register long	amount;
+peekblock(register char *buf, register long amount)
 {
 	register long	n;
 
@@ -1089,9 +1072,7 @@ peekblock(buf, amount)
  * Called from get_tcb() and from the sparse handling functions in hole.c
  */
 EXPORT long
-readblock(buf, amount)
-	register char	*buf;
-	register long	amount;
+readblock(register char *buf, register long amount)
 {
 	register long	n;
 
@@ -1111,9 +1092,7 @@ readblock(buf, amount)
  * Called from opentape() to check the compression and from readtape().
  */
 LOCAL long
-readtblock(buf, amount)
-	char	*buf;
-	long	amount;
+readtblock(char *buf, long amount)
 {
 	long	cnt;
 
@@ -1138,7 +1117,7 @@ readtblock(buf, amount)
  * Called from buf_rwait()
  */
 LOCAL void
-readbuf()
+readbuf(void)
 {
 	bigcnt = readtape(bigbuf, bigsize);
 	bigptr = bigbuf;
@@ -1149,9 +1128,7 @@ readbuf()
  * Called from the fifo fill code and from readbuf().
  */
 EXPORT ssize_t
-readtape(buf, amount)
-	char	*buf;
-	size_t	amount;
+readtape(char *buf, size_t amount)
 {
 	size_t	amt;
 	ssize_t	cnt;
@@ -1220,9 +1197,7 @@ static	BOOL	teof = FALSE;
 #ifdef	MY_SWABBYTES
 
 void
-swabbytes(bp, cnt)
-	register char	*bp;
-	register long	cnt;
+swabbytes(register char *bp, register long cnt)
 {
 	register char	c;
 
@@ -1241,8 +1216,7 @@ swabbytes(bp, cnt)
 #define	DO16(a)		DO8(a) DO8(a)
 
 EXPORT void
-filltcb(ptb)
-	register TCB	*ptb;
+filltcb(register TCB *ptb)
 {
 	register int	i;
 	register long	*lp = ptb->ldummy;
@@ -1253,9 +1227,7 @@ filltcb(ptb)
 }
 
 EXPORT void
-movetcb(from_ptb, to_ptb)
-	register TCB	*from_ptb;
-	register TCB	*to_ptb;
+movetcb(register TCB *from_ptb, register TCB *to_ptb)
 {
 	register int	i;
 	register long	*from = from_ptb->ldummy;
@@ -1271,8 +1243,7 @@ movetcb(from_ptb, to_ptb)
  * If it is not possible to get 'amount' bytes in a single chunk, return NULL.
  */
 EXPORT void *
-get_block(amount)
-	long	amount;
+get_block(long amount)
 {
 	if (buf_wait(amount) < amount)
 		return ((void *)NULL);
@@ -1284,8 +1255,7 @@ get_block(amount)
  * are ready to be written.
  */
 EXPORT void
-put_block(amount)
-	long	amount;
+put_block(long amount)
 {
 	buf_wake(amount);
 }
@@ -1295,8 +1265,7 @@ put_block(amount)
  * that TBLOCK bytes are ready to be written.
  */
 EXPORT char *
-writeblock(buf)
-	char	*buf;
+writeblock(char *buf)
 {
 	char	*obp;
 
@@ -1313,9 +1282,7 @@ writeblock(buf)
  * Called from the fifo fill output code and from writebuf().
  */
 EXPORT ssize_t
-writetape(buf, amount)
-	char	*buf;
-	size_t	amount;
+writetape(char *buf, size_t amount)
 {
 	ssize_t	cnt;
 	int	err = 0;
@@ -1381,8 +1348,7 @@ writetape(buf, amount)
  * Called from buf_wait()
  */
 LOCAL void
-writebuf(amount)
-	long	amount;
+writebuf(long amount)
 {
 	long	cnt;
 
@@ -1419,7 +1385,7 @@ nextwrite:
  * Called only from weof()
  */
 LOCAL void
-flushbuf()
+flushbuf(void)
 {
 #ifdef	FIFO
 	if (!use_fifo)
@@ -1440,7 +1406,7 @@ flushbuf()
  * Called from weof() and cr_file()
  */
 EXPORT void
-writeempty()
+writeempty(void)
 {
 	TCB	tb;
 
@@ -1453,7 +1419,7 @@ writeempty()
  * or a CPIO EOF marker.
  */
 EXPORT void
-weof()
+weof(void)
 {
 	if ((props.pr_flags & PR_CPIO) != 0) {
 		cpio_weof();
@@ -1472,8 +1438,7 @@ weof()
  * if size != 0, fill the buffer up to size.
  */
 EXPORT void
-buf_sync(size)
-	long	size;
+buf_sync(long size)
 {
 #ifdef	FIFO
 	if (use_fifo) {
@@ -1499,7 +1464,7 @@ buf_sync(size)
  * Drain the fifo if in fifo mode.
  */
 EXPORT void
-buf_drain()
+buf_drain(void)
 {
 #ifdef	FIFO
 	if (use_fifo) {
@@ -1515,8 +1480,7 @@ buf_drain()
  * The returned count may be lower. Callers need to be prepared about this.
  */
 EXPORT long
-buf_wait(amount)
-	long	amount;
+buf_wait(long amount)
 {
 #ifdef	FIFO
 	if (use_fifo) {
@@ -1536,8 +1500,7 @@ buf_wait(amount)
  * avbailable for being filled up again.
  */
 EXPORT void
-buf_wake(amount)
-	long	amount;
+buf_wake(long amount)
 {
 #ifdef	FIFO
 	if (use_fifo) {
@@ -1563,8 +1526,7 @@ buf_wake(amount)
  * The returned count may be lower. Callers need to be prepared about this.
  */
 EXPORT long
-buf_rwait(amount)
-	long	amount;
+buf_rwait(long amount)
 {
 	long	cnt;
 
@@ -1591,8 +1553,7 @@ again:
  * read access. The space may now be filled up with new data from the medium.
  */
 EXPORT void
-buf_rwake(amount)
-	long	amount;
+buf_rwake(long amount)
 {
 #ifdef	FIFO
 	if (use_fifo) {
@@ -1612,7 +1573,7 @@ buf_rwake(amount)
  * setprops() in the fifo background process.
  */
 EXPORT void
-buf_resume()
+buf_resume(void)
 {
 extern	long	hdrtype;
 	stats->swapflg = swapflg;	/* copy over for fifo process */
@@ -1630,7 +1591,7 @@ extern	long	hdrtype;
  * will not work if the TAPE record size is < 2*TBLOCK (1024 bytes).
  */
 EXPORT void
-backtape()
+backtape(void)
 {
 	Llong	ret;
 	BOOL	istape = FALSE;
@@ -1665,9 +1626,7 @@ backtape()
  * Send an MTIOCTOP call to the file descriptor that is use for the medium.
  */
 EXPORT int
-mtioctl(cmd, count)
-	int	cmd;
-	int	count;
+mtioctl(int cmd, int count)
 {
 	int	ret;
 
@@ -1705,9 +1664,7 @@ mtioctl(cmd, count)
  * Make an lseek() call to the file descriptor that is use for the medium.
  */
 EXPORT off_t
-mtseek(offset, whence)
-	off_t	offset;
-	int	whence;
+mtseek(off_t offset, int whence)
 {
 	if (nullout && !(uflag || rflag)) {
 		return (0L);
@@ -1724,7 +1681,7 @@ mtseek(offset, whence)
  * Return the current archive block number based on 512 byte (TBLOCK) units.
  */
 EXPORT Llong
-tblocks()
+tblocks(void)
 {
 	long	fifo_cnt = 0;
 	Llong	ret;
@@ -1748,7 +1705,7 @@ tblocks()
 }
 
 EXPORT void
-prstats()
+prstats(void)
 {
 	Llong	bytes;
 	Llong	kbytes;
@@ -1839,7 +1796,7 @@ prstats()
 }
 
 EXPORT BOOL
-checkerrs()
+checkerrs(void)
 {
 	if (xstats.s_staterrs	||
 #ifdef	USE_ACL
@@ -1944,8 +1901,7 @@ checkerrs()
 }
 
 EXPORT void
-exprstats(ret)
-	int	ret;
+exprstats(int ret)
 {
 	prstats();
 	checkerrs();
@@ -1955,24 +1911,12 @@ exprstats(ret)
 }
 
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT void
 excomerrno(int err, char *fmt, ...)
-#else
-EXPORT void
-excomerrno(err, fmt, va_alist)
-	int	err;
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	errmsgno(err, "%r", _(fmt), args);
 	va_end(args);
 #ifdef	FIFO
@@ -1983,24 +1927,13 @@ excomerrno(err, fmt, va_alist)
 }
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT void
 excomerr(char *fmt, ...)
-#else
-EXPORT void
-excomerr(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	err = geterrno();
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	errmsgno(err, "%r", _(fmt), args);
 	va_end(args);
 #ifdef	FIFO
@@ -2011,8 +1944,7 @@ excomerr(fmt, va_alist)
 }
 
 EXPORT void
-die(err)
-	int	err;
+die(int err)
 {
 	excomerrno(err, "Cannot recover from error - exiting.\n");
 }
@@ -2029,10 +1961,7 @@ LOCAL	pid_t	compresspid;
 
 #ifdef	USE_SIGCLD
 LOCAL void
-cldhandler(sig, sip, context)
-	int		sig;
-	siginfo_t	*sip;
-	void		*context;
+cldhandler(int sig, siginfo_t *sip, void *context)
 {
 	if (sip->si_pid != compresspid)
 		return;
@@ -2051,7 +1980,7 @@ cldhandler(sig, sip, context)
 }
 
 LOCAL void
-handlecld()
+handlecld(void)
 {
 	struct sigaction sa;
 
@@ -2064,7 +1993,7 @@ handlecld()
 #endif	/* USE_SIGCLD */
 
 LOCAL char *
-get_zip_prog()
+get_zip_prog(void)
 {
 	if (compress_prg)
 		return (compress_prg);
@@ -2091,7 +2020,7 @@ get_zip_prog()
 }
 
 LOCAL void
-compressopen()
+compressopen(void)
 {
 #ifdef	HAVE_FORK
 	FILE	*pp[2];
@@ -2214,7 +2143,7 @@ err:
 }
 
 LOCAL void
-compressclose()
+compressclose(void)
 {
 #ifdef HAVE_FORK
 #ifdef __DJGPP__

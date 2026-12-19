@@ -172,43 +172,43 @@ LOCAL	uid_t	statuid = _BAD_UID;
 LOCAL	gid_t	statgid = _BAD_GID;
 LOCAL	mode_t	statmode = _BAD_MODE;
 
-EXPORT	void	checklinks	__PR((void));
-LOCAL	int	take_file	__PR((char *name, FINFO *info));
-EXPORT	ssize_t	_fileread	__PR((int *fp, void *buf, size_t len));
-EXPORT	void	create		__PR((char *name, BOOL Hflag, BOOL forceadd));
-LOCAL	void	createi		__PR((char *sname, char *name, int namlen,
+EXPORT	void	checklinks(void);
+LOCAL	int	take_file(char *name, FINFO *info);
+EXPORT	ssize_t	_fileread(int *fp, void *buf, size_t len);
+EXPORT	void	create(char *name, BOOL Hflag, BOOL forceadd);
+LOCAL	void	createi(char *sname, char *name, int namlen,
 					FINFO *info, pathstore_t *pathp,
-					struct pdirs *last));
-EXPORT	void	createlist	__PR((struct WALK *state));
-LOCAL	BOOL	get_metainfo	__PR((char *line));
-EXPORT	BOOL	read_symlink	__PR((char *sname, char *name, FINFO *info, TCB *ptb));
-LOCAL	LINKS	*find_link	__PR((FINFO *info));
-EXPORT	BOOL	last_cpio_link	__PR((FINFO *info));
-EXPORT	BOOL	xcpio_link	__PR((FINFO *info));
-LOCAL	BOOL	acpio_link	__PR((FINFO *info));
-EXPORT	void	flushlinks	__PR((void));
-LOCAL	void	flush_link	__PR((LINKS *lp));
-EXPORT	BOOL	read_link	__PR((char *name, int namlen, FINFO *info,
-								TCB *ptb));
-LOCAL	ssize_t	nullread	__PR((void *vp, char *cp, size_t amt));
-EXPORT	void	put_file	__PR((int *fp, FINFO *info));
-EXPORT	void	cr_file		__PR((FINFO *info,
+					struct pdirs *last);
+EXPORT	void	createlist(struct WALK *state);
+LOCAL	BOOL	get_metainfo(char *line);
+EXPORT	BOOL	read_symlink(char *sname, char *name, FINFO *info, TCB *ptb);
+LOCAL	LINKS	*find_link(FINFO *info);
+EXPORT	BOOL	last_cpio_link(FINFO *info);
+EXPORT	BOOL	xcpio_link(FINFO *info);
+LOCAL	BOOL	acpio_link(FINFO *info);
+EXPORT	void	flushlinks(void);
+LOCAL	void	flush_link(LINKS *lp);
+EXPORT	BOOL	read_link(char *name, int namlen, FINFO *info,
+								TCB *ptb);
+LOCAL	ssize_t	nullread(void *vp, char *cp, size_t amt);
+EXPORT	void	put_file(int *fp, FINFO *info);
+EXPORT	void	cr_file(FINFO *info,
 					ssize_t (*)(void *, char *, size_t),
-					void *arg, long amt, char *text));
-LOCAL	void	put_dir		__PR((char *sname, char *dname, int namlen,
+					void *arg, long amt, char *text);
+LOCAL	void	put_dir(char *sname, char *dname, int namlen,
 					FINFO *info, TCB *ptb,
-					pathstore_t *pathp, struct pdirs *last));
-LOCAL	void	toolong		__PR((char *dname, char	*name, size_t len));
-LOCAL	BOOL	checkdirexclude	__PR((char *sname, char *name, int namlen, FINFO *info));
-LOCAL	BOOL	checkexclude	__PR((char *sname, char *name, int namlen, FINFO *info));
+					pathstore_t *pathp, struct pdirs *last);
+LOCAL	void	toolong(char *dname, char	*name, size_t len);
+LOCAL	BOOL	checkdirexclude(char *sname, char *name, int namlen, FINFO *info);
+LOCAL	BOOL	checkexclude(char *sname, char *name, int namlen, FINFO *info);
 
 #ifdef	USE_FIND
-EXPORT	int	walkfunc	__PR((char *nm, struct stat *fs, int type, struct WALK *state));
-LOCAL	void	findcreate	__PR((char *name, struct WALK *state));
+EXPORT	int	walkfunc(char *nm, struct stat *fs, int type, struct WALK *state);
+LOCAL	void	findcreate(char *name, struct WALK *state);
 #endif
 
 EXPORT void
-checklinks()
+checklinks(void)
 {
 	register LINKS	*lp;
 	register int	i;
@@ -283,9 +283,7 @@ checklinks()
  *	-1	pattern did not match
  */
 LOCAL int
-take_file(name, info)
-	register char	*name;
-	register FINFO	*info;
+take_file(register char *name, register FINFO *info)
 {
 	if ((info->f_flags & F_FORCE_ADD) != 0)
 		return (TRUE);
@@ -414,10 +412,7 @@ take_file(name, info)
 }
 
 ssize_t
-_fileread(fp, buf, len)
-	register int	*fp;
-	void	*buf;
-	size_t	len;
+_fileread(register int *fp, void *buf, size_t len)
 {
 	register int		fd = *fp;
 	register ssize_t	ret;
@@ -454,10 +449,7 @@ retry:
 }
 
 EXPORT void
-create(name, Hflag, forceadd)
-	register char	*name;
-		BOOL	Hflag;
-		BOOL	forceadd;
+create(register char *name, BOOL Hflag, BOOL forceadd)
 {
 		FINFO	finfo;
 	register FINFO	*info	= &finfo;
@@ -490,13 +482,8 @@ create(name, Hflag, forceadd)
 }
 
 LOCAL void
-createi(sname, name, namlen, info, pathp, last)
-		char	*sname;
-	register char	*name;
-		int	namlen;
-	register FINFO	*info;
-		pathstore_t *pathp;
-		struct pdirs *last;
+createi(char *sname, register char *name, int namlen, register FINFO *info,
+		pathstore_t *pathp, struct pdirs *last)
 {
 		char	lname[PATH_MAX+1];  /* This limit cannot be overruled */
 		TCB	tb;
@@ -754,8 +741,7 @@ out:
 }
 
 EXPORT void
-createlist(state)
-	struct WALK	*state;
+createlist(struct WALK *state)
 {
 	register int	nlen;
 		char	*name;
@@ -798,8 +784,7 @@ createlist(state)
 }
 
 LOCAL BOOL
-get_metainfo(line)
-	char	*line;
+get_metainfo(char *line)
 {
 	char	*p;
 	char	*p2;
@@ -848,11 +833,7 @@ get_metainfo(line)
 }
 
 EXPORT BOOL
-read_symlink(sname, name, info, ptb)
-	char	*sname;
-	char	*name;
-	register FINFO	*info;
-	TCB	*ptb;
+read_symlink(char *sname, char *name, register FINFO *info, TCB *ptb)
 {
 	int	len;
 
@@ -913,8 +894,7 @@ read_symlink(sname, name, info, ptb)
 }
 
 LOCAL LINKS *
-find_link(info)
-	register FINFO	*info;
+find_link(register FINFO *info)
 {
 	register LINKS	*lp;
 
@@ -932,8 +912,7 @@ find_link(info)
  * for a specific file.
  */
 EXPORT BOOL
-last_cpio_link(info)
-	register FINFO	*info;
+last_cpio_link(register FINFO *info)
 {
 	register LINKS	*lp;
 
@@ -952,8 +931,7 @@ last_cpio_link(info)
  * XXX This should be in extract.c
  */
 EXPORT BOOL
-xcpio_link(info)
-	register FINFO	*info;
+xcpio_link(register FINFO *info)
 {
 	register LINKS	*lp;
 		char	*name = info->f_name;
@@ -1002,8 +980,7 @@ xcpio_link(info)
  * has been encountered.
  */
 LOCAL BOOL
-acpio_link(info)
-	register FINFO	*info;
+acpio_link(register FINFO *info)
 {
 		TCB	tb;
 	register TCB	*ptb = info->f_tcb;
@@ -1082,7 +1059,7 @@ acpio_link(info)
  * Flush all SVr4 cpio -Hcrc links that have not yet been archived.
  */
 EXPORT void
-flushlinks()
+flushlinks(void)
 {
 	register LINKS	*lp;
 	register int	i;
@@ -1106,8 +1083,7 @@ flushlinks()
  * Flush a single cpio -Hcrc link.
  */
 LOCAL void
-flush_link(lp)
-	register LINKS	*lp;
+flush_link(register LINKS *lp)
 {
 		TCB	tb;
 		TCB	*ptb;
@@ -1179,11 +1155,7 @@ flush_link(lp)
 #define	ino_from_linkno(n)	(1 +	  ((n) % 0xFFFF))
 
 EXPORT BOOL
-read_link(name, namlen, info, ptb)
-	char	*name;
-	int	namlen;
-	register FINFO	*info;
-	TCB	*ptb;
+read_link(char *name, int namlen, register FINFO *info, TCB *ptb)
 {
 	register LINKS	*lp;
 	static	Ulong	linkno = 0;
@@ -1315,35 +1287,26 @@ read_link(name, namlen, info, ptb)
 
 /* ARGSUSED */
 LOCAL ssize_t
-nullread(vp, cp, amt)
-	void	*vp;
-	char	*cp;
-	size_t	amt;
+nullread(void *vp, char *cp, size_t amt)
 {
 	return (amt);
 }
 
 EXPORT void
-put_file(fp, info)
-	register int	*fp;
-	register FINFO	*info;
+put_file(register int *fp, register FINFO *info)
 {
 	if (nullout) {
-		cr_file(info, (ssize_t(*)__PR((void *, char *, size_t)))nullread,
+		cr_file(info, (ssize_t(*)(void *, char *, size_t))nullread,
 							fp, 0, "reading");
 	} else {
-		cr_file(info, (ssize_t(*)__PR((void *, char *, size_t)))_fileread,
+		cr_file(info, (ssize_t(*)(void *, char *, size_t))_fileread,
 							fp, 0, "reading");
 	}
 }
 
 EXPORT void
-cr_file(info, func, arg, amt, text)
-		FINFO	*info;
-		ssize_t	(*func) __PR((void *, char *, size_t));
-	register void	*arg;
-		long	amt;
-		char	*text;
+cr_file(FINFO *info, ssize_t (*func)(void *, char *, size_t),
+		register void *arg, long amt, char *text)
 {
 	register long	amount;
 	register off_t	blocks;
@@ -1451,14 +1414,8 @@ extern	m_stats	*stats;
 #define	newfs(i)	((i)->f_dev != curfs)
 
 LOCAL void
-put_dir(sname, dname, namlen, info, ptb, pathp, last)
-		char	*sname;
-	register char	*dname;
-	register int	namlen;
-	FINFO	*info;
-	TCB	*ptb;
-	pathstore_t	*pathp;
-	struct pdirs	*last;
+put_dir(char *sname, register char *dname, register int namlen, FINFO *info,
+		TCB *ptb, pathstore_t *pathp, struct pdirs *last)
 {
 	static	int	depth	= -10;
 	static	int	dinit	= 0;
@@ -1823,10 +1780,7 @@ out:
  * This is currently only called in case we did run out of memory.
  */
 LOCAL void
-toolong(dname, name, len)
-	char	*dname;
-	char	*name;
-	size_t	len;
+toolong(char *dname, char *name, size_t len)
 {
 	if (!errhidden(E_NAMETOOLONG, name)) {
 		if (!errwarnonly(E_NAMETOOLONG, name))
@@ -1839,11 +1793,7 @@ toolong(dname, name, len)
 }
 
 LOCAL BOOL
-checkdirexclude(sname, name, namlen, info)
-	char	*sname;
-	char	*name;
-	int	namlen;
-	FINFO	*info;
+checkdirexclude(char *sname, char *name, int namlen, FINFO *info)
 {
 	FINFO	finfo;
 	char	pname[PATH_MAX+1];
@@ -1901,11 +1851,7 @@ notfound:
 }
 
 LOCAL BOOL
-checkexclude(sname, name, namlen, info)
-	char	*sname;
-	char	*name;
-	int	namlen;
-	FINFO	*info;
+checkexclude(char *sname, char *name, int namlen, FINFO *info)
 {
 		int	len;
 	const	char	*fn;
@@ -1953,11 +1899,7 @@ checkexclude(sname, name, namlen, info)
  * XXX errhidden() support not yet implemented.
  */
 EXPORT int
-walkfunc(nm, fs, type, state)
-	char		*nm;
-	struct stat	*fs;
-	int		type;
-	struct WALK	*state;
+walkfunc(char *nm, struct stat *fs, int type, struct WALK *state)
 {
 	if (intr) {
 		state->flags |= WALK_WF_QUIT;
@@ -2003,9 +1945,7 @@ walkfunc(nm, fs, type, state)
 }
 
 LOCAL void
-findcreate(name, state)
-	register char	*name;
-	struct WALK	*state;
+findcreate(register char *name, struct WALK *state)
 {
 	struct stat	statbuf;
 	int		type = WALK_NONE;

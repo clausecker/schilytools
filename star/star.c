@@ -56,58 +56,58 @@ static	UConst char sccsid[] =
 #include "dirtime.h"
 #include "checkerr.h"
 
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	void	star_create	__PR((int ac, char *const *av));
-LOCAL	void	checkdumptype	__PR((GINFO *gp));
-LOCAL	void	init_ddate	__PR((char *name));
-EXPORT	void	copy_create	__PR((int ac, char *const *av));
-LOCAL	int	getfilecount	__PR((int ac, char *const *av, const char *fmt));
-LOCAL	void	getdir		__PR((int *acp, char *const **avp,
-						const char **dirp));
-LOCAL	void	openlist	__PR((void));
-LOCAL	void	check_stdin	__PR((char *name));
-LOCAL	void	susage		__PR((int ret));
-LOCAL	void	usage		__PR((int ret));
-LOCAL	void	xusage		__PR((int ret));
-LOCAL	void	dusage		__PR((int ret));
-LOCAL	void	husage		__PR((int ret));
-LOCAL	void	gargs		__PR((int ac, char *const *av));
-LOCAL	void	star_mkvers	__PR((void));
-LOCAL	void	star_helpvers	__PR((char *name, BOOL help, BOOL xhelp, BOOL prvers));
-LOCAL	void	star_checkopts	__PR((BOOL oldtar, BOOL dodesc, BOOL usetape,
+EXPORT	int	main(int ac, char **av);
+LOCAL	void	star_create(int ac, char *const *av);
+LOCAL	void	checkdumptype(GINFO *gp);
+LOCAL	void	init_ddate(char *name);
+EXPORT	void	copy_create(int ac, char *const *av);
+LOCAL	int	getfilecount(int ac, char *const *av, const char *fmt);
+LOCAL	void	getdir(int *acp, char *const **avp,
+						const char **dirp);
+LOCAL	void	openlist(void);
+LOCAL	void	check_stdin(char *name);
+LOCAL	void	susage(int ret);
+LOCAL	void	usage(int ret);
+LOCAL	void	xusage(int ret);
+LOCAL	void	dusage(int ret);
+LOCAL	void	husage(int ret);
+LOCAL	void	gargs(int ac, char *const *av);
+LOCAL	void	star_mkvers(void);
+LOCAL	void	star_helpvers(char *name, BOOL help, BOOL xhelp, BOOL prvers);
+LOCAL	void	star_checkopts(BOOL oldtar, BOOL dodesc, BOOL usetape,
 					int archive, BOOL no_fifo,
 					const char *paxopts,
-					Llong llbs));
-EXPORT	void	star_verifyopts	__PR((void));
-LOCAL	void	star_nfiles	__PR((int files, int minfiles));
-LOCAL	int	getpaxH		__PR((char *arg, long *valp, int *pac, char *const **pav));
-LOCAL	int	getpaxL		__PR((char *arg, long *valp, int *pac, char *const **pav));
-LOCAL	int	getpaxP		__PR((char *arg, long *valp, int *pac, char *const **pav));
-LOCAL	int	getfind		__PR((char *arg, long *valp, int *pac, char *const **pav));
-LOCAL	int	getpaxpriv	__PR((char *arg, long *valp));
-LOCAL	int	getlldefault	__PR((char *arg, Llong *valp, int mult));
-EXPORT	int	getbnum		__PR((char *arg, Llong *valp));
-EXPORT	int	getknum		__PR((char *arg, Llong *valp));
-EXPORT	int	getknum		__PR((char *arg, Llong *valp));
-LOCAL	int	getenum		__PR((char *arg, long *valp));
-LOCAL	int	addtarfile	__PR((const char *tarfile));
-LOCAL	int	add_diffopt	__PR((char *optstr, long *flagp));
-LOCAL	int	gethdr		__PR((char *optstr, long *typep));
-LOCAL	int	getexclude	__PR((char *arg, long *valp, int *pac, char *const **pav));
+					Llong llbs);
+EXPORT	void	star_verifyopts(void);
+LOCAL	void	star_nfiles(int files, int minfiles);
+LOCAL	int	getpaxH(char *arg, long *valp, int *pac, char *const **pav);
+LOCAL	int	getpaxL(char *arg, long *valp, int *pac, char *const **pav);
+LOCAL	int	getpaxP(char *arg, long *valp, int *pac, char *const **pav);
+LOCAL	int	getfind(char *arg, long *valp, int *pac, char *const **pav);
+LOCAL	int	getpaxpriv(char *arg, long *valp);
+LOCAL	int	getlldefault(char *arg, Llong *valp, int mult);
+EXPORT	int	getbnum(char *arg, Llong *valp);
+EXPORT	int	getknum(char *arg, Llong *valp);
+EXPORT	int	getknum(char *arg, Llong *valp);
+LOCAL	int	getenum(char *arg, long *valp);
+LOCAL	int	addtarfile(const char *tarfile);
+LOCAL	int	add_diffopt(char *optstr, long *flagp);
+LOCAL	int	gethdr(char *optstr, long *typep);
+LOCAL	int	getexclude(char *arg, long *valp, int *pac, char *const **pav);
 #ifdef	USED
-LOCAL	int	addfile		__PR((char *optstr, long *dummy));
+LOCAL	int	addfile(char *optstr, long *dummy);
 #endif
-EXPORT	void	set_signal	__PR((int sig, RETSIGTYPE (*handler)(int)));
-LOCAL	void	exsig		__PR((int sig));
-LOCAL	void	sighup		__PR((int sig));
-LOCAL	void	sigintr		__PR((int sig));
-LOCAL	void	sigquit		__PR((int sig));
-LOCAL	void	getstamp	__PR((void));
-LOCAL	const char *has_cli	__PR((int ac, char *const *av));
-LOCAL	int	get_ptype	__PR((const char *p));
-LOCAL	void	set_ptype	__PR((int *pac, char *const **pav));
-LOCAL	void	docompat	__PR((int *pac, char *const **pav));
-EXPORT	BOOL	ttyerr		__PR((FILE *f));
+EXPORT	void	set_signal(int sig, RETSIGTYPE (*handler)(int));
+LOCAL	void	exsig(int sig);
+LOCAL	void	sighup(int sig);
+LOCAL	void	sigintr(int sig);
+LOCAL	void	sigquit(int sig);
+LOCAL	void	getstamp(void);
+LOCAL	const char *has_cli(int ac, char *const *av);
+LOCAL	int	get_ptype(const char *p);
+LOCAL	void	set_ptype(int *pac, char *const **pav);
+LOCAL	void	docompat(int *pac, char *const **pav);
+EXPORT	BOOL	ttyerr(FILE *f);
 
 #if	defined(SIGDEFER) || defined(SVR4)
 #define	signal	sigset
@@ -372,9 +372,7 @@ extern	char	*opts;
 #endif	/* NO_STAR_MAIN */
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	**av;
+main(int ac, char **av)
 {
 	int		cac  = ac;
 	char *const	*cav = av;
@@ -401,7 +399,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -553,10 +551,10 @@ main(ac, av)
 	 * These functions are called in the inverse set up oder, so checkerrs()
 	 * called last.
 	 */
-	on_comerr((void(*)__PR((int, void *)))checkerrs, (void *)0);
-	on_comerr((void(*)__PR((int, void *)))prstats, (void *)0);
+	on_comerr((void(*)(int, void *))checkerrs, (void *)0);
+	on_comerr((void(*)(int, void *))prstats, (void *)0);
 	if (xflag)
-		on_comerr((void(*)__PR((int, void *)))flushdirtimes, (void *)0);
+		on_comerr((void(*)(int, void *))flushdirtimes, (void *)0);
 #ifdef	FIFO
 	if (use_fifo) {
 		runfifo(oac, oav);	/* Run FIFO, fork() is called here  */
@@ -731,9 +729,7 @@ main(ac, av)
 }
 
 LOCAL void
-star_create(ac, av)
-	int		ac;
-	char	*const *av;
+star_create(int ac, char *const *av)
 {
 	/*
 	 * xflag, tflag, diff_flag will never be TRUE in this case
@@ -916,8 +912,7 @@ star_create(ac, av)
 }
 
 LOCAL void
-checkdumptype(gp)
-	GINFO	*gp;
+checkdumptype(GINFO *gp)
 {
 	FINFO	dinfo;
 	FINFO	ddinfo;
@@ -943,8 +938,7 @@ checkdumptype(gp)
 }
 
 LOCAL void
-init_ddate(name)
-	char	*name;
+init_ddate(char *name)
 {
 	FINFO	ddinfo;
 
@@ -956,9 +950,7 @@ init_ddate(name)
 }
 
 EXPORT void
-copy_create(ac, av)
-	int		ac;
-	char	*const *av;
+copy_create(int ac, char *const *av)
 {
 	int		oac = ac;
 	char *const	*oav = av;
@@ -993,10 +985,7 @@ copy_create(ac, av)
 }
 
 LOCAL int
-getfilecount(ac, av, fmt)
-	int		ac;
-	char	*const *av;
-	const char	*fmt;
+getfilecount(int ac, char *const *av, const char *fmt)
 {
 	int	files = 0;
 
@@ -1009,10 +998,7 @@ getfilecount(ac, av, fmt)
 }
 
 LOCAL void
-getdir(acp, avp, dirp)
-	int		*acp;
-	char *const	**avp;
-	const char	**dirp;
+getdir(int *acp, char *const **avp, const char **dirp)
 {
 	int	len = strlen(opts);
 	char	*dir = NULL;
@@ -1065,7 +1051,7 @@ again:
 }
 
 LOCAL void
-openlist()
+openlist(void)
 {
 	if (streql(listfile, "-")) {
 		check_stdin("list=");
@@ -1076,8 +1062,7 @@ openlist()
 }
 
 LOCAL void
-check_stdin(name)
-	char	*name;
+check_stdin(char *name)
 {
 	if (did_stdin) {
 		comerrno(EX_BAD,
@@ -1092,8 +1077,7 @@ check_stdin(name)
  * Short usage
  */
 LOCAL void
-susage(ret)
-	int	ret;
+susage(int ret)
 {
 #ifdef	STAR_FAT
 	switch (ptype) {
@@ -1130,8 +1114,7 @@ susage(ret)
 }
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 #ifdef	STAR_FAT
 	switch (ptype) {
@@ -1227,8 +1210,7 @@ usage(ret)
 }
 
 LOCAL void
-xusage(ret)
-	int	ret;
+xusage(int ret)
 {
 #ifdef	STAR_FAT
 	switch (ptype) {
@@ -1377,8 +1359,7 @@ xusage(ret)
 #endif	/* NO_STAR_MAIN */
 
 LOCAL void
-dusage(ret)
-	int	ret;
+dusage(int ret)
 {
 	error("Diff options:\n");
 	error("\tnot\t\tif this option is present, exclude listed options\n");
@@ -1427,8 +1408,7 @@ dusage(ret)
 }
 
 LOCAL void
-husage(ret)
-	int	ret;
+husage(int ret)
 {
 	error("Header types (default marked with '*'):\n");
 	hdr_usage();
@@ -1438,9 +1418,7 @@ husage(ret)
 
 #ifndef	NO_STAR_MAIN
 LOCAL void
-gargs(ac, av)
-	int		ac;
-	char	*const *av;
+gargs(int ac, char *const *av)
 {
 	int	files	 = 0;
 	int	minfiles = 1;
@@ -1785,7 +1763,7 @@ BOOL	Ointeractive	 = FALSE;
 #endif	/* NO_STAR_MAIN */
 
 LOCAL void
-star_mkvers()
+star_mkvers(void)
 {
 	char	buf[512];
 extern	char	strvers[];
@@ -1803,11 +1781,7 @@ extern	char	dvers[];
 }
 
 LOCAL void
-star_helpvers(name, help, xhelp, prvers)
-	char	*name;
-	BOOL	help;
-	BOOL	xhelp;
-	BOOL	prvers;
+star_helpvers(char *name, BOOL help, BOOL xhelp, BOOL prvers)
 {
 	if (help)
 		usage(0);
@@ -1845,14 +1819,8 @@ star_helpvers(name, help, xhelp, prvers)
 }
 
 LOCAL void
-star_checkopts(oldtar, dodesc, usetape, archive, no_fifo, paxopts, llbs)
-	BOOL		oldtar;		/* -O oldtar option		*/
-	BOOL		dodesc;		/* -dodesc descend dirs from listfile */
-	BOOL		usetape;	/* -T usetape option		*/
-	int		archive;	/* -0 .. -9 archive option	*/
-	BOOL		no_fifo;	/* -no-fifo option		*/
-	const char *	paxopts;	/* -pax-o / -o option		*/
-	Llong		llbs;		/* blocks= option		*/
+star_checkopts(BOOL oldtar, BOOL dodesc, BOOL usetape, int archive,
+		BOOL no_fifo, const char *paxopts, Llong llbs)
 {
 	int	n;
 
@@ -2204,7 +2172,7 @@ star_checkopts(oldtar, dodesc, usetape, archive, no_fifo, paxopts, llbs)
 }
 
 EXPORT void
-star_verifyopts()
+star_verifyopts(void)
 {
 	if (cflag && (props.pr_flags & PR_LINK_DATA) == 0)
 		linkdata = FALSE;
@@ -2228,9 +2196,7 @@ star_verifyopts()
 }
 
 LOCAL void
-star_nfiles(files, minfiles)
-	int	files;
-	int	minfiles;
+star_nfiles(int files, int minfiles)
 {
 	if (cflag || copyflag) {
 		if (copyflag && !tflag)
@@ -2246,11 +2212,7 @@ star_nfiles(files, minfiles)
 
 /* ARGSUSED */
 LOCAL int
-getpaxH(arg, valp, pac, pav)
-	char	*arg;
-	long	*valp;
-	int	*pac;
-	char	*const	**pav;
+getpaxH(char *arg, long *valp, int *pac, char *const **pav)
 {
 #ifdef	GETARG_DEBUG
 	error("paxH\n");
@@ -2265,11 +2227,7 @@ getpaxH(arg, valp, pac, pav)
 
 /* ARGSUSED */
 LOCAL int
-getpaxL(arg, valp, pac, pav)
-	char	*arg;
-	long	*valp;
-	int	*pac;
-	char	*const	**pav;
+getpaxL(char *arg, long *valp, int *pac, char *const **pav)
 {
 #ifdef	GETARG_DEBUG
 	error("paxL\n");
@@ -2284,11 +2242,7 @@ getpaxL(arg, valp, pac, pav)
 
 /* ARGSUSED */
 LOCAL int
-getpaxP(arg, valp, pac, pav)
-	char	*arg;
-	long	*valp;
-	int	*pac;
-	char	*const	**pav;
+getpaxP(char *arg, long *valp, int *pac, char *const **pav)
 {
 #ifdef	GETARG_DEBUG
 	error("paxP\n");
@@ -2303,11 +2257,7 @@ getpaxP(arg, valp, pac, pav)
 
 /* ARGSUSED */
 LOCAL int
-getfind(arg, valp, pac, pav)
-	char	*arg;
-	long	*valp;	/* Not used until we introduce a ptr to opt struct */
-	int	*pac;
-	char	*const	**pav;
+getfind(char *arg, long *valp, int *pac, char *const **pav)
 {
 #ifdef	USE_FIND
 	dofind = TRUE;
@@ -2322,9 +2272,7 @@ getfind(arg, valp, pac, pav)
 
 /* ARGSUSED */
 LOCAL int
-getpaxpriv(arg, valp)
-	char	*arg;
-	long	*valp;	/* Not used until we introduce a ptr to opt struct */
+getpaxpriv(char *arg, long *valp)
 {
 	register char	*p = arg;
 	register char	c;
@@ -2377,10 +2325,7 @@ getpaxpriv(arg, valp)
 }
 
 LOCAL int
-getlldefault(arg, valp, mult)
-	char	*arg;
-	Llong	*valp;
-	int	mult;
+getlldefault(char *arg, Llong *valp, int mult)
 {
 	int	ret = 1;
 	int	len = strlen(arg);
@@ -2399,25 +2344,19 @@ getlldefault(arg, valp, mult)
 }
 
 EXPORT int
-getbnum(arg, valp)
-	char	*arg;
-	Llong	*valp;
+getbnum(char *arg, Llong *valp)
 {
 	return (getlldefault(arg, valp, 512));
 }
 
 EXPORT int
-getknum(arg, valp)
-	char	*arg;
-	Llong	*valp;
+getknum(char *arg, Llong *valp)
 {
 	return (getlldefault(arg, valp, 1024));
 }
 
 LOCAL int
-getenum(arg, valp)
-	char	*arg;
-	long	*valp;
+getenum(char *arg, long *valp)
 {
 	int ret = getnum(arg, valp);
 
@@ -2427,8 +2366,7 @@ getenum(arg, valp)
 }
 
 LOCAL int
-addtarfile(tarfile)
-	const char	*tarfile;
+addtarfile(const char *tarfile)
 {
 #ifdef	ADDARG_DEBUG
 	if (debug)
@@ -2447,9 +2385,7 @@ addtarfile(tarfile)
 }
 
 LOCAL int
-add_diffopt(optstr, flagp)
-	char	*optstr;
-	long	*flagp;
+add_diffopt(char *optstr, long *flagp)
 {
 	char	*ep;
 	char	*np;
@@ -2569,9 +2505,7 @@ add_diffopt(optstr, flagp)
 }
 
 LOCAL int
-gethdr(optstr, typep)
-	char	*optstr;
-	long	*typep;
+gethdr(char *optstr, long *typep)
 {
 	BOOL	swapped = FALSE;
 	long	type	= H_UNDEF;
@@ -2596,11 +2530,7 @@ gethdr(optstr, typep)
 
 /* ARGSUSED */
 LOCAL int
-getexclude(arg, valp, pac, pav)
-	char	*arg;
-	long	*valp;
-	int	*pac;
-	char	*const	**pav;
+getexclude(char *arg, long *valp, int *pac, char *const **pav)
 {
 	FILE	*xf;
 
@@ -2622,9 +2552,7 @@ getexclude(arg, valp, pac, pav)
  *	anymore.
  */
 LOCAL int
-addfile(optstr, dummy)
-	char	*optstr;
-	long	*dummy;
+addfile(char *optstr, long *dummy)
 {
 	char	*p;
 
@@ -2655,9 +2583,7 @@ addfile(optstr, dummy)
 #endif
 
 EXPORT void
-set_signal(sig, handler)
-	int		sig;
-	RETSIGTYPE	(*handler)	__PR((int));
+set_signal(int sig, RETSIGTYPE (*handler)(int))
 {
 #if	defined(HAVE_SIGPROCMASK) && defined(SA_RESTART)
 	struct sigaction sa;
@@ -2681,8 +2607,7 @@ set_signal(sig, handler)
 }
 
 LOCAL void
-exsig(sig)
-	int	sig;
+exsig(int sig)
 {
 	(void) signal(sig, SIG_DFL);
 	kill(getpid(), sig);
@@ -2690,8 +2615,7 @@ exsig(sig)
 
 /* ARGSUSED */
 LOCAL void
-sighup(sig)
-	int	sig;
+sighup(int sig)
 {
 #ifdef	SIGHUP
 	set_signal(SIGHUP, sighup);
@@ -2704,8 +2628,7 @@ sighup(sig)
 
 /* ARGSUSED */
 LOCAL void
-sigintr(sig)
-	int	sig;
+sigintr(int sig)
 {
 #ifdef	SIGINT
 	set_signal(SIGINT, sigintr);
@@ -2718,8 +2641,7 @@ sigintr(sig)
 
 /* ARGSUSED */
 LOCAL void
-sigquit(sig)
-	int	sig;
+sigquit(int sig)
 {
 	/*
 	 * sig may be either SIGQUIT or SIGINFO (*BSD only).
@@ -2729,7 +2651,7 @@ sigquit(sig)
 }
 
 LOCAL void
-getstamp()
+getstamp(void)
 {
 	FINFO	finfo;
 	BOOL	ofollow = follow;
@@ -2744,9 +2666,7 @@ getstamp()
 }
 
 LOCAL const char *
-has_cli(ac, av)
-	int	ac;
-	char	*const *av;
+has_cli(int ac, char *const *av)
 {
 	if (ac > 1) {
 		const char	*p = av[1];
@@ -2772,8 +2692,7 @@ LOCAL struct clis {
 };
 
 LOCAL int
-get_ptype(p)
-	const char	*p;
+get_ptype(const char *p)
 {
 	struct	clis	*clp = clis;
 
@@ -2787,9 +2706,7 @@ get_ptype(p)
 }
 
 LOCAL void
-set_ptype(pac, pav)
-	int	*pac;
-	char	*const **pav;
+set_ptype(int *pac, char *const **pav)
 {
 	int	ac		= *pac;
 	char	*const *av	= *pav;
@@ -2943,9 +2860,7 @@ const	char	*p;
  */
 /* END CSTYLED */
 LOCAL void
-docompat(pac, pav)
-	int	*pac;
-	char	*const **pav;
+docompat(int *pac, char *const **pav)
 {
 	int	ac		= *pac;
 	char	*const *av	= *pav;
@@ -3087,8 +3002,7 @@ const	char	*p;
 }
 
 EXPORT BOOL
-ttyerr(f)
-	FILE	*f;
+ttyerr(FILE *f)
 {
 	/*
 	 * We may get EIO in case that we received an ignored SIGTTIN.

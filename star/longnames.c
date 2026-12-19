@@ -39,22 +39,19 @@ static	UConst char sccsid[] =
 
 extern	BOOL	no_dirslash;
 
-LOCAL	void	enametoolong	__PR((char *name, int len, int maxlen));
-LOCAL	char	*split_posix_name __PR((char *name, int namlen, int add));
-EXPORT	BOOL	name_to_tcb	__PR((FINFO *info, TCB *ptb));
-EXPORT	void	tcb_to_name	__PR((TCB *ptb, FINFO *info));
-EXPORT	void	tcb_undo_split	__PR((TCB *ptb, FINFO *info));
-EXPORT	int	tcb_to_longname	__PR((TCB *ptb, FINFO *info));
-EXPORT	void	write_longnames	__PR((FINFO *info));
-LOCAL	void	put_longname	__PR((FINFO *info,
+LOCAL	void	enametoolong(char *name, int len, int maxlen);
+LOCAL	char	*split_posix_name(char *name, int namlen, int add);
+EXPORT	BOOL	name_to_tcb(FINFO *info, TCB *ptb);
+EXPORT	void	tcb_to_name(TCB *ptb, FINFO *info);
+EXPORT	void	tcb_undo_split(TCB *ptb, FINFO *info);
+EXPORT	int	tcb_to_longname(TCB *ptb, FINFO *info);
+EXPORT	void	write_longnames(FINFO *info);
+LOCAL	void	put_longname(FINFO *info,
 					char *name, int namelen, char *tname,
-							Ulong  xftype));
+							Ulong  xftype);
 
 LOCAL void
-enametoolong(name, len, maxlen)
-	char	*name;
-	int	len;
-	int	maxlen;
+enametoolong(char *name, int len, int maxlen)
 {
 	if (!errhidden(E_NAMETOOLONG, name)) {
 		if (!errwarnonly(E_NAMETOOLONG, name))
@@ -67,10 +64,7 @@ enametoolong(name, len, maxlen)
 
 
 LOCAL char *
-split_posix_name(name, namlen, add)
-	char	*name;
-	int	namlen;
-	int	add;
+split_posix_name(char *name, int namlen, int add)
 {
 	register char	*low;	/* Lower margin to start searching for '/' */
 	register char	*high;	/* Upper margin to start searching for '/' */
@@ -139,9 +133,7 @@ error("solved: add: %d prefix: %d suffix: %d\n",
  * Es ist sichergestelt, daß namelen >= 1 ist.
  */
 EXPORT BOOL
-name_to_tcb(info, ptb)
-	FINFO	*info;
-	TCB	*ptb;
+name_to_tcb(FINFO *info, TCB *ptb)
 {
 	char	*name = info->f_name;
 	int	namelen = info->f_namelen;
@@ -225,9 +217,7 @@ name_to_tcb(info, ptb)
  * kludge for 100 char linknames does not make problems.
  */
 EXPORT void
-tcb_to_name(ptb, info)
-	TCB	*ptb;
-	FINFO	*info;
+tcb_to_name(TCB *ptb, FINFO *info)
 {
 	/*
 	 * Name has already been set up from somwhere else.
@@ -267,9 +257,7 @@ tcb_to_name(ptb, info)
 }
 
 EXPORT void
-tcb_undo_split(ptb, info)
-	TCB	*ptb;
-	FINFO	*info;
+tcb_undo_split(TCB *ptb, FINFO *info)
 {
 	fillbytes(ptb->dbuf.t_name, NAMSIZ, '\0');
 	fillbytes(ptb->dbuf.t_prefix, props.pr_maxprefix, '\0');
@@ -298,9 +286,7 @@ char	longlinkname[PATH_MAX+1];
 #endif
 
 EXPORT int
-tcb_to_longname(ptb, info)
-	register TCB	*ptb;
-	register FINFO	*info;
+tcb_to_longname(register TCB *ptb, register FINFO *info)
 {
 	move_t	move;
 	Ullong	ull;
@@ -370,8 +356,7 @@ tcb_to_longname(ptb, info)
 }
 
 EXPORT void
-write_longnames(info)
-	register FINFO	*info;
+write_longnames(register FINFO *info)
 {
 	/*
 	 * XXX Should test for F_LONGNAME & F_FLONGLINK
@@ -389,12 +374,7 @@ write_longnames(info)
 }
 
 LOCAL void
-put_longname(info, name, namelen, tname, xftype)
-	FINFO	*info;
-	char	*name;
-	int	namelen;
-	char	*tname;
-	Ulong	xftype;
+put_longname(FINFO *info, char *name, int namelen, char *tname, Ulong xftype)
 {
 	FINFO	finfo;
 	TCB	tb;

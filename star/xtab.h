@@ -26,7 +26,7 @@
 #include <schily/types.h>
 #endif
 
-typedef	void (*xt_function)	__PR((FINFO *, char *, int, char *, size_t));
+typedef	void (*xt_function)(FINFO *, char *, int, char *, size_t);
 
 typedef struct {
 	char		*x_name;

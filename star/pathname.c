@@ -31,29 +31,25 @@ static	UConst char sccsid[] =
 
 #include "pathname.h"
 
-EXPORT	int		strlcpy_pspace	__PR((FILE *f, pathstore_t *pathp,
-						const char *nm, size_t nlen));
-EXPORT	int		strcpy_pspace	__PR((FILE *f, pathstore_t *pathp,
-							const char *nm));
-EXPORT	int		init_pspace	__PR((FILE *f, pathstore_t *pathp));
-EXPORT	void		free_pspace	__PR((pathstore_t *pathp));
-EXPORT	ssize_t		incr_pspace	__PR((FILE *f, pathstore_t *pathp,
-								size_t amt));
-EXPORT	ssize_t		grow_pspace	__PR((FILE *f, pathstore_t *pathp,
-								size_t amt));
-EXPORT	ssize_t		set_pspace	__PR((FILE *f, pathstore_t *pathp,
-								size_t amt));
+EXPORT	int		strlcpy_pspace(FILE *f, pathstore_t *pathp,
+						const char *nm, size_t nlen);
+EXPORT	int		strcpy_pspace(FILE *f, pathstore_t *pathp,
+							const char *nm);
+EXPORT	int		init_pspace(FILE *f, pathstore_t *pathp);
+EXPORT	void		free_pspace(pathstore_t *pathp);
+EXPORT	ssize_t		incr_pspace(FILE *f, pathstore_t *pathp,
+								size_t amt);
+EXPORT	ssize_t		grow_pspace(FILE *f, pathstore_t *pathp,
+								size_t amt);
+EXPORT	ssize_t		set_pspace(FILE *f, pathstore_t *pathp,
+								size_t amt);
 
 /*
  * Copy string "nm" with size "nlen" into pathstore_t.
  * Grow pathstore_t object if needed.
  */
 EXPORT int
-strlcpy_pspace(f, pathp, nm, nlen)
-	FILE		*f;
-	pathstore_t	*pathp;
-	const char	*nm;
-	size_t		nlen;
+strlcpy_pspace(FILE *f, pathstore_t *pathp, const char *nm, size_t nlen)
 {
 	BOOL	with_len = TRUE;
 
@@ -84,10 +80,7 @@ strlcpy_pspace(f, pathp, nm, nlen)
  * Grow pathstore_t object if needed.
  */
 EXPORT int
-strcpy_pspace(f, pathp, nm)
-	FILE		*f;
-	pathstore_t	*pathp;
-	const char	*nm;
+strcpy_pspace(FILE *f, pathstore_t *pathp, const char *nm)
 {
 	return (strlcpy_pspace(f, pathp, nm, (size_t)-1));
 }
@@ -97,8 +90,7 @@ strcpy_pspace(f, pathp, nm)
  * Set initial size to PS_INCR.
  */
 EXPORT void
-clear_pspace(pathp)
-	pathstore_t	*pathp;
+clear_pspace(pathstore_t *pathp)
 {
 	pathp->ps_path = NULL;
 	pathp->ps_size = 0;
@@ -110,9 +102,7 @@ clear_pspace(pathp)
  * Set initial size to PS_INCR.
  */
 EXPORT int
-init_pspace(f, pathp)
-	FILE		*f;
-	pathstore_t	*pathp;
+init_pspace(FILE *f, pathstore_t *pathp)
 {
 	sigjmps_t	*jmp = JM_RETURN;
 
@@ -138,10 +128,7 @@ init_pspace(f, pathp)
  * This may shrink or grow the object.
  */
 EXPORT ssize_t
-set_pspace(f, pathp, amt)
-	FILE		*f;
-	pathstore_t	*pathp;
-	size_t		amt;
+set_pspace(FILE *f, pathstore_t *pathp, size_t amt)
 {
 	size_t	nsize;
 	char	*new;
@@ -182,10 +169,7 @@ ok:
  * This may shrink or grow the object.
  */
 EXPORT ssize_t
-incr_pspace(f, pathp, amt)
-	FILE		*f;
-	pathstore_t	*pathp;
-	size_t		amt;
+incr_pspace(FILE *f, pathstore_t *pathp, size_t amt)
 {
 	return (set_pspace(f, pathp, pathp->ps_size + amt));
 }
@@ -195,10 +179,7 @@ incr_pspace(f, pathp, amt)
  * This may only grow the object.
  */
 EXPORT ssize_t
-grow_pspace(f, pathp, amt)
-	FILE		*f;
-	pathstore_t	*pathp;
-	size_t		amt;
+grow_pspace(FILE *f, pathstore_t *pathp, size_t amt)
 {
 	if (pathp->ps_size >= amt)
 		return (pathp->ps_size);
@@ -209,8 +190,7 @@ grow_pspace(f, pathp, amt)
  * Destroy a pathstore_t object.
  */
 EXPORT void
-free_pspace(pathp)
-	pathstore_t	*pathp;
+free_pspace(pathstore_t *pathp)
 {
 	if (pathp->ps_path)
 		free(pathp->ps_path);

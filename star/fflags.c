@@ -138,14 +138,14 @@ static	UConst char sccsid[] =
 
 #endif	/* __linux__ */
 
-EXPORT	void	opt_fflags	__PR((void));
-EXPORT	void	get_fflags	__PR((FINFO *info));
-EXPORT	void	set_fflags	__PR((FINFO *info));
-EXPORT	char	*textfromflags	__PR((FINFO *info, char *buf));
-EXPORT	int	texttoflags	__PR((FINFO *info, char *buf));
+EXPORT	void	opt_fflags(void);
+EXPORT	void	get_fflags(FINFO *info);
+EXPORT	void	set_fflags(FINFO *info);
+EXPORT	char	*textfromflags(FINFO *info, char *buf);
+EXPORT	int	texttoflags(FINFO *info, char *buf);
 
 EXPORT void
-opt_fflags()
+opt_fflags(void)
 {
 	/*	Linux							*BSD */
 #if (defined(__linux__) && defined(FS_IOC_GETFLAGS)) || defined(HAVE_ST_FLAGS)
@@ -154,8 +154,7 @@ opt_fflags()
 }
 
 EXPORT void
-get_fflags(info)
-	register FINFO	*info;
+get_fflags(register FINFO *info)
 {
 #if defined(__linux__) && defined(FS_IOC_GETFLAGS)
 	int	f;
@@ -179,8 +178,7 @@ get_fflags(info)
 }
 
 EXPORT void
-set_fflags(info)
-	register FINFO	*info;
+set_fflags(register FINFO *info)
 {
 /*
  * Be careful: True64 includes a chflags() stub but no #defines for st_flags
@@ -402,9 +400,7 @@ LOCAL struct {
  * for a single flag may be <= 16 bytes.
  */
 EXPORT char *
-textfromflags(info, buf)
-	register FINFO	*info;
-	register char	*buf;
+textfromflags(register FINFO *info, register char *buf)
 {
 	register Ulong	flags = info->f_fflags;
 	register char	*n;
@@ -428,9 +424,7 @@ textfromflags(info, buf)
 }
 
 EXPORT int
-texttoflags(info, buf)
-	register FINFO	*info;
-	register char	*buf;
+texttoflags(register FINFO *info, register char *buf)
 {
 	register char	*p;
 	register char	*sep;

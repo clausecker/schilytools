@@ -85,28 +85,28 @@ extern	BOOL	doxattr;
 extern	BOOL	dolxattr;
 extern	BOOL	dofflags;
 
-EXPORT	BOOL	_getinfo	__PR((char *name, FINFO *info));
-EXPORT	BOOL	_lgetinfo	__PR((char *name, FINFO *info));
-EXPORT	BOOL	getinfo		__PR((char *name, FINFO *info));
+EXPORT	BOOL	_getinfo(char *name, FINFO *info);
+EXPORT	BOOL	_lgetinfo(char *name, FINFO *info);
+EXPORT	BOOL	getinfo(char *name, FINFO *info);
 #ifdef	HAVE_FSTATAT
-EXPORT	BOOL	getinfoat	__PR((int fd, char *name, FINFO *info));
+EXPORT	BOOL	getinfoat(int fd, char *name, FINFO *info);
 #endif
-EXPORT	BOOL	getstat		__PR((char *name, struct stat *sp));
-EXPORT	BOOL	stat_to_info	__PR((int fd, struct stat *sp, FINFO *info));
-LOCAL	void	print_badnsec	__PR((FINFO *info, char *name, long val));
-EXPORT	void	checkarch	__PR((FILE *f));
-EXPORT	BOOL	archisnull	__PR((const char *name));
-EXPORT	BOOL	samefile	__PR((FILE *fp1, FILE *fp2));
-EXPORT	void	setmodes	__PR((FINFO *info));
-LOCAL	int	sutimes		__PR((char *name, FINFO *info, BOOL asymlink));
-EXPORT	int	snulltimes	__PR((char *name, FINFO *info));
-EXPORT	int	sxsymlink	__PR((char *name, FINFO *info));
-EXPORT	int	rs_acctime	__PR((int fd, FINFO *info));
-EXPORT	void	setdirmodes	__PR((char *name, mode_t mode));
-EXPORT	mode_t	osmode		__PR((mode_t tarmode));
+EXPORT	BOOL	getstat(char *name, struct stat *sp);
+EXPORT	BOOL	stat_to_info(int fd, struct stat *sp, FINFO *info);
+LOCAL	void	print_badnsec(FINFO *info, char *name, long val);
+EXPORT	void	checkarch(FILE *f);
+EXPORT	BOOL	archisnull(const char *name);
+EXPORT	BOOL	samefile(FILE *fp1, FILE *fp2);
+EXPORT	void	setmodes(FINFO *info);
+LOCAL	int	sutimes(char *name, FINFO *info, BOOL asymlink);
+EXPORT	int	snulltimes(char *name, FINFO *info);
+EXPORT	int	sxsymlink(char *name, FINFO *info);
+EXPORT	int	rs_acctime(int fd, FINFO *info);
+EXPORT	void	setdirmodes(char *name, mode_t mode);
+EXPORT	mode_t	osmode(mode_t tarmode);
 #ifdef	HAVE_POSIX_MODE_BITS	/* st_mode bits are equal to TAR mode bits */
 #else
-LOCAL	int	dolchmodat	__PR((char *name, mode_t tarmode, int flag));
+LOCAL	int	dolchmodat(char *name, mode_t tarmode, int flag);
 #endif
 
 #ifdef	HAVE_POSIX_MODE_BITS	/* st_mode bits are equal to TAR mode bits */
@@ -139,9 +139,7 @@ LOCAL	int	dolchmodat	__PR((char *name, mode_t tarmode, int flag));
  * Simple getinfo() variant.
  */
 EXPORT BOOL
-_getinfo(name, info)
-	char	*name;
-	register FINFO	*info;
+_getinfo(char *name, register FINFO *info)
 {
 	BOOL	ret;
 	BOOL	odoacl = doacl;
@@ -162,9 +160,7 @@ _getinfo(name, info)
  * Simple getinfo() variant using lstat()
  */
 EXPORT BOOL
-_lgetinfo(name, info)
-	char	*name;
-	register FINFO	*info;
+_lgetinfo(char *name, register FINFO *info)
 {
 	BOOL	ret;
 	BOOL	ofollow = follow;
@@ -183,9 +179,7 @@ _lgetinfo(name, info)
 }
 
 EXPORT BOOL
-getinfo(name, info)
-	char	*name;
-	register FINFO	*info;
+getinfo(char *name, register FINFO *info)
 {
 	struct stat	stbuf;
 
@@ -214,10 +208,7 @@ newstat:
 
 #ifdef	HAVE_FSTATAT
 EXPORT BOOL
-getinfoat(fd, name, info)
-	int	fd;
-	char	*name;
-	register FINFO	*info;
+getinfoat(int fd, char *name, register FINFO *info)
 {
 	struct stat	stbuf;
 
@@ -246,9 +237,7 @@ newstat:
 #endif
 
 EXPORT BOOL
-getstat(name, sp)
-	char		*name;
-	struct stat	*sp;
+getstat(char *name, struct stat *sp)
 {
 newstat:
 	if (paxfollow) {
@@ -272,10 +261,7 @@ newstat:
 }
 
 EXPORT BOOL
-stat_to_info(fd, sp, info)
-	int	fd;
-	struct stat *sp;
-	FINFO	*info;
+stat_to_info(int fd, struct stat *sp, FINFO *info)
 {
 	BOOL		first = TRUE;
 
@@ -627,10 +613,7 @@ again:
 }
 
 LOCAL void
-print_badnsec(info, name, val)
-	FINFO	*info;
-	char	*name;
-	long	val;
+print_badnsec(FINFO *info, char *name, long val)
 {
 	errmsgno(EX_BAD, "Bad '%s' nanosecond value %ld for '%s'.\n",
 		name, val, info->f_name);
@@ -638,8 +621,7 @@ print_badnsec(info, name, val)
 
 
 EXPORT void
-checkarch(f)
-	FILE	*f;
+checkarch(FILE *f)
 {
 	struct stat	stbuf;
 	extern	dev_t	tape_dev;
@@ -670,8 +652,7 @@ checkarch(f)
 }
 
 EXPORT BOOL
-archisnull(name)
-	const char	*name;
+archisnull(const char *name)
 {
 	struct stat	stbuf;
 	struct stat	stnull;
@@ -696,9 +677,7 @@ archisnull(name)
 }
 
 EXPORT BOOL
-samefile(fp1, fp2)
-	FILE	*fp1;
-	FILE	*fp2;
+samefile(FILE *fp1, FILE *fp2)
 {
 	struct stat	stbuf1;
 	struct stat	stbuf2;
@@ -719,8 +698,7 @@ samefile(fp1, fp2)
 }
 
 EXPORT void
-setmodes(info)
-	register FINFO	*info;
+setmodes(register FINFO *info)
 {
 	BOOL	didutimes = FALSE;
 	BOOL	asymlink = is_symlink(info);
@@ -842,14 +820,11 @@ setmodes(info)
 	}
 }
 
-EXPORT	int	xutimes		__PR((char *name, struct timespec *tp,
-					BOOL asymlink));
+EXPORT	int	xutimes(char *name, struct timespec *tp,
+					BOOL asymlink);
 
 LOCAL int
-sutimes(name, info, asymlink)
-	char	*name;
-	FINFO	*info;
-	BOOL	asymlink;
+sutimes(char *name, FINFO *info, BOOL asymlink)
 {
 	struct  timespec curtime;
 	struct	timespec tp[3];
@@ -876,9 +851,7 @@ sutimes(name, info, asymlink)
 }
 
 EXPORT int
-snulltimes(name, info)
-	char	*name;
-	FINFO	*info;
+snulltimes(char *name, FINFO *info)
 {
 	struct	timespec tp[3];
 
@@ -891,10 +864,7 @@ snulltimes(name, info)
  * This is what we use in star as the default.
  */
 EXPORT int
-xutimes(name, tp, asymlink)
-	char	*name;
-	struct	timespec tp[3];
-	BOOL	asymlink;
+xutimes(char *name, struct timespec tp[3], BOOL asymlink)
 {
 	struct  timespec curtime;
 	struct  timespec pasttime;
@@ -939,9 +909,7 @@ xutimes(name, tp, asymlink)
 }
 
 EXPORT int
-sxsymlink(name, info)
-	char	*name;
-	FINFO	*info;
+sxsymlink(char *name, FINFO *info)
 {
 #ifdef	HAVE_SYMLINK
 	struct	timespec tp[3];
@@ -1015,9 +983,7 @@ sxsymlink(name, info)
 #endif
 
 EXPORT int
-rs_acctime(fd, info)
-		int	fd;
-	register FINFO	*info;
+rs_acctime(int fd, register FINFO *info)
 {
 #ifdef	_FIOSATIME
 	struct timeval	atv;
@@ -1057,13 +1023,7 @@ rs_acctime(fd, info)
 #endif
 
 EXPORT void
-#ifdef	PROTOTYPES
 setdirmodes(char *name, mode_t tarmode)
-#else
-setdirmodes(name, tarmode)
-	char	*name;
-	mode_t	tarmode;
-#endif
 {
 	register mode_t		_osmode;
 
@@ -1080,12 +1040,7 @@ setdirmodes(name, tarmode)
 
 
 EXPORT mode_t
-#ifdef	PROTOTYPES
 osmode(register mode_t tarmode)
-#else
-osmode(tarmode)
-	register mode_t		tarmode;
-#endif
 {
 	register mode_t		_osmode;
 
@@ -1097,14 +1052,7 @@ osmode(tarmode)
 #else
 #undef	lchmodat
 LOCAL int
-#ifdef	PROTOTYPES
 dolchmodat(register char *name, register mode_t tarmode, int flag)
-#else
-dolchmodat(name, tarmode, flag)
-	register char		*name;
-	register mode_t		tarmode;
-		int		flag;
-#endif
 {
 	register mode_t		_osmode;
 

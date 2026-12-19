@@ -144,46 +144,46 @@ long	low;
 
 LOCAL	int	waitchan;	/* Current waiting channel for debugging */
 
-EXPORT	void	initfifo	__PR((void));
-LOCAL	void	fifo_setparams	__PR((void));
-EXPORT	void	fifo_ibs_shrink	__PR((long newsize));
-EXPORT	void	runfifo		__PR((int ac, char *const *av));
+EXPORT	void	initfifo(void);
+LOCAL	void	fifo_setparams(void);
+EXPORT	void	fifo_ibs_shrink(long newsize);
+EXPORT	void	runfifo(int ac, char *const *av);
 #ifdef	HANG_DEBUG
-LOCAL	char	*prgflags	__PR((int f, char *fbuf));
-LOCAL	char	*preflags	__PR((int f, char *fbuf));
-LOCAL	char	*prpflags	__PR((int f, char *fbuf));
+LOCAL	char	*prgflags(int f, char *fbuf);
+LOCAL	char	*preflags(int f, char *fbuf);
+LOCAL	char	*prpflags(int f, char *fbuf);
 #endif
-EXPORT	void	fifo_prmp	__PR((int sig));
-EXPORT	void	fifo_stats	__PR((void));
-LOCAL	int	swait		__PR((int f, int chan));
-LOCAL	int	swakeup		__PR((int f, int c));
-EXPORT	size_t	fifo_amount	__PR((void));
-EXPORT	long	fifo_iwait	__PR((long amount));
-EXPORT	void	fifo_owake	__PR((long amount));
-EXPORT	void	fifo_oflush	__PR((void));
-EXPORT	void	fifo_oclose	__PR((void));
-EXPORT	long	fifo_owait	__PR((long amount));
-EXPORT	void	fifo_iwake	__PR((long amt));
-EXPORT	void	fifo_reelwake	__PR((void));
-EXPORT	void	fifo_resume	__PR((void));
-EXPORT	void	fifo_sync	__PR((long size));
-EXPORT	void	fifo_chitape	__PR((void));
-EXPORT	void	fifo_chotape	__PR((void));
-LOCAL	void	do_in		__PR((void));
-LOCAL	void	do_out		__PR((void));
-LOCAL	void	fbit_nclear	__PR((bitstr_t *name, long startb, long stopb));
+EXPORT	void	fifo_prmp(int sig);
+EXPORT	void	fifo_stats(void);
+LOCAL	int	swait(int f, int chan);
+LOCAL	int	swakeup(int f, int c);
+EXPORT	size_t	fifo_amount(void);
+EXPORT	long	fifo_iwait(long amount);
+EXPORT	void	fifo_owake(long amount);
+EXPORT	void	fifo_oflush(void);
+EXPORT	void	fifo_oclose(void);
+EXPORT	long	fifo_owait(long amount);
+EXPORT	void	fifo_iwake(long amt);
+EXPORT	void	fifo_reelwake(void);
+EXPORT	void	fifo_resume(void);
+EXPORT	void	fifo_sync(long size);
+EXPORT	void	fifo_chitape(void);
+EXPORT	void	fifo_chotape(void);
+LOCAL	void	do_in(void);
+LOCAL	void	do_out(void);
+LOCAL	void	fbit_nclear(bitstr_t *name, long startb, long stopb);
 #ifdef	USE_MMAP
-LOCAL	char	*mkshare	__PR((long size));
+LOCAL	char	*mkshare(long size);
 #endif
 #ifdef	USE_USGSHM
-LOCAL	char	*mkshm		__PR((long size));
+LOCAL	char	*mkshm(long size);
 #endif
 #ifdef	USE_OS2SHM
-LOCAL	char	*mkos2shm	__PR((long size));
+LOCAL	char	*mkos2shm(long size);
 #endif
 #ifdef	USE_BEOS_AREAS
-LOCAL	char	*mkbeosshm	__PR((long size));
-LOCAL	void	beosshm_child	__PR((void));
+LOCAL	char	*mkbeosshm(long size);
+LOCAL	void	beosshm_child(void);
 #endif
 
 /*
@@ -193,7 +193,7 @@ LOCAL	void	beosshm_child	__PR((void));
  * It just allocates the FIFO buffer and initializes the data structures.
  */
 EXPORT void
-initfifo()
+initfifo(void)
 {
 extern	BOOL	cflag;
 	int	pagesize;
@@ -353,7 +353,7 @@ extern	BOOL	cflag;
 }
 
 LOCAL void
-fifo_setparams()
+fifo_setparams(void)
 {
 	if (mp == NULL) {
 		comerrno(EX_BAD, "Panic: NULL fifo parameter structure.\n");
@@ -386,8 +386,7 @@ fifo_setparams()
 }
 
 EXPORT void
-fifo_ibs_shrink(newsize)
-	long	newsize;
+fifo_ibs_shrink(long newsize)
 {
 	ibs = newsize;
 	fs = (fs/newsize)*newsize;
@@ -408,9 +407,7 @@ fifo_ibs_shrink(newsize)
  * While writing, the star process is the "put" process.
  */
 EXPORT void
-runfifo(ac, av)
-	int		ac;
-	char	*const *av;
+runfifo(int ac, char *const *av)
 {
 	extern	BOOL	cflag;
 
@@ -506,9 +503,7 @@ runfifo(ac, av)
 
 #ifdef	HANG_DEBUG
 LOCAL char *
-prgflags(f, fbuf)
-	int	f;
-	char	*fbuf;
+prgflags(int f, char *fbuf)
 {
 	char	*p = fbuf;
 
@@ -535,9 +530,7 @@ prgflags(f, fbuf)
 }
 
 LOCAL char *
-preflags(f, fbuf)
-	int	f;
-	char	*fbuf;
+preflags(int f, char *fbuf)
 {
 	char	*p = fbuf;
 
@@ -558,9 +551,7 @@ preflags(f, fbuf)
 }
 
 LOCAL char *
-prpflags(f, fbuf)
-	int	f;
-	char	*fbuf;
+prpflags(int f, char *fbuf)
 {
 	char	*p = fbuf;
 
@@ -582,8 +573,7 @@ prpflags(f, fbuf)
 #endif
 
 EXPORT void
-fifo_prmp(sig)
-	int	sig;
+fifo_prmp(int sig)
 {
 #ifdef	HANG_DEBUG
 	char	fbuf[100];
@@ -644,7 +634,7 @@ extern	BOOL	cflag;
 }
 
 EXPORT void
-fifo_stats()
+fifo_stats(void)
 {
 	if (no_stats)
 		return;
@@ -674,9 +664,7 @@ fifo_stats()
  * Semaphore wait
  */
 LOCAL int
-swait(f, chan)
-	int	f;
-	int	chan;
+swait(int f, int chan)
 {
 		int	ret;
 		int	err = 0;
@@ -752,11 +740,11 @@ extern	BOOL	cflag;
  * Semaphore wakeup
  */
 LOCAL int
-swakeup(f, c)
-	int	f;
-	char	c;
+swakeup(int f, int c)
 {
-	return (write(f, &c, 1));
+	char	ch = c;
+
+	return (write(f, &ch, 1));
 }
 
 #define	sgetwait(m, w)		swait((m)->gpin, w)	/* Wait in get side */
@@ -769,7 +757,7 @@ swakeup(f, c)
  * Return the amount of data from the FIFO available to the reader process.
  */
 EXPORT size_t
-fifo_amount()
+fifo_amount(void)
 {
 	return (FIFO_AMOUNT(mp));
 }
@@ -784,8 +772,7 @@ fifo_amount()
  * If we are in "-x tract" mode, it is used by the process that reads the tape
  */
 EXPORT long
-fifo_iwait(amount)
-	long	amount;
+fifo_iwait(long amount)
 {
 	register long	cnt;
 	register m_head *rmp = mp;
@@ -862,8 +849,7 @@ fifo_iwait(amount)
  * add amount bytes to putcount and wake up get side if necessary
  */
 EXPORT void
-fifo_owake(amount)
-	long	amount;
+fifo_owake(long amount)
 {
 	register m_head *rmp = mp;
 	register int	iwait;
@@ -914,7 +900,7 @@ fifo_owake(amount)
  * send EOF condition to get side
  */
 EXPORT void
-fifo_oflush()
+fifo_oflush(void)
 {
 	mp->pflags |= FIFO_MEOF;
 	/*
@@ -943,7 +929,7 @@ fifo_oflush()
  * final close of sync pipe
  */
 EXPORT void
-fifo_oclose()
+fifo_oclose(void)
 {
 	/*
 	 * Close the pipe that is used to wakeup the Get side that might be
@@ -964,8 +950,7 @@ fifo_oclose()
  * If we are in "-x tract" mode, it is used by the tar process that writes files
  */
 EXPORT long
-fifo_owait(amount)
-	long	amount;
+fifo_owait(long amount)
 {
 	long	c;
 	register long	cnt;
@@ -1091,8 +1076,7 @@ again:
  * add amount bytes to getcount and wake up put side if necessary
  */
 EXPORT void
-fifo_iwake(amt)
-	long	amt;
+fifo_iwake(long amt)
 {
 	register m_head *rmp = mp;
 
@@ -1128,7 +1112,7 @@ fifo_iwake(amt)
  * Wake up the put side in case it is wating on rmp->reelwait
  */
 EXPORT void
-fifo_reelwake()
+fifo_reelwake(void)
 {
 	register m_head *rmp = mp;
 
@@ -1149,7 +1133,7 @@ fifo_reelwake()
  * Resume FIFO, this is needed as we now know that we may need to do swap data.
  */
 EXPORT void
-fifo_resume()
+fifo_resume(void)
 {
 	register m_head *rmp = mp;
 
@@ -1164,8 +1148,7 @@ fifo_resume()
  * Data -> FIFO (Put side)
  */
 EXPORT void
-fifo_sync(size)
-	long	size;
+fifo_sync(long size)
 {
 	register m_head *rmp = mp;
 		long	rest = 0;
@@ -1191,7 +1174,7 @@ fifo_sync(size)
 }
 
 EXPORT int
-fifo_errno()
+fifo_errno(void)
 {
 	/*
 	 * Note that we may be called with fifo not active.
@@ -1206,9 +1189,7 @@ fifo_errno()
 
 /* ARGSUSED */
 EXPORT void
-fifo_onexit(err, ignore)
-	int	err;
-	void	*ignore;
+fifo_onexit(int err, void *ignore)
 {
 	fifo_exit(err);
 }
@@ -1217,8 +1198,7 @@ fifo_onexit(err, ignore)
  * Both sides of the FIFO may call this
  */
 EXPORT void
-fifo_exit(err)
-	int	err;
+fifo_exit(int err)
 {
 	extern	BOOL	cflag;
 
@@ -1259,7 +1239,7 @@ fifo_exit(err)
  * The tar -x/-t process tells the tape process to mount a new volume.
  */
 EXPORT void
-fifo_chitape()
+fifo_chitape(void)
 {
 	char	c;
 
@@ -1293,7 +1273,7 @@ fifo_chitape()
  * The tar -c process tells the tape process to mount a new volume.
  */
 EXPORT void
-fifo_chotape()
+fifo_chotape(void)
 {
 	char	c;
 
@@ -1339,7 +1319,7 @@ fifo_chotape()
  * Also wait in fifo_owake() if FIFO_IWAIT and we ware reading the first block.
  */
 LOCAL void
-do_in()
+do_in(void)
 {
 	long	amt;
 	long	cnt;
@@ -1404,7 +1384,7 @@ owake:
  * data from the FIFO.
  */
 LOCAL void
-do_out()
+do_out(void)
 {
 	long	cnt;
 	long	amt;
@@ -1451,10 +1431,8 @@ nextwrite:
  * Make the macro a function...
  */
 LOCAL void
-fbit_nclear(name, startb, stopb)
-	register bitstr_t *name;
-	register long	startb;
-	register long	stopb;
+fbit_nclear(register bitstr_t *name, register long startb,
+		register long stopb)
 {
 	bit_lnclear(name, startb, stopb);
 }
@@ -1466,8 +1444,7 @@ fbit_nclear(name, startb, stopb)
 
 #ifdef	USE_MMAP
 LOCAL char *
-mkshare(size)
-	long	size;
+mkshare(long size)
 {
 	int	f;
 	char	*addr;
@@ -1506,8 +1483,7 @@ mkshare(size)
 #include <schily/ipc.h>
 #include <schily/shm.h>
 LOCAL char *
-mkshm(size)
-	long	size;
+mkshm(long size)
 {
 	int	id;
 	char	*addr;
@@ -1562,8 +1538,7 @@ mkshm(size)
 
 #ifdef	USE_OS2SHM
 LOCAL char *
-mkos2shm(size)
-	long	size;
+mkos2shm(long size)
 {
 	char	*addr;
 
@@ -1592,8 +1567,7 @@ LOCAL	void	*fifo_addr;
 LOCAL	char	fifo_name[32];
 
 LOCAL char *
-mkbeosshm(size)
-	long	size;
+mkbeosshm(long size)
 {
 	snprintf(fifo_name, sizeof (fifo_name), "star FIFO %lld",
 		(Llong)getpid());
@@ -1616,7 +1590,7 @@ mkbeosshm(size)
 }
 
 LOCAL void
-beosshm_child()
+beosshm_child(void)
 {
 	/*
 	 * Delete the area created by fork that is copy-on-write.

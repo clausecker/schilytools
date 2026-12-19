@@ -21,5 +21,5 @@
 /*
  * star_unix.c
  */
-extern	int	xutimes		__PR((char *name, struct timespec *tp,
-					BOOL asymlink));
+extern	int	xutimes(char *name, struct timespec *tp,
+					BOOL asymlink);

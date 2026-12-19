@@ -50,13 +50,13 @@ static	UConst char sccsid[] =
 	(defined(HAVE_LISTXATTR) || defined(HAVE_LLISTXATTR)) && \
 	(defined(HAVE_GETXATTR) || defined(HAVE_LGETXATTR))
 
-LOCAL	ssize_t	llgetxattr	__PR((char *path, const char *name,
-					void *value, size_t size));
-LOCAL	int	llsetxattr	__PR((char *path, const char *name,
+LOCAL	ssize_t	llgetxattr(char *path, const char *name,
+					void *value, size_t size);
+LOCAL	int	llsetxattr(char *path, const char *name,
 					const void *value, size_t size,
-					int flags));
-LOCAL	ssize_t	lllistxattr	__PR((char *path, char *list,
-					size_t size));
+					int flags);
+LOCAL	ssize_t	lllistxattr(char *path, char *list,
+					size_t size);
 #endif	/* USE_XATTR */
 
 #if defined(USE_XATTR) && defined(HAVE_LISTXATTR) && defined(HAVE_GETXATTR)
@@ -102,7 +102,7 @@ extern	BOOL		selinux_enabled;
 #endif	/* !XATTR_NOFOLLOW */
 
 EXPORT void
-opt_xattr()
+opt_xattr(void)
 {
 #if defined(USE_XATTR) && \
 	(defined(HAVE_LISTXATTR) || defined(HAVE_LLISTXATTR)) && \
@@ -114,7 +114,7 @@ opt_xattr()
 }
 
 EXPORT void
-opt_selinux()
+opt_selinux(void)
 {
 #ifdef	USE_SELINUX
 	printf(" SELinux");
@@ -123,8 +123,7 @@ opt_selinux()
 
 /* ARGSUSED */
 EXPORT BOOL
-get_xattr(info)
-	register FINFO	*info;
+get_xattr(register FINFO *info)
 {
 #if defined(USE_XATTR) && \
 	(defined(HAVE_LISTXATTR) || defined(HAVE_LLISTXATTR)) && \
@@ -250,8 +249,7 @@ fail:
 
 /* ARGSUSED */
 EXPORT BOOL
-set_xattr(info)
-	register FINFO	*info;
+set_xattr(register FINFO *info)
 {
 #if defined(USE_XATTR) && \
 	(defined(HAVE_SETXATTR) || defined(HAVE_LSETXATTR))
@@ -285,8 +283,7 @@ set_xattr(info)
 
 #ifdef	USE_SELINUX
 EXPORT BOOL
-setselinux(info)
-	register FINFO	*info;
+setselinux(register FINFO *info)
 {
 	star_xattr_t	*xap;
 
@@ -317,8 +314,7 @@ err:
 #endif	/* USE_SELINUX */
 
 EXPORT void
-free_xattr(xattr)
-	star_xattr_t	**xattr;
+free_xattr(star_xattr_t **xattr)
 {
 #ifdef USE_XATTR
 	star_xattr_t	*xap;
@@ -341,11 +337,7 @@ free_xattr(xattr)
 	(defined(HAVE_GETXATTR) || defined(HAVE_LGETXATTR))
 
 LOCAL ssize_t
-llgetxattr(path, name, value, size)
-	char		*path;
-	const char	*name;
-	void		*value;
-	size_t		size;
+llgetxattr(char *path, const char *name, void *value, size_t size)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -385,12 +377,8 @@ llgetxattr(path, name, value, size)
 
 
 LOCAL int
-llsetxattr(path, name, value, size, flags)
-	char		*path;
-	const char	*name;
-	const void	*value;
-	size_t		size;
-	int		flags;
+llsetxattr(char *path, const char *name, const void *value, size_t size,
+		int flags)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -429,10 +417,7 @@ llsetxattr(path, name, value, size, flags)
 }
 
 LOCAL ssize_t
-lllistxattr(path, list, size)
-	char		*path;
-	char		*list;
-	size_t		size;
+lllistxattr(char *path, char *list, size_t size)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;

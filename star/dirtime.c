@@ -88,20 +88,20 @@ LOCAL	int		ndmodes;
 LOCAL	mode_t		*dmodes;
 
 
-LOCAL	BOOL	init_dirtimes	__PR((void));
-LOCAL	BOOL	grow_dtimes	__PR((int n));
-LOCAL	BOOL	grow_dmodes	__PR((int n));
-EXPORT	void	sdirtimes	__PR((char *name, FINFO *info,
-						BOOL do_times, BOOL do_mode));
-EXPORT	void	sdirmode	__PR((char *name, mode_t mode));
-LOCAL	void	dirtimes	__PR((char *name, struct timespec *tp,
-								mode_t mode));
-EXPORT	void	flushdirtimes	__PR((void));
-LOCAL	void	flushdirstack	__PR((char *, char *, int));
-LOCAL	void	setdirtime	__PR((char *, struct timespec *));
+LOCAL	BOOL	init_dirtimes(void);
+LOCAL	BOOL	grow_dtimes(int n);
+LOCAL	BOOL	grow_dmodes(int n);
+EXPORT	void	sdirtimes(char *name, FINFO *info,
+						BOOL do_times, BOOL do_mode);
+EXPORT	void	sdirmode(char *name, mode_t mode);
+LOCAL	void	dirtimes(char *name, struct timespec *tp,
+								mode_t mode);
+EXPORT	void	flushdirtimes(void);
+LOCAL	void	flushdirstack(char *, char *, int);
+LOCAL	void	setdirtime(char *, struct timespec *);
 
 LOCAL BOOL
-init_dirtimes()
+init_dirtimes(void)
 {
 	/*
 	 * First the path string
@@ -124,8 +124,7 @@ init_dirtimes()
 }
 
 LOCAL BOOL
-grow_dtimes(n)
-	int	n;
+grow_dtimes(int n)
 {
 	if ((n * sizeof (timev)) < ndtimes)
 		return (TRUE);
@@ -145,8 +144,7 @@ grow_dtimes(n)
 }
 
 LOCAL BOOL
-grow_dmodes(n)
-	int	n;
+grow_dmodes(int n)
 {
 	if ((n * sizeof (mode_t)) < ndmodes)
 		return (TRUE);
@@ -170,11 +168,7 @@ grow_dmodes(n)
  * into the directory stack.
  */
 EXPORT void
-sdirtimes(name, info, do_times, do_mode)
-	char	*name;
-	FINFO	*info;
-	BOOL	do_times;
-	BOOL	do_mode;
+sdirtimes(char *name, FINFO *info, BOOL do_times, BOOL do_mode)
 {
 	struct timespec	tp[NT];
 	mode_t		mode = _BAD_MODE;
@@ -207,13 +201,7 @@ sdirtimes(name, info, do_times, do_mode)
  * It is only used to puch the umask value from _create_dirs().
  */
 EXPORT void
-#ifdef	PROTOTYPES
 sdirmode(char *name, mode_t mode)
-#else
-sdirmode(name, mode)
-	char	*name;
-	mode_t	mode;
-#endif
 {
 	struct timespec	tp[NT];
 
@@ -226,14 +214,7 @@ sdirmode(name, mode)
 }
 
 LOCAL void
-#ifdef	PROTOTYPES
 dirtimes(char *name, struct timespec tp[NT], mode_t mode)
-#else
-dirtimes(name, tp, mode)
-	char		*name;
-	struct timespec	tp[NT];
-	mode_t		mode;
-#endif
 {
 	register char	*dp = dirstack.ps_path;
 	register char	*np = name;
@@ -352,16 +333,13 @@ dirtimes(name, tp, mode)
  * Needed for on_comerr() as we cannot pass the needed parameters to dirtimes().
  */
 EXPORT void
-flushdirtimes()
+flushdirtimes(void)
 {
 	dirtimes("", (struct timespec *)0, (mode_t)0);
 }
 
 LOCAL void
-flushdirstack(dirbase, dp, depth)
-		char	*dirbase;
-	register char	*dp;
-	register int	depth;
+flushdirstack(char *dirbase, register char *dp, register int depth)
 {
 	if (depth == -1 && dp == dirbase && dp[0] == '/') {
 		/*
@@ -400,9 +378,7 @@ flushdirstack(dirbase, dp, depth)
 }
 
 LOCAL void
-setdirtime(name, tp)
-	char	*name;
-	struct timespec	tp[NT];
+setdirtime(char *name, struct timespec tp[NT])
 {
 	EDBG(("settime: '%s' to %s", name, ctime(&tp[1].tv_sec)));
 	if (xutimes(name, tp, FALSE) < 0) {

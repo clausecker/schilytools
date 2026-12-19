@@ -34,17 +34,17 @@ static	UConst char sccsid[] =
 #include <schily/patmatch.h>
 #include "starsubs.h"
 
-EXPORT	const char *filename	__PR((const char *name));
-LOCAL	BOOL	nameprefix	__PR((int i, const char *name));
-LOCAL	BOOL	patprefix	__PR((int i, const char *name, int namelen));
-LOCAL	int	namefound	__PR((const char *name));
-EXPORT	BOOL	match		__PR((const char *name));
-EXPORT	int	addpattern	__PR((const char *pattern));
-EXPORT	int	addarg		__PR((const char *pattern));
-EXPORT	void	closepattern	__PR((void));
-EXPORT	void	prpatstats	__PR((void));
-LOCAL	void	printpattern	__PR((void));
-LOCAL	BOOL	issimple	__PR((const char *pattern));
+EXPORT	const char *filename(const char *name);
+LOCAL	BOOL	nameprefix(int i, const char *name);
+LOCAL	BOOL	patprefix(int i, const char *name, int namelen);
+LOCAL	int	namefound(const char *name);
+EXPORT	BOOL	match(const char *name);
+EXPORT	int	addpattern(const char *pattern);
+EXPORT	int	addarg(const char *pattern);
+EXPORT	void	closepattern(void);
+EXPORT	void	prpatstats(void);
+LOCAL	void	printpattern(void);
+LOCAL	BOOL	issimple(const char *pattern);
 
 extern	BOOL	debug;			/* -debug has been specified	*/
 extern	BOOL	cflag;			/* -c has been specified	*/
@@ -74,8 +74,7 @@ LOCAL	const	char	*dirs[NPAT+1];	/* The coresponding directories	*/
 LOCAL	char		didm[NPAT+1];	/* If a match did happen	*/
 
 EXPORT const char *
-filename(name)
-	const char	*name;
+filename(const char *name)
 {
 	char	*p;
 
@@ -85,9 +84,7 @@ filename(name)
 }
 
 LOCAL BOOL
-nameprefix(i, name)
-			int	i;
-	register const char	*name;
+nameprefix(int i, register const char *name)
 {
 	register const char	*patp;
 
@@ -113,10 +110,7 @@ nameprefix(i, name)
  * XXX as in shell pattern matching. We do not yet support this.
  */
 LOCAL BOOL
-patprefix(i, name, namelen)
-	register int	i;
-	register const char	*name;
-	register int	namelen;
+patprefix(register int i, register const char *name, register int namelen)
 {
 	char	*ret;
 
@@ -147,8 +141,7 @@ patprefix(i, name, namelen)
  * for indexing in the matching directory array later.
  */
 LOCAL int
-namefound(name)
-	const	char	*name;
+namefound(const char *name)
 {
 	register int	i;
 	register int	namelen = -1;
@@ -174,8 +167,7 @@ namefound(name)
 }
 
 EXPORT BOOL
-match(name)
-	const	char	*name;
+match(const char *name)
 {
 	register int	i;
 	register int	namelen;
@@ -216,8 +208,7 @@ found:
 }
 
 EXPORT int
-addpattern(pattern)
-	const char	*pattern;
+addpattern(const char *pattern)
 {
 	int	plen;
 
@@ -249,8 +240,7 @@ addpattern(pattern)
 }
 
 EXPORT int
-addarg(pattern)
-	const char	*pattern;
+addarg(const char *pattern)
 {
 	int	plen;
 
@@ -293,7 +283,7 @@ addarg(pattern)
  * Close pattern list: insert useful default directories.
  */
 EXPORT void
-closepattern()
+closepattern(void)
 {
 	register int	i;
 
@@ -321,7 +311,7 @@ closepattern()
 }
 
 EXPORT void
-prpatstats()
+prpatstats(void)
 {
 	register int	i;
 
@@ -333,7 +323,7 @@ prpatstats()
 }
 
 LOCAL void
-printpattern()
+printpattern(void)
 {
 	register int	i;
 
@@ -351,8 +341,7 @@ printpattern()
  * Do not look for characters that may be used only inside of a character set.
  */
 LOCAL BOOL
-issimple(pattern)
-	register const char	*pattern;
+issimple(register const char *pattern)
 {
 	while (*pattern != '\0') {
 		switch (*pattern++) {

@@ -136,47 +136,47 @@ extern	BOOL	selinux_enabled;
 extern	BOOL	dofind;
 #endif
 
-LOCAL	void	init_umask	__PR((void));
-EXPORT	void	extract		__PR((char *vhname));
-EXPORT	BOOL	extracti	__PR((FINFO *info, imap_t *imp));
-EXPORT	BOOL	newer		__PR((FINFO *info, FINFO *cinfo));
-EXPORT	BOOL	same_symlink	__PR((FINFO *info));
-LOCAL	BOOL	_create_dirs	__PR((char *name));
-LOCAL	void	_dir_setownwer	__PR((char *name));
-EXPORT	BOOL	create_dirs	__PR((char *name));
-EXPORT	BOOL	make_adir	__PR((FINFO *info));
-LOCAL	BOOL	make_dir	__PR((FINFO *info));
-LOCAL	BOOL	make_link	__PR((FINFO *info));
-LOCAL	BOOL	make_symlink	__PR((FINFO *info));
-LOCAL	BOOL	emul_symlink	__PR((FINFO *info));
-LOCAL	BOOL	emul_link	__PR((FINFO *info));
-LOCAL	BOOL	same_file	__PR((FINFO *info, int what, BOOL do_follow));
-LOCAL	BOOL	make_copy	__PR((FINFO *info, BOOL do_symlink, int eflags));
+LOCAL	void	init_umask(void);
+EXPORT	void	extract(char *vhname);
+EXPORT	BOOL	extracti(FINFO *info, imap_t *imp);
+EXPORT	BOOL	newer(FINFO *info, FINFO *cinfo);
+EXPORT	BOOL	same_symlink(FINFO *info);
+LOCAL	BOOL	_create_dirs(char *name);
+LOCAL	void	_dir_setownwer(char *name);
+EXPORT	BOOL	create_dirs(char *name);
+EXPORT	BOOL	make_adir(FINFO *info);
+LOCAL	BOOL	make_dir(FINFO *info);
+LOCAL	BOOL	make_link(FINFO *info);
+LOCAL	BOOL	make_symlink(FINFO *info);
+LOCAL	BOOL	emul_symlink(FINFO *info);
+LOCAL	BOOL	emul_link(FINFO *info);
+LOCAL	BOOL	same_file(FINFO *info, int what, BOOL do_follow);
+LOCAL	BOOL	make_copy(FINFO *info, BOOL do_symlink, int eflags);
 #ifdef COPY_LINKS_DELAYED
-LOCAL	void	add_copy	__PR((FINFO *info, BOOL do_symlink));
-LOCAL	void	make_copies	__PR((void));
-LOCAL	BOOL	_make_dcopy	__PR((FINFO *info, BOOL do_symlink, int *retp, int eflags));
+LOCAL	void	add_copy(FINFO *info, BOOL do_symlink);
+LOCAL	void	make_copies(void);
+LOCAL	BOOL	_make_dcopy(FINFO *info, BOOL do_symlink, int *retp, int eflags);
 #endif
-LOCAL	BOOL	_make_copy	__PR((FINFO *info, BOOL do_symlink, int eflags));
-LOCAL	int	copy_file	__PR((char *from, char *to, BOOL do_symlink, int eflags));
-LOCAL	BOOL	make_fifo	__PR((FINFO *info));
-LOCAL	BOOL	make_special	__PR((FINFO *info));
-LOCAL	BOOL	file_tmpname	__PR((FINFO *info, pathstore_t *path));
-LOCAL	FILE	*file_open	__PR((FINFO *info, char *name));
-LOCAL	BOOL	get_file	__PR((FINFO *info));
-LOCAL	BOOL	install_rename	__PR((FINFO *info, char *xname));
-LOCAL	BOOL	name_exists	__PR((char *name));
-LOCAL	void	remove_tmpname	__PR((char *name));
-LOCAL	BOOL	get_ofile	__PR((FILE *f, FINFO *info));
-LOCAL	ssize_t	void_func	__PR((void *vp, char *p, size_t amount));
-EXPORT	BOOL	void_file	__PR((FINFO * info));
-LOCAL	BOOL	void_bad	__PR((FINFO * info));
-EXPORT	int	xt_file		__PR((FINFO * info,
+LOCAL	BOOL	_make_copy(FINFO *info, BOOL do_symlink, int eflags);
+LOCAL	int	copy_file(char *from, char *to, BOOL do_symlink, int eflags);
+LOCAL	BOOL	make_fifo(FINFO *info);
+LOCAL	BOOL	make_special(FINFO *info);
+LOCAL	BOOL	file_tmpname(FINFO *info, pathstore_t *path);
+LOCAL	FILE	*file_open(FINFO *info, char *name);
+LOCAL	BOOL	get_file(FINFO *info);
+LOCAL	BOOL	install_rename(FINFO *info, char *xname);
+LOCAL	BOOL	name_exists(char *name);
+LOCAL	void	remove_tmpname(char *name);
+LOCAL	BOOL	get_ofile(FILE *f, FINFO *info);
+LOCAL	ssize_t	void_func(void *vp, char *p, size_t amount);
+EXPORT	BOOL	void_file(FINFO * info);
+LOCAL	BOOL	void_bad(FINFO * info);
+EXPORT	int	xt_file(FINFO * info,
 					ssize_t (*)(void *, char *, size_t),
-					void *arg, long amt, char *text));
-EXPORT	void	skip_slash	__PR((FINFO * info));
-LOCAL	BOOL	has_dotdot	__PR((char *name));
-LOCAL	BOOL	inside_tree	__PR((FINFO * info));
+					void *arg, long amt, char *text);
+EXPORT	void	skip_slash(FINFO * info);
+LOCAL	BOOL	has_dotdot(char *name);
+LOCAL	BOOL	inside_tree(FINFO * info);
 
 #ifdef COPY_LINKS_DELAYED
 typedef	struct _mcq {
@@ -203,7 +203,7 @@ LOCAL	mode_t	mode_mask;
 #define	PERM_BITS	(S_IRWXU|S_IRWXG|S_IRWXO)	/* u/g/o basic perm */
 
 LOCAL void
-init_umask()
+init_umask(void)
 {
 	old_umask = umask((mode_t)0);
 	mode_mask = PERM_BITS & ~old_umask;
@@ -214,8 +214,7 @@ init_umask()
 }
 
 EXPORT void
-extract(vhname)
-	char	*vhname;
+extract(char *vhname)
 {
 #ifdef	USE_FIND
 extern	struct WALK walkstate;
@@ -345,9 +344,7 @@ extern	struct WALK walkstate;
  * Extract one file from archive
  */
 EXPORT BOOL
-extracti(info, imp)
-		FINFO	*info;
-		imap_t	*imp;
+extracti(FINFO *info, imap_t *imp)
 {
 		FINFO	cinfo;
 		TCB	tb;
@@ -616,9 +613,7 @@ error("-->setmode(%s, %llo)\n", info->f_name, (Ullong)info->f_mode);
  * Return TRUE if the file on disk is newer than the file on the archive.
  */
 EXPORT BOOL
-newer(info, cinfo)
-	FINFO	*info;	/* The FINFO for the file in the archive */
-	FINFO	*cinfo;	/* The FINFO for the file in the file system */
+newer(FINFO *info, FINFO *cinfo)
 {
 	BOOL	havenano;
 
@@ -705,8 +700,7 @@ newer(info, cinfo)
 }
 
 EXPORT BOOL
-same_symlink(info)
-	FINFO	*info;
+same_symlink(FINFO *info)
 {
 	FINFO	finfo;
 	char	lname[PATH_MAX+1];	/* This limit cannot be overruled */
@@ -753,8 +747,7 @@ same_symlink(info)
 }
 
 EXPORT BOOL
-same_special(info)
-	FINFO	*info;
+same_special(FINFO *info)
 {
 	FINFO	finfo;
 
@@ -781,8 +774,7 @@ same_special(info)
  * directory stack.
  */
 LOCAL BOOL
-_create_dirs(name)
-	register char	*name;
+_create_dirs(register char *name)
 {
 	mode_t	mode;
 
@@ -811,8 +803,7 @@ _create_dirs(name)
  * Be very careful not to overwrite sgid directory semantics.
  */
 LOCAL void
-_dir_setownwer(name)
-	char	*name;
+_dir_setownwer(char *name)
 {
 	FINFO	dinfo;
 
@@ -834,8 +825,7 @@ _dir_setownwer(name)
 }
 
 EXPORT BOOL
-create_dirs(name)
-	register char	*name;
+create_dirs(register char *name)
 {
 	register char	*np;
 	register char	*dp;
@@ -904,8 +894,7 @@ EXPORT char	*mkdwhy;
 #endif
 
 EXPORT BOOL
-make_adir(info)
-	FINFO	*info;
+make_adir(FINFO *info)
 {
 	if (is_link(info))
 		return (make_link(info));
@@ -918,8 +907,7 @@ make_adir(info)
  * Intermediate directories are created using create_dirs().
  */
 LOCAL BOOL
-make_dir(info)
-	FINFO	*info;
+make_dir(FINFO *info)
 {
 	FINFO	dinfo;
 	mode_t	mode;
@@ -961,8 +949,7 @@ make_dir(info)
 }
 
 LOCAL BOOL
-make_link(info)
-	FINFO	*info;
+make_link(FINFO *info)
 {
 	int	err;
 #ifdef	USE_FFLAGS
@@ -1093,8 +1080,7 @@ out:
 }
 
 LOCAL BOOL
-make_symlink(info)
-	FINFO	*info;
+make_symlink(FINFO *info)
 {
 	int	err;
 	pathstore_t	path;
@@ -1169,8 +1155,7 @@ out:
 }
 
 LOCAL BOOL
-emul_symlink(info)
-	FINFO	*info;
+emul_symlink(FINFO *info)
 {
 	errmsgno(EX_BAD, "Option -symlinks not yet implemented.\n");
 	errmsgno(EX_BAD, "Cannot create symbolic link '%s' to '%s'.\n",
@@ -1179,8 +1164,7 @@ emul_symlink(info)
 }
 
 LOCAL BOOL
-emul_link(info)
-	FINFO	*info;
+emul_link(FINFO *info)
 {
 	errmsgno(EX_BAD, "Option -hardlinks not yet implemented.\n");
 	errmsgno(EX_BAD, "Cannot link '%s' to '%s'.\n", info->f_name, info->f_lname);
@@ -1192,10 +1176,7 @@ emul_link(info)
 }
 
 LOCAL BOOL
-same_file(info, what, do_follow)
-	FINFO	*info;
-	int	what;
-	BOOL	do_follow;
+same_file(FINFO *info, int what, BOOL do_follow)
 {
 	FINFO	finfo;
 	FINFO	linfo;
@@ -1238,10 +1219,7 @@ same_file(info, what, do_follow)
 }
 
 LOCAL BOOL
-make_copy(info, do_symlink, eflags)
-	FINFO	*info;
-	BOOL	do_symlink;
-	int	eflags;
+make_copy(FINFO *info, BOOL do_symlink, int eflags)
 {
 #ifdef COPY_LINKS_DELAYED
 	if (!lowmem) {
@@ -1256,10 +1234,7 @@ make_copy(info, do_symlink, eflags)
 }
 
 LOCAL BOOL
-_make_copy(info, do_symlink, eflags)
-	FINFO	*info;
-	BOOL	do_symlink;
-	int	eflags;
+_make_copy(FINFO *info, BOOL do_symlink, int eflags)
 {
 	int	ret;
 	int	err;
@@ -1304,9 +1279,7 @@ _make_copy(info, do_symlink, eflags)
 
 #ifdef COPY_LINKS_DELAYED
 LOCAL void
-add_copy(info, do_symlink)
-	FINFO	*info;
-	BOOL	do_symlink;
+add_copy(FINFO *info, BOOL do_symlink)
 {
 	MCQ	*mcqp	   = ___malloc(sizeof (MCQ), "make_copy()");
 	char	*f_namep   = ___savestr(info->f_name);
@@ -1328,7 +1301,7 @@ add_copy(info, do_symlink)
 }
 
 LOCAL void
-make_copies()
+make_copies(void)
 {
 	int	eflags	= HIDE_ENOENT;
 
@@ -1377,11 +1350,7 @@ make_copies()
 }
 
 LOCAL BOOL
-_make_dcopy(info, do_symlink, retp, eflags)
-	FINFO	*info;
-	BOOL	do_symlink;
-	int	*retp;
-	int	eflags;
+_make_dcopy(FINFO *info, BOOL do_symlink, int *retp, int eflags)
 {
 	char	nbuf[PATH_MAX+1];
 	char	*nbufp = nbuf;
@@ -1485,11 +1454,7 @@ _make_dcopy(info, do_symlink, retp, eflags)
 #endif	/* COPY_LINKS_DELAYED */
 
 LOCAL int
-copy_file(from, to, do_symlink, eflags)
-	char	*from;
-	char	*to;
-	BOOL	do_symlink;
-	int	eflags;
+copy_file(char *from, char *to, BOOL do_symlink, int eflags)
 {
 	FINFO	finfo;
 	FILE	*fin;
@@ -1589,8 +1554,7 @@ out:
 }
 
 LOCAL BOOL
-make_fifo(info)
-	FINFO	*info;
+make_fifo(FINFO *info)
 {
 	mode_t	mode;
 	int	err;
@@ -1662,8 +1626,7 @@ out:
 }
 
 LOCAL BOOL
-make_special(info)
-	FINFO	*info;
+make_special(FINFO *info)
 {
 	mode_t	mode;
 	dev_t	dev;
@@ -1740,9 +1703,7 @@ out:
  * Create a temporary path name for the extraction in -install mode.
  */
 LOCAL BOOL
-file_tmpname(info, path)
-	FINFO	*info;
-	pathstore_t	*path;
+file_tmpname(FINFO *info, pathstore_t *path)
 {
 	register char	*xp;
 	register char	*np;
@@ -1779,9 +1740,7 @@ file_tmpname(info, path)
 }
 
 LOCAL FILE *
-file_open(info, name)
-	FINFO	*info;
-	char	*name;
+file_open(FINFO *info, char *name)
 {
 	FILE	*f;
 
@@ -1796,9 +1755,7 @@ file_open(info, name)
  * Rename the temporary path to the official path name when in -install mode.
  */
 LOCAL BOOL
-install_rename(info, xname)
-	FINFO	*info;
-	char	*xname;
+install_rename(FINFO *info, char *xname)
 {
 	int	err;
 	BOOL	oforce_remove = force_remove;
@@ -1836,8 +1793,7 @@ install_rename(info, xname)
 }
 
 LOCAL BOOL
-name_exists(name)
-	char	*name;
+name_exists(char *name)
 {
 	FINFO	finfo;
 
@@ -1853,8 +1809,7 @@ name_exists(name)
  * silent and unconditionally.
  */
 LOCAL void
-remove_tmpname(name)
-	char	*name;
+remove_tmpname(char *name)
 {
 	BOOL	oforce_remove = force_remove;
 	BOOL	oremove_recursive = remove_recursive;
@@ -1879,8 +1834,7 @@ remove_tmpname(name)
 }
 
 LOCAL BOOL
-get_file(info)
-		FINFO	*info;
+get_file(FINFO *info)
 {
 		FILE	*f;
 		int	err;
@@ -1950,9 +1904,7 @@ out:
 }
 
 LOCAL BOOL
-get_ofile(f, info)
-		FILE	*f;
-		FINFO	*info;
+get_ofile(FILE *f, FINFO *info)
 {
 		int	err;
 		int	ret;
@@ -1981,7 +1933,7 @@ get_ofile(f, info)
 		else
 			ret = get_forced_hole(f, info);
 	} else {
-		ret = xt_file(info, (ssize_t(*)__PR((void *, char *, size_t)))ffilewrite,
+		ret = xt_file(info, (ssize_t(*)(void *, char *, size_t))ffilewrite,
 						f, 0, "writing");
 	}
 	if (ret < 0) {
@@ -2024,17 +1976,13 @@ get_ofile(f, info)
 
 /* ARGSUSED */
 LOCAL ssize_t
-void_func(vp, p, amount)
-	void	*vp;
-	char	*p;
-	size_t	amount;
+void_func(void *vp, char *p, size_t amount)
 {
 	return (amount);
 }
 
 EXPORT BOOL
-void_file(info)
-		FINFO	*info;
+void_file(FINFO *info)
 {
 	int	ret = TRUE;
 	Ullong	llsize = info->f_llsize;
@@ -2077,8 +2025,7 @@ void_file(info)
 }
 
 LOCAL BOOL
-void_bad(info)
-		FINFO	*info;
+void_bad(FINFO *info)
 {
 	int	ret;
 
@@ -2098,12 +2045,8 @@ void_bad(info)
  *	-1	An error occurred, max not continue
  */
 EXPORT int
-xt_file(info, func, arg, amt, text)
-		FINFO	*info;
-		ssize_t	(*func) __PR((void *, char *, size_t));
-		void	*arg;
-		long	amt;
-		char	*text;
+xt_file(FINFO *info, ssize_t (*func)(void *, char *, size_t), void *arg,
+		long amt, char *text)
 {
 	register long	amount; /* XXX ??? */
 	register off_t	size;
@@ -2173,8 +2116,7 @@ waseof:
 }
 
 EXPORT void
-skip_slash(info)
-	FINFO	*info;
+skip_slash(FINFO *info)
 {
 	static	BOOL	warned = FALSE;
 
@@ -2211,8 +2153,7 @@ skip_slash(info)
 #endif
 
 LOCAL BOOL
-has_dotdot(name)
-	char	*name;
+has_dotdot(char *name)
 {
 	register char	*p = name;
 
@@ -2246,8 +2187,7 @@ has_dotdot(name)
 }
 
 LOCAL BOOL
-inside_tree(info)
-	FINFO	*info;
+inside_tree(FINFO *info)
 {
 	char	_rpath[PATH_MAX+1];
 	char	_npath[PATH_MAX+1];

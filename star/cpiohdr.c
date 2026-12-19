@@ -47,21 +47,19 @@ extern	long	hdrtype;
 extern	BOOL	ignoreerr;
 extern	BOOL	link_dirs;
 
-EXPORT	void	put_cpioh	__PR((TCB *ptb, FINFO *info));
-EXPORT	void	cpio_weof	__PR((void));
-EXPORT	void	cpioinfo_to_tcb	__PR((FINFO *info, TCB *ptb));
-EXPORT	int	cpiotcb_to_info	__PR((TCB *ptb, FINFO *info));
-EXPORT	void	cpio_resync	__PR((void));
-EXPORT	int	cpio_checkswab	__PR((TCB *ptb));
-LOCAL	Int32_t	cpio_cksum	__PR((char *name));
-LOCAL	void	astoo_cpio	__PR((char *s, Ulong *l, int cnt));
-LOCAL	void	astoh_cpio	__PR((char *s, Ulong *l, int cnt));
-LOCAL	void	litoh_cpio	__PR((char *s, Ulong l, int fieldw));
+EXPORT	void	put_cpioh(TCB *ptb, FINFO *info);
+EXPORT	void	cpio_weof(void);
+EXPORT	void	cpioinfo_to_tcb(FINFO *info, TCB *ptb);
+EXPORT	int	cpiotcb_to_info(TCB *ptb, FINFO *info);
+EXPORT	void	cpio_resync(void);
+EXPORT	int	cpio_checkswab(TCB *ptb);
+LOCAL	Int32_t	cpio_cksum(char *name);
+LOCAL	void	astoo_cpio(char *s, Ulong *l, int cnt);
+LOCAL	void	astoh_cpio(char *s, Ulong *l, int cnt);
+LOCAL	void	litoh_cpio(char *s, Ulong l, int fieldw);
 
 EXPORT void
-put_cpioh(ptb, info)
-	TCB	*ptb;
-	register FINFO	*info;
+put_cpioh(TCB *ptb, register FINFO *info)
 {
 	move_t	move;
 	FINFO	ninfo;
@@ -119,7 +117,7 @@ put_cpioh(ptb, info)
 }
 
 EXPORT void
-cpio_weof()
+cpio_weof(void)
 {
 		TCB	tb;
 	register TCB	*ptb;
@@ -140,9 +138,7 @@ cpio_weof()
 }
 
 EXPORT void
-cpioinfo_to_tcb(info, ptb)
-	register FINFO	*info;
-	register TCB	*ptb;
+cpioinfo_to_tcb(register FINFO *info, register TCB *ptb)
 {
 	register char	*p = (char *)ptb;
 		nlink_t	nlink = info->f_nlink;
@@ -297,9 +293,7 @@ cpioinfo_to_tcb(info, ptb)
  */
 
 EXPORT int
-cpiotcb_to_info(ptb, info)
-	register TCB	*ptb;
-	register FINFO	*info;
+cpiotcb_to_info(register TCB *ptb, register FINFO *info)
 {
 	Ulong	ul;
 	move_t	move;
@@ -560,7 +554,7 @@ cpiotcb_to_info(ptb, info)
 }
 
 EXPORT void
-cpio_resync()
+cpio_resync(void)
 {
 	comerrno(EX_BAD, "Cpio resync not yet implemented.\n");
 }
@@ -570,8 +564,7 @@ cpio_resync()
  * Unfortunately, this only works if the strlen(f->f_name) is odd.
  */
 EXPORT int
-cpio_checkswab(ptb)
-	register TCB	*ptb;
+cpio_checkswab(register TCB *ptb)
 {
 	long	l1;
 	long	l2;
@@ -606,8 +599,7 @@ cpio_checkswab(ptb)
  * Use Int32_t to implement the same behavior as the AT&T cpio command.
  */
 LOCAL Int32_t
-cpio_cksum(name)
-	char	*name;
+cpio_cksum(char *name)
 {
 		char		buf[8192];
 		int		f = _lfileopen(name, "rb");
@@ -637,10 +629,7 @@ cpio_cksum(name)
  * Convert octal string -> long int
  */
 LOCAL void
-astoo_cpio(s, l, cnt)
-	register char	*s;
-		Ulong	*l;
-	register int	cnt;
+astoo_cpio(register char *s, Ulong *l, register int cnt)
 {
 	register Ulong	ret = 0L;
 	register char	c;
@@ -662,10 +651,7 @@ astoo_cpio(s, l, cnt)
  * Convert hex string -> long int
  */
 LOCAL void
-astoh_cpio(s, l, cnt)
-	register char	*s;
-		Ulong	*l;
-	register int	cnt;
+astoh_cpio(register char *s, Ulong *l, register int cnt)
 {
 	register Ulong	ret = 0L;
 	register char	c;
@@ -691,10 +677,7 @@ astoh_cpio(s, l, cnt)
  * Convert long int -> hex string.
  */
 LOCAL void
-litoh_cpio(s, l, fieldw)
-		char	*s;
-	register Ulong	l;
-	register int	fieldw;
+litoh_cpio(char *s, register Ulong l, register int fieldw)
 {
 	register char	*p	= &s[fieldw];
 	register char	fill	= props.pr_fillc;

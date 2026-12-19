@@ -66,79 +66,79 @@ struct _unknown {
 	char	u_name[1];
 };
 
-LOCAL	void	_xbinit		__PR((void));
-EXPORT	void	xbinit		__PR((void));
-LOCAL	void	xbgrow		__PR((size_t newsize));
-EXPORT	void	xbbackup	__PR((void));
-EXPORT	void	xbrestore	__PR((void));
-EXPORT	size_t	xhsize		__PR((void));
-LOCAL	void	write_xhdr	__PR((int type));
-EXPORT	void	info_to_xhdr	__PR((FINFO * info, TCB * ptb));
-LOCAL	void	check_xtime	__PR((char *keyword, FINFO *info));
-EXPORT	void	gen_xtime	__PR((char *keyword, time_t sec, Ulong nsec));
-EXPORT	void	gen_unumber	__PR((char *keyword, Ullong arg));
-EXPORT	void	gen_number	__PR((char *keyword, Llong arg));
-LOCAL	void	gen_iarray	__PR((char *keyword, ino_t *arg, size_t ents, size_t len));
-EXPORT	void	gen_text	__PR((char *keyword, char *arg, size_t alen,
-								Uint flags));
-LOCAL	int	len_len		__PR((size_t len));
-LOCAL	xtab_t	*lookup		__PR((char *cmd, int clen, xtab_t *cp));
-EXPORT	int	tcb_to_xhdr	__PR((TCB * ptb, FINFO * info));
-EXPORT	BOOL	xhparse		__PR((FINFO *info, char	*p, char *ep));
-LOCAL	void	print_unknown	__PR((char *keyword));
-EXPORT	void	xh_rangeerr	__PR((char *keyword, char *arg, size_t len));
-LOCAL	void	print_toolong	__PR((char *keyword, char *arg, size_t len));
-LOCAL	void	get_xvolhdr	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	info_xcopy	__PR((FINFO *ninfo, FINFO *oinfo));
-EXPORT	BOOL	get_xtime	__PR((char *keyword, char *arg, size_t len,
-						time_t *secp, long *nsecp));
-LOCAL	void	get_atime	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_ctime	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_mtime	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
+LOCAL	void	_xbinit(void);
+EXPORT	void	xbinit(void);
+LOCAL	void	xbgrow(size_t newsize);
+EXPORT	void	xbbackup(void);
+EXPORT	void	xbrestore(void);
+EXPORT	size_t	xhsize(void);
+LOCAL	void	write_xhdr(int type);
+EXPORT	void	info_to_xhdr(FINFO * info, TCB * ptb);
+LOCAL	void	check_xtime(char *keyword, FINFO *info);
+EXPORT	void	gen_xtime(char *keyword, time_t sec, Ulong nsec);
+EXPORT	void	gen_unumber(char *keyword, Ullong arg);
+EXPORT	void	gen_number(char *keyword, Llong arg);
+LOCAL	void	gen_iarray(char *keyword, ino_t *arg, size_t ents, size_t len);
+EXPORT	void	gen_text(char *keyword, char *arg, size_t alen,
+								Uint flags);
+LOCAL	int	len_len(size_t len);
+LOCAL	xtab_t	*lookup(char *cmd, int clen, xtab_t *cp);
+EXPORT	int	tcb_to_xhdr(TCB * ptb, FINFO * info);
+EXPORT	BOOL	xhparse(FINFO *info, char	*p, char *ep);
+LOCAL	void	print_unknown(char *keyword);
+EXPORT	void	xh_rangeerr(char *keyword, char *arg, size_t len);
+LOCAL	void	print_toolong(char *keyword, char *arg, size_t len);
+LOCAL	void	get_xvolhdr(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	info_xcopy(FINFO *ninfo, FINFO *oinfo);
+EXPORT	BOOL	get_xtime(char *keyword, char *arg, size_t len,
+						time_t *secp, long *nsecp);
+LOCAL	void	get_atime(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_ctime(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_mtime(FINFO *info, char *keyword, int klen, char *arg, size_t len);
 #ifdef	__needed_
-EXPORT	BOOL	get_number	__PR((char *keyword, char *arg, Llong *llp));
+EXPORT	BOOL	get_number(char *keyword, char *arg, Llong *llp);
 #endif
-LOCAL	BOOL	get_xnumber	__PR((char *keyword, char *arg, Ullong *llp, char *type));
-EXPORT	BOOL	get_unumber	__PR((char *keyword, char *arg, Ullong *ullp, Ullong maxval));
-EXPORT	BOOL	get_snumber	__PR((char *keyword, char *arg, Ullong *ullp, BOOL *negp, Ullong minval, Ullong maxval));
-LOCAL	void	get_uid		__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_gid		__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_uname	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_gname	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_path	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_lpath	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_size	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_realsize	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_offset	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_major	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_minor	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_fsmajor	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_fsminor	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_minorbits	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_dev		__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_ino		__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_nlink	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_filetype	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
+LOCAL	BOOL	get_xnumber(char *keyword, char *arg, Ullong *llp, char *type);
+EXPORT	BOOL	get_unumber(char *keyword, char *arg, Ullong *ullp, Ullong maxval);
+EXPORT	BOOL	get_snumber(char *keyword, char *arg, Ullong *ullp, BOOL *negp, Ullong minval, Ullong maxval);
+LOCAL	void	get_uid(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_gid(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_uname(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_gname(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_path(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_lpath(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_size(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_realsize(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_offset(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_major(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_minor(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_fsmajor(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_fsminor(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_minorbits(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_dev(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_ino(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_nlink(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_filetype(FINFO *info, char *keyword, int klen, char *arg, size_t len);
 #ifdef	USE_ACL
-LOCAL	void	get_acl_type	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_acl_access	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_acl_default	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_acl_ace	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
+LOCAL	void	get_acl_type(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_acl_access(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_acl_default(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_acl_ace(FINFO *info, char *keyword, int klen, char *arg, size_t len);
 #endif
 #ifdef  USE_XATTR
-LOCAL	void	get_attr	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
+LOCAL	void	get_attr(FINFO *info, char *keyword, int klen, char *arg, size_t len);
 #endif
 #ifdef	USE_FFLAGS
-LOCAL	void	get_xfflags	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
+LOCAL	void	get_xfflags(FINFO *info, char *keyword, int klen, char *arg, size_t len);
 #endif
-LOCAL	void	get_dir		__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_iarray	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_release	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_archtype	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_hdrcharset	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_dummy	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	unsup_arg	__PR((char *keyword, char *arg));
-LOCAL	void	bad_utf8	__PR((char *keyword, char *arg));
+LOCAL	void	get_dir(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_iarray(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_release(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_archtype(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_hdrcharset(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_dummy(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	unsup_arg(char *keyword, char *arg);
+LOCAL	void	bad_utf8(char *keyword, char *arg);
 
 /*
  * Convert unsigned integer into a decimal string.
@@ -256,7 +256,7 @@ LOCAL xtab_t xtab[] = {
  * Initialize the growable buffer used for reading the extended headers
  */
 LOCAL void
-_xbinit()
+_xbinit(void)
 {
 	xbuf = ___malloc(1, "growable xheader");
 	xblen = 1;
@@ -264,7 +264,7 @@ _xbinit()
 }
 
 EXPORT void
-xbinit()
+xbinit(void)
 {
 	_xbinit();
 
@@ -291,8 +291,7 @@ xbinit()
  * Grow the growable buffer used for reading the extended headers
  */
 LOCAL void
-xbgrow(newsize)
-	size_t	newsize;
+xbgrow(size_t newsize)
 {
 	char	*newbuf;
 	size_t	i;
@@ -318,7 +317,7 @@ LOCAL	size_t	oxblen;	/* the length of the buffer for the extended headers */
 LOCAL	size_t	oxbidx;	/* The index where we start to prepare next entry    */
 
 EXPORT void
-xbbackup()
+xbbackup(void)
 {
 	oxbuf  = xbuf;
 	oxblen = xblen;
@@ -328,7 +327,7 @@ xbbackup()
 }
 
 EXPORT void
-xbrestore()
+xbrestore(void)
 {
 	free(xbuf);
 
@@ -338,14 +337,13 @@ xbrestore()
 }
 
 EXPORT size_t
-xhsize()
+xhsize(void)
 {
 	return (xbidx);
 }
 
 LOCAL void
-write_xhdr(type)
-	int	type;
+write_xhdr(int type)
 {
 	FINFO	finfo;
 	TCB	tb;
@@ -381,9 +379,7 @@ write_xhdr(type)
  */
 /* ARGSUSED */
 EXPORT void
-info_to_xhdr(info, ptb)
-	register FINFO	*info;
-	register TCB	*ptb;
+info_to_xhdr(register FINFO *info, register TCB *ptb)
 {
 		char	name[MAX_UNAME+1];
 	register Ulong	xflags;
@@ -551,7 +547,7 @@ extern	BOOL	dodump;
 
 #ifdef	USE_FFLAGS
 	if (xflags & XF_FFLAGS) {
-extern char	*textfromflags	__PR((FINFO *, char *));
+extern char	*textfromflags(FINFO *, char *);
 
 		char	fbuf[512];
 		gen_text("SCHILY.fflags", textfromflags(info, fbuf),
@@ -603,9 +599,7 @@ extern char	*textfromflags	__PR((FINFO *, char *));
 }
 
 LOCAL void
-check_xtime(keyword, info)
-	register char	*keyword;
-	register FINFO	*info;
+check_xtime(register char *keyword, register FINFO *info)
 {
 	long	l = 0;	/* Make GCC happy */
 
@@ -656,10 +650,7 @@ check_xtime(keyword, info)
  * spending a significant amount of user CPU time in it.
  */
 EXPORT void
-gen_xtime(keyword, sec, nsec)
-		char	*keyword;
-	register time_t	sec;
-	register Ulong	nsec;
+gen_xtime(char *keyword, register time_t sec, register Ulong nsec)
 {
 		char	nb[32];
 	register char	*p;
@@ -738,9 +729,7 @@ gen_xtime(keyword, sec, nsec)
  * user CPU time in it.
  */
 EXPORT void
-gen_unumber(keyword, arg)
-	register char	*keyword;
-	register Ullong	arg;
+gen_unumber(register char *keyword, register Ullong arg)
 {
 		char	nb[64];	/* 41 is enough for unsigned 128 bit ints    */
 	register char	*p;
@@ -802,9 +791,7 @@ gen_unumber(keyword, arg)
  * user CPU time in it.
  */
 EXPORT void
-gen_number(keyword, arg)
-	register char	*keyword;
-	register Llong	arg;
+gen_number(register char *keyword, register Llong arg)
 {
 		char	nb[64];	/* 41 is enough for unsigned 128 bit ints    */
 	register char	*p;
@@ -874,11 +861,8 @@ gen_number(keyword, arg)
  * user CPU time in it.
  */
 LOCAL void
-gen_iarray(keyword, arg, ents, len)
-	register char	*keyword;
-		ino_t	*arg;
-		size_t	ents;
-	register size_t	len;	/* Estimated length */
+gen_iarray(register char *keyword, ino_t *arg, size_t ents,
+		register size_t len)
 {
 		char	nb[64];	/* 41 is enough for unsigned 128 bit ints    */
 	register Ullong	ll;
@@ -975,11 +959,7 @@ gen_iarray(keyword, arg, ents, len)
  * that are longer then 100000 bytes.
  */
 EXPORT void
-gen_text(keyword, arg, alen, flags)
-	register char	*keyword;
-		char	*arg;
-		size_t	alen;
-		Uint	flags;
+gen_text(register char *keyword, char *arg, size_t alen, Uint flags)
 {
 	register char	*p;
 	register char	*np;
@@ -1063,7 +1043,7 @@ LOCAL	star_xattr_t	*static_xattr;
  * the next Extended Header.
  */
 EXPORT void
-tcb_to_xhdr_reset()
+tcb_to_xhdr_reset(void)
 {
 	/*
 	 * XXX Dies soll laut A Grünbacher in tcb_to_info() aufgerufen werden
@@ -1072,8 +1052,7 @@ tcb_to_xhdr_reset()
 }
 
 LOCAL int
-len_len(len)
-	register size_t	len;
+len_len(register size_t len)
 {
 	if (len <= 8)
 		return (1);
@@ -1101,10 +1080,7 @@ len_len(len)
  * Lookup command in command tab
  */
 LOCAL xtab_t *
-lookup(cmd, clen, cp)
-	register char	*cmd;
-	register int	clen;
-	register xtab_t	*cp;
+lookup(register char *cmd, register int clen, register xtab_t *cp)
 {
 	for (; cp->x_name; cp++) {
 		register int	len = cp->x_namelen-1;
@@ -1128,9 +1104,7 @@ lookup(cmd, clen, cp)
  * Read extended POSIX.1-2001 header and parse the content.
  */
 EXPORT int
-tcb_to_xhdr(ptb, info)
-	register TCB	*ptb;
-	register FINFO	*info;
+tcb_to_xhdr(register TCB *ptb, register FINFO *info)
 {
 	register char	*p;
 	register char 	*ep;
@@ -1187,10 +1161,7 @@ error("xbuf: '%s'\n", xbuf);
 }
 
 EXPORT BOOL
-xhparse(info, p, ep)
-	register FINFO	*info;
-	register char	*p;
-	register char	*ep;
+xhparse(register FINFO *info, register char *p, register char *ep)
 {
 	register xtab_t	*cp;
 	register char	*keyword;
@@ -1247,8 +1218,7 @@ xhparse(info, p, ep)
 }
 
 LOCAL void
-print_unknown(keyword)
-	register char	*keyword;
+print_unknown(register char *keyword)
 {
 	register unkn_t	*up = unkn;
 
@@ -1270,10 +1240,7 @@ print_unknown(keyword)
 }
 
 EXPORT void
-xh_rangeerr(keyword, arg, len)
-	char	*keyword;
-	char	*arg;
-	size_t	len;
+xh_rangeerr(char *keyword, char *arg, size_t len)
 {
 	if (nowarn)
 		return;
@@ -1283,10 +1250,7 @@ xh_rangeerr(keyword, arg, len)
 }
 
 LOCAL void
-print_toolong(keyword, arg, len)
-	char	*keyword;
-	char	*arg;
-	size_t	len;
+print_toolong(char *keyword, char *arg, size_t len)
 {
 	if (nowarn)
 		return;
@@ -1296,12 +1260,7 @@ print_toolong(keyword, arg, len)
 }
 
 LOCAL void
-get_xvolhdr(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_xvolhdr(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	register xtab_t	*cp;
 extern		xtab_t	volhtab[];
@@ -1315,9 +1274,7 @@ extern		xtab_t	volhtab[];
 }
 
 LOCAL void
-info_xcopy(ninfo, oinfo)
-	register FINFO	*ninfo;
-	register FINFO	*oinfo;
+info_xcopy(register FINFO *ninfo, register FINFO *oinfo)
 {
 	if (oinfo->f_xflags & XF_ATIME) {
 		ninfo->f_atime = oinfo->f_atime;
@@ -1410,12 +1367,7 @@ info_xcopy(ninfo, oinfo)
  * is separated by a dot ('.').
  */
 EXPORT BOOL
-get_xtime(keyword, arg, len, secp, nsecp)
-	char	*keyword;
-	char	*arg;
-	size_t	len;
-	time_t	*secp;
-	long	*nsecp;
+get_xtime(char *keyword, char *arg, size_t len, time_t *secp, long *nsecp)
 {
 #ifdef	__use_default_time__
 extern struct	timespec	ddate;
@@ -1471,12 +1423,7 @@ bad:
  */
 /* ARGSUSED */
 LOCAL void
-get_atime(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_atime(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0) {
 		info->f_xflags &= ~XF_ATIME;
@@ -1491,12 +1438,7 @@ get_atime(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_ctime(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_ctime(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0) {
 		info->f_xflags &= ~XF_CTIME;
@@ -1511,12 +1453,7 @@ get_ctime(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_mtime(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_mtime(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0) {
 		info->f_xflags &= ~XF_MTIME;
@@ -1531,10 +1468,7 @@ get_mtime(info, keyword, klen, arg, len)
  */
 #ifdef	__needed_
 EXPORT BOOL
-get_number(keyword, arg, llp)
-	char	*keyword;
-	char	*arg;
-	Llong	*llp;
+get_number(char *keyword, char *arg, Llong *llp)
 {
 	Llong	ll;
 	char	*p;
@@ -1554,11 +1488,7 @@ get_number(keyword, arg, llp)
  * generic function to read args that hold unsigned decimal numbers
  */
 LOCAL BOOL
-get_xnumber(keyword, arg, ullp, type)
-	char	*keyword;
-	char	*arg;
-	Ullong	*ullp;
-	char	*type;
+get_xnumber(char *keyword, char *arg, Ullong *ullp, char *type)
 {
 	Ullong	ull;
 	char	*p;
@@ -1582,11 +1512,7 @@ get_xnumber(keyword, arg, ullp, type)
 }
 
 EXPORT BOOL
-get_unumber(keyword, arg, ullp, maxval)
-	char	*keyword;
-	char	*arg;
-	Ullong	*ullp;
-	Ullong	maxval;
+get_unumber(char *keyword, char *arg, Ullong *ullp, Ullong maxval)
 {
 	if (!get_xnumber(keyword, arg, ullp, "unsigned"))
 		return (FALSE);
@@ -1605,13 +1531,8 @@ get_unumber(keyword, arg, ullp, maxval)
  * generic function to read args that hold signed decimal numbers
  */
 EXPORT BOOL
-get_snumber(keyword, arg, ullp, negp, minval, maxval)
-	char	*keyword;
-	char	*arg;
-	Ullong	*ullp;
-	BOOL	*negp;
-	Ullong	minval;
-	Ullong	maxval;
+get_snumber(char *keyword, char *arg, Ullong *ullp, BOOL *negp, Ullong minval,
+		Ullong maxval)
 {
 	char	*p = arg;
 #define	is_space(c)	 ((c) == ' ' || (c) == '\t')
@@ -1635,12 +1556,7 @@ get_snumber(keyword, arg, ullp, negp, minval, maxval)
  */
 /* ARGSUSED */
 LOCAL void
-get_uid(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_uid(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 	BOOL	neg = FALSE;
@@ -1675,12 +1591,7 @@ get_uid(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_gid(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_gid(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 	BOOL	neg = FALSE;
@@ -1719,12 +1630,7 @@ LOCAL	Uchar	_gname[MAX_UNAME+2];
  */
 /* ARGSUSED */
 LOCAL void
-get_uname(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_uname(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0) {
 		info->f_xflags &= ~XF_UNAME;
@@ -1753,12 +1659,7 @@ get_uname(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_gname(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_gname(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0) {
 		info->f_xflags &= ~XF_GNAME;
@@ -1787,12 +1688,7 @@ get_gname(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_path(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_path(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0) {
 		info->f_xflags &= ~XF_PATH;
@@ -1853,12 +1749,7 @@ get_path(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_lpath(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_lpath(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0) {
 		info->f_xflags &= ~XF_LINKPATH;
@@ -1920,12 +1811,7 @@ get_lpath(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_size(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_size(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 
@@ -1961,12 +1847,7 @@ get_size(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_realsize(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_realsize(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 
@@ -1990,12 +1871,7 @@ get_realsize(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_offset(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_offset(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 
@@ -2020,12 +1896,7 @@ get_offset(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_major(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_major(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 	BOOL	neg = FALSE;
@@ -2058,12 +1929,7 @@ get_major(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_minor(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_minor(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 	BOOL	neg = FALSE;
@@ -2096,12 +1962,7 @@ get_minor(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_fsmajor(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_fsmajor(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 	BOOL	neg = FALSE;
@@ -2136,12 +1997,7 @@ get_fsmajor(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_fsminor(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_fsminor(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 	BOOL	neg = FALSE;
@@ -2175,12 +2031,7 @@ get_fsminor(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_minorbits(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_minorbits(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 
@@ -2204,12 +2055,7 @@ get_minorbits(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_dev(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_dev(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 	BOOL	neg = FALSE;
@@ -2291,12 +2137,7 @@ get_dev(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_ino(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_ino(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 
@@ -2320,12 +2161,7 @@ get_ino(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_nlink(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_nlink(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 
@@ -2347,12 +2183,7 @@ get_nlink(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_filetype(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_filetype(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	int	i;
 
@@ -2392,12 +2223,7 @@ LOCAL pathstore_t	acl_default_text;
 
 /* ARGSUSED */
 LOCAL void
-get_acl_type(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_acl_type(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 11 && streql(arg, "POSIX draft"))
 		return;
@@ -2416,12 +2242,7 @@ get_acl_type(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_acl_access(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_acl_access(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0 || (info->f_flags & F_BAD_ACL)) {
 		info->f_xflags &= ~XF_ACL_ACCESS;
@@ -2448,12 +2269,7 @@ get_acl_access(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_acl_default(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_acl_default(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0 || (info->f_flags & F_BAD_ACL)) {
 		info->f_xflags &= ~XF_ACL_DEFAULT;
@@ -2482,12 +2298,7 @@ LOCAL pathstore_t	acl_ace_text;
 
 /* ARGSUSED */
 LOCAL void
-get_acl_ace(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_acl_ace(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0 || (info->f_flags & F_BAD_ACL)) {
 		info->f_xflags &= ~XF_ACL_ACE;
@@ -2518,12 +2329,7 @@ get_acl_ace(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_attr(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_attr(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	register star_xattr_t	*x;
 	register size_t		num = 0;
@@ -2582,12 +2388,7 @@ get_attr(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_xfflags(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_xfflags(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0) {
 		info->f_fflags = 0;
@@ -2602,12 +2403,7 @@ get_xfflags(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_dir(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_dir(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	info->f_dir = 0;
 	info->f_dirlen = 0;
@@ -2636,12 +2432,7 @@ get_dir(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_iarray(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_iarray(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	register size_t	dirents = 0;
 	register size_t	i;
@@ -2700,12 +2491,7 @@ get_iarray(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_release(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_release(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0) {
 		if (grip->release) {
@@ -2730,12 +2516,7 @@ get_release(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_archtype(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_archtype(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0) {
 		grip->gflags &= ~GF_ARCHTYPE;
@@ -2751,12 +2532,7 @@ get_archtype(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_hdrcharset(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_hdrcharset(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 #ifdef	__needed__
 	BOOL	is_global = info == &ginfo;
@@ -2777,19 +2553,12 @@ get_hdrcharset(info, keyword, klen, arg, len)
  */
 /* ARGSUSED */
 LOCAL void
-get_dummy(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_dummy(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 }
 
 LOCAL void
-unsup_arg(keyword, arg)
-	char	*keyword;
-	char	*arg;
+unsup_arg(char *keyword, char *arg)
 {
 	errmsgno(EX_BAD,
 		"Unsupported arg '%s' for '%s' in extended header at %lld.\n",
@@ -2797,9 +2566,7 @@ unsup_arg(keyword, arg)
 }
 
 LOCAL void
-bad_utf8(keyword, arg)
-	char	*keyword;
-	char	*arg;
+bad_utf8(char *keyword, char *arg)
 {
 	errmsgno(EX_BAD, "Bad UTF-8 arg '%s' for '%s' in extended header at %lld.\n",
 		arg, keyword, tblocks());

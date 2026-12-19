@@ -60,36 +60,36 @@ extern	m_stats	*stats;
 extern	GINFO	*gip;				/* Global information pointer	*/
 extern	GINFO	*grip;				/* Global read info pointer	*/
 
-EXPORT	void	ginit		__PR((void));
-EXPORT	void	grinit		__PR((void));
-LOCAL	int	xstrcpy		__PR((char **newp, char *old, char *p, int len));
-EXPORT	void	gipsetup	__PR((GINFO *gp));
-EXPORT	void	griprint	__PR((GINFO *gp));
-EXPORT	BOOL	verifyvol	__PR((char *buf, int amt, int volno, int *skipp));
-LOCAL	BOOL	vrfy_gvolhdr	__PR((char *buf, int amt, int volno, int *skipp));
-EXPORT	char	*dt_name	__PR((int type));
-EXPORT	int	dt_type		__PR((char *name));
-EXPORT	void	put_release	__PR((void));
-EXPORT	void	put_archtype	__PR((void));
-EXPORT	void	put_gvolhdr	__PR((char *name));
-EXPORT	void	put_volhdr	__PR((char *name, BOOL putv));
-EXPORT	void	put_svolhdr	__PR((char *name));
-EXPORT	void	put_multhdr	__PR((off_t size, off_t off));
-EXPORT	BOOL	get_volhdr	__PR((FINFO *info, char *vhname));
-LOCAL	void	get_label	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_hostname	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_filesys	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_cwd		__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_device	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_dumptype	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_dumplevel	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_reflevel	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_dumpdate	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_refdate	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_volno	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_blockoff	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_blocksize	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
-LOCAL	void	get_tapesize	__PR((FINFO *info, char *keyword, int klen, char *arg, size_t len));
+EXPORT	void	ginit(void);
+EXPORT	void	grinit(void);
+LOCAL	int	xstrcpy(char **newp, char *old, char *p, int len);
+EXPORT	void	gipsetup(GINFO *gp);
+EXPORT	void	griprint(GINFO *gp);
+EXPORT	BOOL	verifyvol(char *buf, int amt, int volno, int *skipp);
+LOCAL	BOOL	vrfy_gvolhdr(char *buf, int amt, int volno, int *skipp);
+EXPORT	char	*dt_name(int type);
+EXPORT	int	dt_type(char *name);
+EXPORT	void	put_release(void);
+EXPORT	void	put_archtype(void);
+EXPORT	void	put_gvolhdr(char *name);
+EXPORT	void	put_volhdr(char *name, BOOL putv);
+EXPORT	void	put_svolhdr(char *name);
+EXPORT	void	put_multhdr(off_t size, off_t off);
+EXPORT	BOOL	get_volhdr(FINFO *info, char *vhname);
+LOCAL	void	get_label(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_hostname(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_filesys(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_cwd(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_device(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_dumptype(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_dumplevel(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_reflevel(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_dumpdate(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_refdate(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_volno(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_blockoff(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_blocksize(FINFO *info, char *keyword, int klen, char *arg, size_t len);
+LOCAL	void	get_tapesize(FINFO *info, char *keyword, int klen, char *arg, size_t len);
 
 /*
  * Important for the correctness of gen_number(): As long as we stay <= 55
@@ -114,7 +114,7 @@ EXPORT xtab_t volhtab[] = {
 			{ NULL,				0, NULL,	   0	}};
 
 EXPORT void
-ginit()
+ginit(void)
 {
 extern	int	dumplevel;
 extern	int	nblocks;
@@ -141,7 +141,7 @@ extern	int	nblocks;
 }
 
 EXPORT void
-grinit()
+grinit(void)
 {
 	if (grip->label) {
 		if ((grip->gflags & GF_NOALLOC) == 0)
@@ -193,11 +193,7 @@ grinit()
  * in the shared memory.
  */
 LOCAL int
-xstrcpy(newp, old, p, len)
-	char	**newp;
-	char	*old;
-	char	*p;
-	int	len;
+xstrcpy(char **newp, char *old, char *p, int len)
 {
 	int	slen;
 
@@ -220,8 +216,7 @@ xstrcpy(newp, old, p, len)
  * This structure is inside the shared memory if we are using the fifo.
  */
 EXPORT void
-gipsetup(gp)
-	GINFO	*gp;
+gipsetup(GINFO *gp)
 {
 #ifdef	FIFO
 extern	m_head	*mp;
@@ -303,8 +298,7 @@ extern	BOOL	use_fifo;
 }
 
 EXPORT void
-griprint(gp)
-	GINFO	*gp;
+griprint(GINFO *gp)
 {
 	register FILE	*f = vpr;
 
@@ -364,11 +358,7 @@ griprint(gp)
 }
 
 EXPORT BOOL
-verifyvol(buf, amt, volno, skipp)
-	char	*buf;
-	int	amt;
-	int	volno;
-	int	*skipp;
+verifyvol(char *buf, int amt, int volno, int *skipp)
 {
 	TCB	*ptb = (TCB *)buf;
 
@@ -409,11 +399,7 @@ verifyvol(buf, amt, volno, skipp)
 }
 
 LOCAL BOOL
-vrfy_gvolhdr(buf, amt, volno, skipp)
-	char	*buf;
-	int	amt;
-	int	volno;
-	int	*skipp;
+vrfy_gvolhdr(char *buf, int amt, int volno, int *skipp)
 {
 	TCB	*ptb = (TCB *)buf;
 	FINFO	finfo;
@@ -528,8 +514,7 @@ out:
 }
 
 EXPORT char *
-dt_name(type)
-	int	type;
+dt_name(int type)
 {
 	switch (type) {
 
@@ -541,8 +526,7 @@ dt_name(type)
 }
 
 EXPORT int
-dt_type(name)
-	char	*name;
+dt_type(char *name)
 {
 	if (streql(name, "none")) {
 		return (DT_NONE);
@@ -557,7 +541,7 @@ dt_type(name)
 
 
 EXPORT void
-put_release()
+put_release(void)
 {
 	if ((props.pr_flags & PR_VU_XHDR) == 0 || props.pr_xc != 'x')
 		return;
@@ -575,7 +559,7 @@ put_release()
 }
 
 EXPORT void
-put_archtype()
+put_archtype(void)
 {
 	if ((props.pr_flags & PR_VU_XHDR) == 0 || props.pr_xc != 'x')
 		return;
@@ -593,8 +577,7 @@ put_archtype()
 }
 
 EXPORT void
-put_gvolhdr(name)
-	char	*name;
+put_gvolhdr(char *name)
 {
 	char	nbuf[1024];
 extern	BOOL dodump;
@@ -664,9 +647,7 @@ extern	BOOL dodump;
 }
 
 EXPORT void
-put_volhdr(name, putv)
-	char	*name;
-	BOOL	putv;
+put_volhdr(char *name, BOOL putv)
 {
 extern	Ullong	tsize;
 
@@ -685,8 +666,7 @@ extern	Ullong	tsize;
 }
 
 EXPORT void
-put_svolhdr(name)
-	char	*name;
+put_svolhdr(char *name)
 {
 	FINFO	finfo;
 	TCB	tb;
@@ -719,9 +699,7 @@ put_svolhdr(name)
 }
 
 EXPORT void
-put_multhdr(size, off)
-	off_t	size;
-	off_t	off;
+put_multhdr(off_t size, off_t off)
 {
 extern	BOOL dodump;
 	FINFO	finfo;
@@ -754,9 +732,7 @@ extern	BOOL dodump;
 }
 
 EXPORT BOOL
-get_volhdr(info, vhname)
-	FINFO	*info;
-	char	*vhname;
+get_volhdr(FINFO *info, char *vhname)
 {
 	error("Volhdr: %s\n", info->f_name);
 
@@ -770,12 +746,7 @@ get_volhdr(info, vhname)
 
 /* ARGSUSED */
 LOCAL void
-get_label(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_label(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	grip->gflags |= GF_LABEL;
 	grip->label = ___savestr(arg);
@@ -783,12 +754,7 @@ get_label(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_hostname(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_hostname(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	grip->gflags |= GF_HOSTNAME;
 	grip->hostname = ___savestr(arg);
@@ -796,12 +762,7 @@ get_hostname(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_filesys(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_filesys(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	grip->gflags |= GF_FILESYS;
 	grip->filesys = ___savestr(arg);
@@ -809,12 +770,7 @@ get_filesys(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_cwd(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_cwd(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	grip->gflags |= GF_CWD;
 	grip->cwd    = ___savestr(arg);
@@ -822,12 +778,7 @@ get_cwd(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_device(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_device(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	grip->gflags |= GF_DEVICE;
 	grip->device = ___savestr(arg);
@@ -835,12 +786,7 @@ get_device(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_dumptype(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_dumptype(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	if (len == 0) {
 		grip->gflags &= ~GF_DUMPTYPE;
@@ -856,12 +802,7 @@ get_dumptype(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_dumplevel(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_dumplevel(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 
@@ -882,12 +823,7 @@ get_dumplevel(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_reflevel(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_reflevel(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 
@@ -908,12 +844,7 @@ get_reflevel(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_dumpdate(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_dumpdate(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	long	nsec;
 	time_t	t;	/* FreeBSD/MacOS X have broken tv_sec/time_t */
@@ -933,12 +864,7 @@ get_dumpdate(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_refdate(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_refdate(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	long	nsec;
 	time_t	t;	/* FreeBSD/MacOS X have broken tv_sec/time_t */
@@ -958,12 +884,7 @@ get_refdate(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_volno(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_volno(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 
@@ -984,12 +905,7 @@ get_volno(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_blockoff(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_blockoff(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 
@@ -1010,12 +926,7 @@ get_blockoff(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_blocksize(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_blocksize(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 
@@ -1036,12 +947,7 @@ get_blocksize(info, keyword, klen, arg, len)
 
 /* ARGSUSED */
 LOCAL void
-get_tapesize(info, keyword, klen, arg, len)
-	FINFO	*info;
-	char	*keyword;
-	int	klen;
-	char	*arg;
-	size_t	len;
+get_tapesize(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
 	Ullong	ull;
 

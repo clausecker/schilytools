@@ -27,8 +27,8 @@ typedef struct {
 #define	MF_ADDSLASH	0x01	/* Add a slash to the data on archive	    */
 
 
-extern	ssize_t	move_from_arch	__PR((move_t *move, char *p, size_t amount));
-extern	ssize_t	move_to_arch	__PR((move_t *move, char *p, size_t amount));
+extern	ssize_t	move_from_arch(move_t *move, char *p, size_t amount);
+extern	ssize_t	move_to_arch(move_t *move, char *p, size_t amount);
 
-#define	vp_move_from_arch ((ssize_t(*)__PR((void *, char *, size_t)))move_from_arch)
-#define	vp_move_to_arch	((ssize_t(*)__PR((void *, char *, size_t)))move_to_arch)
+#define	vp_move_from_arch ((ssize_t(*)(void *, char *, size_t))move_from_arch)
+#define	vp_move_to_arch	((ssize_t(*)(void *, char *, size_t))move_to_arch)

@@ -43,37 +43,36 @@ static	UConst char sccsid[] =
 #define	ENAMETOOLONG	EINVAL
 #endif
 
-EXPORT	int	lchdir		__PR((char *name));
+EXPORT	int	lchdir(char *name);
 #if	defined(IS_SUN) && defined(__SVR4) && defined(DO_CHDIR_LONG)
-LOCAL	void	sunos5_cwdfix	__PR((void));
+LOCAL	void	sunos5_cwdfix(void);
 #endif
-EXPORT	char	*lgetcwd	__PR((void));
-EXPORT	int	lmkdir		__PR((char *name, mode_t mode));
-EXPORT	int	laccess		__PR((char *name, int amode));
-EXPORT	int	lstatat		__PR((char *name, struct stat *buf, int flag));
-EXPORT	int	lchmodat	__PR((char *name, mode_t mode, int flag));
-EXPORT	int	lutimensat	__PR((char *name, struct timespec *ts, int flag));
-EXPORT	int	lreadlink	__PR((char *name, char *buf, size_t bfsize));
-EXPORT	int	lsymlink	__PR((char *name, char *name2));
-EXPORT	int	llink		__PR((char *name, char *name2));
-EXPORT	int	lrename		__PR((char *name, char *name2));
-EXPORT	int	lmknod		__PR((char *name, mode_t mode, dev_t dev));
-EXPORT	int	lmkfifo		__PR((char *name, mode_t mode));
-EXPORT	int	lchownat	__PR((char *name, uid_t uid, gid_t gid, int flag));
-EXPORT	int	lunlinkat	__PR((char *name, int flag));
-EXPORT	char	*lmktemp	__PR((char *name));
-EXPORT	FILE	*lfilemopen	__PR((char *name, char *mode, mode_t cmode));
-LOCAL	int	_fileopenat	__PR((int fd, char *name, char *mode));
-EXPORT	int	_lfileopen	__PR((char *name, char *mode));
-EXPORT	DIR	*lopendir	__PR((char *name));
-EXPORT	int	hop_dirs	__PR((char *name, char **np));
+EXPORT	char	*lgetcwd(void);
+EXPORT	int	lmkdir(char *name, mode_t mode);
+EXPORT	int	laccess(char *name, int amode);
+EXPORT	int	lstatat(char *name, struct stat *buf, int flag);
+EXPORT	int	lchmodat(char *name, mode_t mode, int flag);
+EXPORT	int	lutimensat(char *name, struct timespec *ts, int flag);
+EXPORT	int	lreadlink(char *name, char *buf, size_t bfsize);
+EXPORT	int	lsymlink(char *name, char *name2);
+EXPORT	int	llink(char *name, char *name2);
+EXPORT	int	lrename(char *name, char *name2);
+EXPORT	int	lmknod(char *name, mode_t mode, dev_t dev);
+EXPORT	int	lmkfifo(char *name, mode_t mode);
+EXPORT	int	lchownat(char *name, uid_t uid, gid_t gid, int flag);
+EXPORT	int	lunlinkat(char *name, int flag);
+EXPORT	char	*lmktemp(char *name);
+EXPORT	FILE	*lfilemopen(char *name, char *mode, mode_t cmode);
+LOCAL	int	_fileopenat(int fd, char *name, char *mode);
+EXPORT	int	_lfileopen(char *name, char *mode);
+EXPORT	DIR	*lopendir(char *name);
+EXPORT	int	hop_dirs(char *name, char **np);
 
 /*
  * A chdir() implementation that is able to deal with ENAMETOOLONG.
  */
 EXPORT int
-lchdir(path)
-	char	*path;
+lchdir(char *path)
 {
 	int	ret = chdir(path);
 	char	*p;
@@ -115,7 +114,7 @@ lchdir(path)
  * ERANGE until a successfull new chdir() call has been issued.
  */
 LOCAL void
-sunos5_cwdfix()
+sunos5_cwdfix(void)
 {
 	int	f = open(".", O_SEARCH|O_DIRECTORY|O_NDELAY);
 
@@ -131,7 +130,7 @@ sunos5_cwdfix()
  * A getcwd() implementation that is able to deal with more than PATH_MAX.
  */
 EXPORT char *
-lgetcwd()
+lgetcwd(void)
 {
 	char	*dir = NULL;
 	char	*r;
@@ -165,13 +164,7 @@ retry:
 }
 
 EXPORT int
-#ifdef	PROTOTYPES
 lmkdir(char *name, mode_t mode)
-#else
-lmkdir(name, mode)
-	char		*name;
-	mode_t		mode;
-#endif
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -199,9 +192,7 @@ lmkdir(name, mode)
 }
 
 EXPORT int
-laccess(name, amode)
-	char		*name;
-	int		amode;
+laccess(char *name, int amode)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -229,10 +220,7 @@ laccess(name, amode)
 }
 
 EXPORT int
-lstatat(name, buf, flag)
-	char		*name;
-	struct stat	*buf;
-	int		flag;
+lstatat(char *name, struct stat *buf, int flag)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -261,14 +249,7 @@ lstatat(name, buf, flag)
 
 
 EXPORT int
-#ifdef	PROTOTYPES
 lchmodat(char *name, mode_t mode, int flag)
-#else
-lchmodat(name, mode, flag)
-	char		*name;
-	mode_t		mode;
-	int		flag;
-#endif
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -297,10 +278,7 @@ lchmodat(name, mode, flag)
 
 
 EXPORT int
-lutimensat(name, ts, flag)
-	char		*name;
-	struct timespec	*ts;
-	int		flag;
+lutimensat(char *name, struct timespec *ts, int flag)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -329,10 +307,7 @@ lutimensat(name, ts, flag)
 
 #ifdef	HAVE_READLINK
 EXPORT int
-lreadlink(name, buf, bfsize)
-	char		*name;
-	char		*buf;
-	size_t		bfsize;
+lreadlink(char *name, char *buf, size_t bfsize)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -360,9 +335,7 @@ lreadlink(name, buf, bfsize)
 }
 
 EXPORT int
-lsymlink(name, name2)
-	char		*name;
-	char		*name2;
+lsymlink(char *name, char *name2)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -392,9 +365,7 @@ lsymlink(name, name2)
 
 #ifdef	HAVE_LINK
 EXPORT int
-llink(name, name2)
-	char		*name;
-	char		*name2;
+llink(char *name, char *name2)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -427,9 +398,7 @@ llink(name, name2)
 #endif
 
 EXPORT int
-lrename(name, name2)
-	char		*name;
-	char		*name2;
+lrename(char *name, char *name2)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -462,14 +431,7 @@ lrename(name, name2)
 
 #ifdef	HAVE_MKNOD
 EXPORT int
-#ifdef	PROTOTYPES
 lmknod(char *name, mode_t mode, dev_t dev)
-#else
-lmknod(name, mode, dev)
-	char		*name;
-	mode_t		mode;
-	dev_t		dev;
-#endif
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -499,13 +461,7 @@ lmknod(name, mode, dev)
 
 #ifdef	HAVE_MKFIFO
 EXPORT int
-#ifdef	PROTOTYPES
 lmkfifo(char *name, mode_t mode)
-#else
-lmkfifo(name, mode)
-	char		*name;
-	mode_t		mode;
-#endif
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -534,15 +490,7 @@ lmkfifo(name, mode)
 #endif
 
 EXPORT int
-#ifdef	PROTOTYPES
 lchownat(char *name, uid_t uid, gid_t gid, int flag)
-#else
-lchownat(name, uid, gid, flag)
-	char		*name;
-	uid_t		uid;
-	gid_t		gid;
-	int		flag;
-#endif
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -570,9 +518,7 @@ lchownat(name, uid, gid, flag)
 }
 
 EXPORT int
-lunlinkat(name, flag)
-	char		*name;
-	int		flag;
+lunlinkat(char *name, int flag)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -600,8 +546,7 @@ lunlinkat(name, flag)
 }
 
 EXPORT char *
-lmktemp(name)
-	char		*name;
+lmktemp(char *name)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -670,14 +615,7 @@ lmktemp(name)
 }
 
 EXPORT FILE *
-#ifdef	PROTOTYPES
 lfilemopen(char *name, char *mode, mode_t cmode)
-#else
-lfilemopen(name, mode, cmode)
-	char		*name;
-	char		*mode;
-	mode_t		cmode;
-#endif
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -723,10 +661,7 @@ lfilemopen(name, mode, cmode)
 }
 
 LOCAL int
-_fileopenat(fd, name, smode)
-	int	fd;
-	char	*name;
-	char	*smode;
+_fileopenat(int fd, char *name, char *smode)
 {
 	int	ret;
 	int	omode = 0;
@@ -746,9 +681,7 @@ retry:
 }
 
 EXPORT int
-_lfileopen(name, smode)
-	char	*name;
-	char	*smode;
+_lfileopen(char *name, char *smode)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -776,8 +709,7 @@ _lfileopen(name, smode)
 }
 
 EXPORT DIR *
-lopendir(name)
-	char	*name;
+lopendir(char *name)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -806,9 +738,7 @@ lopendir(name)
 
 #ifdef	HAVE_FCHDIR
 EXPORT int
-hop_dirs(name, np)
-	char	*name;
-	char	**np;
+hop_dirs(char *name, char **np)
 {
 	char	*p;
 	char	*p2;

@@ -37,14 +37,13 @@ static	UConst char sccsid[] =
 
 extern	findn_t	*find_node;
 
-EXPORT	BOOL	findinfo	__PR((FINFO *info));
+EXPORT	BOOL	findinfo(FINFO *info);
 
 /*
  * Called from extract.c, diff.c and list.c
  */
 EXPORT BOOL
-findinfo(info)
-	FINFO	*info;
+findinfo(FINFO *info)
 {
 	struct stat sb;
 	BOOL	ret;

@@ -38,7 +38,6 @@ EXPORT	int	minorbits;
 EXPORT	XDEV_T	minormask;
 #endif
 
-#ifdef	__STDC__
 EXPORT	XDEV_T	_dev_mask[] = {
 	0x00000000LU,
 	0x00000001LU,
@@ -108,81 +107,9 @@ EXPORT	XDEV_T	_dev_mask[] = {
 	0xFFFFFFFFFFFFFFFFLLU,
 #endif
 };
-#else
-EXPORT	XDEV_T	_dev_mask[] = {
-	0x00000000L,
-	0x00000001L,
-	0x00000003L,
-	0x00000007L,
-	0x0000000FL,
-	0x0000001FL,
-	0x0000003FL,
-	0x0000007FL,
-	0x000000FFL,
-	0x000001FFL,
-	0x000003FFL,
-	0x000007FFL,
-	0x00000FFFL,
-	0x00001FFFL,
-	0x00003FFFL,
-	0x00007FFFL,
-	0x0000FFFFL,
-	0x0001FFFFL,
-	0x0003FFFFL,
-	0x0007FFFFL,
-	0x000FFFFFL,
-	0x001FFFFFL,
-	0x003FFFFFL,
-	0x007FFFFFL,
-	0x00FFFFFFL,
-	0x01FFFFFFL,
-	0x03FFFFFFL,
-	0x07FFFFFFL,
-	0x0FFFFFFFL,
-	0x1FFFFFFFL,
-	0x3FFFFFFFL,
-	0x7FFFFFFFL,
-	0xFFFFFFFFL,
-#if SIZEOF_ULLONG > 4
-	0x00000001FFFFFFFFLL,
-	0x00000003FFFFFFFFLL,
-	0x00000007FFFFFFFFLL,
-	0x0000000FFFFFFFFFLL,
-	0x0000001FFFFFFFFFLL,
-	0x0000003FFFFFFFFFLL,
-	0x0000007FFFFFFFFFLL,
-	0x000000FFFFFFFFFFLL,
-	0x000001FFFFFFFFFFLL,
-	0x000003FFFFFFFFFFLL,
-	0x000007FFFFFFFFFFLL,
-	0x00000FFFFFFFFFFFLL,
-	0x00001FFFFFFFFFFFLL,
-	0x00003FFFFFFFFFFFLL,
-	0x00007FFFFFFFFFFFLL,
-	0x0000FFFFFFFFFFFFLL,
-	0x0001FFFFFFFFFFFFLL,
-	0x0003FFFFFFFFFFFFLL,
-	0x0007FFFFFFFFFFFFLL,
-	0x000FFFFFFFFFFFFFLL,
-	0x001FFFFFFFFFFFFFLL,
-	0x003FFFFFFFFFFFFFLL,
-	0x007FFFFFFFFFFFFFLL,
-	0x00FFFFFFFFFFFFFFLL,
-	0x01FFFFFFFFFFFFFFLL,
-	0x03FFFFFFFFFFFFFFLL,
-	0x07FFFFFFFFFFFFFFLL,
-	0x0FFFFFFFFFFFFFFFLL,
-	0x1FFFFFFFFFFFFFFFLL,
-	0x3FFFFFFFFFFFFFFFLL,
-	0x7FFFFFFFFFFFFFFFLL,
-	0xFFFFFFFFFFFFFFFFLL,
-#endif
-};
-#endif
 
 EXPORT void
-dev_init(debug)
-	BOOL	debug;
+dev_init(BOOL debug)
 {
 #ifdef	DEV_MINOR_NONCONTIG
 	int	i = 0;
@@ -206,43 +133,35 @@ dev_init(debug)
 
 #undef	dev_major
 EXPORT XDEV_T
-dev_major(dev)
-	XDEV_T	dev;
+dev_major(XDEV_T dev)
 {
 	return (dev >> minorbits);
 }
 
 #undef	_dev_major
 EXPORT XDEV_T
-_dev_major(mbits, dev)
-	int	mbits;
-	XDEV_T	dev;
+_dev_major(int mbits, XDEV_T dev)
 {
 	return (dev >> mbits);
 }
 
 #undef	dev_minor
 EXPORT XDEV_T
-dev_minor(dev)
-	XDEV_T	dev;
+dev_minor(XDEV_T dev)
 {
 	return (dev & minormask);
 }
 
 #undef	_dev_minor
 EXPORT XDEV_T
-_dev_minor(mbits, dev)
-	int	mbits;
-	XDEV_T	dev;
+_dev_minor(int mbits, XDEV_T dev)
 {
 	return (dev & _dev_mask[mbits]);
 }
 
 #undef	dev_make
 EXPORT XDEV_T
-dev_make(majo, mino)
-	XDEV_T	majo;
-	XDEV_T	mino;
+dev_make(XDEV_T majo, XDEV_T mino)
 {
 	if (minorbits == 0)
 		return ((XDEV_T)-1);
@@ -251,10 +170,7 @@ dev_make(majo, mino)
 
 #undef	_dev_make
 EXPORT XDEV_T
-_dev_make(mbits, majo, mino)
-	int	mbits;
-	XDEV_T	majo;
-	XDEV_T	mino;
+_dev_make(int mbits, XDEV_T majo, XDEV_T mino)
 {
 	if (mino == 0)
 		return ((XDEV_T)-1);

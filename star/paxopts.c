@@ -30,13 +30,12 @@ static	UConst char sccsid[] =
 
 #include "starsubs.h"
 
-EXPORT	int	ppaxopts	__PR((const char *opts));
+EXPORT	int	ppaxopts(const char *opts);
 
 extern	BOOL	binflag;
 
 EXPORT BOOL
-ppaxopts(opts)
-	const char	*opts;
+ppaxopts(const char *opts)
 {
 	if (opts == NULL)
 		return (FALSE);

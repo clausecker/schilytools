@@ -33,18 +33,15 @@ static	UConst char sccsid[] =
 #include "starsubs.h"
 #include "movearch.h"
 
-EXPORT	ssize_t	move_from_arch	__PR((move_t *move, char *p, size_t amount));
-EXPORT	ssize_t	move_to_arch	__PR((move_t *move, char *p, size_t amount));
+EXPORT	ssize_t	move_from_arch(move_t *move, char *p, size_t amount);
+EXPORT	ssize_t	move_to_arch(move_t *move, char *p, size_t amount);
 
 
 /*
  * Move data from archive.
  */
 EXPORT ssize_t
-move_from_arch(move, p, amount)
-	move_t	*move;
-	char	*p;
-	size_t	amount;
+move_from_arch(move_t *move, char *p, size_t amount)
 {
 	movebytes(p, move->m_data, amount);
 	move->m_data += amount;
@@ -67,10 +64,7 @@ move_from_arch(move, p, amount)
  * Move data to archive.
  */
 EXPORT ssize_t
-move_to_arch(move, p, amount)
-	move_t	*move;
-	char	*p;
-	size_t	amount;
+move_to_arch(move_t *move, char *p, size_t amount)
 {
 	if (amount > move->m_size)
 		amount = move->m_size;

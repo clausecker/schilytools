@@ -106,8 +106,8 @@ static	UConst char sccsid[] =
 #ifdef	HAVE_ACLUTILS_H
 #include <aclutils.h>
 #else
-extern	char	*acl_strerror	__PR((int));
-extern	int	acl_type	__PR((acl_t *));
+extern	char	*acl_strerror(int);
+extern	int	acl_type(acl_t *);
 #endif
 #endif
 
@@ -163,18 +163,18 @@ LOCAL	pathstore_t	acl_ace_text;
  * The following three functions are implemented for any ACL support
  * but with different content.
  */
-EXPORT	void	opt_acl		__PR((void));
-EXPORT	BOOL	get_acls	__PR((FINFO *info));
-EXPORT	void	set_acls	__PR((FINFO *info));
+EXPORT	void	opt_acl(void);
+EXPORT	BOOL	get_acls(FINFO *info);
+EXPORT	void	set_acls(FINFO *info);
 
 /*
  * Functions specific to the withdrawn POSIX.1e draft
  */
 #ifdef	HAVE_POSIX_ACL
-LOCAL	BOOL	acl_to_info	__PR((char *name, int type, pathstore_t *acltext));
-LOCAL	BOOL	acl_add_ids	__PR((char *name, pathstore_t *infopath, char *acltext));
-LOCAL	acl_t	lacl_get_file	__PR((char *name, acl_type_t type));
-LOCAL	int	lacl_set_file	__PR((char *name, acl_type_t type, acl_t acl));
+LOCAL	BOOL	acl_to_info(char *name, int type, pathstore_t *acltext);
+LOCAL	BOOL	acl_add_ids(char *name, pathstore_t *infopath, char *acltext);
+LOCAL	acl_t	lacl_get_file(char *name, acl_type_t type);
+LOCAL	int	lacl_set_file(char *name, acl_type_t type, acl_t acl);
 #endif
 
 /*
@@ -182,32 +182,32 @@ LOCAL	int	lacl_set_file	__PR((char *name, acl_type_t type, acl_t acl));
  */
 #ifdef	HAVE_SUN_ACL
 #ifndef	HAVE_NFSV4_ACL
-LOCAL	BOOL	get_ufs_acl	__PR((FINFO *info, aclent_t **aclpp, int *aclcountp));
-LOCAL	int	lacl		__PR((char *name, int cmd,
-					int nentries, void *aclbufp));
+LOCAL	BOOL	get_ufs_acl(FINFO *info, aclent_t **aclpp, int *aclcountp);
+LOCAL	int	lacl(char *name, int cmd,
+					int nentries, void *aclbufp);
 #else
-LOCAL	int	lacl_get	__PR((char *name, int flag, acl_t **aclp));
-LOCAL	int	lacl_set	__PR((char *name, acl_t *aclp));
+LOCAL	int	lacl_get(char *name, int flag, acl_t **aclp);
+LOCAL	int	lacl_set(char *name, acl_t *aclp);
 #endif
-LOCAL	char	*acl_add_ids	__PR((char *dst, char *from, char *end, int *sizep));
+LOCAL	char	*acl_add_ids(char *dst, char *from, char *end, int *sizep);
 #endif
 
 /*
  * The following functions exist in one single implementation that operates
  * on the data archived by star for UFS ACLs and the withdrawn POSIX.1e draft.
  */
-LOCAL	char	*base_acl	__PR((mode_t mode));
-LOCAL	void	acl_check_ids	__PR((char *acltext, char *infotext, BOOL is_nfsv4));
+LOCAL	char	*base_acl(mode_t mode);
+LOCAL	void	acl_check_ids(char *acltext, char *infotext, BOOL is_nfsv4);
 
 #ifdef	HAVE_NFSV4_ACL
-LOCAL	void	nfsv4_shrink	__PR((char *acltext));
+LOCAL	void	nfsv4_shrink(char *acltext);
 #endif
 
 #ifdef HAVE_POSIX_ACL	/* The withdrawn POSIX.1e draft */
 
 #define	DID_OPT_ACL
 EXPORT void
-opt_acl()
+opt_acl(void)
 {
 	printf(" acl-POSIX.1e-draft");
 #ifdef	HAVE_NFSV4_ACL
@@ -221,8 +221,7 @@ opt_acl()
  * This is the implementation specific variant to the withdrawn POSIX.1e draft.
  */
 EXPORT BOOL
-get_acls(info)
-	register FINFO	*info;
+get_acls(register FINFO *info)
 {
 	info->f_acl_access = NULL;
 	info->f_acl_default = NULL;
@@ -264,10 +263,7 @@ get_acls(info)
  * This is specific to the withdrawn POSIX.1e draft.
  */
 LOCAL BOOL
-acl_to_info(name, type, acltext)
-	char		*name;
-	int		type;
-	pathstore_t	*acltext;
+acl_to_info(char *name, int type, pathstore_t *acltext)
 {
 	acl_t	acl;
 	char	*text, *c;
@@ -408,10 +404,7 @@ acl_to_info(name, type, acltext)
  * This is specific to the withdrawn POSIX.1e draft.
  */
 LOCAL BOOL
-acl_add_ids(name, infopath, acltext)
-	char		*name;
-	pathstore_t	*infopath;
-	char		*acltext;
+acl_add_ids(char *name, pathstore_t *infopath, char *acltext)
 {
 	int	size = infopath->ps_size - 2;
 	char	*infotext = infopath->ps_path;
@@ -499,8 +492,7 @@ acl_add_ids(name, infopath, acltext)
  * This is the implementation specific variant to the withdrawn POSIX.1e draft.
  */
 EXPORT void
-set_acls(info)
-	register FINFO	*info;
+set_acls(register FINFO *info)
 {
 	char		acltext[PATH_MAX+1];	/* auto space only if small */
 	pathstore_t	aclps;
@@ -681,9 +673,7 @@ set_acls(info)
 }
 
 LOCAL acl_t
-lacl_get_file(name, type)
-	char		*name;
-	acl_type_t	type;
+lacl_get_file(char *name, acl_type_t type)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -722,10 +712,7 @@ lacl_get_file(name, type)
 }
 
 LOCAL int
-lacl_set_file(name, type, acl)
-	char		*name;
-	acl_type_t	type;
-	acl_t		acl;
+lacl_set_file(char *name, acl_type_t type, acl_t acl)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -776,7 +763,7 @@ lacl_set_file(name, type, acl)
 
 #define	DID_OPT_ACL
 EXPORT void
-opt_acl()
+opt_acl(void)
 {
 	printf(" acl-POSIX.1e-draft");
 #ifdef	HAVE_NFSV4_ACL
@@ -791,8 +778,7 @@ opt_acl()
  * and Solaris NFSV4 ACLs.
  */
 EXPORT BOOL
-get_acls(info)
-	register FINFO	*info;
+get_acls(register FINFO *info)
 {
 #ifdef	HAVE_NFSV4_ACL
 		int		acltype;
@@ -954,10 +940,7 @@ error("default: '%s'\n", acl_default_text.ps_path);
 
 #ifndef	HAVE_NFSV4_ACL
 LOCAL BOOL
-get_ufs_acl(info, aclpp, aclcountp)
-	register FINFO	*info;
-		aclent_t	**aclpp;
-		int		*aclcountp;
+get_ufs_acl(register FINFO *info, aclent_t **aclpp, int *aclcountp)
 {
 		int		aclcount;
 		aclent_t	*aclp;
@@ -1018,11 +1001,7 @@ get_ufs_acl(info, aclpp, aclcountp)
 }
 
 LOCAL int
-lacl(name, cmd, nentries, aclbufp)
-	char	*name;
-	int	cmd;
-	int	nentries;
-	void	*aclbufp;
+lacl(char *name, int cmd, int nentries, void *aclbufp)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -1063,10 +1042,7 @@ lacl(name, cmd, nentries, aclbufp)
 
 #else
 LOCAL int
-lacl_get(name, flag, aclp)
-	char	*name;
-	int	flag;
-	acl_t	**aclp;
+lacl_get(char *name, int flag, acl_t **aclp)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -1105,9 +1081,7 @@ lacl_get(name, flag, aclp)
 }
 
 LOCAL int
-lacl_set(name, aclp)
-	char	*name;
-	acl_t	*aclp;
+lacl_set(char *name, acl_t *aclp)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -1156,11 +1130,7 @@ lacl_set(name, aclp)
  * while POSIX text is:	"user::rwx,group::rwx,mask::rwx,other::rwx"
  */
 LOCAL char *
-acl_add_ids(dst, from, end, sizep)
-	char	*dst;
-	char	*from;
-	char	*end;
-	int	*sizep;
+acl_add_ids(char *dst, char *from, char *end, int *sizep)
 {
 	register char	*cp = from;
 	register char	*ep = end;
@@ -1281,8 +1251,7 @@ acl_add_ids(dst, from, end, sizep)
  * and Solaris NFSV4 ACLs.
  */
 EXPORT void
-set_acls(info)
-	register FINFO	*info;
+set_acls(register FINFO *info)
 {
 #ifdef	HAVE_NFSV4_ACL
 	int		err;
@@ -1529,12 +1498,7 @@ set_acls(info)
  * Convert UNIX standard mode bits into base ACL
  */
 LOCAL char *
-#ifdef	PROTOTYPES
 base_acl(mode_t mode)
-#else
-base_acl(mode)
-	mode_t	mode;
-#endif
 {
 	static char _acltxt[] = "user::***,group::***,other::***";
 
@@ -1561,10 +1525,7 @@ base_acl(mode)
  * is not known, then we replace the name by the numeric value.
  */
 LOCAL void
-acl_check_ids(acltext, infotext, is_nfsv4)
-	char	*acltext;
-	char	*infotext;
-	BOOL	is_nfsv4;
+acl_check_ids(char *acltext, char *infotext, BOOL is_nfsv4)
 {
 	char	entry_buffer[PATH_MAX];		/* A single entry */
 	char	*token = strtok(infotext, ",");
@@ -1757,8 +1718,7 @@ acl_check_ids(acltext, infotext, is_nfsv4)
 
 #ifdef	HAVE_NFSV4_ACL
 LOCAL void
-nfsv4_shrink(acltext)
-	register char	*acltext;
+nfsv4_shrink(register char *acltext)
 {
 	register char		*ap;
 	register char		*cp;
@@ -1801,7 +1761,7 @@ nfsv4_shrink(acltext)
 
 #ifndef	DID_OPT_ACL
 EXPORT void
-opt_acl()
+opt_acl(void)
 {
 }
 #endif

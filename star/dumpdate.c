@@ -80,30 +80,28 @@ LOCAL	struct flock	__fl;
 LOCAL	dumpd_t	*dumpdates;
 LOCAL	dumpd_t	**dumptail = &dumpdates;
 
-EXPORT	void	initdumpdates	__PR((char *fname, BOOL doupdate));
-LOCAL	void	readdumpdates	__PR((FILE *f, char *fname));
-EXPORT	void	writedumpdates	__PR((char *fname, const char *filesys,
+EXPORT	void	initdumpdates(char *fname, BOOL doupdate);
+LOCAL	void	readdumpdates(FILE *f, char *fname);
+EXPORT	void	writedumpdates(char *fname, const char *filesys,
 							int level, int dflags,
-							struct timespec *date));
-LOCAL	void	outentry	__PR((FILE *f, char *name, int level, int dflags,
-							struct timespec *date));
-EXPORT	char	*dumpdate	__PR((struct timespec *date));
-LOCAL	char	*skipwht	__PR((char *p));
-LOCAL	BOOL	getentry	__PR((char *line, char *fname));
-EXPORT	BOOL	getdumptime	__PR((char *p, struct timespec *tvp));
-EXPORT	dumpd_t *checkdumpdates	__PR((const char *name, int level, int dflags));
-LOCAL	dumpd_t *_checkdumpdates __PR((const char *name, int level, int dflags));
-EXPORT	void	adddumpdates	__PR((const char *name, int level, int dflags,
+							struct timespec *date);
+LOCAL	void	outentry(FILE *f, char *name, int level, int dflags,
+							struct timespec *date);
+EXPORT	char	*dumpdate(struct timespec *date);
+LOCAL	char	*skipwht(char *p);
+LOCAL	BOOL	getentry(char *line, char *fname);
+EXPORT	BOOL	getdumptime(char *p, struct timespec *tvp);
+EXPORT	dumpd_t *checkdumpdates(const char *name, int level, int dflags);
+LOCAL	dumpd_t *_checkdumpdates(const char *name, int level, int dflags);
+EXPORT	void	adddumpdates(const char *name, int level, int dflags,
 							struct timespec *date,
-								BOOL useold));
-LOCAL	dumpd_t *newdumpdates	__PR((const char *name, int level, int dflags,
-							struct timespec *date));
-LOCAL	dumpd_t	*freedumpdates	__PR((dumpd_t *dp));
+								BOOL useold);
+LOCAL	dumpd_t *newdumpdates(const char *name, int level, int dflags,
+							struct timespec *date);
+LOCAL	dumpd_t	*freedumpdates(dumpd_t *dp);
 
 EXPORT void
-initdumpdates(fname, doupdate)
-	char	*fname;
-	BOOL	doupdate;
+initdumpdates(char *fname, BOOL doupdate)
 {
 	FILE	*f;
 
@@ -126,9 +124,7 @@ initdumpdates(fname, doupdate)
 }
 
 LOCAL void
-readdumpdates(f, fname)
-	FILE	*f;
-	char	*fname;
+readdumpdates(FILE *f, char *fname)
 {
 	char	buf[4096];
 	int	line = 0;
@@ -148,12 +144,8 @@ readdumpdates(f, fname)
 }
 
 EXPORT void
-writedumpdates(fname, filesys, level, dflags, date)
-	char		*fname;
-	const char	*filesys;
-	int		level;
-	int		dflags;
-	struct timespec	*date;
+writedumpdates(char *fname, const char *filesys, int level, int dflags,
+		struct timespec *date)
 {
 	FILE	*f;
 	dumpd_t	*dp;
@@ -199,12 +191,7 @@ writedumpdates(fname, filesys, level, dflags, date)
 }
 
 LOCAL void
-outentry(f, name, level, dflags, date)
-	FILE		*f;
-	char		*name;
-	int		level;
-	int		dflags;
-	struct timespec	*date;
+outentry(FILE *f, char *name, int level, int dflags, struct timespec *date)
 {
 	int	len;
 	time_t	t = date->tv_sec; /* FreeBSD/MacOS X -> broken tv_sec/time_t */
@@ -230,8 +217,7 @@ outentry(f, name, level, dflags, date)
 }
 
 EXPORT char *
-dumpdate(date)
-	struct timespec	*date;
+dumpdate(struct timespec *date)
 {
 	char	*p;
 	time_t	t = date->tv_sec; /* FreeBSD/MacOS X -> broken tv_sec/time_t */
@@ -244,8 +230,7 @@ dumpdate(date)
 }
 
 LOCAL char *
-skipwht(p)
-	char	*p;
+skipwht(char *p)
 {
 	while (*p && (*p == ' ' || *p == '\t'))
 		p++;
@@ -254,9 +239,7 @@ skipwht(p)
 }
 
 LOCAL BOOL
-getentry(line, fname)
-	char	*line;
-	char	*fname;
+getentry(char *line, char *fname)
 {
 	char	*p;
 	int	level;
@@ -293,9 +276,7 @@ getentry(line, fname)
 }
 
 EXPORT BOOL
-getdumptime(p, tvp)
-	char		*p;
-	struct timespec	*tvp;
+getdumptime(char *p, struct timespec *tvp)
 {
 	Llong		date;
 	Llong		dfrac = 0;
@@ -336,10 +317,7 @@ getdumptime(p, tvp)
 }
 
 EXPORT dumpd_t *
-checkdumpdates(name, level, dflags)
-	const char	*name;
-	int		level;
-	int		dflags;
+checkdumpdates(const char *name, int level, int dflags)
 {
 	dumpd_t	*rp = NULL;
 	dumpd_t	*rp2 = NULL;
@@ -353,10 +331,7 @@ checkdumpdates(name, level, dflags)
 }
 
 LOCAL dumpd_t *
-_checkdumpdates(name, level, dflags)
-	const char	*name;
-	int		level;
-	int		dflags;
+_checkdumpdates(const char *name, int level, int dflags)
 {
 	dumpd_t	*dp = dumpdates;
 	dumpd_t	*rp = NULL;
@@ -393,12 +368,8 @@ _checkdumpdates(name, level, dflags)
 }
 
 EXPORT void
-adddumpdates(name, level, dflags, date, useold)
-	const char	*name;
-	int		level;
-	int		dflags;
-	struct timespec	*date;
-	BOOL		useold;
+adddumpdates(const char *name, int level, int dflags, struct timespec *date,
+		BOOL useold)
 {
 	dumpd_t	*dp = dumpdates;
 
@@ -426,11 +397,7 @@ adddumpdates(name, level, dflags, date, useold)
 }
 
 LOCAL dumpd_t *
-newdumpdates(name, level, dflags, date)
-	const char	*name;
-	int		level;
-	int		dflags;
-	struct timespec	*date;
+newdumpdates(const char *name, int level, int dflags, struct timespec *date)
 {
 	dumpd_t	*dp;
 
@@ -445,8 +412,7 @@ newdumpdates(name, level, dflags, date)
 }
 
 LOCAL dumpd_t *
-freedumpdates(dp)
-	dumpd_t	*dp;
+freedumpdates(dumpd_t *dp)
 {
 	dumpd_t	*next = dp->dd_next;
 

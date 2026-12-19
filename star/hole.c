@@ -90,36 +90,33 @@ typedef	struct {
 	int	fh_diffs;
 } fh_t;
 
-LOCAL	ssize_t	force_hole_func	__PR((fh_t *fh, char *p, size_t amount));
-EXPORT	int	get_forced_hole	__PR((FILE *f, FINFO *info));
-LOCAL	void	bad_sparse_index __PR((fh_t *fh));
-LOCAL	ssize_t	get_sparse_func	__PR((fh_t *fh, char *p, size_t amount));
-LOCAL	ssize_t	get_ssparse_func __PR((fh_t *fh, char *p, size_t amount));
-LOCAL	ssize_t	cmp_sparse_func	__PR((fh_t *fh, char *p, size_t amount));
-LOCAL	ssize_t	put_sparse_func	__PR((fh_t *fh, char *p, size_t amount));
-LOCAL	sp_t	*grow_sp_list	__PR((sp_t *sparse, int *nspp));
-LOCAL	sp_t	*get_sp_list	__PR((FINFO *info, int *nsparsep));
-LOCAL	int	mk_sp_list	__PR((int *fp, FINFO *info, sp_t **spp));
+LOCAL	ssize_t	force_hole_func(fh_t *fh, char *p, size_t amount);
+EXPORT	int	get_forced_hole(FILE *f, FINFO *info);
+LOCAL	void	bad_sparse_index(fh_t *fh);
+LOCAL	ssize_t	get_sparse_func(fh_t *fh, char *p, size_t amount);
+LOCAL	ssize_t	get_ssparse_func(fh_t *fh, char *p, size_t amount);
+LOCAL	ssize_t	cmp_sparse_func(fh_t *fh, char *p, size_t amount);
+LOCAL	ssize_t	put_sparse_func(fh_t *fh, char *p, size_t amount);
+LOCAL	sp_t	*grow_sp_list(sp_t *sparse, int *nspp);
+LOCAL	sp_t	*get_sp_list(FINFO *info, int *nsparsep);
+LOCAL	int	mk_sp_list(int *fp, FINFO *info, sp_t **spp);
 #if	defined(SEEK_HOLE) && defined(SEEK_DATA)
-LOCAL	int	smk_sp_list	__PR((int f, FINFO *info, sp_t **spp, off_t hpos));
+LOCAL	int	smk_sp_list(int f, FINFO *info, sp_t **spp, off_t hpos);
 #endif
-LOCAL	int	get_end_hole	__PR((fh_t *fh));
-LOCAL	int	write_end_hole	__PR((fh_t *fh));
-EXPORT	int	gnu_skip_extended __PR((FINFO *info));
-EXPORT	int	get_sparse	__PR((FILE *f, FINFO *info));
-EXPORT	int	get_as_hole	__PR((FILE *f, FINFO *info));
-EXPORT	BOOL	cmp_sparse	__PR((FILE *f, FINFO *info));
-EXPORT	void	put_sparse	__PR((int *fp, FINFO *info));
-LOCAL	void	put_sp_list	__PR((FINFO *info, sp_t *sparse, int nsparse));
-EXPORT	BOOL	sparse_file	__PR((int *fp, FINFO *info));
+LOCAL	int	get_end_hole(fh_t *fh);
+LOCAL	int	write_end_hole(fh_t *fh);
+EXPORT	int	gnu_skip_extended(FINFO *info);
+EXPORT	int	get_sparse(FILE *f, FINFO *info);
+EXPORT	int	get_as_hole(FILE *f, FINFO *info);
+EXPORT	BOOL	cmp_sparse(FILE *f, FINFO *info);
+EXPORT	void	put_sparse(int *fp, FINFO *info);
+LOCAL	void	put_sp_list(FINFO *info, sp_t *sparse, int nsparse);
+EXPORT	BOOL	sparse_file(int *fp, FINFO *info);
 
-#define	vp_force_hole_func ((ssize_t(*)__PR((void *, char *, size_t)))force_hole_func)
+#define	vp_force_hole_func ((ssize_t(*)(void *, char *, size_t))force_hole_func)
 
 LOCAL ssize_t
-force_hole_func(fh, p, amount)
-	register fh_t	*fh;
-	register char	*p;
-		size_t	amount;
+force_hole_func(register fh_t *fh, register char *p, size_t amount)
 {
 	register ssize_t	cnt;
 
@@ -144,9 +141,7 @@ force_hole_func(fh, p, amount)
 }
 
 EXPORT BOOL
-get_forced_hole(f, info)
-	FILE	*f;
-	FINFO	*info;
+get_forced_hole(FILE *f, FINFO *info)
 {
 	fh_t	fh;
 
@@ -158,8 +153,7 @@ get_forced_hole(f, info)
 }
 
 LOCAL void
-bad_sparse_index(fh)
-	register fh_t	*fh;
+bad_sparse_index(register fh_t *fh)
 {
 	errmsgno(EX_BAD,
 		"Trying to access sparse aray beyond end (index %d).\n",
@@ -172,12 +166,9 @@ bad_sparse_index(fh)
  * cut it into several chunks that probably start with a seek and get this
  * done by get_ssparse_func().
  */
-#define	vp_get_sparse_func ((ssize_t(*)__PR((void *, char *, size_t)))get_sparse_func)
+#define	vp_get_sparse_func ((ssize_t(*)(void *, char *, size_t))get_sparse_func)
 LOCAL ssize_t
-get_sparse_func(fh, p, amount)
-	register fh_t	*fh;
-	register char	*p;
-	register size_t	amount;
+get_sparse_func(register fh_t *fh, register char *p, register size_t amount)
 {
 	register ssize_t	cnt = 0;
 	register ssize_t	amt;
@@ -213,10 +204,7 @@ get_sparse_func(fh, p, amount)
  * Get a single chunk of data from the buffer and write it into the file.
  */
 LOCAL ssize_t
-get_ssparse_func(fh, p, amount)
-	register fh_t	*fh;
-	register char	*p;
-		size_t	amount;
+get_ssparse_func(register fh_t *fh, register char *p, size_t amount)
 {
 	register ssize_t	cnt;
 
@@ -266,13 +254,10 @@ get_ssparse_func(fh, p, amount)
 	return (cnt);
 }
 
-#define	vp_cmp_sparse_func ((ssize_t(*)__PR((void *, char *, size_t)))cmp_sparse_func)
+#define	vp_cmp_sparse_func ((ssize_t(*)(void *, char *, size_t))cmp_sparse_func)
 
 LOCAL ssize_t
-cmp_sparse_func(fh, p, amount)
-	register fh_t	*fh;
-	register char	*p;
-		size_t	amount;
+cmp_sparse_func(register fh_t *fh, register char *p, size_t amount)
 {
 	register ssize_t	cnt;
 		char		*cmp_buf[TBLOCK];
@@ -349,13 +334,10 @@ cmp_sparse_func(fh, p, amount)
 	return (cnt);
 }
 
-#define	vp_put_sparse_func ((ssize_t(*)__PR((void *, char *, size_t)))put_sparse_func)
+#define	vp_put_sparse_func ((ssize_t(*)(void *, char *, size_t))put_sparse_func)
 
 LOCAL ssize_t
-put_sparse_func(fh, p, amount)
-	register fh_t	*fh;
-	register char	*p;
-		size_t	amount;
+put_sparse_func(register fh_t *fh, register char *p, size_t amount)
 {
 	register ssize_t	cnt;
 
@@ -430,9 +412,7 @@ put_sparse_func(fh, p, amount)
 }
 
 LOCAL sp_t *
-grow_sp_list(sparse, nspp)
-	sp_t	*sparse;
-	int	*nspp;
+grow_sp_list(sp_t *sparse, int *nspp)
 {
 	sp_t	*new;
 
@@ -449,9 +429,7 @@ grow_sp_list(sparse, nspp)
 }
 
 LOCAL sp_t *
-get_sp_list(info, nsparsep)
-	FINFO	*info;
-	int	*nsparsep;
+get_sp_list(FINFO *info, int *nsparsep)
 {
 	TCB	tb;
 	TCB	*ptb = info->f_tcb;
@@ -612,11 +590,7 @@ get_sp_list(info, nsparsep)
  * be integrated into a future POSIX standard.
  */
 LOCAL int
-smk_sp_list(f, info, spp, hpos)
-	int	f;
-	FINFO	*info;
-	sp_t	**spp;
-	register off_t	hpos;
+smk_sp_list(int f, FINFO *info, sp_t **spp, register off_t hpos)
 {
 	register off_t	dpos;
 	register sp_t	*sparse = *spp;
@@ -724,10 +698,7 @@ smk_sp_list(f, info, spp, hpos)
 #endif
 
 LOCAL int
-mk_sp_list(fp, info, spp)
-	int	*fp;
-	FINFO	*info;
-	sp_t	**spp;
+mk_sp_list(int *fp, FINFO *info, sp_t **spp)
 {
 	long	rbuf[32*1024/sizeof (long)];	/* Force it be long aligned */
 	sp_t	*sparse;
@@ -957,8 +928,7 @@ scan_done:
 }
 
 LOCAL int
-get_end_hole(fh)
-	register fh_t	*fh;
+get_end_hole(register fh_t *fh)
 {
 #ifdef	HAVE_FTRUNCATE
 	int	f;
@@ -1017,8 +987,7 @@ get_end_hole(fh)
 }
 
 LOCAL int
-write_end_hole(fh)
-	register fh_t	*fh;
+write_end_hole(register fh_t *fh)
 {
 	int	f;
 	off_t	off;
@@ -1048,8 +1017,7 @@ write_end_hole(fh)
 }
 
 EXPORT int
-gnu_skip_extended(info)
-	FINFO	*info;
+gnu_skip_extended(FINFO *info)
 {
 	TCB	*ptb;
 
@@ -1069,9 +1037,7 @@ gnu_skip_extended(info)
 }
 
 EXPORT int
-get_sparse(f, info)
-	FILE	*f;
-	FINFO	*info;
+get_sparse(FILE *f, FINFO *info)
 {
 	fh_t	fh;
 	sp_t	*sparse;
@@ -1100,9 +1066,7 @@ get_sparse(f, info)
 }
 
 EXPORT int
-get_as_hole(f, info)
-	FILE	*f;
-	FINFO	*info;
+get_as_hole(FILE *f, FINFO *info)
 {
 	fh_t	fh;
 	sp_t	sparse;
@@ -1122,9 +1086,7 @@ get_as_hole(f, info)
 }
 
 EXPORT BOOL
-cmp_sparse(f, info)
-	FILE	*f;
-	FINFO	*info;
+cmp_sparse(FILE *f, FINFO *info)
 {
 	fh_t	fh;
 	sp_t	*sparse;
@@ -1159,9 +1121,7 @@ cmp_sparse(f, info)
 }
 
 EXPORT void
-put_sparse(fp, info)
-	int	*fp;
-	FINFO	*info;
+put_sparse(int *fp, FINFO *info)
 {
 	fh_t	fh;
 	sp_t	*sparse;
@@ -1218,10 +1178,7 @@ put_sparse(fp, info)
 }
 
 LOCAL void
-put_sp_list(info, sparse, nsparse)
-	FINFO	*info;
-	sp_t	*sparse;
-	int	nsparse;
+put_sp_list(FINFO *info, sp_t *sparse, int nsparse)
 {
 	register int	i;
 	register int	sparse_in_hdr = props.pr_sparse_in_hdr;
@@ -1289,9 +1246,7 @@ put_sp_list(info, sparse, nsparse)
 }
 
 EXPORT BOOL
-sparse_file(fp, info)
-	int	*fp;
-	FINFO	*info;
+sparse_file(int *fp, FINFO *info)
 {
 #if	defined(SEEK_HOLE) && defined(SEEK_DATA)
 	off_t	pos;

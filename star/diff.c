@@ -113,20 +113,20 @@ extern	BOOL	dofind;
 
 LOCAL	diffs_t	tdiffs;
 
-EXPORT	void	diff		__PR((void));
-LOCAL	void	diff_tcb	__PR((FINFO *info));
-LOCAL	BOOL	linkeql		__PR((char *n1, char *n2));
-LOCAL	BOOL	patheql		__PR((char *n1, char *n2));
-LOCAL	BOOL	dirdiffs	__PR((FILE *f, FINFO *info));
-LOCAL	ssize_t	cmp_func	__PR((cmp_t *cmp, char *p, size_t amount));
-LOCAL	BOOL	cmp_file	__PR((FINFO *info));
-EXPORT	void	prdiffopts	__PR((FILE *f, char *label, int flags));
-LOCAL	void	prdopt		__PR((FILE *f, char *name, int printed));
-LOCAL	void	prdstats	__PR((FILE *f));
-LOCAL	void	prdstat		__PR((FILE *f, char *name, int n, int printed));
+EXPORT	void	diff(void);
+LOCAL	void	diff_tcb(FINFO *info);
+LOCAL	BOOL	linkeql(char *n1, char *n2);
+LOCAL	BOOL	patheql(char *n1, char *n2);
+LOCAL	BOOL	dirdiffs(FILE *f, FINFO *info);
+LOCAL	ssize_t	cmp_func(cmp_t *cmp, char *p, size_t amount);
+LOCAL	BOOL	cmp_file(FINFO *info);
+EXPORT	void	prdiffopts(FILE *f, char *label, int flags);
+LOCAL	void	prdopt(FILE *f, char *name, int printed);
+LOCAL	void	prdstats(FILE *f);
+LOCAL	void	prdstat(FILE *f, char *name, int n, int printed);
 
 EXPORT void
-diff()
+diff(void)
 {
 #ifdef	USE_FIND
 extern	struct WALK walkstate;
@@ -201,8 +201,7 @@ extern	struct WALK walkstate;
 }
 
 LOCAL void
-diff_tcb(info)
-	register FINFO	*info;
+diff_tcb(register FINFO *info)
 {
 		char	lname[PATH_MAX+1]; /* This limit cannot be overruled */
 		TCB	tb;
@@ -654,9 +653,7 @@ out:
 }
 
 LOCAL BOOL
-linkeql(n1, n2)
-	register char	*n1;
-	register char	*n2;
+linkeql(register char *n1, register char *n2)
 {
 	FINFO	l1info;
 	FINFO	l2info;
@@ -692,9 +689,7 @@ extern	BOOL	follow;
 }
 
 LOCAL BOOL
-patheql(n1, n2)
-	register char	*n1;
-	register char	*n2;
+patheql(register char *n1, register char *n2)
 {
 	while (n1[0] == '.' && n1[1] == '/') {
 		n1 += 2;
@@ -728,9 +723,7 @@ patheql(n1, n2)
 }
 
 LOCAL BOOL
-dirdiffs(f, info)
-	FILE	*f;
-	FINFO	*info;
+dirdiffs(FILE *f, FINFO *info)
 {
 	register char	**ep1;	   /* Directory entry pointer array (arch) */
 	register char	**ep2 = 0; /* Directory entry pointer array (disk) */
@@ -816,13 +809,10 @@ no_dircmp:
 	return (diffs);
 }
 
-#define	vp_cmp_func	((ssize_t(*)__PR((void *, char *, size_t)))cmp_func)
+#define	vp_cmp_func	((ssize_t(*)(void *, char *, size_t))cmp_func)
 
 LOCAL ssize_t
-cmp_func(cmp, p, amount)
-	register cmp_t	*cmp;
-	register char	*p;
-		size_t	amount;
+cmp_func(register cmp_t *cmp, register char *p, size_t amount)
 {
 	register ssize_t	cnt;
 
@@ -844,8 +834,7 @@ cmp_func(cmp, p, amount)
 static char	*diffbuf;
 
 LOCAL BOOL
-cmp_file(info)
-	FINFO	*info;
+cmp_file(FINFO *info)
 {
 	FILE	*f;
 	cmp_t	cmp;
@@ -888,10 +877,7 @@ cmp_file(info)
 }
 
 EXPORT void
-prdiffopts(f, label, flags)
-	FILE	*f;
-	char	*label;
-	int	flags;
+prdiffopts(FILE *f, char *label, int flags)
 {
 	int	printed = 0;
 
@@ -963,10 +949,7 @@ prdiffopts(f, label, flags)
 }
 
 LOCAL void
-prdopt(f, name, printed)
-	FILE	*f;
-	char	*name;
-	int	printed;
+prdopt(FILE *f, char *name, int printed)
 {
 	if (printed)
 		fprintf(f, ",");
@@ -974,8 +957,7 @@ prdopt(f, name, printed)
 }
 
 LOCAL void
-prdstats(f)
-	FILE	*f;
+prdstats(FILE *f)
 {
 	int	printed = 0;
 
@@ -1066,11 +1048,7 @@ prdstats(f)
 }
 
 LOCAL void
-prdstat(f, name, n, printed)
-	FILE	*f;
-	char	*name;
-	int	n;
-	int	printed;
+prdstat(FILE *f, char *name, int n, int printed)
 {
 	if (printed) {
 		if (printed && printed % 4 == 0)

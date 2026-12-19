@@ -32,10 +32,10 @@ extern "C" {
 /*
  * dirtime.c
  */
-extern	void	sdirtimes	__PR((char *name, FINFO *info,
-						BOOL do_times, BOOL do_mode));
-extern	void	sdirmode	__PR((char *name, mode_t mode));
-extern	void	flushdirtimes	__PR((void));
+extern	void	sdirtimes(char *name, FINFO *info,
+						BOOL do_times, BOOL do_mode);
+extern	void	sdirmode(char *name, mode_t mode);
+extern	void	flushdirtimes(void);
 
 #ifdef	__cplusplus
 }

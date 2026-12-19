@@ -43,15 +43,15 @@ struct dumpdates {
 #define	DD_CUMULATIVE	0x02	/* Dump is cumulative to same level */
 
 
-extern	void	initdumpdates	__PR((char *fname, BOOL doupdate));
-extern	void	writedumpdates	__PR((char *fname, const char *name,
+extern	void	initdumpdates(char *fname, BOOL doupdate);
+extern	void	writedumpdates(char *fname, const char *name,
 							int level, int dflags,
-							struct timespec *date));
-extern	char	*dumpdate	__PR((struct timespec *date));
-extern	BOOL	getdumptime	__PR((char *p, struct timespec *tvp));
-extern	dumpd_t *checkdumpdates	__PR((const char *name, int level, int dflags));
-extern	void	adddumpdates	__PR((const char *name, int level, int dflags,
+							struct timespec *date);
+extern	char	*dumpdate(struct timespec *date);
+extern	BOOL	getdumptime(char *p, struct timespec *tvp);
+extern	dumpd_t *checkdumpdates(const char *name, int level, int dflags);
+extern	void	adddumpdates(const char *name, int level, int dflags,
 							struct timespec *date,
-								BOOL useold));
+								BOOL useold);
 
 #endif

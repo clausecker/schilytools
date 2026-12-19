@@ -41,12 +41,12 @@ static	const char _c_sccsid[] =
 #include "star.c"
 #endif
 
-LOCAL	void	gargs		__PR((int ac, char *const *av));
-LOCAL	void	susage		__PR((int ret));
-LOCAL	void	usage		__PR((int ret));
-LOCAL	void	xusage		__PR((int ret));
+LOCAL	void	gargs(int ac, char *const *av);
+LOCAL	void	susage(int ret);
+LOCAL	void	usage(int ret);
+LOCAL	void	xusage(int ret);
 #ifdef	STAR_MAIN
-LOCAL	void	cpio_setopts	__PR((char *o));
+LOCAL	void	cpio_setopts(char *o);
 #endif
 
 /*
@@ -107,12 +107,10 @@ char	*opts = _opts;
 struct ga_props	gaprops;
 #endif
 
-LOCAL	void	cpio_info	__PR((void));
+LOCAL	void	cpio_info(void);
 
 LOCAL void
-gargs(ac, av)
-	int		ac;
-	char	*const *av;
+gargs(int ac, char *const *av)
 {
 	int	files	 = 0;
 	BOOL	help	 = FALSE;
@@ -359,7 +357,7 @@ gargs(ac, av)
 }
 
 LOCAL void
-cpio_info()
+cpio_info(void)
 {
 	const	char	*n = pname ? pname : get_progname();
 
@@ -372,8 +370,7 @@ cpio_info()
  * Short usage
  */
 LOCAL void
-susage(ret)
-	int	ret;
+susage(int ret)
 {
 	const	char	*n = pname ? pname : get_progname();
 
@@ -389,8 +386,7 @@ susage(ret)
 }
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 	const	char	*n = pname ? pname : get_progname();
 
@@ -453,8 +449,7 @@ usage(ret)
 }
 
 LOCAL void
-xusage(ret)
-	int	ret;
+xusage(int ret)
 {
 	const	char	*n = pname ? pname : get_progname();
 
@@ -494,8 +489,7 @@ xusage(ret)
 #undef	xusage
 
 LOCAL void
-cpio_setopts(o)
-	char	*o;
+cpio_setopts(char *o)
 {
 extern	char	*opts;
 	opts = o;

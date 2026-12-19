@@ -51,12 +51,12 @@ static	char	*sun_copt = "crtuxbBDeEfFhiklmnopPqTvwX@01234567";
 
 #define	SUN_TAR
 
-LOCAL	void	gargs		__PR((int ac, char *const *av));
-LOCAL	void	susage		__PR((int ret));
-LOCAL	void	usage		__PR((int ret));
-LOCAL	void	xusage		__PR((int ret));
+LOCAL	void	gargs(int ac, char *const *av);
+LOCAL	void	susage(int ret);
+LOCAL	void	usage(int ret);
+LOCAL	void	xusage(int ret);
 #ifdef	STAR_MAIN
-LOCAL	void	suntar_setopts	__PR((char *o));
+LOCAL	void	suntar_setopts(char *o);
 #endif
 
 /*
@@ -77,12 +77,10 @@ char	*opts = _opts;
 struct ga_props	gaprops;
 #endif
 
-LOCAL	void	suntar_info	__PR((void));
+LOCAL	void	suntar_info(void);
 
 LOCAL void
-gargs(ac, av)
-	int		ac;
-	char	*const *av;
+gargs(int ac, char *const *av)
 {
 	int	files	 = 0;
 	int	minfiles = 1;
@@ -259,7 +257,7 @@ signed	char	archive	 = -1;		/* On IRIX, we have unsigned chars by default */
 }
 
 LOCAL void
-suntar_info()
+suntar_info(void)
 {
 	const	char	*n = pname ? pname : get_progname();
 
@@ -272,8 +270,7 @@ suntar_info()
  * Short usage
  */
 LOCAL void
-susage(ret)
-	int	ret;
+susage(int ret)
 {
 	const	char	*n = pname ? pname : get_progname();
 
@@ -287,8 +284,7 @@ susage(ret)
 }
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 	const	char	*n = pname ? pname : get_progname();
 
@@ -346,8 +342,7 @@ usage(ret)
 }
 
 LOCAL void
-xusage(ret)
-	int	ret;
+xusage(int ret)
 {
 	const	char	*n = pname ? pname : get_progname();
 
@@ -387,8 +382,7 @@ xusage(ret)
 #undef	xusage
 
 LOCAL void
-suntar_setopts(o)
-	char	*o;
+suntar_setopts(char *o)
 {
 extern	char	*opts;
 	opts = o;

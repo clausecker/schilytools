@@ -42,23 +42,23 @@ static	UConst char sccsid[] =
 #include "starsubs.h"
 #include "pathname.h"
 
-EXPORT	int	paxpsubst	__PR((char *cmd, BOOL *arg));
-EXPORT	int	parsesubst	__PR((char *cmd, BOOL *arg));
-LOCAL	int	_parsesubst	__PR((char *cmd, BOOL *arg, BOOL paxmode));
-EXPORT	BOOL	subst		__PR((FINFO *info));
-LOCAL	char	*substitute	__PR((char *from, long fromlen, int idx, char *to, long tolen));
-LOCAL	BOOL	simpleto	__PR((char *s, long len));
+EXPORT	int	paxpsubst(char *cmd, BOOL *arg);
+EXPORT	int	parsesubst(char *cmd, BOOL *arg);
+LOCAL	int	_parsesubst(char *cmd, BOOL *arg, BOOL paxmode);
+EXPORT	BOOL	subst(FINFO *info);
+LOCAL	char	*substitute(char *from, long fromlen, int idx, char *to, long tolen);
+LOCAL	BOOL	simpleto(char *s, long len);
 #ifdef	HAVE_REGEX_H
-LOCAL	int	catsub		__PR((char *here, char *old, long oldlen,
-					char *to, long tolen, char *limit, regmatch_t *));
+LOCAL	int	catsub(char *here, char *old, long oldlen,
+					char *to, long tolen, char *limit, regmatch_t *);
 #else
-LOCAL	int	catsub		__PR((char *here, char *old, long oldlen,
-					char *to, long tolen, char *limit));
+LOCAL	int	catsub(char *here, char *old, long oldlen,
+					char *to, long tolen, char *limit);
 #endif
-EXPORT	BOOL	ia_change	__PR((TCB *ptb, FINFO *info));
-LOCAL	BOOL	pax_change	__PR((TCB *ptb, FINFO *info));
-LOCAL	void	s_enomem	__PR((void));
-EXPORT	int	fpgetstr	__PR((FILE *, pathstore_t *));
+EXPORT	BOOL	ia_change(TCB *ptb, FINFO *info);
+LOCAL	BOOL	pax_change(TCB *ptb, FINFO *info);
+LOCAL	void	s_enomem(void);
+EXPORT	int	fpgetstr(FILE *, pathstore_t *);
 
 #define	NPAT	100
 LOCAL	int	npat;		/* Number of defined patterns */
@@ -87,9 +87,7 @@ extern	BOOL	paxinteract;
  * Supporting sed(1) like substitutions.
  */
 EXPORT int
-paxpsubst(cmd, arg)
-	char	*cmd;		/* The subst command string		*/
-	BOOL	*arg;		/* Set to TRUE if we have a valid stubst */
+paxpsubst(char *cmd, BOOL *arg)
 {
 #ifdef	HAVE_REGEX_H
 	return (_parsesubst(cmd, arg, TRUE));
@@ -104,9 +102,7 @@ paxpsubst(cmd, arg)
  * Supporting change(1) like substitutions.
  */
 EXPORT int
-parsesubst(cmd, arg)
-	char	*cmd;		/* The subst command string		*/
-	BOOL	*arg;		/* Set to TRUE if we have a valid stubst */
+parsesubst(char *cmd, BOOL *arg)
 {
 	return (_parsesubst(cmd, arg, FALSE));
 }
@@ -117,10 +113,7 @@ parsesubst(cmd, arg)
  * Supporting both variants of the substitutions.
  */
 LOCAL int
-_parsesubst(cmd, arg, paxmode)
-	char	*cmd;		/* The subst command string		*/
-	BOOL	*arg;		/* Set to TRUE if we have a valid stubst */
-	BOOL	paxmode;	/* Whether to use sed(1) instead of change(1) */
+_parsesubst(char *cmd, BOOL *arg, BOOL paxmode)
 {
 	register char	*from;
 	register char	*to;
@@ -243,8 +236,7 @@ _parsesubst(cmd, arg, paxmode)
 
 
 EXPORT BOOL
-subst(info)
-	FINFO	*info;
+subst(FINFO *info)
 {
 	char	*to = NULL;
 	register int	i;
@@ -283,12 +275,7 @@ LOCAL	pathstore_t	new;
  * Returns NULL on no-match and on error.
  */
 LOCAL char *
-substitute(from, fromlen, idx, to, tolen)
-	char	*from;			/* The original string to modify */
-	long	fromlen;		/* strlen(from)			*/
-	int	idx;			/* The index in the pat[] array	*/
-	char	*to;			/* The substitution		*/
-	long	tolen;			/* strlen(to)			*/
+substitute(char *from, long fromlen, int idx, char *to, long tolen)
 {
 	char	old[PATH_MAX+1];
 	char	*oldp = old;
@@ -485,9 +472,7 @@ over:
  * that does not require to be expanded via 'catsub()'.
  */
 LOCAL BOOL
-simpleto(s, len)
-	register char	*s;
-	register long	len;
+simpleto(register char *s, register long len)
 {
 	register char	c;
 
@@ -507,18 +492,12 @@ simpleto(s, len)
  */
 LOCAL int
 #ifdef	HAVE_REGEX_H
-catsub(here, old, oldlen, to, tolen, limit, mat)
+catsub(register char *here, register char *old, register long oldlen,
+		register char *to, register long tolen, register char *limit,
+		regmatch_t *mat)
 #else
-catsub(here, old, oldlen, to, tolen, limit)
-#endif
-	register char	*here;
-	register char	*old;
-	register long	oldlen;
-	register char	*to;
-	register long	tolen;
-	register char	*limit;
-#ifdef	HAVE_REGEX_H
-	regmatch_t	*mat;
+catsub(register char *here, register char *old, register long oldlen,
+		register char *to, register long tolen, register char *limit)
 #endif
 {
 	char	xold[PATH_MAX+1];
@@ -621,9 +600,7 @@ over:
 
 /* ARGSUSED */
 EXPORT BOOL
-ia_change(ptb, info)
-	TCB	*ptb;
-	FINFO	*info;
+ia_change(TCB *ptb, FINFO *info)
 {
 	FINFO	cinfo;
 	char	ans;
@@ -674,9 +651,7 @@ ia_change(ptb, info)
 
 /* ARGSUSED */
 LOCAL BOOL
-pax_change(ptb, info)
-	TCB	*ptb;
-	FINFO	*info;
+pax_change(TCB *ptb, FINFO *info)
 {
 	FINFO	cinfo;
 	int	len;
@@ -710,7 +685,7 @@ pax_change(ptb, info)
 }
 
 LOCAL void
-s_enomem()
+s_enomem(void)
 {
 	errmsgno(EX_BAD, "No memory for substitution.\n");
 	xstats.s_substerrs++;
@@ -721,9 +696,7 @@ s_enomem()
  * and place the result in a pathstore_t object.
  */
 EXPORT int
-fpgetstr(f, p)
-	register	FILE	*f;
-		pathstore_t	*p;
+fpgetstr(register FILE *f, pathstore_t *p)
 {
 	int	ret = getdelim(&p->ps_path, &p->ps_size, '\n', f);
 

@@ -48,20 +48,18 @@ extern	BOOL	remove_first;
 extern	BOOL	remove_recursive;
 extern	BOOL	keep_nonempty_dirs;
 
-EXPORT	BOOL	remove_file	__PR((char *name, BOOL isfirst));
-LOCAL	BOOL	_remove_file	__PR((char *name, pathstore_t *path,
-						BOOL isfirst, int depth));
-LOCAL	BOOL	remove_tree	__PR((char *name, pathstore_t *path,
-						BOOL isfirst, int depth));
+EXPORT	BOOL	remove_file(char *name, BOOL isfirst);
+LOCAL	BOOL	_remove_file(char *name, pathstore_t *path,
+						BOOL isfirst, int depth);
+LOCAL	BOOL	remove_tree(char *name, pathstore_t *path,
+						BOOL isfirst, int depth);
 
 /*
  * Remove a file or a directory tree.
  * If star has been called with -remove-first "isfirst" needs to be set.
  */
 EXPORT BOOL
-remove_file(name, isfirst)
-	register char	*name;
-		BOOL	isfirst;
+remove_file(register char *name, BOOL isfirst)
 {
 	static	int		depth	= -10;
 	static	int		dinit	= 0;
@@ -87,11 +85,7 @@ remove_file(name, isfirst)
 }
 
 LOCAL BOOL
-_remove_file(name, path, isfirst, depth)
-	register char		*name;
-		pathstore_t	*path;
-		BOOL		isfirst;
-		int		depth;
+_remove_file(register char *name, pathstore_t *path, BOOL isfirst, int depth)
 {
 	char	buf[32];
 	char	ans = '\0';
@@ -195,11 +189,7 @@ cannot:
 }
 
 LOCAL BOOL
-remove_tree(name, path, isfirst, depth)
-	register char	*name;
-		pathstore_t	*path;
-		BOOL	isfirst;
-		int	depth;
+remove_tree(register char *name, pathstore_t *path, BOOL isfirst, int depth)
 {
 	DIR		*d;
 	struct dirent	*dir;

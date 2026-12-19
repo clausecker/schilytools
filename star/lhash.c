@@ -67,17 +67,16 @@ static struct h_elem {
 
 static size_t	h_size;
 
-EXPORT	size_t	hash_size	__PR((size_t size));
-EXPORT	void	hash_build	__PR((FILE *fp));
-EXPORT	void	hash_xbuild	__PR((FILE *fp));
-LOCAL	void	_hash_build	__PR((FILE *fp, struct h_elem **htab));
-EXPORT	BOOL	hash_lookup	__PR((char *str));
-EXPORT	BOOL	hash_xlookup	__PR((char *str));
-LOCAL	int	hashval		__PR((unsigned char *str, unsigned int maxsize));
+EXPORT	size_t	hash_size(size_t size);
+EXPORT	void	hash_build(FILE *fp);
+EXPORT	void	hash_xbuild(FILE *fp);
+LOCAL	void	_hash_build(FILE *fp, struct h_elem **htab);
+EXPORT	BOOL	hash_lookup(char *str);
+EXPORT	BOOL	hash_xlookup(char *str);
+LOCAL	int	hashval(unsigned char *str, unsigned int maxsize);
 
 EXPORT size_t
-hash_size(size)
-	size_t	size;
+hash_size(size_t size)
 {
 	if (h_size == 0)
 		h_size = size;
@@ -85,8 +84,7 @@ hash_size(size)
 }
 
 EXPORT void
-hash_build(fp)
-	FILE	*fp;
+hash_build(FILE *fp)
 {
 	if (h_tab == NULL) {
 		register	int	i;
@@ -99,8 +97,7 @@ hash_build(fp)
 }
 
 EXPORT void
-hash_xbuild(fp)
-	FILE	*fp;
+hash_xbuild(FILE *fp)
 {
 
 	if (h_xtab == NULL) {
@@ -114,9 +111,7 @@ hash_xbuild(fp)
 }
 
 LOCAL void
-_hash_build(fp, htab)
-	FILE			*fp;
-	register struct h_elem	**htab;
+_hash_build(FILE *fp, register struct h_elem **htab)
 {
 	register struct h_elem	*hp;
 	register	int	len;
@@ -151,8 +146,7 @@ _hash_build(fp, htab)
  * may be modfied via "notpat".
  */
 EXPORT BOOL
-hash_lookup(str)
-	char	*str;
+hash_lookup(char *str)
 {
 	register struct h_elem *hp;
 	register int		hv;
@@ -174,8 +168,7 @@ hash_lookup(str)
  * Hash eXclude lookup.
  */
 EXPORT BOOL
-hash_xlookup(str)
-	char	*str;
+hash_xlookup(char *str)
 {
 	register struct h_elem *hp;
 	register int		hv;
@@ -194,9 +187,7 @@ hash_xlookup(str)
 }
 
 LOCAL int
-hashval(str, maxsize)
-	register unsigned char *str;
-		unsigned	maxsize;
+hashval(register unsigned char *str, unsigned maxsize)
 {
 	register int	sum = 0;
 	register int	i;

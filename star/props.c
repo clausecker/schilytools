@@ -49,13 +49,12 @@ extern	BOOL	dodump;
 
 struct properties props;
 
-EXPORT	void	setprops	__PR((long htype));
-EXPORT	void	printprops	__PR((void));
-LOCAL	void	prsettypeflags	__PR((char *types, int typeflag));
+EXPORT	void	setprops(long htype);
+EXPORT	void	printprops(void);
+LOCAL	void	prsettypeflags(char *types, int typeflag);
 
 EXPORT void
-setprops(htype)
-	long	htype;
+setprops(long htype)
 {
 	fillbytes(props.pr_typeflagtab, sizeof (props.pr_typeflagtab), '\0');
 
@@ -445,7 +444,7 @@ setprops(htype)
 }
 
 EXPORT void
-printprops()
+printprops(void)
 {
 extern long hdrtype;
 	error("hdrtype:          %s (%ld)\n", hdr_name(hdrtype), hdrtype);
@@ -468,9 +467,7 @@ extern long hdrtype;
 }
 
 LOCAL void
-prsettypeflags(types, typeflag)
-	char	*types;
-	int	typeflag;
+prsettypeflags(char *types, int typeflag)
 {
 	register Uchar	*ucp = (Uchar *)types;
 

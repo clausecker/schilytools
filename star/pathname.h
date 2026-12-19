@@ -44,19 +44,19 @@ typedef struct pathstore {
 	size_t	ps_size;	/* Current size of 'ps_path'	*/
 } pathstore_t;
 
-extern	void		clear_pspace	__PR((pathstore_t *pathp));
-extern	int		init_pspace	__PR((PS_F *f, pathstore_t *pathp));
-extern	ssize_t		incr_pspace	__PR((PS_F *f, pathstore_t *pathp,
-								size_t amt));
-extern	ssize_t		set_pspace	__PR((PS_F *f, pathstore_t *pathp,
-								size_t amt));
-extern	ssize_t		grow_pspace	__PR((PS_F *f, pathstore_t *pathp,
-								size_t amt));
-extern	void		free_pspace	__PR((pathstore_t *pathp));
-extern	int		strlcpy_pspace	__PR((PS_F *f, pathstore_t *pathp,
-						const char *nm, size_t nlen));
-extern	int		strcpy_pspace	__PR((PS_F *f, pathstore_t *pathp,
-							const char *nm));
+extern	void		clear_pspace(pathstore_t *pathp);
+extern	int		init_pspace(PS_F *f, pathstore_t *pathp);
+extern	ssize_t		incr_pspace(PS_F *f, pathstore_t *pathp,
+								size_t amt);
+extern	ssize_t		set_pspace(PS_F *f, pathstore_t *pathp,
+								size_t amt);
+extern	ssize_t		grow_pspace(PS_F *f, pathstore_t *pathp,
+								size_t amt);
+extern	void		free_pspace(pathstore_t *pathp);
+extern	int		strlcpy_pspace(PS_F *f, pathstore_t *pathp,
+						const char *nm, size_t nlen);
+extern	int		strcpy_pspace(PS_F *f, pathstore_t *pathp,
+							const char *nm);
 
 #ifdef	__cplusplus
 }

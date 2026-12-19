@@ -45,12 +45,12 @@ static char *gnu_copt = "HcrtuxdAWkUSOGgmpsfMLFbiBVojzZCTXPhlKNvRw01234567";
 
 #define	GNU_TAR
 
-LOCAL	void	gargs		__PR((int ac, char *const *av));
-LOCAL	void	susage		__PR((int ret));
-LOCAL	void	usage		__PR((int ret));
-LOCAL	void	xusage		__PR((int ret));
+LOCAL	void	gargs(int ac, char *const *av);
+LOCAL	void	susage(int ret);
+LOCAL	void	usage(int ret);
+LOCAL	void	xusage(int ret);
 #ifdef	STAR_MAIN
-LOCAL	void	gnutar_setopts	__PR((char *o));
+LOCAL	void	gnutar_setopts(char *o);
 #endif
 
 /*
@@ -173,12 +173,10 @@ char	*opts = _opts;
 struct ga_props	gaprops;
 #endif
 
-LOCAL	void	gnutar_info	__PR((void));
+LOCAL	void	gnutar_info(void);
 
 LOCAL void
-gargs(ac, av)
-	int		ac;
-	char	*const *av;
+gargs(int ac, char *const *av)
 {
 	int	files	 = 0;
 	int	minfiles = 1;
@@ -505,7 +503,7 @@ signed	char	archive	 = -1;		/* On IRIX, we have unsigned chars by default */
 }
 
 LOCAL void
-gnutar_info()
+gnutar_info(void)
 {
 	const	char	*n = pname ? pname : get_progname();
 
@@ -518,8 +516,7 @@ gnutar_info()
  * Short usage
  */
 LOCAL void
-susage(ret)
-	int	ret;
+susage(int ret)
 {
 	const	char	*n = pname ? pname : get_progname();
 
@@ -535,8 +532,7 @@ susage(ret)
 }
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 	const	char	*n = pname ? pname : get_progname();
 
@@ -685,8 +681,7 @@ Informative output:\n\
 }
 
 LOCAL void
-xusage(ret)
-	int	ret;
+xusage(int ret)
 {
 	const	char	*n = pname ? pname : get_progname();
 
@@ -727,8 +722,7 @@ xusage(ret)
 #undef	xusage
 
 LOCAL void
-gnutar_setopts(o)
-	char	*o;
+gnutar_setopts(char *o)
 {
 extern	char	*opts;
 	opts = o;

@@ -140,54 +140,54 @@ extern	Ullong	tsize;
 extern	char	*bigbuf;
 extern	long	bigsize;
 
-LOCAL	Ulong	checksum	__PR((TCB *ptb));
-LOCAL	Ulong	bar_checksum	__PR((TCB *ptb));
-LOCAL	BOOL	signedtarsum	__PR((TCB *ptb, Ulong ocheck));
-EXPORT	BOOL	tarsum_ok	__PR((TCB *ptb));
-LOCAL	BOOL	isstmagic	__PR((char *s));
-LOCAL	BOOL	isxmagic	__PR((TCB *ptb));
-LOCAL	BOOL	ismagic		__PR((char *s));
-LOCAL	BOOL	isgnumagic	__PR((char *s));
-LOCAL	BOOL	strxneql	__PR((char *s1, char *s2, int l));
-LOCAL	BOOL	istarnumber	__PR((char *s, int fieldw));
-LOCAL	BOOL	ustmagcheck	__PR((TCB *ptb));
-EXPORT	void	print_hdrtype	__PR((FILE *f, int type));
-EXPORT	char	*hdr_name	__PR((int type));
-EXPORT	char	*hdr_text	__PR((int type));
-EXPORT	int	hdr_type	__PR((char *name));
-EXPORT	void	hdr_usage	__PR((void));
-EXPORT	int	get_hdrtype	__PR((TCB *ptb, BOOL isrecurse));
-LOCAL	int	get_xhtype	__PR((TCB *ptb, int htype));
-EXPORT	int	get_compression	__PR((TCB *ptb));
-EXPORT	char	*get_cmpname	__PR((int type));
-EXPORT	int	get_tcb		__PR((TCB *ptb));
-EXPORT	void	put_tcb		__PR((TCB *ptb, FINFO *info));
-EXPORT	void	write_tcb	__PR((TCB *ptb, FINFO *info));
-EXPORT	void	info_to_tcb	__PR((FINFO *info, TCB *ptb));
-LOCAL	void	info_to_star	__PR((FINFO *info, TCB *ptb));
-LOCAL	void	info_to_ustar	__PR((FINFO *info, TCB *ptb));
-LOCAL	void	info_to_xstar	__PR((FINFO *info, TCB *ptb));
-LOCAL	void	info_to_gnutar	__PR((FINFO *info, TCB *ptb));
-EXPORT	int	tcb_to_info	__PR((TCB *ptb, FINFO *info));
-LOCAL	void	tar_to_info	__PR((TCB *ptb, FINFO *info));
-LOCAL	void	star_to_info	__PR((TCB *ptb, FINFO *info));
-LOCAL	void	ustar_to_info	__PR((TCB *ptb, FINFO *info));
-LOCAL	void	xstar_to_info	__PR((TCB *ptb, FINFO *info));
-LOCAL	void	gnutar_to_info	__PR((TCB *ptb, FINFO *info));
-LOCAL	int	ustoxt		__PR((int ustype));
-LOCAL	BOOL	checkeof	__PR((TCB *ptb));
-LOCAL	BOOL	eofblock	__PR((TCB *ptb));
-LOCAL	void	stoli		__PR((char *s, Ulong * l, int fieldw));
-EXPORT	void	stolli		__PR((char *s, Ullong *ull));
-LOCAL	void	litos		__PR((char *s, Ulong l, int fieldw));
-EXPORT	void	llitos		__PR((char *s, Ullong ull, int fieldw));
-LOCAL	void	stob		__PR((char *s, Ulong *l, int fieldw));
-LOCAL	void	stollb		__PR((char *s, Ullong *ull, int fieldw));
-LOCAL	void	btos		__PR((char *s, Ulong l, int fieldw));
-LOCAL	void	llbtos		__PR((char *s, Ullong ull, int fieldw));
-LOCAL	BOOL	nameascii	__PR((char *name));
-LOCAL	void	print_hrange	__PR((char *type, Ullong ull));
-EXPORT	void	dump_info	__PR((FINFO *info));
+LOCAL	Ulong	checksum(TCB *ptb);
+LOCAL	Ulong	bar_checksum(TCB *ptb);
+LOCAL	BOOL	signedtarsum(TCB *ptb, Ulong ocheck);
+EXPORT	BOOL	tarsum_ok(TCB *ptb);
+LOCAL	BOOL	isstmagic(char *s);
+LOCAL	BOOL	isxmagic(TCB *ptb);
+LOCAL	BOOL	ismagic(char *s);
+LOCAL	BOOL	isgnumagic(char *s);
+LOCAL	BOOL	strxneql(char *s1, char *s2, int l);
+LOCAL	BOOL	istarnumber(char *s, int fieldw);
+LOCAL	BOOL	ustmagcheck(TCB *ptb);
+EXPORT	void	print_hdrtype(FILE *f, int type);
+EXPORT	char	*hdr_name(int type);
+EXPORT	char	*hdr_text(int type);
+EXPORT	int	hdr_type(char *name);
+EXPORT	void	hdr_usage(void);
+EXPORT	int	get_hdrtype(TCB *ptb, BOOL isrecurse);
+LOCAL	int	get_xhtype(TCB *ptb, int htype);
+EXPORT	int	get_compression(TCB *ptb);
+EXPORT	char	*get_cmpname(int type);
+EXPORT	int	get_tcb(TCB *ptb);
+EXPORT	void	put_tcb(TCB *ptb, FINFO *info);
+EXPORT	void	write_tcb(TCB *ptb, FINFO *info);
+EXPORT	void	info_to_tcb(FINFO *info, TCB *ptb);
+LOCAL	void	info_to_star(FINFO *info, TCB *ptb);
+LOCAL	void	info_to_ustar(FINFO *info, TCB *ptb);
+LOCAL	void	info_to_xstar(FINFO *info, TCB *ptb);
+LOCAL	void	info_to_gnutar(FINFO *info, TCB *ptb);
+EXPORT	int	tcb_to_info(TCB *ptb, FINFO *info);
+LOCAL	void	tar_to_info(TCB *ptb, FINFO *info);
+LOCAL	void	star_to_info(TCB *ptb, FINFO *info);
+LOCAL	void	ustar_to_info(TCB *ptb, FINFO *info);
+LOCAL	void	xstar_to_info(TCB *ptb, FINFO *info);
+LOCAL	void	gnutar_to_info(TCB *ptb, FINFO *info);
+LOCAL	int	ustoxt(int ustype);
+LOCAL	BOOL	checkeof(TCB *ptb);
+LOCAL	BOOL	eofblock(TCB *ptb);
+LOCAL	void	stoli(char *s, Ulong * l, int fieldw);
+EXPORT	void	stolli(char *s, Ullong *ull);
+LOCAL	void	litos(char *s, Ulong l, int fieldw);
+EXPORT	void	llitos(char *s, Ullong ull, int fieldw);
+LOCAL	void	stob(char *s, Ulong *l, int fieldw);
+LOCAL	void	stollb(char *s, Ullong *ull, int fieldw);
+LOCAL	void	btos(char *s, Ulong l, int fieldw);
+LOCAL	void	llbtos(char *s, Ullong ull, int fieldw);
+LOCAL	BOOL	nameascii(char *name);
+LOCAL	void	print_hrange(char *type, Ullong ull);
+EXPORT	void	dump_info(FINFO *info);
 
 /*
  * XXX Hier sollte eine tar/bar universelle Checksummenfunktion sein!
@@ -202,8 +202,7 @@ EXPORT	void	dump_info	__PR((FINFO *info));
 #define	DO8(a)	a; a; a; a; a; a; a; a;
 
 LOCAL Ulong
-checksum(ptb)
-	register	TCB	*ptb;
+checksum(register TCB *ptb)
 {
 	register	int	i;
 	register	Ulong	sum = 0;
@@ -247,8 +246,7 @@ checksum(ptb)
 #define	CHECKS	sizeof (ptb->bar_dbuf.t_chksum)
 
 LOCAL Ulong
-bar_checksum(ptb)
-	register	TCB	*ptb;
+bar_checksum(register TCB *ptb)
 {
 	register	int	i;
 	register	Ulong	sum = 0;
@@ -288,9 +286,7 @@ bar_checksum(ptb)
 #undef	CHECKS
 
 LOCAL BOOL
-signedtarsum(ptb, ocheck)
-	TCB	*ptb;
-	Ulong	ocheck;
+signedtarsum(TCB *ptb, Ulong ocheck)
 {
 	BOOL	osigned = signedcksum;
 	Ulong	check;
@@ -313,8 +309,7 @@ signedtarsum(ptb, ocheck)
  * XXX Shouldn't we use this or something similar from get_tcb() too?
  */
 EXPORT BOOL
-tarsum_ok(ptb)
-	TCB	*ptb;
+tarsum_ok(TCB *ptb)
 {
 	Ulong	ocheck;
 	Ulong	check;
@@ -333,8 +328,7 @@ tarsum_ok(ptb)
 }
 
 LOCAL BOOL
-isstmagic(s)
-	char	*s;
+isstmagic(char *s)
 {
 	return (strxneql(s, stmagic, STMAGLEN));
 }
@@ -352,8 +346,7 @@ isstmagic(s)
  * the "SCHILY.archtype=" POSIX.1-2001 header tag.
  */
 LOCAL BOOL
-isxmagic(ptb)
-	TCB	*ptb;
+isxmagic(TCB *ptb)
 {
 	register int	i;
 
@@ -422,24 +415,19 @@ isxmagic(ptb)
 }
 
 LOCAL BOOL
-ismagic(s)
-	char	*s;
+ismagic(char *s)
 {
 	return (strxneql(s, magic, TMAGLEN));
 }
 
 LOCAL BOOL
-isgnumagic(s)
-	char	*s;
+isgnumagic(char *s)
 {
 	return (strxneql(s, gmagic, GMAGLEN));
 }
 
 LOCAL BOOL
-strxneql(s1, s2, l)
-	register char	*s1;
-	register char	*s2;
-	register int	l;
+strxneql(register char *s1, register char *s2, register int l)
 {
 	while (--l >= 0)
 		if (*s1++ != *s2++)
@@ -452,9 +440,7 @@ strxneql(s1, s2, l)
  * This intentionally does not include a check for base-256 numbers.
  */
 LOCAL BOOL
-istarnumber(s, fieldw)
-	char	*s;
-	int	fieldw;
+istarnumber(char *s, int fieldw)
 {
 	register int	c;
 
@@ -499,8 +485,7 @@ istarnumber(s, fieldw)
 }
 
 LOCAL BOOL
-ustmagcheck(ptb)
-	TCB	*ptb;
+ustmagcheck(TCB *ptb)
 {
 	if (ismagic(ptb->xstar_dbuf.t_magic) &&
 				strxneql(ptb->xstar_dbuf.t_version, "00", 2))
@@ -509,9 +494,7 @@ ustmagcheck(ptb)
 }
 
 EXPORT void
-print_hdrtype(f, type)
-	FILE	*f;
-	int	type;
+print_hdrtype(FILE *f, int type)
 {
 		BOOL	isswapped = H_ISSWAPPED(type);
 
@@ -523,8 +506,7 @@ print_hdrtype(f, type)
 }
 
 EXPORT char *
-hdr_name(type)
-	int	type;
+hdr_name(int type)
 {
 	register htab_t	*htp = htab;
 
@@ -536,8 +518,7 @@ hdr_name(type)
 }
 
 EXPORT char *
-hdr_text(type)
-	int	type;
+hdr_text(int type)
 {
 	register htab_t	*htp = htab;
 
@@ -549,8 +530,7 @@ hdr_text(type)
 }
 
 EXPORT int
-hdr_type(name)
-	char	*name;
+hdr_type(char *name)
 {
 	register htab_t	*htp = htab;
 
@@ -564,7 +544,7 @@ hdr_type(name)
 }
 
 EXPORT void
-hdr_usage()
+hdr_usage(void)
 {
 	register htab_t	*htp = htab;
 
@@ -578,9 +558,7 @@ hdr_usage()
 }
 
 EXPORT int
-get_hdrtype(ptb, isrecurse)
-	TCB	*ptb;
-	BOOL	isrecurse;
+get_hdrtype(TCB *ptb, BOOL isrecurse)
 {
 	Ulong	check;
 	Ulong	ocheck;
@@ -816,9 +794,7 @@ nottar:
 }
 
 LOCAL int
-get_xhtype(ptb, htype)
-	TCB	*ptb;
-	int	htype;
+get_xhtype(TCB *ptb, int htype)
 {
 	FINFO	finfo;
 	Ullong	ull;
@@ -889,8 +865,7 @@ out:
 }
 
 EXPORT int
-get_compression(ptb)
-	TCB	*ptb;
+get_compression(TCB *ptb)
 {
 	char	*p = (char *)ptb;
 
@@ -956,8 +931,7 @@ get_compression(ptb)
 }
 
 EXPORT char *
-get_cmpname(type)
-	int	type;
+get_cmpname(int type)
 {
 	if (type < 0 || type > C_MAX)
 		type = C_NONE;
@@ -972,8 +946,7 @@ get_cmpname(type)
 }
 
 EXPORT int
-get_tcb(ptb)
-	TCB	*ptb;
+get_tcb(TCB *ptb)
 {
 	Ulong	check;
 	Ulong	ocheck;
@@ -1300,9 +1273,7 @@ extern	m_stats	*stats;
 }
 
 EXPORT void
-put_tcb(ptb, info)
-	TCB	*ptb;
-	register FINFO	*info;
+put_tcb(TCB *ptb, register FINFO *info)
 {
 	TCB	tb;
 	int	x1 = 0;
@@ -1386,9 +1357,7 @@ info->f_namelen, ptb->dbuf.t_prefix, info->f_lnamelen);
 }
 
 EXPORT void
-write_tcb(ptb, info)
-	TCB	*ptb;
-	register FINFO	*info;
+write_tcb(TCB *ptb, register FINFO *info)
 {
 	char	*addr;
 
@@ -1408,9 +1377,7 @@ write_tcb(ptb, info)
 }
 
 EXPORT void
-info_to_tcb(info, ptb)
-	register FINFO	*info;
-	register TCB	*ptb;
+info_to_tcb(register FINFO *info, register TCB *ptb)
 {
 	if (nullout)
 		return;
@@ -1633,9 +1600,7 @@ info_to_tcb(info, ptb)
  * Used to create old star format header.
  */
 LOCAL void
-info_to_star(info, ptb)
-	register FINFO	*info;
-	register TCB	*ptb;
+info_to_star(register FINFO *info, register TCB *ptb)
 {
 	ptb->dbuf.t_vers = STVERSION;
 	litos(ptb->dbuf.t_filetype, info->f_filetype & 0xFFFF, 6);	/* XXX -> 7 ??? */
@@ -1754,9 +1719,7 @@ info_to_star(info, ptb)
  * Used to create USTAR, PAX, SunTAR format header.
  */
 LOCAL void
-info_to_ustar(info, ptb)
-	register FINFO	*info;
-	register TCB	*ptb;
+info_to_ustar(register FINFO *info, register TCB *ptb)
 {
 	ptb->ustar_dbuf.t_magic[0] = 'u';
 	ptb->ustar_dbuf.t_magic[1] = 's';
@@ -1848,9 +1811,7 @@ info_to_ustar(info, ptb)
  * Used to create XSTAR, XUSTAR, EXUSTAR format header.
  */
 LOCAL void
-info_to_xstar(info, ptb)
-	register FINFO	*info;
-	register TCB	*ptb;
+info_to_xstar(register FINFO *info, register TCB *ptb)
 {
 	info_to_ustar(info, ptb);
 
@@ -1915,9 +1876,7 @@ info_to_xstar(info, ptb)
  * Used to create GNU tar format header.
  */
 LOCAL void
-info_to_gnutar(info, ptb)
-	register FINFO	*info;
-	register TCB	*ptb;
+info_to_gnutar(register FINFO *info, register TCB *ptb)
 {
 	strcpy(ptb->gnu_dbuf.t_magic, gmagic);
 
@@ -1984,9 +1943,7 @@ info_to_gnutar(info, ptb)
 }
 
 EXPORT int
-tcb_to_info(ptb, info)
-	register TCB	*ptb;
-	register FINFO	*info;
+tcb_to_info(register TCB *ptb, register FINFO *info)
 {
 	int	ret = 0;
 	char	xname;
@@ -2245,9 +2202,7 @@ static	BOOL	modewarn = FALSE;
  * Used to convert from old tar format header.
  */
 LOCAL void
-tar_to_info(ptb, info)
-	register TCB	*ptb;
-	register FINFO	*info;
+tar_to_info(register TCB *ptb, register FINFO *info)
 {
 	register int	typeflag = ptb->ustar_dbuf.t_typeflag;
 		char	xname;
@@ -2278,9 +2233,7 @@ tar_to_info(ptb, info)
  * Used to convert from old star format header.
  */
 LOCAL void
-star_to_info(ptb, info)
-	register TCB	*ptb;
-	register FINFO	*info;
+star_to_info(register TCB *ptb, register FINFO *info)
 {
 	Ulong	id;
 	uid_t	uid;
@@ -2424,9 +2377,7 @@ star_to_info(ptb, info)
  * Used to convert from USTAR, PAX, SunTAR format header.
  */
 LOCAL void
-ustar_to_info(ptb, info)
-	register TCB	*ptb;
-	register FINFO	*info;
+ustar_to_info(register TCB *ptb, register FINFO *info)
 {
 	uid_t	uid;
 	gid_t	gid;
@@ -2534,9 +2485,7 @@ ustar_to_info(ptb, info)
  * Used to convert from XSTAR, XUSTAR, EXUSTAR format header.
  */
 LOCAL void
-xstar_to_info(ptb, info)
-	register TCB	*ptb;
-	register FINFO	*info;
+xstar_to_info(register TCB *ptb, register FINFO *info)
 {
 	Ulong	ul;
 	Ullong	ull;
@@ -2572,9 +2521,7 @@ xstar_to_info(ptb, info)
  * Used to convert from GNU tar format header.
  */
 LOCAL void
-gnutar_to_info(ptb, info)
-	register TCB	*ptb;
-	register FINFO	*info;
+gnutar_to_info(register TCB *ptb, register FINFO *info)
 {
 	Ulong	ul;
 	Ullong	ull;
@@ -2612,8 +2559,7 @@ gnutar_to_info(ptb, info)
 }
 
 LOCAL int
-ustoxt(ustype)
-	char	ustype;
+ustoxt(int ustype)
 {
 	/*
 	 * Map ANSI types
@@ -2635,8 +2581,7 @@ ustoxt(ustype)
 }
 
 LOCAL BOOL
-checkeof(ptb)
-	TCB	*ptb;
+checkeof(TCB *ptb)
 {
 extern	m_stats	*stats;
 extern	long	bigcnt;
@@ -2691,8 +2636,7 @@ goteof:
 }
 
 LOCAL BOOL
-eofblock(ptb)
-	TCB	*ptb;
+eofblock(TCB *ptb)
 {
 	register short	i;
 	register char	*s = (char *)ptb;
@@ -2710,10 +2654,7 @@ eofblock(ptb)
  * Convert string -> long int
  */
 LOCAL void
-stoli(s, l, fieldw)
-	register char	*s;
-		Ulong	*l;
-		int	fieldw;
+stoli(register char *s, Ulong *l, int fieldw)
 {
 	register Ulong	ret = 0L;
 	register char	c;
@@ -2758,9 +2699,7 @@ stoli(s, l, fieldw)
  * Convert string -> long long int
  */
 EXPORT void
-stolli(s, ull)
-	register char	*s;
-		Ullong	*ull;
+stolli(register char *s, Ullong *ull)
 {
 	register Ullong	ret = (Ullong)0;
 	register char	c;
@@ -2803,10 +2742,7 @@ stolli(s, ull)
  * Convert long int -> string.
  */
 LOCAL void
-litos(s, l, fieldw)
-		char	*s;
-	register Ulong	l;
-	register int	fieldw;
+litos(char *s, register Ulong l, register int fieldw)
 {
 	register char	*p	= &s[fieldw+1];
 	register char	fill	= props.pr_fillc;
@@ -2855,10 +2791,7 @@ litos(s, l, fieldw)
  * Convert long long int -> string.
  */
 EXPORT void
-llitos(s, ull, fieldw)
-		char	*s;
-	register Ullong	ull;
-	register int	fieldw;
+llitos(char *s, register Ullong ull, register int fieldw)
 {
 	register char	*p	= &s[fieldw+1];
 	register char	fill	= props.pr_fillc;
@@ -2916,10 +2849,7 @@ llitos(s, ull, fieldw)
  * Convert binary (base 256) string -> long int.
  */
 LOCAL void
-stob(s, l, fieldw)
-	register char	*s;
-		Ulong	*l;
-	register int	fieldw;
+stob(register char *s, Ulong *l, register int fieldw)
 {
 	register Ulong	ret = 0L;
 	register Uchar	c;
@@ -2939,10 +2869,7 @@ stob(s, l, fieldw)
  * Convert binary (base 256) string -> long long int.
  */
 LOCAL void
-stollb(s, ull, fieldw)
-	register char	*s;
-		Ullong	*ull;
-	register int	fieldw;
+stollb(register char *s, Ullong *ull, register int fieldw)
 {
 	register Ullong	ret = 0L;
 	register Uchar	c;
@@ -2962,10 +2889,7 @@ stollb(s, ull, fieldw)
  * Convert long int -> binary (base 256) string.
  */
 LOCAL void
-btos(s, l, fieldw)
-		char	*s;
-	register Ulong	l;
-	register int	fieldw;
+btos(char *s, register Ulong l, register int fieldw)
 {
 	register char	*p	= &s[fieldw+1];
 
@@ -2981,10 +2905,7 @@ btos(s, l, fieldw)
  * Convert long long int -> binary (base 256) string.
  */
 LOCAL void
-llbtos(s, ull, fieldw)
-		char	*s;
-	register Ullong	ull;
-	register int	fieldw;
+llbtos(char *s, register Ullong ull, register int fieldw)
 {
 	register char	*p	= &s[fieldw+1];
 
@@ -2997,8 +2918,7 @@ llbtos(s, ull, fieldw)
 }
 
 LOCAL BOOL
-nameascii(name)
-	register char	*name;
+nameascii(register char *name)
 {
 	register unsigned char	c;
 	while ((c = (unsigned char)*name++) != '\0') {
@@ -3009,9 +2929,7 @@ nameascii(name)
 }
 
 LOCAL void
-print_hrange(type, ull)
-	char	*type;
-	Ullong	ull;
+print_hrange(char *type, Ullong ull)
 {
 	if (nowarn)
 		return;
@@ -3022,8 +2940,7 @@ print_hrange(type, ull)
 
 /* ------------------------------------------------------------------------- */
 EXPORT void
-dump_info(info)
-	FINFO	*info;
+dump_info(FINFO *info)
 {
 	error("f_name:      '%s'\n", info->f_name);
 	error("f_namelen:   %lu\n", info->f_namelen);

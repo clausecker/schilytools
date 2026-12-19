@@ -117,54 +117,53 @@ LOCAL	char	sym_lock[]	= "star-lock";
 
 LOCAL	ino_t	lock_ino;
 
-LOCAL	int	hashval		__PR((Uchar *str));
-LOCAL	imap_t	*nfind_node	__PR((char *name, imap_t *idir));
-LOCAL	imap_t	*pfind_node	__PR((char *name));
-EXPORT	imap_t	*padd_node	__PR((char *name, ino_t oino, ino_t nino, Int32_t flags));
-LOCAL	imap_t	*oifind_node	__PR((imap_t *idir, ino_t nino));
-LOCAL	imap_t	*nifind_node	__PR((imap_t *idir, ino_t nino));
-LOCAL	imap_t	*add_node	__PR((imap_t *cwd, char *name, ino_t oino, ino_t nino, Int32_t flags));
-EXPORT	imap_t	*sym_addrec	__PR((FINFO *info));
-EXPORT	void	sym_addstat	__PR((FINFO *info, imap_t *imp));
-EXPORT	imap_t	*sym_dirprerpare __PR((FINFO *info, imap_t *idir));
-LOCAL	void	move2tmp	__PR((char *dir, char *name, ino_t oino, ino_t nino));
-LOCAL	void	move2dir	__PR((char *dir, char *name, ino_t oino));
-EXPORT	imap_t	*sym_typecheck	__PR((FINFO *info, FINFO *cinfo, imap_t *imp));
-LOCAL	BOOL	removefile	__PR((char *name));
-LOCAL	BOOL	removetree	__PR((char *name));
-EXPORT	void	sym_initmaps	__PR((void));
-EXPORT	void	sym_open	__PR((char *name));
-LOCAL	int	xgetline	__PR((FILE *f, char **bufp, size_t *lenp, char *name));
-LOCAL	void	checknl		__PR((FILE *f));
-LOCAL	void	sym_initsym	__PR((void));
-LOCAL	void	tmpnotempty	__PR((void));
-LOCAL	void	purgeent	__PR((imap_t *imp));
-LOCAL	void	purgetree	__PR((imap_t *imp));
-EXPORT	void	sym_init	__PR((GINFO *gp));
-EXPORT	void	sym_close	__PR((void));
-LOCAL	void	sym_dump	__PR((void));
-LOCAL	void	writeheader	__PR((FILE *f));
-LOCAL	void	readheader	__PR((FILE *f));
-LOCAL	void	checkheader	__PR((void));
-LOCAL	void	useforce	__PR((void));
-LOCAL	void	usepartial	__PR((void));
-LOCAL	size_t	fullnlen	__PR((imap_t  *imp, BOOL top));
-LOCAL	char	*fullname	__PR((imap_t *imp, char *cp, char *ep, BOOL top));
-LOCAL	void	printfullname	__PR((FILE *f, imap_t *imp));
-LOCAL	void	printonesym	__PR((FILE *f, imap_t *imp));
-LOCAL	void	printsyms	__PR((FILE *f, imap_t *imp));
+LOCAL	int	hashval(Uchar *str);
+LOCAL	imap_t	*nfind_node(char *name, imap_t *idir);
+LOCAL	imap_t	*pfind_node(char *name);
+EXPORT	imap_t	*padd_node(char *name, ino_t oino, ino_t nino, Int32_t flags);
+LOCAL	imap_t	*oifind_node(imap_t *idir, ino_t nino);
+LOCAL	imap_t	*nifind_node(imap_t *idir, ino_t nino);
+LOCAL	imap_t	*add_node(imap_t *cwd, char *name, ino_t oino, ino_t nino, Int32_t flags);
+EXPORT	imap_t	*sym_addrec(FINFO *info);
+EXPORT	void	sym_addstat(FINFO *info, imap_t *imp);
+EXPORT	imap_t	*sym_dirprerpare(FINFO *info, imap_t *idir);
+LOCAL	void	move2tmp(char *dir, char *name, ino_t oino, ino_t nino);
+LOCAL	void	move2dir(char *dir, char *name, ino_t oino);
+EXPORT	imap_t	*sym_typecheck(FINFO *info, FINFO *cinfo, imap_t *imp);
+LOCAL	BOOL	removefile(char *name);
+LOCAL	BOOL	removetree(char *name);
+EXPORT	void	sym_initmaps(void);
+EXPORT	void	sym_open(char *name);
+LOCAL	int	xgetline(FILE *f, char **bufp, size_t *lenp, char *name);
+LOCAL	void	checknl(FILE *f);
+LOCAL	void	sym_initsym(void);
+LOCAL	void	tmpnotempty(void);
+LOCAL	void	purgeent(imap_t *imp);
+LOCAL	void	purgetree(imap_t *imp);
+EXPORT	void	sym_init(GINFO *gp);
+EXPORT	void	sym_close(void);
+LOCAL	void	sym_dump(void);
+LOCAL	void	writeheader(FILE *f);
+LOCAL	void	readheader(FILE *f);
+LOCAL	void	checkheader(void);
+LOCAL	void	useforce(void);
+LOCAL	void	usepartial(void);
+LOCAL	size_t	fullnlen(imap_t  *imp, BOOL top);
+LOCAL	char	*fullname(imap_t *imp, char *cp, char *ep, BOOL top);
+LOCAL	void	printfullname(FILE *f, imap_t *imp);
+LOCAL	void	printonesym(FILE *f, imap_t *imp);
+LOCAL	void	printsyms(FILE *f, imap_t *imp);
 #ifdef	PRINT_L_SYM
-LOCAL	void	printoneLsym	__PR((FILE *f, imap_t *imp));
-LOCAL	void	printLsyms	__PR((FILE *f, imap_t *imp));
-EXPORT	void	printLsym	__PR((FILE *f));
+LOCAL	void	printoneLsym(FILE *f, imap_t *imp);
+LOCAL	void	printLsyms(FILE *f, imap_t *imp);
+EXPORT	void	printLsym(FILE *f);
 #endif
 #ifdef	__needed__
-LOCAL	BOOL	dirdiskonly	__PR((FINFO *info, size_t *odep, char ***odp));
+LOCAL	BOOL	dirdiskonly(FINFO *info, size_t *odep, char ***odp);
 #endif
 
 LOCAL int
-hashval(str)
-	register Uchar	*str;
+hashval(register Uchar *str)
 {
 	register int	sum = 0;
 	register int	i;
@@ -179,9 +178,7 @@ hashval(str)
  * Find a node by path name component and directory node pointer
  */
 LOCAL imap_t *
-nfind_node(name, idir)
-	char	*name;
-	register imap_t	*idir;
+nfind_node(char *name, register imap_t *idir)
 {
 	register imap_t	*imp;
 	register char	*np;
@@ -227,8 +224,7 @@ nextmatch:
  * Find a node by full path name
  */
 LOCAL imap_t *
-pfind_node(name)
-	char	*name;
+pfind_node(char *name)
 {
 	register imap_t	*imp = iroot;
 	register char	*np = name;
@@ -264,11 +260,7 @@ pfind_node(name)
  * Also used by star_sym.c
  */
 EXPORT imap_t *
-padd_node(name, oino, nino, flags)
-	char	*name;
-	ino_t	oino;
-	ino_t	nino;
-	Int32_t	flags;
+padd_node(char *name, ino_t oino, ino_t nino, Int32_t flags)
 {
 	register imap_t	*imp = iroot;
 	register imap_t	*idir;
@@ -354,9 +346,7 @@ padd_node(name, oino, nino, flags)
  * Find a node by old inode number
  */
 LOCAL imap_t *
-oifind_node(idir, oino)
-	imap_t	*idir;
-	ino_t	oino;
+oifind_node(imap_t *idir, ino_t oino)
 {
 	register imap_t	*imp;
 
@@ -385,9 +375,7 @@ oifind_node(idir, oino)
  * Find a node by new inode number
  */
 LOCAL imap_t *
-nifind_node(idir, nino)
-	imap_t	*idir;
-	ino_t	nino;
+nifind_node(imap_t *idir, ino_t nino)
 {
 	register imap_t	*imp;
 
@@ -410,12 +398,7 @@ nifind_node(idir, nino)
  * return a node pointer
  */
 LOCAL imap_t *
-add_node(cwd, name, oino, nino, flags)
-	imap_t	*cwd;
-	char	*name;
-	ino_t	oino;
-	ino_t	nino;
-	Int32_t	flags;
+add_node(imap_t *cwd, char *name, ino_t oino, ino_t nino, Int32_t flags)
 {
 	register imap_t	*imp;
 	register int	hv;
@@ -468,8 +451,7 @@ add_node(cwd, name, oino, nino, flags)
  * directory content.
  */
 EXPORT imap_t *
-sym_addrec(info)
-	FINFO	*info;
+sym_addrec(FINFO *info)
 {
 	imap_t	*imp;
 	BOOL	isold = TRUE;
@@ -563,9 +545,7 @@ sym_addrec(info)
  * Add status information for a node.
  */
 EXPORT void
-sym_addstat(info, imp)
-	FINFO	*info;
-	imap_t	*imp;
+sym_addstat(FINFO *info, imap_t *imp)
 {
 	FINFO	finfo;
 	BOOL	isold = TRUE;
@@ -655,9 +635,7 @@ sym_addstat(info, imp)
  * a result of a rename or link operation.
  */
 EXPORT imap_t *
-sym_dirprepare(info, idir)
-	FINFO	*info;
-	imap_t	*idir;
+sym_dirprepare(FINFO *info, imap_t *idir)
 {
 	size_t	dlen;
 	ino_t	*oino;
@@ -891,11 +869,7 @@ sym_dirprepare(info, idir)
  * to be no longer in the current directory pointed to by 'dir'.
  */
 LOCAL void
-move2tmp(dir, name, oino, nino)
-	char	*dir;
-	char	*name;
-	ino_t	oino;
-	ino_t	nino;
+move2tmp(char *dir, char *name, ino_t oino, ino_t nino)
 {
 	char	path[2*PATH_MAX+1];
 	char	tpath[2*PATH_MAX+1];		/* "star-tmpdir/#%lld" */
@@ -964,10 +938,7 @@ out:
  * pointed to by 'dir'.
  */
 LOCAL void
-move2dir(dir, name, oino)
-	char	*dir;
-	char	*name;
-	ino_t	oino;
+move2dir(char *dir, char *name, ino_t oino)
 {
 	char	path[2*PATH_MAX+1];
 	char	*pathp = path;
@@ -1157,10 +1128,7 @@ out:
  * with the same name did get the same inode number.
  */
 EXPORT imap_t *
-sym_typecheck(info, cinfo, imp)
-	FINFO	*info;
-	FINFO	*cinfo;
-	imap_t	*imp;
+sym_typecheck(FINFO *info, FINFO *cinfo, imap_t *imp)
 {
 	char	*slashp = NULL;
 extern	BOOL	uncond;
@@ -1291,8 +1259,7 @@ extern	BOOL	nowarn;
 }
 
 LOCAL BOOL
-removefile(name)
-	char	*name;
+removefile(char *name)
 {
 	extern	BOOL	force_remove;
 		BOOL	of = force_remove;
@@ -1308,8 +1275,7 @@ removefile(name)
 }
 
 LOCAL BOOL
-removetree(name)
-	char	*name;
+removetree(char *name)
 {
 	extern	BOOL	force_remove;
 	extern	BOOL	remove_recursive;
@@ -1332,7 +1298,7 @@ removetree(name)
  * Needed separately by star_sym
  */
 EXPORT void
-sym_initmaps()
+sym_initmaps(void)
 {
 	if (himaps == NULL) {
 		register int	hv;
@@ -1352,8 +1318,7 @@ sym_initmaps()
  * Read in the old inode symbol table
  */
 EXPORT void
-sym_open(name)
-	char	*name;
+sym_open(char *name)
 {
 	char	*buf;
 	size_t	buflen = PATH_MAX;
@@ -1482,11 +1447,7 @@ static	char	td[] = "star-tmpdir/.";
 }
 
 LOCAL int
-xgetline(f, bufp, lenp, name)
-	FILE	*f;
-	char	**bufp;
-	size_t	*lenp;
-	char	*name;
+xgetline(FILE *f, char **bufp, size_t *lenp, char *name)
 {
 	ssize_t	amt;
 
@@ -1505,8 +1466,7 @@ xgetline(f, bufp, lenp, name)
 }
 
 LOCAL void
-checknl(f)
-	FILE	*f;
+checknl(FILE *f)
 {
 	if (getc(f) != '\n') {
 		comerrno(EX_BAD,
@@ -1521,7 +1481,7 @@ checknl(f)
  * it exists.
  */
 LOCAL void
-sym_initsym()
+sym_initsym(void)
 {
 	char	tpath[2*PATH_MAX+1];
 	FINFO	finfo;
@@ -1594,15 +1554,14 @@ sym_initsym()
 }
 
 LOCAL void
-tmpnotempty()
+tmpnotempty(void)
 {
 	errmsgno(EX_BAD, "The directory '%s' is not empty.\n", sym_tmpdir);
 	comerrno(EX_BAD, "Remove all files in '%s' and try again.\n", sym_tmpdir);
 }
 
 LOCAL void
-purgeent(imp)
-	imap_t	*imp;
+purgeent(imap_t *imp)
 {
 	if (imp == NULL)
 		return;
@@ -1612,8 +1571,7 @@ purgeent(imp)
 }
 
 LOCAL void
-purgetree(imp)
-	imap_t	*imp;
+purgetree(imap_t *imp)
 {
 	if (imp == NULL)
 		return;
@@ -1632,8 +1590,7 @@ purgetree(imp)
  * Do some checks and initialisations before the symbols are going to be used
  */
 EXPORT void
-sym_init(gp)
-	GINFO	*gp;
+sym_init(GINFO *gp)
 {
 	FILE	*f;
 	FINFO	finfo;
@@ -1699,7 +1656,7 @@ sym_init(gp)
  * Write back the inode symbol table
  */
 EXPORT void
-sym_close()
+sym_close(void)
 {
 	char	tpath[2*PATH_MAX+1];
 	FINFO	finfo;
@@ -1823,7 +1780,7 @@ sym_close()
 }
 
 LOCAL void
-sym_dump()
+sym_dump(void)
 {
 	FILE	*f;
 
@@ -1851,8 +1808,7 @@ sym_dump()
  * 1096935113.887915			last Dump refdate
  */
 LOCAL void
-writeheader(f)
-	FILE	*f;
+writeheader(FILE *f)
 {
 	fprintf(f, "%s%c\n", vers, 0);
 	fprintf(f, "%s%c\n", dt_name(odtype), 0);
@@ -1874,8 +1830,7 @@ writeheader(f)
 }
 
 LOCAL void
-readheader(f)
-	FILE	*f;
+readheader(FILE *f)
 {
 	char	*buf;
 	size_t	buflen = PATH_MAX;
@@ -1924,7 +1879,7 @@ readheader(f)
 }
 
 LOCAL void
-checkheader()
+checkheader(void)
 {
 #ifdef	DEBUG
 	extern	FILE	*vpr;
@@ -2003,7 +1958,7 @@ force:
 }
 
 LOCAL void
-useforce()
+useforce(void)
 {
 	lunlinkat(sym_lock, 0);
 	comerrno(EX_BAD, "Use -force-restore if you want to restore anyway.\n");
@@ -2011,7 +1966,7 @@ useforce()
 }
 
 LOCAL void
-usepartial()
+usepartial(void)
 {
 	lunlinkat(sym_lock, 0);
 	comerrno(EX_BAD, "Use -partial if you want to restore anyway.\n");
@@ -2022,9 +1977,7 @@ usepartial()
  * Compute the name length for full path name for imp
  */
 LOCAL size_t
-fullnlen(imp, top)
-	imap_t 	*imp;
-	BOOL	top;
+fullnlen(imap_t *imp, BOOL top)
 {
 	ssize_t	len = 1;				/* Final Null Byte */
 
@@ -2051,11 +2004,7 @@ fullnlen(imp, top)
  * Create a full path name for imp in cp
  */
 LOCAL char *
-fullname(imp, cp, ep, top)
-	imap_t 	*imp;
-	char	*cp;
-	char	*ep;
-	BOOL	top;
+fullname(imap_t *imp, char *cp, char *ep, BOOL top)
 {
 	size_t	len;
 
@@ -2093,9 +2042,7 @@ fullname(imp, cp, ep, top)
  * Print a full path name by parsing the tree of parent directories
  */
 LOCAL void
-printfullname(f, imp)
-	FILE	*f;
-	imap_t 	*imp;
+printfullname(FILE *f, imap_t *imp)
 {
 	if (imp == iroot)
 		return;
@@ -2107,9 +2054,7 @@ printfullname(f, imp)
  * Print a single symbol to a file
  */
 LOCAL void
-printonesym(f, imp)
-	FILE	*f;
-	imap_t 	*imp;
+printonesym(FILE *f, imap_t *imp)
 {
 	/*	Flags	Old ino	New Ino		Name */
 	fprintf(f, "%c %lld	%lld	%s%c\n",
@@ -2136,9 +2081,7 @@ printonesym(f, imp)
  * Print all symbols to a file
  */
 LOCAL void
-printsyms(f, imp)
-	FILE	*f;
-	imap_t 	*imp;
+printsyms(FILE *f, imap_t *imp)
 {
 #ifdef	DEBUG
 	error("nimp %d\n", nimp);
@@ -2164,9 +2107,7 @@ printsyms(f, imp)
  * Print a single symbol with long filenames to a file
  */
 LOCAL void
-printoneLsym(f, imp)
-	FILE	*f;
-	imap_t 	*imp;
+printoneLsym(FILE *f, imap_t *imp)
 {
 	/*	Flags	Old ino	New Ino		Name */
 	fprintf(f, "%c %lld	%lld	",
@@ -2188,9 +2129,7 @@ printoneLsym(f, imp)
  * Print all symbols with long filenames to a file
  */
 LOCAL void
-printLsyms(f, imp)
-	FILE	*f;
-	imap_t 	*imp;
+printLsyms(FILE *f, imap_t *imp)
 {
 #ifdef	DEBUG
 	error("nimp %d\n", nimp);
@@ -2208,8 +2147,7 @@ printLsyms(f, imp)
 }
 
 EXPORT void
-printLsym(f)
-	FILE	*f;
+printLsym(FILE *f)
 {
 	printLsyms(f, iroot);
 }
@@ -2218,10 +2156,7 @@ printLsym(f)
 #ifdef	__needed__
 /* EXPORT BOOL */
 LOCAL BOOL
-dirdiskonly(info, odep, odp)
-	FINFO	*info;
-	size_t	*odep;
-	char	***odp;
+dirdiskonly(FINFO *info, size_t *odep, char ***odp)
 {
 	register char	**ep1;	   /* Directory entry pointer array (arch) */
 	register char	**ep2 = 0; /* Directory entry pointer array (disk) */
