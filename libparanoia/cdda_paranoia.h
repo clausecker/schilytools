@@ -86,17 +86,17 @@ typedef	void    cdrom_paranoia;
  *	d_sector_gettrack	return track number for a sector number
  *	d_track_audiop		return whether track is a data track
  */
-extern cdrom_paranoia *paranoia_init	__PR((void * d, int nsectors,
-			long	(*d_read)	__PR((void *d, void *buffer,
+extern cdrom_paranoia *paranoia_init(void *d, int nsectors,
+			long	(*d_read)(void *d, void *buffer,
 							long beginsector,
-							long sectors)),
-			long	(*d_disc_firstsector)	__PR((void *d)),
-			long	(*d_disc_lastsector)	__PR((void *d)),
-			int	(*d_tracks)		__PR((void *d)),
-			long	(*d_track_firstsector) __PR((void *d, int track)),
-			long	(*d_track_lastsector)  __PR((void *d, int track)),
-			int 	(*d_sector_gettrack) __PR((void *d, long sector)),
-			int 	(*d_track_audiop) __PR((void *d, int track))));
+							long sectors),
+			long	(*d_disc_firstsector)(void *d),
+			long	(*d_disc_lastsector)(void *d),
+			int	(*d_tracks)(void *d),
+			long	(*d_track_firstsector)(void *d, int track),
+			long	(*d_track_lastsector)(void *d, int track),
+			int	(*d_sector_gettrack)(void *d, long sector),
+			int	(*d_track_audiop)(void *d, int track));
 
 /*
  * paranoia_dynoverlapset	set dynamic setcot overlap range
@@ -112,25 +112,21 @@ extern cdrom_paranoia *paranoia_init	__PR((void * d, int nsectors,
  *
  * The callback function is called to update statistics information.
  */
-extern void	paranoia_dynoverlapset	__PR((cdrom_paranoia * p,
+extern void	paranoia_dynoverlapset(cdrom_paranoia *p,
 							int minoverlap,
-							int maxoverlap));
-extern void	paranoia_modeset	__PR((cdrom_paranoia * p, int mode));
-extern int	paranoia_modeget	__PR((cdrom_paranoia * p));
-extern void	paranoia_set_readahead	__PR((cdrom_paranoia * p,
-							int readahead));
-extern int	paranoia_get_readahead	__PR((cdrom_paranoia * p));
-extern long	paranoia_seek		__PR((cdrom_paranoia * p,
-							long seek,
-							int mode));
-extern Int16_t	*paranoia_read		__PR((cdrom_paranoia * p,
-						void (*callback) (long, int)));
-extern Int16_t	*paranoia_read_limited	__PR((cdrom_paranoia * p,
-						void (*callback) (long, int),
-						int maxretries));
-extern void	paranoia_free		__PR((cdrom_paranoia * p));
-extern void	paranoia_overlapset	__PR((cdrom_paranoia * p,
-						long overlap));
+							int maxoverlap);
+extern void	paranoia_modeset(cdrom_paranoia *p, int mode);
+extern int	paranoia_modeget(cdrom_paranoia *p);
+extern void	paranoia_set_readahead(cdrom_paranoia *p, int readahead);
+extern int	paranoia_get_readahead(cdrom_paranoia *p);
+extern long	paranoia_seek(cdrom_paranoia *p, long seek, int mode);
+extern Int16_t	*paranoia_read(cdrom_paranoia *p,
+						void (*callback)(long, int));
+extern Int16_t	*paranoia_read_limited(cdrom_paranoia *p,
+						void (*callback)(long, int),
+						int maxretries);
+extern void	paranoia_free(cdrom_paranoia *p);
+extern void	paranoia_overlapset(cdrom_paranoia *p, long overlap);
 
 #ifndef	HAVE_MEMMOVE
 #ifndef _SCHILY_SCHILY_H

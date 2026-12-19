@@ -43,7 +43,7 @@ typedef struct sort_info {
  * Allocates and initializes a new, empty sort_info object, which can
  * be used to index up to (size) samples from a vector.
  */
-extern sort_info	*sort_alloc	__PR((long size));
+extern sort_info	*sort_alloc(long size);
 
 /*
  * sort_unsortall() (internal)
@@ -51,7 +51,7 @@ extern sort_info	*sort_alloc	__PR((long size));
  * This function resets the index for further use with a different
  * vector or range, without the overhead of an unnecessary free/alloc.
  */
-extern void		sort_unsortall	__PR((sort_info * i));
+extern void		sort_unsortall(sort_info *i);
 
 /*
  * sort_setup()
@@ -66,16 +66,16 @@ extern void		sort_unsortall	__PR((sort_info * i));
  * Note: size *must* be <= the size given to the preceding sort_alloc(),
  * but no error checking is done here.
  */
-extern void		sort_setup	__PR((sort_info * i, Int16_t * vector,
+extern void		sort_setup(sort_info *i, Int16_t *vector,
 						long *abspos, long size,
-						long sortlo, long sorthi));
+						long sortlo, long sorthi);
 
 /*
  * sort_free()
  *
  * Releases all memory consumed by a sort_info object.
  */
-extern void		sort_free	__PR((sort_info * i));
+extern void		sort_free(sort_info *i);
 
 /*
  * sort_getmatch()
@@ -88,8 +88,8 @@ extern void		sort_free	__PR((sort_info * i));
  *
  * This function returns NULL if no matches were found.
  */
-extern sort_link	*sort_getmatch	__PR((sort_info * i, long post,
-						long overlap, int value));
+extern sort_link	*sort_getmatch(sort_info *i, long post,
+						long overlap, int value);
 
 /*
  * sort_nextmatch()
@@ -100,7 +100,7 @@ extern sort_link	*sort_getmatch	__PR((sort_info * i, long post,
  *
  * This function returns NULL if no further matches were found.
  */
-extern sort_link	*sort_nextmatch	__PR((sort_info * i, sort_link * prev));
+extern sort_link	*sort_nextmatch(sort_info *i, sort_link *prev);
 
 
 

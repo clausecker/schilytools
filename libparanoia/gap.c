@@ -21,29 +21,29 @@ static	UConst char sccsid[] =
 #include "cdda_paranoia.h"
 #include "gap.h"
 
-EXPORT long	i_paranoia_overlap_r	__PR((Int16_t * buffA, Int16_t * buffB,
-						long offsetA, long offsetB));
-EXPORT long	i_paranoia_overlap_f	__PR((Int16_t * buffA, Int16_t * buffB,
+EXPORT long	i_paranoia_overlap_r(Int16_t *buffA, Int16_t *buffB,
+						long offsetA, long offsetB);
+EXPORT long	i_paranoia_overlap_f(Int16_t *buffA, Int16_t *buffB,
 						long offsetA, long offsetB,
-						long sizeA, long sizeB));
-EXPORT int	i_stutter_or_gap	__PR((Int16_t * A, Int16_t * B,
+						long sizeA, long sizeB);
+EXPORT int	i_stutter_or_gap(Int16_t *A, Int16_t *B,
 						long offA, long offB,
-						long gap));
-EXPORT void	i_analyze_rift_f	__PR((Int16_t * A, Int16_t * B,
+						long gap);
+EXPORT void	i_analyze_rift_f(Int16_t *A, Int16_t *B,
 						long sizeA, long sizeB,
 						long aoffset, long boffset,
 						long *matchA, long *matchB,
-						long *matchC));
-EXPORT void	i_analyze_rift_r	__PR((Int16_t * A, Int16_t * B,
+						long *matchC);
+EXPORT void	i_analyze_rift_r(Int16_t *A, Int16_t *B,
 						long sizeA, long sizeB,
 						long aoffset, long boffset,
 						long *matchA, long *matchB,
-						long *matchC));
+						long *matchC);
 
-EXPORT void	analyze_rift_silence_f	__PR((Int16_t * A, Int16_t * B,
+EXPORT void	analyze_rift_silence_f(Int16_t *A, Int16_t *B,
 						long sizeA, long sizeB,
 						long aoffset, long boffset,
-						long *matchA, long *matchB));
+						long *matchA, long *matchB);
 
 /*
  * Gap analysis code
@@ -63,11 +63,7 @@ EXPORT void	analyze_rift_silence_f	__PR((Int16_t * A, Int16_t * B,
  * leading rift ends.
  */
 EXPORT long
-i_paranoia_overlap_r(buffA, buffB, offsetA, offsetB)
-	Int16_t	*buffA;
-	Int16_t	*buffB;
-	long	offsetA;
-	long	offsetB;
+i_paranoia_overlap_r(Int16_t *buffA, Int16_t *buffB, long offsetA, long offsetB)
 {
 	long		beginA = offsetA;
 	long		beginB = offsetB;
@@ -97,13 +93,8 @@ i_paranoia_overlap_r(buffA, buffB, offsetA, offsetB)
  * trailing rift ends.
  */
 EXPORT long
-i_paranoia_overlap_f(buffA, buffB, offsetA, offsetB, sizeA, sizeB)
-	Int16_t	*buffA;
-	Int16_t	*buffB;
-	long	offsetA;
-	long	offsetB;
-	long	sizeA;
-	long	sizeB;
+i_paranoia_overlap_f(Int16_t *buffA, Int16_t *buffB, long offsetA, long offsetB,
+		long sizeA, long sizeB)
 {
 	long		endA = offsetA;
 	long		endB = offsetB;
@@ -131,12 +122,7 @@ i_paranoia_overlap_f(buffA, buffB, offsetA, offsetB, sizeA, sizeB)
  * i_analyze_rift_[rf] for more details.
  */
 EXPORT int
-i_stutter_or_gap(A, B, offA, offB, gap)
-	Int16_t	*A;
-	Int16_t	*B;
-	long	offA;
-	long	offB;
-	long	gap;
+i_stutter_or_gap(Int16_t *A, Int16_t *B, long offA, long offB, long gap)
 {
 	long		a1 = offA;
 	long		b1 = offB;
@@ -197,16 +183,8 @@ i_stutter_or_gap(A, B, offA, offB, gap)
  *              both A and B are in sync again
  */
 EXPORT void
-i_analyze_rift_f(A, B, sizeA, sizeB, aoffset, boffset, matchA, matchB, matchC)
-	Int16_t	*A;
-	Int16_t	*B;
-	long	sizeA;
-	long	sizeB;
-	long	aoffset;
-	long	boffset;
-	long	*matchA;
-	long	*matchB;
-	long	*matchC;
+i_analyze_rift_f(Int16_t *A, Int16_t *B, long sizeA, long sizeB, long aoffset,
+		long boffset, long *matchA, long *matchB, long *matchC)
 {
 
 	long		apast = sizeA - aoffset;
@@ -359,16 +337,8 @@ i_analyze_rift_f(A, B, sizeA, sizeB, aoffset, boffset, matchA, matchB, matchC)
  *              both A and B are in sync again
  */
 EXPORT void
-i_analyze_rift_r(A, B, sizeA, sizeB, aoffset, boffset, matchA, matchB, matchC)
-	Int16_t	*A;
-	Int16_t	*B;
-	long	sizeA;
-	long	sizeB;
-	long	aoffset;
-	long	boffset;
-	long	*matchA;
-	long	*matchB;
-	long	*matchC;
+i_analyze_rift_r(Int16_t *A, Int16_t *B, long sizeA, long sizeB, long aoffset,
+		long boffset, long *matchA, long *matchB, long *matchC)
 {
 
 	long		apast = aoffset + 1;
@@ -540,15 +510,8 @@ i_analyze_rift_r(A, B, sizeA, sizeB, aoffset, boffset, matchA, matchB, matchC)
  * assumes that only one or the other has silence.
  */
 EXPORT void
-analyze_rift_silence_f(A, B, sizeA, sizeB, aoffset, boffset, matchA, matchB)
-	Int16_t	*A;
-	Int16_t	*B;
-	long	sizeA;
-	long	sizeB;
-	long	aoffset;
-	long	boffset;
-	long	*matchA;
-	long	*matchB;
+analyze_rift_silence_f(Int16_t *A, Int16_t *B, long sizeA, long sizeB,
+		long aoffset, long boffset, long *matchA, long *matchB)
 {
 	*matchA = -1;
 	*matchB = -1;

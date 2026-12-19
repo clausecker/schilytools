@@ -40,16 +40,14 @@ LOCAL int radd = 0;
 #endif
 
 EXPORT void
-_pfree(ptr)
-	void	*ptr;
+_pfree(void *ptr)
 {
 	if (ptr)
 		free(ptr);
 }
 
 EXPORT void *
-_pmalloc(size)
-	size_t	size;
+_pmalloc(size_t size)
 {
 	void	*p;
 
@@ -60,9 +58,7 @@ _pmalloc(size)
 }
 
 EXPORT void *
-_pcalloc(nelem, elsize)
-	size_t	nelem;
-	size_t	elsize;
+_pcalloc(size_t nelem, size_t elsize)
 {
 	void	*p;
 #ifdef	PM_ADD_DEBUG
@@ -79,9 +75,7 @@ _pcalloc(nelem, elsize)
 }
 
 EXPORT void *
-_prealloc(ptr, size)
-	void	*ptr;
-	size_t	size;
+_prealloc(void *ptr, size_t size)
 {
 	void	*p;
 
