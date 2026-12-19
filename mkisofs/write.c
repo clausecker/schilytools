@@ -11,7 +11,7 @@ static	UConst char sccsid[] =
  *
  * Copyright 1993 Yggdrasil Computing, Incorporated
  * Copyright (c) 1999-2020 J. Schilling
- * Copyright (c) 2024 the schilytools team
+ * Copyright (c) 2024, 2026 the schilytools team
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -392,8 +392,24 @@ static	char		buffer[SECTOR_SIZE * NSECT];
 		}
 	}
 #if defined(APPLE_HYB) || defined(USE_LARGEFILES)
-	if (infile)
-		fseek(infile, off, SEEK_SET);
+	if (infile && off != (off_t)0) {
+#ifdef VMS
+		if (fseek(infile, off, SEEK_SET) < 0)
+#else
+		if (lseek(fileno(infile), off, SEEK_SET) == (off_t)-1)
+#endif
+		{
+			if (!errhidden(E_READ, filename)) {
+				goto_nl();
+				if (!errwarnonly(E_READ, filename))
+					;
+				errmsg(_("Cannot seek '%s'\n"), filename);
+				(void) errabort(E_READ, filename, TRUE);
+			}
+			fclose(infile);
+			infile = NULL;
+		}
+	}
 #if defined(INSERTMACRESFORK) && defined(UDF)
 	if (isrfile && use_udf) {
 		memset(buffer, 0, sizeof (buffer));
@@ -412,23 +428,35 @@ static	char		buffer[SECTOR_SIZE * NSECT];
 
 	while (remain > 0) {
 		int	amt;
+		int	readuse;
 
 		unroundeduse = use = (remain > SECTOR_SIZE * NSECT - 1 ?
 				NSECT * SECTOR_SIZE : remain);
 		use = ISO_ROUND_UP(use);	/* Round up to nearest sector */
 						/* boundary */
 		memset(buffer, 0, use);
+#if defined(APPLE_HYB) || defined(USE_LARGEFILES)
+		/*
+		 * When reading a fork/sub-range starting at a non-zero offset
+		 * inside a container file (e.g. MacBinary, AppleSingle,
+		 * AppleDouble), do not read past 'unroundeduse' into trailing
+		 * padding or subsequent forks.
+		 */
+		readuse = (off > (off_t)0) ? unroundeduse : use;
+#else
+		readuse = use;
+#endif
 		seterrno(0);
 		if (infile) {
 #ifdef VMS
-			amt = fread(buffer, 1, use, infile);
+			amt = fread(buffer, 1, readuse, infile);
 #else
-			amt = ffileread(infile, buffer, use);
+			amt = ffileread(infile, buffer, readuse);
 #endif
 		} else {
-			amt = use;
+			amt = readuse;
 		}
-		if (amt < use && amt != remain) {
+		if (amt < readuse && amt != remain) {
 			/*
 			 * Note that mkisofs is not star and no 100% archiver.
 			 * We only detect file growth if the new size does not
