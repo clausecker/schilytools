@@ -38,10 +38,10 @@ static	UConst char _sccsid[] =
 
 #include <scg/scsitransp.h>
 
-EXPORT	scg_ops_t *scg_remote	__PR((void));
+EXPORT	scg_ops_t *scg_remote(void);
 
 EXPORT scg_ops_t *
-scg_remote()
+scg_remote(void)
 {
 extern	scg_ops_t scg_remote_ops;
 

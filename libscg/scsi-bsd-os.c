@@ -74,7 +74,7 @@ struct scg_local {
 #define	MAX_DMA_BSDI	MAXPHYS		/* More makes problems */
 
 
-LOCAL	BOOL	scg_setup	__PR((SCSI *scgp, int f, int busno, int tgt, int tlun));
+LOCAL	BOOL	scg_setup(SCSI *scgp, int f, int busno, int tgt, int tlun);
 
 /*
  * Return version information for the low level SCSI transport code.
@@ -82,9 +82,7 @@ LOCAL	BOOL	scg_setup	__PR((SCSI *scgp, int f, int busno, int tgt, int tlun));
  * in applications.
  */
 LOCAL char *
-scgo_version(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_version(SCSI *scgp, int what)
 {
 	if (scgp != (SCSI *)0) {
 		switch (what) {
@@ -105,9 +103,7 @@ scgo_version(scgp, what)
 }
 
 LOCAL int
-scgo_help(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_help(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "SCSIRAWCDB", "Generic SCSI for devices known by BSDi",
 		"", "devname:@,lun", "/dev/rsr0a:@,0", FALSE, TRUE);
@@ -115,9 +111,7 @@ scgo_help(scgp, f)
 }
 
 LOCAL int
-scgo_open(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_open(SCSI *scgp, char *device)
 {
 		int	busno	= scg_scsibus(scgp);
 		int	tgt	= scg_target(scgp);
@@ -222,8 +216,7 @@ openbydev:
 }
 
 LOCAL int
-scgo_close(scgp)
-	SCSI	*scgp;
+scgo_close(SCSI *scgp)
 {
 	register int	f;
 	register int	b;
@@ -247,12 +240,7 @@ scgo_close(scgp)
 }
 
 LOCAL BOOL
-scg_setup(scgp, f, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	f;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scg_setup(SCSI *scgp, int f, int busno, int tgt, int tlun)
 {
 	int	Bus;
 	int	Target;
@@ -294,9 +282,7 @@ scg_setup(scgp, f, busno, tgt, tlun)
 }
 
 LOCAL long
-scgo_maxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_maxdma(SCSI *scgp, long amt)
 {
 	long maxdma = MAX_DMA_BSDI;
 
@@ -304,9 +290,7 @@ scgo_maxdma(scgp, amt)
 }
 
 LOCAL void *
-scgo_getbuf(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_getbuf(SCSI *scgp, long amt)
 {
 	if (scgp->debug > 0) {
 		js_fprintf((FILE *)scgp->errfile,
@@ -317,8 +301,7 @@ scgo_getbuf(scgp, amt)
 }
 
 LOCAL void
-scgo_freebuf(scgp)
-	SCSI	*scgp;
+scgo_freebuf(SCSI *scgp)
 {
 	if (scgp->bufbase)
 		free(scgp->bufbase);
@@ -326,16 +309,13 @@ scgo_freebuf(scgp)
 }
 
 LOCAL int
-scgo_numbus(scgp)
-	SCSI	*scgp;
+scgo_numbus(SCSI *scgp)
 {
 	return (MAX_SCG);
 }
 
 LOCAL BOOL
-scgo_havebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_havebus(SCSI *scgp, int busno)
 {
 	register int	t;
 	register int	l;
@@ -355,11 +335,7 @@ scgo_havebus(scgp, busno)
 }
 
 LOCAL int
-scgo_fileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_fileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	if (busno < 0 || busno >= MAX_SCG ||
 	    tgt < 0 || tgt >= MAX_TGT ||
@@ -373,23 +349,19 @@ scgo_fileno(scgp, busno, tgt, tlun)
 }
 
 LOCAL int
-scgo_initiator_id(scgp)
-	SCSI	*scgp;
+scgo_initiator_id(SCSI *scgp)
 {
 	return (-1);
 }
 
 LOCAL int
-scgo_isatapi(scgp)
-	SCSI	*scgp;
+scgo_isatapi(SCSI *scgp)
 {
 	return (FALSE);
 }
 
 LOCAL int
-scgo_reset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_reset(SCSI *scgp, int what)
 {
 	/*
 	 * Cannot reset on BSD/OS
@@ -399,8 +371,7 @@ scgo_reset(scgp, what)
 }
 
 LOCAL int
-scgo_send(scgp)
-	SCSI		*scgp;
+scgo_send(SCSI *scgp)
 {
 	struct scg_cmd	*sp = scgp->scmd;
 	scsi_user_cdb_t	suc;

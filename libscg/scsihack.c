@@ -66,21 +66,21 @@ static	char _sccsid[] =
 #include <scg/scsitransp.h>
 #include "scgtimes.h"
 
-LOCAL	int	scgo_send	__PR((SCSI *scgp));
-LOCAL	char *	scgo_version	__PR((SCSI *scgp, int what));
-LOCAL	int	scgo_help	__PR((SCSI *scgp, FILE *f));
-LOCAL	int	scgo_open	__PR((SCSI *scgp, char *device));
-LOCAL	int	scgo_close	__PR((SCSI *scgp));
-LOCAL	long	scgo_maxdma	__PR((SCSI *scgp, long amt));
-LOCAL	void *	scgo_getbuf	__PR((SCSI *scgp, long amt));
-LOCAL	void	scgo_freebuf	__PR((SCSI *scgp));
+LOCAL	int	scgo_send(SCSI *scgp);
+LOCAL	char *	scgo_version(SCSI *scgp, int what);
+LOCAL	int	scgo_help(SCSI *scgp, FILE *f);
+LOCAL	int	scgo_open(SCSI *scgp, char *device);
+LOCAL	int	scgo_close(SCSI *scgp);
+LOCAL	long	scgo_maxdma(SCSI *scgp, long amt);
+LOCAL	void *	scgo_getbuf(SCSI *scgp, long amt);
+LOCAL	void	scgo_freebuf(SCSI *scgp);
 
-LOCAL	int	scgo_numbus	__PR((SCSI *scgp));
-LOCAL	BOOL	scgo_havebus	__PR((SCSI *scgp, int busno));
-LOCAL	int	scgo_fileno	__PR((SCSI *scgp, int busno, int tgt, int tlun));
-LOCAL	int	scgo_initiator_id __PR((SCSI *scgp));
-LOCAL	int	scgo_isatapi	__PR((SCSI *scgp));
-LOCAL	int	scgo_reset	__PR((SCSI *scgp, int what));
+LOCAL	int	scgo_numbus(SCSI *scgp);
+LOCAL	BOOL	scgo_havebus(SCSI *scgp, int busno);
+LOCAL	int	scgo_fileno(SCSI *scgp, int busno, int tgt, int tlun);
+LOCAL	int	scgo_initiator_id(SCSI *scgp);
+LOCAL	int	scgo_isatapi(SCSI *scgp);
+LOCAL	int	scgo_reset(SCSI *scgp, int what);
 
 LOCAL	char	_scg_auth_schily[]	= "schily";	/* The author for this module	*/
 
@@ -301,22 +301,22 @@ EXPORT scg_ops_t scg_std_ops = {
 #define	scgo_dsend		scgo_send
 #endif	/* SCSI_IMPL */
 
-LOCAL	int	scgo_dsend	__PR((SCSI *scgp));
-LOCAL	char *	scgo_dversion	__PR((SCSI *scgp, int what));
-LOCAL	int	scgo_dhelp	__PR((SCSI *scgp, FILE *f));
-LOCAL	int	scgo_nohelp	__PR((SCSI *scgp, FILE *f));
-LOCAL	int	scgo_ropen	__PR((SCSI *scgp, char *device));
-LOCAL	int	scgo_dopen	__PR((SCSI *scgp, char *device));
-LOCAL	int	scgo_dclose	__PR((SCSI *scgp));
-LOCAL	long	scgo_dmaxdma	__PR((SCSI *scgp, long amt));
-LOCAL	void *	scgo_dgetbuf	__PR((SCSI *scgp, long amt));
-LOCAL	void	scgo_dfreebuf	__PR((SCSI *scgp));
-LOCAL	int	scgo_dnumbus	__PR((SCSI *scgp));
-LOCAL	BOOL	scgo_dhavebus	__PR((SCSI *scgp, int busno));
-LOCAL	int	scgo_dfileno	__PR((SCSI *scgp, int busno, int tgt, int tlun));
-LOCAL	int	scgo_dinitiator_id __PR((SCSI *scgp));
-LOCAL	int	scgo_disatapi	__PR((SCSI *scgp));
-LOCAL	int	scgo_dreset	__PR((SCSI *scgp, int what));
+LOCAL	int	scgo_dsend(SCSI *scgp);
+LOCAL	char *	scgo_dversion(SCSI *scgp, int what);
+LOCAL	int	scgo_dhelp(SCSI *scgp, FILE *f);
+LOCAL	int	scgo_nohelp(SCSI *scgp, FILE *f);
+LOCAL	int	scgo_ropen(SCSI *scgp, char *device);
+LOCAL	int	scgo_dopen(SCSI *scgp, char *device);
+LOCAL	int	scgo_dclose(SCSI *scgp);
+LOCAL	long	scgo_dmaxdma(SCSI *scgp, long amt);
+LOCAL	void *	scgo_dgetbuf(SCSI *scgp, long amt);
+LOCAL	void	scgo_dfreebuf(SCSI *scgp);
+LOCAL	int	scgo_dnumbus(SCSI *scgp);
+LOCAL	BOOL	scgo_dhavebus(SCSI *scgp, int busno);
+LOCAL	int	scgo_dfileno(SCSI *scgp, int busno, int tgt, int tlun);
+LOCAL	int	scgo_dinitiator_id(SCSI *scgp);
+LOCAL	int	scgo_disatapi(SCSI *scgp);
+LOCAL	int	scgo_dreset(SCSI *scgp, int what);
 
 EXPORT scg_ops_t scg_remote_ops = {
 	scgo_dsend,
@@ -367,9 +367,7 @@ LOCAL	char	_scg_trans_dversion[] = "scsihack.c-1.60";	/* The version for this tr
  * in applications.
  */
 LOCAL char *
-scgo_dversion(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_dversion(SCSI *scgp, int what)
 {
 	if (scgp != (SCSI *)0) {
 		switch (what) {
@@ -390,26 +388,20 @@ scgo_dversion(scgp, what)
 }
 
 LOCAL int
-scgo_dhelp(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_dhelp(SCSI *scgp, FILE *f)
 {
 	printf("None.\n");
 	return (0);
 }
 
 LOCAL int
-scgo_nohelp(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_nohelp(SCSI *scgp, FILE *f)
 {
 	return (0);
 }
 
 LOCAL int
-scgo_ropen(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_ropen(SCSI *scgp, char *device)
 {
 	comerrno(EX_BAD, "No remote SCSI transport available.\n");
 	return (-1);	/* Keep lint happy */
@@ -417,18 +409,14 @@ scgo_ropen(scgp, device)
 
 #ifndef	SCSI_IMPL
 LOCAL int
-scgo_dopen(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_dopen(SCSI *scgp, char *device)
 {
 	comerrno(EX_BAD, "No local SCSI transport implementation for this architecture.\n");
 	return (-1);	/* Keep lint happy */
 }
 #else
 LOCAL int
-scgo_dopen(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_dopen(SCSI *scgp, char *device)
 {
 	comerrno(EX_BAD, "SCSI open usage error.\n");
 	return (-1);	/* Keep lint happy */
@@ -436,88 +424,70 @@ scgo_dopen(scgp, device)
 #endif	/* SCSI_IMPL */
 
 LOCAL int
-scgo_dclose(scgp)
-	SCSI	*scgp;
+scgo_dclose(SCSI *scgp)
 {
 	errno = EINVAL;
 	return (-1);
 }
 
 LOCAL long
-scgo_dmaxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_dmaxdma(SCSI *scgp, long amt)
 {
 	errno = EINVAL;
 	return	(0L);
 }
 
 LOCAL void *
-scgo_dgetbuf(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_dgetbuf(SCSI *scgp, long amt)
 {
 	errno = EINVAL;
 	return ((void *)0);
 }
 
 LOCAL void
-scgo_dfreebuf(scgp)
-	SCSI	*scgp;
+scgo_dfreebuf(SCSI *scgp)
 {
 }
 
 LOCAL BOOL
-scgo_dnumbus(scgp)
-	SCSI	*scgp;
+scgo_dnumbus(SCSI *scgp)
 {
 	return (0);
 }
 
 LOCAL BOOL
-scgo_dhavebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_dhavebus(SCSI *scgp, int busno)
 {
 	return (FALSE);
 }
 
 LOCAL int
-scgo_dfileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_dfileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	return (-1);
 }
 
 LOCAL int
-scgo_dinitiator_id(scgp)
-	SCSI	*scgp;
+scgo_dinitiator_id(SCSI *scgp)
 {
 	return (-1);
 }
 
 LOCAL int
-scgo_disatapi(scgp)
-	SCSI	*scgp;
+scgo_disatapi(SCSI *scgp)
 {
 	return (FALSE);
 }
 
 LOCAL int
-scgo_dreset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_dreset(SCSI *scgp, int what)
 {
 	errno = EINVAL;
 	return (-1);
 }
 
 LOCAL int
-scgo_dsend(scgp)
-	SCSI	*scgp;
+scgo_dsend(SCSI *scgp)
 {
 	errno = EINVAL;
 	return (-1);

@@ -26,4 +26,4 @@
  * file and include the License file CDDL.Schily.txt from this distribution.
  */
 
-extern	void	__scg_times	__PR((SCSI *scgp));
+extern	void	__scg_times(SCSI *scgp);

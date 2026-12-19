@@ -78,15 +78,13 @@ LOCAL	BOOL	_callback_flag;
 LOCAL	_go32_dpmi_seginfo _callback_info;
 LOCAL	_go32_dpmi_registers _callback_regs;
 
-LOCAL	BOOL	SCSIMgrOpen	__PR((SCSI *));
-LOCAL	void	SCSIMgrClose	__PR((void));
-LOCAL	int 	SCSIMgrSendSRB	__PR((SRB *, time_t));
-LOCAL	void	SCSIMgrCallBack	__PR((_go32_dpmi_registers *regs));
+LOCAL	BOOL	SCSIMgrOpen(SCSI *);
+LOCAL	void	SCSIMgrClose(void);
+LOCAL	int 	SCSIMgrSendSRB(SRB *, time_t);
+LOCAL	void	SCSIMgrCallBack(_go32_dpmi_registers *regs);
 
 LOCAL char *
-scgo_version(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_version(SCSI *scgp, int what)
 {
 	if (scgp != (SCSI *)0) {
 		switch (what) {
@@ -103,9 +101,7 @@ scgo_version(scgp, what)
 }
 
 LOCAL int
-scgo_help(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_help(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "ASPI", "Generic transport independent SCSI",
 		"", "bus,target,lun", "1,2,0", TRUE, FALSE);
@@ -113,9 +109,7 @@ scgo_help(scgp, f)
 }
 
 LOCAL int
-scgo_open(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_open(SCSI *scgp, char *device)
 {
 	int	busno	= scg_scsibus(scgp);
 	int	tgt	= scg_target(scgp);
@@ -182,25 +176,20 @@ scgo_open(scgp, device)
 }
 
 LOCAL int
-scgo_close(scgp)
-	SCSI	*scgp;
+scgo_close(SCSI *scgp)
 {
 	SCSIMgrClose();
 	return (0);
 }
 
 LOCAL long
-scgo_maxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_maxdma(SCSI *scgp, long amt)
 {
 	return (MAX_DMA_DOS);
 }
 
 LOCAL void *
-scgo_getbuf(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_getbuf(SCSI *scgp, long amt)
 {
 	if (scgp->debug > 0) {
 		js_fprintf((FILE *)scgp->errfile,
@@ -211,8 +200,7 @@ scgo_getbuf(scgp, amt)
 }
 
 LOCAL void
-scgo_freebuf(scgp)
-	SCSI	*scgp;
+scgo_freebuf(SCSI *scgp)
 {
 	if (scgp->bufbase)
 		free(scgp->bufbase);
@@ -220,16 +208,13 @@ scgo_freebuf(scgp)
 }
 
 LOCAL int
-scgo_numbus(scgp)
-	SCSI	*scgp;
+scgo_numbus(SCSI *scgp)
 {
 	return (busses);
 }
 
 LOCAL __SBOOL
-scgo_havebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_havebus(SCSI *scgp, int busno)
 {
 	if (busno < 0 || busno >= busses)
 		return (FALSE);
@@ -238,11 +223,7 @@ scgo_havebus(scgp, busno)
 }
 
 LOCAL int
-scgo_fileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_fileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	if (busno < 0 || busno >= busses ||
 	    tgt < 0 || tgt >= MAX_TGT ||
@@ -256,31 +237,26 @@ scgo_fileno(scgp, busno, tgt, tlun)
 }
 
 LOCAL int
-scgo_initiator_id(scgp)
-	SCSI	*scgp;
+scgo_initiator_id(SCSI *scgp)
 {
 	return (-1);
 }
 
 LOCAL int
-scgo_isatapi(scgp)
-	SCSI	*scgp;
+scgo_isatapi(SCSI *scgp)
 {
 	return (-1);
 }
 
 LOCAL int
-scgo_reset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_reset(SCSI *scgp, int what)
 {
 	errno = EINVAL;
 	return (-1);
 }
 
 LOCAL int
-scgo_send(scgp)
-	SCSI		*scgp;
+scgo_send(SCSI *scgp)
 {
 	struct scg_cmd	*sp = scgp->scmd;
 	SRB		Srb;
@@ -460,8 +436,7 @@ scgo_send(scgp)
 }
 
 LOCAL BOOL
-SCSIMgrOpen(scgp)
-	SCSI	*scgp;
+SCSIMgrOpen(SCSI *scgp)
 {
 	int		hSCSIMgr;
 	int		dos_memory_seg;
@@ -533,7 +508,7 @@ SCSIMgrOpen(scgp)
 }
 
 LOCAL void
-SCSIMgrClose()
+SCSIMgrClose(void)
 {
 	if (--AspiLoaded > 0)
 		return;
@@ -544,9 +519,7 @@ SCSIMgrClose()
 }
 
 LOCAL int
-SCSIMgrSendSRB(Srb, timeout)
-	SRB	*Srb;
-	time_t	timeout;
+SCSIMgrSendSRB(SRB *Srb, time_t timeout)
 {
 	int		dos_memory_srb_seg;
 	int		dos_memory_srb_sel;
@@ -588,8 +561,7 @@ SCSIMgrSendSRB(Srb, timeout)
 }
 
 LOCAL void
-SCSIMgrCallBack(regs)
-	_go32_dpmi_registers	*regs;
+SCSIMgrCallBack(_go32_dpmi_registers *regs)
 {
 	_callback_flag = 1;
 }

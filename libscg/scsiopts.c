@@ -46,13 +46,11 @@ static	UConst char sccsid[] =
 
 #include <scg/scsitransp.h>
 
-EXPORT	int	scg_opts	__PR((SCSI *scgp, const char *optstr));
-LOCAL	void	scg_optusage	__PR((void));
+EXPORT	int	scg_opts(SCSI *scgp, const char *optstr);
+LOCAL	void	scg_optusage(void);
 
 EXPORT int
-scg_opts(scgp, optstr)
-	SCSI		*scgp;
-	const char	*optstr;
+scg_opts(SCSI *scgp, const char *optstr)
 {
 	char	*ep;
 	char	*np;
@@ -98,7 +96,7 @@ scg_opts(scgp, optstr)
 }
 
 LOCAL void
-scg_optusage()
+scg_optusage(void)
 {
 	error("scg options:\n");
 	error("help		print this help\n");

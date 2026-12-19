@@ -232,19 +232,11 @@ struct	scsi_g5cdb {		/* scsi group 5 command description block */
 			    (((Uchar*) a)[1] << 8  & 0xFF00) | \
 			    (((Uchar*) a)[0] << 16 & 0xFF0000)))
 
-#ifdef	__STDC__
 #define	a_to_u_long(a)	((Ulong) \
 			((((Uchar*)    a)[3]	   & 0xFF) | \
 			    (((Uchar*) a)[2] << 8  & 0xFF00) | \
 			    (((Uchar*) a)[1] << 16 & 0xFF0000) | \
 			    (((Uchar*) a)[0] << 24 & 0xFF000000UL)))
-#else
-#define	a_to_u_long(a)	((Ulong) \
-			((((Uchar*)    a)[3]	   & 0xFF) | \
-			    (((Uchar*) a)[2] << 8  & 0xFF00) | \
-			    (((Uchar*) a)[1] << 16 & 0xFF0000) | \
-			    (((Uchar*) a)[0] << 24 & 0xFF000000)))
-#endif
 #endif	/* XXXX */
 
 

@@ -56,18 +56,18 @@ static	char ata_sccsid[] =
 
 LOCAL	char	_scg_atrans_version[] = "scsi-linux-ata.c-1.16";	/* The version for ATAPI transport*/
 
-LOCAL	char *	scgo_aversion	__PR((SCSI *scgp, int what));
-LOCAL	int	scgo_ahelp	__PR((SCSI *scgp, FILE *f));
-LOCAL	int	scgo_aopen	__PR((SCSI *scgp, char *device));
-LOCAL	int	scgo_aclose	__PR((SCSI *scgp));
-LOCAL	long	scgo_amaxdma	__PR((SCSI *scgp, long amt));
-LOCAL	int	scgo_anumbus	__PR((SCSI *scgp));
-LOCAL	BOOL	scgo_ahavebus	__PR((SCSI *scgp, int));
-LOCAL	int	scgo_afileno	__PR((SCSI *scgp, int, int, int));
-LOCAL	int	scgo_ainitiator_id __PR((SCSI *scgp));
-LOCAL	int	scgo_aisatapi	__PR((SCSI *scgp));
-LOCAL	int	scgo_areset	__PR((SCSI *scgp, int what));
-LOCAL	int	scgo_asend	__PR((SCSI *scgp));
+LOCAL	char *	scgo_aversion(SCSI *scgp, int what);
+LOCAL	int	scgo_ahelp(SCSI *scgp, FILE *f);
+LOCAL	int	scgo_aopen(SCSI *scgp, char *device);
+LOCAL	int	scgo_aclose(SCSI *scgp);
+LOCAL	long	scgo_amaxdma(SCSI *scgp, long amt);
+LOCAL	int	scgo_anumbus(SCSI *scgp);
+LOCAL	BOOL	scgo_ahavebus(SCSI *scgp, int);
+LOCAL	int	scgo_afileno(SCSI *scgp, int, int, int);
+LOCAL	int	scgo_ainitiator_id(SCSI *scgp);
+LOCAL	int	scgo_aisatapi(SCSI *scgp);
+LOCAL	int	scgo_areset(SCSI *scgp, int what);
+LOCAL	int	scgo_asend(SCSI *scgp);
 
 LOCAL scg_ops_t atapi_ops = {
 	scgo_asend,
@@ -102,15 +102,15 @@ LOCAL scg_ops_t atapi_ops = {
 #define	MAX_DMA_ATA (131072-1)	/* EINVAL (hart) ENOMEM (weich) bei mehr ... */
 				/* Bei fehlerhaftem Sense Pointer kommt EFAULT */
 
-LOCAL int scgo_send		__PR((SCSI * scgp));
-LOCAL BOOL sg_amapdev		__PR((SCSI * scgp, int f, char *device, int *bus,
-					int *target, int *lun));
-LOCAL BOOL sg_amapdev_scsi	__PR((SCSI * scgp, int f, int *busp, int *tgtp,
-					int *lunp, int *chanp, int *inop));
-LOCAL int scgo_aget_first_free_atapibus __PR((SCSI * scgp, int subsystem,
-					int host, int bus));
-LOCAL int scgo_amerge		__PR((char *path, char *readedlink,
-					char *buffer, int buflen));
+LOCAL int scgo_send(SCSI * scgp);
+LOCAL BOOL sg_amapdev(SCSI * scgp, int f, char *device, int *bus,
+					int *target, int *lun);
+LOCAL BOOL sg_amapdev_scsi(SCSI * scgp, int f, int *busp, int *tgtp,
+					int *lunp, int *chanp, int *inop);
+LOCAL int scgo_aget_first_free_atapibus(SCSI * scgp, int subsystem,
+					int host, int bus);
+LOCAL int scgo_amerge(char *path, char *readedlink,
+					char *buffer, int buflen);
 
 /*
  * uncomment this when you will get a debug file #define DEBUG
@@ -119,20 +119,13 @@ LOCAL int scgo_amerge		__PR((char *path, char *readedlink,
 #define	LOGFILE "scsi-linux-ata.log"
 #define	log(a)	sglog a
 
-LOCAL	void	sglog		__PR((const char *fmt, ...));
+LOCAL	void	sglog(const char *fmt, ...);
 
 #include <schily/varargs.h>
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 LOCAL void
 sglog(const char *fmt, ...)
-#else
-LOCAL void
-error(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 	FILE	*f	 = fopen(LOGFILE, "a");
@@ -140,11 +133,7 @@ error(fmt, va_alist)
 	if (f == NULL)
 		return;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	js_fprintf(f, "%r", fmt, args);
 	va_end(args);
 	fclose(f);
@@ -153,7 +142,7 @@ error(fmt, va_alist)
 #define	log(a)
 #endif	/* DEBUG */
 
-LOCAL	int	scan_internal __PR((SCSI * scgp, int *fatal));
+LOCAL	int	scan_internal(SCSI * scgp, int *fatal);
 
 /*
  * Return version information for the low level SCSI transport code.
@@ -161,9 +150,7 @@ LOCAL	int	scan_internal __PR((SCSI * scgp, int *fatal));
  * in applications.
  */
 LOCAL char *
-scgo_aversion(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_aversion(SCSI *scgp, int what)
 {
 	if (scgp != (SCSI *)0) {
 		switch (what) {
@@ -184,9 +171,7 @@ scgo_aversion(scgp, what)
 }
 
 LOCAL int
-scgo_ahelp(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_ahelp(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "ATA", "ATA Packet specific SCSI transport",
 		"ATAPI:", "bus,target,lun", "ATAPI:1,2,0", TRUE, FALSE);
@@ -194,9 +179,7 @@ scgo_ahelp(scgp, f)
 }
 
 LOCAL int
-scgo_aopen(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_aopen(SCSI *scgp, char *device)
 {
 	int	bus = scg_scsibus(scgp);
 	int	target = scg_target(scgp);
@@ -296,9 +279,7 @@ openbydev:
 }
 
 LOCAL int
-scan_internal(scgp, nopen)
-	SCSI	*scgp;
-	int	*nopen;
+scan_internal(SCSI *scgp, int *nopen)
 {
 	int	i,
 		f;
@@ -421,8 +402,7 @@ scan_internal(scgp, nopen)
 }
 
 LOCAL int
-scgo_aclose(scgp)
-	SCSI	*scgp;
+scgo_aclose(SCSI *scgp)
 {
 	register int	f;
 	register int	h;
@@ -454,11 +434,7 @@ scgo_aclose(scgp)
 }
 
 LOCAL int
-scgo_aget_first_free_atapibus(scgp, subsystem, host, bus)
-	SCSI	*scgp;
-	int	subsystem;
-	int	host;
-	int	bus;
+scgo_aget_first_free_atapibus(SCSI *scgp, int subsystem, int host, int bus)
 {
 	int	first_free_atapi_bus;
 
@@ -483,11 +459,7 @@ scgo_aget_first_free_atapibus(scgp, subsystem, host, bus)
 }
 
 LOCAL int
-scgo_amerge(path, readedlink, buffer, buflen)
-	char	*path;
-	char	*readedlink;
-	char	*buffer;
-	int	buflen;
+scgo_amerge(char *path, char *readedlink, char *buffer, int buflen)
 {
 	char	*aa;
 
@@ -625,13 +597,8 @@ scgo_amerge(path, readedlink, buffer, buflen)
  *
  */
 LOCAL BOOL
-sg_amapdev(scgp, f, device, atapibus, target, lun)
-	SCSI	*scgp;
-	int	f;
-	char	*device;
-	int	*atapibus;
-	int	*target;
-	int	*lun;
+sg_amapdev(SCSI *scgp, int f, char *device, int *atapibus, int *target,
+		int *lun)
 {
 	struct host {
 		char	host[4];
@@ -882,14 +849,8 @@ sg_amapdev(scgp, f, device, atapibus, target, lun)
 }
 
 LOCAL BOOL
-sg_amapdev_scsi(scgp, f, busp, tgtp, lunp, chanp, inop)
-	SCSI	*scgp;
-	int	f;
-	int	*busp;
-	int	*tgtp;
-	int	*lunp;
-	int	*chanp;
-	int	*inop;
+sg_amapdev_scsi(SCSI *scgp, int f, int *busp, int *tgtp, int *lunp,
+		int *chanp, int *inop)
 {
 	struct sg_id {
 		long	l1;	/* target | lun << 8 | channel << 16 | low_ino << 24 */
@@ -931,9 +892,7 @@ sg_amapdev_scsi(scgp, f, busp, tgtp, lunp, chanp, inop)
 }
 
 LOCAL long
-scgo_amaxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_amaxdma(SCSI *scgp, long amt)
 {
 	/*
 	 * EINVAL (hart) ENOMEM (weich) bei mehr ...
@@ -943,16 +902,13 @@ scgo_amaxdma(scgp, amt)
 }
 
 LOCAL int
-scgo_anumbus(scgp)
-	SCSI	*scgp;
+scgo_anumbus(SCSI *scgp)
 {
 	return (MAX_ATAPI_HOSTS);
 }
 
 LOCAL BOOL
-scgo_ahavebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_ahavebus(SCSI *scgp, int busno)
 {
 	register int	t;
 	register int	l;
@@ -972,11 +928,7 @@ scgo_ahavebus(scgp, busno)
 }
 
 LOCAL int
-scgo_afileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_afileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	if (busno < 0 || busno >= MAX_ATAPI_HOSTS ||
 		tgt < 0 || tgt >= MAX_TGT ||
@@ -990,16 +942,14 @@ scgo_afileno(scgp, busno, tgt, tlun)
 }
 
 LOCAL int
-scgo_ainitiator_id(scgp)
-	SCSI	*scgp;
+scgo_ainitiator_id(SCSI *scgp)
 {
 	js_printf(scgp->errstr, "NOT IMPELEMENTED: scgo_initiator_id");
 	return (-1);
 }
 
 LOCAL int
-scgo_aisatapi(scgp)
-	SCSI	*scgp;
+scgo_aisatapi(SCSI *scgp)
 {
 	int atapibus = scgp->addr.scsibus;
 	int typ = typlocal(scgp, atapibus);
@@ -1012,9 +962,7 @@ scgo_aisatapi(scgp)
 }
 
 LOCAL int
-scgo_areset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_areset(SCSI *scgp, int what)
 {
 	if (what == SCG_RESET_NOP)
 		return (0);
@@ -1026,8 +974,7 @@ scgo_areset(scgp, what)
 }
 
 LOCAL int
-scgo_asend(scgp)
-	SCSI	*scgp;
+scgo_asend(SCSI *scgp)
 {
 	struct scg_cmd	*sp = scgp->scmd;
 	int		ret,

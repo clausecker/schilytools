@@ -90,16 +90,16 @@ LOCAL	void	*buffer		= NULL;
 LOCAL	HFILE	driver_handle	= 0;
 LOCAL	HEV	postSema	= 0;
 
-LOCAL	BOOL	open_driver	__PR((SCSI *scgp));
-LOCAL	BOOL	close_driver	__PR((void));
-LOCAL	ULONG	wait_post	__PR((ULONG ulTimeOut));
-LOCAL	BOOL 	init_buffer	__PR((void* mem));
-LOCAL	void	exit_func	__PR((void));
-LOCAL	void	set_error	__PR((SRB *srb, struct scg_cmd *sp));
+LOCAL	BOOL	open_driver(SCSI *scgp);
+LOCAL	BOOL	close_driver(void);
+LOCAL	ULONG	wait_post(ULONG ulTimeOut);
+LOCAL	BOOL 	init_buffer(void* mem);
+LOCAL	void	exit_func(void);
+LOCAL	void	set_error(SRB *srb, struct scg_cmd *sp);
 
 
 LOCAL void
-exit_func()
+exit_func(void)
 {
 	if (!close_driver())
 		js_fprintf(stderr, "Cannot close OS/2-ASPI-Router!\n");
@@ -111,9 +111,7 @@ exit_func()
  * in applications.
  */
 LOCAL char *
-scgo_version(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_version(SCSI *scgp, int what)
 {
 	if (scgp != (SCSI *)0) {
 		switch (what) {
@@ -134,9 +132,7 @@ scgo_version(scgp, what)
 }
 
 LOCAL int
-scgo_help(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_help(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "ASPI", "Generic transport independent SCSI",
 		"", "bus,target,lun", "1,2,0", TRUE, FALSE);
@@ -144,9 +140,7 @@ scgo_help(scgp, f)
 }
 
 LOCAL int
-scgo_open(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_open(SCSI *scgp, char *device)
 {
 	int	busno	= scg_scsibus(scgp);
 	int	tgt	= scg_target(scgp);
@@ -186,26 +180,21 @@ scgo_open(scgp, device)
 }
 
 LOCAL int
-scgo_close(scgp)
-	SCSI	*scgp;
+scgo_close(SCSI *scgp)
 {
 	exit_func();
 	return (0);
 }
 
 LOCAL long
-scgo_maxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_maxdma(SCSI *scgp, long amt)
 {
 	long maxdma = MAX_DMA_OS2;
 	return (maxdma);
 }
 
 LOCAL void *
-scgo_getbuf(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_getbuf(SCSI *scgp, long amt)
 {
 	ULONG rc;
 
@@ -233,8 +222,7 @@ scgo_getbuf(scgp, amt)
 }
 
 LOCAL void
-scgo_freebuf(scgp)
-	SCSI	*scgp;
+scgo_freebuf(SCSI *scgp)
 {
 	if (scgp->bufbase && DosFreeMem(scgp->bufbase)) {
 		js_fprintf((FILE *)scgp->errfile,
@@ -246,16 +234,13 @@ scgo_freebuf(scgp)
 }
 
 LOCAL int
-scgo_numbus(scgp)
-	SCSI	*scgp;
+scgo_numbus(SCSI *scgp)
 {
 	return (MAX_SCG);
 }
 
 LOCAL BOOL
-scgo_havebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_havebus(SCSI *scgp, int busno)
 {
 	register int	t;
 	register int	l;
@@ -267,11 +252,7 @@ scgo_havebus(scgp, busno)
 }
 
 LOCAL int
-scgo_fileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_fileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	if (busno < 0 || busno >= MAX_SCG ||
 	    tgt < 0 || tgt >= MAX_TGT ||
@@ -286,24 +267,20 @@ scgo_fileno(scgp, busno, tgt, tlun)
 
 
 LOCAL int
-scgo_initiator_id(scgp)
-	SCSI	*scgp;
+scgo_initiator_id(SCSI *scgp)
 {
 	return (-1);
 }
 
 LOCAL int
-scgo_isatapi(scgp)
-	SCSI	*scgp;
+scgo_isatapi(SCSI *scgp)
 {
 	return (FALSE);
 }
 
 
 LOCAL int
-scgo_reset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_reset(SCSI *scgp, int what)
 {
 	ULONG	rc;				/* return value */
 	ULONG	cbreturn;
@@ -353,9 +330,7 @@ static	SRB	SRBlock;			/* XXX makes it non reentrant */
  * Set error flags
  */
 LOCAL void
-set_error(srb, sp)
-	SRB	*srb;
-	struct scg_cmd	*sp;
+set_error(SRB *srb, struct scg_cmd *sp)
 {
 	switch (srb->status) {
 
@@ -380,8 +355,7 @@ set_error(srb, sp)
 }
 
 LOCAL int
-scgo_send(scgp)
-	SCSI	*scgp;
+scgo_send(SCSI *scgp)
 {
 	struct scg_cmd	*sp = scgp->scmd;
 	ULONG	rc;				/* return value */
@@ -547,8 +521,7 @@ static	SRB	SRBlock;			/* XXX makes it non reentrant */
  *									   *
  ***************************************************************************/
 LOCAL BOOL
-open_driver(scgp)
-	SCSI	*scgp;
+open_driver(SCSI *scgp)
 {
 	ULONG	rc;			/* return value */
 	ULONG	ActionTaken;		/* return value	*/
@@ -609,7 +582,7 @@ open_driver(scgp)
  *									   *
  ***************************************************************************/
 LOCAL BOOL
-close_driver()
+close_driver(void)
 {
 	ULONG rc;				/* return value */
 
@@ -642,8 +615,7 @@ wait_post(ULONG ulTimeOut)
 }
 
 LOCAL BOOL
-init_buffer(mem)
-	void	*mem;
+init_buffer(void *mem)
 {
 	ULONG	rc;					/* return value */
 	USHORT lockSegmentReturn;			/* return value */

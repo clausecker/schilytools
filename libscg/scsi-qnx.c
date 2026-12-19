@@ -73,9 +73,7 @@ struct scg_local {
  * in applications.
  */
 LOCAL char *
-scgo_version(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_version(SCSI *scgp, int what)
 {
 	if (scgp != (SCSI *)0) {
 		switch (what) {
@@ -97,9 +95,7 @@ scgo_version(scgp, what)
 }
 
 LOCAL int
-scgo_help(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_help(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "CAM", "Generic transport independent SCSI (Common Access Method)",
 		"", "bus,target,lun", "1,2,0", TRUE, FALSE);
@@ -107,9 +103,7 @@ scgo_help(scgp, f)
 }
 
 LOCAL int
-scgo_open(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_open(SCSI *scgp, char *device)
 {
 	int fd;
 
@@ -144,8 +138,7 @@ scgo_open(scgp, device)
 }
 
 LOCAL int
-scgo_close(scgp)
-	SCSI	*scgp;
+scgo_close(SCSI *scgp)
 {
 	if (scgp->local == NULL)
 		return (-1);
@@ -157,9 +150,7 @@ scgo_close(scgp)
 }
 
 LOCAL long
-scgo_maxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_maxdma(SCSI *scgp, long amt)
 {
 	long maxdma = QNX_CAM_MAX_DMA;
 
@@ -167,9 +158,7 @@ scgo_maxdma(scgp, amt)
 }
 
 LOCAL void *
-scgo_getbuf(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_getbuf(SCSI *scgp, long amt)
 {
 	void	*addr;
 
@@ -187,8 +176,7 @@ scgo_getbuf(scgp, amt)
 }
 
 LOCAL void
-scgo_freebuf(scgp)
-	SCSI	*scgp;
+scgo_freebuf(SCSI *scgp)
 {
 	if (scgp->bufbase)
 		munmap(scgp->bufbase, QNX_CAM_MAX_DMA);
@@ -196,27 +184,20 @@ scgo_freebuf(scgp)
 }
 
 LOCAL int
-scgo_numbus(scgp)
-	SCSI	*scgp;
+scgo_numbus(SCSI *scgp)
 {
 	return (MAX_SCG);
 }
 
 LOCAL BOOL
-scgo_havebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_havebus(SCSI *scgp, int busno)
 {
 	return (FALSE);
 }
 
 
 LOCAL int
-scgo_fileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_fileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	if (scgp->local == NULL)
 		return (-1);
@@ -225,15 +206,13 @@ scgo_fileno(scgp, busno, tgt, tlun)
 }
 
 LOCAL int
-scgo_initiator_id(scgp)
-	SCSI	*scgp;
+scgo_initiator_id(SCSI *scgp)
 {
 	return (-1);
 }
 
 LOCAL int
-scgo_isatapi(scgp)
-	SCSI	*scgp;
+scgo_isatapi(SCSI *scgp)
 {
 	cam_devinfo_t	cinfo;
 
@@ -244,17 +223,14 @@ scgo_isatapi(scgp)
 }
 
 LOCAL int
-scgo_reset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_reset(SCSI *scgp, int what)
 {
 	errno = EINVAL;
 	return (-1);
 }
 
 LOCAL int
-scgo_send(scgp)
-	SCSI		*scgp;
+scgo_send(SCSI *scgp)
 {
 	int		i;
 	struct scg_cmd	*sp;

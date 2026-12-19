@@ -93,8 +93,8 @@ struct scg_local {
 #define	MAX_DMA_NEXT	(64*1024)	/* Check if this is not too big */
 #endif
 
-LOCAL	int	iokit_open	__PR((SCSI *scgp, BOOL bydev, char *device, int busno, int tgt, int tlun));
-LOCAL	void	iokit_warn	__PR((SCSI *scgp));
+LOCAL	int	iokit_open(SCSI *scgp, BOOL bydev, char *device, int busno, int tgt, int tlun);
+LOCAL	void	iokit_warn(SCSI *scgp);
 
 
 /*
@@ -103,9 +103,7 @@ LOCAL	void	iokit_warn	__PR((SCSI *scgp));
  * in applications.
  */
 LOCAL char *
-scgo_version(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_version(SCSI *scgp, int what)
 {
 	if (scgp != (SCSI *)0) {
 		switch (what) {
@@ -126,9 +124,7 @@ scgo_version(scgp, what)
 }
 
 LOCAL int
-scgo_help(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_help(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "SCSITaskDeviceInterface", "Apple SCSI",
 		"", "Mac Prom device name", "IOCompactDiscServices/0 or IODVDServices/0 or IOBDServices/0",
@@ -155,9 +151,7 @@ LOCAL char *devnames[] = {
  * compact disc attached)
  */
 LOCAL int
-scgo_open(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_open(SCSI *scgp, char *device)
 {
 		int	busno	= scg_scsibus(scgp);
 		int	tgt	= scg_target(scgp);
@@ -244,8 +238,7 @@ openbydev:
 }
 
 LOCAL void
-iokit_warn(scgp)
-	SCSI	*scgp;
+iokit_warn(SCSI *scgp)
 {
 	js_fprintf((FILE *)scgp->errfile, "\nWarning, 'diskarbitrationd' is running and does not allow us to\n");
 	js_fprintf((FILE *)scgp->errfile, "send SCSI commands to the drive.\n");
@@ -257,13 +250,7 @@ iokit_warn(scgp)
 }
 
 LOCAL int
-iokit_open(scgp, bydev, device, busno, tgt, tlun)
-	SCSI	*scgp;
-	BOOL	bydev;
-	char	*device;
-	int	busno;
-	int	tgt;
-	int	tlun;
+iokit_open(SCSI *scgp, BOOL bydev, char *device, int busno, int tgt, int tlun)
 {
 	mach_port_t masterPort = 0;
 	io_iterator_t scsiObjectIterator = 0;
@@ -457,8 +444,7 @@ out:
 }
 
 LOCAL int
-scgo_close(scgp)
-	SCSI	*scgp;
+scgo_close(SCSI *scgp)
 {
 	int			b;
 	int			t;
@@ -492,9 +478,7 @@ scgo_close(scgp)
 }
 
 LOCAL long
-scgo_maxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_maxdma(SCSI *scgp, long amt)
 {
 	long maxdma = MAX_DMA_NEXT;
 #ifdef	SGIOCMAXDMA
@@ -512,9 +496,7 @@ scgo_maxdma(scgp, amt)
 }
 
 LOCAL void *
-scgo_getbuf(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_getbuf(SCSI *scgp, long amt)
 {
 	if (scgp->debug > 0) {
 		js_fprintf((FILE *)scgp->errfile,
@@ -525,8 +507,7 @@ scgo_getbuf(scgp, amt)
 }
 
 LOCAL void
-scgo_freebuf(scgp)
-	SCSI	*scgp;
+scgo_freebuf(SCSI *scgp)
 {
 	if (scgp->bufbase)
 		free(scgp->bufbase);
@@ -534,16 +515,13 @@ scgo_freebuf(scgp)
 }
 
 LOCAL int
-scgo_numbus(scgp)
-	SCSI	*scgp;
+scgo_numbus(SCSI *scgp)
 {
 	return (MAX_SCG);
 }
 
 LOCAL BOOL
-scgo_havebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_havebus(SCSI *scgp, int busno)
 {
 	register int	t;
 
@@ -558,11 +536,7 @@ scgo_havebus(scgp, busno)
 }
 
 LOCAL int
-scgo_fileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_fileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	if (scglocal(scgp) == NULL)
 		return (-1);
@@ -575,24 +549,19 @@ scgo_fileno(scgp, busno, tgt, tlun)
 }
 
 LOCAL int
-scgo_initiator_id(scgp)
-	SCSI	*scgp;
+scgo_initiator_id(SCSI *scgp)
 {
 	return (-1);
 }
 
 LOCAL int
-scgo_isatapi(scgp)
-	SCSI	*scgp;
-
+scgo_isatapi(SCSI *scgp)
 {
 	return (FALSE);
 }
 
 LOCAL int
-scgo_reset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_reset(SCSI *scgp, int what)
 {
 	if (what == SCG_RESET_NOP)
 		return (0);
@@ -606,8 +575,7 @@ scgo_reset(scgp, what)
 }
 
 LOCAL int
-scgo_send(scgp)
-	SCSI		*scgp;
+scgo_send(SCSI *scgp)
 {
 	struct scg_cmd		*sp = scgp->scmd;
 	SCSITaskDeviceInterface	**sc = NULL;

@@ -109,20 +109,20 @@ LOCAL	HANDLE	hAspiLib			= NULL;	/* Used for Loadlib */
 /*
  * Local function prototypes
  */
-LOCAL	void	exit_func	__PR((void));
+LOCAL	void	exit_func(void);
 #ifdef DEBUG_WNTASPI
-LOCAL	void	DebugScsiSend	__PR((SCSI *scgp, SRB_ExecSCSICmd *s, int bDisplayBuffer));
+LOCAL	void	DebugScsiSend(SCSI *scgp, SRB_ExecSCSICmd *s, int bDisplayBuffer);
 #endif
-LOCAL	void	copy_sensedata	__PR((SRB_ExecSCSICmd *cp, struct scg_cmd *sp));
-LOCAL	void	set_error	__PR((SRB_ExecSCSICmd *cp, struct scg_cmd *sp));
-LOCAL	BOOL	open_driver	__PR((SCSI *scgp));
-LOCAL	BOOL	load_aspi	__PR((SCSI *scgp));
-LOCAL	BOOL	close_driver	__PR((void));
-LOCAL	int	ha_inquiry	__PR((SCSI *scgp, int id, SRB_HAInquiry	*ip));
+LOCAL	void	copy_sensedata(SRB_ExecSCSICmd *cp, struct scg_cmd *sp);
+LOCAL	void	set_error(SRB_ExecSCSICmd *cp, struct scg_cmd *sp);
+LOCAL	BOOL	open_driver(SCSI *scgp);
+LOCAL	BOOL	load_aspi(SCSI *scgp);
+LOCAL	BOOL	close_driver(void);
+LOCAL	int	ha_inquiry(SCSI *scgp, int id, SRB_HAInquiry	*ip);
 #ifdef	__USED__
-LOCAL	int	resetSCSIBus	__PR((SCSI *scgp));
+LOCAL	int	resetSCSIBus(SCSI *scgp);
 #endif
-LOCAL	int	scsiabort	__PR((SCSI *scgp, SRB_ExecSCSICmd *sp));
+LOCAL	int	scsiabort(SCSI *scgp, SRB_ExecSCSICmd *sp);
 
 
 /* SPTI Start ---------------------------------------------------------------*/
@@ -764,7 +764,7 @@ SPTIExecSCSICommand(LPSRB_ExecSCSICmd lpsrb, int sptTimeOutValue, BOOL bBeenHere
 
 
 LOCAL void
-exit_func()
+exit_func(void)
 {
 	if (!close_driver())
 		errmsgno(EX_BAD, "Cannot close Win32-ASPI-Driver.\n");
@@ -776,9 +776,7 @@ exit_func()
  * in applications.
  */
 LOCAL char *
-scgo_version(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_version(SCSI *scgp, int what)
 {
 	if (scgp != (SCSI *)0) {
 		switch (what) {
@@ -801,9 +799,7 @@ scgo_version(scgp, what)
 }
 
 LOCAL int
-scgo_help(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_help(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "ASPI", "Generic transport independent SCSI",
 		"ASPI:", "bus,target,lun", "ASPI:1,2,0", TRUE, FALSE);
@@ -813,9 +809,7 @@ scgo_help(scgp, f)
 }
 
 LOCAL int
-scgo_open(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_open(SCSI *scgp, char *device)
 {
 	int	busno	= scg_scsibus(scgp);
 	int	tgt	= scg_target(scgp);
@@ -921,25 +915,20 @@ devok:
 }
 
 LOCAL int
-scgo_close(scgp)
-	SCSI	*scgp;
+scgo_close(SCSI *scgp)
 {
 	exit_func();
 	return (0);
 }
 
 LOCAL long
-scgo_maxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_maxdma(SCSI *scgp, long amt)
 {
 	return (MAX_DMA_WNT);
 }
 
 LOCAL void *
-scgo_getbuf(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_getbuf(SCSI *scgp, long amt)
 {
 	if (scgp->debug > 0) {
 		js_fprintf((FILE *)scgp->errfile,
@@ -950,8 +939,7 @@ scgo_getbuf(scgp, amt)
 }
 
 LOCAL void
-scgo_freebuf(scgp)
-	SCSI	*scgp;
+scgo_freebuf(SCSI *scgp)
 {
 	if (scgp->bufbase)
 		free(scgp->bufbase);
@@ -959,16 +947,13 @@ scgo_freebuf(scgp)
 }
 
 LOCAL int
-scgo_numbus(scgp)
-	SCSI	*scgp;
+scgo_numbus(SCSI *scgp)
 {
 	return (busses);
 }
 
 LOCAL __SBOOL
-scgo_havebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_havebus(SCSI *scgp, int busno)
 {
 	if (busno < 0 || busno >= busses)
 		return (FALSE);
@@ -977,11 +962,7 @@ scgo_havebus(scgp, busno)
 }
 
 LOCAL int
-scgo_fileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_fileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	if (busno < 0 || busno >= busses ||
 	    tgt < 0 || tgt >= MAX_TGT ||
@@ -996,8 +977,7 @@ scgo_fileno(scgp, busno, tgt, tlun)
 
 
 LOCAL int
-scgo_initiator_id(scgp)
-	SCSI	*scgp;
+scgo_initiator_id(SCSI *scgp)
 {
 	SRB_HAInquiry	s;
 
@@ -1007,8 +987,7 @@ scgo_initiator_id(scgp)
 }
 
 LOCAL int
-scgo_isatapi(scgp)
-	SCSI	*scgp;
+scgo_isatapi(SCSI *scgp)
 {
 	return (-1);	/* XXX Need to add real test */
 }
@@ -1018,9 +997,7 @@ scgo_isatapi(scgp)
  * XXX scgo_reset not yet tested
  */
 LOCAL int
-scgo_reset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_reset(SCSI *scgp, int what)
 {
 
 	DWORD			Status = 0;
@@ -1134,10 +1111,7 @@ scgo_reset(scgp, what)
 
 #ifdef DEBUG_WNTASPI
 LOCAL void
-DebugScsiSend(scgp, s, bDisplayBuffer)
-	SCSI		*scgp;
-	SRB_ExecSCSICmd	*s;
-	int		bDisplayBuffer;
+DebugScsiSend(SCSI *scgp, SRB_ExecSCSICmd *s, int bDisplayBuffer)
 {
 	int i;
 
@@ -1174,9 +1148,7 @@ DebugScsiSend(scgp, s, bDisplayBuffer)
 #endif
 
 LOCAL void
-copy_sensedata(cp, sp)
-	SRB_ExecSCSICmd	*cp;
-	struct scg_cmd	*sp;
+copy_sensedata(SRB_ExecSCSICmd *cp, struct scg_cmd *sp)
 {
 	sp->sense_count	= cp->SRB_SenseLen;
 	if (sp->sense_count > sp->sense_len)
@@ -1192,9 +1164,7 @@ copy_sensedata(cp, sp)
  * Set error flags
  */
 LOCAL void
-set_error(cp, sp)
-	SRB_ExecSCSICmd	*cp;
-	struct scg_cmd	*sp;
+set_error(SRB_ExecSCSICmd *cp, struct scg_cmd *sp)
 {
 	switch (cp->SRB_Status) {
 
@@ -1279,8 +1249,7 @@ struct aspi_cmd {
 };
 
 LOCAL int
-scgo_send(scgp)
-	SCSI		*scgp;
+scgo_send(SCSI *scgp)
 {
 	struct scg_cmd		*sp = scgp->scmd;
 	DWORD			Status = 0;
@@ -1447,8 +1416,7 @@ scgo_send(scgp)
  *									   *
  ***************************************************************************/
 LOCAL BOOL
-open_driver(scgp)
-	SCSI	*scgp;
+open_driver(SCSI *scgp)
 {
 	DWORD	astatus;
 	BYTE	HACount;
@@ -1549,8 +1517,7 @@ open_driver(scgp)
 }
 
 LOCAL BOOL
-load_aspi(scgp)
-	SCSI	*scgp;
+load_aspi(SCSI *scgp)
 {
 #if	defined(__CYGWIN32__) || defined(__CYGWIN__)
 	hAspiLib = dlopen("WNASPI32", RTLD_NOW);
@@ -1615,7 +1582,7 @@ load_aspi(scgp)
  *									   *
  ***************************************************************************/
 LOCAL BOOL
-close_driver()
+close_driver(void)
 {
 	if (--AspiLoaded > 0)
 		return (TRUE);
@@ -1651,10 +1618,7 @@ close_driver()
 }
 
 LOCAL int
-ha_inquiry(scgp, id, ip)
-	SCSI		*scgp;
-	int		id;
-	SRB_HAInquiry	*ip;
+ha_inquiry(SCSI *scgp, int id, SRB_HAInquiry *ip)
 {
 	DWORD		Status;
 
@@ -1683,8 +1647,7 @@ ha_inquiry(scgp, id, ip)
 
 #ifdef	__USED__
 LOCAL int
-resetSCSIBus(scgp)
-	SCSI	*scgp;
+resetSCSIBus(SCSI *scgp)
 {
 	DWORD			Status;
 	HANDLE			Event;
@@ -1753,9 +1716,7 @@ resetSCSIBus(scgp)
 #endif	/* __USED__ */
 
 LOCAL int
-scsiabort(scgp, sp)
-	SCSI		*scgp;
-	SRB_ExecSCSICmd	*sp;
+scsiabort(SCSI *scgp, SRB_ExecSCSICmd *sp)
 {
 	DWORD			Status = 0;
 	SRB_Abort		s;

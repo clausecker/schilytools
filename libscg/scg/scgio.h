@@ -41,7 +41,6 @@
 extern "C" {
 #endif
 
-#if	defined(__STDC__) || defined(SVR4)
 #define	SCGIOCMD	_IOWR('G', 1, struct scg_cmd)	/* do a SCSI cmd   */
 #define	SCGIOCMD32	_IOWR('G', 1, struct scg_cmd32)	/* do a SCSI cmd   */
 #define	SCGIORESET	_IO('G', 2)			/* reset SCSI bus  */
@@ -53,19 +52,6 @@ extern "C" {
 #define	SCGIOSDBG	_IOW('G', 103, int)		/* set Debug Val   */
 #define	SCIOGDBG	_IOR('G', 104, int)		/* get sc Debug Val*/
 #define	SCIOSDBG	_IOW('G', 105, int)		/* set sc Debug Val*/
-#else
-#define	SCGIOCMD	_IOWR(G, 1, struct scg_cmd)	/* do a SCSI cmd   */
-#define	SCGIOCMD32	_IOWR(G, 1, struct scg_cmd32)	/* do a SCSI cmd   */
-#define	SCGIORESET	_IO(G, 2)			/* reset SCSI bus  */
-#define	SCGIOGDISRE	_IOR(G, 4, int)			/* get sc disre Val*/
-#define	SCGIOSDISRE	_IOW(G, 5, int)			/* set sc disre Val*/
-#define	SCGIOIDBG	_IO(G, 100)			/* Inc Debug Val   */
-#define	SCGIODDBG	_IO(G, 101)			/* Dec Debug Val   */
-#define	SCGIOGDBG	_IOR(G, 102, int)		/* get Debug Val   */
-#define	SCGIOSDBG	_IOW(G, 103, int)		/* set Debug Val   */
-#define	SCIOGDBG	_IOR(G, 104, int)		/* get sc Debug Val*/
-#define	SCIOSDBG	_IOW(G, 105, int)		/* set sc Debug Val*/
-#endif
 
 #define	SCGIO_CMD	SCGIOCMD	/* backward ccompatibility */
 

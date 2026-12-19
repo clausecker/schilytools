@@ -93,15 +93,15 @@ extern	struct ExecBase		*SysBase;
 #define	CHECK_CONDITION		0x02
 #define	DUNIT(b, t, l)		(100 * b) + (10 * (l < 0 ? 0:l)) + t
 
-LOCAL	void	amiga_init		__PR((void));
-LOCAL	int	amiga_open_scsi		__PR((int bus, int tgt, int lun, SCSI *scgp));
-LOCAL	void	amiga_close_scsi	__PR((int fd));
-LOCAL	void	amiga_close_scsi_all	__PR((void));
-LOCAL	void	amiga_scan_devices	__PR((void));
-LOCAL	int	amiga_find_device	__PR((char *device));
-LOCAL	int	amiga_open_timer	__PR((void));
-LOCAL	void	amiga_close_timer	__PR((void));
-LOCAL	int	amiga_get_scsi_bus	__PR((char *device));
+LOCAL	void	amiga_init(void);
+LOCAL	int	amiga_open_scsi(int bus, int tgt, int lun, SCSI *scgp);
+LOCAL	void	amiga_close_scsi(int fd);
+LOCAL	void	amiga_close_scsi_all(void);
+LOCAL	void	amiga_scan_devices(void);
+LOCAL	int	amiga_find_device(char *device);
+LOCAL	int	amiga_open_timer(void);
+LOCAL	void	amiga_close_timer(void);
+LOCAL	int	amiga_get_scsi_bus(char *device);
 
 /*
  * Return version information for the low level SCSI transport code.
@@ -109,9 +109,7 @@ LOCAL	int	amiga_get_scsi_bus	__PR((char *device));
  * in applications.
  */
 LOCAL char *
-scgo_version(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_version(SCSI *scgp, int what)
 {
 	if (scgp != (SCSI *)0) {
 		switch (what) {
@@ -133,9 +131,7 @@ scgo_version(scgp, what)
 }
 
 LOCAL int
-scgo_help(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_help(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "Amiga SCSI", "Generic SCSI",
 		"", "bus,target,lun or xxx.device:b,t,l", "1,2,0 or scsi.device:1,2,0", TRUE, FALSE);
@@ -143,9 +139,7 @@ scgo_help(scgp, f)
 }
 
 LOCAL int
-scgo_open(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_open(SCSI *scgp, char *device)
 {
 		int	busno	= scg_scsibus(scgp);
 		int	tgt	= scg_target(scgp);
@@ -254,8 +248,7 @@ scgo_open(scgp, device)
 }
 
 LOCAL int
-scgo_close(scgp)
-	SCSI	*scgp;
+scgo_close(SCSI *scgp)
 {
 	register int    b;
 	register int    t;
@@ -277,17 +270,13 @@ scgo_close(scgp)
 }
 
 LOCAL long
-scgo_maxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_maxdma(SCSI *scgp, long amt)
 {
 	return (MAX_DMA_AMIGAOS);
 }
 
 LOCAL void *
-scgo_getbuf(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_getbuf(SCSI *scgp, long amt)
 {
 	if (scgp->debug > 0) {
 		js_fprintf((FILE *)scgp->errfile,
@@ -298,8 +287,7 @@ scgo_getbuf(scgp, amt)
 }
 
 LOCAL void
-scgo_freebuf(scgp)
-	SCSI	*scgp;
+scgo_freebuf(SCSI *scgp)
 {
 	if (scgp->bufbase)
 		free(scgp->bufbase);
@@ -307,16 +295,13 @@ scgo_freebuf(scgp)
 }
 
 LOCAL int
-scgo_numbus(scgp)
-	SCSI	*scgp;
+scgo_numbus(SCSI *scgp)
 {
 	return (MAX_SCG);
 }
 
 LOCAL BOOL
-scgo_havebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_havebus(SCSI *scgp, int busno)
 {
 	register int	t;
 	register int	l;
@@ -336,11 +321,7 @@ scgo_havebus(scgp, busno)
 }
 
 LOCAL int
-scgo_fileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_fileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	if (busno < 0 || busno >= MAX_SCG ||
 	    tgt < 0 || tgt >= MAX_TGT ||
@@ -354,23 +335,19 @@ scgo_fileno(scgp, busno, tgt, tlun)
 }
 
 LOCAL int
-scgo_initiator_id(scgp)
-	SCSI	*scgp;
+scgo_initiator_id(SCSI *scgp)
 {
 	return (-1);
 }
 
 LOCAL int
-scgo_isatapi(scgp)
-	SCSI	*scgp;
+scgo_isatapi(SCSI *scgp)
 {
 	return (FALSE);
 }
 
 LOCAL int
-scgo_reset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_reset(SCSI *scgp, int what)
 {
 	/* XXX Is there really no reset function on AmigaOS? */
 	errno = EINVAL;
@@ -378,8 +355,7 @@ scgo_reset(scgp, what)
 }
 
 LOCAL int
-scgo_send(scgp)
-	SCSI		*scgp;
+scgo_send(SCSI *scgp)
 {
 	register struct IOStdReq *ioreq = NULL;
 	struct SCSICmd	Cmd;
@@ -470,9 +446,7 @@ scgo_send(scgp)
 }
 
 LOCAL int
-do_scsi_cmd(scsi_io, timeout)
-	struct IOStdReq	*scsi_io;
-	int		timeout;
+do_scsi_cmd(struct IOStdReq *scsi_io, int timeout)
 {
 	ULONG	scsi_flag = 0;
 	ULONG	timer_flag = 0;
@@ -521,8 +495,7 @@ do_scsi_cmd(scsi_io, timeout)
 
 /* strlwr: seems not to be implemented in ixemul */
 LOCAL char *
-strlwr(s)
-	char *s;
+strlwr(char *s)
 {
 	unsigned char *s1;
 
@@ -539,7 +512,7 @@ strlwr(s)
  * amiga specific functions
  */
 LOCAL void
-amiga_init()
+amiga_init(void)
 {
 	memset(request, 0, sizeof (request));
 	amiga_scan_devices();
@@ -550,7 +523,7 @@ amiga_init()
 }
 
 LOCAL void
-amiga_scan_devices()
+amiga_scan_devices(void)
 {
 	/*
 	 * searching all known scsi devices
@@ -596,8 +569,7 @@ amiga_scan_devices()
 }
 
 LOCAL void
-amiga_close_scsi(fd)
-	int	fd;
+amiga_close_scsi(int fd)
 {
 	if (request[fd].ref_count > 0) {
 		request[fd].ref_count--;
@@ -613,7 +585,7 @@ amiga_close_scsi(fd)
 }
 
 LOCAL void
-amiga_close_scsi_all()
+amiga_close_scsi_all(void)
 {
 	int	i;
 
@@ -640,11 +612,7 @@ amiga_close_scsi_all()
 }
 
 LOCAL int
-amiga_open_scsi(bus, tgt, lun, scgp)
-	int	bus;
-	int	tgt;
-	int	lun;
-	SCSI	*scgp;
+amiga_open_scsi(int bus, int tgt, int lun, SCSI *scgp)
 {
 	int	fd = bus * MAX_TGT * MAX_LUN + tgt * MAX_LUN + lun;
 	int	unit = DUNIT(bus, tgt, lun);
@@ -702,7 +670,7 @@ amiga_open_scsi(bus, tgt, lun, scgp)
 }
 
 LOCAL int
-amiga_open_timer()
+amiga_open_timer(void)
 {
 	int	ret = 0;
 
@@ -741,7 +709,7 @@ amiga_open_timer()
 }
 
 LOCAL void
-amiga_close_timer()
+amiga_close_timer(void)
 {
 	if (timer_io) {
 		if (ami_debug)
@@ -758,8 +726,7 @@ amiga_close_timer()
 }
 
 LOCAL int
-amiga_get_scsi_bus(device)
-	char	*device;
+amiga_get_scsi_bus(char *device)
 {
 	int 	i;
 	char	*tmp = strdup(device);
@@ -781,8 +748,7 @@ amiga_get_scsi_bus(device)
 }
 
 LOCAL int
-amiga_find_device(device)
-	char	*device;
+amiga_find_device(char *device)
 {
 	char		tmp[256];
 	struct Node	*DeviceLibNode = SysBase->DeviceList.lh_Head;

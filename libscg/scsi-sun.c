@@ -70,22 +70,22 @@ LOCAL	char	_scg_trans_version[] = "scg-1.90";	/* The version for /dev/scg	*/
 #ifdef	USE_USCSI
 LOCAL	char	_scg_utrans_version[] = "uscsi-1.90";	/* The version for USCSI	*/
 
-LOCAL	int	scgo_uhelp	__PR((SCSI *scgp, FILE *f));
-LOCAL	int	scgo_uopen	__PR((SCSI *scgp, char *device));
-LOCAL	int	scgo_volopen	__PR((SCSI *scgp, char *devname));
-LOCAL	int	scgo_openmedia	__PR((SCSI *scgp, char *mname));
-LOCAL	int	scgo_uclose	__PR((SCSI *scgp));
-LOCAL	int	scgo_ucinfo	__PR((int f, struct dk_cinfo *cp, int debug));
-LOCAL	int	scgo_ugettlun	__PR((int f, int *tgtp, int *lunp));
-LOCAL	long	scgo_umaxdma	__PR((SCSI *scgp, long amt));
-LOCAL	int	scgo_openide	__PR((void));
-LOCAL	int	scgo_unumbus	__PR((SCSI *scgp));
-LOCAL	BOOL	scgo_uhavebus	__PR((SCSI *scgp, int));
-LOCAL	int	scgo_ufileno	__PR((SCSI *scgp, int, int, int));
-LOCAL	int	scgo_uinitiator_id __PR((SCSI *scgp));
-LOCAL	int	scgo_uisatapi	__PR((SCSI *scgp));
-LOCAL	int	scgo_ureset	__PR((SCSI *scgp, int what));
-LOCAL	int	scgo_usend	__PR((SCSI *scgp));
+LOCAL	int	scgo_uhelp(SCSI *scgp, FILE *f);
+LOCAL	int	scgo_uopen(SCSI *scgp, char *device);
+LOCAL	int	scgo_volopen(SCSI *scgp, char *devname);
+LOCAL	int	scgo_openmedia(SCSI *scgp, char *mname);
+LOCAL	int	scgo_uclose(SCSI *scgp);
+LOCAL	int	scgo_ucinfo(int f, struct dk_cinfo *cp, int debug);
+LOCAL	int	scgo_ugettlun(int f, int *tgtp, int *lunp);
+LOCAL	long	scgo_umaxdma(SCSI *scgp, long amt);
+LOCAL	int	scgo_openide(void);
+LOCAL	int	scgo_unumbus(SCSI *scgp);
+LOCAL	BOOL	scgo_uhavebus(SCSI *scgp, int);
+LOCAL	int	scgo_ufileno(SCSI *scgp, int, int, int);
+LOCAL	int	scgo_uinitiator_id(SCSI *scgp);
+LOCAL	int	scgo_uisatapi(SCSI *scgp);
+LOCAL	int	scgo_ureset(SCSI *scgp, int what);
+LOCAL	int	scgo_usend(SCSI *scgp);
 
 LOCAL	int	have_volmgt = -1;
 
@@ -154,9 +154,7 @@ struct scg_local {
  * in applications.
  */
 LOCAL char *
-scgo_version(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_version(SCSI *scgp, int what)
 {
 	if (scgp != (SCSI *)0) {
 		switch (what) {
@@ -181,9 +179,7 @@ scgo_version(scgp, what)
 }
 
 LOCAL int
-scgo_help(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_help(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "scg", "Generic transport independent SCSI",
 		"", "bus,target,lun", "1,2,0", TRUE, FALSE);
@@ -194,9 +190,7 @@ scgo_help(scgp, f)
 }
 
 LOCAL int
-scgo_open(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_open(SCSI *scgp, char *device)
 {
 		int	busno	= scg_scsibus(scgp);
 		int	tgt	= scg_target(scgp);
@@ -275,8 +269,7 @@ scgo_open(scgp, device)
 }
 
 LOCAL int
-scgo_close(scgp)
-	SCSI	*scgp;
+scgo_close(SCSI *scgp)
 {
 	register int	i;
 
@@ -292,9 +285,7 @@ scgo_close(scgp)
 }
 
 LOCAL long
-scgo_maxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_maxdma(SCSI *scgp, long amt)
 {
 	long	maxdma = MAX_DMA_OTHER;
 #if	!defined(__i386) && !defined(i386) && !defined(__amd64) && !defined(__x86_64)
@@ -335,16 +326,13 @@ scgo_maxdma(scgp, amt)
 }
 
 LOCAL int
-scgo_numbus(scgp)
-	SCSI	*scgp;
+scgo_numbus(SCSI *scgp)
 {
 	return (MAX_SCG);
 }
 
 LOCAL BOOL
-scgo_havebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_havebus(SCSI *scgp, int busno)
 {
 	if (scgp->local == NULL)
 		return (FALSE);
@@ -353,11 +341,7 @@ scgo_havebus(scgp, busno)
 }
 
 LOCAL int
-scgo_fileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_fileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	if (scgp->local == NULL)
 		return (-1);
@@ -366,8 +350,7 @@ scgo_fileno(scgp, busno, tgt, tlun)
 }
 
 LOCAL int
-scgo_initiator_id(scgp)
-	SCSI	*scgp;
+scgo_initiator_id(SCSI *scgp)
 {
 	int		id = -1;
 #ifdef	DKIO_GETCINFO
@@ -386,16 +369,13 @@ scgo_initiator_id(scgp)
 }
 
 LOCAL int
-scgo_isatapi(scgp)
-	SCSI	*scgp;
+scgo_isatapi(SCSI *scgp)
 {
 	return (FALSE);
 }
 
 LOCAL int
-scgo_reset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_reset(SCSI *scgp, int what)
 {
 	if (what == SCG_RESET_NOP)
 		return (0);
@@ -407,17 +387,14 @@ scgo_reset(scgp, what)
 }
 
 LOCAL void *
-scgo_getbuf(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_getbuf(SCSI *scgp, long amt)
 {
 	scgp->bufbase = (void *)valloc((size_t)amt);
 	return (scgp->bufbase);
 }
 
 LOCAL void
-scgo_freebuf(scgp)
-	SCSI	*scgp;
+scgo_freebuf(SCSI *scgp)
 {
 	if (scgp->bufbase)
 		free(scgp->bufbase);
@@ -425,8 +402,7 @@ scgo_freebuf(scgp)
 }
 
 LOCAL int
-scgo_send(scgp)
-	SCSI	*scgp;
+scgo_send(SCSI *scgp)
 {
 	scgp->scmd->target = scg_target(scgp);
 	return (ioctl(scgp->fd, SCGIO_CMD, scgp->scmd));
@@ -466,9 +442,7 @@ scgo_send(scgp)
 #endif
 
 LOCAL int
-scgo_uhelp(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_uhelp(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "USCSI", "SCSI transport for targets known by Solaris drivers",
 		"USCSI:", "bus,target,lun", "USCSI:1,2,0", TRUE, TRUE);
@@ -476,9 +450,7 @@ scgo_uhelp(scgp, f)
 }
 
 LOCAL int
-scgo_uopen(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_uopen(SCSI *scgp, char *device)
 {
 		int	busno	= scg_scsibus(scgp);
 		int	tgt	= scg_target(scgp);
@@ -651,9 +623,7 @@ openbydev:
 }
 
 LOCAL int
-scgo_volopen(scgp, devname)
-	SCSI	*scgp;
-	char	*devname;
+scgo_volopen(SCSI *scgp, char *devname)
 {
 	int	oerr = geterrno();
 	int	f = -1;
@@ -742,9 +712,7 @@ scgo_volopen(scgp, devname)
 }
 
 LOCAL int
-scgo_openmedia(scgp, mname)
-	SCSI	*scgp;
-	char	*mname;
+scgo_openmedia(SCSI *scgp, char *mname)
 {
 	int	f = -1;
 	char	*device = NULL;
@@ -794,8 +762,7 @@ scgo_openmedia(scgp, mname)
 }
 
 LOCAL int
-scgo_uclose(scgp)
-	SCSI	*scgp;
+scgo_uclose(SCSI *scgp)
 {
 	register int	f;
 	register int	b;
@@ -819,10 +786,7 @@ scgo_uclose(scgp)
 }
 
 LOCAL int
-scgo_ucinfo(f, cp, debug)
-	int		f;
-	struct dk_cinfo *cp;
-	int		debug;
+scgo_ucinfo(int f, struct dk_cinfo *cp, int debug)
 {
 	fillbytes(cp, sizeof (*cp), '\0');
 
@@ -855,10 +819,7 @@ scgo_ucinfo(f, cp, debug)
 }
 
 LOCAL int
-scgo_ugettlun(f, tgtp, lunp)
-	int	f;
-	int	*tgtp;
-	int	*lunp;
+scgo_ugettlun(int f, int *tgtp, int *lunp)
 {
 	struct dk_cinfo ci;
 
@@ -872,9 +833,7 @@ scgo_ugettlun(f, tgtp, lunp)
 }
 
 LOCAL long
-scgo_umaxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_umaxdma(SCSI *scgp, long amt)
 {
 	register int	b;
 	register int	t;
@@ -955,7 +914,7 @@ scgo_umaxdma(scgp, amt)
 
 #if	defined(__i386) || defined(i386) || defined(__amd64) || defined(__x86_64)
 LOCAL int
-scgo_openide()
+scgo_openide(void)
 {
 	char	buf[20];
 	int	b;
@@ -976,16 +935,13 @@ out:
 #endif
 
 LOCAL int
-scgo_unumbus(scgp)
-	SCSI	*scgp;
+scgo_unumbus(SCSI *scgp)
 {
 	return (MAX_SCG);
 }
 
 LOCAL BOOL
-scgo_uhavebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_uhavebus(SCSI *scgp, int busno)
 {
 	register int	t;
 	register int	l;
@@ -1002,11 +958,7 @@ scgo_uhavebus(scgp, busno)
 }
 
 LOCAL int
-scgo_ufileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_ufileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	if (scgp->local == NULL ||
 	    busno < 0 || busno >= MAX_SCG ||
@@ -1018,15 +970,13 @@ scgo_ufileno(scgp, busno, tgt, tlun)
 }
 
 LOCAL int
-scgo_uinitiator_id(scgp)
-	SCSI	*scgp;
+scgo_uinitiator_id(SCSI *scgp)
 {
 	return (-1);
 }
 
 LOCAL int
-scgo_uisatapi(scgp)
-	SCSI	*scgp;
+scgo_uisatapi(SCSI *scgp)
 {
 	char		devname[32];
 	char		symlinkname[MAXPATHLEN];
@@ -1051,9 +1001,7 @@ scgo_uisatapi(scgp)
 }
 
 LOCAL int
-scgo_ureset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_ureset(SCSI *scgp, int what)
 {
 	struct uscsi_cmd req;
 
@@ -1075,8 +1023,7 @@ scgo_ureset(scgp, what)
 }
 
 LOCAL int
-scgo_usend(scgp)
-	SCSI		*scgp;
+scgo_usend(SCSI *scgp)
 {
 	struct scg_cmd	*sp = scgp->scmd;
 	struct uscsi_cmd req;

@@ -93,8 +93,8 @@ LOCAL	char	vmschar2[]	= {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j',
 				    'u', 'v', 'w', 'x', 'y', 'z'};
 
 
-LOCAL	int	do_scg_cmd	__PR((SCSI *scgp, struct scg_cmd *sp));
-LOCAL	int	do_scg_sense	__PR((SCSI *scgp, struct scg_cmd *sp));
+LOCAL	int	do_scg_cmd(SCSI *scgp, struct scg_cmd *sp);
+LOCAL	int	do_scg_sense(SCSI *scgp, struct scg_cmd *sp);
 
 #define	DEVICE_NAMELEN 8
 
@@ -171,9 +171,7 @@ struct scg_local {
  * in applications.
  */
 LOCAL char *
-scgo_version(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_version(SCSI *scgp, int what)
 {
 	if (scgp != (SCSI *)0) {
 		switch (what) {
@@ -194,9 +192,7 @@ scgo_version(scgp, what)
 }
 
 LOCAL int
-scgo_help(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_help(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "IO$_DIAGNOSE", "Generic SCSI",
 		"", "bus,target,lun", "1,2,0", FALSE, FALSE);
@@ -204,9 +200,7 @@ scgo_help(scgp, f)
 }
 
 LOCAL int
-scgo_open(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_open(SCSI *scgp, char *device)
 {
 	int	busno	= scg_scsibus(scgp);
 	int	tgt	= scg_target(scgp);
@@ -292,8 +286,7 @@ scgo_open(scgp, device)
 }
 
 LOCAL int
-scgo_close(scgp)
-	SCSI	*scgp;
+scgo_close(SCSI *scgp)
 {
 	/*
 	 * XXX close gk_chan ???
@@ -308,24 +301,19 @@ scgo_close(scgp)
 }
 
 LOCAL long
-scgo_maxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_maxdma(SCSI *scgp, long amt)
 {
 	return (MAX_DMA_VMS);
 }
 
 LOCAL int
-scgo_numbus(scgp)
-	SCSI	*scgp;
+scgo_numbus(SCSI *scgp)
 {
 	return (MAX_SCG);
 }
 
 LOCAL BOOL
-scgo_havebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_havebus(SCSI *scgp, int busno)
 {
 	if (gk_chan == 0)
 		return (FALSE);
@@ -333,11 +321,7 @@ scgo_havebus(scgp, busno)
 }
 
 LOCAL int
-scgo_fileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_fileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	if (gk_chan == 0)
 		return (-1);
@@ -345,15 +329,13 @@ scgo_fileno(scgp, busno, tgt, tlun)
 }
 
 LOCAL int
-scgo_initiator_id(scgp)
-	SCSI	*scgp;
+scgo_initiator_id(SCSI *scgp)
 {
 	return (-1);
 }
 
 LOCAL int
-scgo_isatapi(scgp)
-	SCSI	*scgp;
+scgo_isatapi(SCSI *scgp)
 {
 	int	busno = scg_scsibus(scgp);
 
@@ -364,18 +346,14 @@ scgo_isatapi(scgp)
 }
 
 LOCAL int
-scgo_reset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_reset(SCSI *scgp, int what)
 {
 	errno = EINVAL;
 	return (-1);
 }
 
 LOCAL void *
-scgo_getbuf(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_getbuf(SCSI *scgp, long amt)
 {
 	if (scgp->debug > 0) {
 		js_fprintf((FILE *)scgp->errfile,
@@ -386,8 +364,7 @@ scgo_getbuf(scgp, amt)
 }
 
 LOCAL void
-scgo_freebuf(scgp)
-	SCSI	*scgp;
+scgo_freebuf(SCSI *scgp)
 {
 	if (scgp->bufbase)
 		free(scgp->bufbase);
@@ -395,9 +372,7 @@ scgo_freebuf(scgp)
 }
 
 LOCAL int
-do_scg_cmd(scgp, sp)
-	SCSI		*scgp;
-	struct scg_cmd	*sp;
+do_scg_cmd(SCSI *scgp, struct scg_cmd *sp)
 {
 	char		*cmdadr;
 	int		notcmdretry;
@@ -532,9 +507,7 @@ do_scg_cmd(scgp, sp)
 }
 
 LOCAL int
-do_scg_sense(scgp, sp)
-	SCSI		*scgp;
-	struct scg_cmd	*sp;
+do_scg_sense(SCSI *scgp, struct scg_cmd *sp)
 {
 	int		ret;
 	struct scg_cmd	s_cmd;
@@ -560,8 +533,7 @@ do_scg_sense(scgp, sp)
 }
 
 LOCAL int
-scgo_send(scgp)
-	SCSI		*scgp;
+scgo_send(SCSI *scgp)
 {
 	struct scg_cmd	*sp = scgp->scmd;
 	int	error = sp->error;

@@ -83,12 +83,12 @@ struct scg_local {
  */
 #define	MAX_DMA_AIX ((64*1024)-1)
 
-LOCAL	void	sciocmd_to_scpassthru	__PR((struct sc_iocmd *req, struct sc_passthru *pthru_req, struct scg_cmd *sp));
-LOCAL	void	scpassthru_to_sciocmd	__PR((struct sc_passthru *pthru_req, struct sc_iocmd *req));
-LOCAL	int	sciocmd_to_idepassthru	__PR((struct sc_iocmd *req, struct ide_atapi_passthru *ide_req, struct scg_cmd *sp));
-LOCAL	int	do_ioctl		__PR((SCSI *scgp, struct sc_iocmd *req, struct scg_cmd *sp));
-LOCAL	int	do_scg_cmd	__PR((SCSI *scgp, struct scg_cmd *sp));
-LOCAL	int	do_scg_sense	__PR((SCSI *scgp, struct scg_cmd *sp));
+LOCAL	void	sciocmd_to_scpassthru(struct sc_iocmd *req, struct sc_passthru *pthru_req, struct scg_cmd *sp);
+LOCAL	void	scpassthru_to_sciocmd(struct sc_passthru *pthru_req, struct sc_iocmd *req);
+LOCAL	int	sciocmd_to_idepassthru(struct sc_iocmd *req, struct ide_atapi_passthru *ide_req, struct scg_cmd *sp);
+LOCAL	int	do_ioctl(SCSI *scgp, struct sc_iocmd *req, struct scg_cmd *sp);
+LOCAL	int	do_scg_cmd(SCSI *scgp, struct scg_cmd *sp);
+LOCAL	int	do_scg_sense(SCSI *scgp, struct scg_cmd *sp);
 
 /*
  * Return version information for the low level SCSI transport code.
@@ -96,9 +96,7 @@ LOCAL	int	do_scg_sense	__PR((SCSI *scgp, struct scg_cmd *sp));
  * in applications.
  */
 LOCAL char *
-scgo_version(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_version(SCSI *scgp, int what)
 {
 	if (scgp != (SCSI *)0) {
 		switch (what) {
@@ -119,9 +117,7 @@ scgo_version(scgp, what)
 }
 
 LOCAL int
-scgo_help(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_help(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "DKIOCMD", "SCSI transport for targets known by AIX drivers",
 		"", "bus,target,lun or UNIX device", "1,2,0 or /dev/rcd0@", FALSE, TRUE);
@@ -129,9 +125,7 @@ scgo_help(scgp, f)
 }
 
 LOCAL int
-scgo_open(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_open(SCSI *scgp, char *device)
 {
 		int	busno	= scg_scsibus(scgp);
 		int	tgt	= scg_target(scgp);
@@ -210,8 +204,7 @@ openbydev:
 }
 
 LOCAL int
-scgo_close(scgp)
-	SCSI	*scgp;
+scgo_close(SCSI *scgp)
 {
 	register int	f;
 	register int	b;
@@ -235,9 +228,7 @@ scgo_close(scgp)
 }
 
 LOCAL long
-scgo_maxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_maxdma(SCSI *scgp, long amt)
 {
 	return (MAX_DMA_AIX);
 }
@@ -245,9 +236,7 @@ scgo_maxdma(scgp, amt)
 #define	palign(x, a)	(((char *)(x)) + ((a) - 1 - (((UIntptr_t)((x)-1))%(a))))
 
 LOCAL void *
-scgo_getbuf(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_getbuf(SCSI *scgp, long amt)
 {
 	void	*ret;
 	int	pagesize;
@@ -273,8 +262,7 @@ scgo_getbuf(scgp, amt)
 }
 
 LOCAL void
-scgo_freebuf(scgp)
-	SCSI	*scgp;
+scgo_freebuf(SCSI *scgp)
 {
 	if (scgp->bufbase)
 		free(scgp->bufbase);
@@ -282,16 +270,13 @@ scgo_freebuf(scgp)
 }
 
 LOCAL int
-scgo_numbus(scgp)
-	SCSI	*scgp;
+scgo_numbus(SCSI *scgp)
 {
 	return (MAX_SCG);
 }
 
 LOCAL BOOL
-scgo_havebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_havebus(SCSI *scgp, int busno)
 {
 	register int	t;
 	register int	l;
@@ -311,11 +296,7 @@ scgo_havebus(scgp, busno)
 }
 
 LOCAL int
-scgo_fileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_fileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	if (busno < 0 || busno >= MAX_SCG ||
 	    tgt < 0 || tgt >= MAX_TGT ||
@@ -344,17 +325,14 @@ scgo_fileno(scgp, busno, tgt, tlun)
 }
 
 LOCAL int
-scgo_initiator_id(scgp)
-	SCSI	*scgp;
+scgo_initiator_id(SCSI *scgp)
 {
 	return (-1);
 }
 
 LOCAL void
-sciocmd_to_scpassthru(req, pthru_req, sp)
-	struct sc_iocmd		*req;
-	struct sc_passthru	*pthru_req;
-	struct scg_cmd		*sp;
+sciocmd_to_scpassthru(struct sc_iocmd *req, struct sc_passthru *pthru_req,
+		struct scg_cmd *sp)
 {
 	fillbytes(pthru_req, sizeof (*pthru_req), '\0');
 
@@ -379,9 +357,7 @@ sciocmd_to_scpassthru(req, pthru_req, sp)
 }
 
 LOCAL void
-scpassthru_to_sciocmd(pthru_req, req)
-	struct sc_passthru	*pthru_req;
-	struct sc_iocmd		*req;
+scpassthru_to_sciocmd(struct sc_passthru *pthru_req, struct sc_iocmd *req)
 {
 	req->data_length = pthru_req->data_length;
 	req->buffer = pthru_req->buffer;
@@ -395,10 +371,8 @@ scpassthru_to_sciocmd(pthru_req, req)
 }
 
 LOCAL int
-sciocmd_to_idepassthru(req, ide_req, sp)
-	struct sc_iocmd			*req;
-	struct ide_atapi_passthru	*ide_req;
-	struct scg_cmd			*sp;
+sciocmd_to_idepassthru(struct sc_iocmd *req,
+		struct ide_atapi_passthru *ide_req, struct scg_cmd *sp)
 {
 	fillbytes(ide_req, sizeof (*ide_req), '\0');
 
@@ -430,10 +404,7 @@ sciocmd_to_idepassthru(req, ide_req, sp)
 }
 
 LOCAL int
-do_ioctl(scgp, req, sp)
-	SCSI		*scgp;
-	struct sc_iocmd *req;
-	struct scg_cmd  *sp;
+do_ioctl(SCSI *scgp, struct sc_iocmd *req, struct scg_cmd *sp)
 {
 	int				dkiocmd_ret;
 	int				dkiocmd_errno;
@@ -491,8 +462,7 @@ do_ioctl(scgp, req, sp)
 }
 
 LOCAL int
-scgo_isatapi(scgp)
-	SCSI	*scgp;
+scgo_isatapi(SCSI *scgp)
 {
 	if (scglocal(scgp)->transp == TR_IDEPASSTHRU)
 		return (TRUE);
@@ -500,9 +470,7 @@ scgo_isatapi(scgp)
 }
 
 LOCAL int
-scgo_reset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_reset(SCSI *scgp, int what)
 {
 	if (what == SCG_RESET_NOP)
 		return (0);
@@ -517,9 +485,7 @@ scgo_reset(scgp, what)
 }
 
 LOCAL int
-do_scg_cmd(scgp, sp)
-	SCSI		*scgp;
-	struct scg_cmd	*sp;
+do_scg_cmd(SCSI *scgp, struct scg_cmd *sp)
 {
 	struct sc_iocmd req;
 	int	ret;
@@ -614,9 +580,7 @@ do_scg_cmd(scgp, sp)
 }
 
 LOCAL int
-do_scg_sense(scgp, sp)
-	SCSI		*scgp;
-	struct scg_cmd	*sp;
+do_scg_sense(SCSI *scgp, struct scg_cmd *sp)
 {
 	int		ret;
 	struct scg_cmd	s_cmd;
@@ -642,8 +606,7 @@ do_scg_sense(scgp, sp)
 }
 
 LOCAL int
-scgo_send(scgp)
-	SCSI		*scgp;
+scgo_send(SCSI *scgp)
 {
 	struct scg_cmd	*sp = scgp->scmd;
 	int	err = sp->error;		/* GCC: error shadows error() */
