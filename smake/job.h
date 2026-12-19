@@ -27,12 +27,12 @@ struct job {
 /*
  * job.c
  */
-extern	job	*newjob		__PR((void));
-extern	void	setup_xvars	__PR((void));
-extern	void	setup_SHELL	__PR((void));
-extern	BOOL	cmd_prefix	__PR((char *cmd, int pfx));
-extern	BOOL	cmdlist_prefix	__PR((cmd_t *cmd, int pfx));
-extern	int	docmd		__PR((char * cmd, obj_t * obj));
+extern	job	*newjob(void);
+extern	void	setup_xvars(void);
+extern	void	setup_SHELL(void);
+extern	BOOL	cmd_prefix(char *cmd, int pfx);
+extern	BOOL	cmdlist_prefix(cmd_t *cmd, int pfx);
+extern	int	docmd(char *cmd, obj_t *obj);
 
 extern	int	curjobs;	/* # of currently active jobs		*/
 extern	int	maxjobs;	/* # of max. possible jobs		*/

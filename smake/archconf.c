@@ -60,18 +60,18 @@ static	UConst char sccsid[] =
 #endif
 #endif
 
-EXPORT	void	setup_arch	__PR((void));
-LOCAL	BOOL	do_uname	__PR((void));
-LOCAL	BOOL	do_sysinfo	__PR((void));
-LOCAL	BOOL	do_sysctl	__PR((void));
-LOCAL	BOOL	do_haiku	__PR((void));
-LOCAL	void	do_gethostname	__PR((void));
-LOCAL	void	do_defs		__PR((void));
-LOCAL	void	do_archheuristics __PR((void));
-LOCAL	void	archcvt		__PR((char *));
+EXPORT	void	setup_arch(void);
+LOCAL	BOOL	do_uname(void);
+LOCAL	BOOL	do_sysinfo(void);
+LOCAL	BOOL	do_sysctl(void);
+LOCAL	BOOL	do_haiku(void);
+LOCAL	void	do_gethostname(void);
+LOCAL	void	do_defs(void);
+LOCAL	void	do_archheuristics(void);
+LOCAL	void	archcvt(char *);
 #if defined(HAVE_SYS_SYSTEMINFO_H) || \
 	(defined(HAVE_SYS_SYSCTL_H) && defined(HW_MODEL)) /* See do_sysctl() */
-LOCAL	void	unblank		__PR((char *));
+LOCAL	void	unblank(char *);
 #endif
 
 /*
@@ -79,7 +79,7 @@ LOCAL	void	unblank		__PR((char *));
  * architecture definitions by calling sysinfo(), uname() or by heuristic.
  */
 EXPORT void
-setup_arch()
+setup_arch(void)
 {
 	if (!do_sysinfo() &&		/* Call sysinfo(2): preferred	*/
 			!do_uname()) {	/* Call uname(2): still OK	*/
@@ -108,7 +108,7 @@ setup_arch()
  * call, you need to fix it here.
  */
 LOCAL BOOL
-do_uname()
+do_uname(void)
 {
 	struct	utsname	un;
 
@@ -165,7 +165,7 @@ do_uname()
  * Dummy for platforms that don't implement uname(2).
  */
 LOCAL BOOL
-do_uname()
+do_uname(void)
 {
 	return (FALSE);
 }
@@ -177,7 +177,7 @@ do_uname()
  * Unfortunately, it is only present on SVr4 compliant systems.
  */
 LOCAL BOOL
-do_sysinfo()
+do_sysinfo(void)
 {
 	char	nbuf[NAMEMAX];
 	BOOL	ret = TRUE;
@@ -289,7 +289,7 @@ do_sysinfo()
  * Dummy for platforms that don't implement sysinfo(2).
  */
 LOCAL BOOL
-do_sysinfo()
+do_sysinfo(void)
 {
 	return (FALSE);
 }
@@ -300,7 +300,7 @@ do_sysinfo()
  * See #ifdef statement below in unblank()
  */
 LOCAL BOOL
-do_sysctl()
+do_sysctl(void)
 {
 #if	defined(HW_MODEL) || defined(HW_MACHINE_ARCH)
 	char	*name;
@@ -367,7 +367,7 @@ do_sysctl()
  * Dummy for platforms that don't implement sysctl().
  */
 LOCAL BOOL
-do_sysctl()
+do_sysctl(void)
 {
 	return (FALSE);
 }
@@ -376,7 +376,7 @@ do_sysctl()
 
 #ifdef __HAIKU__
 LOCAL BOOL
-do_haiku()
+do_haiku(void)
 {
 	char			*archname = "unknown";
 	cpu_topology_node_info	root;
@@ -440,7 +440,7 @@ do_haiku()
  * Dummy for platforms that don't implement Haiku get_cpu_topology_info().
  */
 LOCAL BOOL
-do_haiku()
+do_haiku(void)
 {
 	return (FALSE);
 }
@@ -454,7 +454,7 @@ do_haiku()
  * sysinfo(2) or uname(2) do not exist.
  */
 LOCAL void
-do_gethostname()
+do_gethostname(void)
 {
 	char	nbuf[NAMEMAX];
 
@@ -469,7 +469,7 @@ do_gethostname()
  * Dummy for platforms that don't implement gethostname(2).
  */
 LOCAL void
-do_gethostname()
+do_gethostname(void)
 {
 }
 #endif
@@ -478,7 +478,7 @@ do_gethostname()
  * Try to retrieve some information from CPP definitions.
  */
 LOCAL void
-do_defs()
+do_defs(void)
 {
 #ifdef	IS_MSDOS
 	define_var("MAKE_OS", "msdos");
@@ -538,7 +538,7 @@ do_defs()
  * but may need some more macro definitions for completion.
  */
 LOCAL void
-do_archheuristics()
+do_archheuristics(void)
 {
 	char	*name;
 
@@ -598,8 +598,7 @@ do_archheuristics()
  * convert ' ' into '-'.
  */
 LOCAL void
-archcvt(p)
-	register char	*p;
+archcvt(register char *p)
 {
 	register Uchar	c;
 
@@ -622,8 +621,7 @@ archcvt(p)
  * Convert all spaces into '-'.
  */
 LOCAL void
-unblank(p)
-	register char	*p;
+unblank(register char *p)
 {
 	register char	c;
 

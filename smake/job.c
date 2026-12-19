@@ -34,21 +34,21 @@ static	UConst char sccsid[] =
 #include "make.h"
 #include "job.h"
 
-EXPORT	job	*newjob		__PR((void));
-EXPORT	void	setup_xvars	__PR((void));
-extern	void	setup_SHELL	__PR((void));
+EXPORT	job	*newjob(void);
+EXPORT	void	setup_xvars(void);
+extern	void	setup_SHELL(void);
 #ifdef	__needed__
-EXPORT	BOOL	cmd_prefix	__PR((char *cmd, int pfx));
-EXPORT	BOOL	cmdlist_prefix	__PR((cmd_t *cmd, int pfx));
+EXPORT	BOOL	cmd_prefix(char *cmd, int pfx);
+EXPORT	BOOL	cmdlist_prefix(cmd_t *cmd, int pfx);
 #endif /* __needed__ */
-EXPORT	int	docmd		__PR((char * cmd, obj_t * obj));
-EXPORT	void	cmd_run		__PR((job *jobp));
-EXPORT	int	cmd_wait	__PR((job *jobp));
-LOCAL	BOOL	has_meta	__PR((const char *s));
-LOCAL	char	*doecho		__PR((char *s, BOOL));
-LOCAL	void	doexec		__PR((const char *shpath, const char *shell,
-				    const char *shellflag, const char *cmd,
-				    BOOL force_shell));
+EXPORT	int	docmd(char *cmd, obj_t *obj);
+EXPORT	void	cmd_run(job *jobp);
+EXPORT	int	cmd_wait(job *jobp);
+LOCAL	BOOL	has_meta(const char *s);
+LOCAL	char	*doecho(char *s, BOOL);
+LOCAL	void	doexec(const char *shpath, const char *shell,
+				const char *shellflag, const char *cmd,
+				BOOL force_shell);
 
 /*
  * Older POSIX versions require commands to be executed via 'sh -c command'
@@ -78,7 +78,7 @@ LOCAL	char	ceflag[] = SHELL_CEFLAG; /* Used by default for cmds	*/
 LOCAL	char	cflag[]  = SHELL_CFLAG;	/* Used with make -i		*/
 
 EXPORT job *
-newjob()
+newjob(void)
 {
 	job	*new = ___malloc(sizeof (job), "newjob");
 
@@ -89,7 +89,7 @@ newjob()
  * Set up some nice to have extended execution macros.
  */
 EXPORT void
-setup_xvars()
+setup_xvars(void)
 {
 	char	*val;
 
@@ -118,7 +118,7 @@ setup_xvars()
  * On DJGPP, there is no /bin/sh. We need to find the path for "sh.exe".
  */
 EXPORT void
-setup_SHELL()
+setup_SHELL(void)
 {
 	char	*shell = NULL;
 #ifdef	__DJGPP__
@@ -187,9 +187,7 @@ job	jobs[MAXJ];
 
 #ifdef	__needed__
 EXPORT BOOL
-cmd_prefix(cmd, pfx)
-	register char	*cmd;
-	register int	pfx;
+cmd_prefix(register char *cmd, register int pfx)
 {
 	register char	c;
 
@@ -205,9 +203,7 @@ cmd_prefix(cmd, pfx)
 }
 
 EXPORT BOOL
-cmdlist_prefix(cmd, pfx)
-	register cmd_t	*cmd;
-	register int	pfx;
+cmdlist_prefix(register cmd_t *cmd, register int pfx)
 {
 	while (cmd) {
 		if (cmd_prefix(cmd->c_line, pfx))
@@ -223,9 +219,7 @@ cmdlist_prefix(cmd, pfx)
  * Return exit code from command line.
  */
 EXPORT int
-docmd(cmd, obj)
-	register char	*cmd;
-	obj_t		*obj;
+docmd(register char *cmd, obj_t *obj)
 {
 	int	Silent = Sflag;
 	int	NoError = Iflag;
@@ -314,8 +308,7 @@ docmd(cmd, obj)
 }
 
 EXPORT void
-cmd_run(jobp)
-	job	*jobp;
+cmd_run(job *jobp)
 {
 	pid_t	pid = 0;
 	int	retries;
@@ -434,8 +427,7 @@ cmd_run(jobp)
 }
 
 EXPORT int
-cmd_wait(jobp)
-	job	*jobp;
+cmd_wait(job *jobp)
 {
 	int	code;
 	pid_t	pid = jobp->j_pid;
@@ -516,8 +508,7 @@ nowait:
 LOCAL char *shell_meta = "#|^();&<>*?[]:$`'\"\\\n";
 
 LOCAL BOOL
-has_meta(s)
-	register const char	*s;
+has_meta(register const char *s)
 {
 	register char	c;
 	register int	firstword = TRUE;
@@ -554,9 +545,7 @@ has_meta(s)
  */
 #ifndef	NO_MYECHO
 LOCAL char *
-doecho(s, print)
-	register char	*s;
-		BOOL	print;
+doecho(register char *s, BOOL print)
 {
 	char	*old = s;
 	BOOL	singleq = FALSE;
@@ -670,12 +659,8 @@ out:
  * call the command directly for efficiency.
  */
 LOCAL void
-doexec(shpath, shell, shellflag, cmd, force_shell)
-	const char	*shpath;
-	const char	*shell;
-	const char	*shellflag;
-	const char	*cmd;
-	BOOL		force_shell;
+doexec(const char *shpath, const char *shell, const char *shellflag,
+		const char *cmd, BOOL force_shell)
 {
 #define	MAXCMD	NAMEMAX		/* Currently 512 for pdp11, 4096 for others */
 

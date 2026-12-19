@@ -37,17 +37,17 @@ EXPORT	char	*gbuf;
 EXPORT	char	*gbufend;
 EXPORT	int	gbufsize;
 
-EXPORT	void	*___realloc	__PR((void *ptr, size_t size, char *msg));
-EXPORT	void	*___malloc	__PR((size_t size, char *msg));
-LOCAL	char	*checkalloc	__PR((unsigned int size));
+EXPORT	void	*___realloc(void *ptr, size_t size, char *msg);
+EXPORT	void	*___malloc(size_t size, char *msg);
+LOCAL	char	*checkalloc(unsigned int size);
 #ifdef	DEBUG
-EXPORT	void	prmem		__PR((void));
+EXPORT	void	prmem(void);
 #endif
-EXPORT	char	*fastalloc	__PR((unsigned int size));
-EXPORT	void	freelist	__PR((list_t *l));
-EXPORT	char	*strsave	__PR((char *p));
-EXPORT	char	*initgbuf	__PR((int size));
-EXPORT	char	*growgbuf	__PR((char *p));
+EXPORT	char	*fastalloc(unsigned int size);
+EXPORT	void	freelist(list_t *l);
+EXPORT	char	*strsave(char *p);
+EXPORT	char	*initgbuf(int size);
+EXPORT	char	*growgbuf(char *p);
 
 #ifdef	DEBUG
 char	*heapanfang;
@@ -57,10 +57,7 @@ int	countfastfree;
 #endif
 
 EXPORT void *
-___realloc(ptr, size, msg)
-	void	*ptr;
-	size_t	size;
-	char	*msg;
+___realloc(void *ptr, size_t size, char *msg)
 {
 	void	*ret;
 
@@ -82,9 +79,7 @@ ___realloc(ptr, size, msg)
 }
 
 EXPORT void *
-___malloc(size, msg)
-	size_t	size;
-	char	*msg;
+___malloc(size_t size, char *msg)
 {
 	void	*ret;
 
@@ -106,8 +101,7 @@ ___malloc(size, msg)
  * Memory allocation with error handling
  */
 LOCAL char *
-checkalloc(size)
-	unsigned	size;
+checkalloc(unsigned int size)
 {
 	char	*result;
 
@@ -130,7 +124,7 @@ LOCAL	char	**ffstack;
  * Print memory usage. Used to debug 'smake' size at end of execution.
  */
 EXPORT void
-prmem()
+prmem(void)
 {
 	int	i = 0;
 	char	**p = ffstack;
@@ -162,8 +156,7 @@ prmem()
  * however does not need to be free()d during the lifetime of the program.
  */
 EXPORT char *
-fastalloc(size)
-	unsigned	size;
+fastalloc(unsigned int size)
 {
 	UIntptr_t	psize	= size;
 	static	char	*spc	= NULL;
@@ -212,9 +205,7 @@ fastalloc(size)
  * by fastalloc().
  */
 EXPORT void
-fastfree(p, size)
-	char	*p;
-	unsigned int size;
+fastfree(char *p, unsigned int size)
 {
 	char	**pp;
 
@@ -234,8 +225,7 @@ fastfree(p, size)
  * be still in use.
  */
 EXPORT void
-freelist(l)
-	register list_t	*l;
+freelist(register list_t *l)
 {
 	register list_t	*next;
 
@@ -251,8 +241,7 @@ freelist(l)
  * memory.
  */
 EXPORT char *
-strsave(p)
-	char	*p;
+strsave(char *p)
 {
 	unsigned i	= strlen(p) + 1;
 	char	 *res	= fastalloc(i);		/* may be larger than list_t */
@@ -274,8 +263,7 @@ strsave(p)
  * Create growable general purpose buffer.
  */
 EXPORT char *
-initgbuf(size)
-	int	size;
+initgbuf(int size)
 {
 	if (gbuf) {
 		if (size <= gbufsize)
@@ -303,8 +291,7 @@ initgbuf(size)
  * Grow growable general purpose buffer.
  */
 EXPORT char *
-growgbuf(p)
-	char	*p;
+growgbuf(char *p)
 {
 	register char	*new;
 	register int	newsize = gbufsize;

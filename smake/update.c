@@ -50,56 +50,67 @@ EXPORT BOOL	found_make;		/* Did we expand the $(MAKE) macro?  */
 
 #define	rule_type(t)	((t) & ~RTYPE_NEEDFREE)
 
-EXPORT	void	initchars	__PR((void));
-EXPORT	char	*filename	__PR((const char * name));
-LOCAL	void	copy_dir	__PR((char * name, char *dir, size_t dsize));
-LOCAL	char	*get_suffix	__PR((char *name, char *suffix));
-LOCAL	void	copy_base	__PR((char *name, char *dir, size_t dsize, char *suffix));
-EXPORT	BOOL	isprecious	__PR((obj_t * obj));
-EXPORT	BOOL	isphony		__PR((obj_t * obj));
-LOCAL	patr_t	*_pattern_rule	__PR((patr_t * prule, char *name));
-LOCAL	obj_t	*pattern_rule	__PR((obj_t * obj));
-LOCAL	obj_t	*suffix_rule	__PR((obj_t * obj, int *rtypep));
-LOCAL	void	suffix_warn	__PR((obj_t * obj));
-LOCAL	obj_t	*ssuffix_rule	__PR((obj_t * obj));
-LOCAL	obj_t	*default_rule	__PR((obj_t * obj, int *rtypep));
-EXPORT	list_t	*list_nth	__PR((list_t * list, int n));
-EXPORT	char	*build_path	__PR((int level, char *name, size_t namelen,
-						char *path, size_t psize));
-LOCAL	void	etoolong	__PR((char *topic, char *name));
-LOCAL	void	grant_gbuf	__PR((int size));
-LOCAL	void	sub_put		__PR((char *chunk, int size));
-LOCAL	void	sub_c_put	__PR((int c));
-LOCAL	void	sub_s_put	__PR((char *chunk));
-LOCAL	BOOL	sub_arg		__PR((int n, list_t * depends, obj_t * target));
-EXPORT	char	*try_expand_name	__PR((char *name));
-EXPORT	char	*substitute	__PR((char *cmd, obj_t * obj, obj_t * source, char *suffix));
-LOCAL	char	*subst		__PR((char *cmd, obj_t * obj, obj_t * source, char *suffix, list_t * depends));
-LOCAL	char	*dynmac		__PR((char *cmd, obj_t * obj, obj_t * source, char *suffix, list_t * depends, BOOL  domod));
-LOCAL	void	warn_implicit	__PR((obj_t *obj, char *mac, char *exp));
-LOCAL	void	warn_displaced	__PR((obj_t *obj, char *mac, char *exp));
-LOCAL	void	extr_filenames	__PR((char *names));
-LOCAL	void	extr_dirnames	__PR((char *names));
-LOCAL	char	*exp_var	__PR((char end, char *cmd, obj_t * obj, obj_t * source, char *suffix, list_t *depends));
-LOCAL	char	*rstr		__PR((char * s1, char * s2));
-LOCAL	BOOL	patsub		__PR((char *name, char *f1, char *f2, char *t1, char *t2));
-LOCAL	void	patmsub		__PR((char *name, char *f1, char *f2, char *t1, char *t2));
-LOCAL	void	parsepat	__PR((char *pat, char **fp1, char **fp2, char **tp1, char **tp2));
-EXPORT	char	*shout		__PR((char *cmd));
-LOCAL	char	*shsub		__PR((list_t * l, obj_t * obj, obj_t * source, char *suffix, list_t * depends));
-LOCAL	void	exp_name	__PR((char * name, obj_t * obj, obj_t * source, char *suffix, list_t * depends, char *));
-LOCAL	void	dcolon_time	__PR((obj_t *obj));
-LOCAL	date_t	searchobj	__PR((obj_t * obj, int maxlevel, int mode));
-LOCAL	obj_t	*patr_src	__PR((char *name, patr_t * prule, int *rtypep, char ** suffixp, cmd_t ** pcmd, int dlev));
-LOCAL	obj_t	*suff_src	__PR((char *name, obj_t * rule, int *rtypep, char ** suffixp, cmd_t ** pcmd, int dlev));
-LOCAL	obj_t	*one_suff_src	__PR((char *name, char *suffix, cmd_t **pcmd, int dlev));
-LOCAL	obj_t	*ssuff_src	__PR((char *name, obj_t * rule, int *rtypep, char ** suffixp, cmd_t ** pcmd, int dlev));
-LOCAL	obj_t	*findsrc	__PR((obj_t *obj, obj_t * rule, int *rtypep, char ** suffixp, cmd_t ** pcmd, int dlev));
-LOCAL	date_t	default_cmd	__PR((obj_t * obj, char *depname, date_t  deptime, int deplevel, BOOL  must_exist, int dlev));
-LOCAL	date_t	make		__PR((obj_t * obj, BOOL must_exist, int dlev));
-EXPORT	BOOL	domake		__PR((char *name));
-EXPORT	BOOL	omake		__PR((obj_t * obj, BOOL  must_exist));
-EXPORT	BOOL	xmake		__PR((char *name, BOOL  must_exist));
+EXPORT	void	initchars(void);
+EXPORT	char	*filename(const char *name);
+LOCAL	void	copy_dir(char *name, char *dir, size_t dsize);
+LOCAL	char	*get_suffix(char *name, char *suffix);
+LOCAL	void	copy_base(char *name, char *dir, size_t dsize, char *suffix);
+EXPORT	BOOL	isprecious(obj_t *obj);
+EXPORT	BOOL	isphony(obj_t *obj);
+LOCAL	patr_t	*_pattern_rule(patr_t *prule, char *name);
+LOCAL	obj_t	*pattern_rule(obj_t *obj);
+LOCAL	obj_t	*suffix_rule(obj_t *obj, int *rtypep);
+LOCAL	void	suffix_warn(obj_t *obj);
+LOCAL	obj_t	*ssuffix_rule(obj_t *obj);
+LOCAL	obj_t	*default_rule(obj_t *obj, int *rtypep);
+EXPORT	list_t	*list_nth(list_t *list, int n);
+EXPORT	char	*build_path(int level, char *name, size_t namelen,
+				char *path, size_t psize);
+LOCAL	void	etoolong(char *topic, char *name);
+LOCAL	void	grant_gbuf(int size);
+LOCAL	void	sub_put(char *chunk, int size);
+LOCAL	void	sub_c_put(int c);
+LOCAL	void	sub_s_put(char *chunk);
+LOCAL	BOOL	sub_arg(int n, list_t *depends, obj_t *target);
+EXPORT	char	*try_expand_name(char *name);
+EXPORT	char	*substitute(char *cmd, obj_t *obj, obj_t *source, char *suffix);
+LOCAL	char	*subst(char *cmd, obj_t *obj, obj_t *source, char *suffix,
+				list_t *depends);
+LOCAL	char	*dynmac(char *cmd, obj_t *obj, obj_t *source, char *suffix,
+				list_t *depends, BOOL domod);
+LOCAL	void	warn_implicit(obj_t *obj, char *mac, char *exp);
+LOCAL	void	warn_displaced(obj_t *obj, char *mac, char *exp);
+LOCAL	void	extr_filenames(char *names);
+LOCAL	void	extr_dirnames(char *names);
+LOCAL	char	*exp_var(char end, char *cmd, obj_t *obj, obj_t *source,
+				char *suffix, list_t *depends);
+LOCAL	char	*rstr(char *s1, char *s2);
+LOCAL	BOOL	patsub(char *name, char *f1, char *f2, char *t1, char *t2);
+LOCAL	void	patmsub(char *name, char *f1, char *f2, char *t1, char *t2);
+LOCAL	void	parsepat(char *pat, char **fp1, char **fp2, char **tp1,
+				char **tp2);
+EXPORT	char	*shout(char *cmd);
+LOCAL	char	*shsub(list_t *l, obj_t *obj, obj_t *source, char *suffix,
+				list_t *depends);
+LOCAL	void	exp_name(char *name, obj_t *obj, obj_t *source, char *suffix,
+				list_t *depends, char *pat);
+LOCAL	void	dcolon_time(obj_t *obj);
+LOCAL	date_t	searchobj(obj_t *obj, int maxlevel, int mode);
+LOCAL	obj_t	*patr_src(char *name, patr_t *prule, int *rtypep,
+				char **suffixp, cmd_t **pcmd, int dlev);
+LOCAL	obj_t	*suff_src(char *name, obj_t *rule, int *rtypep, char **suffixp,
+				cmd_t **pcmd, int dlev);
+LOCAL	obj_t	*one_suff_src(char *name, char *suffix, cmd_t **pcmd, int dlev);
+LOCAL	obj_t	*ssuff_src(char *name, obj_t *rule, int *rtypep, char **suffixp,
+				cmd_t **pcmd, int dlev);
+LOCAL	obj_t	*findsrc(obj_t *obj, obj_t *rule, int *rtypep, char **suffixp,
+				cmd_t **pcmd, int dlev);
+LOCAL	date_t	default_cmd(obj_t *obj, char *depname, date_t deptime,
+				int deplevel, BOOL must_exist, int dlev);
+LOCAL	date_t	make(obj_t *obj, BOOL must_exist, int dlev);
+EXPORT	BOOL	domake(char *name);
+EXPORT	BOOL	omake(obj_t *obj, BOOL must_exist);
+EXPORT	BOOL	xmake(char *name, BOOL must_exist);
 
 char	chartype[256];
 
@@ -107,7 +118,7 @@ char	chartype[256];
  * Optimise character classification
  */
 EXPORT void
-initchars()
+initchars(void)
 {
 	char	*p;
 	int	c;
@@ -129,8 +140,7 @@ initchars()
  * Return last pathname component.
  */
 EXPORT char *
-filename(name)
-	register const char	*name;
+filename(register const char *name)
 {
 	register const char	*fname;
 
@@ -144,10 +154,7 @@ filename(name)
  * Copy directory component of pathname.
  */
 LOCAL void
-copy_dir(name, dir, dsize)
-	register char	*name;
-	register char	*dir;
-	register size_t	dsize;
+copy_dir(register char *name, register char *dir, register size_t dsize)
 {
 	register char	*p = filename(name);
 		char	*ns = name;
@@ -185,9 +192,7 @@ copy_dir(name, dir, dsize)
  * Return part after '.' of last pathname component.
  */
 LOCAL char *
-get_suffix(name, suffix)
-	char	*name;
-	char	*suffix;
+get_suffix(char *name, char *suffix)
 {
 	register char	*p;
 	register char	*suff = (char *)NULL;
@@ -212,11 +217,8 @@ get_suffix(name, suffix)
  * Copy namebase (everything before '.').
  */
 LOCAL void
-copy_base(name, dir, dsize, suffix)
-	register char	*name;
-	register char	*dir;
-	register size_t	dsize;
-		char	*suffix;
+copy_base(register char *name, register char *dir, register size_t dsize,
+		char *suffix)
 {
 	register char	*p = get_suffix(name, suffix);
 		char	*ns = name;
@@ -241,8 +243,7 @@ copy_base(name, dir, dsize, suffix)
  * or of the list of dependencies for .PRECIOUS is empty.
  */
 EXPORT BOOL
-isprecious(obj)
-	obj_t	*obj;
+isprecious(obj_t *obj)
 {
 	list_t	*l;
 
@@ -264,8 +265,7 @@ isprecious(obj)
  * it is not removed in case a signal is received.
  */
 EXPORT BOOL
-isphony(obj)
-	obj_t	*obj;
+isphony(obj_t *obj)
 {
 	list_t	*l;
 
@@ -282,9 +282,7 @@ isphony(obj)
  * Find pattern rule for 'name' starting at 'prule' in rules list.
  */
 LOCAL patr_t *
-_pattern_rule(prule, name)
-	register patr_t	*prule;
-	register char	*name;
+_pattern_rule(register patr_t *prule, register char *name)
 {
 	register char	*p;
 
@@ -337,8 +335,7 @@ _pattern_rule(prule, name)
  * Find pattern rule for 'obj' ... not yet ready.
  */
 LOCAL obj_t *
-pattern_rule(obj)
-	obj_t	*obj;
+pattern_rule(obj_t *obj)
 {
 	/*
 	 * XXX Hack for now (cast to obj_t *), should return prule.
@@ -353,9 +350,7 @@ pattern_rule(obj)
  * corresponding source and a rule to compile it.
  */
 LOCAL obj_t *
-suffix_rule(obj, rtypep)
-	register obj_t	*obj;
-		int	*rtypep;
+suffix_rule(register obj_t *obj, int *rtypep)
 {
 	list_t	*l;
 	list_t	*l2;
@@ -421,8 +416,7 @@ suffix_rule(obj, rtypep)
 }
 
 LOCAL void
-suffix_warn(obj)
-	obj_t	*obj;
+suffix_warn(obj_t *obj)
 {
 	list_t	*l;
 
@@ -448,8 +442,7 @@ suffix_warn(obj)
  * corresponding source and a rule to compile it.
  */
 LOCAL obj_t *
-ssuffix_rule(obj)
-	register obj_t	*obj;
+ssuffix_rule(register obj_t *obj)
 {
 	register obj_t *rule;
 		char	*ext;
@@ -481,9 +474,7 @@ ssuffix_rule(obj)
  * Check if a default rules exists for the target.
  */
 LOCAL obj_t *
-default_rule(obj, rtypep)
-	obj_t	*obj;
-	int	*rtypep;
+default_rule(obj_t *obj, int *rtypep)
 {
 	obj_t *rule;
 
@@ -530,9 +521,7 @@ default_rule(obj, rtypep)
  * Return the nth element of a list.
  */
 EXPORT list_t *
-list_nth(list, n)
-	register list_t *list;
-		int	n;
+list_nth(register list_t *list, int n)
 {
 	if (n < 0)
 		return ((list_t *)NULL);
@@ -555,12 +544,7 @@ list_nth(list, n)
  *		other	Allocated new path
  */
 EXPORT char *
-build_path(level, name, namelen, path, psize)
-	int	level;
-	char	*name;
-	size_t	namelen;
-	char	*path;
-	size_t	psize;
+build_path(int level, char *name, size_t namelen, char *path, size_t psize)
 {
 	list_t *lp;
 	char	*dir_name = (char *)NULL;
@@ -592,9 +576,7 @@ build_path(level, name, namelen, path, psize)
 }
 
 LOCAL void
-etoolong(topic, name)
-	char	*topic;
-	char	*name;
+etoolong(char *topic, char *name)
 {
 	comerrno(EX_BAD, "String too long, could not %s for '%s'.\n",
 			topic, name);
@@ -623,8 +605,7 @@ static char *sub_ptr = (char *)NULL;
 #define	wason_gbuf(p)	((p) >= sb && (p) < sbe)
 
 LOCAL void
-grant_gbuf(size)
-	int	size;
+grant_gbuf(int size)
 {
 	/*
 	 * In order to simplify code we add the space needed for the null byte.
@@ -639,9 +620,7 @@ grant_gbuf(size)
  * Put a string bounded by size into the growable buffer.
  */
 LOCAL void
-sub_put(chunk, size)
-	char	*chunk;
-	int	size;
+sub_put(char *chunk, int size)
 {
 	char	*sb = gbuf;
 	char	*sbe = gbufend;
@@ -659,8 +638,7 @@ sub_put(chunk, size)
  * Put a single character into the growable buffer.
  */
 LOCAL void
-sub_c_put(c)
-	int	c;
+sub_c_put(int c)
 {
 	grant_gbuf(1);
 	*sub_ptr++ = c & 0xFF;
@@ -671,8 +649,7 @@ sub_c_put(c)
  * Put a string bounded by strlen() into the growable buffer.
  */
 LOCAL void
-sub_s_put(chunk)
-	char	*chunk;
+sub_s_put(char *chunk)
 {
 	sub_put(chunk, strlen(chunk));
 }
@@ -686,10 +663,7 @@ sub_s_put(chunk)
  * Return FALSE if no more list elements are available.
  */
 LOCAL BOOL
-sub_arg(n, depends, target)
-	int	n;
-	list_t	*depends;
-	obj_t	*target;
+sub_arg(int n, list_t *depends, obj_t *target)
 {
 	register obj_t	*obj;
 		char	arg[TYPICAL_NAMEMAX];
@@ -732,11 +706,10 @@ sub_arg(n, depends, target)
  * The buffer is used as stack to allow recursive substitution.
  */
 EXPORT char *
-substitute(cmd, obj, source, suffix)
-	register char	*cmd;		/* The text to substitute	*/
-		obj_t	*obj;		/* The current target or NullObj */
-		obj_t	*source;	/* Implicit source		*/
-		char	*suffix;	/* Suffix for implicit source	*/
+substitute(register char *cmd,		/* The text to substitute	*/
+		obj_t *obj,		/* The current target or NullObj */
+		obj_t *source,		/* Implicit source		*/
+		char *suffix)		/* Suffix for implicit source	*/
 {
 		list_t	depends;
 
@@ -755,12 +728,11 @@ static int	depth = 0;			/* Keep track of recursion   */
  */
 		/* source wird eigentlich nicht gebraucht */
 LOCAL char *
-subst(cmd, obj, source, suffix, depends)
-	register char	*cmd;		/* The text to substitute	*/
-		obj_t	*obj;		/* The current target or NullObj */
-		obj_t	*source;	/* Implicit source		*/
-		char	*suffix;	/* Suffix for implicit source	*/
-		list_t	*depends;
+subst(register char *cmd,		/* The text to substitute	*/
+		obj_t *obj,		/* The current target or NullObj */
+		obj_t *source,		/* Implicit source		*/
+		char *suffix,		/* Suffix for implicit source	*/
+		list_t *depends)
 {
 		char	*sp = sub_ptr;
 		char	*sb = gbuf;
@@ -824,13 +796,8 @@ subst(cmd, obj, source, suffix, depends)
  * Substitute dynamic macros.
  */
 LOCAL char *
-dynmac(cmd, obj, source, suffix, depends, domod)
-	char	*cmd;
-	obj_t	*obj;
-	obj_t	*source;
-	char	*suffix;
-	list_t	*depends;
-	BOOL	domod;
+dynmac(char *cmd, obj_t *obj, obj_t *source, char *suffix, list_t *depends,
+		BOOL domod)
 {
 	int	num;
 	char	_base[TYPICAL_NAMEMAX];
@@ -990,10 +957,7 @@ dynmac(cmd, obj, source, suffix, depends, domod)
 }
 
 LOCAL void
-warn_implicit(obj, mac, exp)
-	obj_t	*obj;
-	char	*mac;
-	char	*exp;
+warn_implicit(obj_t *obj, char *mac, char *exp)
 {
 	errmsgno(EX_BAD,
 	"WARNING: requesting implicit dynmac '%s' for explicit target '%s'\n",
@@ -1007,10 +971,7 @@ warn_implicit(obj, mac, exp)
 }
 
 LOCAL void
-warn_displaced(obj, mac, exp)
-	obj_t	*obj;
-	char	*mac;
-	char	*exp;
+warn_displaced(obj_t *obj, char *mac, char *exp)
 {
 	errmsgno(EX_BAD,
 	"WARNING: requesting dynmac '%s' in target definition\n",
@@ -1032,8 +993,7 @@ warn_displaced(obj, mac, exp)
  * if 'gbuf' did change or not.
  */
 LOCAL void
-extr_filenames(names)
-	char	*names;
+extr_filenames(char *names)
 {
 	char	*p;
 	char	*np;
@@ -1108,8 +1068,7 @@ extr_filenames(names)
  * if 'gbuf' did change or not.
  */
 LOCAL void
-extr_dirnames(names)
-	char	*names;
+extr_dirnames(char *names)
 {
 	char	*p;
 	char	*np;
@@ -1198,7 +1157,6 @@ extr_dirnames(names)
  * As the replacement may be a suffix rule or a pattern rule too,
  * we first must get the basic name the macro refers to.
  */
-#ifdef	PROTOTYPES
 LOCAL char *
 exp_var(
 	register char	end,			/* End character, ')' or '}'	*/
@@ -1207,16 +1165,6 @@ exp_var(
 	obj_t		*source,		/* Implicit source		*/
 	char		*suffix,		/* Suffix for implicit source	*/
 	list_t		*depends)
-#else
-LOCAL char *
-exp_var(end, cmd, obj, source, suffix, depends)
-	register char	end;
-		char	*cmd;
-		obj_t	*obj;
-		obj_t	*source;
-		char	*suffix;
-		list_t	*depends;
-#endif
 {
 		char	_name[TYPICAL_NAMEMAX];
 		char	*name = _name;
@@ -1393,8 +1341,7 @@ out:
  * Only called by printvflagmacros (make.c).
  */
 EXPORT char *
-try_expand_name(name)
-	char *name;
+try_expand_name(char *name)
 {
 	obj_t *mdef = NULL;	/* Macro definition object */
 	char  *sp = sub_ptr;	/* Start of the growable string buffer */
@@ -1420,9 +1367,7 @@ try_expand_name(name)
  * Check if s1 ends in strings s2
  */
 LOCAL char *
-rstr(s1, s2)
-	char	*s1;
-	char	*s2;
+rstr(char *s1, char *s2)
 {
 	int	l1;
 	int	l2;
@@ -1450,12 +1395,7 @@ rstr(s1, s2)
  * if 'gbuf' did change or not.
  */
 LOCAL BOOL
-patsub(name, f1, f2, t1, t2)
-	char	*name;
-	char	*f1;
-	char	*f2;
-	char	*t1;
-	char	*t2;
+patsub(char *name, char *f1, char *f2, char *t1, char *t2)
 {
 	int	l;
 	char	*p;
@@ -1526,12 +1466,7 @@ patsub(name, f1, f2, t1, t2)
  * if 'gbuf' did change or not.
  */
 LOCAL void
-patssub(name, f1, f2, t1, t2)
-	char	*name;
-	char	*f1;
-	char	*f2;
-	char	*t1;
-	char	*t2;
+patssub(char *name, char *f1, char *f2, char *t1, char *t2)
 {
 	char	*osp = name;
 	char	*sp = sub_ptr;
@@ -1564,12 +1499,7 @@ patssub(name, f1, f2, t1, t2)
  * if 'gbuf' did change or not.
  */
 LOCAL void
-patmsub(name, f1, f2, t1, t2)
-	char	*name;
-	char	*f1;
-	char	*f2;
-	char	*t1;
-	char	*t2;
+patmsub(char *name, char *f1, char *f2, char *t1, char *t2)
 {
 	char	*osp = name;
 	char	*sp = sub_ptr;
@@ -1649,12 +1579,7 @@ patmsub(name, f1, f2, t1, t2)
  * if this is a pattern macro (pref1%suf1=pref1%suf2) tp1 will point to NULL.
  */
 LOCAL void
-parsepat(pat, fp1, fp2, tp1, tp2)
-	char	*pat;
-	char	**fp1;
-	char	**fp2;
-	char	**tp1;
-	char	**tp2;
+parsepat(char *pat, char **fp1, char **fp2, char **tp1, char **tp2)
 {
 	char	*f1;
 	char	*f2;
@@ -1699,8 +1624,7 @@ parsepat(pat, fp1, fp2, tp1, tp2)
  * Call shell command and capture the outpout in the growable buffer.
  */
 EXPORT char *
-shout(cmd)
-	char	*cmd;
+shout(char *cmd)
 {
 	FILE	*f;
 	int	c;
@@ -1737,12 +1661,8 @@ shout(cmd)
  * Substitute a shell command output
  */
 LOCAL char *
-shsub(l, obj, source, suffix, depends)
-	register list_t *l;
-		obj_t	*obj;
-		obj_t	*source;
-		char	*suffix;
-		list_t  *depends;
+shsub(register list_t *l, obj_t *obj, obj_t *source, char *suffix,
+		list_t *depends)
 {
 	char	*sptr = sub_ptr;
 	char	*sbuf = gbuf;
@@ -1770,13 +1690,12 @@ shsub(l, obj, source, suffix, depends)
  * Expand a macro for which the name is explicitly known.
  */
 LOCAL void
-exp_name(name, obj, source, suffix, depends, pat)
-		char	*name;		/* The macro name		*/
-		obj_t	*obj;		/* The current target or NullObj */
-		obj_t	*source;	/* Implicit source		*/
-		char	*suffix;	/* Suffix for implicit source	*/
-		list_t  *depends;
-		char	*pat;		/* Replacement pattern		*/
+exp_name(char *name,			/* The macro name		*/
+		obj_t *obj,		/* The current target or NullObj */
+		obj_t *source,		/* Implicit source		*/
+		char *suffix,		/* Suffix for implicit source	*/
+		list_t *depends,
+		char *pat)		/* Replacement pattern		*/
 {
 	register list_t	*l = NULL;
 		obj_t	*o = NULL;
@@ -1948,8 +1867,7 @@ exp_name(name, obj, source, suffix, depends, pat)
  * to the main base object.
  */
 LOCAL void
-dcolon_time(obj)
-	register obj_t	*obj;
+dcolon_time(register obj_t *obj)
 {
 #ifdef	__really_needed__
 	if (VALIDTIME(obj->o_node->o_date))
@@ -1973,10 +1891,7 @@ dcolon_time(obj)
  * Before .SEARCHLIST is searched, look for "." and .OBJDIR
  */
 LOCAL date_t
-searchobj(obj, maxlevel, mode)
-	register obj_t	*obj;
-		int	maxlevel;
-		int	mode;
+searchobj(register obj_t *obj, int maxlevel, int mode)
 {
 		char	name[TYPICAL_NAMEMAX];
 		char	*namep = NULL;
@@ -2065,13 +1980,8 @@ searchobj(obj, maxlevel, mode)
  * Find a source file for a given object file, use pattern matching rules.
  */
 LOCAL obj_t *
-patr_src(name, prule, rtypep, suffixp, pcmd, dlev)
-	char	*name;
-	patr_t	*prule;
-	int	*rtypep;
-	char	**suffixp;
-	cmd_t	**pcmd;
-	int	dlev;
+patr_src(char *name, patr_t *prule, int *rtypep, char **suffixp, cmd_t **pcmd,
+		int dlev)
 {
 		char	*xname;
 	register obj_t	*source;
@@ -2193,13 +2103,8 @@ out:
  * Loop over all possible source names for all possible target suffixes.
  */
 LOCAL obj_t *
-suff_src(name, rule, rtypep, suffixp, pcmd, dlev)
-	char	*name;
-	obj_t	*rule;
-	int	*rtypep;
-	char	**suffixp;
-	cmd_t	**pcmd;
-	int	dlev;
+suff_src(char *name, obj_t *rule, int *rtypep, char **suffixp, cmd_t **pcmd,
+		int dlev)
 {
 	register list_t	*suf;		/* List of possible suffixes */
 	register obj_t	*source;
@@ -2232,11 +2137,7 @@ suff_src(name, rule, rtypep, suffixp, pcmd, dlev)
  * Loop over all possible source names for one given target suffix.
  */
 LOCAL obj_t *
-one_suff_src(name, suffix, pcmd, dlev)
-	char	*name;
-	char	*suffix;
-	cmd_t	**pcmd;
-	int	dlev;
+one_suff_src(char *name, char *suffix, cmd_t **pcmd, int dlev)
 {
 	register list_t	*suf;		/* List of possible suffixes */
 	register obj_t	*o;
@@ -2358,13 +2259,8 @@ one_suff_src(name, suffix, pcmd, dlev)
  * Find a source file for a given object file, use simple suffix rules.
  */
 LOCAL obj_t *
-ssuff_src(name, rule, rtypep, suffixp, pcmd, dlev)
-	char	*name;
-	obj_t	*rule;
-	int	*rtypep;
-	char	**suffixp;
-	cmd_t	**pcmd;
-	int	dlev;
+ssuff_src(char *name, obj_t *rule, int *rtypep, char **suffixp, cmd_t **pcmd,
+		int dlev)
 {
 	register list_t	*suf = rule->o_list;	/* List of possible suffixes */
 	register cmd_t	*cmd = rule->o_cmd;	/* List of implicit commands */
@@ -2458,13 +2354,8 @@ LOCAL obj_t	*BadObj;
  * Find a source file for a given object file.
  */
 LOCAL obj_t *
-findsrc(obj, rule, rtypep, suffixp, pcmd, dlev)
-	obj_t	*obj;
-	obj_t	*rule;
-	int	*rtypep;
-	char	**suffixp;
-	cmd_t	**pcmd;
-	int	dlev;
+findsrc(obj_t *obj, obj_t *rule, int *rtypep, char **suffixp, cmd_t **pcmd,
+		int dlev)
 {
 	int	rtype = *rtypep;
 
@@ -2514,13 +2405,8 @@ findsrc(obj, rule, rtypep, suffixp, pcmd, dlev)
  * Process a target with no explicit command list.
  */
 LOCAL date_t
-default_cmd(obj, depname, deptime, deplevel, must_exist, dlev)
-	register obj_t	*obj;
-		char	*depname;
-		date_t	deptime;
-		int	deplevel;
-		BOOL	must_exist;
-		int	dlev;
+default_cmd(register obj_t *obj, char *depname, date_t deptime, int deplevel,
+		BOOL must_exist, int dlev)
 {
 	obj_t	*rule = (obj_t *)NULL;
 	obj_t	*source;
@@ -2719,10 +2605,7 @@ badtime:
  * In this case, findsrc will try other suffixes in the implicit rules.
  */
 LOCAL date_t
-make(obj, must_exist, dlev)
-	register obj_t	*obj;
-		BOOL	must_exist;
-		int	dlev;
+make(register obj_t *obj, BOOL must_exist, int dlev)
 {
 		char	*depname = 0;
 		date_t	deptime = NOTIME;
@@ -2863,8 +2746,7 @@ make(obj, must_exist, dlev)
  * otherwise the named target is made.
  */
 EXPORT BOOL
-domake(name)
-	char	*name;
+domake(char *name)
 {
 	date_t	mtime;
 
@@ -2910,9 +2792,7 @@ domake(name)
  * dependency (e.g. .INIT and included files).
  */
 EXPORT BOOL
-omake(obj, must_exist)
-	obj_t	*obj;
-	BOOL	must_exist;
+omake(obj_t *obj, BOOL must_exist)
 {
 	date_t	mtime;
 
@@ -2937,9 +2817,7 @@ omake(obj, must_exist)
  * First do an objlook(name), then make it using omake.
  */
 EXPORT BOOL
-xmake(name, must_exist)
-	char	*name;
-	BOOL	must_exist;
+xmake(char *name, BOOL must_exist)
 {
 	obj_t	*o;
 

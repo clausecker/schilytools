@@ -41,50 +41,52 @@ static	UConst char sccsid[] =
 #endif
 
 
-EXPORT	void	parsefile	__PR((void));
-LOCAL	void	define_obj	__PR((obj_t * obj, int n, int objcnt, int type, list_t * dep, cmd_t * cmd));
-LOCAL	obj_t	*define_dcolon	__PR((obj_t *obj));
-LOCAL	void	listappend	__PR((obj_t *obj, list_t *dep));
-LOCAL	void	define_patrule	__PR((obj_t * obj, list_t * dep, cmd_t * cmd, int type));
-LOCAL	void	print_patrules	__PR((FILE *f));
-LOCAL	obj_t	*check_ssuffrule __PR((obj_t *obj, list_t *dep));
-EXPORT	char	*get_var	__PR((char *name));
-EXPORT	void	define_var	__PR((char *name, char *val));
-LOCAL	int	getobjname	__PR((void));
-LOCAL	obj_t	*getobj		__PR((void));
-LOCAL	int	getname		__PR((int type));
-LOCAL	obj_t	*getnam		__PR((int type));
-LOCAL	int	getln		__PR((void));
-LOCAL	list_t	**listcat	__PR((obj_t * obj, list_t ** tail));
-LOCAL	list_t	**mklist	__PR((char *line, list_t ** tail, BOOL doexpand));
-LOCAL	list_t	*cplist		__PR((list_t * l));
-LOCAL	list_t	**exp_list	__PR((obj_t * o, list_t ** tail));
-LOCAL	list_t	*getlist	__PR((int *typep));
-LOCAL	BOOL	is_shvar	__PR((obj_t ** op, int *typep, list_t *** tailp));
-LOCAL	list_t	*getshvar	__PR((int *typep));
-LOCAL	cmd_t	*getcmd		__PR((void));
-LOCAL	int	exp_ovec	__PR((obj_t ** ovec, int objcnt));
-LOCAL	int	read_ovec	__PR((obj_t ** ovec, int *typep));
-EXPORT	list_t	*cvtvpath	__PR((list_t *l));
-EXPORT	BOOL	is_inlist	__PR((char *objname, char *name));
-LOCAL	BOOL	obj_in_list	__PR((obj_t *obj, list_t *l));
-EXPORT	BOOL	nowarn		__PR((char *name));
-LOCAL	void	warn		__PR((char *, ...)) __printflike__(1, 2);
-LOCAL	void	exerror		__PR((char *, ...)) __printflike__(1, 2);
-LOCAL	obj_t	*_objlook	__PR((obj_t *table[], char *name, BOOL create));
-EXPORT	obj_t	*objlook	__PR((char *name, BOOL create));
-EXPORT	list_t	*objlist	__PR((char *name));
-EXPORT	obj_t	*ssufflook	__PR((char *name, BOOL create));
-EXPORT	BOOL	check_ssufftab	__PR((void));
-LOCAL	void	clear_ssufftab	__PR((void));
-LOCAL	BOOL	is_suffix_rule	__PR((obj_t *obj));
-LOCAL	void	prvar		__PR((obj_t * p));
-LOCAL	void	ptree		__PR((obj_t * p, int n));
-EXPORT	void	printtree	__PR((void));
-EXPORT	void	probj		__PR((FILE *f, obj_t * o, int type, int dosuff));
-EXPORT	void	prtree		__PR((void));
-LOCAL	char	*typestr	__PR((int type));
-LOCAL	void	printobj	__PR((FILE *f, obj_t ** ovec, int objcnt, int type, list_t * deplist, cmd_t * cmdlist));
+EXPORT	void	parsefile(void);
+LOCAL	void	define_obj(obj_t *obj, int n, int objcnt, int type,
+			list_t *dep, cmd_t *cmd);
+LOCAL	obj_t	*define_dcolon(obj_t *obj);
+LOCAL	void	listappend(obj_t *obj, list_t *dep);
+LOCAL	void	define_patrule(obj_t *obj, list_t *dep, cmd_t *cmd, int type);
+LOCAL	void	print_patrules(FILE *f);
+LOCAL	obj_t	*check_ssuffrule(obj_t *obj, list_t *dep);
+EXPORT	char	*get_var(char *name);
+EXPORT	void	define_var(char *name, char *val);
+LOCAL	int	getobjname(void);
+LOCAL	obj_t	*getobj(void);
+LOCAL	int	getname(int type);
+LOCAL	obj_t	*getnam(int type);
+LOCAL	int	getln(void);
+LOCAL	list_t	**listcat(obj_t *obj, list_t **tail);
+LOCAL	list_t	**mklist(char *line, list_t **tail, BOOL doexpand);
+LOCAL	list_t	*cplist(list_t *l);
+LOCAL	list_t	**exp_list(obj_t *o, list_t **tail);
+LOCAL	list_t	*getlist(int *typep);
+LOCAL	BOOL	is_shvar(obj_t **op, int *typep, list_t ***tailp);
+LOCAL	list_t	*getshvar(int *typep);
+LOCAL	cmd_t	*getcmd(void);
+LOCAL	int	exp_ovec(obj_t **ovec, int objcnt);
+LOCAL	int	read_ovec(obj_t **ovec, int *typep);
+EXPORT	list_t	*cvtvpath(list_t *l);
+EXPORT	BOOL	is_inlist(char *objname, char *name);
+LOCAL	BOOL	obj_in_list(obj_t *obj, list_t *l);
+EXPORT	BOOL	nowarn(char *name);
+LOCAL	void	warn(char *, ...) __printflike__(1, 2);
+LOCAL	void	exerror(char *, ...) __printflike__(1, 2);
+LOCAL	obj_t	*_objlook(obj_t *table[], char *name, BOOL create);
+EXPORT	obj_t	*objlook(char *name, BOOL create);
+EXPORT	list_t	*objlist(char *name);
+EXPORT	obj_t	*ssufflook(char *name, BOOL create);
+EXPORT	BOOL	check_ssufftab(void);
+LOCAL	void	clear_ssufftab(void);
+LOCAL	BOOL	is_suffix_rule(obj_t *obj);
+LOCAL	void	prvar(obj_t *p);
+LOCAL	void	ptree(obj_t *p, int n);
+EXPORT	void	printtree(void);
+EXPORT	void	probj(FILE *f, obj_t *o, int type, int dosuff);
+EXPORT	void	prtree(void);
+LOCAL	char	*typestr(int type);
+LOCAL	void	printobj(FILE *f, obj_t **ovec, int objcnt, int type,
+			list_t *deplist, cmd_t *cmdlist);
 
 /*
  *	parse the dependency file
@@ -99,7 +101,7 @@ LOCAL	void	printobj	__PR((FILE *f, obj_t ** ovec, int objcnt, int type, list_t *
  *	<macro> :sh= <shell command>
  */
 EXPORT void
-parsefile()
+parsefile(void)
 {
 	int	i, objcnt;
 	int	type = 0;	/* init to make GCC quiet */
@@ -267,13 +269,8 @@ printf("\n");
  * a different file.
  */
 LOCAL void
-define_obj(obj, n, objcnt, type, dep, cmd)
-	register obj_t	*obj;
-		int	n;
-		int	objcnt;
-		int	type;
-	register list_t	*dep;
-		cmd_t	*cmd;
+define_obj(register obj_t *obj, int n, int objcnt, int type,
+		register list_t *dep, cmd_t *cmd)
 {
 	/*
 	 * For a conditional macro assignment ?=, we do nothing if the
@@ -413,8 +410,7 @@ define_obj(obj, n, objcnt, type, dep, cmd)
  *		cmd_c
  */
 LOCAL obj_t *
-define_dcolon(obj)
-	register obj_t	*obj;
+define_dcolon(register obj_t *obj)
 {
 static	int	serial = 0;
 	obj_t	*o;
@@ -449,9 +445,7 @@ static	int	serial = 0;
  * ignore them if they are already in the list.
  */
 LOCAL void
-listappend(obj, dep)
-	register obj_t	*obj;
-	register list_t	*dep;
+listappend(register obj_t *obj, register list_t *dep)
 {
 	if (dep == NULL && obj->o_name[0] == '.' &&
 	    streql(obj->o_name, ".SSUFFIX_RULES"))
@@ -501,11 +495,7 @@ patr_t	**pattail = &Patrules;
  * Parse a pattern rule definition. This is a special type of implicit rules.
  */
 LOCAL void
-define_patrule(obj, dep, cmd, type)
-	obj_t	*obj;
-	list_t	*dep;
-	cmd_t	*cmd;
-	int	type;
+define_patrule(obj_t *obj, list_t *dep, cmd_t *cmd, int type)
 {
 	patr_t	*p;
 	char	*s;
@@ -564,8 +554,7 @@ define_patrule(obj, dep, cmd, type)
  * Print the complete list of pattern rules.
  */
 LOCAL void
-print_patrules(f)
-	FILE	*f;
+print_patrules(FILE *f)
 {
 	patr_t	*p = Patrules;
 	cmd_t	*c;
@@ -593,9 +582,7 @@ print_patrules(f)
  * In case we found a simple suffix rule definition, return a new obj_t *.
  */
 LOCAL obj_t *
-check_ssuffrule(obj, dep)
-	obj_t	*obj;
-	list_t	*dep;
+check_ssuffrule(obj_t *obj, list_t *dep)
 {
 	register char	*name = obj->o_name;
 	register list_t	*l;
@@ -629,8 +616,7 @@ check_ssuffrule(obj, dep)
  * Get the macro value as in the form macro=value.
  */
 EXPORT char *
-get_var(name)
-	char	*name;
+get_var(char *name)
 {
 	obj_t	*o = objlook(name, FALSE);
 
@@ -647,9 +633,7 @@ get_var(name)
  * Value may only be one word.
  */
 EXPORT void
-define_var(name, val)
-	char	*name;
-	char	*val;
+define_var(char *name, char *val)
 {
 	obj_t	*o;
 	obj_t	*ov;
@@ -679,9 +663,7 @@ define_var(name, val)
  * Vallist may be a list of words that is white space separated in one string.
  */
 EXPORT void
-define_lvar(name, vallist)
-	char	*name;
-	char	*vallist;
+define_lvar(char *name, char *vallist)
 {
 	obj_t	*o;
 	obj_t	*ov;
@@ -723,7 +705,7 @@ varvaln(name, n)
  * Returns the length of the word.
  */
 LOCAL int
-getobjname()
+getobjname(void)
 {
 	register char	*p = gbuf;
 	register int	beg = 0;
@@ -779,8 +761,8 @@ getobjname()
 /*
  * Read a target file name.
  */
-LOCAL obj_t
-*getobj()
+LOCAL obj_t *
+getobj(void)
 {
 	return (getobjname() ? objlook(gbuf, TRUE) : (obj_t *) NULL);
 }
@@ -791,8 +773,7 @@ LOCAL obj_t
  * Returns the length of the word.
  */
 LOCAL int
-getname(type)
-	int	type;
+getname(int type)
 {
 	register char	*p = gbuf;
 	register int	beg = 0;
@@ -854,8 +835,7 @@ getname(type)
  * Read a dependency file name.
  */
 LOCAL obj_t *
-getnam(type)
-	int	type;
+getnam(int type)
 {
 	return (getname(type) ? objlook(gbuf, TRUE) : (obj_t *) NULL);
 }
@@ -865,7 +845,7 @@ getnam(type)
  * Returns the length of the string.
  */
 LOCAL int
-getln()
+getln(void)
 {
 	register char	*p = gbuf;
 
@@ -893,9 +873,7 @@ getln()
  * Add one new object to the end of a list of objects.
  */
 LOCAL list_t **
-listcat(obj, tail)
-	obj_t	*obj;
-	list_t	**tail;
+listcat(obj_t *obj, list_t **tail)
 {
 	list_t	*item;
 
@@ -910,10 +888,7 @@ listcat(obj, tail)
  * and cutting it at whitespaces.
  */
 LOCAL list_t **
-mklist(line, tail, doexpand)
-	register char	*line;
-	register list_t	**tail;
-		BOOL	doexpand;
+mklist(register char *line, register list_t **tail, BOOL doexpand)
 {
 	register obj_t	*o;
 	register char	*p;
@@ -954,8 +929,7 @@ mklist(line, tail, doexpand)
  * Generate new list pointers and re-use the old obj pointers.
  */
 LOCAL list_t *
-cplist(l)
-	list_t	*l;
+cplist(list_t *l)
 {
 		list_t	*list;
 	register list_t	**tail = &list;
@@ -976,9 +950,7 @@ EXPORT	BOOL	in_varassign;
  * Add the new objects to the end of a list of objects.
  */
 LOCAL list_t **
-exp_list(o, tail)
-	obj_t	*o;
-	list_t	**tail;
+exp_list(obj_t *o, list_t **tail)
 {
 	char	*name;
 	char	*xname;
@@ -1011,8 +983,7 @@ exp_list(o, tail)
  * Add the new objects to the end of a list of objects.
  */
 LOCAL list_t *
-exp_olist(l)
-	list_t	*l;
+exp_olist(list_t *l)
 {
 	list_t	*list;
 	list_t	**tail = &list;
@@ -1030,8 +1001,7 @@ exp_olist(l)
  * Read a list of dependency file names.
  */
 LOCAL list_t *
-getlist(typep)
-	int	*typep;
+getlist(int *typep)
 {
 	list_t	*list;
 	list_t	**tail = &list;
@@ -1089,10 +1059,7 @@ getlist(typep)
  * Check if a definition for immediate shell expansion follows.
  */
 LOCAL BOOL
-is_shvar(op, typep, tailp)
-	obj_t	**op;
-	int	*typep;
-	list_t	***tailp;
+is_shvar(obj_t **op, int *typep, list_t ***tailp)
 {
 	obj_t	*o = *op;
 
@@ -1122,8 +1089,7 @@ is_shvar(op, typep, tailp)
  * read a line and expand by shell
  */
 LOCAL list_t *
-getshvar(typep)
-	int	*typep;
+getshvar(int *typep)
 {
 		list_t	*list;
 	register list_t	**tail = &list;
@@ -1142,7 +1108,7 @@ getshvar(typep)
  * Read a list of command lines that follow a dependency list.
  */
 LOCAL cmd_t *
-getcmd()
+getcmd(void)
 {
 		cmd_t	*list;
 	register cmd_t	*item, **tail = &list;
@@ -1196,9 +1162,7 @@ getcmd()
  * Expand a list of target names using make macro definitions.
  */
 LOCAL int
-exp_ovec(ovec, objcnt)
-	obj_t	*ovec[];
-	int	objcnt;
+exp_ovec(obj_t *ovec[], int objcnt)
 {
 		list_t	*list;
 		list_t	*l;
@@ -1236,9 +1200,7 @@ exp_ovec(ovec, objcnt)
  * Stop if ':', '=', ',' or space is found.
  */
 LOCAL int
-read_ovec(ovec, typep)
-	obj_t	*ovec[];
-	int	*typep;
+read_ovec(obj_t *ovec[], int *typep)
 {
 	obj_t	*o;
 	int	objcnt;
@@ -1364,8 +1326,7 @@ read_ovec(ovec, typep)
  *
  */
 EXPORT list_t *
-cvtvpath(l)
-	list_t	*l;
+cvtvpath(list_t *l)
 {
 	list_t	*lsave;
 	list_t	*list = (list_t *)0;
@@ -1402,9 +1363,7 @@ cvtvpath(l)
 
 
 EXPORT BOOL
-is_inlist(objname, name)
-	char	*objname;
-	char	*name;
+is_inlist(char *objname, char *name)
 {
 	list_t	*l;
 
@@ -1416,9 +1375,7 @@ is_inlist(objname, name)
 }
 
 LOCAL BOOL
-obj_in_list(obj, l)
-	register obj_t	*obj;
-	register list_t	*l;
+obj_in_list(register obj_t *obj, register list_t *l)
 {
 	while (l) {
 		if (obj == l->l_obj)
@@ -1429,8 +1386,7 @@ obj_in_list(obj, l)
 }
 
 EXPORT BOOL
-nowarn(name)
-	char	*name;
+nowarn(char *name)
 {
 	return (is_inlist(".NO_WARN", name));
 }
@@ -1446,23 +1402,12 @@ nowarn(name)
  */
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 LOCAL void
 warn(char *msg, ...)
-#else
-LOCAL void
-warn(msg, va_alist)
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	if (!No_Warn)
 		errmsgno(EX_BAD,
 			"WARNING: %r in line %d col %d of '%s'\n", msg, args,
@@ -1475,24 +1420,13 @@ warn(msg, va_alist)
  */
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 LOCAL void
 exerror(char *msg, ...)
-#else
-LOCAL void
-exerror(msg, va_alist)
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	len;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	errmsgno(EX_BAD, "%r in line %d col %d of '%s'\n", msg, args,
 			lineno, col, mfname);
 	va_end(args);
@@ -1528,10 +1462,7 @@ EXPORT	obj_t	*NullObj;
  * First look up in hash table then do binary search.
  */
 LOCAL obj_t *
-_objlook(table, name, create)
-	obj_t	*table[];
-	char	*name;
-	BOOL	create;
+_objlook(obj_t *table[], char *name, BOOL create)
 {
 	register obj_t	**pp;
 	register obj_t	*p;
@@ -1577,16 +1508,13 @@ _objlook(table, name, create)
  * Look up name in ObjTab.
  */
 EXPORT obj_t *
-objlook(name, create)
-	char	*name;
-	BOOL	create;
+objlook(char *name, BOOL create)
 {
 	return (_objlook(ObjTab, name, create));
 }
 
 EXPORT list_t *
-objlist(name)
-	char	*name;
+objlist(char *name)
 {
 	obj_t	*o;
 
@@ -1599,9 +1527,7 @@ objlist(name)
  * Look up name in SuffTab.
  */
 EXPORT obj_t *
-ssufflook(name, create)
-	char	*name;
-	BOOL	create;
+ssufflook(char *name, BOOL create)
 {
 	return (_objlook(SuffTab, name, create));
 }
@@ -1610,7 +1536,7 @@ ssufflook(name, create)
  * Check is SuffTab contains any entry.
  */
 EXPORT BOOL
-check_ssufftab()
+check_ssufftab(void)
 {
 	int	i;
 
@@ -1624,7 +1550,7 @@ check_ssufftab()
  * Clear all entries in SuffTab.
  */
 LOCAL void
-clear_ssufftab()
+clear_ssufftab(void)
 {
 	int	i;
 
@@ -1639,8 +1565,7 @@ clear_ssufftab()
  * or a concatenation of two .SUFFIXES.
  */
 LOCAL BOOL
-is_suffix_rule(obj)
-	register obj_t	*obj;
+is_suffix_rule(register obj_t *obj)
 {
 	list_t	*l;
 	list_t	*l2;
@@ -1673,8 +1598,7 @@ is_suffix_rule(obj)
  * Used by ptree() to print one single object.
  */
 LOCAL void
-prvar(p)
-	register obj_t	*p;
+prvar(register obj_t *p)
 {
 	register list_t	*q;
 	register cmd_t	*c;
@@ -1694,9 +1618,7 @@ prvar(p)
  * Currently only used by printtree() to implement the -probj option.
  */
 LOCAL void
-ptree(p, n)
-	register obj_t	*p;
-		int	n;
+ptree(register obj_t *p, int n)
 {
 	register int	i;
 
@@ -1712,7 +1634,7 @@ ptree(p, n)
  * Used by -probj Flag
  */
 EXPORT void
-printtree()
+printtree(void)
 {
 	int	i;
 
@@ -1729,11 +1651,7 @@ printtree()
 #define	SUFF_NONE	0	/* Print only plain target rules */
 #define	SUFF_ANY	-1	/* Print without filtering	*/
 EXPORT void
-probj(f, o, type, dosuff)
-	FILE	*f;
-	obj_t	*o;
-	int	type;
-	int	dosuff;
+probj(FILE *f, obj_t *o, int type, int dosuff)
 {
 	for (; o; o = o->o_right) {
 		probj(f, o->o_left, type, dosuff);
@@ -1766,7 +1684,7 @@ probj(f, o, type, dosuff)
  * Used by -p Flag, called from main().
  */
 EXPORT void
-prtree()
+prtree(void)
 {
 	int	i;
 
@@ -1802,8 +1720,7 @@ prtree()
  * Convert the object type into a human readable string.
  */
 LOCAL char *
-typestr(type)
-	int	type;
+typestr(int type)
 {
 	if (type == 0)
 		return ("(%)");
@@ -1836,13 +1753,8 @@ typestr(type)
  * This is the central routine to print an object.
  */
 LOCAL void
-printobj(f, ovec, objcnt, type, deplist, cmdlist)
-	FILE	*f;
-	obj_t	*ovec[];
-	int	objcnt;
-	int	type;
-	list_t	*deplist;
-	cmd_t	*cmdlist;
+printobj(FILE *f, obj_t *ovec[], int objcnt, int type,
+		list_t *deplist, cmd_t *cmdlist)
 {
 	register	list_t	*l;
 	register	cmd_t	*c;

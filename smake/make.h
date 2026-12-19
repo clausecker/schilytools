@@ -241,95 +241,93 @@ typedef struct patrule {
 /*
  * make.c
  */
-extern	void	usage		__PR((int exitcode));
-extern	void	setup_dotvars	__PR((void));
-extern	char	*searchtype	__PR((int mode));
-extern	void	doexport	__PR((char *));
-extern	void	dounexport	__PR((char *));
-extern	int	move_tgt	__PR((obj_t * from));
-extern	BOOL	touch_file	__PR((char * name));
-extern	date_t	gftime		__PR((char * file));
-extern	Llong	gfileid		__PR((char * file));
-extern	char	*prtime		__PR((date_t  date));
-extern	char	*curwdir	__PR((void));
+extern	void	usage(int exitcode);
+extern	void	setup_dotvars(void);
+extern	char	*searchtype(int mode);
+extern	void	doexport(char *);
+extern	void	dounexport(char *);
+extern	int	move_tgt(obj_t *from);
+extern	BOOL	touch_file(char *name);
+extern	date_t	gftime(char *file);
+extern	Llong	gfileid(char *file);
+extern	char	*prtime(date_t date);
+extern	char	*curwdir(void);
 
 /*
  * archconf.c
  */
-extern	void	setup_arch	__PR((void));
+extern	void	setup_arch(void);
 
 /*
  * readfile.c
  */
-extern	BOOL	istext		__PR((int c));
-extern	char	*gtext		__PR((char * s));
-extern	char	*peekrdbuf	__PR((void));
-extern	char	*getrdbuf	__PR((void));
-extern	int	getrdbufsize	__PR((void));
-extern	void	setincmd	__PR((BOOL isincmd));
-extern	void	getch		__PR((void));
-extern	int	peekch		__PR((void));
-extern	void	ungetch		__PR((int c));
-extern	void	skipline	__PR((void));
-extern	void	readstring	__PR((char * str, char * strname));
-extern	void	readfile	__PR((char * name, BOOL  must_exist));
-extern	void	doinclude	__PR((char * name, BOOL  must_exist));
-extern	void	makeincs	__PR((void));
+extern	BOOL	istext(int c);
+extern	char	*gtext(char *s);
+extern	char	*peekrdbuf(void);
+extern	char	*getrdbuf(void);
+extern	int	getrdbufsize(void);
+extern	void	setincmd(BOOL isincmd);
+extern	void	getch(void);
+extern	int	peekch(void);
+extern	void	ungetch(int c);
+extern	void	skipline(void);
+extern	void	readstring(char *str, char *strname);
+extern	void	readfile(char *name, BOOL must_exist);
+extern	void	doinclude(char *name, BOOL must_exist);
+extern	void	makeincs(void);
 
 /*
  * parse.c
  */
-extern	void	parsefile	__PR((void));
-extern	char	*get_var	__PR((char *name));
-extern	void	define_var	__PR((char *name, char *val));
-extern	list_t	*cvtvpath	__PR((list_t *l));
-extern	BOOL	is_inlist	__PR((char *objname, char *name));
-extern	BOOL	nowarn		__PR((char *name));
-extern	obj_t	*objlook	__PR((char * name, BOOL  create));
-extern	list_t	*objlist	__PR((char * name));
-extern	obj_t	*ssufflook	__PR((char * name, BOOL  create));
-extern	BOOL	check_ssufftab	__PR((void));
-extern	void	printtree	__PR((void));
+extern	void	parsefile(void);
+extern	char	*get_var(char *name);
+extern	void	define_var(char *name, char *val);
+extern	list_t	*cvtvpath(list_t *l);
+extern	BOOL	is_inlist(char *objname, char *name);
+extern	BOOL	nowarn(char *name);
+extern	obj_t	*objlook(char *name, BOOL create);
+extern	list_t	*objlist(char *name);
+extern	obj_t	*ssufflook(char *name, BOOL create);
+extern	BOOL	check_ssufftab(void);
+extern	void	printtree(void);
 #ifdef	EOF
-extern	void	probj		__PR((FILE *f, obj_t * o, int type,
-						int dosuff));
+extern	void	probj(FILE *f, obj_t *o, int type, int dosuff);
 #endif
-extern	void	prtree		__PR((void));
+extern	void	prtree(void);
 
 /*
  * update.c
  */
-extern	void	initchars	__PR((void));
-extern	char	*filename	__PR((const char * name));
-extern	BOOL	isprecious	__PR((obj_t * obj));
-extern	BOOL	isphony		__PR((obj_t * obj));
-extern	list_t	*list_nth	__PR((list_t * list, int n));
-extern	char	*build_path	__PR((int level, char * ename, size_t namelen,
-						char * path, size_t psize));
-extern	char	*substitute	__PR((char * cmd, obj_t * obj, obj_t * source,
-							char *suffix));
-extern	char	*shout		__PR((char * cmd));
-extern	BOOL	domake		__PR((char * name));
-extern	BOOL	omake		__PR((obj_t * obj, BOOL  must_exist));
-extern	BOOL	xmake		__PR((char * name, BOOL  must_exist));
-extern	char	*try_expand_name	__PR((char * name));
+extern	void	initchars(void);
+extern	char	*filename(const char *name);
+extern	BOOL	isprecious(obj_t *obj);
+extern	BOOL	isphony(obj_t *obj);
+extern	list_t	*list_nth(list_t *list, int n);
+extern	char	*build_path(int level, char *ename, size_t namelen,
+				char *path, size_t psize);
+extern	char	*substitute(char *cmd, obj_t *obj, obj_t *source, char *suffix);
+extern	char	*shout(char *cmd);
+extern	BOOL	domake(char *name);
+extern	BOOL	omake(obj_t *obj, BOOL must_exist);
+extern	BOOL	xmake(char *name, BOOL must_exist);
+extern	char	*try_expand_name(char *name);
 
 /*
  * memory.c
  */
 #undef	___realloc
-extern	void	*___realloc	__PR((void *ptr, size_t size, char *msg));
+extern	void	*___realloc(void *ptr, size_t size, char *msg);
 #undef	___malloc
-extern	void	*___malloc	__PR((size_t size, char *msg));
+extern	void	*___malloc(size_t size, char *msg);
 #ifdef	DEBUG
-extern	void	prmem		__PR((void));
+extern	void	prmem(void);
 #endif
-extern	char	*fastalloc	__PR((unsigned int size));
-extern	void	fastfree	__PR((char *p, unsigned int size));
-extern	void	freelist	__PR((list_t *l));
-extern	char	*strsave		__PR((char *p));
-extern	char	*initgbuf	__PR((int size));
-extern	char	*growgbuf	__PR((char *p));
+extern	char	*fastalloc(unsigned int size);
+extern	void	fastfree(char *p, unsigned int size);
+extern	void	freelist(list_t *l);
+extern	char	*strsave(char *p);
+extern	char	*initgbuf(int size);
+extern	char	*growgbuf(char *p);
 
 
 /*

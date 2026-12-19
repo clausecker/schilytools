@@ -33,18 +33,18 @@ static	UConst char sccsid[] =
 #include <schily/ctype.h>
 #include "make.h"
 
-LOCAL	int	fillrdbuf	__PR((void));
-EXPORT	char	*peekrdbuf	__PR((void));
-EXPORT	char	*getrdbuf	__PR((void));
-EXPORT	int	getrdbufsize	__PR((void));
-EXPORT	void	setincmd	__PR((BOOL isincmd));
-EXPORT	void	getch		__PR((void));
-EXPORT	int	peekch		__PR((void));
-EXPORT	void	skipline	__PR((void));
-EXPORT	void	readstring	__PR((char *str, char *strname));
-EXPORT	void	readfile	__PR((char *name, BOOL must_exist));
-EXPORT	void	doinclude	__PR((char *name, BOOL must_exist));
-EXPORT	void	makeincs	__PR((void));
+LOCAL	int	fillrdbuf(void);
+EXPORT	char	*peekrdbuf(void);
+EXPORT	char	*getrdbuf(void);
+EXPORT	int	getrdbufsize(void);
+EXPORT	void	setincmd(BOOL isincmd);
+EXPORT	void	getch(void);
+EXPORT	int	peekch(void);
+EXPORT	void	skipline(void);
+EXPORT	void	readstring(char *str, char *strname);
+EXPORT	void	readfile(char *name, BOOL must_exist);
+EXPORT	void	doinclude(char *name, BOOL must_exist);
+EXPORT	void	makeincs(void);
 
 #if	defined(unix) || defined(IS_UNIX)
 #	define	RDBUF_SIZE	1024
@@ -83,7 +83,7 @@ LOCAL	char	*rd_buffer	= rdbuf;	/* a pointer to start of buf */
  * Fill or refill the read buffer that is used by the mygetc() CPP macro.
  */
 LOCAL int
-fillrdbuf()
+fillrdbuf(void)
 {
 	ssize_t	ret;
 
@@ -101,8 +101,7 @@ fillrdbuf()
 }
 
 EXPORT BOOL
-istext(c)
-	int	c;
+istext(int c)
 {
 	return (isalnum(c) || c == SLASH);
 }
@@ -111,8 +110,7 @@ istext(c)
  * Copy easy characters to speed up parsing by avoiding to call getch()
  */
 EXPORT char *
-gtext(s)
-	char	*s;
+gtext(char *s)
 {
 	register int	c = 0;		/* keep stupid gcc happy */
 	register char	*p = readbfp;
@@ -139,19 +137,19 @@ gtext(s)
 }
 
 EXPORT char *
-peekrdbuf()
+peekrdbuf(void)
 {
 	return (readbfp);
 }
 
 EXPORT char *
-getrdbuf()
+getrdbuf(void)
 {
 	return (readbfstart);
 }
 
 EXPORT int
-getrdbufsize()
+getrdbufsize(void)
 {
 	return (readbfend - readbfstart);
 }
@@ -160,8 +158,7 @@ getrdbufsize()
  * Switch the behaviour of the reader for parsing commandlines/others.
  */
 EXPORT void
-setincmd(isincmd)
-	BOOL	isincmd;
+setincmd(BOOL isincmd)
 {
 	incmd = isincmd ? TRUE:FALSE;
 }
@@ -173,7 +170,7 @@ setincmd(isincmd)
  * Count lines for error messages.
  */
 EXPORT void
-getch()
+getch(void)
 {
 	col++;
 	lastc = mygetc();
@@ -210,7 +207,7 @@ getch()
 }
 
 EXPORT int
-peekch()
+peekch(void)
 {
 	return (mypeekc());
 }
@@ -219,8 +216,7 @@ peekch()
  * Unget a character.
  */
 EXPORT void
-ungetch(c)
-	int	c;
+ungetch(int c)
 {
 	myungetc(c);
 }
@@ -230,7 +226,7 @@ ungetch(c)
  * Always use the POSIX method (skip to next un-escaped new line).
  */
 EXPORT void
-skipline()
+skipline(void)
 {
 	register int	c = lastc;
 
@@ -258,9 +254,7 @@ skipline()
  * Parse input from a string.
  */
 EXPORT void
-readstring(str, strname)
-	char	*str;
-	char	*strname;
+readstring(char *str, char *strname)
 {
 	mfname = strname;
 	readbfp = str;
@@ -276,9 +270,7 @@ readstring(str, strname)
  * Parse input from the current Makefile.
  */
 EXPORT void
-readfile(name, must_exist)
-	char	*name;
-	BOOL	must_exist;
+readfile(char *name, BOOL must_exist)
 {
 	/*
 	 * Diese Meldung ist noch falsch (Rekursion/Makefiles)
@@ -321,9 +313,7 @@ list_t	**inctail = &Incs;
  * smake to continue on this platform.
  */
 EXPORT void
-doinclude(name, must_exist)
-	char	*name;
-	BOOL	must_exist;
+doinclude(char *name, BOOL must_exist)
 {
 	int	slc = lastc;
 	int	sfc = firstc;
@@ -464,7 +454,7 @@ doinclude(name, must_exist)
  * that is not in the primary source list.
  */
 EXPORT void
-makeincs()
+makeincs(void)
 {
 	list_t	*l;
 

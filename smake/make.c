@@ -66,53 +66,53 @@ char	make_version[] = VERSION;
 #endif
 
 #ifdef	_FASCII
-LOCAL	void	setup_env	__PR((void));
+LOCAL	void	setup_env(void);
 #endif
-EXPORT	void	usage		__PR((int exitcode));
-LOCAL	void	initmakefiles	__PR((void));
-LOCAL	void	initvflagmacros	__PR((void));
-LOCAL	int	dochdir		__PR((char *name));
-LOCAL	int	addmakefile	__PR((char *name));
-LOCAL	void	read_defs	__PR((void));
-LOCAL	void	read_makefiles	__PR((void));
-EXPORT	void	setup_dotvars	__PR((void));
-LOCAL	void	setup_vars	__PR((void));
-LOCAL	void	setup_MAKE	__PR((char *name));
-EXPORT	char	*searchtype	__PR((int mode));
-LOCAL	void	printdirs	__PR((void));
-LOCAL	void	printvflagmacros	__PR((void));
-LOCAL	int	addcommandline	__PR((char *  name));
-LOCAL	void	addcmdlinedef	__PR((char *  name));
-LOCAL	int	addvflagmacro	__PR((char *  name));
-LOCAL	void	scan_cmdline	__PR((int ac, char **av));
-LOCAL	void	read_cmdline	__PR((void));
-EXPORT	void	doexport	__PR((char *));
-EXPORT	void	dounexport	__PR((char *));
-LOCAL	void	read_environ	__PR((void));
-EXPORT	int	main		__PR((int ac, char ** av));
-LOCAL	void	check_old_makefiles __PR((void));
-LOCAL	void	getmakeflags	__PR((void));
-LOCAL	void	read_makemacs	__PR((void));
-LOCAL	char	*nextmakemac	__PR((char *s));
-LOCAL	BOOL	read_mac	__PR((char *mf));
-LOCAL	void	setmakeflags	__PR((void));
-LOCAL	char	*stripmacros	__PR((char *macbase, char *new));
-LOCAL	void	setmakeenv	__PR((char *envbase, char *envp));
-EXPORT	BOOL	move_tgt	__PR((obj_t * from));
-LOCAL	int	copy_file	__PR((char * from, char * objname));
-EXPORT	BOOL	touch_file	__PR((char * name));
-LOCAL	date_t	gcurtime	__PR((void));
-LOCAL	date_t	gnewtime	__PR((void));
-EXPORT	date_t	gftime		__PR((char * file));
-LOCAL	BOOL	isdir		__PR((char * file));
-EXPORT	Llong	gfileid		__PR((char * file));
-EXPORT	char	*prtime		__PR((date_t  date));
-LOCAL	void	handler		__PR((int signo));
-LOCAL	void	exhandler	__PR((int excode, void *arg));
-EXPORT	char	*curwdir	__PR((void));
-LOCAL	char	*getdefaultsfile	__PR((void));
-LOCAL	int	put_env		__PR((char *new));
-LOCAL	int	unset_env	__PR((char *name));
+EXPORT	void	usage(int exitcode);
+LOCAL	void	initmakefiles(void);
+LOCAL	void	initvflagmacros(void);
+LOCAL	int	dochdir(char *name);
+LOCAL	int	addmakefile(char *name);
+LOCAL	void	read_defs(void);
+LOCAL	void	read_makefiles(void);
+EXPORT	void	setup_dotvars(void);
+LOCAL	void	setup_vars(void);
+LOCAL	void	setup_MAKE(char *name);
+EXPORT	char	*searchtype(int mode);
+LOCAL	void	printdirs(void);
+LOCAL	void	printvflagmacros(void);
+LOCAL	int	addcommandline(char *name);
+LOCAL	void	addcmdlinedef(char *name);
+LOCAL	int	addvflagmacro(char *name);
+LOCAL	void	scan_cmdline(int ac, char **av);
+LOCAL	void	read_cmdline(void);
+EXPORT	void	doexport(char *);
+EXPORT	void	dounexport(char *);
+LOCAL	void	read_environ(void);
+EXPORT	int	main(int ac, char **av);
+LOCAL	void	check_old_makefiles(void);
+LOCAL	void	getmakeflags(void);
+LOCAL	void	read_makemacs(void);
+LOCAL	char	*nextmakemac(char *s);
+LOCAL	BOOL	read_mac(char *mf);
+LOCAL	void	setmakeflags(void);
+LOCAL	char	*stripmacros(char *macbase, char *new);
+LOCAL	void	setmakeenv(char *envbase, char *envp);
+EXPORT	BOOL	move_tgt(obj_t *from);
+LOCAL	int	copy_file(char *from, char *objname);
+EXPORT	BOOL	touch_file(char *name);
+LOCAL	date_t	gcurtime(void);
+LOCAL	date_t	gnewtime(void);
+EXPORT	date_t	gftime(char *file);
+LOCAL	BOOL	isdir(char *file);
+EXPORT	Llong	gfileid(char *file);
+EXPORT	char	*prtime(date_t date);
+LOCAL	void	handler(int signo);
+LOCAL	void	exhandler(int excode, void *arg);
+EXPORT	char	*curwdir(void);
+LOCAL	char	*getdefaultsfile(void);
+LOCAL	int	put_env(char *new);
+LOCAL	int	unset_env(char *name);
 
 BOOL	posixmode	= FALSE;	/* We found a .POSIX target	*/
 BOOL	Aflag		= FALSE;	/* -a Do not run setup_arch()	*/
@@ -215,7 +215,7 @@ char	*_stksize	= (char *) 8192;
  * 'smake' run on a ATARI ST using the Marc Williams C development tools.
  */
 LOCAL void
-setup_env()
+setup_env(void)
 {
 	register char	*ep;
 	extern	 char	*getenv();
@@ -238,8 +238,7 @@ setup_env()
 #endif
 
 EXPORT void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	smake [options] [target...] [macro=value...]\n");
 	error("Options:\n");
@@ -277,7 +276,7 @@ usage(exitcode)
 }
 
 LOCAL void
-initmakefiles()
+initmakefiles(void)
 {
 	/*
 	 * Mfilecount	als Index fuer MakeFileNames[] bei addmakefile()
@@ -294,7 +293,7 @@ initmakefiles()
 }
 
 LOCAL void
-initvflagmacros()
+initvflagmacros(void)
 {
     VflagMacrossize = 0;
     VflagMacros = NULL;
@@ -304,8 +303,7 @@ initvflagmacros()
  * Called by getargs() if a -C option was found.
  */
 LOCAL int
-dochdir(name)
-	char	*name;
+dochdir(char *name)
 {
 	if (chdir(name) < 0)
 		comerr("Cannot change directory to '%s'\n", name);
@@ -318,8 +316,7 @@ dochdir(name)
  * Called by getargs() if a -f option was found.
  */
 LOCAL int
-addmakefile(name)
-	char	*name;
+addmakefile(char *name)
 {
 	if (MakeFileNames == NULL) {
 		/*
@@ -344,8 +341,7 @@ addmakefile(name)
  * Called by getargs() if a -v option was found.
  */
 LOCAL int
-addvflagmacro(name)
-	char	*name;
+addvflagmacro(char *name)
 {
 	VflagMacros = realloc(VflagMacros, (VflagMacrossize + 1) * sizeof (char *));
 	if (VflagMacros == NULL)
@@ -360,7 +356,7 @@ addvflagmacro(name)
  * Read the default rules - either compiled in or from file.
  */
 LOCAL void
-read_defs()
+read_defs(void)
 {
 		int	MFsave = Mfileindex;
 		char	*deflts;
@@ -402,7 +398,7 @@ read_defs()
  * or look for the default names "Makefile" and "makefile".
  */
 LOCAL void
-read_makefiles()
+read_makefiles(void)
 {
 	int	MFsave = Mfileindex;
 	patr_t	*oPatrules = Patrules;
@@ -475,7 +471,7 @@ read_makefiles()
  *	 it is OK not to do anything special if objlook() returns NULL.
  */
 EXPORT void
-setup_dotvars()
+setup_dotvars(void)
 {
 	obj_t	*obj;
 	list_t	*l;
@@ -584,7 +580,7 @@ setup_dotvars()
  * Set up some known special macros.
  */
 LOCAL void
-setup_vars()
+setup_vars(void)
 {
 	int	i;
 	char	make_level[64];
@@ -611,8 +607,7 @@ setup_vars()
  * (We need to compute the absolute PATH anyway, so CURDIR will be set).
  */
 LOCAL void
-setup_MAKE(name)
-	char	*name;
+setup_MAKE(char *name)
 {
 	char	wd[MAXPATHNAME + 1];
 	int	len;
@@ -649,8 +644,7 @@ setup_MAKE(name)
  * Transfer object search types into human readable names.
  */
 EXPORT char *
-searchtype(mode)
-	int	mode;
+searchtype(int mode)
 {
 	if (mode == SSRC)
 		return ("src");
@@ -666,7 +660,7 @@ searchtype(mode)
  * .OBJDIR, .SEARCHLIST and .OBJSEARCH
  */
 LOCAL void
-printdirs()
+printdirs(void)
 {
 	if (ObjDir != NULL)
 		error(".OBJDIR :\t%s\n", ObjDir);
@@ -686,7 +680,7 @@ printdirs()
  * Print the values of the macros listed in VflagMacros
  */
 LOCAL void
-printvflagmacros()
+printvflagmacros(void)
 {
 	int	i = 0;
 	char	*expanded = NULL;
@@ -716,8 +710,7 @@ printvflagmacros()
  * This is called by getargs().
  */
 LOCAL int
-addcommandline(name)
-	char	*name;
+addcommandline(char *name)
 {
 	if (Debug > 1)
 		error("got_it: %s\n", name);
@@ -735,8 +728,7 @@ addcommandline(name)
  * not permit spaces, '+' or ':' to the left of a '='.
  */
 LOCAL void
-addcmdlinedef(name)
-	char	*name;
+addcmdlinedef(char *name)
 {
 	if (CmdLDefs == NULL) {
 		Cmdlinesize = 8;
@@ -755,9 +747,7 @@ addcmdlinedef(name)
  * Read in and parse all command line macro definitions from list.
  */
 LOCAL void
-scan_cmdline(ac, av)
-	int	ac;
-	char	**av;
+scan_cmdline(int ac, char **av)
 {
 	register int	i;
 
@@ -776,7 +766,7 @@ scan_cmdline(ac, av)
  * Read in and parse all command line macro definitions from list.
  */
 LOCAL void
-read_cmdline()
+read_cmdline(void)
 {
 		int	MFsave = Mfileindex;
 	register int	i;
@@ -813,8 +803,7 @@ read_cmdline()
  * This is mainly done by the "export" directive inside a makefile.
  */
 EXPORT void
-doexport(oname)
-	char	*oname;
+doexport(char *oname)
 {
 	obj_t	*obj;
 	list_t	*l;
@@ -865,8 +854,7 @@ doexport(oname)
  * This is mainly done by the "unexport" directive inside a makefile.
  */
 EXPORT void
-dounexport(oname)
-	char	*oname;
+dounexport(char *oname)
 {
 	unset_env(oname);
 }
@@ -876,7 +864,7 @@ dounexport(oname)
  * Read in and parse all environment vars to make them make macros.
  */
 LOCAL void
-read_environ()
+read_environ(void)
 {
 		int	MFsave = Mfileindex;
 	register char	**env;
@@ -917,9 +905,7 @@ read_environ()
 
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 		int	failures = 0;
 		int	i;
@@ -942,7 +928,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -1152,7 +1138,7 @@ main(ac, av)
  * We may remove this function in 2005.
  */
 LOCAL void
-check_old_makefiles()
+check_old_makefiles(void)
 {
 	obj_t	*o;
 
@@ -1201,7 +1187,7 @@ check_old_makefiles()
  *	"-et  NAME=value..."	A complete make command line.
  */
 LOCAL void
-getmakeflags()
+getmakeflags(void)
 {
 	int	MFsave = Mfileindex;
 	char	*mf = getenv(Makeflags);
@@ -1392,7 +1378,7 @@ out:
  * If gbuf is NULL, read_mac() is parse only.
  */
 LOCAL void
-read_makemacs()
+read_makemacs(void)
 {
 	register char	*mf = MFCmdline;
 	register char	*p;
@@ -1433,8 +1419,7 @@ read_makemacs()
  * for a list of macro=value items.
  */
 LOCAL char *
-nextmakemac(s)
-	char	*s;
+nextmakemac(char *s)
 {
 	while (*s) {
 		if (*s == '\\') {	/* escaped character	*/
@@ -1455,8 +1440,7 @@ nextmakemac(s)
  * If gbuf is NULL, read_mac() is parse only.
  */
 LOCAL BOOL
-read_mac(mf)
-	char	*mf;
+read_mac(char *mf)
 {
 	char	*omf = mf;
 	char	macdef[NAMEMAX*2+1];
@@ -1499,7 +1483,7 @@ read_mac(mf)
  * Prepare the MAKEFLAGS= environment for export.
  */
 LOCAL void
-setmakeflags()
+setmakeflags(void)
 {
 		/*
 		 * MAKEFLAGS=-	12 bytes incl '\0'
@@ -1588,9 +1572,7 @@ static	char	makeenv[MAKEENV_SIZE_STATIC];
  * Return new write pointer at end of string.
  */
 LOCAL char *
-stripmacros(macbase, new)
-	char	*macbase;
-	char	*new;
+stripmacros(char *macbase, char *new)
 {
 	char	*p = strchr(new, '=');
 	char	*p2;
@@ -1622,9 +1604,7 @@ stripmacros(macbase, new)
  * and then putenv() the result.
  */
 LOCAL void
-setmakeenv(envbase, envp)
-	char	*envbase;
-	char	*envp;
+setmakeenv(char *envbase, char *envp)
 {
 	register int	i;
 	register int	l;
@@ -1707,9 +1687,8 @@ setmakeenv(envbase, envp)
  *	TRUE + 1	OK, but file was not found
  *	TRUE + 2	OK and file actually moved
  */
-EXPORT int
-move_tgt(from)
-	register obj_t	*from;
+EXPORT BOOL
+move_tgt(register obj_t *from)
 {
 	date_t	fromtime;
 	int	code;
@@ -1798,9 +1777,7 @@ out:
  */
 #ifdef	tos
 LOCAL int
-copy_file(from, objname)
-	char	*from;
-	char	*objname;
+copy_file(char *from, char *objname)
 {
 	int	fin;
 	int	fout;
@@ -1831,9 +1808,7 @@ copy_file(from, objname)
 }
 #else
 LOCAL int
-copy_file(from, objname)
-	char	*from;
-	char	*objname;
+copy_file(char *from, char *objname)
 {
 	FILE	*fin;
 	FILE	*fout;
@@ -1870,8 +1845,7 @@ copy_file(from, objname)
  * This function behaves similar to the UNIX 'touch' command.
  */
 EXPORT BOOL
-touch_file(name)
-	char	*name;
+touch_file(char *name)
 {
 	FILE	*f;
 	char	_objname[TYPICAL_NAMEMAX];
@@ -1928,7 +1902,7 @@ again:
  * Get current time.
  */
 LOCAL date_t
-gcurtime()
+gcurtime(void)
 {
 	struct timespec	ts;
 	date_t		d;
@@ -1948,7 +1922,7 @@ gcurtime()
  * Get a time that is in the future (as far as possible).
  */
 LOCAL date_t
-gnewtime()
+gnewtime(void)
 {
 	time_t	t;
 	date_t	d;
@@ -1988,8 +1962,7 @@ gnewtime()
  * Cannot call it gmtime()
  */
 EXPORT date_t
-gftime(file)
-	char	*file;
+gftime(char *file)
 {
 	STATBUF	stbuf;
 	char	this_time[42];
@@ -2085,8 +2058,7 @@ gftime(file)
  * Check if file is a directory.
  */
 LOCAL BOOL
-isdir(file)
-	char	*file;
+isdir(char *file)
 {
 	STATBUF	stbuf;
 
@@ -2108,8 +2080,7 @@ isdir(file)
  * XXX inode number is now long !!!
  */
 EXPORT Llong
-gfileid(file)
-	char	*file;
+gfileid(char *file)
 {
 	STATBUF stbuf;
 	Llong	result;
@@ -2163,8 +2134,7 @@ gfileid(file)
  * Take care of our "special timestamps".
  */
 EXPORT char *
-prtime(date)
-	date_t	date;
+prtime(date_t date)
 {
 	char	*s;
 	time_t	t;
@@ -2207,8 +2177,7 @@ prtime(date)
  * workarounds for buggy OS like Linux.
  */
 LOCAL void
-handler(signo)
-	int	signo;
+handler(int signo)
 {
 	char	*name;
 #if	defined(__linux__) || defined(__linux) || \
@@ -2304,9 +2273,7 @@ out:
 }
 
 LOCAL void
-exhandler(excode, arg)
-	int	excode;
-	void	*arg;
+exhandler(int excode, void *arg)
 {
 	/*
 	 * Ausgabe wenn:
@@ -2328,8 +2295,8 @@ exhandler(excode, arg)
 /*
  * Return current working directory in an allocated string.
  */
-EXPORT	char *
-curwdir()
+EXPORT char *
+curwdir(void)
 {
 	static	char	*wdir;
 		char	wd[MAXPATHNAME + 1];
@@ -2354,15 +2321,14 @@ curwdir()
  * Assume that the file is ... bin/../share/lib/smake/defaults.smk
  */
 LOCAL char *
-getdefaultsfile()
+getdefaultsfile(void)
 {
 	return (searchfileinpath("share/lib/smake/defaults.smk",
 							R_OK, TRUE, NULL));
 }
 
 LOCAL int
-put_env(new)
-	char	*new;
+put_env(char *new)
 {
 	if (strncmp(new, "SHELL=", 6) == 0)
 		return (0);		/* Never export SHELL */
@@ -2371,8 +2337,7 @@ put_env(new)
 }
 
 LOCAL int
-unset_env(name)
-	char	*name;
+unset_env(char *name)
 {
 	if (strcmp(name, "SHELL") == 0)
 		return (0);		/* Never unexport SHELL */
