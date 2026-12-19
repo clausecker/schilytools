@@ -143,17 +143,16 @@ LOCAL struct mt_cmds {
 	{ NULL, 	NULL,				0,		MTC_NONE }
 };
 
-LOCAL	void	usage		__PR((int ex));
-EXPORT	int	main		__PR((int ac, char *av[]));
-LOCAL	void	mtstatus	__PR((struct rmtget *sp));
-LOCAL	char 	*print_key	__PR((Llong key));
-LOCAL	int	openremote	__PR((char *tape));
-LOCAL	int	opentape	__PR((char *tape, struct mt_cmds *cp));
-LOCAL	int	mtioctl		__PR((int cmd, caddr_t arg));
+LOCAL	void	usage(int ex);
+EXPORT	int	main(int ac, char *av[]);
+LOCAL	void	mtstatus(struct rmtget *sp);
+LOCAL	char	*print_key(Llong key);
+LOCAL	int	openremote(char *tape);
+LOCAL	int	opentape(char *tape, struct mt_cmds *cp);
+LOCAL	int	mtioctl(int cmd, caddr_t arg);
 
 LOCAL void
-usage(ex)
-	int	ex;
+usage(int ex)
 {
 	struct mt_cmds	*cp;
 	int		i;
@@ -175,9 +174,7 @@ usage(ex)
 LOCAL char	opts[] = "f*,t*,version,help,h,debug,wready";
 
 int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	cac;
 	char	* const *cav;
@@ -200,7 +197,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -408,8 +405,7 @@ struct tape_info {
  * Interpret the status buffer returned
  */
 LOCAL void
-mtstatus(sp)
-	register struct rmtget *sp;
+mtstatus(register struct rmtget *sp)
 {
 	register struct tape_info *mt = NULL;
 
@@ -502,8 +498,7 @@ static char *sense_keys[] = {
 };
 
 LOCAL char *
-print_key(key)
-	Llong	key;
+print_key(Llong key)
 {
 	static	char keys[32];
 
@@ -521,8 +516,7 @@ LOCAL char	*remfn;
 
 #ifdef	USE_REMOTE
 LOCAL int
-openremote(tape)
-	char	*tape;
+openremote(char *tape)
 {
 	char	host[128];
 
@@ -543,9 +537,7 @@ openremote(tape)
 #endif
 
 LOCAL int
-opentape(tape, cp)
-		char		*tape;
-	register struct mt_cmds *cp;
+opentape(char *tape, register struct mt_cmds *cp)
 {
 	int	ret;
 	int	n = 0;
@@ -578,9 +570,7 @@ retry:
 }
 
 LOCAL int
-mtioctl(cmd, arg)
-	int	cmd;
-	caddr_t	arg;
+mtioctl(int cmd, caddr_t arg)
 {
 	int	ret = -1;
 	struct rmtget *mtp;
