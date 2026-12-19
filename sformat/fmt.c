@@ -125,33 +125,32 @@ struct	disk	alt_disk;
 extern	char	*Lname;
 extern	char	*Lproto;
 
-LOCAL	void	usage			__PR((int ret));
-LOCAL	void	xusage			__PR((int ret));
-EXPORT	int	main			__PR((int ac, char **av));
-LOCAL	void	print_product		__PR((struct scsi_inquiry *ip));
-LOCAL	void	select_target		__PR((SCSI *scgp));
-LOCAL	void	select_unit		__PR((SCSI *scgp));
-LOCAL	int	format_one		__PR((SCSI *scgp));
-EXPORT	void	getdev			__PR((SCSI *scgp, BOOL print));
-LOCAL	void	printdev		__PR((SCSI *scgp));
-LOCAL	void	translate_lba		__PR((SCSI *scgp));
-LOCAL	void	read_sector_header	__PR((SCSI *scgp));
-LOCAL	void	esdi_command		__PR((SCSI *scgp));
-LOCAL	long	estimate_format_time	__PR((struct disk *dp, int mult));
-EXPORT	void	estimate_times		__PR((struct disk *dp));
-EXPORT	void	print_fmt_time		__PR((struct disk *dp));
-EXPORT	char	*datestr		__PR((void));
-EXPORT	void	prdate			__PR((void));
-EXPORT	void	getstarttime		__PR((void));
-EXPORT	void	getstoptime		__PR((void));
-EXPORT	long	gettimediff		__PR((struct timeval *tp));
-EXPORT	long	prstats			__PR((void));
-EXPORT	void	helpexit		__PR((void));
-EXPORT	void	disk_null		__PR((struct disk *dp, int init));
+LOCAL	void	usage(int ret);
+LOCAL	void	xusage(int ret);
+EXPORT	int	main(int ac, char **av);
+LOCAL	void	print_product(struct scsi_inquiry *ip);
+LOCAL	void	select_target(SCSI *scgp);
+LOCAL	void	select_unit(SCSI *scgp);
+LOCAL	int	format_one(SCSI *scgp);
+EXPORT	void	getdev(SCSI *scgp, BOOL print);
+LOCAL	void	printdev(SCSI *scgp);
+LOCAL	void	translate_lba(SCSI *scgp);
+LOCAL	void	read_sector_header(SCSI *scgp);
+LOCAL	void	esdi_command(SCSI *scgp);
+LOCAL	long	estimate_format_time(struct disk *dp, int mult);
+EXPORT	void	estimate_times(struct disk *dp);
+EXPORT	void	print_fmt_time(struct disk *dp);
+EXPORT	char	*datestr(void);
+EXPORT	void	prdate(void);
+EXPORT	void	getstarttime(void);
+EXPORT	void	getstoptime(void);
+EXPORT	long	gettimediff(struct timeval *tp);
+EXPORT	long	prstats(void);
+EXPORT	void	helpexit(void);
+EXPORT	void	disk_null(struct disk *dp, int init);
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 	error("Usage:\tformat [options] [dev=scsidev]|[target lun [scsibus]]\n");
 	error("options:\n");
@@ -200,8 +199,7 @@ usage(ret)
 }	
 
 LOCAL void
-xusage(ret)
-	int	ret;
+xusage(int ret)
 {
 	error("Usage:\tformat [options] target lun [scsibus]\n");
 	error("Extended options:\n");
@@ -251,9 +249,7 @@ char opts[] = "version,dev*,scgopts*,kdebug#,kd#,xdebug#,xd#,debug#,d+,silent,s,
 #define	MAXVERI	100
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	ret	= 0;
 	int	fcount;
@@ -285,7 +281,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -548,8 +544,7 @@ main(ac, av)
 }	/* end of main() */
 
 LOCAL void
-print_product(ip)
-	struct	scsi_inquiry *ip;
+print_product(struct scsi_inquiry *ip)
 {
 	printf("'%.8s' ", ip->inq_vendor_info);
 	printf("'%.16s' ", ip->inq_prod_ident);
@@ -561,8 +556,7 @@ print_product(ip)
 }
 
 LOCAL void
-select_target(scgp)
-	SCSI	*scgp;
+select_target(SCSI *scgp)
 {
 	int	initiator;
 #ifdef	FMT
@@ -654,8 +648,7 @@ select_target(scgp)
 }
 
 LOCAL void
-select_unit(scgp)
-	SCSI	*scgp;
+select_unit(SCSI *scgp)
 {
 	int	initiator;
 	int	clun	= scg_lun(scgp);
@@ -723,8 +716,7 @@ select_unit(scgp)
 }
 
 LOCAL int
-format_one(scgp)
-	SCSI	*scgp;
+format_one(SCSI *scgp)
 {
 	struct disk	*dp = &cur_disk;
 	int	ret	= 0;
@@ -978,9 +970,7 @@ format_one(scgp)
 }
 
 EXPORT void
-getdev(scgp, print)
-	SCSI	*scgp;
-	BOOL	print;
+getdev(SCSI *scgp, BOOL print)
 {
 	BOOL	got_inquiry = TRUE;
 	register struct scsi_inquiry *inq = scgp->inq;
@@ -1155,8 +1145,7 @@ getdev(scgp, print)
 }
 
 LOCAL void
-printdev(scgp)
-	SCSI	*scgp;
+printdev(SCSI *scgp)
 {
 	gtprintf("Device seems to be: ");
 
@@ -1187,8 +1176,7 @@ printdev(scgp)
 }
 
 LOCAL void
-translate_lba(scgp)
-	SCSI	*scgp;
+translate_lba(SCSI *scgp)
 {
 	struct scsi_def_list def;
 	long	baddr = 0L;
@@ -1208,8 +1196,7 @@ loop:
 }
 
 LOCAL void
-read_sector_header(scgp)
-	SCSI	*scgp;
+read_sector_header(SCSI *scgp)
 {
 	struct	scsi_send_diag_cmd	cmd;
 	register struct	scsi_sector_header	*header;
@@ -1245,8 +1232,7 @@ loop:
 }
 
 LOCAL void
-esdi_command(scgp)
-	SCSI	*scgp;
+esdi_command(SCSI *scgp)
 {
 	struct	scsi_send_diag_cmd	cmd;
 	char	bh[512];
@@ -1283,9 +1269,7 @@ esdi_command(scgp)
 +---------------------------------------------------------------------------*/
 
 LOCAL long
-estimate_format_time(dp, mult)
-	struct disk	*dp;
-	int	mult;
+estimate_format_time(struct disk *dp, int mult)
 {
 	long etime;
 
@@ -1300,8 +1284,7 @@ estimate_format_time(dp, mult)
 }
 
 EXPORT void
-estimate_times(dp)
-	struct disk	*dp;
+estimate_times(struct disk *dp)
 {
 	if (dp->fmt_time <= 0) {
 		dp->fmt_time = estimate_format_time(dp, 2);
@@ -1319,8 +1302,7 @@ estimate_times(dp)
 }
 
 EXPORT void
-print_fmt_time(dp)
-	struct disk	*dp;
+print_fmt_time(struct disk *dp)
 {
 	if (dp->fmt_time > 0) {
 		gtprintf("Estimated time: %ld minutes%s\n",
@@ -1330,8 +1312,7 @@ print_fmt_time(dp)
 }
 
 EXPORT void
-print_fmt_timeout(dp)
-	struct disk	*dp;
+print_fmt_timeout(struct disk *dp)
 {
 	if (dp->fmt_timeout > 0) {
 		gtprintf("Format timeout: %ld minutes\n",
@@ -1340,7 +1321,7 @@ print_fmt_timeout(dp)
 }
 
 EXPORT char *
-datestr()
+datestr(void)
 {
 	time_t	clck;
 
@@ -1349,28 +1330,27 @@ datestr()
 }
 
 EXPORT void
-prdate()
+prdate(void)
 {
 	printf("%s", datestr());
 }
 
 EXPORT void
-getstarttime()
+getstarttime(void)
 {
 	if (gettimeofday(&starttime, (struct timezone *)0) < 0)
 		comerr("Cannot get start time\n");
 }
 
 EXPORT void
-getstoptime()
+getstoptime(void)
 {
 	if (gettimeofday(&stoptime, (struct timezone *)0) < 0)
 		comerr("Cannot get stop time\n");
 }
 
 EXPORT long
-gettimediff(tp)
-	struct timeval *tp;
+gettimediff(struct timeval *tp)
 {
 	long	sec;
 	long	usec;
@@ -1394,7 +1374,7 @@ gettimediff(tp)
 }
 
 EXPORT long
-prstats()
+prstats(void)
 {
 	long		sec;
 	struct timeval	tv;
@@ -1407,14 +1387,15 @@ prstats()
 }
 
 EXPORT void
-helpexit()
+helpexit(void)
 {
 	comerrno(EX_BAD, "Help.............\n");
 	/* NOTREACHED */
 }
 
 #ifdef	used
-initbuf()
+void
+initbuf(void)
 {
 	register char	*cp;
 	register int	i;
@@ -1441,9 +1422,7 @@ initbuf()
 #endif
 
 EXPORT void
-disk_null(dp, init)
-	struct disk	*dp;
-	int		init;
+disk_null(struct disk *dp, int init)
 {
 	register int i = sizeof (struct disk);
 	register char *p = (char *)dp;

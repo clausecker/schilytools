@@ -64,29 +64,27 @@ extern	int	Cveri;
 extern	int	CWveri;
 extern	long	MAXbad;
 
-EXPORT	int	verify_and_repair_disk	__PR((SCSI *scgp, struct disk *dp));
-EXPORT	void	verify_disk		__PR((SCSI *scgp, struct disk *dp, int pass, long first, long last, long maxbad));
-LOCAL	int	wr_verify		__PR((SCSI *scgp, struct disk *dp,
+EXPORT	int	verify_and_repair_disk(SCSI *scgp, struct disk *dp);
+EXPORT	void	verify_disk(SCSI *scgp, struct disk *dp, int pass, long first, long last, long maxbad);
+LOCAL	int	wr_verify(SCSI *scgp, struct disk *dp,
 						long start, int count, long *bad_block,
-						int (*wv_func) (SCSI *, caddr_t, long, int, long *)));
+						int (*wv_func) (SCSI *, caddr_t, long, int, long *));
 
 
-LOCAL	int	read_old_data		__PR((SCSI *scgp, long n));
-LOCAL	int	refresh_block		__PR((SCSI *scgp, long n));
-LOCAL	void	reassign_bad_block	__PR((SCSI *scgp, long n, int status));
-LOCAL	int	check_stable		__PR((SCSI *scgp, long n));
-EXPORT	void	ext_reassign_block	__PR((SCSI *scgp, long n));
+LOCAL	int	read_old_data(SCSI *scgp, long n);
+LOCAL	int	refresh_block(SCSI *scgp, long n);
+LOCAL	void	reassign_bad_block(SCSI *scgp, long n, int status);
+LOCAL	int	check_stable(SCSI *scgp, long n);
+EXPORT	void	ext_reassign_block(SCSI *scgp, long n);
 
-LOCAL	void	fill_buf		__PR((int n));
-LOCAL	void	refill_buf		__PR((void));
+LOCAL	void	fill_buf(int n);
+LOCAL	void	refill_buf(void);
 
 #define	MAXVERI	100
 int	vlist[MAXVERI];
 
 EXPORT int
-verify_and_repair_disk(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+verify_and_repair_disk(SCSI *scgp, struct disk *dp)
 {
 	int	ret = 0;
 	int	i;
@@ -193,13 +191,8 @@ done:
 }
 
 EXPORT void
-verify_disk(scgp, dp, pass, first, last, maxbad)
-	SCSI	*scgp;
-	struct disk	*dp;
-	int	pass;
-	long	first;
-	long	last;
-	long	maxbad;
+verify_disk(SCSI *scgp, struct disk *dp, int pass, long first, long last,
+		long maxbad)
 {
 	long	bad_block;
 	long	bb2;
@@ -211,7 +204,7 @@ verify_disk(scgp, dp, pass, first, last, maxbad)
 	long	bads = 0L;
 	int	ret;
 	BOOL	do_wrveri;
-	int	(*wv_func) __PR((SCSI *, caddr_t, long, int, long *));
+	int	(*wv_func)(SCSI *, caddr_t, long, int, long *);
 static	BOOL	force_wrveri = FALSE;
 
 	if (Cveri < 0)
@@ -386,13 +379,8 @@ static	BOOL	force_wrveri = FALSE;
 |
 +---------------------------------------------------------------------------*/
 LOCAL int
-wr_verify(scgp, dp, start, count, bad_block, wv_func)
-	SCSI	*scgp;
-	struct disk	*dp;
-	long	start;
-	int	count;
-	long	*bad_block;
-	int	(*wv_func) __PR((SCSI *, caddr_t, long, int, long *));
+wr_verify(SCSI *scgp, struct disk *dp, long start, int count, long *bad_block,
+		int (*wv_func)(SCSI *, caddr_t, long, int, long *))
 {
 	struct scg_cmd	cmdsave;
 	int	ret;
@@ -421,9 +409,7 @@ wr_verify(scgp, dp, start, count, bad_block, wv_func)
 #define	UNSTABLE	0x08
 
 LOCAL int
-read_old_data(scgp, n)
-	SCSI	*scgp;
-	long	n;
+read_old_data(SCSI *scgp, long n)
 {
 	int	ret = 0;
 	int	i;
@@ -457,9 +443,7 @@ read_old_data(scgp, n)
 }
 
 LOCAL int
-refresh_block(scgp, n)
-	SCSI	*scgp;
-	long	n;
+refresh_block(SCSI *scgp, long n)
 {
 	if (ask && !yes("Refresh block %ld ? ", n))
 		return (0);
@@ -475,10 +459,7 @@ refresh_block(scgp, n)
 }
 
 LOCAL void
-reassign_bad_block(scgp, n, status)
-	SCSI	*scgp;
-	long	n;
-	int	status;
+reassign_bad_block(SCSI *scgp, long n, int status)
 {
 	struct scsi_def_list d;
 	sigset_t	oldmask;
@@ -527,9 +508,7 @@ out:
 }
 
 LOCAL int
-check_stable(scgp, n)
-	SCSI	*scgp;
-	long	n;
+check_stable(SCSI *scgp, long n)
 {
 	int	i;
 	long	altaddr;
@@ -553,9 +532,7 @@ check_stable(scgp, n)
 }
 
 EXPORT void
-ext_reassign_block(scgp, n)
-	SCSI	*scgp;
-	long	n;
+ext_reassign_block(SCSI *scgp, long n)
 {
 	int	status = 0;
 
@@ -605,8 +582,7 @@ int	n_test_patterns = sizeof (test_patterns)/sizeof (test_patterns[0]);
 int	last_pattern = 0;	/* Solange 'Sbuf' vielfach benutzt wird */
 
 LOCAL void
-fill_buf(n)
-	int	n;
+fill_buf(int n)
 {
 	register int i = Sbufsize/sizeof (unsigned long);
 	register unsigned long pattern = test_patterns[n%n_test_patterns];
@@ -620,7 +596,7 @@ fill_buf(n)
 
 /* Solange 'Sbuf' vielfach benutzt wird */
 LOCAL void
-refill_buf()
+refill_buf(void)
 {
 	fill_buf(last_pattern);
 }

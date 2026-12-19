@@ -55,15 +55,10 @@ extern	int	autoformat;
 
 extern	struct	dk_label *d_label;
 
-EXPORT	BOOL	checkmount __PR((int, int, int, long, long));
+EXPORT	BOOL	checkmount(int, int, int, long, long);
 
 EXPORT BOOL
-checkmount(scsibus, target, lun, start, end)
-	int	scsibus;
-	int	target;
-	int	lun;
-	long	start;
-	long	end;
+checkmount(int scsibus, int target, int lun, long start, long end)
 {
 #ifndef	HAVE_DKIO
 	return (FALSE);

@@ -53,11 +53,11 @@ struct nlist nl[] = {
 	{ 0 },
 };
 
-LOCAL	void	xinit	__PR((void));
-EXPORT	void	xdelay	__PR((void));
+LOCAL	void	xinit(void);
+EXPORT	void	xdelay(void);
 
 LOCAL void
-xinit()
+xinit(void)
 {
 	initialized = 1;
 
@@ -75,7 +75,7 @@ xinit()
 }
 
 EXPORT void
-xdelay()
+xdelay(void)
 {
 	static long oavrun = 0;
 	long avrun;
@@ -113,10 +113,10 @@ xdelay()
 
 #include "fmt.h"
 
-EXPORT	void	xdelay	__PR((void));
+EXPORT	void	xdelay(void);
 
 EXPORT void
-xdelay()
+xdelay(void)
 {
 	usleep(10000);
 }

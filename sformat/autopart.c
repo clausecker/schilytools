@@ -38,7 +38,7 @@ static	UConst char sccsid[] =
 
 #include "scsicmds.h"
 
-EXPORT	BOOL	get_part_defaults __PR((SCSI *scgp, struct disk *, struct dk_label *));
+EXPORT	BOOL	get_part_defaults(SCSI *scgp, struct disk *, struct dk_label *);
 
 #define	REST	(-1)			/* take the rest of the disk */
 #define	INF	(~(unsigned long)0)	/* a very big disk */
@@ -72,10 +72,7 @@ struct default_parts {
 #define	NPART_ENTS	(sizeof (default_parts) / sizeof (struct default_parts))
 
 EXPORT BOOL
-get_part_defaults(scgp, dp, lp)
-	SCSI		*scgp;
-	struct disk	*dp;
-	register struct dk_label *lp;
+get_part_defaults(SCSI *scgp, struct disk *dp, register struct dk_label *lp)
 {
 	int	i;
 	double	dcap;

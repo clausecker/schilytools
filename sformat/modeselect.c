@@ -35,23 +35,22 @@ static	UConst char sccsid[] =
 #include "fmt.h"
 #include <schily/intcvt.h>
 
-LOCAL	void	printmodeheader		__PR((void *));
-LOCAL	void	printblockdesc		__PR((void *));
-LOCAL	void	printmpheader		__PR((struct scsi_mode_page_header *));
-LOCAL	void	print_modepage_01	__PR((void *, int));
-LOCAL	void	print_modepage_02	__PR((void *, int));
-LOCAL	void	print_modepage_03	__PR((void *, int));
-LOCAL	void	print_modepage_04	__PR((void *, int));
-LOCAL	void	print_modepage_05	__PR((void *, int));
-LOCAL	void	print_modepage_08	__PR((void *, int));
-LOCAL	void	print_modepage_0A	__PR((void *, int));
-LOCAL	void	print_modepage_38	__PR((void *, int));
-LOCAL	void	printpage		__PR((int, u_char *, int));
+LOCAL	void	printmodeheader(void *);
+LOCAL	void	printblockdesc(void *);
+LOCAL	void	printmpheader(struct scsi_mode_page_header *);
+LOCAL	void	print_modepage_01(void *, int);
+LOCAL	void	print_modepage_02(void *, int);
+LOCAL	void	print_modepage_03(void *, int);
+LOCAL	void	print_modepage_04(void *, int);
+LOCAL	void	print_modepage_05(void *, int);
+LOCAL	void	print_modepage_08(void *, int);
+LOCAL	void	print_modepage_0A(void *, int);
+LOCAL	void	print_modepage_38(void *, int);
+LOCAL	void	printpage(int, u_char *, int);
 
 
 EXPORT void
-do_modes(scgp)
-	SCSI	*scgp;
+do_modes(SCSI *scgp)
 {
 	u_char	mode[0x100];
 	u_char	dmode[0x100];
@@ -100,8 +99,7 @@ do_modes(scgp)
 }
 
 LOCAL void
-printmodeheader(modep)
-	void	*modep;
+printmodeheader(void *modep)
 {
 	struct scsi_mode_header *mh = modep;
 
@@ -113,8 +111,7 @@ printmodeheader(modep)
 }
 
 LOCAL void
-printblockdesc(modep)
-	void	*modep;
+printblockdesc(void *modep)
 {
 	unsigned long	nlblk;
 	unsigned long	lblen;
@@ -132,17 +129,14 @@ printblockdesc(modep)
 }
 
 LOCAL void
-printmpheader(ph)
-	struct scsi_mode_page_header *ph;
+printmpheader(struct scsi_mode_page_header *ph)
 {
 	printf("Mode Page: 0x%02X Parsave: %d Res: %d len: %d\n",
 		ph->p_code, ph->parsave, ph->res, ph->p_len);
 }
 
 LOCAL void
-print_modepage_01(modep, len)
-	void	*modep;
-	int	len;
+print_modepage_01(void *modep, int len)
 {
 	struct scsi_mode_page_01 *mp = modep;
 
@@ -184,9 +178,7 @@ print_modepage_01(modep, len)
 }
 
 LOCAL void
-print_modepage_02(modep, len)
-	void	*modep;
-	int	len;
+print_modepage_02(void *modep, int len)
 {
 	struct scsi_mode_page_02 *mp = modep;
 
@@ -222,9 +214,7 @@ print_modepage_02(modep, len)
 }
 
 LOCAL void
-print_modepage_03(modep, len)
-	void	*modep;
-	int	len;
+print_modepage_03(void *modep, int len)
 {
 	struct scsi_mode_page_03 *mp = modep;
 
@@ -275,9 +265,7 @@ print_modepage_03(modep, len)
 }
 
 LOCAL void
-print_modepage_04(modep, len)
-	void	*modep;
-	int	len;
+print_modepage_04(void *modep, int len)
 {
 	struct scsi_mode_page_04 *mp = modep;
 
@@ -322,9 +310,7 @@ print_modepage_04(modep, len)
 }
 
 LOCAL void
-print_modepage_05(modep, len)
-	void	*modep;
-	int	len;
+print_modepage_05(void *modep, int len)
 {
 	struct scsi_mode_page_05 *mp = modep;
 
@@ -418,9 +404,7 @@ print_modepage_05(modep, len)
 }
 
 LOCAL void
-print_modepage_08(modep, len)
-	void	*modep;
-	int	len;
+print_modepage_08(void *modep, int len)
 {
 	struct scsi_mode_page_08 *mp = modep;
 
@@ -454,9 +438,7 @@ print_modepage_08(modep, len)
 }
 
 LOCAL void
-print_modepage_0A(modep, len)
-	void	*modep;
-	int	len;
+print_modepage_0A(void *modep, int len)
 {
 	struct scsi_mode_page_0A *mp = modep;
 
@@ -485,9 +467,7 @@ print_modepage_0A(modep, len)
 }
 
 LOCAL void
-print_modepage_38(modep, len)
-	void	*modep;
-	int	len;
+print_modepage_38(void *modep, int len)
 {
 	struct ccs_mode_page_38 *mp = modep;
 
@@ -520,10 +500,7 @@ print_modepage_38(modep, len)
 }
 
 LOCAL void
-printpage(page, modep, len)
-	int	page;
-	u_char	*modep;
-	int	len;
+printpage(int page, u_char *modep, int len)
 {
 	struct scsi_mode_page_header *mh;
 

@@ -32,13 +32,12 @@ static	UConst char sccsid[] =
 
 #include "fmt.h"
 
-LOCAL BOOL	cvt_blocks __PR((char *, long *, long, long, struct disk *));
-LOCAL void	prt_std	   __PR((char *, long, long, long, struct disk *));
-LOCAL void	prt_blocks __PR((char *, long, long, long, struct disk *));
+LOCAL BOOL	cvt_blocks(char *, long *, long, long, struct disk *);
+LOCAL void	prt_std(char *, long, long, long, struct disk *);
+LOCAL void	prt_blocks(char *, long, long, long, struct disk *);
 
 EXPORT char *
-skipwhite(s)
-		const char	*s;
+skipwhite(const char *s)
 {
 	register const Uchar	*p = (const Uchar *)s;
 
@@ -52,12 +51,7 @@ skipwhite(s)
 
 /* ARGSUSED */
 EXPORT BOOL
-cvt_std(linep, lp, mini, maxi, dp)
-	char	*linep;
-	long	*lp;
-	long	mini;
-	long	maxi;
-	struct disk	*dp;
+cvt_std(char *linep, long *lp, long mini, long maxi, struct disk *dp)
 {
 	long	l	= -1L;
 
@@ -98,12 +92,7 @@ cvt_std(linep, lp, mini, maxi, dp)
 }
 
 LOCAL BOOL
-cvt_blocks(linep, lp, mini, maxi, dp)
-	char	*linep;
-	long	*lp;
-	long	mini;
-	long	maxi;
-	struct disk	*dp;
+cvt_blocks(char *linep, long *lp, long mini, long maxi, struct disk *dp)
 {
 	long	l;
 	long	cyls	= 0L;
@@ -194,23 +183,13 @@ cvt_blocks(linep, lp, mini, maxi, dp)
 
 /* ARGSUSED */
 LOCAL void
-prt_std(s, l, mini, maxi, dp)
-	char	*s;
-	long	l;
-	long	mini;
-	long	maxi;
-	struct disk *dp;
+prt_std(char *s, long l, long mini, long maxi, struct disk *dp)
 {
 	printf("%s %ld (%ld - %ld)/<cr>:", s, l, mini, maxi);
 }
 
 LOCAL void
-prt_blocks(s, l, mini, maxi, dp)
-	char	*s;
-	long	l;
-	long	mini;
-	long	maxi;
-	struct disk	*dp;
+prt_blocks(char *s, long l, long mini, long maxi, struct disk *dp)
 {
 	long	cyl;
 	long	head;
@@ -226,14 +205,10 @@ prt_blocks(s, l, mini, maxi, dp)
 }
 
 EXPORT BOOL
-getvalue(s, lp, mini, maxi, prt, cvt, dp)
-	char	*s;
-	long	*lp;
-	long	mini;
-	long	maxi;
-	void	(*prt) __PR((char *, long, long, long, struct disk *));
-	BOOL	(*cvt) __PR((char *, long *, long, long, struct disk *));
-	struct disk	*dp;
+getvalue(char *s, long *lp, long mini, long maxi,
+		void (*prt)(char *, long, long, long, struct disk *),
+		BOOL (*cvt)(char *, long *, long, long, struct disk *),
+		struct disk *dp)
 {
 	char	line[128];
 	char	*linep;
@@ -262,21 +237,13 @@ getvalue(s, lp, mini, maxi, prt, cvt, dp)
 }
 
 EXPORT BOOL
-getlong(s, lp, mini, maxi)
-	char	*s;
-	long	*lp;
-	long	mini;
-	long	maxi;
+getlong(char *s, long *lp, long mini, long maxi)
 {
 	return (getvalue(s, lp, mini, maxi, prt_std, cvt_std, (void *)0));
 }
 
 EXPORT BOOL
-getint(s, ip, mini, maxi)
-	char	*s;
-	int	*ip;
-	int	mini;
-	int	maxi;
+getint(char *s, int *ip, int mini, int maxi)
 {
 	long	l = *ip;
 	BOOL	ret;
@@ -287,45 +254,26 @@ getint(s, ip, mini, maxi)
 }
 
 EXPORT BOOL
-getdiskcyls(s, lp, mini, maxi)
-	char	*s;
-	long	*lp;
-	long	mini;
-	long	maxi;
+getdiskcyls(char *s, long *lp, long mini, long maxi)
 {
 	return (getvalue(s, lp, mini, maxi, prt_std, cvt_cyls, (void *)0));
 }
 
 EXPORT BOOL
-getdiskblocks(s, lp, mini, maxi, dp)
-	char	*s;
-	long	*lp;
-	long	mini;
-	long	maxi;
-	struct disk	*dp;
+getdiskblocks(char *s, long *lp, long mini, long maxi, struct disk *dp)
 {
 	return (getvalue(s, lp, mini, maxi, prt_blocks, cvt_blocks, dp));
 }
 
 /* VARARGS1 */
 EXPORT BOOL
-#ifdef	PROTOTYPES
 yes(char *form, ...)
-#else
-yes(form, va_alist)
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	char okbuf[10];
 
 again:
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	printf("%r", form, args);
 	va_end(args);
 	flush();
@@ -344,10 +292,7 @@ again:
 }
 
 void
-prbytes(s, cp, n)
-		char		*s;
-	register unsigned char	*cp;
-	register int		n;
+prbytes(char *s, register unsigned char *cp, register int n)
 {
 	printf("%s", s);
 	while (--n >= 0)
@@ -356,8 +301,7 @@ prbytes(s, cp, n)
 }
 
 EXPORT char *
-permstring(s)
-	const char	*s;
+permstring(const char *s)
 {
 	char	*p;
 
@@ -367,9 +311,7 @@ permstring(s)
 }
 
 EXPORT struct strval *
-strval(val, sp)
-	int	val;
-	struct strval *sp;
+strval(int val, struct strval *sp)
 {
 	while (sp->s_name) {
 		if (val == sp->s_val)
@@ -380,9 +322,7 @@ strval(val, sp)
 }
 
 EXPORT struct strval *
-namestrval(name, sp)
-	const char	*name;
-	struct strval	*sp;
+namestrval(const char *name, struct strval *sp)
 {
 	while (sp->s_name) {
 		if (strcmp(name, sp->s_name) == 0)
@@ -393,11 +333,7 @@ namestrval(name, sp)
 }
 
 EXPORT BOOL
-getstrval(s, lp, sp, deflt)
-	const char	*s;
-	long		*lp;
-	struct strval	*sp;
-	long		deflt;
+getstrval(const char *s, long *lp, struct strval *sp, long deflt)
 {
 	struct strval *csp;
 	char	line[128];

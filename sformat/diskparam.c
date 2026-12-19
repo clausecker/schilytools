@@ -43,18 +43,16 @@ extern	int	Cveri;
 extern	int	CWveri;
 extern	BOOL	datfile_chk;
 
-EXPORT	void	select_parameters	__PR((SCSI *scgp, struct disk *dp));
-LOCAL	void	select_scsi_params	__PR((struct disk *dp));
-LOCAL	void	select_fmt_time		__PR((struct disk *dp));
-LOCAL	void	select_disk_geom	__PR((SCSI *scgp, struct disk *dp));
-LOCAL	void	select_error_rec_params	__PR((struct disk *dp));
-LOCAL	void	select_disre_params	__PR((struct disk *dp));
-LOCAL	BOOL	need_acb_spec		__PR((struct disk *dp));
+EXPORT	void	select_parameters(SCSI *scgp, struct disk *dp);
+LOCAL	void	select_scsi_params(struct disk *dp);
+LOCAL	void	select_fmt_time(struct disk *dp);
+LOCAL	void	select_disk_geom(SCSI *scgp, struct disk *dp);
+LOCAL	void	select_error_rec_params(struct disk *dp);
+LOCAL	void	select_disre_params(struct disk *dp);
+LOCAL	BOOL	need_acb_spec(struct disk *dp);
 
 EXPORT void
-select_parameters(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+select_parameters(SCSI *scgp, struct disk *dp)
 {
 	BOOL	xtd = FALSE;
 	BOOL	x2;
@@ -129,8 +127,7 @@ select_parameters(scgp, dp)
 }
 
 LOCAL void
-select_scsi_params(dp)
-	struct disk	*dp;
+select_scsi_params(struct disk *dp)
 {
 	if (dp->dis_queuing >= 0)
 		getlong("Disable command queuing (CMDQ enabled= 0 CMDQ disabled= 1)",
@@ -157,8 +154,7 @@ select_scsi_params(dp)
 }
 
 LOCAL void
-select_fmt_time(dp)
-	struct disk	*dp;
+select_fmt_time(struct disk *dp)
 {
 	if (dp->fmt_time < 0 || (dp->flags & D_FTIME_FOUND) == 0) {
 #ifdef	nonono
@@ -189,9 +185,7 @@ select_fmt_time(dp)
 }
 
 LOCAL void
-select_disk_geom(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+select_disk_geom(SCSI *scgp, struct disk *dp)
 {
 	BOOL	is_acbdev = old_acb(scgp->dev);
 	long	maxhead = 255L;
@@ -288,8 +282,7 @@ select_disk_geom(scgp, dp)
 }
 
 LOCAL void
-select_error_rec_params(dp)
-	struct disk	*dp;
+select_error_rec_params(struct disk *dp)
 {
 	if (dp->rd_retry_count >= 0)
 		getlong("Enter Read  retry count",
@@ -306,8 +299,7 @@ select_error_rec_params(dp)
 }
 
 LOCAL void
-select_disre_params(dp)
-	struct disk	*dp;
+select_disre_params(struct disk *dp)
 {
 	if (dp->buf_full_ratio >= 0)
 		getlong("Enter Buffer full  ratio",
@@ -339,8 +331,7 @@ select_disre_params(dp)
 }
 
 LOCAL BOOL
-need_acb_spec(dp)
-	struct disk	*dp;
+need_acb_spec(struct disk *dp)
 {
 	if (dp->reduced_curr < 0 || dp->write_precomp < 0 ||
 						dp->step_rate < 0)

@@ -32,12 +32,12 @@ static	UConst char sccsid[] =
 
 typedef	unsigned long	Ulong;
 
-EXPORT	char	*getnenv	 __PR((const char *, int));
-EXPORT	Ulong	my_gethostid	__PR((void));
-EXPORT	BOOL	bsecurity	__PR((int));
-EXPORT	Ulong	bcrypt		__PR((Ulong));
-EXPORT	char	*bmap		__PR((Ulong));
-EXPORT	Ulong	bunmap		__PR((const char *));
+EXPORT	char	*getnenv(const char *, int);
+EXPORT	Ulong	my_gethostid(void);
+EXPORT	BOOL	bsecurity(int);
+EXPORT	Ulong	bcrypt(Ulong);
+EXPORT	char	*bmap(Ulong);
+EXPORT	Ulong	bunmap(const char *);
 
 
 
@@ -48,9 +48,7 @@ EXPORT	Ulong	bunmap		__PR((const char *));
 +---------------------------------------------------------------------------*/
 
 EXPORT char *
-getnenv(name, idx)
-	const char	*name;
-	int		idx;
+getnenv(const char *name, int idx)
 {
 	static	char rbuf[10];
 	char	*ep = getenv(name);
@@ -76,7 +74,7 @@ getnenv(name, idx)
 }
 
 EXPORT Ulong
-my_gethostid()
+my_gethostid(void)
 {
 	Ulong	id;
 
@@ -85,8 +83,7 @@ my_gethostid()
 }
 
 EXPORT BOOL
-bsecurity(idx)
-	int	idx;
+bsecurity(int idx)
 {
 	Ulong	id;
 	char	*sp;
@@ -102,8 +99,7 @@ bsecurity(idx)
 
 
 EXPORT Ulong
-bcrypt(i)
-	Ulong	i;
+bcrypt(Ulong i)
 {
 	register Ulong	k;
 	register Ulong	erg;
@@ -126,8 +122,7 @@ bcrypt(i)
 +---------------------------------------------------------------------------*/
 
 EXPORT char *
-bmap(i)
-	register Ulong	i;
+bmap(register Ulong i)
 {
 	register int	c;
 	static	char	buf[8];
@@ -156,8 +151,7 @@ bmap(i)
 +---------------------------------------------------------------------------*/
 
 EXPORT Ulong
-bunmap(s)
-	register const char	*s;
+bunmap(register const char *s)
 {
 	register Ulong	l;
 	register int	c;

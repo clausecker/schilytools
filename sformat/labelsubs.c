@@ -56,28 +56,26 @@ struct	dk_label *d_label = (struct  dk_label *)&x_label;
 
 extern	char		*Lname;
 
-EXPORT	void	read_primary_label	__PR((SCSI *scgp, struct disk *dp));
-EXPORT	void	create_label		__PR((SCSI *scgp, struct disk *dp));
-LOCAL	void	set_driver_geom		__PR((SCSI *scgp));
-EXPORT	void	label_disk		__PR((SCSI *scgp, struct disk *dp));
-LOCAL	BOOL	read_backup_label	__PR((SCSI *scgp, struct disk *dp, struct dk_label *lp));
-LOCAL	void	labelintr		__PR((int sig));
-LOCAL	BOOL	scan_backup_label	__PR((SCSI *scgp, struct dk_label *lp, long *start, BOOL lgeom_ok));
-EXPORT	int	read_disk_label		__PR((SCSI *scgp, struct dk_label *lp, long secno));
-LOCAL	void	print_label_err		__PR((struct dk_label *lp));
-LOCAL	BOOL	has_space_for_acyl	__PR((SCSI *scgp, struct disk *dp, long *lblk));
-LOCAL	BOOL	has_unused_space	__PR((SCSI *scgp, struct disk *dp, long *lblk));
-EXPORT	long	get_default_lncyl	__PR((SCSI *scgp, struct disk *dp));
-EXPORT	void	select_label_geom	__PR((SCSI *scgp, struct disk *dp));
-EXPORT	BOOL	select_backup_label	__PR((SCSI *scgp, struct disk *dp, BOOL lgeom_ok));
-LOCAL	BOOL	get_defpart		__PR((SCSI *scgp, struct disk *dp, struct dk_label *lp));
-EXPORT	void	select_partition	__PR((SCSI *scgp, struct disk *dp));
-EXPORT	void	get_default_partition	__PR((SCSI *scgp, struct disk *dp));
+EXPORT	void	read_primary_label(SCSI *scgp, struct disk *dp);
+EXPORT	void	create_label(SCSI *scgp, struct disk *dp);
+LOCAL	void	set_driver_geom(SCSI *scgp);
+EXPORT	void	label_disk(SCSI *scgp, struct disk *dp);
+LOCAL	BOOL	read_backup_label(SCSI *scgp, struct disk *dp, struct dk_label *lp);
+LOCAL	void	labelintr(int sig);
+LOCAL	BOOL	scan_backup_label(SCSI *scgp, struct dk_label *lp, long *start, BOOL lgeom_ok);
+EXPORT	int	read_disk_label(SCSI *scgp, struct dk_label *lp, long secno);
+LOCAL	void	print_label_err(struct dk_label *lp);
+LOCAL	BOOL	has_space_for_acyl(SCSI *scgp, struct disk *dp, long *lblk);
+LOCAL	BOOL	has_unused_space(SCSI *scgp, struct disk *dp, long *lblk);
+EXPORT	long	get_default_lncyl(SCSI *scgp, struct disk *dp);
+EXPORT	void	select_label_geom(SCSI *scgp, struct disk *dp);
+EXPORT	BOOL	select_backup_label(SCSI *scgp, struct disk *dp, BOOL lgeom_ok);
+LOCAL	BOOL	get_defpart(SCSI *scgp, struct disk *dp, struct dk_label *lp);
+EXPORT	void	select_partition(SCSI *scgp, struct disk *dp);
+EXPORT	void	get_default_partition(SCSI *scgp, struct disk *dp);
 
 EXPORT void
-read_primary_label(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+read_primary_label(SCSI *scgp, struct disk *dp)
 {
 	if (dp->formatted > 0 && !yes("Ignore old disk Label? ")) {
 		/*
@@ -108,9 +106,7 @@ read_primary_label(scgp, dp)
 }
 
 EXPORT void
-create_label(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+create_label(SCSI *scgp, struct disk *dp)
 {
 extern	int	format_done;
 	BOOL	geom_changed	= FALSE;
@@ -179,8 +175,7 @@ extern	int	format_done;
 }
 
 LOCAL void
-set_driver_geom(scgp)
-	SCSI	*scgp;
+set_driver_geom(SCSI *scgp)
 {
 	int	diskno = maptodisk(scg_scsibus(scgp), scg_target(scgp), scg_lun(scgp));
 	char	*dname;
@@ -217,9 +212,7 @@ set_driver_geom(scgp)
 |
 +---------------------------------------------------------------------------*/
 EXPORT void
-label_disk(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+label_disk(SCSI *scgp, struct disk *dp)
 {
 	long	backup_label_blk;
 	int	i;
@@ -256,10 +249,7 @@ label_disk(scgp, dp)
 |
 +---------------------------------------------------------------------------*/
 LOCAL BOOL
-read_backup_label(scgp, dp, lp)
-	SCSI		*scgp;
-	struct disk	*dp;
-	struct dk_label *lp;
+read_backup_label(SCSI *scgp, struct disk *dp, struct dk_label *lp)
 {
 	long	backup_label_blk;
 	int	i;
@@ -301,23 +291,18 @@ printf("lab: %ld\n", backup_label_blk+1);
 LOCAL	int	scan_intr;
 
 LOCAL void
-labelintr(sig)
-	int	sig;
+labelintr(int sig)
 {
 	scan_intr++;
 }
 
 LOCAL BOOL
-scan_backup_label(scgp, lp, start, lgeom_ok)
-	SCSI	*scgp;
-	struct dk_label *lp;
-	long	*start;
-	BOOL	lgeom_ok;
+scan_backup_label(SCSI *scgp, struct dk_label *lp, long *start, BOOL lgeom_ok)
 {
 	int	i;
 	int	limit;
 	long	l;
-	void	(*osig) __PR((int));
+	void	(*osig)(int);
 
 	scgp->silent++;
 	if (read_capacity(scgp) < 0) {
@@ -355,10 +340,7 @@ scan_backup_label(scgp, lp, start, lgeom_ok)
 }
 
 EXPORT int
-read_disk_label(scgp, lp, secno)
-	SCSI	*scgp;
-	struct dk_label *lp;
-	long	secno;
+read_disk_label(SCSI *scgp, struct dk_label *lp, long secno)
 {
 	fillbytes((caddr_t)lp, sizeof (*lp), '\0');
 	if (read_scsi(scgp, (caddr_t)lp, secno, 1) < 0)
@@ -367,8 +349,7 @@ read_disk_label(scgp, lp, secno)
 }
 
 LOCAL void
-print_label_err(lp)
-	struct dk_label *lp;
+print_label_err(struct dk_label *lp)
 {
 /*	if (lp->dkl_magic == 0 || do_cksum(lp) == 0)*/
 /*		error("Could not read label.\n");*/
@@ -379,10 +360,7 @@ print_label_err(lp)
 }
 
 LOCAL BOOL
-has_space_for_acyl(scgp, dp, lblk)
-	SCSI	*scgp;
-	struct disk	*dp;
-	long	*lblk;
+has_space_for_acyl(SCSI *scgp, struct disk *dp, long *lblk)
 {
 	*lblk = dp->lncyl + dp->lacyl - 1;
 	*lblk *= dp->lhead * dp->lspt;
@@ -399,10 +377,7 @@ has_space_for_acyl(scgp, dp, lblk)
 }
 
 LOCAL BOOL
-has_unused_space(scgp, dp, lblk)
-	SCSI	*scgp;
-	struct disk	*dp;
-	long	*lblk;
+has_unused_space(SCSI *scgp, struct disk *dp, long *lblk)
 {
 	/*
 	 * Wenn aus Sicht der Labelgeometrie mindestens ein ganzer
@@ -422,9 +397,7 @@ has_unused_space(scgp, dp, lblk)
 }
 
 EXPORT long
-get_default_lncyl(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_default_lncyl(SCSI *scgp, struct disk *dp)
 {
 	long	lncyl;
 
@@ -447,9 +420,7 @@ get_default_lncyl(scgp, dp)
 }
 
 EXPORT void
-select_label_geom(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+select_label_geom(SCSI *scgp, struct disk *dp)
 {
 	long	minlacyl = old_acb(scgp->dev) ? 2L : 1L;
 	long	maxlncyl;
@@ -517,10 +488,7 @@ top:
 }
 
 EXPORT BOOL
-select_backup_label(scgp, dp, lgeom_ok)
-	SCSI	*scgp;
-	struct disk	*dp;
-	BOOL	lgeom_ok;
+select_backup_label(SCSI *scgp, struct disk *dp, BOOL lgeom_ok)
 {
 	union	x_label d_blabel;
 	long	start = 0L;
@@ -565,10 +533,7 @@ select_backup_label(scgp, dp, lgeom_ok)
 }
 
 LOCAL BOOL
-get_defpart(scgp, dp, lp)
-	SCSI		*scgp;
-	struct disk	*dp;
-	struct dk_label *lp;
+get_defpart(SCSI *scgp, struct disk *dp, struct dk_label *lp)
 {
 	get_lgeom_defaults(scgp, dp);
 	label_null(lp);
@@ -576,9 +541,7 @@ get_defpart(scgp, dp, lp)
 }
 
 EXPORT void
-select_partition(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+select_partition(SCSI *scgp, struct disk *dp)
 {
 	struct	dk_label d_xlabel;
 	char	*pname = dp->default_part;
@@ -617,9 +580,7 @@ select_partition(scgp, dp)
 }
 
 EXPORT void
-get_default_partition(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_default_partition(SCSI *scgp, struct disk *dp)
 {
 	struct	dk_label d_xlabel;
 	char	*pname = dp->default_part;

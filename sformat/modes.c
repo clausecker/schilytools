@@ -46,25 +46,21 @@ extern	int	save_mp;
 extern	int	defmodes;
 extern	int	scsi_compliant;
 
-LOCAL	BOOL	has_mode_page			__PR((SCSI *scgp, int, char *, int *));
-EXPORT	BOOL	get_mode_params			__PR((SCSI *scgp, int page, char *pagename,
+LOCAL	BOOL	has_mode_page(SCSI *scgp, int, char *, int *);
+EXPORT	BOOL	get_mode_params(SCSI *scgp, int page, char *pagename,
 							u_char *modep, u_char *cmodep, u_char *dmodep, u_char *smodep,
-							int *lenp));
-EXPORT	BOOL	set_mode_params			__PR((SCSI *scgp, char *, u_char *, int, int,
-							struct disk *));
-EXPORT	BOOL	set_error_rec_params		__PR((SCSI *scgp, struct disk *));
-LOCAL	void	get_secsize			__PR((struct disk *, u_char *));
-LOCAL	void	get_capacity			__PR((struct disk *, u_char *));
-LOCAL	BOOL	get_format_defaults		__PR((SCSI *scgp, struct disk *));
-LOCAL	BOOL	get_geom_defaults		__PR((SCSI *scgp, struct disk *));
-LOCAL	BOOL	get_common_control_defaults	__PR((SCSI *scgp, struct disk *));
+							int *lenp);
+EXPORT	BOOL	set_mode_params(SCSI *scgp, char *, u_char *, int, int,
+							struct disk *);
+EXPORT	BOOL	set_error_rec_params(SCSI *scgp, struct disk *);
+LOCAL	void	get_secsize(struct disk *, u_char *);
+LOCAL	void	get_capacity(struct disk *, u_char *);
+LOCAL	BOOL	get_format_defaults(SCSI *scgp, struct disk *);
+LOCAL	BOOL	get_geom_defaults(SCSI *scgp, struct disk *);
+LOCAL	BOOL	get_common_control_defaults(SCSI *scgp, struct disk *);
 
 LOCAL BOOL
-has_mode_page(scgp, page, pagename, lenp)
-	SCSI	*scgp;
-	int	page;
-	char	*pagename;
-	int	*lenp;
+has_mode_page(SCSI *scgp, int page, char *pagename, int *lenp)
 {
 	u_char	mode[0x100];
 	int	len = 1;				/* Nach SCSI Norm */
@@ -125,15 +121,8 @@ again:
 }
 
 EXPORT BOOL
-get_mode_params(scgp, page, pagename, modep, cmodep, dmodep, smodep, lenp)
-	SCSI	*scgp;
-	int	page;
-	char	*pagename;
-	u_char	*modep;
-	u_char	*cmodep;
-	u_char	*dmodep;
-	u_char	*smodep;
-	int	*lenp;
+get_mode_params(SCSI *scgp, int page, char *pagename, u_char *modep,
+		u_char *cmodep, u_char *dmodep, u_char *smodep, int *lenp)
 {
 	int	len;
 	BOOL	ret = TRUE;
@@ -194,13 +183,8 @@ get_mode_params(scgp, page, pagename, modep, cmodep, dmodep, smodep, lenp)
 }
 
 EXPORT BOOL
-set_mode_params(scgp, pagename, modep, len, save, dp)
-	SCSI	*scgp;
-	char	*pagename;
-	u_char	*modep;
-	int	len;
-	int	save;
-	struct disk	*dp;
+set_mode_params(SCSI *scgp, char *pagename, u_char *modep, int len, int save,
+		struct disk *dp)
 {
 	int	i;
 
@@ -241,9 +225,7 @@ set_mode_params(scgp, pagename, modep, len, save, dp)
 }
 
 EXPORT BOOL
-set_error_rec_params(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+set_error_rec_params(SCSI *scgp, struct disk *dp)
 {
 	u_char	mode[0x100];
 	u_char	cmode[0x100];
@@ -289,9 +271,7 @@ set_error_rec_params(scgp, dp)
 }
 
 EXPORT BOOL
-set_disre_params(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+set_disre_params(SCSI *scgp, struct disk *dp)
 {
 	u_char	mode[0x100];
 	u_char	cmode[0x100];
@@ -353,9 +333,7 @@ set_disre_params(scgp, dp)
 }
 
 EXPORT BOOL
-set_format_params(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+set_format_params(SCSI *scgp, struct disk *dp)
 {
 	u_char	mode[0x100];
 	u_char	cmode[0x100];
@@ -433,9 +411,7 @@ set_format_params(scgp, dp)
 }
 
 EXPORT BOOL
-set_geom(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+set_geom(SCSI *scgp, struct disk *dp)
 {
 	u_char	mode[0x100];
 	u_char	cmode[0x100];
@@ -478,9 +454,7 @@ set_geom(scgp, dp)
 }
 
 EXPORT BOOL
-set_common_control(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+set_common_control(SCSI *scgp, struct disk *dp)
 {
 	u_char	mode[0x100];
 	u_char	cmode[0x100];
@@ -518,9 +492,7 @@ set_common_control(scgp, dp)
 
 
 EXPORT void
-get_mode_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_mode_defaults(SCSI *scgp, struct disk *dp)
 {
 	get_error_rec_defaults(scgp, dp);
 	get_disre_defaults(scgp, dp);
@@ -538,9 +510,7 @@ get_mode_defaults(scgp, dp)
 }
 
 LOCAL void
-get_secsize(dp, modep)
-	struct disk	*dp;
-	u_char	*modep;
+get_secsize(struct disk *dp, u_char *modep)
 {
 	long	tmp;
 
@@ -554,9 +524,7 @@ get_secsize(dp, modep)
 }
 
 LOCAL void
-get_capacity(dp, modep)
-	struct disk	*dp;
-	u_char	*modep;
+get_capacity(struct disk *dp, u_char *modep)
 {
 	long	tmp;
 
@@ -570,9 +538,7 @@ get_capacity(dp, modep)
 }
 
 EXPORT BOOL
-get_error_rec_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_error_rec_defaults(SCSI *scgp, struct disk *dp)
 {
 	u_char	mode[0x100];
 	u_char	cmode[0x100];
@@ -620,9 +586,7 @@ get_error_rec_defaults(scgp, dp)
 }
 
 EXPORT BOOL
-get_disre_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_disre_defaults(SCSI *scgp, struct disk *dp)
 {
 	u_char	mode[0x100];
 	u_char	cmode[0x100];
@@ -688,9 +652,7 @@ get_disre_defaults(scgp, dp)
 }
 
 LOCAL BOOL
-get_format_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_format_defaults(SCSI *scgp, struct disk *dp)
 {
 	u_char	mode[0x100];
 	u_char	cmode[0x100];
@@ -772,9 +734,7 @@ get_format_defaults(scgp, dp)
 }
 
 LOCAL BOOL
-get_geom_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_geom_defaults(SCSI *scgp, struct disk *dp)
 {
 	u_char	mode[0x100];
 	int	len;
@@ -823,9 +783,7 @@ get_geom_defaults(scgp, dp)
 }
 
 LOCAL BOOL
-get_common_control_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_common_control_defaults(SCSI *scgp, struct disk *dp)
 {
 	u_char	mode[0x100];
 	int	len;
@@ -855,9 +813,7 @@ get_common_control_defaults(scgp, dp)
 
 
 EXPORT BOOL
-get_sony_format_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_sony_format_defaults(SCSI *scgp, struct disk *dp)
 {
 	u_char	mode[0x100];
 	int	len;
@@ -896,9 +852,7 @@ printf("mode: %d spare_band: %ld\n", mp->format_mode, tmp);
 }
 
 EXPORT BOOL
-set_sony_params(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+set_sony_params(SCSI *scgp, struct disk *dp)
 {
 	u_char	mode[0x100];
 	u_char	cmode[0x100];

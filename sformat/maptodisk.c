@@ -73,45 +73,42 @@ LOCAL	int	scgmap_known = FALSE;
 LOCAL	BOOL	diskmap_init = FALSE;
 LOCAL	BOOL	scgmap_init = FALSE;
 
-LOCAL	void	init_diskmap	__PR((void));
-LOCAL	void	diskmap_null	__PR((void));
-LOCAL	void	scgmap_null	__PR((void));
+LOCAL	void	init_diskmap(void);
+LOCAL	void	diskmap_null(void);
+LOCAL	void	scgmap_null(void);
 #ifdef	HAVE_DKIO
-LOCAL	BOOL	have_diskname	__PR((char *));
-#endif
-#ifdef	HAVE_DKIO
-#ifdef	SVR4
-LOCAL	BOOL	is_svr4_disk	__PR((char *));
-#else
-LOCAL	BOOL	is_4x_disk	__PR((char *));
-#endif
+LOCAL	BOOL	have_diskname(char *);
 #endif
 #ifdef	HAVE_DKIO
 #ifdef	SVR4
-LOCAL	void	make_svr4_dname	__PR((char *, char *));
+LOCAL	BOOL	is_svr4_disk(char *);
 #else
-LOCAL	void	make_dname	__PR((char *, char *));
+LOCAL	BOOL	is_4x_disk(char *);
 #endif
 #endif
 #ifdef	HAVE_DKIO
-LOCAL	BOOL	make_disknames	__PR((char *, char *, char *));
-LOCAL	int	opendisk	__PR((char *));
+#ifdef	SVR4
+LOCAL	void	make_svr4_dname(char *, char *);
+#else
+LOCAL	void	make_dname(char *, char *);
 #endif
-LOCAL	void	map_alldisks	__PR((void));
+#endif
 #ifdef	HAVE_DKIO
-LOCAL	BOOL	map_disk	__PR((int, int, char *, char *));
-LOCAL	int	scg_mapbus	__PR((struct dk_conf *));
+LOCAL	BOOL	make_disknames(char *, char *, char *);
+LOCAL	int	opendisk(char *);
+#endif
+LOCAL	void	map_alldisks(void);
+#ifdef	HAVE_DKIO
+LOCAL	BOOL	map_disk(int, int, char *, char *);
+LOCAL	int	scg_mapbus(struct dk_conf *);
 #endif	/* HAVE_DKIO */
-LOCAL	void	map_scg		__PR((void));
+LOCAL	void	map_scg(void);
 
 extern	int	nomap;
 extern	int	debug;
 
 EXPORT int
-maptodisk(scsibus, target, lun)
-	int	scsibus;
-	int	target;
-	int	lun;
+maptodisk(int scsibus, int target, int lun)
 {
 	if (nomap)
 		return (-1);
@@ -131,31 +128,25 @@ maptodisk(scsibus, target, lun)
 }
 
 EXPORT scgdrv	*
-scg_getdrv(scsibus)
-	int	scsibus;
+scg_getdrv(int scsibus)
 {
 	return (&scgmap[scsibus]);
 }
 
 EXPORT char *
-diskname(diskno)
-	int	diskno;
+diskname(int diskno)
 {
 	return (disknames[diskno]);
 }
 
 EXPORT char *
-diskdevname(diskno)
-	int	diskno;
+diskdevname(int diskno)
 {
 	return (diskdevnames[diskno]);
 }
 
 EXPORT int
-print_disknames(scsibus, target, lun)
-	int	scsibus;
-	int	target;
-	int	lun;
+print_disknames(int scsibus, int target, int lun)
 {
 	int	printed = 0;
 	int	dnum;
@@ -186,8 +177,7 @@ print_disknames(scsibus, target, lun)
  * No more needed. Now part of libscg.
  */
 EXPORT int
-scg_initiator_id(scsibus)
-	int	scsibus;
+scg_initiator_id(int scsibus)
 {
 	short	id;
 
@@ -200,7 +190,7 @@ scg_initiator_id(scsibus)
 #endif
 
 LOCAL void
-init_diskmap()
+init_diskmap(void)
 {
 	if (!scgmap_init)
 		map_scg();
@@ -208,7 +198,7 @@ init_diskmap()
 }
 
 LOCAL void
-diskmap_null()
+diskmap_null(void)
 {
 	register int	i;
 	register int	j;
@@ -226,7 +216,7 @@ diskmap_null()
 }
 
 LOCAL void
-scgmap_null()
+scgmap_null(void)
 {
 	register int	i;
 
@@ -240,8 +230,7 @@ scgmap_null()
 
 #ifdef	HAVE_DKIO
 LOCAL BOOL
-have_diskname(name)
-	char	*name;
+have_diskname(char *name)
 {
 	int	i;
 
@@ -260,8 +249,7 @@ have_diskname(name)
 
 #ifdef	HAVE_DKIO
 LOCAL BOOL
-is_svr4_disk(s)
-	char	*s;
+is_svr4_disk(char *s)
 {
 	Uchar	*s1 = (Uchar *)s;
 	char	*s2;
@@ -282,9 +270,7 @@ is_svr4_disk(s)
 }
 
 LOCAL void
-make_svr4_dname(to, from)
-	char	*to;
-	char	*from;
+make_svr4_dname(char *to, char *from)
 {
 	char	*p;
 
@@ -298,10 +284,7 @@ make_svr4_dname(to, from)
 }
 
 LOCAL BOOL
-make_disknames(name, dname, cdname)
-	char	*name;
-	char	*dname;
-	char	*cdname;
+make_disknames(char *name, char *dname, char *cdname)
 {
 	if (is_svr4_disk(name)) {
 		make_svr4_dname(cdname, name);
@@ -321,8 +304,7 @@ make_disknames(name, dname, cdname)
 
 #ifdef	HAVE_DKIO
 LOCAL BOOL
-is_4x_disk(s)
-	char	*s;
+is_4x_disk(char *s)
 {
 	Uchar	*s1 = (Uchar *)s;
 	char	*s2;
@@ -339,9 +321,7 @@ is_4x_disk(s)
 }
 
 LOCAL void
-make_dname(to, from)
-	char	*to;
-	char	*from;
+make_dname(char *to, char *from)
 {
 	char	*p;
 
@@ -357,10 +337,7 @@ make_dname(to, from)
 
 #ifdef	HAVE_DKIO
 LOCAL BOOL
-make_disknames(name, dname, cdname)
-	char	*name;
-	char	*dname;
-	char	*cdname;
+make_disknames(char *name, char *dname, char *cdname)
 {
 	if (!is_4x_disk(name))
 		return (FALSE);
@@ -383,8 +360,7 @@ make_disknames(name, dname, cdname)
 
 #ifdef	HAVE_DKIO
 LOCAL int
-opendisk(dname)
-	char	*dname;
+opendisk(char *dname)
 {
 	struct stat	sb;
 	register int	c = -1;
@@ -420,7 +396,7 @@ opendisk(dname)
 #endif
 
 LOCAL void
-map_alldisks()
+map_alldisks(void)
 {
 #ifdef	HAVE_DKIO
 	char		dname[64];
@@ -489,11 +465,7 @@ map_alldisks()
 
 #ifdef	HAVE_DKIO
 LOCAL BOOL
-map_disk(f, dnum, dname, cdname)
-	int	f;
-	int	dnum;
-	char	*dname;
-	char	*cdname;
+map_disk(int f, int dnum, char *dname, char *cdname)
 {
 	struct dk_conf  conf;
 	int		scg_bus;
@@ -524,8 +496,7 @@ map_disk(f, dnum, dname, cdname)
 }
 
 LOCAL int
-scg_mapbus(conf)
-	struct dk_conf  *conf;
+scg_mapbus(struct dk_conf *conf)
 {
 	register int	i;
 
@@ -546,7 +517,7 @@ scg_mapbus(conf)
 #endif	/* HAVE_DKIO */
 
 LOCAL void
-map_scg()
+map_scg(void)
 {
 #ifdef	HAVE_DKIO
 	struct dk_conf  conf;

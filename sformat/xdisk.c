@@ -56,30 +56,30 @@ struct  dsk_fnd {
 	char		name[512];
 };
 
-LOCAL	struct dsk_fnd *expand_df	__PR((struct dsk_fnd *, int));
-LOCAL	BOOL	fuzzy_capacity	__PR((struct disk *, struct dsk_fnd *));
-EXPORT	BOOL	pdisk_eql	__PR((struct disk *dp1, struct disk *dp2));
-LOCAL	BOOL	add_disk	__PR((char *, struct disk *, struct dsk_fnd *));
-LOCAL	void	check_deflt	__PR((struct dsk_fnd *, int *, int));
-LOCAL	void	use_disk	__PR((struct disk *, struct dsk_fnd *, int));
-LOCAL	void	select_disk	__PR((SCSI *scgp, struct disk *, struct dsk_fnd *, int, int));
-EXPORT	BOOL	get_ext_diskdata __PR((SCSI *scgp, char *name, struct disk *dp));
-LOCAL	int	do_disk		__PR((char *, struct disk *, BOOL));
-LOCAL	void	set_diskitem	__PR((struct disk *, char *, char *, char *));
-LOCAL	BOOL	set_diskvar	__PR((char *, struct disk *));
-LOCAL	void	copy_disk	__PR((struct disk *, struct disk *));
-EXPORT	int	cmp_disk	__PR((struct disk *dp1, struct disk *dp2));
-LOCAL	BOOL	disk_eql	__PR((struct disk *, struct disk *));
-EXPORT	BOOL	has_error_rec_params	__PR((struct disk *dp));
-EXPORT	BOOL	has_disre_params __PR((struct disk *dp));
-LOCAL	void	copy_vendor_info __PR((char *, struct scsi_inquiry *));
-EXPORT	void	prdisk		__PR((FILE *f, struct disk *dp, struct scsi_inquiry *ip));
-EXPORT	int	need_params		__PR((struct disk *dp, int type));
-EXPORT	int	need_label_params	__PR((struct disk *dp));
-EXPORT	int	need_geom_params	__PR((struct disk *dp));
-EXPORT	int	need_scsi_params	__PR((struct disk *dp));
-EXPORT	int	need_error_rec_params	__PR((struct disk *dp));
-EXPORT	int	need_disre_params	__PR((struct disk *dp));
+LOCAL	struct dsk_fnd *expand_df(struct dsk_fnd *, int);
+LOCAL	BOOL	fuzzy_capacity(struct disk *, struct dsk_fnd *);
+EXPORT	BOOL	pdisk_eql(struct disk *dp1, struct disk *dp2);
+LOCAL	BOOL	add_disk(char *, struct disk *, struct dsk_fnd *);
+LOCAL	void	check_deflt(struct dsk_fnd *, int *, int);
+LOCAL	void	use_disk(struct disk *, struct dsk_fnd *, int);
+LOCAL	void	select_disk(SCSI *scgp, struct disk *, struct dsk_fnd *, int, int);
+EXPORT	BOOL	get_ext_diskdata(SCSI *scgp, char *name, struct disk *dp);
+LOCAL	int	do_disk(char *, struct disk *, BOOL);
+LOCAL	void	set_diskitem(struct disk *, char *, char *, char *);
+LOCAL	BOOL	set_diskvar(char *, struct disk *);
+LOCAL	void	copy_disk(struct disk *, struct disk *);
+EXPORT	int	cmp_disk(struct disk *dp1, struct disk *dp2);
+LOCAL	BOOL	disk_eql(struct disk *, struct disk *);
+EXPORT	BOOL	has_error_rec_params(struct disk *dp);
+EXPORT	BOOL	has_disre_params(struct disk *dp);
+LOCAL	void	copy_vendor_info(char *, struct scsi_inquiry *);
+EXPORT	void	prdisk(FILE *f, struct disk *dp, struct scsi_inquiry *ip);
+EXPORT	int	need_params(struct disk *dp, int type);
+EXPORT	int	need_label_params(struct disk *dp);
+EXPORT	int	need_geom_params(struct disk *dp);
+EXPORT	int	need_scsi_params(struct disk *dp);
+EXPORT	int	need_error_rec_params(struct disk *dp);
+EXPORT	int	need_disre_params(struct disk *dp);
 
 
 #define	K_NONE	0x01	/* This entry is not used but might be in database */
@@ -191,9 +191,8 @@ struct keyw	*keywNKEYW = &keyw[NKEYW];
 
 #ifdef	FMT
 #else
-main(ac, av)
-	int	ac;
-	char	**av;
+int
+main(int ac, char **av)
 {
 	char	*name;
 	struct disk	test_disk;
@@ -216,9 +215,7 @@ main(ac, av)
 #endif
 
 LOCAL struct dsk_fnd *
-expand_df(df, found)
-	struct dsk_fnd	*df;
-	int		found;
+expand_df(struct dsk_fnd *df, int found)
 {
 	struct dsk_fnd	*xdf;
 
@@ -229,9 +226,7 @@ expand_df(df, found)
 }
 
 LOCAL BOOL
-fuzzy_capacity(dp, df)
-	struct disk	*dp;
-	struct dsk_fnd	*df;
+fuzzy_capacity(struct disk *dp, struct dsk_fnd *df)
 {
 	double	dc;	/* current disk */
 	double	fc;	/* found disk from database */
@@ -273,19 +268,14 @@ fuzzy_capacity(dp, df)
 }
 
 EXPORT BOOL
-pdisk_eql(dp1, dp2)
-	struct disk	*dp1;
-	struct disk	*dp2;
+pdisk_eql(struct disk *dp1, struct disk *dp2)
 {
 	return ((dp1->nhead <= 0 || dp1->nhead == dp2->nhead) &&
 			(dp1->pcyl <= 0 || dp1->pcyl == dp2->pcyl));
 }
 
 LOCAL BOOL
-add_disk(name, dp, df)
-	char		*name;
-	struct disk	*dp;
-	struct dsk_fnd	*df;
+add_disk(char *name, struct disk *dp, struct dsk_fnd *df)
 {
 	if (pdisk_eql(dp, &df->disk) && fuzzy_capacity(dp, df)) {
 		strcpy(df->name, name);
@@ -295,10 +285,7 @@ add_disk(name, dp, df)
 }
 
 LOCAL void
-check_deflt(df, deflt, found)
-	struct dsk_fnd	*df;
-	int		*deflt;
-	int		found;
+check_deflt(struct dsk_fnd *df, int *deflt, int found)
 {
 	if (df->disk.default_data > 0) {
 		if (*deflt >= 0) {
@@ -317,10 +304,7 @@ check_deflt(df, deflt, found)
 }
 
 LOCAL void
-use_disk(dp, df, this)
-	struct disk	*dp;
-	struct dsk_fnd	*df;
-	int		this;
+use_disk(struct disk *dp, struct dsk_fnd *df, int this)
 {
 	copy_disk(&df[this].disk, dp);
 	if (dp->disk_type)
@@ -331,12 +315,8 @@ use_disk(dp, df, this)
 #define	item_equal(a, b)	(((a) <  0 && (b) <  0) || ((a) == (b)))
 
 LOCAL void
-select_disk(scgp, dp, df, found, deflt)
-	SCSI		*scgp;
-	struct disk	*dp;
-	struct dsk_fnd	*df;
-	int		found;
-	int		deflt;
+select_disk(SCSI *scgp, struct disk *dp, struct dsk_fnd *df, int found,
+		int deflt)
 {
 	int	i;
 	int	this = -1;
@@ -462,10 +442,7 @@ select_disk(scgp, dp, df, found, deflt)
 }
 
 EXPORT BOOL
-get_ext_diskdata(scgp, name, dp)
-	SCSI		*scgp;
-	char		*name;
-	struct disk	*dp;
+get_ext_diskdata(SCSI *scgp, char *name, struct disk *dp)
 {
 	int	found = 0;
 	int	inq_found = 0;		/* Vendor & Product */
@@ -589,10 +566,7 @@ again:
 +---------------------------------------------------------------------------*/
 
 LOCAL int
-do_disk(name, dp, ign_firmw)
-	char		*name;
-	struct disk	*dp;
-	BOOL		ign_firmw;
+do_disk(char *name, struct disk *dp, BOOL ign_firmw)
 {
 	char	inqname[80];
 	char	defpart[80];
@@ -648,11 +622,7 @@ do_disk(name, dp, ign_firmw)
 }
 
 LOCAL void
-set_diskitem(dp, inqname, defpart, mpages)
-	struct disk	*dp;
-	char		*inqname;
-	char		*defpart;
-	char		*mpages;
+set_diskitem(struct disk *dp, char *inqname, char *defpart, char *mpages)
 {
 	char	*word;
 
@@ -675,9 +645,7 @@ set_diskitem(dp, inqname, defpart, mpages)
 }
 
 LOCAL BOOL
-set_diskvar(word, dp)
-	char		*word;
-	struct disk	*dp;
+set_diskvar(char *word, struct disk *dp)
 {
 	register struct keyw *kp = keyw;
 
@@ -725,9 +693,7 @@ set_diskvar(word, dp)
 }
 
 LOCAL void
-copy_disk(from, to)
-	register struct disk *from;
-	register struct disk *to;
+copy_disk(register struct disk *from, register struct disk *to)
 {
 	register struct keyw *kp = keyw;
 
@@ -765,9 +731,7 @@ copy_disk(from, to)
 }
 
 EXPORT int
-cmp_disk(dp1, dp2)
-	register struct disk *dp1;
-	register struct disk *dp2;
+cmp_disk(register struct disk *dp1, register struct disk *dp2)
 {
 	register struct keyw *kp = keyw;
 	register int	n = 0;
@@ -792,9 +756,7 @@ cmp_disk(dp1, dp2)
 }
 
 LOCAL BOOL
-disk_eql(dp1, dp2)
-	register struct disk *dp1;
-	register struct disk *dp2;
+disk_eql(register struct disk *dp1, register struct disk *dp2)
 {
 	register struct keyw *kp = keyw;
 	register int	diffs = 0;
@@ -821,8 +783,7 @@ disk_eql(dp1, dp2)
 }
 
 EXPORT BOOL
-has_error_rec_params(dp)
-	register struct disk	*dp;
+has_error_rec_params(register struct disk *dp)
 {
 	if (dp->rd_retry_count >= 0 ||
 			dp->wr_retry_count >= 0 ||
@@ -833,8 +794,7 @@ has_error_rec_params(dp)
 }
 
 EXPORT BOOL
-has_disre_params(dp)
-	register struct disk	*dp;
+has_disre_params(register struct disk *dp)
 {
 	if (dp->buf_full_ratio >= 0 ||
 			dp->buf_empt_ratio >= 0 ||
@@ -850,18 +810,14 @@ has_disre_params(dp)
 
 
 LOCAL void
-copy_vendor_info(s, ip)
-	char			*s;
-	struct scsi_inquiry	*ip;
+copy_vendor_info(char *s, struct scsi_inquiry *ip)
 {
 	sprintf(s, "CURRENT %.28s", ip->inq_vendor_info);
 }
 
 EXPORT void
-prdisk(f, dp, ip)
-	register FILE *f;
-	register struct disk		*dp;
-	register struct scsi_inquiry	*ip;
+prdisk(register FILE *f, register struct disk *dp,
+		register struct scsi_inquiry *ip)
 {
 	int	neednl = 0;
 
@@ -1018,9 +974,7 @@ prdisk(f, dp, ip)
 }
 
 EXPORT	int
-need_params(dp, type)
-	register struct disk	*dp;
-	register int		type;
+need_params(register struct disk *dp, register int type)
 {
 	register struct keyw *kp = keyw;
 	register int	n = 0;
@@ -1044,38 +998,33 @@ need_params(dp, type)
 }
 
 EXPORT	int
-need_label_params(dp)
-	struct disk	*dp;
+need_label_params(struct disk *dp)
 {
 	return (need_params(dp, K_LABEL));
 }
 
 EXPORT	int
-need_geom_params(dp)
-	struct disk	*dp;
+need_geom_params(struct disk *dp)
 {
 	return (need_params(dp, K_GEOM));
 }
 
 EXPORT	int
-need_scsi_params(dp)
-	struct disk	*dp;
+need_scsi_params(struct disk *dp)
 {
 	return (need_params(dp, K_SCSI));
 }
 
 /* NOT NEEDED */
 EXPORT	int
-need_error_rec_params(dp)
-	struct disk	*dp;
+need_error_rec_params(struct disk *dp)
 {
 	return (need_params(dp, K_ERREC));
 }
 
 /* NOT NEEDED */
 EXPORT	int
-need_disre_params(dp)
-	struct disk	*dp;
+need_disre_params(struct disk *dp)
 {
 	return (need_params(dp, K_DISRE));
 }

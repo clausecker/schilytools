@@ -36,13 +36,12 @@ static	UConst char sccsid[] =
 #include "scsicmds.h"
 #include "fmt.h"
 
-EXPORT	int	acbdev 			__PR((SCSI *scgp));
-EXPORT	BOOL	get_acb4000defaults	__PR((SCSI *scgp, struct disk *));
-EXPORT	BOOL	set_acb4000params	__PR((SCSI *scgp, struct disk *));
+EXPORT	int	acbdev(SCSI *scgp);
+EXPORT	BOOL	get_acb4000defaults(SCSI *scgp, struct disk *);
+EXPORT	BOOL	set_acb4000params(SCSI *scgp, struct disk *);
 
 EXPORT int
-acbdev(scgp)
-	SCSI	*scgp;
+acbdev(SCSI *scgp)
 {
 	struct scsi_mode_data	md;
 	long	blocksize;
@@ -76,9 +75,7 @@ printf("blocksize: %ld sectorcnt: %ld\n", blocksize, sectorcnt);
 }
 
 EXPORT BOOL
-get_acb4000defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_acb4000defaults(SCSI *scgp, struct disk *dp)
 {
 	struct scsi_mode_data	md;
 	long	tmp;
@@ -123,9 +120,7 @@ get_acb4000defaults(scgp, dp)
 }
 
 EXPORT BOOL
-set_acb4000params(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+set_acb4000params(SCSI *scgp, struct disk *dp)
 {
 	struct scsi_mode_data	md;
 	int	mode_len = 24;

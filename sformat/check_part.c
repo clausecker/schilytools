@@ -70,25 +70,23 @@ typedef struct chk_label {
 
 extern	struct	dk_label *d_label;
 
-LOCAL	void	check_start	__PR((struct dk_label *, int));
-LOCAL	void	check_end	__PR((struct dk_label *, int));
-LOCAL	void	check_bounds	__PR((struct dk_label *, int));
-LOCAL	void	init_result	__PR((void));
-LOCAL	void	set_bounds	__PR((struct dk_label *, long *, long *));
-LOCAL	void	analyse_parts	__PR((struct dk_label *));
-EXPORT	void	checklabel	__PR((struct disk *, struct dk_label *, int));
-LOCAL	void	check_partc	__PR((struct disk *, struct dk_label *, int));
-LOCAL	char	get_startc	__PR((int));
-LOCAL	char	get_endc	__PR((int));
-LOCAL	void	graph		__PR((struct dk_label *, long, long));
-LOCAL	void	print_lwarn	__PR((void));
+LOCAL	void	check_start(struct dk_label *, int);
+LOCAL	void	check_end(struct dk_label *, int);
+LOCAL	void	check_bounds(struct dk_label *, int);
+LOCAL	void	init_result(void);
+LOCAL	void	set_bounds(struct dk_label *, long *, long *);
+LOCAL	void	analyse_parts(struct dk_label *);
+EXPORT	void	checklabel(struct disk *, struct dk_label *, int);
+LOCAL	void	check_partc(struct disk *, struct dk_label *, int);
+LOCAL	char	get_startc(int);
+LOCAL	char	get_endc(int);
+LOCAL	void	graph(struct dk_label *, long, long);
+LOCAL	void	print_lwarn(void);
 
 CHK_LABEL	result[8];
 
 LOCAL void
-check_start(lp, n)
-	register struct dk_label *lp;
-	int	n;
+check_start(register struct dk_label *lp, int n)
 {
 	int	i;
 
@@ -117,9 +115,7 @@ check_start(lp, n)
 }
 
 LOCAL void
-check_end(lp, n)
-	register struct dk_label *lp;
-	int	n;
+check_end(register struct dk_label *lp, int n)
 {
 	int	i;
 
@@ -149,9 +145,7 @@ check_end(lp, n)
 }
 
 LOCAL void
-check_bounds(lp, n)
-	register struct dk_label	*lp;
-			int		n;
+check_bounds(register struct dk_label *lp, int n)
 {
 	int	i;
 	long	spcyl = SPCYL;
@@ -186,7 +180,7 @@ check_bounds(lp, n)
 }
 
 LOCAL void
-init_result()
+init_result(void)
 {
 	int	i;
 
@@ -195,10 +189,7 @@ init_result()
 }
 
 LOCAL void
-set_bounds(lp, low, high)
-	register struct dk_label *lp;
-	long	*low,
-		*high;
+set_bounds(register struct dk_label *lp, long *low, long *high)
 {
 	int	i;
 
@@ -214,8 +205,7 @@ set_bounds(lp, low, high)
 }
 
 LOCAL void
-analyse_parts(lp)
-	register struct dk_label *lp;
+analyse_parts(register struct dk_label *lp)
 {
 	int	i;
 
@@ -227,10 +217,7 @@ analyse_parts(lp)
 }
 
 LOCAL void
-check_partc(dp, lp, set)
-	struct disk	*dp;
-	register struct dk_label *lp;
-	int	set;
+check_partc(struct disk *dp, register struct dk_label *lp, int set)
 {
 	if (dp->labelread >= 0 &&
 			lp->dkl_map[2].dkl_cylno == 0 &&
@@ -270,10 +257,7 @@ check_partc(dp, lp, set)
 }
 
 EXPORT void
-checklabel(dp, lp, set)
-	struct disk	*dp;
-	register struct dk_label *lp;
-	int	set;
+checklabel(struct disk *dp, register struct dk_label *lp, int set)
 {
 	long		low;
 	long		high;
@@ -290,8 +274,7 @@ checklabel(dp, lp, set)
 }
 
 LOCAL char
-get_startc(n)
-	int	n;
+get_startc(int n)
 {
 	if (result[n].part_chk & PART_RANGE_ERR)
 		return ('X');
@@ -305,8 +288,7 @@ get_startc(n)
 }
 
 LOCAL char
-get_endc(n)
-	int	n;
+get_endc(int n)
 {
 	if (result[n].part_chk & PART_TO_BIG)
 		return ('X');
@@ -320,10 +302,7 @@ get_endc(n)
 }
 
 LOCAL void
-graph(lp, low, high)
-	register struct dk_label *lp;
-	long	low;
-	long	high;
+graph(register struct dk_label *lp, long low, long high)
 {
 #define	LINELEN	75.0
 	int		i;
@@ -385,7 +364,7 @@ graph(lp, low, high)
 }
 
 LOCAL void
-print_lwarn()
+print_lwarn(void)
 {
 	int		i;
 	int		printed = 0;

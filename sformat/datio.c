@@ -50,32 +50,32 @@ LOCAL BOOL	found_sig;
 LOCAL	char	worddelim[] = "=:,";
 LOCAL	char	nulldelim[] = "";
 
-EXPORT	BOOL	opendatfile	__PR((char *));
-EXPORT	char	*datfilename	__PR((void));
-EXPORT	BOOL	past_df_sig	__PR((void));
-EXPORT	BOOL	closedatfile	__PR((void));
-EXPORT	int	rewinddatfile	__PR((void));
-EXPORT	BOOL	datfile_chksum	__PR((void));
-LOCAL	char	*setup_line	__PR((void));
-EXPORT	char	*nextline	__PR((void));
-EXPORT	BOOL	firstitem	__PR((void));
-EXPORT	int	getlineno	__PR((void));
-EXPORT	char	*curword	__PR((void));
-EXPORT	char	*peekword	__PR((void));
-LOCAL	char	*markword	__PR((char *));
-LOCAL	char	*getnextitem	__PR((char *));
-EXPORT	char	*nextword	__PR((void));
-EXPORT	char	*nextitem	__PR((void));
-LOCAL	char	*next_table	__PR((char *));
-EXPORT	char	*scanforline	__PR((char *, char *));
-EXPORT	BOOL	scanfortable	__PR((char *, char *));
-EXPORT	BOOL	checkequal	__PR((void));
-EXPORT	BOOL	checkcomma	__PR((void));
-EXPORT	BOOL	garbage		__PR((char *));
-EXPORT	BOOL	isval		__PR((char *));
-EXPORT	void	skip_illvar	__PR((char *, char *));
-EXPORT	BOOL	set_stringvar	__PR((char *, char *, int));
-EXPORT	int	datfileerr	__PR((char *, ...));
+EXPORT	BOOL	opendatfile(char *);
+EXPORT	char	*datfilename(void);
+EXPORT	BOOL	past_df_sig(void);
+EXPORT	BOOL	closedatfile(void);
+EXPORT	int	rewinddatfile(void);
+EXPORT	BOOL	datfile_chksum(void);
+LOCAL	char	*setup_line(void);
+EXPORT	char	*nextline(void);
+EXPORT	BOOL	firstitem(void);
+EXPORT	int	getlineno(void);
+EXPORT	char	*curword(void);
+EXPORT	char	*peekword(void);
+LOCAL	char	*markword(char *);
+LOCAL	char	*getnextitem(char *);
+EXPORT	char	*nextword(void);
+EXPORT	char	*nextitem(void);
+LOCAL	char	*next_table(char *);
+EXPORT	char	*scanforline(char *, char *);
+EXPORT	BOOL	scanfortable(char *, char *);
+EXPORT	BOOL	checkequal(void);
+EXPORT	BOOL	checkcomma(void);
+EXPORT	BOOL	garbage(char *);
+EXPORT	BOOL	isval(char *);
+EXPORT	void	skip_illvar(char *, char *);
+EXPORT	BOOL	set_stringvar(char *, char *, int);
+EXPORT	int	datfileerr(char *, ...);
 
 char	*datpath[] = {
 		"",
@@ -89,8 +89,7 @@ char	*datpath[] = {
 	};
 
 EXPORT BOOL
-opendatfile(filename)
-	char	*filename;
+opendatfile(char *filename)
 {
 	FILE	*f	= (FILE *)NULL;
 	static char	namebuf[128];
@@ -120,19 +119,19 @@ opendatfile(filename)
 }
 
 EXPORT char *
-datfilename()
+datfilename(void)
 {
 	return (dat_fname);
 }
 
 EXPORT BOOL
-past_df_sig()
+past_df_sig(void)
 {
 	return (found_sig);
 }
 
 EXPORT BOOL
-closedatfile()
+closedatfile(void)
 {
 	if (fclose(dat_file) != 0)
 		return (FALSE);
@@ -143,7 +142,7 @@ closedatfile()
 }
 
 EXPORT int
-rewinddatfile()
+rewinddatfile(void)
 {
 	if (dat_file == NULL)
 		return (-1);
@@ -161,7 +160,7 @@ rewinddatfile()
 				sum1((s), (x), (p)); sum1((s), (x), (p)); }
 
 EXPORT BOOL
-datfile_chksum()
+datfile_chksum(void)
 {
 	char	*word;
 	register unsigned char	*p;
@@ -206,7 +205,7 @@ datfile_chksum()
 }
 
 LOCAL char *
-setup_line()
+setup_line(void)
 {
 	register char	*p;
 
@@ -224,7 +223,7 @@ setup_line()
 }
 
 EXPORT char *
-nextline()
+nextline(void)
 {
 	do {
 		fillbytes(linebuf, sizeof (linebuf), '\0');
@@ -237,33 +236,32 @@ nextline()
 }
 
 EXPORT BOOL
-firstitem()
+firstitem(void)
 {
 	return (wordendp == linebuf);
 }
 
 EXPORT int
-getlineno()
+getlineno(void)
 {
 	return (line);
 }
 
 EXPORT char *
-curword()
+curword(void)
 {
 	return (linep);
 }
 
 
 EXPORT char *
-peekword()
+peekword(void)
 {
 	return (&wordendp[1]);
 }
 
 LOCAL char *
-markword(delim)
-	char	*delim;
+markword(char *delim)
 {
 	register	BOOL	quoted = FALSE;
 	register	Uchar	c;
@@ -288,8 +286,7 @@ markword(delim)
 }
 
 LOCAL char *
-getnextitem(delim)
-	char	*delim;
+getnextitem(char *delim)
 {
 	*wordendp = wordendc;
 
@@ -298,20 +295,19 @@ getnextitem(delim)
 }
 
 EXPORT char *
-nextword()
+nextword(void)
 {
 	return (getnextitem(worddelim));
 }
 
 EXPORT char *
-nextitem()
+nextitem(void)
 {
 	return (getnextitem(nulldelim));
 }
 
 LOCAL char *
-next_table(name)
-	char	*name;
+next_table(char *name)
 {
 	do {
 		if (!nextline())
@@ -327,9 +323,7 @@ next_table(name)
 }
 
 EXPORT char *
-scanforline(wanted, stopon)
-	char	*wanted;
-	char	*stopon;
+scanforline(char *wanted, char *stopon)
 {
 	char	*word;
 
@@ -355,9 +349,7 @@ scanforline(wanted, stopon)
 }
 
 EXPORT BOOL
-scanfortable(table, name)
-	char	*table;
-	char	*name;
+scanfortable(char *table, char *name)
 {
 	char	*word;
 
@@ -385,7 +377,7 @@ scanfortable(table, name)
 }
 
 EXPORT BOOL
-checkequal()
+checkequal(void)
 {
 	char	*word;
 
@@ -398,7 +390,7 @@ checkequal()
 }
 
 EXPORT BOOL
-checkcomma()
+checkcomma(void)
 {
 	char	*word;
 
@@ -411,8 +403,7 @@ checkcomma()
 }
 
 EXPORT BOOL
-garbage(word)
-	char	*word;
+garbage(char *word)
 {
 	if (*word) {
 		datfileerr("Garbage '%s'", word);
@@ -423,8 +414,7 @@ garbage(word)
 }
 
 EXPORT BOOL
-isval(word)
-	char	*word;
+isval(char *word)
 {
 	if (!*word) {
 		datfileerr("Missing val");
@@ -434,9 +424,7 @@ isval(word)
 }
 
 EXPORT void
-skip_illvar(name, word)
-	char	*name;
-	char	*word;
+skip_illvar(char *name, char *word)
 {
 	datfileerr("illegal %s var '%s'", name, word);
 
@@ -456,10 +444,7 @@ skip_illvar(name, word)
 }
 
 EXPORT BOOL
-set_stringvar(name, np, len)
-	char	*name;
-	char	*np;
-	int	len;
+set_stringvar(char *name, char *np, int len)
 {
 	char	*word;
 
@@ -478,22 +463,12 @@ set_stringvar(name, np, len)
 
 /* VARARGS1 */
 EXPORT int
-#ifdef	PROTOTYPES
 datfileerr(char *fmt, ...)
-#else
-datfileerr(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	ret = errmsgno(EX_BAD, "%r on line %d in file '%s'.\n", fmt, args,
 							line, dat_fname);
 	va_end(args);

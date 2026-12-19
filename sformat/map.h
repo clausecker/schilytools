@@ -23,11 +23,11 @@ typedef struct scg_driver {
 	short	scg_slave;		/* Initiator id (target*8) / -1	*/
 } scgdrv;
 
-extern	int	maptodisk	__PR((int, int, int));
-extern	scgdrv	*scg_getdrv	__PR((int));
-extern	char	*diskname	__PR((int));
-extern	char	*diskdevname	__PR((int));
-extern	int	print_disknames	__PR((int, int, int));
+extern	int	maptodisk(int, int, int);
+extern	scgdrv	*scg_getdrv(int);
+extern	char	*diskname(int);
+extern	char	*diskdevname(int);
+extern	int	print_disknames(int, int, int);
 
 #ifdef	SVR4
 /*

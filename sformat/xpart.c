@@ -40,11 +40,11 @@ static	UConst char sccsid[] =
 #include <schily/string.h>
 #include "fmt.h"
 
-LOCAL	struct dk_label * save_part __PR((struct dk_label *));
-LOCAL	int	do_part		__PR((char *, char *, struct dk_label *));
-LOCAL	void	set_labelitem	__PR((struct dk_label *, char *));
-LOCAL	BOOL	set_onepart	__PR((char *, struct dk_label *));
-LOCAL	BOOL	set_labelvar	__PR((char *, struct dk_label *));
+LOCAL	struct dk_label * save_part(struct dk_label *);
+LOCAL	int	do_part(char *, char *, struct dk_label *);
+LOCAL	void	set_labelitem(struct dk_label *, char *);
+LOCAL	BOOL	set_onepart(char *, struct dk_label *);
+LOCAL	BOOL	set_labelvar(char *, struct dk_label *);
 
 #ifdef	FMT
 extern	int	xdebug;
@@ -54,9 +54,8 @@ extern	int	save_mp;
 #endif
 
 #ifndef	FMT
-main(ac, av)
-	int	ac;
-	char	**av;
+int
+main(int ac, char **av)
 {
 	char	*name;
 	struct dk_label d_xlabel;
@@ -78,8 +77,7 @@ main(ac, av)
 #define	MAXLABELS	20
 
 LOCAL struct dk_label *
-save_part(lp)
-	struct dk_label *lp;
+save_part(struct dk_label *lp)
 {
 	struct dk_label *rp;
 
@@ -93,14 +91,10 @@ save_part(lp)
 }
 
 EXPORT BOOL
-ext_part(scgp, dname, pname, defpname, lp, def_func, dp)
-	SCSI	*scgp;
-	char	*dname;
-	char	*pname;
-	char	*defpname;
-	struct dk_label *lp;
-	BOOL	(*def_func) __PR((SCSI *scgp, struct disk *, struct dk_label *));
-	struct disk	*dp;
+ext_part(SCSI *scgp, char *dname, char *pname, char *defpname,
+		struct dk_label *lp,
+		BOOL (*def_func)(SCSI *scgp, struct disk *, struct dk_label *),
+		struct disk *dp)
 {
 	struct dk_label tlabel;
 	struct dk_label	*label[MAXLABELS];
@@ -206,10 +200,7 @@ defpart:
 +---------------------------------------------------------------------------*/
 
 LOCAL int
-do_part(dname, pname, lp)
-	char	*dname;
-	char	*pname;
-	struct dk_label *lp;
+do_part(char *dname, char *pname, struct dk_label *lp)
 {
 	char	*word;
 	char	lname[sizeof (lp->dkl_asciilabel)];
@@ -259,9 +250,7 @@ do_part(dname, pname, lp)
 }
 
 LOCAL void
-set_labelitem(lp, dname)
-	struct dk_label	*lp;
-	char		*dname;
+set_labelitem(struct dk_label *lp, char *dname)
 {
 	char	*word;
 
@@ -282,9 +271,7 @@ set_labelitem(lp, dname)
 }
 
 LOCAL BOOL
-set_onepart(word, lp)
-	char		*word;
-	struct dk_label	*lp;
+set_onepart(char *word, struct dk_label *lp)
 {
 	int	n = *word - 'a';
 	long	l;
@@ -356,9 +343,7 @@ set_onepart(word, lp)
 }
 
 LOCAL BOOL
-set_labelvar(word, lp)
-	char		*word;
-	struct dk_label	*lp;
+set_labelvar(char *word, struct dk_label *lp)
 {
 	unsigned short	*valp;
 		int	i;

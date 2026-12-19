@@ -50,46 +50,36 @@ struct	bb_list	*bad_blocks;
 int	rwbad		= 0;
 int	rand_rw_intr	= 0;
 
-EXPORT	int	random_rw_test	__PR((SCSI *scgp, long first, long last));
-EXPORT	int	random_v_test	__PR((SCSI *scgp, long first, long last));
-LOCAL	int	random_rwv_test	__PR((SCSI *scgp, long first, long last, BOOL isrw));
-LOCAL	void	sighandler	__PR((int));
-LOCAL	int	rand_rw		__PR((SCSI *scgp, long first, long last));
-LOCAL	int	rand_v		__PR((SCSI *scgp, long first, long last));
-LOCAL	void	pr_percent	__PR((long));
-LOCAL	int	check_fault	__PR((SCSI *scgp,
+EXPORT	int	random_rw_test(SCSI *scgp, long first, long last);
+EXPORT	int	random_v_test(SCSI *scgp, long first, long last);
+LOCAL	int	random_rwv_test(SCSI *scgp, long first, long last, BOOL isrw);
+LOCAL	void	sighandler(int);
+LOCAL	int	rand_rw(SCSI *scgp, long first, long last);
+LOCAL	int	rand_v(SCSI *scgp, long first, long last);
+LOCAL	void	pr_percent(long);
+LOCAL	int	check_fault(SCSI *scgp,
 					int (*) (SCSI *scgp, caddr_t bp, long addr, int cnt),
-							char *, long, long));
-LOCAL	void	add_bad		__PR((long, u_char));
-LOCAL	void	display_bad	__PR((void));
-LOCAL	void	display_code	__PR((u_char));
+							char *, long, long);
+LOCAL	void	add_bad(long, u_char);
+LOCAL	void	display_bad(void);
+LOCAL	void	display_code(u_char);
 
-#define	rw_verify	(int (*) __PR((SCSI *, caddr_t bp, long addr, int cnt)))verify
+#define	rw_verify	(int (*)(SCSI *, caddr_t bp, long addr, int cnt))verify
 
 EXPORT int
-random_rw_test(scgp, first, last)
-	SCSI	*scgp;
-	long	first;
-	long	last;
+random_rw_test(SCSI *scgp, long first, long last)
 {
 	return (random_rwv_test(scgp, first, last, TRUE));
 }
 
 EXPORT int
-random_v_test(scgp, first, last)
-	SCSI	*scgp;
-	long	first;
-	long	last;
+random_v_test(SCSI *scgp, long first, long last)
 {
 	return (random_rwv_test(scgp, first, last, FALSE));
 }
 
 LOCAL int
-random_rwv_test(scgp, first, last, isrw)
-	SCSI	*scgp;
-	long	first;
-	long	last;
-	BOOL	isrw;
+random_rwv_test(SCSI *scgp, long first, long last, BOOL isrw)
 {
 	int	ret = 0;
 
@@ -116,19 +106,15 @@ random_rwv_test(scgp, first, last, isrw)
 }
 
 LOCAL void
-sighandler(sig)
-	int	sig;
+sighandler(int sig)
 {
 	rand_rw_intr++;
 }
 
 LOCAL int
-rand_rw(scgp, first, last)
-	SCSI	*scgp;
-	long	first;
-	long	last;
+rand_rw(SCSI *scgp, long first, long last)
 {
-	void	(*osig) __PR((int));
+	void	(*osig)(int);
 	long	i;
 	long	start = 0;
 	long	end = scgp->cap->c_baddr;
@@ -233,12 +219,9 @@ rand_rw(scgp, first, last)
 }
 
 LOCAL int
-rand_v(scgp, first, last)
-	SCSI	*scgp;
-	long	first;
-	long	last;
+rand_v(SCSI *scgp, long first, long last)
 {
-	void	(*osig) __PR((int));
+	void	(*osig)(int);
 	long	i;
 	long	start = 0;
 	long	end = scgp->cap->c_baddr;
@@ -295,8 +278,7 @@ rand_v(scgp, first, last)
 }
 
 LOCAL void
-pr_percent(loops)
-	long	loops;
+pr_percent(long loops)
 {
 	int	prozent;
 static	int	prozent_last = -1;
@@ -310,12 +292,8 @@ static	int	prozent_last = -1;
 }
 
 LOCAL int
-check_fault(scgp, op, buf, cur_pos, last_pos)
-	SCSI	*scgp;
-	int	(*op) __PR((SCSI *scgp, caddr_t bp, long addr, int cnt));
-	char	*buf;
-	long	cur_pos;
-	long	last_pos;
+check_fault(SCSI *scgp, int (*op)(SCSI *scgp, caddr_t bp, long addr, int cnt),
+		char *buf, long cur_pos, long last_pos)
 {
 	long	bad_block;
 	int	i;
@@ -359,13 +337,7 @@ check_fault(scgp, op, buf, cur_pos, last_pos)
 }
 
 LOCAL void
-#ifdef	__STDC__
 add_bad(long bb, u_char err)
-#else
-add_bad(bb, err)
-	long	bb;
-	u_char	err;
-#endif
 {
 	register int	i;
 
@@ -388,7 +360,7 @@ add_bad(bb, err)
 }
 
 LOCAL void
-display_bad()
+display_bad(void)
 {
 	int	i;
 
@@ -405,12 +377,7 @@ display_bad()
 }
 
 LOCAL void
-#ifdef	__STDC__
 display_code(u_char code)
-#else
-display_code(code)
-	u_char	code;
-#endif
 {
 	if ((code & DRV_ERR) == DRV_ERR) {
 		printf("FATAL ERROR.\n");

@@ -34,20 +34,20 @@ static	UConst char sccsid[] =
 #include <scg/scsidefs.h>
 #include <scg/scsireg.h>
 
-EXPORT	void	ext_modeselect	__PR((SCSI *scgp, struct disk *));
-LOCAL	int	do_page		__PR((SCSI *Scgp, struct disk *));
-LOCAL	BOOL	set_page	__PR((SCSI *scgp, struct disk *, int, int, BOOL));
-LOCAL	int	set_vars	__PR((u_char *, u_char *, int));
-LOCAL	int	do_var		__PR((u_char *, u_char *, int));
-LOCAL	int	set_bits	__PR((u_char *, u_char *, int, BOOL, long, int, int));
-LOCAL	int	set_byte	__PR((u_char *, u_char *, int, BOOL, long));
-LOCAL	int	set_short	__PR((u_char *, u_char *, int, BOOL, long));
-LOCAL	int	set_3byte	__PR((u_char *, u_char *, int, BOOL, long));
-LOCAL	int	set_long	__PR((u_char *, u_char *, int, BOOL, long));
-LOCAL	void	xprint		__PR((char *, long));
-LOCAL	void	modewarning	__PR((void));
+EXPORT	void	ext_modeselect(SCSI *scgp, struct disk *);
+LOCAL	int	do_page(SCSI *Scgp, struct disk *);
+LOCAL	BOOL	set_page(SCSI *scgp, struct disk *, int, int, BOOL);
+LOCAL	int	set_vars(u_char *, u_char *, int);
+LOCAL	int	do_var(u_char *, u_char *, int);
+LOCAL	int	set_bits(u_char *, u_char *, int, BOOL, long, int, int);
+LOCAL	int	set_byte(u_char *, u_char *, int, BOOL, long);
+LOCAL	int	set_short(u_char *, u_char *, int, BOOL, long);
+LOCAL	int	set_3byte(u_char *, u_char *, int, BOOL, long);
+LOCAL	int	set_long(u_char *, u_char *, int, BOOL, long);
+LOCAL	void	xprint(char *, long);
+LOCAL	void	modewarning(void);
 #ifdef	NONO
-LOCAL	int	xset_bits	__PR((u_char *, u_char *, int, long, int, int));
+LOCAL	int	xset_bits(u_char *, u_char *, int, long, int, int);
 #endif
 
 #ifdef	FMT
@@ -62,9 +62,8 @@ LOCAL BOOL	modewarn = 1; /*XXX*/
 #ifndef	FMT
 struct disk ds;
 
-main(ac, av)
-	int	ac;
-	char	**av;
+int
+main(int ac, char **av)
 {
 	char	*name;
 
@@ -92,9 +91,7 @@ main(ac, av)
 +---------------------------------------------------------------------------*/
 
 EXPORT void
-ext_modeselect(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+ext_modeselect(SCSI *scgp, struct disk *dp)
 {
 	if (!dp->mode_pages)
 		return;
@@ -118,9 +115,7 @@ ext_modeselect(scgp, dp)
 +---------------------------------------------------------------------------*/
 
 LOCAL int
-do_page(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+do_page(SCSI *scgp, struct disk *dp)
 {
 	int	type	= 2;	/* Default Werte */
 	int	mpsave	= 1;	/* Modeparameter Sichern */
@@ -192,12 +187,7 @@ do_page(scgp, dp)
 +---------------------------------------------------------------------------*/
 
 LOCAL BOOL
-set_page(scgp, dp, page, type, mpsave)
-	SCSI		*scgp;
-	struct disk	*dp;
-	int	page;
-	int	type;
-	BOOL	mpsave;
+set_page(SCSI *scgp, struct disk *dp, int page, int type, BOOL mpsave)
 {
 	char	name[16];
 	u_char	mode[0x100];
@@ -283,10 +273,7 @@ dmode[12] = 20;	/* Pagelänge */
 +---------------------------------------------------------------------------*/
 
 LOCAL int
-set_vars(mode, cmode, len)
-	u_char	*mode;
-	u_char	*cmode;
-	int	len;
+set_vars(u_char *mode, u_char *cmode, int len)
 {
 	char	*word;
 
@@ -319,10 +306,7 @@ set_vars(mode, cmode, len)
 #define	O_PRINT	4
 
 LOCAL int
-do_var(mode, cmode, len)
-	u_char	*mode;
-	u_char	*cmode;
-	int	len;
+do_var(u_char *mode, u_char *cmode, int len)
 {
 	char	*word;
 	int	idx;
@@ -452,14 +436,8 @@ for (i = 0; i < 20; i++)
 }
 
 LOCAL int
-set_bits(mode, cmode, op, donot, val, bitno, nbits)
-	u_char	*mode;
-	u_char	*cmode;
-	int	op;
-	BOOL	donot;
-	long	val;
-	int	bitno;
-	int	nbits;
+set_bits(u_char *mode, u_char *cmode, int op, BOOL donot, long val, int bitno,
+		int nbits)
 {
 	long	oval;
 	long	lbitmask;
@@ -511,12 +489,7 @@ set_bits(mode, cmode, op, donot, val, bitno, nbits)
 }
 
 LOCAL int
-set_byte(mode, cmode, op, donot, val)
-	u_char	*mode;
-	u_char	*cmode;
-	int	op;
-	BOOL	donot;
-	long	val;
+set_byte(u_char *mode, u_char *cmode, int op, BOOL donot, long val)
 {
 	long	oval;
 
@@ -549,12 +522,7 @@ set_byte(mode, cmode, op, donot, val)
 }
 
 LOCAL int
-set_short(mode, cmode, op, donot, val)
-	u_char	*mode;
-	u_char	*cmode;
-	int	op;
-	BOOL	donot;
-	long	val;
+set_short(u_char *mode, u_char *cmode, int op, BOOL donot, long val)
 {
 	long	oval;
 
@@ -587,12 +555,7 @@ set_short(mode, cmode, op, donot, val)
 }
 
 LOCAL int
-set_3byte(mode, cmode, op, donot, val)
-	u_char	*mode;
-	u_char	*cmode;
-	int	op;
-	BOOL	donot;
-	long	val;
+set_3byte(u_char *mode, u_char *cmode, int op, BOOL donot, long val)
 {
 	long	oval;
 
@@ -625,12 +588,7 @@ set_3byte(mode, cmode, op, donot, val)
 }
 
 LOCAL int
-set_long(mode, cmode, op, donot, val)
-	u_char	*mode;
-	u_char	*cmode;
-	int	op;
-	BOOL	donot;
-	long	val;
+set_long(u_char *mode, u_char *cmode, int op, BOOL donot, long val)
 {
 	long	oval;
 
@@ -658,9 +616,7 @@ set_long(mode, cmode, op, donot, val)
 }
 
 LOCAL void
-xprint(fmt, val)
-	char	*fmt;
-	long	val;
+xprint(char *fmt, long val)
 {
 	register char	c;
 
@@ -693,7 +649,7 @@ xprint(fmt, val)
 }
 
 LOCAL void
-modewarning()
+modewarning(void)
 {
 	if (modewarn)
 		datfileerr("WARNING: Controller does not support field");
@@ -701,13 +657,7 @@ modewarning()
 
 #ifdef	NONO
 LOCAL int
-xset_bits(mode, cmode, op, val, bitno, nbits)
-	u_char	*mode;
-	u_char	*cmode;
-	int	op;
-	long	val;
-	int	bitno;
-	int	nbits;
+xset_bits(u_char *mode, u_char *cmode, int op, long val, int bitno, int nbits)
 {
 	long	oval;
 	long	lbitmask;

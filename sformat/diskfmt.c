@@ -85,31 +85,29 @@ extern	struct	dk_label	*d_label;
 
 extern	defect			def;
 
-EXPORT	int	printgeom		__PR((SCSI *scgp, int current));
-EXPORT	void	testformat		__PR((SCSI *scgp, struct disk *dp));
-LOCAL	void	print_diskgeom		__PR((struct disk *dp));
-EXPORT	int	Adaptec4000		__PR((SCSI *scgp));
-LOCAL	void	get_Adaptec_defaults	__PR((SCSI *scgp, struct disk *dp));
-EXPORT	int	Emulex_MD21		__PR((SCSI *scgp));
-EXPORT	void	get_defaults		__PR((SCSI *scgp, struct disk *dp));
-LOCAL	void	get_proto_defaults	__PR((SCSI *scgp, struct disk *dp, struct disk *xp));
-LOCAL	void	get_Emulex_defaults	__PR((SCSI *scgp, struct disk *dp));
-LOCAL	void	get_sony_defaults	__PR((SCSI *scgp, struct disk *dp));
-LOCAL	void	get_general_defaults	__PR((struct disk *dp));
-EXPORT	void	get_lgeom_defaults	__PR((SCSI *scgp, struct disk *dp));
-LOCAL	void	get_missing_defaults	__PR((SCSI *scgp, struct disk *dp));
-LOCAL	BOOL	confirmformat		__PR((void));
-LOCAL	void	sigalrm			__PR((int sig));
-LOCAL	int	prpercent		__PR((long ftim));
-LOCAL	int	format_disk		__PR((SCSI *scgp, struct disk *dp, int clear_gdl));
-EXPORT	int	reformat_disk		__PR((SCSI *scgp, struct disk *dp));
-EXPORT	int	acb_format_disk		__PR((SCSI *scgp, struct disk *dp, int clear_gdl));
-LOCAL	void	prconfig		__PR((SCSI *scgp, struct disk *dp, struct disk *xp));
+EXPORT	int	printgeom(SCSI *scgp, int current);
+EXPORT	void	testformat(SCSI *scgp, struct disk *dp);
+LOCAL	void	print_diskgeom(struct disk *dp);
+EXPORT	int	Adaptec4000(SCSI *scgp);
+LOCAL	void	get_Adaptec_defaults(SCSI *scgp, struct disk *dp);
+EXPORT	int	Emulex_MD21(SCSI *scgp);
+EXPORT	void	get_defaults(SCSI *scgp, struct disk *dp);
+LOCAL	void	get_proto_defaults(SCSI *scgp, struct disk *dp, struct disk *xp);
+LOCAL	void	get_Emulex_defaults(SCSI *scgp, struct disk *dp);
+LOCAL	void	get_sony_defaults(SCSI *scgp, struct disk *dp);
+LOCAL	void	get_general_defaults(struct disk *dp);
+EXPORT	void	get_lgeom_defaults(SCSI *scgp, struct disk *dp);
+LOCAL	void	get_missing_defaults(SCSI *scgp, struct disk *dp);
+LOCAL	BOOL	confirmformat(void);
+LOCAL	void	sigalrm(int sig);
+LOCAL	int	prpercent(long ftim);
+LOCAL	int	format_disk(SCSI *scgp, struct disk *dp, int clear_gdl);
+EXPORT	int	reformat_disk(SCSI *scgp, struct disk *dp);
+EXPORT	int	acb_format_disk(SCSI *scgp, struct disk *dp, int clear_gdl);
+LOCAL	void	prconfig(SCSI *scgp, struct disk *dp, struct disk *xp);
 
 EXPORT int
-printgeom(scgp, current)
-	SCSI	*scgp;
-	int	current;
+printgeom(SCSI *scgp, int current)
 {
 	u_char	mode[0x100];
 	u_char	*p;
@@ -170,9 +168,7 @@ printgeom(scgp, current)
 }
 
 EXPORT void
-testformat(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+testformat(SCSI *scgp, struct disk *dp)
 {
 	scgp->silent++;
 	if (read_capacity(scgp) >= 0) {
@@ -200,8 +196,7 @@ testformat(scgp, dp)
 }
 
 LOCAL void
-print_diskgeom(dp)
-	register struct disk	*dp;
+print_diskgeom(register struct disk *dp)
 {
 	printf("Sektorsize   : %ld Bytes\n", dp->secsize);
 	printf("Sektors/Track: %ld alt %ld\n", dp->spt,
@@ -212,8 +207,7 @@ print_diskgeom(dp)
 }
 
 EXPORT int
-Adaptec4000(scgp)
-	SCSI	*scgp;
+Adaptec4000(SCSI *scgp)
 {
 	struct disk	*dp = &cur_disk;
 
@@ -286,9 +280,7 @@ Adaptec4000(scgp)
 +---------------------------------------------------------------------------*/
 
 LOCAL void
-get_Adaptec_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_Adaptec_defaults(SCSI *scgp, struct disk *dp)
 {
 	if (dp->nhead < 0)
 		dp->nhead	= 7;
@@ -336,8 +328,7 @@ get_Adaptec_defaults(scgp, dp)
 }
 
 EXPORT int
-Emulex_MD21(scgp)
-	SCSI	*scgp;
+Emulex_MD21(SCSI *scgp)
 {
 	struct disk	*dp = &cur_disk;
 	int	cdl = TRUE;
@@ -473,9 +464,7 @@ Emulex_MD21(scgp)
 
 
 EXPORT void
-get_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_defaults(SCSI *scgp, struct disk *dp)
 {
 	if (scgp->dev == DEV_SONY_SMO)
 		get_sony_defaults(scgp, dp);
@@ -484,10 +473,7 @@ get_defaults(scgp, dp)
 }
 
 LOCAL void
-get_proto_defaults(scgp, dp, xp)
-	SCSI		*scgp;
-	struct disk	*dp;	/* ptr to return main disk data */
-	struct disk	*xp;	/* ptr to return alt disk data */
+get_proto_defaults(SCSI *scgp, struct disk *dp, struct disk *xp)
 {
 	int	formatted = dp->formatted;
 	int	odefmodes = defmodes;
@@ -526,9 +512,7 @@ get_proto_defaults(scgp, dp, xp)
 +---------------------------------------------------------------------------*/
 
 LOCAL void
-get_Emulex_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_Emulex_defaults(SCSI *scgp, struct disk *dp)
 {
 	if (dp->tpz < 0)
 		dp->tpz	= 1;
@@ -563,9 +547,7 @@ get_Emulex_defaults(scgp, dp)
 +---------------------------------------------------------------------------*/
 
 LOCAL void
-get_sony_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_sony_defaults(SCSI *scgp, struct disk *dp)
 {
 	scgp->silent++;
 	get_error_rec_defaults(scgp, dp);
@@ -622,8 +604,7 @@ get_sony_defaults(scgp, dp)
 }
 
 LOCAL void
-get_general_defaults(dp)
-	struct disk	*dp;
+get_general_defaults(struct disk *dp)
 {
 	if (dp->fmt_pattern < 0)
 		dp->fmt_pattern = 0;
@@ -650,9 +631,7 @@ get_general_defaults(dp)
 }
 
 EXPORT void
-get_lgeom_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_lgeom_defaults(SCSI *scgp, struct disk *dp)
 {
 	if (dp->lhead < 0)
 		dp->lhead = dp->nhead;
@@ -679,9 +658,7 @@ get_lgeom_defaults(scgp, dp)
 }
 
 LOCAL void
-get_missing_defaults(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+get_missing_defaults(SCSI *scgp, struct disk *dp)
 {
 	if (dp->rpm < 0) {
 		if (scgp->inq->data_format >= 2)
@@ -708,7 +685,7 @@ get_missing_defaults(scgp, dp)
 }
 
 LOCAL BOOL
-confirmformat()
+confirmformat(void)
 {
 	if (noformat) {
 		printf("WARNING: The -noformat option has been specified.\n");
@@ -729,14 +706,12 @@ confirmformat()
 }
 
 LOCAL void
-sigalrm(sig)
-	int	sig;
+sigalrm(int sig)
 {
 }
 
 LOCAL int
-prpercent(ftim)
-	long	ftim;
+prpercent(long ftim)
 {
 #ifdef	HAVE_FORK
 	int	pid = fork();
@@ -768,10 +743,7 @@ prpercent(ftim)
 }
 
 LOCAL int
-format_disk(scgp, dp, clear_gdl)
-	SCSI		*scgp;
-	struct disk	*dp;
-	int	clear_gdl;
+format_disk(SCSI *scgp, struct disk *dp, int clear_gdl)
 {
 	BOOL	ret	= FALSE;
 	sigset_t	oldmask;
@@ -824,9 +796,7 @@ format_disk(scgp, dp, clear_gdl)
 }
 
 EXPORT int
-reformat_disk(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+reformat_disk(SCSI *scgp, struct disk *dp)
 {
 	BOOL	ret	= FALSE;
 	sigset_t	oldmask;
@@ -880,8 +850,8 @@ reformat_disk(scgp, dp)
 }
 
 #ifdef	used
-reformat_with_bad(dp)
-	struct disk	*dp;
+BOOL
+reformat_with_bad(struct disk *dp)
 {
 	BOOL	ret	= FALSE;
 	sigset_t	oldmask;
@@ -933,10 +903,7 @@ reformat_with_bad(dp)
 #endif
 
 EXPORT int
-acb_format_disk(scgp, dp, clear_gdl)
-	SCSI		*scgp;
-	struct disk	*dp;
-	int	clear_gdl;
+acb_format_disk(SCSI *scgp, struct disk *dp, int clear_gdl)
 {
 	BOOL	ret	= FALSE;
 	sigset_t	oldmask;
@@ -990,10 +957,7 @@ acb_format_disk(scgp, dp, clear_gdl)
 }
 
 LOCAL void
-prconfig(scgp, dp, xp)
-	SCSI		*scgp;
-	struct disk	*dp;	/* ptr to default data */
-	struct disk	*xp;	/* ptr to current data */
+prconfig(SCSI *scgp, struct disk *dp, struct disk *xp)
 {
 	FILE	*f;
 	char	name[80];

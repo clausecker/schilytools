@@ -78,21 +78,19 @@ struct sinfo {
 
 extern	int	autoformat;
 
-LOCAL	u_long	sinfo_chksum	__PR((SCSI *scgp, u_long *));
-LOCAL	void	fill_blk	__PR((SCSI *scgp, u_long *, u_long));
-LOCAL	void	fill_sinfo	__PR((SCSI *scgp, struct sinfo *sinfo));
-LOCAL	void	fill_stamp	__PR((struct si_stamp *stamp));
-LOCAL	void	print_stamp	__PR((FILE *f, const char *fmt, struct si_stamp *stamp));
-LOCAL	void	sinfo_geom	__PR((SCSI *scgp, struct disk *, long *, long *, long *));
-EXPORT	void	print_sinfo	__PR((FILE *, SCSI *scgp));
-EXPORT	BOOL	read_sinfo	__PR((SCSI *scgp, struct disk *, BOOL));
-EXPORT	BOOL	write_sinfo	__PR((SCSI *scgp, struct disk *));
+LOCAL	u_long	sinfo_chksum(SCSI *scgp, u_long *);
+LOCAL	void	fill_blk(SCSI *scgp, u_long *, u_long);
+LOCAL	void	fill_sinfo(SCSI *scgp, struct sinfo *sinfo);
+LOCAL	void	fill_stamp(struct si_stamp *stamp);
+LOCAL	void	print_stamp(FILE *f, const char *fmt, struct si_stamp *stamp);
+LOCAL	void	sinfo_geom(SCSI *scgp, struct disk *, long *, long *, long *);
+EXPORT	void	print_sinfo(FILE *, SCSI *scgp);
+EXPORT	BOOL	read_sinfo(SCSI *scgp, struct disk *, BOOL);
+EXPORT	BOOL	write_sinfo(SCSI *scgp, struct disk *);
 
 /*
 void
-print_bk(dp, n)
-	struct disk	*dp;
-	long	n;
+print_bk(struct disk *dp, long n)
 {
 	long	cy;
 	long	hd;
@@ -114,9 +112,7 @@ print_bk(dp, n)
 */
 
 LOCAL u_long
-sinfo_chksum(scgp, lp)
-	SCSI		*scgp;
-	register u_long	*lp;
+sinfo_chksum(SCSI *scgp, register u_long *lp)
 {
 	register u_long	chksum;
 	register int	i;
@@ -129,10 +125,7 @@ sinfo_chksum(scgp, lp)
 }
 
 LOCAL void
-fill_blk(scgp, blk, v)
-	SCSI		*scgp;
-		u_long	*blk;
-	register u_long	v;
+fill_blk(SCSI *scgp, u_long *blk, register u_long v)
 {
 	register u_long	*lp;
 	register int	i;
@@ -146,9 +139,7 @@ fill_blk(scgp, blk, v)
 }
 
 LOCAL void
-fill_sinfo(scgp, sinfo)
-	SCSI		*scgp;
-	struct sinfo	*sinfo;
+fill_sinfo(SCSI *scgp, struct sinfo *sinfo)
 {
 /*	print_sinfo(stdout, scgp);*/
 	fill_blk(scgp, (u_long *)sinfo, 0);
@@ -168,8 +159,7 @@ fill_sinfo(scgp, sinfo)
 }
 
 LOCAL void
-fill_stamp(stamp)
-	struct si_stamp	*stamp;
+fill_stamp(struct si_stamp *stamp)
 {
 	struct	timeval	tv;
 	char	*uname;
@@ -196,10 +186,7 @@ fill_stamp(stamp)
 }
 
 LOCAL void
-print_stamp(f, fmt, stamp)
-	FILE		*f;
-	const	char	*fmt;
-	struct si_stamp	*stamp;
+print_stamp(FILE *f, const char *fmt, struct si_stamp *stamp)
 {
 	fprintf(f, "%s formatted with sformat id %s by:\n\t%s@%s%s%s on %s",
 			fmt,
@@ -210,12 +197,7 @@ print_stamp(f, fmt, stamp)
 }
 
 LOCAL void
-sinfo_geom(scgp, dp, sptp, aspzp, tpzp)
-	SCSI		*scgp;
-	struct 	disk	*dp;
-	long	*sptp;	/* Sectors/Track */
-	long	*aspzp;	/* Alternate Sectors/Zone */
-	long	*tpzp;	/* Tracks/Zone */
+sinfo_geom(SCSI *scgp, struct disk *dp, long *sptp, long *aspzp, long *tpzp)
 {
 	if (dp->spt < 0 || dp->aspz < 0 || dp->tpz < 0) {
 		scgp->silent++;
@@ -247,9 +229,7 @@ sinfo_geom(scgp, dp, sptp, aspzp, tpzp)
 }
 
 EXPORT void
-print_sinfo(f, scgp)
-	FILE	*f;
-	SCSI	*scgp;
+print_sinfo(FILE *f, SCSI *scgp)
 {
 	struct sinfo	*sinfo = (struct sinfo *)sibuf;
 
@@ -274,10 +254,7 @@ print_sinfo(f, scgp)
 }
 
 EXPORT BOOL
-read_sinfo(scgp, dp, isformat)
-	SCSI		*scgp;
-	struct disk	*dp;
-	BOOL		isformat;
+read_sinfo(SCSI *scgp, struct disk *dp, BOOL isformat)
 {
 	int	overbose;
 	long	spt;
@@ -334,9 +311,7 @@ read_sinfo(scgp, dp, isformat)
 }
 
 EXPORT BOOL
-write_sinfo(scgp, dp)
-	SCSI		*scgp;
-	struct disk	*dp;
+write_sinfo(SCSI *scgp, struct disk *dp)
 {
 	int	overbose;
 	long	spt;

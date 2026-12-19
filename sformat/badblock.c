@@ -45,38 +45,37 @@ LOCAL	long	bad[1024];
 LOCAL	int	maxbad	= (sizeof (bad)-sizeof (struct scsi_def_header))/sizeof (bad[0]);
 LOCAL	int	num_bad;
 
-EXPORT	void	clear_bad		__PR((void));
-EXPORT	int	get_nbad		__PR((void));
-EXPORT	void	insert_bad		__PR((long baddr));
-EXPORT	int	print_bad		__PR((void));
-EXPORT	int	bad_to_def		__PR((SCSI *scgp));
-EXPORT	void	reassign_bad		__PR((SCSI *scgp));
-LOCAL	void	reassign_found_blocks	__PR((SCSI *scgp, int nbad));
-EXPORT	void	repair_found_blocks	__PR((SCSI *scgp, int nbad));
-EXPORT	void	reassign_one		__PR((SCSI *scgp));
-EXPORT	int	reassign_one_block	__PR((SCSI *scgp, long n));
-EXPORT	void	print_defect_list	__PR((struct scsi_def_list *l));
-LOCAL	void	print_def_block		__PR((struct scsi_def_list *l));
-EXPORT	void	print_def_bfi		__PR((struct scsi_def_list *l));
-LOCAL	void	print_def_phys		__PR((struct scsi_def_list *l));
-LOCAL	void	print_def_head		__PR((struct scsi_def_list *l, int ndef));
+EXPORT	void	clear_bad(void);
+EXPORT	int	get_nbad(void);
+EXPORT	void	insert_bad(long baddr);
+EXPORT	int	print_bad(void);
+EXPORT	int	bad_to_def(SCSI *scgp);
+EXPORT	void	reassign_bad(SCSI *scgp);
+LOCAL	void	reassign_found_blocks(SCSI *scgp, int nbad);
+EXPORT	void	repair_found_blocks(SCSI *scgp, int nbad);
+EXPORT	void	reassign_one(SCSI *scgp);
+EXPORT	int	reassign_one_block(SCSI *scgp, long n);
+EXPORT	void	print_defect_list(struct scsi_def_list *l);
+LOCAL	void	print_def_block(struct scsi_def_list *l);
+EXPORT	void	print_def_bfi(struct scsi_def_list *l);
+LOCAL	void	print_def_phys(struct scsi_def_list *l);
+LOCAL	void	print_def_head(struct scsi_def_list *l, int ndef);
 
 EXPORT void
-clear_bad()
+clear_bad(void)
 {
 	fillbytes((caddr_t)bad, sizeof (bad), '\0');
 	num_bad = 0;
 }
 
 EXPORT int
-get_nbad()
+get_nbad(void)
 {
 	return (num_bad);
 }
 
 EXPORT void
-insert_bad(baddr)
-	register long	baddr;
+insert_bad(register long baddr)
 {
 	register int	i;
 	register long	x;
@@ -92,9 +91,8 @@ insert_bad(baddr)
 }
 
 #ifdef	used
-cmp_bad(ap, bp)
-	long	*ap;
-	long	*bp;
+int
+cmp_bad(long *ap, long *bp)
 {
 	long	la;
 	long	lb;
@@ -104,14 +102,15 @@ cmp_bad(ap, bp)
 	return (la - lb);
 }
 
-sort_bad()
+void
+sort_bad(void)
 {
 	qsort((caddr_t)&bad[1], num_bad, sizeof (bad[0]), cmp_bad);
 }
 #endif
 
 EXPORT int
-print_bad()
+print_bad(void)
 {
 	register int	i;
 
@@ -122,8 +121,7 @@ print_bad()
 }
 
 EXPORT int
-bad_to_def(scgp)
-	SCSI	*scgp;
+bad_to_def(SCSI *scgp)
 {
 	register int	err	= 0;
 	register int	n	= 0;
@@ -164,8 +162,7 @@ bad_to_def(scgp)
 }
 
 EXPORT void
-reassign_bad(scgp)
-	SCSI	*scgp;
+reassign_bad(SCSI *scgp)
 {
 	if (format_done) {
 #ifdef	this_really_is_correct
@@ -191,7 +188,8 @@ reassign_bad(scgp)
 }
 
 #ifdef	used
-copy_def_block()
+void
+copy_def_block(void)
 {
 	register struct scsi_def_list *l;
 	register int	ndef;
@@ -214,9 +212,7 @@ copy_def_block()
 #endif
 
 LOCAL void
-reassign_found_blocks(scgp, nbad)
-	SCSI	*scgp;
-	int	nbad;
+reassign_found_blocks(SCSI *scgp, int nbad)
 {
 	int	i;
 
@@ -227,9 +223,7 @@ reassign_found_blocks(scgp, nbad)
 }
 
 EXPORT void
-repair_found_blocks(scgp, nbad)
-	SCSI	*scgp;
-	int	nbad;
+repair_found_blocks(SCSI *scgp, int nbad)
 {
 	int	i;
 
@@ -240,8 +234,7 @@ repair_found_blocks(scgp, nbad)
 }
 
 EXPORT void
-reassign_one(scgp)
-	SCSI	*scgp;
+reassign_one(SCSI *scgp)
 {
 	long	b = -1L;
 
@@ -261,9 +254,7 @@ reassign_one(scgp)
 }
 
 EXPORT int
-reassign_one_block(scgp, n)
-	SCSI	*scgp;
-	long	n;
+reassign_one_block(SCSI *scgp, long n)
 {
 	struct scsi_def_list d;
 
@@ -272,8 +263,7 @@ reassign_one_block(scgp, n)
 }
 
 EXPORT void
-print_defect_list(l)
-	struct scsi_def_list	*l;
+print_defect_list(struct scsi_def_list *l)
 {
 	printf("format: %d\n", (int)l->hd.format);
 	switch (l->hd.format) {
@@ -298,8 +288,7 @@ print_defect_list(l)
 }
 
 LOCAL void
-print_def_block(l)
-	register struct scsi_def_list *l;
+print_def_block(register struct scsi_def_list *l)
 {
 	register int	ndef;
 	register int	i;
@@ -315,8 +304,7 @@ print_def_block(l)
 }
 
 EXPORT void
-print_def_bfi(l)
-	register struct scsi_def_list *l;
+print_def_bfi(register struct scsi_def_list *l)
 {
 	register int	ndef;
 	register int	i;
@@ -336,8 +324,7 @@ print_def_bfi(l)
 }
 
 LOCAL void
-print_def_phys(l)
-	register struct scsi_def_list *l;
+print_def_phys(register struct scsi_def_list *l)
 {
 	register int	ndef;
 	register int	i;
@@ -357,9 +344,7 @@ print_def_phys(l)
 }
 
 LOCAL void
-print_def_head(l, ndef)
-	register struct scsi_def_list *l;
-		int	ndef;
+print_def_head(register struct scsi_def_list *l, int ndef)
 {
 	if (l->hd.mdl)
 		printf("Manufacturer defect list ");

@@ -169,293 +169,293 @@ struct strval {
 /*
  * acb4000.c:
  */
-extern	int	acbdev __PR((SCSI *scgp));
-extern	BOOL	get_acb4000defaults __PR((SCSI *scgp, struct disk *));
-extern	BOOL	set_acb4000params __PR((SCSI *scgp, struct disk *));
+extern	int	acbdev(SCSI *scgp);
+extern	BOOL	get_acb4000defaults(SCSI *scgp, struct disk *);
+extern	BOOL	set_acb4000params(SCSI *scgp, struct disk *);
 
 /*
  * autopart.c:
  */
 #ifdef	NDKMAP
-extern	BOOL	get_part_defaults __PR((SCSI *scgp, struct disk *, struct dk_label *));
+extern	BOOL	get_part_defaults(SCSI *scgp, struct disk *, struct dk_label *);
 #endif
 
 /*
  * badblock.c:
  */
-extern	void	clear_bad		__PR((void));
-extern	int	get_nbad		__PR((void));
-extern	void	insert_bad		__PR((long baddr));
-extern	int	print_bad		__PR((void));
-extern	int	bad_to_def		__PR((SCSI *scgp));
-extern	void	reassign_bad		__PR((SCSI *scgp));
-extern	void	repair_found_blocks	__PR((SCSI *scgp, int nbad));
-extern	void	reassign_one		__PR((SCSI *scgp));
-extern	int	reassign_one_block	__PR((SCSI *scgp, long n));
+extern	void	clear_bad(void);
+extern	int	get_nbad(void);
+extern	void	insert_bad(long baddr);
+extern	int	print_bad(void);
+extern	int	bad_to_def(SCSI *scgp);
+extern	void	reassign_bad(SCSI *scgp);
+extern	void	repair_found_blocks(SCSI *scgp, int nbad);
+extern	void	reassign_one(SCSI *scgp);
+extern	int	reassign_one_block(SCSI *scgp, long n);
 #ifdef	_SCG_SCSIREG_H
-extern	void	print_defect_list	__PR((struct scsi_def_list *l));
-extern	void	print_def_bfi		__PR((struct scsi_def_list *l));
+extern	void	print_defect_list(struct scsi_def_list *l);
+extern	void	print_def_bfi(struct scsi_def_list *l);
 #endif
 
 /*
  * bcrypt.c:
  */
-extern	char		*getnenv	__PR((const char *, int));
-extern	unsigned long	my_gethostid	__PR((void));
-extern	BOOL		bsecurity	__PR((int));
-extern	unsigned long	bcrypt		__PR((unsigned long));
-extern	char		*bmap		__PR((unsigned long));
-extern	unsigned long	bunmap		__PR((const char *));
+extern	char		*getnenv(const char *, int);
+extern	unsigned long	my_gethostid(void);
+extern	BOOL		bsecurity(int);
+extern	unsigned long	bcrypt(unsigned long);
+extern	char		*bmap(unsigned long);
+extern	unsigned long	bunmap(const char *);
 
 /*
  * check_part.c:
  */
 #ifdef	NDKMAP
-extern	void	checklabel		__PR((struct disk *, struct dk_label *, int));
+extern	void	checklabel(struct disk *, struct dk_label *, int);
 #endif
 
 /*
  * checkmount.c:
  */
-extern	BOOL	checkmount		__PR((int, int, int, long, long));
+extern	BOOL	checkmount(int, int, int, long, long);
 
 /*
  * datio.c:
  */
-extern	BOOL	opendatfile	__PR((char *));
-extern	char	*datfilename	__PR((void));
-extern	BOOL	past_df_sig	__PR((void));
-extern	BOOL	closedatfile	__PR((void));
-extern	int	rewinddatfile	__PR((void));
-extern	BOOL	datfile_chksum	__PR((void));
-extern	char	*nextline	__PR((void));
-extern	BOOL	firstitem	__PR((void));
-extern	int	getlineno	__PR((void));
-extern	char	*curword	__PR((void));
-extern	char	*peekword	__PR((void));
-extern	char	*nextword	__PR((void));
-extern	char	*nextitem	__PR((void));
-extern	char	*scanforline	__PR((char *, char *));
-extern	BOOL	scanfortable	__PR((char *, char *));
-extern	BOOL	checkequal	__PR((void));
-extern	BOOL	checkcomma	__PR((void));
-extern	BOOL	garbage		__PR((char *));
-extern	BOOL	isval		__PR((char *));
-extern	void	skip_illvar	__PR((char *, char *));
-extern	BOOL	set_stringvar	__PR((char *, char *, int));
-extern	int	datfileerr	__PR((char *, ...)) __printflike__(1, 2);
+extern	BOOL	opendatfile(char *);
+extern	char	*datfilename(void);
+extern	BOOL	past_df_sig(void);
+extern	BOOL	closedatfile(void);
+extern	int	rewinddatfile(void);
+extern	BOOL	datfile_chksum(void);
+extern	char	*nextline(void);
+extern	BOOL	firstitem(void);
+extern	int	getlineno(void);
+extern	char	*curword(void);
+extern	char	*peekword(void);
+extern	char	*nextword(void);
+extern	char	*nextitem(void);
+extern	char	*scanforline(char *, char *);
+extern	BOOL	scanfortable(char *, char *);
+extern	BOOL	checkequal(void);
+extern	BOOL	checkcomma(void);
+extern	BOOL	garbage(char *);
+extern	BOOL	isval(char *);
+extern	void	skip_illvar(char *, char *);
+extern	BOOL	set_stringvar(char *, char *, int);
+extern	int	datfileerr(char *, ...) __printflike__(1, 2);
 
 /*
  * defect.c:
  */
-extern	void	convert_def_blk	__PR((SCSI *scgp));
-extern	void	write_def_blk	__PR((SCSI *scgp, BOOL));
-extern	void	read_def_blk	__PR((SCSI *scgp));
-extern	BOOL	edit_def_blk	__PR((void));
+extern	void	convert_def_blk(SCSI *scgp);
+extern	void	write_def_blk(SCSI *scgp, BOOL);
+extern	void	read_def_blk(SCSI *scgp);
+extern	BOOL	edit_def_blk(void);
 #ifdef	DMAGIC
-extern	void	add_def_bfi	__PR((struct scsi_def_bfi *));
+extern	void	add_def_bfi(struct scsi_def_bfi *);
 #endif
 
 /*
  * diskfmt.c:
  */
-extern	int	printgeom		__PR((SCSI *scgp, int current));
-extern	void	testformat		__PR((SCSI *scgp, struct disk *dp));
-extern	int	Adaptec4000		__PR((SCSI *scgp));
-extern	int	Emulex_MD21		__PR((SCSI *scgp));
-extern	void	get_defaults		__PR((SCSI *scgp, struct disk *dp));
-extern	void	get_lgeom_defaults	__PR((SCSI *scgp, struct disk *dp));
-extern	int	reformat_disk		__PR((SCSI *scgp, struct disk *dp));
-extern	int	acb_format_disk		__PR((SCSI *scgp, struct disk *dp, int clear_gdl));
+extern	int	printgeom(SCSI *scgp, int current);
+extern	void	testformat(SCSI *scgp, struct disk *dp);
+extern	int	Adaptec4000(SCSI *scgp);
+extern	int	Emulex_MD21(SCSI *scgp);
+extern	void	get_defaults(SCSI *scgp, struct disk *dp);
+extern	void	get_lgeom_defaults(SCSI *scgp, struct disk *dp);
+extern	int	reformat_disk(SCSI *scgp, struct disk *dp);
+extern	int	acb_format_disk(SCSI *scgp, struct disk *dp, int clear_gdl);
 
 /*
  * diskparam.c:
  */
-extern	void	select_parameters	__PR((SCSI *scgp, struct disk *dp));
+extern	void	select_parameters(SCSI *scgp, struct disk *dp);
 
 /*
  * fmt.c
  */
-extern	int	main			__PR((int ac, char **av));
-extern	void	getdev			__PR((SCSI *scgp, BOOL print));
-extern	void	estimate_times		__PR((struct disk *dp));
-extern	void	print_fmt_time		__PR((struct disk *dp));
-extern	void	print_fmt_timeout	__PR((struct disk *dp));
-extern	char	*datestr		__PR((void));
-extern	void	prdate			__PR((void));
-extern	void	getstarttime		__PR((void));
-extern	void	getstoptime		__PR((void));
+extern	int	main(int ac, char **av);
+extern	void	getdev(SCSI *scgp, BOOL print);
+extern	void	estimate_times(struct disk *dp);
+extern	void	print_fmt_time(struct disk *dp);
+extern	void	print_fmt_timeout(struct disk *dp);
+extern	char	*datestr(void);
+extern	void	prdate(void);
+extern	void	getstarttime(void);
+extern	void	getstoptime(void);
 #ifdef timerclear
-extern	long	gettimediff		__PR((struct timeval *tp));
+extern	long	gettimediff(struct timeval *tp);
 #endif
-extern	long	prstats			__PR((void));
-extern	void	helpexit		__PR((void));
-extern	void	disk_null		__PR((struct disk *dp, int init));
+extern	long	prstats(void);
+extern	void	helpexit(void);
+extern	void	disk_null(struct disk *dp, int init);
 
 /*
  * io.c:
  */
-extern	char	*skipwhite	__PR((const char *));
-extern	BOOL	cvt_std		__PR((char *, long *, long, long,
-							struct disk *));
-extern	BOOL	getvalue	__PR((char *, long *, long, long,
+extern	char	*skipwhite(const char *);
+extern	BOOL	cvt_std(char *, long *, long, long,
+							struct disk *);
+extern	BOOL	getvalue(char *, long *, long, long,
 				void (*)(char *, long, long, long, struct disk *),
 				BOOL (*)(char *, long *, long, long, struct disk *),
-				struct disk *));
-extern	BOOL	getlong		__PR((char *, long *, long, long));
-extern	BOOL	getint		__PR((char *, int *, int, int));
-extern	BOOL	getdiskcyls	__PR((char *, long *, long, long));
-extern	BOOL	getdiskblocks	__PR((char *, long *, long, long,
-						struct disk *));
-extern	BOOL	yes		__PR((char *, ...)) __printflike__(1, 2);
-extern	void	prbytes		__PR((char *, unsigned char *, int));
-extern	char	*permstring	__PR((const char *));
-extern	struct strval *strval	__PR((int, struct strval *));
-extern	struct strval *namestrval __PR((const char *, struct strval *));
-extern	BOOL	getstrval	__PR((const char *, long *,
-						struct strval *, long));
+				struct disk *);
+extern	BOOL	getlong(char *, long *, long, long);
+extern	BOOL	getint(char *, int *, int, int);
+extern	BOOL	getdiskcyls(char *, long *, long, long);
+extern	BOOL	getdiskblocks(char *, long *, long, long,
+						struct disk *);
+extern	BOOL	yes(char *, ...) __printflike__(1, 2);
+extern	void	prbytes(char *, unsigned char *, int);
+extern	char	*permstring(const char *);
+extern	struct strval *strval(int, struct strval *);
+extern	struct strval *namestrval(const char *, struct strval *);
+extern	BOOL	getstrval(const char *, long *,
+						struct strval *, long);
 /*
  * labelsubs.h
  */
-extern	void	read_primary_label	__PR((SCSI *scgp, struct disk *dp));
-extern	void	create_label		__PR((SCSI *scgp, struct disk *dp));
-extern	void	label_disk		__PR((SCSI *scgp, struct disk *dp));
+extern	void	read_primary_label(SCSI *scgp, struct disk *dp);
+extern	void	create_label(SCSI *scgp, struct disk *dp);
+extern	void	label_disk(SCSI *scgp, struct disk *dp);
 #ifdef	NDKMAP
-extern	int	read_disk_label		__PR((SCSI *scgp, struct dk_label *lp, long secno));
+extern	int	read_disk_label(SCSI *scgp, struct dk_label *lp, long secno);
 #endif
-extern	long	get_default_lncyl	__PR((SCSI *scgp, struct disk *dp));
-extern	void	select_label_geom	__PR((SCSI *scgp, struct disk *dp));
-extern	BOOL	select_backup_label	__PR((SCSI *scgp, struct disk *dp, BOOL lgeom_ok));
-extern	void	select_partition	__PR((SCSI *scgp, struct disk *dp));
-extern	void	get_default_partition	__PR((SCSI *scgp, struct disk *dp));
+extern	long	get_default_lncyl(SCSI *scgp, struct disk *dp);
+extern	void	select_label_geom(SCSI *scgp, struct disk *dp);
+extern	BOOL	select_backup_label(SCSI *scgp, struct disk *dp, BOOL lgeom_ok);
+extern	void	select_partition(SCSI *scgp, struct disk *dp);
+extern	void	get_default_partition(SCSI *scgp, struct disk *dp);
 
 /*
  * makelabel.c:
  */
 #ifdef	NDKMAP
-extern	void		set_default_vtmap __PR((struct dk_label *));
-extern	unsigned short	do_cksum	__PR((struct dk_label *));
-extern	BOOL		check_vtmap	__PR((struct dk_label *, BOOL));
-extern	void		setlabel_from_val __PR((SCSI *scgp, struct disk *,
-						struct dk_label *));
-extern	void		makelabel	__PR((SCSI *scgp, struct disk *,
-						struct dk_label *));
+extern	void		set_default_vtmap(struct dk_label *);
+extern	unsigned short	do_cksum(struct dk_label *);
+extern	BOOL		check_vtmap(struct dk_label *, BOOL);
+extern	void		setlabel_from_val(SCSI *scgp, struct disk *,
+						struct dk_label *);
+extern	void		makelabel(SCSI *scgp, struct disk *,
+						struct dk_label *);
 #ifdef	NDKMAP
 #ifdef	EOF
-extern	void		prpartab	__PR((FILE *f, char *disk_type, struct dk_label *lp));
+extern	void		prpartab(FILE *f, char *disk_type, struct dk_label *lp);
 #endif
 #endif
-extern	void		printlabel	__PR((struct dk_label *));
-extern	void		printpart	__PR((struct dk_label *, int));
-extern	void		printparts	__PR((struct dk_label *));
-extern	int		readlabel	__PR((char *, struct dk_label *));
-extern	void		writelabel	__PR((char *, struct dk_label *));
-extern	int		setlabel	__PR((char *, struct dk_label *));
-extern	char		*getasciilabel	__PR((struct dk_label *));
-extern	void		setasciilabel	__PR((struct dk_label *, char *));
-extern	BOOL		setval_from_label __PR((struct disk *,
-						struct dk_label *));
-extern	void		label_null	__PR((struct dk_label *));
-extern	int		label_cmp	__PR((struct dk_label *,
-						struct dk_label *));
-extern	BOOL		labelgeom_ok	__PR((struct dk_label *, BOOL));
+extern	void		printlabel(struct dk_label *);
+extern	void		printpart(struct dk_label *, int);
+extern	void		printparts(struct dk_label *);
+extern	int		readlabel(char *, struct dk_label *);
+extern	void		writelabel(char *, struct dk_label *);
+extern	int		setlabel(char *, struct dk_label *);
+extern	char		*getasciilabel(struct dk_label *);
+extern	void		setasciilabel(struct dk_label *, char *);
+extern	BOOL		setval_from_label(struct disk *,
+						struct dk_label *);
+extern	void		label_null(struct dk_label *);
+extern	int		label_cmp(struct dk_label *,
+						struct dk_label *);
+extern	BOOL		labelgeom_ok(struct dk_label *, BOOL);
 #endif
-extern	BOOL		cvt_cyls	__PR((char *, long *, long, long,
-						struct disk *));
-extern	BOOL		cvt_bcyls	__PR((char *, long *, long, long,
-						struct disk *));
+extern	BOOL		cvt_cyls(char *, long *, long, long,
+						struct disk *);
+extern	BOOL		cvt_bcyls(char *, long *, long, long,
+						struct disk *);
 
 /*
  * maptodisk.c:
  */
-extern	int	maptodisk		__PR((int, int, int));
-/*extern	scgdrv	*scg_getdrv	__PR((int));*/
-extern	char	*diskname		__PR((int));
-extern	char	*diskdevname		__PR((int));
-extern	int	print_disknames		__PR((int, int, int));
+extern	int	maptodisk(int, int, int);
+/*extern	scgdrv	*scg_getdrv(int);*/
+extern	char	*diskname(int);
+extern	char	*diskdevname(int);
+extern	int	print_disknames(int, int, int);
 
 /*
  * modes.c:
  */
-extern	BOOL	get_mode_params		__PR((SCSI *scgp, int, char *,
+extern	BOOL	get_mode_params(SCSI *scgp, int, char *,
 						unsigned char *, unsigned char *,
 						unsigned char *, unsigned char *,
-						int *));
-extern	BOOL	set_mode_params		__PR((SCSI *scgp, char *, unsigned char *, int, int,
-						struct disk *));
-extern	BOOL	set_error_rec_params	__PR((SCSI *scgp, struct disk *));
-extern	BOOL	set_disre_params	__PR((SCSI *scgp, struct disk *));
-extern	BOOL	set_format_params	__PR((SCSI *scgp, struct disk *));
-extern	BOOL	set_geom		__PR((SCSI *scgp, struct disk *));
-extern	BOOL	set_common_control	__PR((SCSI *scgp, struct disk *));
-extern	void	get_mode_defaults	__PR((SCSI *scgp, struct disk *));
-extern	BOOL	get_error_rec_defaults	__PR((SCSI *scgp, struct disk *));
-extern	BOOL	get_disre_defaults	__PR((SCSI *scgp, struct disk *));
-extern	BOOL	get_sony_format_defaults __PR((SCSI *scgp, struct disk *));
-extern	BOOL	set_sony_params		__PR((SCSI *scgp, struct disk *));
+						int *);
+extern	BOOL	set_mode_params(SCSI *scgp, char *, unsigned char *, int, int,
+						struct disk *);
+extern	BOOL	set_error_rec_params(SCSI *scgp, struct disk *);
+extern	BOOL	set_disre_params(SCSI *scgp, struct disk *);
+extern	BOOL	set_format_params(SCSI *scgp, struct disk *);
+extern	BOOL	set_geom(SCSI *scgp, struct disk *);
+extern	BOOL	set_common_control(SCSI *scgp, struct disk *);
+extern	void	get_mode_defaults(SCSI *scgp, struct disk *);
+extern	BOOL	get_error_rec_defaults(SCSI *scgp, struct disk *);
+extern	BOOL	get_disre_defaults(SCSI *scgp, struct disk *);
+extern	BOOL	get_sony_format_defaults(SCSI *scgp, struct disk *);
+extern	BOOL	set_sony_params(SCSI *scgp, struct disk *);
 
 /*
  * modeselect.c:
  */
-extern	void	do_modes	__PR((SCSI *scgp));
+extern	void	do_modes(SCSI *scgp);
 
 /*
  * rand_rw.c:
  */
-extern	int	random_rw_test	__PR((SCSI *scgp, long first, long last));
-extern	int	random_v_test	__PR((SCSI *scgp, long first, long last));
+extern	int	random_rw_test(SCSI *scgp, long first, long last);
+extern	int	random_v_test(SCSI *scgp, long first, long last);
 
 /*
  * repair.c:
  */
-extern	int	verify_and_repair_disk	__PR((SCSI *scgp, struct disk *dp));
-extern	void	verify_disk		__PR((SCSI *scgp, struct disk *dp, int pass, long first, long last, long maxbad));
-extern	void	ext_reassign_block	__PR((SCSI *scgp, long n));
+extern	int	verify_and_repair_disk(SCSI *scgp, struct disk *dp);
+extern	void	verify_disk(SCSI *scgp, struct disk *dp, int pass, long first, long last, long maxbad);
+extern	void	ext_reassign_block(SCSI *scgp, long n);
 
 /*
  * sinfo.c:
  */
 #ifdef	EOF
-extern	void	print_sinfo	__PR((FILE *, SCSI *scgp));
+extern	void	print_sinfo(FILE *, SCSI *scgp);
 #endif
-extern	BOOL	read_sinfo	__PR((SCSI *scgp, struct disk *, BOOL));
-extern	BOOL	write_sinfo	__PR((SCSI *scgp, struct disk *));
+extern	BOOL	read_sinfo(SCSI *scgp, struct disk *, BOOL);
+extern	BOOL	write_sinfo(SCSI *scgp, struct disk *);
 
 /*
  * xdelay.c:
  */
-extern	void	xdelay __PR((void));
+extern	void	xdelay(void);
 
 /*
  * xdisk.c:
  */
-extern	BOOL	pdisk_eql		__PR((struct disk *, struct disk *));
-extern	BOOL	get_ext_diskdata	__PR((SCSI *scgp, char *, struct disk *));
-extern	int	cmp_disk		__PR((struct disk *, struct disk *));
-extern	BOOL	has_error_rec_params	__PR((struct disk *));
-extern	BOOL	has_disre_params	__PR((struct disk *));
+extern	BOOL	pdisk_eql(struct disk *, struct disk *);
+extern	BOOL	get_ext_diskdata(SCSI *scgp, char *, struct disk *);
+extern	int	cmp_disk(struct disk *, struct disk *);
+extern	BOOL	has_error_rec_params(struct disk *);
+extern	BOOL	has_disre_params(struct disk *);
 #ifdef	INQ_DEV_PRESENT
-extern	void	prdisk			__PR((FILE *, struct disk *, struct scsi_inquiry *));
+extern	void	prdisk(FILE *, struct disk *, struct scsi_inquiry *);
 #endif
-extern	int	need_params		__PR((struct disk *dp, int type));
-extern	int	need_label_params	__PR((struct disk *dp));
-extern	int	need_geom_params	__PR((struct disk *dp));
-extern	int	need_scsi_params	__PR((struct disk *dp));
-extern	int	need_error_rec_params	__PR((struct disk *dp));
-extern	int	need_disre_params	__PR((struct disk *dp));
+extern	int	need_params(struct disk *dp, int type);
+extern	int	need_label_params(struct disk *dp);
+extern	int	need_geom_params(struct disk *dp);
+extern	int	need_scsi_params(struct disk *dp);
+extern	int	need_error_rec_params(struct disk *dp);
+extern	int	need_disre_params(struct disk *dp);
 
 /*
  * xmodes.c:
  */
-extern	void	ext_modeselect		__PR((SCSI *scgp, struct disk *));
+extern	void	ext_modeselect(SCSI *scgp, struct disk *);
 
 /*
  * xpart.c:
  */
 #ifdef	NDKMAP
-extern	BOOL	ext_part __PR((SCSI *scgp, char *, char *, char *, struct dk_label *,
+extern	BOOL	ext_part(SCSI *scgp, char *, char *, char *, struct dk_label *,
 				BOOL (*)(SCSI *, struct disk *, struct dk_label *),
-				struct disk *));
+				struct disk *);
 #endif
 
 #endif	/* NO_PROT */

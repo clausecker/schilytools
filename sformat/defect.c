@@ -50,23 +50,22 @@ extern	long	Sbufsize;
 extern	int	autoformat;
 extern	struct dk_label *d_label;
 
-EXPORT	void	convert_def_blk	__PR((SCSI *scgp));
-EXPORT	void	write_def_blk	__PR((SCSI *scgp, BOOL));
-EXPORT	void	read_def_blk	__PR((SCSI *scgp));
-LOCAL	BOOL	scan_def	__PR((SCSI *scgp));
-LOCAL	int	read_def	__PR((SCSI *scgp, long def_blk));
-EXPORT	BOOL	edit_def_blk	__PR((void));
-LOCAL	void	add_def		__PR((BOOL));
-EXPORT	void	add_def_bfi	__PR((struct scsi_def_bfi *));
-LOCAL	void	del_def		__PR((void));
-LOCAL	void	list_def	__PR((void));
-LOCAL	void	conv_def	__PR((BOOL));
-LOCAL	int	cmp_def_bfi	__PR((struct scsi_def_bfi *, struct scsi_def_bfi *));
-LOCAL	void	sort_def	__PR((void));
+EXPORT	void	convert_def_blk(SCSI *scgp);
+EXPORT	void	write_def_blk(SCSI *scgp, BOOL);
+EXPORT	void	read_def_blk(SCSI *scgp);
+LOCAL	BOOL	scan_def(SCSI *scgp);
+LOCAL	int	read_def(SCSI *scgp, long def_blk);
+EXPORT	BOOL	edit_def_blk(void);
+LOCAL	void	add_def(BOOL);
+EXPORT	void	add_def_bfi(struct scsi_def_bfi *);
+LOCAL	void	del_def(void);
+LOCAL	void	list_def(void);
+LOCAL	void	conv_def(BOOL);
+LOCAL	int	cmp_def_bfi(struct scsi_def_bfi *, struct scsi_def_bfi *);
+LOCAL	void	sort_def(void);
 
 EXPORT void
-convert_def_blk(scgp)
-	SCSI	*scgp;
+convert_def_blk(SCSI *scgp)
 {
 	register struct scsi_def_list *l;
 	register int	ndef;
@@ -111,9 +110,7 @@ convert_def_blk(scgp)
 |
 +---------------------------------------------------------------------------*/
 EXPORT void
-write_def_blk(scgp, v)
-	SCSI	*scgp;
-	BOOL	v;
+write_def_blk(SCSI *scgp, BOOL v)
 {
 	long	def_blk;
 /*extern int verbose;*/
@@ -140,8 +137,7 @@ write_def_blk(scgp, v)
 }
 
 EXPORT void
-read_def_blk(scgp)
-	SCSI	*scgp;
+read_def_blk(SCSI *scgp)
 {
 	long	def_blk;
 	int	ret;
@@ -183,8 +179,7 @@ printf("def: %ld\n", def_blk);
 }
 
 LOCAL BOOL
-scan_def(scgp)
-	SCSI	*scgp;
+scan_def(SCSI *scgp)
 {
 	int	i;
 	long	l;
@@ -214,9 +209,7 @@ if (a_to_u_2_byte(&xdef.d_magic) == DMAGIC)
 }
 
 LOCAL int
-read_def(scgp, def_blk)
-	SCSI	*scgp;
-	long	def_blk;
+read_def(SCSI *scgp, long def_blk)
 {
 	fillbytes((caddr_t)&def, sizeof (def), '\0');
 	if (read_scsi(scgp, (caddr_t)&def, def_blk, 2) < 0)
@@ -225,7 +218,7 @@ read_def(scgp, def_blk)
 }
 
 EXPORT BOOL
-edit_def_blk()
+edit_def_blk(void)
 {
 	char	line[128];
 	char	*linep;
@@ -292,8 +285,7 @@ edit_def_blk()
 }
 
 LOCAL void
-add_def(rll)
-	BOOL	rll;
+add_def(BOOL rll)
 {
 	register struct scsi_def_list *l;
 	register int	i;
@@ -328,8 +320,7 @@ add_def(rll)
 }
 
 EXPORT void
-add_def_bfi(dp)
-	struct scsi_def_bfi	*dp;
+add_def_bfi(struct scsi_def_bfi *dp)
 {
 	register struct scsi_def_list *l;
 	register int	i;
@@ -350,7 +341,7 @@ add_def_bfi(dp)
 }
 
 LOCAL void
-del_def()
+del_def(void)
 {
 	register struct scsi_def_list *l;
 	register int	i;
@@ -374,15 +365,14 @@ del_def()
 }
 
 LOCAL void
-list_def()
+list_def(void)
 {
 	printf("list\n");
 	print_def_bfi((struct scsi_def_list *)&def);
 }
 
 LOCAL void
-conv_def(rll)
-	BOOL	rll;
+conv_def(BOOL rll)
 {
 	register struct scsi_def_list *l;
 	register int	i;
@@ -405,9 +395,7 @@ conv_def(rll)
 }
 
 LOCAL int
-cmp_def_bfi(a, b)
-	struct scsi_def_bfi	*a;
-	struct scsi_def_bfi	*b;
+cmp_def_bfi(struct scsi_def_bfi *a, struct scsi_def_bfi *b)
 {
 	if (a_to_u_3_byte(a->cyl) > a_to_u_3_byte(b->cyl))
 		return (1);
@@ -425,7 +413,7 @@ cmp_def_bfi(a, b)
 }
 
 LOCAL void
-sort_def()
+sort_def(void)
 {
 	register struct scsi_def_list *l;
 	register int	i;
@@ -436,5 +424,5 @@ sort_def()
 	i = length/sizeof (l->def_bfi[0]);
 
 	qsort((char *)&l->def_bfi[0], i, sizeof (struct scsi_def_bfi),
-			(int (*)__PR((const void *, const void *)))cmp_def_bfi);
+			(int (*)(const void *, const void *))cmp_def_bfi);
 }

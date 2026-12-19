@@ -56,38 +56,38 @@ char	labelproto[] = "Label.prototype";
 char	*Lname = labelname;
 char	*Lproto = labelproto;
 
-EXPORT	void	set_default_vtmap	__PR((struct dk_label *lp));
-EXPORT	unsigned short do_cksum		__PR((struct dk_label *l));
-EXPORT	BOOL	check_vtmap		__PR((struct dk_label *lp, BOOL set));
-EXPORT	void	setlabel_from_val	__PR((SCSI *scgp, struct disk *dp, struct dk_label *lp));
-EXPORT	void	makelabel		__PR((SCSI *scgp, struct disk *dp, struct dk_label *lp));
-LOCAL	void	chpart			__PR((struct disk *dp, struct dk_label *lp, int idx));
+EXPORT	void	set_default_vtmap(struct dk_label *lp);
+EXPORT	unsigned short do_cksum(struct dk_label *l);
+EXPORT	BOOL	check_vtmap(struct dk_label *lp, BOOL set);
+EXPORT	void	setlabel_from_val(SCSI *scgp, struct disk *dp, struct dk_label *lp);
+EXPORT	void	makelabel(SCSI *scgp, struct disk *dp, struct dk_label *lp);
+LOCAL	void	chpart(struct disk *dp, struct dk_label *lp, int idx);
 #ifdef	SVR4
-LOCAL	int	prvttab			__PR((FILE *f, struct dk_label *lp, int i, int n));
+LOCAL	int	prvttab(FILE *f, struct dk_label *lp, int i, int n);
 #endif
-EXPORT	void	prpartab		__PR((FILE *f, char *disk_type, struct dk_label *lp));
-EXPORT	void	printlabel		__PR((struct dk_label *lp));
-LOCAL	void	printparthead		__PR((void));
-EXPORT	void	printpart		__PR((struct dk_label *lp, int i));
-LOCAL	void	_printpart		__PR((struct dk_label *lp, int i));
-EXPORT	void	printparts		__PR((struct dk_label *lp));
-EXPORT	int	readlabel		__PR((char *name, struct dk_label *lp));
-EXPORT	void	writelabel		__PR((char *name, struct dk_label *lp));
-LOCAL	void	writebackuplabel	__PR((int f, struct dk_label *lp));
-EXPORT	int	setlabel		__PR((char *name, struct dk_label *lp));
-LOCAL	int	setgeom			__PR((int f, struct dk_label *lp));
-EXPORT	char	*getasciilabel		__PR((struct dk_label *lp));
-EXPORT	void	setasciilabel		__PR((struct dk_label *lp, char *lname));
-EXPORT	BOOL	setval_from_label	__PR((struct disk *dp, struct dk_label *lp));
-EXPORT	void	label_null		__PR((struct dk_label *lp));
-EXPORT	int	label_cmp		__PR((struct dk_label *lp1, struct dk_label *lp2));
-EXPORT	BOOL	labelgeom_ok		__PR((struct dk_label *lp, BOOL print));
-LOCAL	void	lerror			__PR((struct dk_label *lp, char *name));
-LOCAL	void	tty_insert		__PR((char *s));
-LOCAL	long	getprevpart		__PR((void));
-LOCAL	long	getnextpart		__PR((void));
-EXPORT	BOOL	cvt_cyls		__PR((char *linep, long *lp, long mini, long maxi, struct disk *dp));
-EXPORT	BOOL	cvt_bcyls		__PR((char *linep, long *lp, long mini, long maxi, struct disk *dp));
+EXPORT	void	prpartab(FILE *f, char *disk_type, struct dk_label *lp);
+EXPORT	void	printlabel(struct dk_label *lp);
+LOCAL	void	printparthead(void);
+EXPORT	void	printpart(struct dk_label *lp, int i);
+LOCAL	void	_printpart(struct dk_label *lp, int i);
+EXPORT	void	printparts(struct dk_label *lp);
+EXPORT	int	readlabel(char *name, struct dk_label *lp);
+EXPORT	void	writelabel(char *name, struct dk_label *lp);
+LOCAL	void	writebackuplabel(int f, struct dk_label *lp);
+EXPORT	int	setlabel(char *name, struct dk_label *lp);
+LOCAL	int	setgeom(int f, struct dk_label *lp);
+EXPORT	char	*getasciilabel(struct dk_label *lp);
+EXPORT	void	setasciilabel(struct dk_label *lp, char *lname);
+EXPORT	BOOL	setval_from_label(struct disk *dp, struct dk_label *lp);
+EXPORT	void	label_null(struct dk_label *lp);
+EXPORT	int	label_cmp(struct dk_label *lp1, struct dk_label *lp2);
+EXPORT	BOOL	labelgeom_ok(struct dk_label *lp, BOOL print);
+LOCAL	void	lerror(struct dk_label *lp, char *name);
+LOCAL	void	tty_insert(char *s);
+LOCAL	long	getprevpart(void);
+LOCAL	long	getnextpart(void);
+EXPORT	BOOL	cvt_cyls(char *linep, long *lp, long mini, long maxi, struct disk *dp);
+EXPORT	BOOL	cvt_bcyls(char *linep, long *lp, long mini, long maxi, struct disk *dp);
 
 #ifdef	SVR4
 struct strval	vtags[] = {
@@ -123,8 +123,7 @@ struct dk_map2	default_vtmap[NDKMAP] = {
 };
 
 EXPORT void
-set_default_vtmap(lp)
-	register struct dk_label *lp;
+set_default_vtmap(register struct dk_label *lp)
 {
 	register int i;
 
@@ -167,15 +166,13 @@ struct strval	vflags[] = {
 
 /* ARGSUSED */
 EXPORT void
-set_default_vtmap(lp)
-	register struct dk_label *lp;
+set_default_vtmap(register struct dk_label *lp)
 {
 }
 #endif
 
 EXPORT unsigned short
-do_cksum(l)
-	register struct dk_label *l;
+do_cksum(register struct dk_label *l)
 {
 	register short	*sp;
 	register short	sum = 0;
@@ -189,9 +186,7 @@ do_cksum(l)
 }
 
 EXPORT BOOL
-check_vtmap(lp, set)
-	register struct dk_label *lp;
-		BOOL		set;
+check_vtmap(register struct dk_label *lp, BOOL set)
 {
 	int	ret = TRUE;
 
@@ -214,10 +209,7 @@ check_vtmap(lp, set)
 }
 
 EXPORT void
-setlabel_from_val(scgp, dp, lp)
-	SCSI			*scgp;
-	struct disk		*dp;
-	register struct dk_label *lp;
+setlabel_from_val(SCSI *scgp, struct disk *dp, register struct dk_label *lp)
 {
 	if (lp->dkl_magic != DKL_MAGIC)
 		fillbytes((caddr_t)lp, sizeof (*lp), '\0');
@@ -270,10 +262,7 @@ setlabel_from_val(scgp, dp, lp)
 }
 
 EXPORT void
-makelabel(scgp, dp, lp)
-	SCSI			*scgp;
-	struct disk		*dp;
-	register struct dk_label *lp;
+makelabel(SCSI *scgp, struct disk *dp, register struct dk_label *lp)
 {
 	char	lbuf[80];
 
@@ -316,10 +305,7 @@ LOCAL struct dk_label	*cur_lp;	/* for cvt_cyls() */
 LOCAL long		cur_part;	/* for cvt_cyls() */
 
 LOCAL void
-chpart(dp, lp, idx)
-	struct disk		*dp;
-	register struct dk_label *lp;
-	register int		idx;
+chpart(struct disk *dp, register struct dk_label *lp, register int idx)
 {
 	long	l;
 	long	maxsect = lp->dkl_ncyl * lp->dkl_nhead * lp->dkl_nsect;
@@ -374,11 +360,7 @@ top:
 
 #ifdef	SVR4
 LOCAL int
-prvttab(f, lp, i, n)
-	register FILE	*f;
-	register struct dk_label *lp;
-	int	i;
-	int	n;
+prvttab(register FILE *f, register struct dk_label *lp, int i, int n)
 {
 	struct strval	*sp;
 
@@ -401,10 +383,7 @@ prvttab(f, lp, i, n)
 #endif
 
 EXPORT void
-prpartab(f, disk_type, lp)
-	register FILE	*f;
-	char		*disk_type;
-	register struct dk_label *lp;
+prpartab(register FILE *f, char *disk_type, register struct dk_label *lp)
 {
 	register int	i;
 	register int	n = 0;
@@ -456,8 +435,7 @@ prpartab(f, disk_type, lp)
 }
 
 EXPORT void
-printlabel(lp)
-	register struct dk_label *lp;
+printlabel(register struct dk_label *lp)
 {
 	printf("label:      <%s>\n", lp->dkl_asciilabel);
 #ifdef	SVR4
@@ -495,7 +473,7 @@ printlabel(lp)
 }
 
 LOCAL void
-printparthead()
+printparthead(void)
 {
 /*
  *              0       root 00     0 -   34        0    49595     24.22MB (35)
@@ -508,18 +486,14 @@ printparthead()
 }
 
 EXPORT void
-printpart(lp, i)
-	struct dk_label *lp;
-	int	i;
+printpart(struct dk_label *lp, int i)
 {
 	printparthead();
 	_printpart(lp, i);
 }
 
 LOCAL void
-_printpart(lp, i)
-	register struct dk_label *lp;
-	register int	i;
+_printpart(register struct dk_label *lp, register int i)
 {
 	register long	a;
 #ifdef	SVR4
@@ -568,8 +542,7 @@ _printpart(lp, i)
 }
 
 EXPORT void
-printparts(lp)
-	register struct dk_label *lp;
+printparts(register struct dk_label *lp)
 {
 	register int	i;
 
@@ -581,9 +554,7 @@ printparts(lp)
 }
 
 EXPORT int
-readlabel(name, lp)
-	char	*name;
-	register struct dk_label *lp;
+readlabel(char *name, register struct dk_label *lp)
 {
 	int	f;
 
@@ -604,9 +575,7 @@ readlabel(name, lp)
  * This function is only used by the stand-alone 'label' program.
  */
 EXPORT void
-writelabel(name, lp)
-	char	*name;
-	register struct dk_label *lp;
+writelabel(char *name, register struct dk_label *lp)
 {
 	register int	f;
 	struct dk_allmap	map;
@@ -633,9 +602,7 @@ writelabel(name, lp)
 }
 
 LOCAL void
-writebackuplabel(f, lp)
-	int	f;
-	register struct dk_label *lp;
+writebackuplabel(int f, register struct dk_label *lp)
 {
 	struct dk_allmap	map;
 		long	backup_label_blk;
@@ -669,9 +636,7 @@ writebackuplabel(f, lp)
 }
 
 EXPORT int
-setlabel(name, lp)
-	char	*name;
-	register struct dk_label *lp;
+setlabel(char *name, register struct dk_label *lp)
 {
 	register int	f;
 	int		err;
@@ -704,9 +669,7 @@ setlabel(name, lp)
 }
 
 LOCAL int
-setgeom(f, lp)
-	int	f;
-	register struct dk_label *lp;
+setgeom(int f, register struct dk_label *lp)
 {
 	struct dk_geom geom;
 	register struct dk_geom *gp;
@@ -739,8 +702,7 @@ setgeom(f, lp)
 }
 
 EXPORT char *
-getasciilabel(lp)
-	register struct dk_label *lp;
+getasciilabel(register struct dk_label *lp)
 {
 	register char	*idx;
 
@@ -757,9 +719,7 @@ getasciilabel(lp)
 }
 
 EXPORT void
-setasciilabel(lp, lname)
-	register struct dk_label *lp;
-	char	*lname;
+setasciilabel(register struct dk_label *lp, char *lname)
 {
 	char	lbuf[150];
 
@@ -771,9 +731,7 @@ setasciilabel(lp, lname)
 }
 
 EXPORT BOOL
-setval_from_label(dp, lp)
-	struct disk		*dp;
-	register struct dk_label *lp;
+setval_from_label(struct disk *dp, register struct dk_label *lp)
 {
 	if (lp->dkl_magic != DKL_MAGIC || lp->dkl_cksum != do_cksum(lp))
 		return (FALSE);
@@ -835,8 +793,7 @@ setval_from_label(dp, lp)
 }
 
 EXPORT void
-label_null(lp)
-	register struct dk_label *lp;
+label_null(register struct dk_label *lp)
 {
 	fillbytes((caddr_t)lp, sizeof (*lp), '\0');
 
@@ -857,9 +814,7 @@ label_null(lp)
 #define	loff(a)		((size_t)&((struct dk_label *)0)->a)
 
 EXPORT int
-label_cmp(lp1, lp2)
-	register struct dk_label *lp1;
-	register struct dk_label *lp2;
+label_cmp(register struct dk_label *lp1, register struct dk_label *lp2)
 {
 	int	ret = 0;
 
@@ -888,9 +843,7 @@ label_cmp(lp1, lp2)
 }
 
 EXPORT BOOL
-labelgeom_ok(lp, print)
-	register struct dk_label *lp;
-	BOOL	print;
+labelgeom_ok(register struct dk_label *lp, BOOL print)
 {
 	if (lp->dkl_ncyl == (unsigned short) -1) {
 		if (print) lerror(lp, "lncyl");
@@ -912,16 +865,13 @@ labelgeom_ok(lp, print)
 }
 
 LOCAL void
-lerror(lp, name)
-	register struct dk_label *lp;
-	char	*name;
+lerror(register struct dk_label *lp, char *name)
 {
 	error("Missing '%s' in label \"%s\".\n", name, getasciilabel(lp));
 }
 
 LOCAL void
-tty_insert(s)
-	char	*s;
+tty_insert(char *s)
 {
 #ifdef	TIOCSTI
 	while (*s)
@@ -931,7 +881,7 @@ tty_insert(s)
 
 
 LOCAL long
-getprevpart()
+getprevpart(void)
 {
 	long part = cur_part - 1;
 
@@ -951,7 +901,7 @@ getprevpart()
 }
 
 LOCAL long
-getnextpart()
+getnextpart(void)
 {
 	long part = cur_part + 1;
 
@@ -975,12 +925,7 @@ getnextpart()
 +---------------------------------------------------------------------------*/
 
 EXPORT BOOL
-cvt_cyls(linep, lp, mini, maxi, dp)
-	char		*linep;
-	long		*lp;
-	long		mini;
-	long		maxi;
-	struct disk	*dp;
+cvt_cyls(char *linep, long *lp, long mini, long maxi, struct disk *dp)
 {
 	long	l;
 	long	part	= 0L;
@@ -1084,12 +1029,7 @@ cvt_cyls(linep, lp, mini, maxi, dp)
 +---------------------------------------------------------------------------*/
 
 EXPORT BOOL
-cvt_bcyls(linep, lp, mini, maxi, dp)
-	char		*linep;
-	long		*lp;
-	long		mini;
-	long		maxi;
-	struct disk	*dp;
+cvt_bcyls(char *linep, long *lp, long mini, long maxi, struct disk *dp)
 {
 	long	l;
 	long	part	= 0L;
