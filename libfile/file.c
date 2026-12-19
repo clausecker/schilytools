@@ -107,12 +107,12 @@ char *magicfile;	/* where magic be found 		*/
 char *progname;		/* used throughout 			*/
 #endif
 
-char *	get_magic_match	__PR((const char *inname));
-void	clean_magic	__PR((void));
+char *	get_magic_match(const char *inname);
+void	clean_magic(void);
 
 #if 0
-static int	byteconv4	__P((int, int, int));
-static short	byteconv2	__P((int, int, int));
+static int	byteconv4(int, int, int);
+static short	byteconv2(int, int, int);
 #endif
 
 #if 0
@@ -124,10 +124,7 @@ static short	byteconv2	__P((int, int, int));
  *	big_endian	whether we are a big endian host
  */
 static int
-byteconv4(from, same, big_endian)
-    int from;
-    int same;
-    int big_endian;
+byteconv4(int from, int same, int big_endian)
 {
   if (same)
     return from;
@@ -155,10 +152,7 @@ byteconv4(from, same, big_endian)
  * Same as byteconv4, but for shorts
  */
 static short
-byteconv2(from, same, big_endian)
-	int from;
-	int same;
-	int big_endian;
+byteconv2(int from, int same, int big_endian)
 {
   if (same)
     return from;
@@ -185,8 +179,7 @@ byteconv2(from, same, big_endian)
  * based on the original process()
  */
 char *
-get_magic_match(inname)
-const char	*inname;
+get_magic_match(const char *inname)
 {
 	int	fd = 0;
 	unsigned char	buf[HOWMANY+1];	/* one extra for terminating '\0' */
@@ -247,7 +240,7 @@ const char	*inname;
  * clean_magic - deallocate memory used
  */
 void
-clean_magic()
+clean_magic(void)
 {
 	if (__f_magic)
 		free(__f_magic);
@@ -255,9 +248,8 @@ clean_magic()
 	
 
 #ifdef MAIN
-main(argc, argv)
-int	argc;
-char	**argv;
+int
+main(int argc, char **argv)
 {
 	char	*ret;
 	char	creator[5];
