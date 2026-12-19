@@ -50,7 +50,6 @@ struct	nd_st {			/* sorting structure			*/
 	struct	nd_st	*left, *right;	/* left and right sons		*/
 };
 
-long	ftell();
 typedef	struct	nd_st	NODE;
 
 static bool	number,			/* T if on line starting with #	*/
@@ -138,19 +137,13 @@ static int	striccmp(char *str, char *pat);
 static int	first_char(void);
 static void	toss_yysec(void);
 
-#ifdef	__STDC__
 #undef	index
 #define	index	strchr
 #undef	rindex
 #define	rindex	strrchr
-#else
-char	*rindex(), *index();
-#endif
 
 int
-main(ac, av)
-int	ac;
-char	*av[];
+main(int ac, char *av[])
 {
 	char cmd[100];
 	int i;
@@ -247,7 +240,7 @@ usage:
  * of a char is TRUE if it is the string "white", else FALSE.
  */
 static void
-init()
+init(void)
 {
 
 	reg	char	*sp;
@@ -274,8 +267,7 @@ init()
  * which finds the function and type definitions.
  */
 static void
-find_entries(file)
-char	*file;
+find_entries(char *file)
 {
 	char *cp;
 
@@ -326,10 +318,8 @@ char	*file;
 }
 
 static void
-pfnote(name, ln, f)
-char	*name;
-int	ln;
-bool	f;		/* f == TRUE when function */
+pfnote(char *name, int ln,
+		int f)		/* f == TRUE when function */
 {
 	register char *fp;
 	register NODE *np;
@@ -375,7 +365,7 @@ bool	f;		/* f == TRUE when function */
  * to the list.
  */
 static void
-C_entries()
+C_entries(void)
 {
 	register int c;
 	register char *token, *tp;
@@ -512,9 +502,7 @@ C_entries()
  */
 /* ARGSUSED */
 static int
-start_entry(lp, token, tp, f)
-char	**lp, *token, *tp;
-int	*f;
+start_entry(char **lp, char *token, char *tp, int *f)
 {
 	reg	char	c, *sp;
 	static	bool	found;
@@ -651,7 +639,7 @@ ret:
  *	Find the yacc tags and put them in.
  */
 static void
-Y_entries()
+Y_entries(void)
 {
 	register char	*sp, *orig_sp;
 	register int	brace;
@@ -734,8 +722,7 @@ Y_entries()
 }
 
 static char *
-toss_comment(start)
-char	*start;
+toss_comment(char *start)
 {
 	register char	*sp;
 
@@ -756,7 +743,7 @@ char	*start;
 }
 
 static void
-getaline()
+getaline(void)
 {
 	long saveftell = ftell(inf);
 	register char *cp;
@@ -770,8 +757,7 @@ getaline()
 }
 
 static void
-free_tree(node)
-NODE	*node;
+free_tree(NODE *node)
 {
 
 	while (node) {
@@ -782,8 +768,7 @@ NODE	*node;
 }
 
 static void
-add_node(node, cur_node)
-	NODE *node, *cur_node;
+add_node(NODE *node, NODE *cur_node)
 {
 	register int dif;
 
@@ -820,8 +805,7 @@ add_node(node, cur_node)
 }
 
 static void
-put_entries(node)
-reg NODE	*node;
+put_entries(reg NODE *node)
 {
 	reg char	*sp;
 
@@ -856,8 +840,7 @@ static char	*dbp = lbuf;
 static int	pfcnt;
 
 static int
-PF_funcs(fi)
-	FILE *fi;
+PF_funcs(FILE *fi)
 {
 
 	pfcnt = 0;
@@ -927,8 +910,7 @@ PF_funcs(fi)
 }
 
 static int
-tail(cp)
-	char *cp;
+tail(char *cp)
 {
 	register int len = 0;
 
@@ -942,7 +924,7 @@ tail(cp)
 }
 
 static void
-takeprec()
+takeprec(void)
 {
 
 	while (isspace(*dbp))
@@ -962,7 +944,7 @@ takeprec()
 }
 
 static void
-getit()
+getit(void)
 {
 	register char *cp;
 	char c;
@@ -986,8 +968,7 @@ getit()
 }
 
 static char *
-savestr(cp)
-	char *cp;
+savestr(char *cp)
 {
 	register int len;
 	register char *dp;
@@ -999,47 +980,11 @@ savestr(cp)
 }
 
 /*
- * Return the ptr in sp at which the character c last
- * appears; NULL if not found
- *
- * Identical to v7 rindex, included for portability.
- */
-#ifndef	__STDC__
-char *
-rindex(sp, c)
-register char *sp;
-int c;
-{
-	register char *r;
-
-	r = NULL;
-	do {
-		if (*sp == c)
-			r = sp;
-	} while (*sp++);
-	return (r);
-}
-
-char *
-index(sp, c)
-register char *sp;
-int c;
-{
-	do {
-		if (*sp == c)
-			return (sp);
-	} while (*sp++);
-	return (NULL);
-}
-#endif
-
-/*
  * lisp tag functions
  * just look for (def or (DEF
  */
 static void
-L_funcs(fi)
-FILE *fi;
+L_funcs(FILE *fi)
 {
 	register int	special;
 
@@ -1068,8 +1013,7 @@ FILE *fi;
 }
 
 static void
-L_getit(special)
-int	special;
+L_getit(int special)
 {
 	register char	*cp;
 	register char	c;
@@ -1110,8 +1054,7 @@ int	special;
  *	completely lower case.
  */
 static int
-striccmp(str, pat)
-register char	*str, *pat;
+striccmp(register char *str, register char *pat)
 {
 	register int	c1;
 
@@ -1135,7 +1078,7 @@ register char	*str, *pat;
  *	again.
  */
 static int
-first_char()
+first_char(void)
 {
 	register int	c;
 	register long	off;
@@ -1155,7 +1098,7 @@ first_char()
  *	Toss away code until the next "%%" line.
  */
 static void
-toss_yysec()
+toss_yysec(void)
 {
 	char		buf[BUFSIZ];
 
