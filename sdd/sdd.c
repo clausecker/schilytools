@@ -74,47 +74,47 @@ static	UConst char sccsid[] =
 #undef	USE_SSH			/* Cannot have ssh support without remote support */
 #endif
 
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	void	set_signal	__PR((int sig, RETSIGTYPE (*handler)(int)));
-LOCAL	void	intr		__PR((int sig));
-LOCAL	FILE 	*openfile	__PR((char *name, char *mode));
-LOCAL	char	*memalloc	__PR((long size));
-LOCAL	void	simple_copy	__PR((void));
-LOCAL	void	copy_reblocked	__PR((void));
-LOCAL	long	readvol		__PR((char *buf, long len));
-LOCAL	long	writevol	__PR((char *buf, long len));
-LOCAL	BOOL	next_in		__PR((void));
-LOCAL	BOOL	next_out	__PR((void));
-LOCAL	BOOL	next		__PR((char *fname, char *inout, int fd, long pos, int volnum));
-LOCAL	BOOL	cont		__PR((char *inout, int num));
-LOCAL	void	makelower	__PR((char *s));
-LOCAL	long	readbuf		__PR((char *buf, long len));
-LOCAL	long	writebuf	__PR((char *buf, long len));
-LOCAL	long	readblocks	__PR((char *buf, long len));
-LOCAL	long	writeblocks	__PR((char *buf, long len));
-LOCAL	void	fill		__PR((char *bp, long start, long end));
-LOCAL	void	swabb		__PR((char *bp, long cnt));
-LOCAL	void	lcase		__PR((char *bp, long cnt));
-LOCAL	void	ucase		__PR((char *bp, long cnt));
-LOCAL	long	block		__PR((char *bp, long cnt));
-LOCAL	long	unblock		__PR((char *bp, long cnt));
-LOCAL	void	conv		__PR((char *bp, long cnt, unsigned char *tab));
-LOCAL	void	term		__PR((int ret));
-LOCAL	void	getstarttime	__PR((void));
-LOCAL	void	prstats		__PR((void));
-LOCAL	void	getopts		__PR((int ac, char **av));
-LOCAL	void	usage		__PR((int ex));
-LOCAL	int	openremote	__PR((char *filename, long iosize));
-LOCAL	int	ropenfile	__PR((int rfd, char *name, int mode));
-LOCAL	ssize_t	rread		__PR((void *buf, size_t cnt));
-LOCAL	ssize_t	rwrite		__PR((void *buf, size_t cnt));
-LOCAL	off_t	riseek		__PR((off_t pos));
-LOCAL	off_t	roseek		__PR((off_t pos));
-LOCAL	off_t	ifsize		__PR((void));
+EXPORT	int	main(int ac, char **av);
+LOCAL	void	set_signal(int sig, RETSIGTYPE (*handler)(int));
+LOCAL	void	intr(int sig);
+LOCAL	FILE	*openfile(char *name, char *mode);
+LOCAL	char	*memalloc(long size);
+LOCAL	void	simple_copy(void);
+LOCAL	void	copy_reblocked(void);
+LOCAL	long	readvol(char *buf, long len);
+LOCAL	long	writevol(char *buf, long len);
+LOCAL	BOOL	next_in(void);
+LOCAL	BOOL	next_out(void);
+LOCAL	BOOL	next(char *fname, char *inout, int fd, long pos, int volnum);
+LOCAL	BOOL	cont(char *inout, int num);
+LOCAL	void	makelower(char *s);
+LOCAL	long	readbuf(char *buf, long len);
+LOCAL	long	writebuf(char *buf, long len);
+LOCAL	long	readblocks(char *buf, long len);
+LOCAL	long	writeblocks(char *buf, long len);
+LOCAL	void	fill(char *bp, long start, long end);
+LOCAL	void	swabb(char *bp, long cnt);
+LOCAL	void	lcase(char *bp, long cnt);
+LOCAL	void	ucase(char *bp, long cnt);
+LOCAL	long	block(char *bp, long cnt);
+LOCAL	long	unblock(char *bp, long cnt);
+LOCAL	void	conv(char *bp, long cnt, unsigned char *tab);
+LOCAL	void	term(int ret);
+LOCAL	void	getstarttime(void);
+LOCAL	void	prstats(void);
+LOCAL	void	getopts(int ac, char **av);
+LOCAL	void	usage(int ex);
+LOCAL	int	openremote(char *filename, long iosize);
+LOCAL	int	ropenfile(int rfd, char *name, int mode);
+LOCAL	ssize_t	rread(void *buf, size_t cnt);
+LOCAL	ssize_t	rwrite(void *buf, size_t cnt);
+LOCAL	off_t	riseek(off_t pos);
+LOCAL	off_t	roseek(off_t pos);
+LOCAL	off_t	ifsize(void);
 
-LOCAL	void	mdinit		__PR((void));
-LOCAL	void	mdupdate	__PR((void *a, size_t s));
-LOCAL	void	mdfinal		__PR((void));
+LOCAL	void	mdinit(void);
+LOCAL	void	mdupdate(void *a, size_t s);
+LOCAL	void	mdfinal(void);
 
 #undef	min
 #define	min(a, b)	((a) < (b) ? (a) : (b))
@@ -432,9 +432,7 @@ LOCAL	unsigned char	ibmtab[] = {
 
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	ret = 0;
 
@@ -452,7 +450,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -585,9 +583,7 @@ main(ac, av)
 }
 
 LOCAL void
-set_signal(sig, handler)
-	int		sig;
-	RETSIGTYPE	(*handler)	__PR((int));
+set_signal(int sig, RETSIGTYPE (*handler)(int))
 {
 #if	defined(HAVE_SIGPROCMASK) && defined(SA_RESTART)
 	struct sigaction sa;
@@ -611,8 +607,7 @@ set_signal(sig, handler)
 }
 
 LOCAL void
-intr(sig)
-	int	sig;
+intr(int sig)
 {
 	(void) signal(sig, intr);
 	prstats();
@@ -623,9 +618,7 @@ intr(sig)
 }
 
 LOCAL FILE *
-openfile(name, mode)
-	char	*name;
-	char	*mode;
+openfile(char *name, char *mode)
 {
 	FILE	*f;
 
@@ -639,8 +632,7 @@ openfile(name, mode)
 #define	roundup(x, y)	((((x)+((y)-1))/(y))*(y))
 
 LOCAL char *
-memalloc(size)
-	long	size;
+memalloc(long size)
 {
 	char	*ret;
 	unsigned int pagesize = 512;
@@ -669,7 +661,7 @@ memalloc(size)
  * Input buffer size == output buffer size.
  */
 LOCAL void
-simple_copy()
+simple_copy(void)
 {
 	register long	obcnt;
 	register long	cnt;
@@ -709,7 +701,7 @@ simple_copy()
  * that forces us to use not the simple method.
  */
 LOCAL void
-copy_reblocked()
+copy_reblocked(void)
 {
 	register long	obcnt = 0;
 	register long	cnt;
@@ -754,9 +746,7 @@ copy_reblocked()
  * Do conversions.
  */
 LOCAL long
-readvol(buf, len)
-	char	*buf;
-	long	len;
+readvol(char *buf, long len)
 {
 	Llong	left;
 	long	cnt;
@@ -813,9 +803,7 @@ readvol(buf, len)
  * Switch to the next output volume if needed.
  */
 LOCAL long
-writevol(buf, len)
-	char	*buf;
-	long	len;
+writevol(char *buf, long len)
 {
 	long cnt;
 
@@ -838,7 +826,7 @@ writevol(buf, len)
  * Switch to next input volume.
  */
 LOCAL BOOL
-next_in()
+next_in(void)
 {
 	return (next(infile, "input", ifd, ivpos = ivseek, ivolnum++));
 }
@@ -847,7 +835,7 @@ next_in()
  * Switch to next ouput volume.
  */
 LOCAL BOOL
-next_out()
+next_out(void)
 {
 	return (next(outfile, "output", ofd, ovpos = ovseek, ovolnum++));
 }
@@ -856,12 +844,7 @@ next_out()
  * Switch to next I/O volume.
  */
 LOCAL BOOL
-next(fname, inout, fd, pos, volnum)
-	char	*fname;
-	char	*inout;
-	int	fd;
-	long	pos;
-	int	volnum;
+next(char *fname, char *inout, int fd, long pos, int volnum)
 {
 	if (progress || debug) {
 		(void) putc('\n', stderr);
@@ -885,9 +868,7 @@ next(fname, inout, fd, pos, volnum)
 }
 
 LOCAL BOOL
-cont(inout, num)
-	char	*inout;
-	int	num;
+cont(char *inout, int num)
 {
 		char	answer [16];
 	register char	*ap;
@@ -910,8 +891,7 @@ cont(inout, num)
 }
 
 LOCAL void
-makelower(s)
-	register char	*s;
+makelower(register char *s)
 {
 	while (*s) {
 		if (*s >= 'A' && *s <= 'Z')
@@ -929,9 +909,7 @@ makelower(s)
  * Call readblocks if an error occurred and -noerror has been specified.
  */
 LOCAL long
-readbuf(buf, len)
-	char	*buf;
-	long	len;
+readbuf(char *buf, long len)
 {
 	long	cnt;
 	int	err = 0;
@@ -983,9 +961,7 @@ readbuf(buf, len)
  * Call writeblocks if an error occurred and -noerror has been specified.
  */
 LOCAL long
-writebuf(buf, len)
-	char	*buf;
-	long	len;
+writebuf(char *buf, long len)
 {
 	long	cnt;
 	int	err = 0;
@@ -1037,9 +1013,7 @@ writebuf(buf, len)
  * Input error recovery
  */
 LOCAL long
-readblocks(buf, len)
-	register char	*buf;
-	register long	len;
+readblocks(register char *buf, register long len)
 {
 	register long	cnt;
 	register long	aktlen;
@@ -1125,9 +1099,7 @@ readblocks(buf, len)
  * Output error recovery
  */
 LOCAL long
-writeblocks(buf, len)
-	register char	*buf;
-	register long	len;
+writeblocks(register char *buf, register long len)
 {
 	register long	cnt;
 	register long	aktlen;
@@ -1210,10 +1182,7 @@ writeblocks(buf, len)
 }
 
 LOCAL void
-fill(bp, start, end)
-	char	*bp;
-	long	start;
-	long	end;
+fill(char *bp, long start, long end)
 {
 #ifdef	OLD
 	register char *p = &bp[start];
@@ -1229,9 +1198,7 @@ fill(bp, start, end)
 #define	DO8(a)  a; a; a; a; a; a; a; a;
 
 LOCAL void
-swabb(bp, cnt)
-	register char	*bp;
-	register long	cnt;
+swabb(register char *bp, register long cnt)
 {
 	register char	c;
 
@@ -1252,9 +1219,7 @@ swabb(bp, cnt)
 }
 
 LOCAL void
-lcase(bp, cnt)
-	register char	*bp;
-	register long	cnt;
+lcase(register char *bp, register long cnt)
 {
 	while (--cnt >= 0) {
 		if (*bp >= 'A' && *bp <= 'Z')
@@ -1264,9 +1229,7 @@ lcase(bp, cnt)
 }
 
 LOCAL void
-ucase(bp, cnt)
-	register char	*bp;
-	register long	cnt;
+ucase(register char *bp, register long cnt)
 {
 	while (--cnt >= 0) {
 		if (*bp >= 'a' && *bp <= 'z')
@@ -1276,9 +1239,7 @@ ucase(bp, cnt)
 }
 
 LOCAL long
-block(bp, cnt)
-	register char	*bp;
-	register long	cnt;
+block(register char *bp, register long cnt)
 {
 	register long	ocnt;
 
@@ -1290,9 +1251,7 @@ block(bp, cnt)
 }
 
 LOCAL long
-unblock(bp, cnt)
-	register char	*bp;
-	register long	cnt;
+unblock(register char *bp, register long cnt)
 {
 	register long	ocnt;
 
@@ -1304,10 +1263,7 @@ unblock(bp, cnt)
 }
 
 LOCAL void
-conv(bp, cnt, tab)
-	register char	*bp;
-	register long	cnt;
-	register unsigned char	*tab;
+conv(register char *bp, register long cnt, register unsigned char *tab)
 {
 	register char	c;
 
@@ -1328,8 +1284,7 @@ conv(bp, cnt, tab)
 }
 
 LOCAL void
-term(ret)
-	int	ret;
+term(int ret)
 {
 	if (rmtout) {
 #ifdef	USE_REMOTE
@@ -1359,7 +1314,7 @@ term(ret)
 }
 
 LOCAL void
-getstarttime()
+getstarttime(void)
 {
 #ifdef	timerclear
 	if (showtime && gettimeofday(&starttime, 0L) < 0)
@@ -1368,7 +1323,7 @@ getstarttime()
 }
 
 LOCAL void
-prstats()
+prstats(void)
 {
 	Llong	savirec = (Llong)0;
 	Llong	ibytes;
@@ -1451,9 +1406,7 @@ md5,\
 inull,onull,help,version,debug,time,t";
 
 LOCAL void
-getopts(ac, av)
-	int	ac;
-	char	*av[];
+getopts(int ac, char *av[])
 {
 	int	cac;
 	char	* const *cav;
@@ -1667,8 +1620,7 @@ getopts(ac, av)
 }
 
 LOCAL void
-usage(ex)
-	int ex;
+usage(int ex)
 {
 	error("\
 Usage:	sdd [option=value] [-flag]\n\
@@ -1708,9 +1660,7 @@ Options:\n\
 }
 
 LOCAL int
-openremote(filename, iosize)
-	char	*filename;
-	long	iosize;
+openremote(char *filename, long iosize)
 {
 	int	remfd	= -1;
 	char	*remfn;
@@ -1741,10 +1691,7 @@ openremote(filename, iosize)
 }
 
 LOCAL int
-ropenfile(rfd, name, mode)
-	int	rfd;
-	char	*name;
-	int	mode;
+ropenfile(int rfd, char *name, int mode)
 {
 #ifdef	USE_REMOTE
 	int	fd;
@@ -1760,9 +1707,7 @@ ropenfile(rfd, name, mode)
 }
 
 LOCAL ssize_t
-rread(buf, cnt)
-	void	*buf;
-	size_t	cnt;
+rread(void *buf, size_t cnt)
 {
 #ifdef	USE_REMOTE
 	if (rmtifd >= 0) {
@@ -1782,9 +1727,7 @@ rread(buf, cnt)
 }
 
 LOCAL ssize_t
-rwrite(buf, cnt)
-	void	*buf;
-	size_t	cnt;
+rwrite(void *buf, size_t cnt)
 {
 #ifdef	USE_REMOTE
 	if (rmtofd >= 0) {
@@ -1804,8 +1747,7 @@ rwrite(buf, cnt)
 }
 
 LOCAL off_t
-riseek(pos)
-	off_t	pos;
+riseek(off_t pos)
 {
 #ifdef	USE_REMOTE
 	if (rmtifd >= 0)
@@ -1815,8 +1757,7 @@ riseek(pos)
 }
 
 LOCAL off_t
-roseek(pos)
-	off_t	pos;
+roseek(off_t pos)
 {
 #ifdef	USE_REMOTE
 	if (rmtofd >= 0)
@@ -1826,7 +1767,7 @@ roseek(pos)
 }
 
 LOCAL off_t
-ifsize()
+ifsize(void)
 {
 #ifdef	USE_REMOTE
 	off_t	opos;
@@ -1846,21 +1787,19 @@ ifsize()
 MD5_CTX	MD5_context;
 
 LOCAL void
-mdinit()
+mdinit(void)
 {
 	MD5Init(&MD5_context);
 }
 
 LOCAL void
-mdupdate(a, s)
-	void	*a;
-	size_t	s;
+mdupdate(void *a, size_t s)
 {
 	MD5Update(&MD5_context, a, s);
 }
 
 LOCAL void
-mdfinal()
+mdfinal(void)
 {
 	MD5_CTX	ctx;
 	UInt8_t result[MD5_DIGEST_LENGTH];
