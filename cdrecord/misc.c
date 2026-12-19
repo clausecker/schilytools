@@ -29,15 +29,13 @@ static	UConst char sccsid[] =
 #include <schily/standard.h>
 #include <schily/schily.h>
 
-EXPORT	void	timevaldiff	__PR((struct timeval *start, struct timeval *stop));
-EXPORT	void	prtimediff	__PR((const char *fmt,
+EXPORT	void	timevaldiff(struct timeval *start, struct timeval *stop);
+EXPORT	void	prtimediff(const char *fmt,
 					struct timeval *start,
-					struct timeval *stop));
+					struct timeval *stop);
 
 EXPORT void
-timevaldiff(start, stop)
-	struct timeval	*start;
-	struct timeval	*stop;
+timevaldiff(struct timeval *start, struct timeval *stop)
 {
 	struct timeval tv;
 
@@ -55,10 +53,7 @@ timevaldiff(start, stop)
 }
 
 EXPORT void
-prtimediff(fmt, start, stop)
-	const	char	*fmt;
-	struct timeval	*start;
-	struct timeval	*stop;
+prtimediff(const char *fmt, struct timeval *start, struct timeval *stop)
 {
 	struct timeval tv;
 

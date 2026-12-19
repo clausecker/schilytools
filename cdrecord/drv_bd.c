@@ -101,34 +101,34 @@ extern	int	xdebug;
 
 #define	strbeg(s1, s2)	(strstr((s2), (s1)) == (s2))
 
-LOCAL	cdr_t	*identify_bd	__PR((SCSI *scgp, cdr_t *, struct scsi_inquiry *));
-LOCAL	int	attach_bd		__PR((SCSI *scgp, cdr_t *));
-LOCAL	void	di_to_dstat		__PR((struct disk_info *dip, dstat_t *dsp));
-LOCAL	int	init_bd		__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	getdisktype_bd	__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	prdiskstatus_bd	__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	speed_select_bd	__PR((SCSI *scgp, cdr_t *dp, int *speedp));
-LOCAL	int	next_wr_addr_bdre	__PR((SCSI *scgp, track_t *trackp, long *ap));
-LOCAL	int	next_wr_addr_bdr	__PR((SCSI *scgp, track_t *trackp, long *ap));
-LOCAL	int	open_track_bd	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	long	rzone_size		__PR((track_t *trackp));
-LOCAL	int	close_track_bd	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-/*LOCAL	int	open_session_bd	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));*/
-LOCAL	int	fixate_bdre		__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	fixate_bdr		__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	blank_bd		__PR((SCSI *scgp, cdr_t *dp, long addr, int blanktype));
-LOCAL	int	format_bd		__PR((SCSI *scgp, cdr_t *dp, int fmtflags));
-LOCAL	int	waitformat		__PR((SCSI *scgp, int secs));
-LOCAL	int	stats_bd		__PR((SCSI *scgp, cdr_t *dp));
+LOCAL	cdr_t	*identify_bd(SCSI *scgp, cdr_t *, struct scsi_inquiry *);
+LOCAL	int	attach_bd(SCSI *scgp, cdr_t *);
+LOCAL	void	di_to_dstat(struct disk_info *dip, dstat_t *dsp);
+LOCAL	int	init_bd(SCSI *scgp, cdr_t *dp);
+LOCAL	int	getdisktype_bd(SCSI *scgp, cdr_t *dp);
+LOCAL	int	prdiskstatus_bd(SCSI *scgp, cdr_t *dp);
+LOCAL	int	speed_select_bd(SCSI *scgp, cdr_t *dp, int *speedp);
+LOCAL	int	next_wr_addr_bdre(SCSI *scgp, track_t *trackp, long *ap);
+LOCAL	int	next_wr_addr_bdr(SCSI *scgp, track_t *trackp, long *ap);
+LOCAL	int	open_track_bd(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	long	rzone_size(track_t *trackp);
+LOCAL	int	close_track_bd(SCSI *scgp, cdr_t *dp, track_t *trackp);
+/*LOCAL	int	open_session_bd(SCSI *scgp, cdr_t *dp, track_t *trackp);*/
+LOCAL	int	fixate_bdre(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	fixate_bdr(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	blank_bd(SCSI *scgp, cdr_t *dp, long addr, int blanktype);
+LOCAL	int	format_bd(SCSI *scgp, cdr_t *dp, int fmtflags);
+LOCAL	int	waitformat(SCSI *scgp, int secs);
+LOCAL	int	stats_bd(SCSI *scgp, cdr_t *dp);
 
-EXPORT	int	format_unit		__PR((SCSI *scgp,
+EXPORT	int	format_unit(SCSI *scgp,
 						void *fmt, int length,
 						int list_format, int dgdl,
-						int interlv, int pattern, int timeout));
-LOCAL	void	print_bd_info		__PR((SCSI *_scgp));
-LOCAL	void	print_bd00		__PR((Uchar *dp));
-LOCAL	void	print_bd09		__PR((Uchar *dp));
-LOCAL	void	print_bd0A		__PR((Uchar *dp));
+						int interlv, int pattern, int timeout);
+LOCAL	void	print_bd_info(SCSI *_scgp);
+LOCAL	void	print_bd00(Uchar *dp);
+LOCAL	void	print_bd09(Uchar *dp);
+LOCAL	void	print_bd0A(Uchar *dp);
 
 /*
  * SCSI-3/mmc-3 conformant BD-R or BD-RE writer
@@ -148,33 +148,33 @@ cdr_t	cdr_bd = {
 	(dstat_t *)0,
 	identify_bd,
 	attach_bd,
-	(int(*)__PR((SCSI *scgp, cdr_t *)))cmd_ill,	/* init */
+	(int(*)(SCSI *scgp, cdr_t *))cmd_ill,		/* init */
 	drive_getdisktype,
 	no_diskstatus,
 	scsi_load,
 	scsi_unload,
 	read_buff_cap,
 	cmd_dummy,					/* recovery_needed */
-	(int(*)__PR((SCSI *, cdr_t *, int)))cmd_dummy,	/* recover	*/
-	(int(*)__PR((SCSI *scgp, cdr_t *, int *)))cmd_dummy,		/* Speed */
+	(int(*)(SCSI *, cdr_t *, int))cmd_dummy,	/* recover	*/
+	(int(*)(SCSI *scgp, cdr_t *, int *))cmd_dummy,		/* Speed */
 	select_secsize,
-	(int(*)__PR((SCSI *scgp, track_t *, long *)))cmd_ill,	/* next_wr_addr	 */
-	(int(*)__PR((SCSI *, Ulong)))cmd_ill,			/* reserve_track */
+	(int(*)(SCSI *scgp, track_t *, long *))cmd_ill,	/* next_wr_addr	 */
+	(int(*)(SCSI *, Ulong))cmd_ill,			/* reserve_track */
 	scsi_cdr_write,
-	(int(*)__PR((track_t *, void *, BOOL)))cmd_dummy,	/* gen_cue */
+	(int(*)(track_t *, void *, BOOL))cmd_dummy,	/* gen_cue */
 	no_sendcue,
-	(int(*)__PR((SCSI *, cdr_t *, track_t *)))cmd_dummy,		/* leadin */
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy,	/* open track */
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy,	/* close track */
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy,	/* open session */
+	(int(*)(SCSI *, cdr_t *, track_t *))cmd_dummy,		/* leadin */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy,	/* open track */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy,	/* close track */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy,	/* open session */
 	cmd_dummy,					/* close session */
 	cmd_dummy,					/* abort */
 	read_session_offset,
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy,	/* fixation */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy,	/* fixation */
 	cmd_dummy,					/* stats	*/
 	blank_dummy,
 	format_dummy,
-	(int(*)__PR((SCSI *, caddr_t, int, int)))NULL,	/* no OPC	*/
+	(int(*)(SCSI *, caddr_t, int, int))NULL,	/* no OPC	*/
 	cmd_dummy,					/* opt1		*/
 	cmd_dummy,					/* opt2		*/
 };
@@ -202,18 +202,18 @@ cdr_t	cdr_bdrom = {
 	scsi_unload,
 	read_buff_cap,
 	cmd_dummy,					/* recovery_needed */
-	(int(*)__PR((SCSI *, cdr_t *, int)))cmd_dummy,	/* recover	*/
+	(int(*)(SCSI *, cdr_t *, int))cmd_dummy,	/* recover	*/
 	speed_select_bd,
 	select_secsize,
 	next_wr_addr_bdr,
-	(int(*)__PR((SCSI *, Ulong)))cmd_ill,		/* reserve_track */
+	(int(*)(SCSI *, Ulong))cmd_ill,		/* reserve_track */
 	scsi_cdr_write,
-	(int(*)__PR((track_t *, void *, BOOL)))cmd_dummy,	/* gen_cue */
+	(int(*)(track_t *, void *, BOOL))cmd_dummy,	/* gen_cue */
 	no_sendcue,
-	(int(*)__PR((SCSI *, cdr_t *, track_t *)))cmd_ill,	/* leadin */
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_ill,	/* open track */
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_ill,	/* close track */
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_ill,	/* open session */
+	(int(*)(SCSI *, cdr_t *, track_t *))cmd_ill,	/* leadin */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_ill,	/* open track */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_ill,	/* close track */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_ill,	/* open session */
 	cmd_dummy,					/* close session */
 	cmd_dummy,					/* abort	*/
 	read_session_offset,
@@ -221,7 +221,7 @@ cdr_t	cdr_bdrom = {
 	stats_bd,
 	blank_bd,
 	format_dummy,
-	(int(*)__PR((SCSI *, caddr_t, int, int)))NULL,	/* no OPC	*/
+	(int(*)(SCSI *, caddr_t, int, int))NULL,	/* no OPC	*/
 	cmd_dummy,					/* opt1		*/
 	cmd_dummy,					/* opt2		*/
 };
@@ -249,18 +249,18 @@ cdr_t	cdr_bdr = {
 	scsi_unload,
 	read_buff_cap,
 	cmd_dummy,					/* recovery_needed */
-	(int(*)__PR((SCSI *, cdr_t *, int)))cmd_dummy,	/* recover	*/
+	(int(*)(SCSI *, cdr_t *, int))cmd_dummy,	/* recover	*/
 	speed_select_bd,
 	select_secsize,
 	next_wr_addr_bdr,
-	(int(*)__PR((SCSI *, Ulong)))cmd_ill,		/* reserve_track */
+	(int(*)(SCSI *, Ulong))cmd_ill,		/* reserve_track */
 	scsi_cdr_write,
-	(int(*)__PR((track_t *, void *, BOOL)))cmd_dummy,	/* gen_cue */
+	(int(*)(track_t *, void *, BOOL))cmd_dummy,	/* gen_cue */
 	no_sendcue,
-	(int(*)__PR((SCSI *, cdr_t *, track_t *)))cmd_dummy, /* leadin */
+	(int(*)(SCSI *, cdr_t *, track_t *))cmd_dummy, /* leadin */
 	open_track_bd,
 	close_track_bd,
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy,	/* open session */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy,	/* open session */
 	cmd_dummy,					/* close session */
 	cmd_dummy,					/* abort	*/
 	read_session_offset,
@@ -268,7 +268,7 @@ cdr_t	cdr_bdr = {
 	stats_bd,
 	blank_bd,
 	format_dummy,
-	(int(*)__PR((SCSI *, caddr_t, int, int)))NULL,	/* no OPC	*/
+	(int(*)(SCSI *, caddr_t, int, int))NULL,	/* no OPC	*/
 	cmd_dummy,					/* opt1		*/
 	cmd_dummy,					/* opt2		*/
 };
@@ -296,18 +296,18 @@ cdr_t	cdr_bdre = {
 	scsi_unload,
 	read_buff_cap,
 	cmd_dummy,					/* recovery_needed */
-	(int(*)__PR((SCSI *, cdr_t *, int)))cmd_dummy,	/* recover	*/
+	(int(*)(SCSI *, cdr_t *, int))cmd_dummy,	/* recover	*/
 	speed_select_bd,
 	select_secsize,
 	next_wr_addr_bdre,
-	(int(*)__PR((SCSI *, Ulong)))cmd_ill,		/* reserve_track */
+	(int(*)(SCSI *, Ulong))cmd_ill,		/* reserve_track */
 	scsi_cdr_write,
-	(int(*)__PR((track_t *, void *, BOOL)))cmd_dummy,	/* gen_cue */
+	(int(*)(track_t *, void *, BOOL))cmd_dummy,	/* gen_cue */
 	no_sendcue,
-	(int(*)__PR((SCSI *, cdr_t *, track_t *)))cmd_dummy, /* leadin */
+	(int(*)(SCSI *, cdr_t *, track_t *))cmd_dummy, /* leadin */
 	open_track_bd,
 	close_track_bd,
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy,	/* open session */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy,	/* open session */
 	cmd_dummy,					/* close session */
 	cmd_dummy,					/* abort	*/
 	read_session_offset,
@@ -315,16 +315,13 @@ cdr_t	cdr_bdre = {
 	stats_bd,
 	blank_bd,
 	format_bd,
-	(int(*)__PR((SCSI *, caddr_t, int, int)))NULL,	/* no OPC	*/
+	(int(*)(SCSI *, caddr_t, int, int))NULL,	/* no OPC	*/
 	cmd_dummy,					/* opt1		*/
 	cmd_dummy,					/* opt2		*/
 };
 
 LOCAL cdr_t *
-identify_bd(scgp, dp, ip)
-	SCSI			*scgp;
-	cdr_t			*dp;
-	struct scsi_inquiry	*ip;
+identify_bd(SCSI *scgp, cdr_t *dp, struct scsi_inquiry *ip)
 {
 	Uchar	mode[0x100];
 	struct	cd_mode_page_2A *mp;
@@ -372,9 +369,7 @@ identify_bd(scgp, dp, ip)
 }
 
 LOCAL int
-attach_bd(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+attach_bd(SCSI *scgp, cdr_t *dp)
 {
 	Uchar	mode[0x100];
 	struct	cd_mode_page_2A *mp;
@@ -527,9 +522,7 @@ attach_bd(scgp, dp)
 }
 
 LOCAL void
-di_to_dstat(dip, dsp)
-	struct disk_info	*dip;
-	dstat_t	*dsp;
+di_to_dstat(struct disk_info *dip, dstat_t *dsp)
 {
 	dsp->ds_diskid = a_to_u_4_byte(dip->disk_id);
 
@@ -559,17 +552,13 @@ di_to_dstat(dip, dsp)
 }
 
 LOCAL int
-init_bd(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+init_bd(SCSI *scgp, cdr_t *dp)
 {
 	return (speed_select_bd(scgp, dp, NULL));
 }
 
 LOCAL int
-getdisktype_bd(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+getdisktype_bd(SCSI *scgp, cdr_t *dp)
 {
 extern	char	*buf;
 	dstat_t	*dsp = dp->cdr_dstat;
@@ -824,19 +813,14 @@ error("FINAL MAXBLO %d\n", dsp->ds_maxblocks);
 }
 
 LOCAL int
-prdiskstatus_bd(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+prdiskstatus_bd(SCSI *scgp, cdr_t *dp)
 {
 	return (prdiskstatus(scgp, dp, FALSE));
 }
 
 
 LOCAL int
-speed_select_bd(scgp, dp, speedp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	int	*speedp;
+speed_select_bd(SCSI *scgp, cdr_t *dp, int *speedp)
 {
 	Uchar	mode[0x100];
 	Uchar	moder[0x100];
@@ -979,10 +963,7 @@ speed_select_bd(scgp, dp, speedp)
 LOCAL long	dvd_next_addr;
 
 LOCAL int
-next_wr_addr_bdre(scgp, trackp, ap)
-	SCSI	*scgp;
-	track_t	*trackp;
-	long	*ap;
+next_wr_addr_bdre(SCSI *scgp, track_t *trackp, long *ap)
 {
 	if (trackp == 0 || trackp->track <= 1) {
 		dvd_next_addr = 0;
@@ -993,10 +974,7 @@ next_wr_addr_bdre(scgp, trackp, ap)
 }
 
 LOCAL int
-next_wr_addr_bdr(scgp, trackp, ap)
-	SCSI	*scgp;
-	track_t	*trackp;
-	long	*ap;
+next_wr_addr_bdr(SCSI *scgp, track_t *trackp, long *ap)
 {
 	struct disk_info	di;
 	struct rzone_info	rz;
@@ -1041,10 +1019,7 @@ error("NWA: %ld valid: %d\n", dvd_next_addr, rz.nwa_v);
 }
 
 LOCAL int
-open_track_bd(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t *trackp;
+open_track_bd(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	Uchar	mode[0x100];
 	int	len;
@@ -1114,8 +1089,7 @@ open_track_bd(scgp, dp, trackp)
  * XXX Calculate track size and reserve rzone.
  */
 LOCAL long
-rzone_size(trackp)
-	track_t *trackp;	/* Called with &track[1] */
+rzone_size(track_t *trackp)
 {
 	int	i;
 	BOOL	vtracks = FALSE;
@@ -1170,10 +1144,7 @@ rzone_size(trackp)
 }
 
 LOCAL int
-close_track_bd(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+close_track_bd(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	long	sectors = 0L;
 	Llong	amount;
@@ -1195,10 +1166,7 @@ close_track_bd(scgp, dp, trackp)
 
 #ifdef	__needed_for_dvd_plusr__
 LOCAL int
-open_session_dvd(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+open_session_dvd(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	Uchar	mode[0x100];
 	Uchar	moder[0x100];
@@ -1286,10 +1254,7 @@ open_session_dvd(scgp, dp, trackp)
  * We need to loop here because of a firmware bug in Pioneer DVD writers.
  */
 LOCAL int
-fixate_bdre(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+fixate_bdre(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	int	oldtimeout = scgp->deftimeout;
 	int	ret = 0;
@@ -1355,10 +1320,7 @@ fixate_bdre(scgp, dp, trackp)
 
 
 LOCAL int
-fixate_bdr(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+fixate_bdr(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	int	oldtimeout = scgp->deftimeout;
 	int	ret = 0;
@@ -1459,11 +1421,7 @@ fixate_bdr(scgp, dp, trackp)
 /*--------------------------------------------------------------------------*/
 
 LOCAL int
-blank_bd(scgp, dp, addr, blanktype)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	long	addr;
-	int	blanktype;
+blank_bd(SCSI *scgp, cdr_t *dp, long addr, int blanktype)
 {
 	BOOL	cdrr	 = FALSE;	/* Read CD-R	*/
 	BOOL	cdwr	 = FALSE;	/* Write CD-R	*/
@@ -1483,10 +1441,7 @@ blank_bd(scgp, dp, addr, blanktype)
 }
 
 LOCAL int
-format_bd(scgp, dp, fmtflags)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	int	fmtflags;
+format_bd(SCSI *scgp, cdr_t *dp, int fmtflags)
 {
 	/*
 	 * 1.3 Formatting
@@ -1617,9 +1572,7 @@ format_bd(scgp, dp, fmtflags)
 }
 
 LOCAL int
-waitformat(scgp, secs)
-	SCSI	*scgp;
-	int	secs;
+waitformat(SCSI *scgp, int secs)
 {
 	Uchar   sensebuf[CCS_SENSE_LEN];
 	int	printed = 0;
@@ -1671,9 +1624,7 @@ scg_printerr(scgp);
 }
 
 LOCAL int
-stats_bd(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+stats_bd(SCSI *scgp, cdr_t *dp)
 {
 	Uchar mode[256];
 	struct	ricoh_mode_page_30 *rp;
@@ -1701,15 +1652,8 @@ stats_bd(scgp, dp)
 #define	CMPLST	0x08
 
 EXPORT int
-format_unit(scgp, fmt, length, list_format, dgdl, interlv, pattern, timeout)
-	SCSI	*scgp;
-	void	*fmt;
-	int	length;
-	int	list_format;	/* 0 if fmt == 0			*/
-	int	dgdl;		/* disable grown defect list		*/
-	int	interlv;
-	int	pattern;
-	int	timeout;
+format_unit(SCSI *scgp, void *fmt, int length, int list_format, int dgdl,
+		int interlv, int pattern, int timeout)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1742,8 +1686,7 @@ format_unit(scgp, fmt, length, list_format, dgdl, interlv, pattern, timeout)
 #endif	/* NEEDED */
 
 LOCAL void
-print_bd_info(scgp)
-	SCSI	*scgp;
+print_bd_info(SCSI *scgp)
 {
 	Uchar	mode[4096];
 	int	ret;
@@ -1858,8 +1801,7 @@ print_bd_info(scgp)
 }
 
 LOCAL void
-print_bd00(dp)
-	Uchar	*dp;
+print_bd00(Uchar *dp)
 {
 	Uchar	*bd = &((Uchar *)dp)[4];
 #ifdef	BD_DEBUG
@@ -1887,8 +1829,7 @@ print_bd00(dp)
 }
 
 LOCAL void
-print_bd09(dp)
-	Uchar	*dp;
+print_bd09(Uchar *dp)
 {
 	Uchar	*bd = &((Uchar *)dp)[4];
 #ifdef	BD_DEBUG
@@ -1910,8 +1851,7 @@ print_bd09(dp)
 }
 
 LOCAL void
-print_bd0A(dp)
-	Uchar	*dp;
+print_bd0A(Uchar *dp)
 {
 #ifdef	BD_DEBUG
 	int	len = a_to_2_byte(dp)+2;

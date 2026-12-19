@@ -105,9 +105,9 @@ struct pioneer_logpage_30_2 {
 	Uchar		record_poh[4];	/* Total time of recording	*/
 };
 
-extern	int	log_sense		__PR((SCSI *scgp, caddr_t bp, int cnt, int page, int pc, int pp));
-extern	BOOL	has_log_page		__PR((SCSI *scgp, int page, int pc));
-extern	int	get_log			__PR((SCSI *scgp, caddr_t bp, int *lenp, int page, int pc, int pp));
-extern	void	print_logpages		__PR((SCSI *scgp));
+extern	int	log_sense(SCSI *scgp, caddr_t bp, int cnt, int page, int pc, int pp);
+extern	BOOL	has_log_page(SCSI *scgp, int page, int pc);
+extern	int	get_log(SCSI *scgp, caddr_t bp, int *lenp, int page, int pc, int pp);
+extern	void	print_logpages(SCSI *scgp);
 
 #endif	/* _SCSILOG_H */

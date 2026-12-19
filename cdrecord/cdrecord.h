@@ -63,11 +63,7 @@
 #define	F_SETDROPTS	0x10000000L	/* Set driver opts and exit */
 #define	F_FORMAT	0x20000000L	/* Format media */
 #define	F_ABORT		0x40000000L	/* Send abort sequence to drive */
-#ifdef	PROTOTYPES
 #define	F_MEDIAINFO	0x80000000UL	/* Print media info */
-#else
-#define	F_MEDIAINFO	0x80000000L	/* Print media info */
-#endif
 
 /*
  * Defines for command extended line option flags2
@@ -732,40 +728,40 @@ struct cdr_cmd {
 	struct cd_mode_page_2A *cdr_cdcap;
 	dstat_t	*cdr_dstat;
 #ifdef	_SCG_SCSIREG_H
-	cdr_t	*(*cdr_identify)	__PR((SCSI *scgp, cdr_t *, struct scsi_inquiry *));	/* identify drive */
+	cdr_t	*(*cdr_identify)(SCSI *scgp, cdr_t *, struct scsi_inquiry *);	/* identify drive */
 #else
-	cdr_t	*(*cdr_identify)	__PR((SCSI *scgp, cdr_t *, void *));		/* identify drive */
+	cdr_t	*(*cdr_identify)(SCSI *scgp, cdr_t *, void *);		/* identify drive */
 #endif
-	int	(*cdr_attach)		__PR((SCSI *scgp, cdr_t *));			/* init error decoding etc*/
-	int	(*cdr_init)		__PR((SCSI *scgp, cdr_t *));			/* init drive to useful deflts */
-	int	(*cdr_getdisktype)	__PR((SCSI *scgp, cdr_t *));			/* get disk type */
-	int	(*cdr_prdiskstatus)	__PR((SCSI *scgp, cdr_t *));			/* print disk status */
-	int	(*cdr_load)		__PR((SCSI *scgp, cdr_t *));			/* load disk */
-	int	(*cdr_unload)		__PR((SCSI *scgp, cdr_t *));			/* unload disk */
-	int	(*cdr_buffer_cap)	__PR((SCSI *scgp, long *sizep, long *freep));	/* read buffer capacity */
-	int	(*cdr_check_recovery)	__PR((SCSI *scgp, cdr_t *));			/* check if recover is needed */
-	int	(*cdr_recover)		__PR((SCSI *scgp, cdr_t *, int track));		/* do recover */
-	int	(*cdr_set_speed_dummy)	__PR((SCSI *scgp, cdr_t *, int *speedp));	/* set recording speed & dummy write */
-	int	(*cdr_set_secsize)	__PR((SCSI *scgp, int secsize));		/* set sector size */
-	int	(*cdr_next_wr_address)	__PR((SCSI *scgp, track_t *trackp, long *ap));	/* get next writable addr. */
-	int	(*cdr_reserve_track)	__PR((SCSI *scgp, Ulong len));			/* reserve track for future use */
-	int	(*cdr_write_trackdata)	__PR((SCSI *scgp, caddr_t buf, long daddr, long bytecnt, int seccnt, BOOL islast));
-	int	(*cdr_gen_cue)		__PR((track_t *trackp, void *cuep, BOOL needgap));		/* generate cue sheet */
-	int	(*cdr_send_cue)		__PR((SCSI *scgp, cdr_t *, track_t *trackp));	/* send cue sheet */
-	int	(*cdr_write_leadin)	__PR((SCSI *scgp, cdr_t *, track_t *trackp));	/* write leadin */
-	int	(*cdr_open_track)	__PR((SCSI *scgp, cdr_t *, track_t *trackp));	/* open new track */
-	int	(*cdr_close_track)	__PR((SCSI *scgp, cdr_t *, track_t *trackp));	/* close written track */
-	int	(*cdr_open_session)	__PR((SCSI *scgp, cdr_t *, track_t *trackp));	/* open new session */
-	int	(*cdr_close_session)	__PR((SCSI *scgp, cdr_t *));			/* really needed ??? */
-	int	(*cdr_abort_session)	__PR((SCSI *scgp, cdr_t *));			/* abort current write */
-	int	(*cdr_session_offset)	__PR((SCSI *scgp, long *soff));			/* read session offset*/
-	int	(*cdr_fixate)		__PR((SCSI *scgp, cdr_t *, track_t *trackp));	/* write toc on disk */
-	int	(*cdr_stats)		__PR((SCSI *scgp, cdr_t *));			/* final statistics printing*/
-	int	(*cdr_blank)		__PR((SCSI *scgp, cdr_t *, long addr, int blanktype));	/* blank something */
-	int	(*cdr_format)		__PR((SCSI *scgp, cdr_t *, int fmtflags));	/* format media */
-	int	(*cdr_opc)		__PR((SCSI *scgp, caddr_t bp, int cnt, int doopc));	/* Do OPC */
-	int	(*cdr_opt1)		__PR((SCSI *scgp, cdr_t *));			/* do early option processing*/
-	int	(*cdr_opt2)		__PR((SCSI *scgp, cdr_t *));			/* do late option processing */
+	int	(*cdr_attach)(SCSI *scgp, cdr_t *);			/* init error decoding etc*/
+	int	(*cdr_init)(SCSI *scgp, cdr_t *);			/* init drive to useful deflts */
+	int	(*cdr_getdisktype)(SCSI *scgp, cdr_t *);			/* get disk type */
+	int	(*cdr_prdiskstatus)(SCSI *scgp, cdr_t *);			/* print disk status */
+	int	(*cdr_load)(SCSI *scgp, cdr_t *);			/* load disk */
+	int	(*cdr_unload)(SCSI *scgp, cdr_t *);			/* unload disk */
+	int	(*cdr_buffer_cap)(SCSI *scgp, long *sizep, long *freep);	/* read buffer capacity */
+	int	(*cdr_check_recovery)(SCSI *scgp, cdr_t *);			/* check if recover is needed */
+	int	(*cdr_recover)(SCSI *scgp, cdr_t *, int track);		/* do recover */
+	int	(*cdr_set_speed_dummy)(SCSI *scgp, cdr_t *, int *speedp);	/* set recording speed & dummy write */
+	int	(*cdr_set_secsize)(SCSI *scgp, int secsize);		/* set sector size */
+	int	(*cdr_next_wr_address)(SCSI *scgp, track_t *trackp, long *ap);	/* get next writable addr. */
+	int	(*cdr_reserve_track)(SCSI *scgp, Ulong len);			/* reserve track for future use */
+	int	(*cdr_write_trackdata)(SCSI *scgp, caddr_t buf, long daddr, long bytecnt, int seccnt, BOOL islast);
+	int	(*cdr_gen_cue)(track_t *trackp, void *cuep, BOOL needgap);		/* generate cue sheet */
+	int	(*cdr_send_cue)(SCSI *scgp, cdr_t *, track_t *trackp);	/* send cue sheet */
+	int	(*cdr_write_leadin)(SCSI *scgp, cdr_t *, track_t *trackp);	/* write leadin */
+	int	(*cdr_open_track)(SCSI *scgp, cdr_t *, track_t *trackp);	/* open new track */
+	int	(*cdr_close_track)(SCSI *scgp, cdr_t *, track_t *trackp);	/* close written track */
+	int	(*cdr_open_session)(SCSI *scgp, cdr_t *, track_t *trackp);	/* open new session */
+	int	(*cdr_close_session)(SCSI *scgp, cdr_t *);			/* really needed ??? */
+	int	(*cdr_abort_session)(SCSI *scgp, cdr_t *);			/* abort current write */
+	int	(*cdr_session_offset)(SCSI *scgp, long *soff);			/* read session offset*/
+	int	(*cdr_fixate)(SCSI *scgp, cdr_t *, track_t *trackp);	/* write toc on disk */
+	int	(*cdr_stats)(SCSI *scgp, cdr_t *);			/* final statistics printing*/
+	int	(*cdr_blank)(SCSI *scgp, cdr_t *, long addr, int blanktype);	/* blank something */
+	int	(*cdr_format)(SCSI *scgp, cdr_t *, int fmtflags);	/* format media */
+	int	(*cdr_opc)(SCSI *scgp, caddr_t bp, int cnt, int doopc);	/* Do OPC */
+	int	(*cdr_opt1)(SCSI *scgp, cdr_t *);			/* do early option processing*/
+	int	(*cdr_opt2)(SCSI *scgp, cdr_t *);			/* do late option processing */
 };
 #endif
 
@@ -804,11 +800,7 @@ struct cdr_cmd {
 #define	CDR_MMC		0x10000000	/* Drive is MMC compliant	*/
 #define	CDR_MMC2	0x20000000	/* Drive is MMC-2 compliant	*/
 #define	CDR_MMC3	0x40000000	/* Drive is MMC-3 compliant	*/
-#ifdef	PROTOTYPES
 #define	CDR_ALLOC	0x80000000UL	/* structure is allocated	*/
-#else
-#define	CDR_ALLOC	0x80000000	/* structure is allocated	*/
-#endif
 
 /*
  * Definitions for cdr_flags
@@ -829,210 +821,210 @@ struct cdr_cmd {
 /*
  * cdrecord.c
  */
-extern	int	read_buf	__PR((int f, char *bp, int size));
-extern	int	fill_buf	__PR((int f, track_t *trackp, long secno, char *bp, int size));
-extern	int	get_buf		__PR((int f, track_t *trackp, long secno, char **bpp, int size));
+extern	int	read_buf(int f, char *bp, int size);
+extern	int	fill_buf(int f, track_t *trackp, long secno, char *bp, int size);
+extern	int	get_buf(int f, track_t *trackp, long secno, char **bpp, int size);
 #ifdef	_SCG_SCSITRANSP_H
-extern	int	write_secs	__PR((SCSI *scgp, cdr_t *dp, char *bp, long startsec, int bytespt, int secspt, BOOL islast));
-extern	int	write_track_data __PR((SCSI *scgp, cdr_t *, track_t *));
-extern	int	pad_track	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp,
+extern	int	write_secs(SCSI *scgp, cdr_t *dp, char *bp, long startsec, int bytespt, int secspt, BOOL islast);
+extern	int	write_track_data(SCSI *scgp, cdr_t *, track_t *);
+extern	int	pad_track(SCSI *scgp, cdr_t *dp, track_t *trackp,
 					long startsec, Llong amt,
-					BOOL dolast, Llong *bytesp));
-extern	void	load_media	__PR((SCSI *scgp, cdr_t *, BOOL));
-extern	void	unload_media	__PR((SCSI *scgp, cdr_t *, UInt32_t));
-extern	void	reload_media	__PR((SCSI *scgp, cdr_t *));
+					BOOL dolast, Llong *bytesp);
+extern	void	load_media(SCSI *scgp, cdr_t *, BOOL);
+extern	void	unload_media(SCSI *scgp, cdr_t *, UInt32_t);
+extern	void	reload_media(SCSI *scgp, cdr_t *);
 #endif
-extern	void	raisepri	__PR((int));
-extern	int	getnum		__PR((char *arg, long *valp));
+extern	void	raisepri(int);
+extern	int	getnum(char *arg, long *valp);
 
 /*
  * cd_misc.c
  */
-extern	int	from_bcd	__PR((int b));
-extern	int	to_bcd		__PR((int i));
-extern	long	msf_to_lba	__PR((int m, int s, int f, BOOL force_positive));
-extern	BOOL	lba_to_msf	__PR((long lba, msf_t *mp));
-extern	void	sec_to_msf	__PR((long sec, msf_t *mp));
-extern	void	print_min_atip	__PR((long li, long lo));
-extern	BOOL	is_cdspeed	__PR((int speed));
+extern	int	from_bcd(int b);
+extern	int	to_bcd(int i);
+extern	long	msf_to_lba(int m, int s, int f, BOOL force_positive);
+extern	BOOL	lba_to_msf(long lba, msf_t *mp);
+extern	void	sec_to_msf(long sec, msf_t *mp);
+extern	void	print_min_atip(long li, long lo);
+extern	BOOL	is_cdspeed(int speed);
 
 /*
  * fifo.c
  */
-extern	long	init_fifo	__PR((long));
-extern	BOOL	init_faio	__PR((track_t *track, int));
-extern	BOOL	await_faio	__PR((void));
-extern	void	kill_faio	__PR((void));
-extern	int	wait_faio	__PR((void));
-extern	int	faio_read_buf	__PR((int f, char *bp, int size));
-extern	int	faio_get_buf	__PR((int f, char **bpp, int size));
-extern	void	fifo_stats	__PR((void));
-extern	int	fifo_percent	__PR((BOOL addone));
+extern	long	init_fifo(long);
+extern	BOOL	init_faio(track_t *track, int);
+extern	BOOL	await_faio(void);
+extern	void	kill_faio(void);
+extern	int	wait_faio(void);
+extern	int	faio_read_buf(int f, char *bp, int size);
+extern	int	faio_get_buf(int f, char **bpp, int size);
+extern	void	fifo_stats(void);
+extern	int	fifo_percent(BOOL addone);
 
 /*
  * wm_session.c
  */
 #ifdef	_SCG_SCSITRANSP_H
-extern	int	write_session_data __PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
+extern	int	write_session_data(SCSI *scgp, cdr_t *dp, track_t *trackp);
 #endif
 
 /*
  * wm_track.c
  */
 #ifdef	_SCG_SCSITRANSP_H
-/*extern	int	write_track_data __PR((SCSI *scgp, cdr_t *dp, track_t *trackp));*/
+/*extern	int	write_track_data(SCSI *scgp, cdr_t *dp, track_t *trackp);*/
 #endif
 
 /*
  * wm_packet.c
  */
 #ifdef	_SCG_SCSITRANSP_H
-extern	int	write_packet_data __PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
+extern	int	write_packet_data(SCSI *scgp, cdr_t *dp, track_t *trackp);
 #endif
 
 /*
  * modes.c
  */
 #ifdef	_SCG_SCSITRANSP_H
-extern	BOOL	get_mode_params	__PR((SCSI *scgp, int page, char *pagename,
+extern	BOOL	get_mode_params(SCSI *scgp, int page, char *pagename,
 					Uchar *modep, Uchar *cmodep,
 					Uchar *dmodep, Uchar *smodep,
-					int *lenp));
-extern	BOOL	set_mode_params	__PR((SCSI *scgp, char *pagename, Uchar *modep,
-					int len, int save, int secsize));
+					int *lenp);
+extern	BOOL	set_mode_params(SCSI *scgp, char *pagename, Uchar *modep,
+					int len, int save, int secsize);
 #endif
 
 /*
  * misc.c
  */
 #ifdef	timerclear
-extern	void	timevaldiff	__PR((struct timeval *start, struct timeval *stop));
-extern	void	prtimediff	__PR((const char *fmt,
+extern	void	timevaldiff(struct timeval *start, struct timeval *stop);
+extern	void	prtimediff(const char *fmt,
 					struct timeval *start,
-					struct timeval *stop));
+					struct timeval *stop);
 #endif
 
 /*
  * getnum.c
  */
-extern	int	getnum		__PR((char *arg, long *valp));
-extern	int	getllnum	__PR((char *arg, Llong *lvalp));
+extern	int	getnum(char *arg, long *valp);
+extern	int	getllnum(char *arg, Llong *lvalp);
 
 /*
  * scsi_cdr.c
  */
 #ifdef	_SCG_SCSITRANSP_H
-extern	BOOL	unit_ready	__PR((SCSI *scgp));
-extern	BOOL	wait_unit_ready	__PR((SCSI *scgp, int secs));
-extern	BOOL	scsi_in_progress __PR((SCSI *scgp));
-extern	BOOL	cdr_underrun	__PR((SCSI *scgp));
-extern	int	test_unit_ready	__PR((SCSI *scgp));
-extern	int	rezero_unit	__PR((SCSI *scgp));
-extern	int	request_sense	__PR((SCSI *scgp));
-extern	int	request_sense_b	__PR((SCSI *scgp, caddr_t bp, int cnt));
-extern	int	inquiry		__PR((SCSI *scgp, caddr_t, int));
-extern	int	read_capacity	__PR((SCSI *scgp));
+extern	BOOL	unit_ready(SCSI *scgp);
+extern	BOOL	wait_unit_ready(SCSI *scgp, int secs);
+extern	BOOL	scsi_in_progress(SCSI *scgp);
+extern	BOOL	cdr_underrun(SCSI *scgp);
+extern	int	test_unit_ready(SCSI *scgp);
+extern	int	rezero_unit(SCSI *scgp);
+extern	int	request_sense(SCSI *scgp);
+extern	int	request_sense_b(SCSI *scgp, caddr_t bp, int cnt);
+extern	int	inquiry(SCSI *scgp, caddr_t, int);
+extern	int	read_capacity(SCSI *scgp);
 #ifdef	EOF	/* stdio.h has been included */
-extern	void	print_capacity	__PR((SCSI *scgp, FILE *f));
+extern	void	print_capacity(SCSI *scgp, FILE *f);
 #endif
-extern	int	scsi_load_unload __PR((SCSI *scgp, int));
-extern	int	scsi_prevent_removal __PR((SCSI *scgp, int));
-extern	int	scsi_start_stop_unit __PR((SCSI *scgp, int, int, BOOL immed));
+extern	int	scsi_load_unload(SCSI *scgp, int);
+extern	int	scsi_prevent_removal(SCSI *scgp, int);
+extern	int	scsi_start_stop_unit(SCSI *scgp, int, int, BOOL immed);
 
 #define	ROTCTL_CLV	0	/* CLV or PCAV	*/
 #define	ROTCTL_CAV	1	/* True CAV	*/
 
-extern	int	scsi_set_speed	__PR((SCSI *scgp, int readspeed, int writespeed, int rotctl));
-extern	int	scsi_get_speed	__PR((SCSI *scgp, int *readspeedp, int *writespeedp));
-extern	int	qic02		__PR((SCSI *scgp, int));
-extern	int	write_xscsi	__PR((SCSI *scgp, caddr_t, long, long, int));
-extern	int	write_xg0	__PR((SCSI *scgp, caddr_t, long, long, int));
-extern	int	write_xg1	__PR((SCSI *scgp, caddr_t, long, long, int));
-extern	int	write_xg5	__PR((SCSI *scgp, caddr_t, long, long, int));
-extern	int	seek_scsi	__PR((SCSI *scgp, long addr));
-extern	int	seek_g0		__PR((SCSI *scgp, long addr));
-extern	int	seek_g1		__PR((SCSI *scgp, long addr));
-extern	int	scsi_flush_cache __PR((SCSI *scgp, BOOL immed));
-extern	int	read_buffer	__PR((SCSI *scgp, caddr_t bp, int cnt, int mode));
-extern	int	write_buffer	__PR((SCSI *scgp, char *buffer, long length, int mode, int bufferid, long offset));
-extern	int	read_subchannel	__PR((SCSI *scgp, caddr_t bp, int track,
-					int cnt, int msf, int subq, int fmt));
-extern	int	read_toc	__PR((SCSI *scgp, caddr_t, int, int, int, int));
-extern	int	read_toc_philips __PR((SCSI *scgp, caddr_t, int, int, int, int));
-extern	int	read_header	__PR((SCSI *scgp, caddr_t, long, int, int));
-extern	int	read_disk_info	__PR((SCSI *scgp, caddr_t, int));
+extern	int	scsi_set_speed(SCSI *scgp, int readspeed, int writespeed, int rotctl);
+extern	int	scsi_get_speed(SCSI *scgp, int *readspeedp, int *writespeedp);
+extern	int	qic02(SCSI *scgp, int);
+extern	int	write_xscsi(SCSI *scgp, caddr_t, long, long, int);
+extern	int	write_xg0(SCSI *scgp, caddr_t, long, long, int);
+extern	int	write_xg1(SCSI *scgp, caddr_t, long, long, int);
+extern	int	write_xg5(SCSI *scgp, caddr_t, long, long, int);
+extern	int	seek_scsi(SCSI *scgp, long addr);
+extern	int	seek_g0(SCSI *scgp, long addr);
+extern	int	seek_g1(SCSI *scgp, long addr);
+extern	int	scsi_flush_cache(SCSI *scgp, BOOL immed);
+extern	int	read_buffer(SCSI *scgp, caddr_t bp, int cnt, int mode);
+extern	int	write_buffer(SCSI *scgp, char *buffer, long length, int mode, int bufferid, long offset);
+extern	int	read_subchannel(SCSI *scgp, caddr_t bp, int track,
+					int cnt, int msf, int subq, int fmt);
+extern	int	read_toc(SCSI *scgp, caddr_t, int, int, int, int);
+extern	int	read_toc_philips(SCSI *scgp, caddr_t, int, int, int, int);
+extern	int	read_header(SCSI *scgp, caddr_t, long, int, int);
+extern	int	read_disk_info(SCSI *scgp, caddr_t, int);
 
 #define	TI_TYPE_LBA	0	/* Address is LBA */
 #define	TI_TYPE_TRACK	1	/* Address: 0 -> TOC, xx -> Track xx, 0xFF -> Inv Track */
 #define	TI_TYPE_SESS	2	/* Address is session # */
-extern	int	read_track_info	__PR((SCSI *scgp, caddr_t, int type, int addr, int cnt));
-extern	int	get_trackinfo	__PR((SCSI *scgp, caddr_t, int type, int addr, int cnt));
-extern	int	read_rzone_info	__PR((SCSI *scgp, caddr_t bp, int cnt));
-extern	int	reserve_tr_rzone __PR((SCSI *scgp, long size));
-extern	int	read_dvd_structure __PR((SCSI *scgp, caddr_t bp, int cnt, int mt, int addr, int layer, int fmt));
-extern	int	send_dvd_structure __PR((SCSI *scgp, caddr_t bp, int cnt, int fmt));
-extern	int	send_opc	__PR((SCSI *scgp, caddr_t, int cnt, int doopc));
+extern	int	read_track_info(SCSI *scgp, caddr_t, int type, int addr, int cnt);
+extern	int	get_trackinfo(SCSI *scgp, caddr_t, int type, int addr, int cnt);
+extern	int	read_rzone_info(SCSI *scgp, caddr_t bp, int cnt);
+extern	int	reserve_tr_rzone(SCSI *scgp, long size);
+extern	int	read_dvd_structure(SCSI *scgp, caddr_t bp, int cnt, int mt, int addr, int layer, int fmt);
+extern	int	send_dvd_structure(SCSI *scgp, caddr_t bp, int cnt, int fmt);
+extern	int	send_opc(SCSI *scgp, caddr_t, int cnt, int doopc);
 
 #define	CL_TYPE_STOP_DEICE	0	/* Stop De-icing a DVD+RW Media */
 #define	CL_TYPE_TRACK		1	/* Close Track # */
 #define	CL_TYPE_SESSION		2	/* Close Session/Border / Stop backgrnd. format */
 #define	CL_TYPE_INTER_BORDER	3	/* Close intermediate Border */
-extern	int	scsi_close_tr_session __PR((SCSI *scgp, int type, int track, BOOL immed));
-extern	int	read_master_cue	__PR((SCSI *scgp, caddr_t bp, int sheet, int cnt));
-extern	int	send_cue_sheet	__PR((SCSI *scgp, caddr_t bp, long size));
-extern	int	read_buff_cap	__PR((SCSI *scgp, long *, long *));
-extern	int	scsi_blank	__PR((SCSI *scgp, long addr, int blanktype, BOOL immed));
-extern	BOOL	allow_atapi	__PR((SCSI *scgp, BOOL new));
-extern	int	mode_select	__PR((SCSI *scgp, Uchar *, int, int, int));
-extern	int	mode_sense	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf));
-extern	int	mode_select_sg0	__PR((SCSI *scgp, Uchar *, int, int, int));
-extern	int	mode_sense_sg0	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf));
-extern	int	mode_select_g0	__PR((SCSI *scgp, Uchar *, int, int, int));
-extern	int	mode_select_g1	__PR((SCSI *scgp, Uchar *, int, int, int));
-extern	int	mode_sense_g0	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf));
-extern	int	mode_sense_g1	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf));
-extern	int	read_tochdr	__PR((SCSI *scgp, cdr_t *, int *, int *));
-extern	int	read_cdtext	__PR((SCSI *scgp));
-extern	int	read_trackinfo	__PR((SCSI *scgp, int, long *, struct msf *, int *, int *, int *));
-extern	int	read_B0		__PR((SCSI *scgp, BOOL isbcd, long *b0p, long *lop));
-extern	int	read_session_offset __PR((SCSI *scgp, long *));
-extern	int	read_session_offset_philips __PR((SCSI *scgp, long *));
-extern	int	sense_secsize	__PR((SCSI *scgp, int current));
-extern	int	select_secsize	__PR((SCSI *scgp, int));
-extern	BOOL	is_cddrive	__PR((SCSI *scgp));
-extern	BOOL	is_unknown_dev	__PR((SCSI *scgp));
-extern	int	read_scsi	__PR((SCSI *scgp, caddr_t, long, int));
-extern	int	read_g0		__PR((SCSI *scgp, caddr_t, long, int));
-extern	int	read_g1		__PR((SCSI *scgp, caddr_t, long, int));
-extern	BOOL	getdev		__PR((SCSI *scgp, BOOL));
+extern	int	scsi_close_tr_session(SCSI *scgp, int type, int track, BOOL immed);
+extern	int	read_master_cue(SCSI *scgp, caddr_t bp, int sheet, int cnt);
+extern	int	send_cue_sheet(SCSI *scgp, caddr_t bp, long size);
+extern	int	read_buff_cap(SCSI *scgp, long *, long *);
+extern	int	scsi_blank(SCSI *scgp, long addr, int blanktype, BOOL immed);
+extern	BOOL	allow_atapi(SCSI *scgp, BOOL new);
+extern	int	mode_select(SCSI *scgp, Uchar *, int, int, int);
+extern	int	mode_sense(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf);
+extern	int	mode_select_sg0(SCSI *scgp, Uchar *, int, int, int);
+extern	int	mode_sense_sg0(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf);
+extern	int	mode_select_g0(SCSI *scgp, Uchar *, int, int, int);
+extern	int	mode_select_g1(SCSI *scgp, Uchar *, int, int, int);
+extern	int	mode_sense_g0(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf);
+extern	int	mode_sense_g1(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf);
+extern	int	read_tochdr(SCSI *scgp, cdr_t *, int *, int *);
+extern	int	read_cdtext(SCSI *scgp);
+extern	int	read_trackinfo(SCSI *scgp, int, long *, struct msf *, int *, int *, int *);
+extern	int	read_B0(SCSI *scgp, BOOL isbcd, long *b0p, long *lop);
+extern	int	read_session_offset(SCSI *scgp, long *);
+extern	int	read_session_offset_philips(SCSI *scgp, long *);
+extern	int	sense_secsize(SCSI *scgp, int current);
+extern	int	select_secsize(SCSI *scgp, int);
+extern	BOOL	is_cddrive(SCSI *scgp);
+extern	BOOL	is_unknown_dev(SCSI *scgp);
+extern	int	read_scsi(SCSI *scgp, caddr_t, long, int);
+extern	int	read_g0(SCSI *scgp, caddr_t, long, int);
+extern	int	read_g1(SCSI *scgp, caddr_t, long, int);
+extern	BOOL	getdev(SCSI *scgp, BOOL);
 #ifdef	EOF	/* stdio.h has been included */
-extern	void	printinq	__PR((SCSI *scgp, FILE *f));
+extern	void	printinq(SCSI *scgp, FILE *f);
 #endif
-extern	void	printdev	__PR((SCSI *scgp));
-extern	BOOL	do_inquiry	__PR((SCSI *scgp, BOOL));
-extern	BOOL	recovery_needed	__PR((SCSI *scgp, cdr_t *));
-extern	int	scsi_load	__PR((SCSI *scgp, cdr_t *));
-extern	int	scsi_unload	__PR((SCSI *scgp, cdr_t *));
-extern	int	scsi_cdr_write	__PR((SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks, BOOL islast));
-extern	struct cd_mode_page_2A * mmc_cap __PR((SCSI *scgp, Uchar *modep));
-extern	void	mmc_getval	__PR((struct cd_mode_page_2A *mp,
+extern	void	printdev(SCSI *scgp);
+extern	BOOL	do_inquiry(SCSI *scgp, BOOL);
+extern	BOOL	recovery_needed(SCSI *scgp, cdr_t *);
+extern	int	scsi_load(SCSI *scgp, cdr_t *);
+extern	int	scsi_unload(SCSI *scgp, cdr_t *);
+extern	int	scsi_cdr_write(SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks, BOOL islast);
+extern	struct cd_mode_page_2A * mmc_cap(SCSI *scgp, Uchar *modep);
+extern	void	mmc_getval(struct cd_mode_page_2A *mp,
 					BOOL *cdrrp, BOOL *cdwrp,
 					BOOL *cdrrwp, BOOL *cdwrwp,
-					BOOL *dvdp, BOOL *dvdwp));
-extern	BOOL	is_mmc		__PR((SCSI *scgp, BOOL *cdwp, BOOL *dvdwp));
-extern	BOOL	mmc_check	__PR((SCSI *scgp, BOOL *cdrrp, BOOL *cdwrp,
+					BOOL *dvdp, BOOL *dvdwp);
+extern	BOOL	is_mmc(SCSI *scgp, BOOL *cdwp, BOOL *dvdwp);
+extern	BOOL	mmc_check(SCSI *scgp, BOOL *cdrrp, BOOL *cdwrp,
 					BOOL *cdrrwp, BOOL *cdwrwp,
-					BOOL *dvdp, BOOL *dvdwp));
-extern	void	print_capabilities	__PR((SCSI *scgp));
+					BOOL *dvdp, BOOL *dvdwp);
+extern	void	print_capabilities(SCSI *scgp);
 
-extern	int	verify			__PR((SCSI *scgp, long start, int count, long *bad_block));
+extern	int	verify(SCSI *scgp, long start, int count, long *bad_block);
 #endif
 
 /*
  * scsi_cdr.c
  */
 #ifdef	_SCG_SCSITRANSP_H
-extern	void	print_capabilities_mmc4	__PR((SCSI *scgp));
+extern	void	print_capabilities_mmc4(SCSI *scgp);
 #endif
 
 /*
@@ -1049,49 +1041,49 @@ extern	void	print_capabilities_mmc4	__PR((SCSI *scgp));
 #define	MT_HDDVD	4	/* HD-DVD type media		*/
 
 #ifdef	_SCG_SCSITRANSP_H
-extern	int	get_configuration	__PR((SCSI *scgp, caddr_t bp, int cnt, int st_feature, int rt));
-extern	int	get_curprofile		__PR((SCSI *scgp));
-extern	int	has_profile		__PR((SCSI *scgp, int profile));
-extern	int	print_profiles		__PR((SCSI *scgp));
-extern	int	get_proflist		__PR((SCSI *scgp, BOOL *wp, BOOL *cdp, BOOL *dvdp,
-							BOOL *dvdplusp, BOOL *ddcdp));
-extern	int	get_wproflist		__PR((SCSI *scgp, BOOL *cdp, BOOL *dvdp,
-							BOOL *dvdplusp, BOOL *ddcdp));
-extern	int	get_mediatype		__PR((SCSI *scgp));
+extern	int	get_configuration(SCSI *scgp, caddr_t bp, int cnt, int st_feature, int rt);
+extern	int	get_curprofile(SCSI *scgp);
+extern	int	has_profile(SCSI *scgp, int profile);
+extern	int	print_profiles(SCSI *scgp);
+extern	int	get_proflist(SCSI *scgp, BOOL *wp, BOOL *cdp, BOOL *dvdp,
+							BOOL *dvdplusp, BOOL *ddcdp);
+extern	int	get_wproflist(SCSI *scgp, BOOL *cdp, BOOL *dvdp,
+							BOOL *dvdplusp, BOOL *ddcdp);
+extern	int	get_mediatype(SCSI *scgp);
 #endif	/* _SCG_SCSITRANSP_H */
-extern	int	get_singlespeed		__PR((int mt));
-extern	float	get_secsps		__PR((int mt));
-extern	char	*get_mclassname		__PR((int mt));
-extern	int	get_blf			__PR((int mt));
+extern	int	get_singlespeed(int mt);
+extern	float	get_secsps(int mt);
+extern	char	*get_mclassname(int mt);
+extern	int	get_blf(int mt);
 #ifdef	_SCG_SCSITRANSP_H
-extern	int	print_features		__PR((SCSI *scgp));
-extern	int	check_writemodes_mmc	__PR((SCSI *scgp, cdr_t *dp));
-extern	int	scsi_get_perf_maxspeed	__PR((SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp));
-extern	int	scsi_get_perf_curspeed	__PR((SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp));
-extern	int	speed_select_mdvd	__PR((SCSI *scgp, int readspeed, int writespeed));
-extern	void	print_format_capacities	__PR((SCSI *scgp));
-extern	int	get_format_capacities	__PR((SCSI *scgp, caddr_t bp, int cnt));
-extern	int	read_format_capacities	__PR((SCSI *scgp, caddr_t bp, int cnt));
+extern	int	print_features(SCSI *scgp);
+extern	int	check_writemodes_mmc(SCSI *scgp, cdr_t *dp);
+extern	int	scsi_get_perf_maxspeed(SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp);
+extern	int	scsi_get_perf_curspeed(SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp);
+extern	int	speed_select_mdvd(SCSI *scgp, int readspeed, int writespeed);
+extern	void	print_format_capacities(SCSI *scgp);
+extern	int	get_format_capacities(SCSI *scgp, caddr_t bp, int cnt);
+extern	int	read_format_capacities(SCSI *scgp, caddr_t bp, int cnt);
 #endif	/* _SCG_SCSITRANSP_H */
 #ifdef _SCSIMMC_H
-extern	void	przone			__PR((struct rzone_info *rp));
+extern	void	przone(struct rzone_info *rp);
 #endif	/* _SCSIMMC_H */
 #ifdef	_SCG_SCSITRANSP_H
 #ifdef	_SCSIMMC_H
-extern	int	get_diskinfo		__PR((SCSI *scgp, struct disk_info *dip, int cnt));
-extern	char	*get_ses_type		__PR((int ses_type));
-extern	void	print_diskinfo		__PR((struct disk_info *dip, BOOL is_cd));
+extern	int	get_diskinfo(SCSI *scgp, struct disk_info *dip, int cnt);
+extern	char	*get_ses_type(int ses_type);
+extern	void	print_diskinfo(struct disk_info *dip, BOOL is_cd);
 #endif
-extern	int	prdiskstatus		__PR((SCSI *scgp, cdr_t *dp, BOOL is_cd));
-extern	int	sessstatus		__PR((SCSI *scgp, BOOL is_cd, long *offp, long *nwap));
-extern	void	print_performance_mmc	__PR((SCSI *scgp));
+extern	int	prdiskstatus(SCSI *scgp, cdr_t *dp, BOOL is_cd);
+extern	int	sessstatus(SCSI *scgp, BOOL is_cd, long *offp, long *nwap);
+extern	void	print_performance_mmc(SCSI *scgp);
 #endif	/* _SCG_SCSITRANSP_H */
 
 /*
  * scsi_mmc4.c
  */
 #ifdef	_SCG_SCSITRANSP_H
-extern	int	get_supported_cdrw_media_types	__PR((SCSI *scgp));
+extern	int	get_supported_cdrw_media_types(SCSI *scgp);
 #endif
 
 /*
@@ -1099,27 +1091,27 @@ extern	int	get_supported_cdrw_media_types	__PR((SCSI *scgp));
  */
 #ifdef	_SCG_SCSITRANSP_H
 #ifdef	_SCG_SCSIREG_H
-extern	cdr_t	*drive_identify		__PR((SCSI *scgp, cdr_t *, struct scsi_inquiry *ip));
+extern	cdr_t	*drive_identify(SCSI *scgp, cdr_t *, struct scsi_inquiry *ip);
 #else
-extern	cdr_t	*drive_identify		__PR((SCSI *scgp, cdr_t *, void *ip));
+extern	cdr_t	*drive_identify(SCSI *scgp, cdr_t *, void *ip);
 #endif
-extern	int	drive_attach		__PR((SCSI *scgp, cdr_t *));
+extern	int	drive_attach(SCSI *scgp, cdr_t *);
 #endif
-extern	int	attach_unknown		__PR((void));
+extern	int	attach_unknown(void);
 #ifdef	_SCG_SCSITRANSP_H
-extern	int	blank_dummy		__PR((SCSI *scgp, cdr_t *, long addr, int blanktype));
-extern	int	blank_simul		__PR((SCSI *scgp, cdr_t *, long addr, int blanktype));
-EXPORT	int	format_dummy		__PR((SCSI *scgp, cdr_t *, int fmtflags));
-extern	int	drive_getdisktype	__PR((SCSI *scgp, cdr_t *dp));
-extern	int	cmd_ill			__PR((SCSI *scgp));
-extern	int	cmd_dummy		__PR((SCSI *scgp, cdr_t *));
-extern	int	no_sendcue		__PR((SCSI *scgp, cdr_t *, track_t *trackp));
-extern	int	no_diskstatus		__PR((SCSI *scgp, cdr_t *));
-extern	int	buf_dummy		__PR((SCSI *scgp, long *sp, long *fp));
+extern	int	blank_dummy(SCSI *scgp, cdr_t *, long addr, int blanktype);
+extern	int	blank_simul(SCSI *scgp, cdr_t *, long addr, int blanktype);
+EXPORT	int	format_dummy(SCSI *scgp, cdr_t *, int fmtflags);
+extern	int	drive_getdisktype(SCSI *scgp, cdr_t *dp);
+extern	int	cmd_ill(SCSI *scgp);
+extern	int	cmd_dummy(SCSI *scgp, cdr_t *);
+extern	int	no_sendcue(SCSI *scgp, cdr_t *, track_t *trackp);
+extern	int	no_diskstatus(SCSI *scgp, cdr_t *);
+extern	int	buf_dummy(SCSI *scgp, long *sp, long *fp);
 #endif
-extern	BOOL	set_cdrcmds		__PR((char *name, cdr_t **dpp));
+extern	BOOL	set_cdrcmds(char *name, cdr_t **dpp);
 #ifdef	_SCG_SCSITRANSP_H
-extern	cdr_t	*get_cdrcmds		__PR((SCSI *scgp));
+extern	cdr_t	*get_cdrcmds(SCSI *scgp);
 #endif
 
 
@@ -1127,103 +1119,103 @@ extern	cdr_t	*get_cdrcmds		__PR((SCSI *scgp));
  * drv_mmc.c
  */
 #ifdef	_SCG_SCSITRANSP_H
-extern	void	mmc_opthelp		__PR((SCSI *scgp, cdr_t *dp, int excode));
+extern	void	mmc_opthelp(SCSI *scgp, cdr_t *dp, int excode);
 #endif
-extern	char	*hasdrvopt		__PR((char *optstr, char *optname));
-extern	char	*hasdrvoptx		__PR((char *optstr, char *optname, int flag));
+extern	char	*hasdrvopt(char *optstr, char *optname);
+extern	char	*hasdrvoptx(char *optstr, char *optname, int flag);
 #ifdef	_SCG_SCSITRANSP_H
-extern struct ricoh_mode_page_30 * get_justlink_ricoh	__PR((SCSI *scgp, Uchar *mode));
+extern struct ricoh_mode_page_30 * get_justlink_ricoh(SCSI *scgp, Uchar *mode);
 #endif
 
 /*
  * isosize.c
  */
-extern	Llong	isosize		__PR((int f));
-extern	Llong	bisosize	__PR((char *bp, int len));
+extern	Llong	isosize(int f);
+extern	Llong	bisosize(char *bp, int len);
 
 /*
  * audiosize.c
  */
-extern	BOOL	is_auname	__PR((const char *name));
-extern	off_t	ausize		__PR((int f));
-extern	BOOL	is_wavname	__PR((const char *name));
-extern	off_t	wavsize		__PR((int f));
+extern	BOOL	is_auname(const char *name);
+extern	off_t	ausize(int f);
+extern	BOOL	is_wavname(const char *name);
+extern	off_t	wavsize(int f);
 
 /*
  * auinfo.c
  */
-extern	BOOL	auinfosize	__PR((char *name, track_t *trackp));
-extern	BOOL	auinfhidden	__PR((char *name, int track, track_t *trackp));
-extern	void	auinfo		__PR((char *name, int track, track_t *trackp));
+extern	BOOL	auinfosize(char *name, track_t *trackp);
+extern	BOOL	auinfhidden(char *name, int track, track_t *trackp);
+extern	void	auinfo(char *name, int track, track_t *trackp);
 #ifdef CDTEXT_H
-extern	textptr_t *gettextptr	__PR((int track, track_t *trackp));
+extern	textptr_t *gettextptr(int track, track_t *trackp);
 #endif
-extern	void	setmcn		__PR((char *mcn, track_t *trackp));
-extern	void	setisrc		__PR((char *isrc, track_t *trackp));
-extern	void	setindex	__PR((char *tindex, track_t *trackp));
+extern	void	setmcn(char *mcn, track_t *trackp);
+extern	void	setisrc(char *isrc, track_t *trackp);
+extern	void	setindex(char *tindex, track_t *trackp);
 
 /*
  * diskid.c
  */
-extern	void	pr_manufacturer		__PR((msf_t *mp, BOOL rw, BOOL audio));
-extern	int	manufacturer_id		__PR((msf_t *mp));
-extern	long	disk_rcap		__PR((msf_t *mp, long maxblock, BOOL rw, BOOL audio));
+extern	void	pr_manufacturer(msf_t *mp, BOOL rw, BOOL audio);
+extern	int	manufacturer_id(msf_t *mp);
+extern	long	disk_rcap(msf_t *mp, long maxblock, BOOL rw, BOOL audio);
 
 /*--------------------------------------------------------------------------*/
 /* Test only								    */
 /*--------------------------------------------------------------------------*/
 #ifdef _SCSIMMC_H
-/*extern	int	do_cue		__PR((track_t *trackp, struct mmc_cue **cuep));*/
+/*extern	int	do_cue(track_t *trackp, struct mmc_cue **cuep);*/
 #else
-/*extern	int	do_cue		__PR((track_t *trackp, void *cuep));*/
+/*extern	int	do_cue(track_t *trackp, void *cuep);*/
 #endif
 
 /*
  * subchan.c
  */
-extern	int	do_leadin	__PR((track_t *trackp));
+extern	int	do_leadin(track_t *trackp);
 #ifdef	_SCG_SCSITRANSP_H
-extern	int	write_leadin	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp, int leadinstart));
-extern	int	write_leadout	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
+extern	int	write_leadin(SCSI *scgp, cdr_t *dp, track_t *trackp, int leadinstart);
+extern	int	write_leadout(SCSI *scgp, cdr_t *dp, track_t *trackp);
 #endif
-extern	void	fillsubch	__PR((track_t *trackp, Uchar *sp, int secno, int nsecs));
-extern	void	filltpoint	__PR((Uchar *sub, int ctrl_adr, int point, msf_t *mp));
-extern	void	fillttime	__PR((Uchar *sub, msf_t *mp));
-extern	void	qpto96		__PR((Uchar *sub, Uchar *subq, int dop));
-extern	void	addrw		__PR((Uchar *sub, Uchar	*subrwptr));
-extern	void	qwto16		__PR((Uchar *subq, Uchar *subptr));
-extern	void	subrecodesecs	__PR((track_t *trackp, Uchar *bp, int address, int nsecs));
+extern	void	fillsubch(track_t *trackp, Uchar *sp, int secno, int nsecs);
+extern	void	filltpoint(Uchar *sub, int ctrl_adr, int point, msf_t *mp);
+extern	void	fillttime(Uchar *sub, msf_t *mp);
+extern	void	qpto96(Uchar *sub, Uchar *subq, int dop);
+extern	void	addrw(Uchar *sub, Uchar	*subrwptr);
+extern	void	qwto16(Uchar *subq, Uchar *subptr);
+extern	void	subrecodesecs(track_t *trackp, Uchar *bp, int address, int nsecs);
 
 /*
  * sector.c
  */
-extern	int	encspeed	__PR((BOOL be_verbose));
-extern	void	encsectors	__PR((track_t *trackp, Uchar *bp, int address, int nsecs));
-extern	void	scrsectors	__PR((track_t *trackp, Uchar *bp, int address, int nsecs));
-extern	void	encodesector	__PR((Uchar *sp, int sectype, int address));
-extern	void	fillsector	__PR((Uchar *sp, int sectype, int address));
+extern	int	encspeed(BOOL be_verbose);
+extern	void	encsectors(track_t *trackp, Uchar *bp, int address, int nsecs);
+extern	void	scrsectors(track_t *trackp, Uchar *bp, int address, int nsecs);
+extern	void	encodesector(Uchar *sp, int sectype, int address);
+extern	void	fillsector(Uchar *sp, int sectype, int address);
 
 /*
  * clone.c
  */
-extern	void	clone_toc	__PR((track_t *trackp));
-extern	void	clone_tracktype	__PR((track_t *trackp));
+extern	void	clone_toc(track_t *trackp);
+extern	void	clone_tracktype(track_t *trackp);
 
 /*
  * cdtext.c
  */
-extern	BOOL	checktextfile	__PR((char *fname));
-extern	void	packtext	__PR((int tracks, track_t *trackp));
+extern	BOOL	checktextfile(char *fname);
+extern	void	packtext(int tracks, track_t *trackp);
 #ifdef	_SCG_SCSITRANSP_H
-extern	int	write_cdtext	__PR((SCSI *scgp, cdr_t *dp, long startsec));
+extern	int	write_cdtext(SCSI *scgp, cdr_t *dp, long startsec);
 #endif
 
 /*
  * cue.c
  */
-extern	int	parsecue	__PR((char *cuefname, track_t trackp[]));
+extern	int	parsecue(char *cuefname, track_t trackp[]);
 #ifdef	EOF	/* stdio.h has been included */
-extern	void	fparsecue	__PR((FILE *f, track_t trackp[]));
+extern	void	fparsecue(FILE *f, track_t trackp[]);
 #endif
 
 /*
@@ -1234,15 +1226,15 @@ extern	void	fparsecue	__PR((FILE *f, track_t trackp[]));
  * priv.c
  */
 #ifdef	CDDA2WAV
-extern	void	priv_init	__PR((void));
-extern	void	priv_on		__PR((void));
-extern	void	priv_off	__PR((void));
+extern	void	priv_init(void);
+extern	void	priv_on(void);
+extern	void	priv_off(void);
 #endif
 #if	defined(CDRECORD) || defined(READCD)
-extern	void	priv_drop	__PR((void));
-extern	BOOL	priv_from_priv	__PR((void));
+extern	void	priv_drop(void);
+extern	BOOL	priv_from_priv(void);
 #endif
-extern	BOOL	priv_eff_priv	__PR((int pname));
+extern	BOOL	priv_eff_priv(int pname);
 #ifdef	HAVE_SOLARIS_PPRIV
-extern	void	do_pfexec	__PR((int ac, char *av[], ...));
+extern	void	do_pfexec(int ac, char *av[], ...);
 #endif

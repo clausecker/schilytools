@@ -167,41 +167,40 @@ LOCAL	long	buflen;			/* The size of the FIFO buffer */
 extern	int	debug;
 extern	int	lverbose;
 
-EXPORT	long	init_fifo	__PR((long));
+EXPORT	long	init_fifo(long);
 #ifdef	USE_MMAP
-LOCAL	char	*mkshare	__PR((int size));
+LOCAL	char	*mkshare(int size);
 #endif
 #ifdef	USE_USGSHM
-LOCAL	char	*mkshm		__PR((int size));
+LOCAL	char	*mkshm(int size);
 #endif
 #ifdef	USE_OS2SHM
-LOCAL	char	*mkos2shm	__PR((int size));
+LOCAL	char	*mkos2shm(int size);
 #endif
 #ifdef	USE_BEOS_AREAS
-LOCAL	char	*mkbeosshm	__PR((int size));
-LOCAL	void	beosshm_child	__PR((void));
+LOCAL	char	*mkbeosshm(int size);
+LOCAL	void	beosshm_child(void);
 #endif
 
-EXPORT	BOOL	init_faio	__PR((track_t *trackp, int));
-EXPORT	BOOL	await_faio	__PR((void));
-EXPORT	void	kill_faio	__PR((void));
-EXPORT	int	wait_faio	__PR((void));
-LOCAL	void	faio_reader	__PR((track_t *trackp));
-LOCAL	void	faio_read_track	__PR((track_t *trackp));
-LOCAL	void	faio_wait_on_buffer __PR((faio_t *f, fowner_t s,
+EXPORT	BOOL	init_faio(track_t *trackp, int);
+EXPORT	BOOL	await_faio(void);
+EXPORT	void	kill_faio(void);
+EXPORT	int	wait_faio(void);
+LOCAL	void	faio_reader(track_t *trackp);
+LOCAL	void	faio_read_track(track_t *trackp);
+LOCAL	void	faio_wait_on_buffer(faio_t *f, fowner_t s,
 					unsigned long delay,
-					unsigned long max_wait));
-LOCAL	int	faio_read_segment __PR((int fd, faio_t *f, track_t *track, long secno, int len));
-LOCAL	faio_t	*faio_ref	__PR((int n));
-EXPORT	int	faio_read_buf	__PR((int f, char *bp, int size));
-EXPORT	int	faio_get_buf	__PR((int f, char **bpp, int size));
-EXPORT	void	fifo_stats	__PR((void));
-EXPORT	int	fifo_percent	__PR((BOOL addone));
+					unsigned long max_wait);
+LOCAL	int	faio_read_segment(int fd, faio_t *f, track_t *track, long secno, int len);
+LOCAL	faio_t	*faio_ref(int n);
+EXPORT	int	faio_read_buf(int f, char *bp, int size);
+EXPORT	int	faio_get_buf(int f, char **bpp, int size);
+EXPORT	void	fifo_stats(void);
+EXPORT	int	fifo_percent(BOOL addone);
 
 
 EXPORT long
-init_fifo(fs)
-	long	fs;
+init_fifo(long fs)
 {
 	int	pagesize;
 
@@ -251,8 +250,7 @@ init_fifo(fs)
 
 #ifdef	USE_MMAP
 LOCAL char *
-mkshare(size)
-	int	size;
+mkshare(int size)
 {
 	int	f;
 	char	*addr;
@@ -283,8 +281,7 @@ mkshare(size)
 #include <schily/ipc.h>
 #include <schily/shm.h>
 LOCAL char *
-mkshm(size)
-	int	size;
+mkshm(int size)
 {
 	int	id;
 	char	*addr;
@@ -331,8 +328,7 @@ mkshm(size)
 
 #ifdef	USE_OS2SHM
 LOCAL char *
-mkos2shm(size)
-	int	size;
+mkos2shm(int size)
 {
 	char	*addr;
 
@@ -357,8 +353,7 @@ LOCAL	void	*faio_addr;
 LOCAL	char	faio_name[32];
 
 LOCAL char *
-mkbeosshm(size)
-	int	size;
+mkbeosshm(int size)
 {
 	snprintf(faio_name, sizeof (faio_name), "cdrecord FIFO %lld",
 		(Llong)getpid());
@@ -377,7 +372,7 @@ mkbeosshm(size)
 }
 
 LOCAL void
-beosshm_child()
+beosshm_child(void)
 {
 	/*
 	 * Delete the area created by fork that is copy-on-write.
@@ -426,9 +421,7 @@ LOCAL	BOOL	faio_didwait;
 
 
 EXPORT BOOL
-init_faio(trackp, bufsize)
-	track_t	*trackp;
-	int	bufsize;	/* The size of a single transfer buffer */
+init_faio(track_t *trackp, int bufsize)
 {
 	int	n;
 	faio_t	*f;
@@ -536,7 +529,7 @@ init_faio(trackp, bufsize)
 }
 
 EXPORT BOOL
-await_faio()
+await_faio(void)
 {
 	int	n;
 	int	lastfd = -1;
@@ -573,14 +566,14 @@ await_faio()
 }
 
 EXPORT void
-kill_faio()
+kill_faio(void)
 {
 	if (faio_pid > 0)
 		kill(faio_pid, SIGKILL);
 }
 
 EXPORT int
-wait_faio()
+wait_faio(void)
 {
 	if (faio_pid > 0 && !faio_didwait)
 		return (wait(0));
@@ -589,8 +582,7 @@ wait_faio()
 }
 
 LOCAL void
-faio_reader(trackp)
-	track_t	*trackp;
+faio_reader(track_t *trackp)
 {
 	/* This function should not return, but _exit. */
 	Uint	trackno;
@@ -625,8 +617,7 @@ faio_reader(trackp)
 
 #ifndef	faio_ref
 LOCAL faio_t *
-faio_ref(n)
-	int	n;
+faio_ref(int n)
 {
 	return (&((faio_t *)buf)[n]);
 }
@@ -634,8 +625,7 @@ faio_ref(n)
 
 
 LOCAL void
-faio_read_track(trackp)
-	track_t *trackp;
+faio_read_track(track_t *trackp)
 {
 	int	fd = -1;
 	int	bytespt = trackp->secsize * trackp->secspt;
@@ -681,17 +671,9 @@ faio_read_track(trackp)
 }
 
 LOCAL void
-#ifdef	PROTOTYPES
 faio_wait_on_buffer(faio_t *f, fowner_t s,
 			unsigned long delay,
 			unsigned long max_wait)
-#else
-faio_wait_on_buffer(f, s, delay, max_wait)
-	faio_t	*f;
-	fowner_t s;
-	unsigned long delay;
-	unsigned long max_wait;
-#endif
 {
 	unsigned long max_loops;
 
@@ -723,12 +705,7 @@ faio_wait_on_buffer(f, s, delay, max_wait)
 }
 
 LOCAL int
-faio_read_segment(fd, f, trackp, secno, len)
-	int	fd;
-	faio_t	*f;
-	track_t	*trackp;
-	long	secno;
-	int	len;
+faio_read_segment(int fd, faio_t *f, track_t *trackp, long secno, int len)
 {
 	int l;
 
@@ -747,10 +724,7 @@ faio_read_segment(fd, f, trackp, secno, len)
 }
 
 EXPORT int
-faio_read_buf(fd, bp, size)
-	int fd;
-	char *bp;
-	int size;
+faio_read_buf(int fd, char *bp, int size)
 {
 	char *bufp;
 
@@ -762,10 +736,7 @@ faio_read_buf(fd, bp, size)
 }
 
 EXPORT int
-faio_get_buf(fd, bpp, size)
-	int fd;
-	char **bpp;
-	int size;
+faio_get_buf(int fd, char **bpp, int size)
 {
 	faio_t	*f;
 	int	len;
@@ -816,7 +787,7 @@ again:
 }
 
 EXPORT void
-fifo_stats()
+fifo_stats(void)
 {
 	if (sp == NULL)	/* We might not use a FIFO */
 		return;
@@ -828,8 +799,7 @@ fifo_stats()
 }
 
 EXPORT int
-fifo_percent(addone)
-	BOOL	addone;
+fifo_percent(BOOL addone)
 {
 	int	percent;
 
@@ -852,76 +822,66 @@ fifo_percent(addone)
 
 #include "cdrecord.h"
 
-EXPORT	long	init_fifo	__PR((long));
-EXPORT	BOOL	init_faio	__PR((track_t *track, int));
-EXPORT	BOOL	await_faio	__PR((void));
-EXPORT	void	kill_faio	__PR((void));
-EXPORT	int	wait_faio	__PR((void));
-EXPORT	int	faio_read_buf	__PR((int f, char *bp, int size));
-EXPORT	int	faio_get_buf	__PR((int f, char **bpp, int size));
-EXPORT	void	fifo_stats	__PR((void));
-EXPORT	int	fifo_percent	__PR((BOOL addone));
+EXPORT	long	init_fifo(long);
+EXPORT	BOOL	init_faio(track_t *track, int);
+EXPORT	BOOL	await_faio(void);
+EXPORT	void	kill_faio(void);
+EXPORT	int	wait_faio(void);
+EXPORT	int	faio_read_buf(int f, char *bp, int size);
+EXPORT	int	faio_get_buf(int f, char **bpp, int size);
+EXPORT	void	fifo_stats(void);
+EXPORT	int	fifo_percent(BOOL addone);
 
 
 EXPORT long
-init_fifo(fs)
-	long	fs;
+init_fifo(long fs)
 {
 	errmsgno(EX_BAD, _("Fifo not supported.\n"));
 	return (0L);
 }
 
 EXPORT BOOL
-init_faio(track, bufsize)
-	track_t	*track;
-	int	bufsize;
+init_faio(track_t *track, int bufsize)
 {
 	return (FALSE);
 }
 
 EXPORT BOOL
-await_faio()
+await_faio(void)
 {
 	return (TRUE);
 }
 
 EXPORT void
-kill_faio()
+kill_faio(void)
 {
 }
 
 EXPORT int
-wait_faio()
-{
-	return (0);
-}
-
-EXPORT int
-faio_read_buf(fd, bp, size)
-	int fd;
-	char *bp;
-	int size;
+wait_faio(void)
 {
 	return (0);
 }
 
 EXPORT int
-faio_get_buf(fd, bpp, size)
-	int fd;
-	char **bpp;
-	int size;
+faio_read_buf(int fd, char *bp, int size)
+{
+	return (0);
+}
+
+EXPORT int
+faio_get_buf(int fd, char **bpp, int size)
 {
 	return (0);
 }
 
 EXPORT void
-fifo_stats()
+fifo_stats(void)
 {
 }
 
 EXPORT int
-fifo_percent(addone)
-	BOOL	addone;
+fifo_percent(BOOL addone)
 {
 	return (-1);
 }

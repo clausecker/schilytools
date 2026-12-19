@@ -188,54 +188,49 @@ LOCAL struct profiles {
 };
 
 
-EXPORT	int	get_configuration	__PR((SCSI *scgp, caddr_t bp, int cnt, int st_feature, int rt));
-LOCAL	int	get_conflen		__PR((SCSI *scgp, int st_feature, int rt));
-EXPORT	int	get_curprofile		__PR((SCSI *scgp));
-LOCAL	int	get_profiles		__PR((SCSI *scgp, caddr_t bp, int cnt));
-EXPORT	int	has_profile		__PR((SCSI *scgp, int profile));
-EXPORT	int	print_profiles		__PR((SCSI *scgp));
-EXPORT	int	get_proflist		__PR((SCSI *scgp, BOOL *wp, BOOL *cdp, BOOL *dvdp, BOOL *dvdplusp, BOOL *ddcdp));
-EXPORT	int	get_wproflist		__PR((SCSI *scgp, BOOL *cdp, BOOL *dvdp,
-							BOOL *dvdplusp, BOOL *ddcdp));
-EXPORT	int	get_mediatype		__PR((SCSI *scgp));
-EXPORT	int	get_singlespeed		__PR((int mt));
-EXPORT	float	get_secsps		__PR((int mt));
-EXPORT	char	*get_mclassname		__PR((int mt));
-EXPORT	int	get_blf			__PR((int mt));
+EXPORT	int	get_configuration(SCSI *scgp, caddr_t bp, int cnt, int st_feature, int rt);
+LOCAL	int	get_conflen(SCSI *scgp, int st_feature, int rt);
+EXPORT	int	get_curprofile(SCSI *scgp);
+LOCAL	int	get_profiles(SCSI *scgp, caddr_t bp, int cnt);
+EXPORT	int	has_profile(SCSI *scgp, int profile);
+EXPORT	int	print_profiles(SCSI *scgp);
+EXPORT	int	get_proflist(SCSI *scgp, BOOL *wp, BOOL *cdp, BOOL *dvdp, BOOL *dvdplusp, BOOL *ddcdp);
+EXPORT	int	get_wproflist(SCSI *scgp, BOOL *cdp, BOOL *dvdp,
+							BOOL *dvdplusp, BOOL *ddcdp);
+EXPORT	int	get_mediatype(SCSI *scgp);
+EXPORT	int	get_singlespeed(int mt);
+EXPORT	float	get_secsps(int mt);
+EXPORT	char	*get_mclassname(int mt);
+EXPORT	int	get_blf(int mt);
 
-LOCAL	int	scsi_get_performance	__PR((SCSI *scgp, caddr_t bp, int cnd, int ndesc, int type, int datatype));
-EXPORT	int	scsi_get_perf_maxspeed	__PR((SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp));
-EXPORT	int	scsi_get_perf_curspeed	__PR((SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp));
-LOCAL	int	scsi_set_streaming	__PR((SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp));
-EXPORT	int	speed_select_mdvd	__PR((SCSI *scgp, int readspeed, int writespeed));
-LOCAL	char	*fname			__PR((Uint code));
-LOCAL	char	*pname			__PR((Uint code));
-LOCAL	BOOL	fname_known		__PR((Uint code));
-LOCAL	BOOL	pname_known		__PR((Uint code));
-EXPORT	int	print_features		__PR((SCSI *scgp));
-EXPORT	void	print_format_capacities	__PR((SCSI *scgp));
-EXPORT	int	get_format_capacities	__PR((SCSI *scgp, caddr_t bp, int cnt));
-EXPORT	int	read_format_capacities	__PR((SCSI *scgp, caddr_t bp, int cnt));
+LOCAL	int	scsi_get_performance(SCSI *scgp, caddr_t bp, int cnd, int ndesc, int type, int datatype);
+EXPORT	int	scsi_get_perf_maxspeed(SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp);
+EXPORT	int	scsi_get_perf_curspeed(SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp);
+LOCAL	int	scsi_set_streaming(SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp);
+EXPORT	int	speed_select_mdvd(SCSI *scgp, int readspeed, int writespeed);
+LOCAL	char	*fname(Uint code);
+LOCAL	char	*pname(Uint code);
+LOCAL	BOOL	fname_known(Uint code);
+LOCAL	BOOL	pname_known(Uint code);
+EXPORT	int	print_features(SCSI *scgp);
+EXPORT	void	print_format_capacities(SCSI *scgp);
+EXPORT	int	get_format_capacities(SCSI *scgp, caddr_t bp, int cnt);
+EXPORT	int	read_format_capacities(SCSI *scgp, caddr_t bp, int cnt);
 
-EXPORT	void	przone			__PR((struct rzone_info *rp));
-EXPORT	int	get_diskinfo		__PR((SCSI *scgp, struct disk_info *dip, int cnt));
-EXPORT	char	*get_ses_type		__PR((int ses_type));
-EXPORT	void	print_diskinfo		__PR((struct disk_info *dip, BOOL is_cd));
-EXPORT	int	prdiskstatus		__PR((SCSI *scgp, cdr_t *dp, BOOL is_cd));
-EXPORT	int	sessstatus		__PR((SCSI *scgp, BOOL is_cd, long *offp, long *nwap));
-EXPORT	void	print_performance_mmc	__PR((SCSI *scgp));
+EXPORT	void	przone(struct rzone_info *rp);
+EXPORT	int	get_diskinfo(SCSI *scgp, struct disk_info *dip, int cnt);
+EXPORT	char	*get_ses_type(int ses_type);
+EXPORT	void	print_diskinfo(struct disk_info *dip, BOOL is_cd);
+EXPORT	int	prdiskstatus(SCSI *scgp, cdr_t *dp, BOOL is_cd);
+EXPORT	int	sessstatus(SCSI *scgp, BOOL is_cd, long *offp, long *nwap);
+EXPORT	void	print_performance_mmc(SCSI *scgp);
 
 
 /*
  * Get feature codes
  */
 EXPORT int
-get_configuration(scgp, bp, cnt, st_feature, rt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
-	int	st_feature;
-	int	rt;
+get_configuration(SCSI *scgp, caddr_t bp, int cnt, int st_feature, int rt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -264,10 +259,7 @@ get_configuration(scgp, bp, cnt, st_feature, rt)
  * Retrieve feature code list length
  */
 LOCAL int
-get_conflen(scgp, st_feature, rt)
-	SCSI	*scgp;
-	int	st_feature;
-	int	rt;
+get_conflen(SCSI *scgp, int st_feature, int rt)
 {
 	Uchar	cbuf[8];
 	int	flen;
@@ -290,8 +282,7 @@ get_conflen(scgp, st_feature, rt)
 }
 
 EXPORT int
-get_curprofile(scgp)
-	SCSI	*scgp;
+get_curprofile(SCSI *scgp)
 {
 	Uchar	cbuf[8];
 	int	amt;
@@ -326,10 +317,7 @@ get_curprofile(scgp)
 }
 
 LOCAL int
-get_profiles(scgp, bp, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
+get_profiles(SCSI *scgp, caddr_t bp, int cnt)
 {
 	int	amt;
 	int	flen;
@@ -357,9 +345,7 @@ get_profiles(scgp, bp, cnt)
 }
 
 EXPORT int
-has_profile(scgp, profile)
-	SCSI	*scgp;
-	int	profile;
+has_profile(SCSI *scgp, int profile)
 {
 	Uchar	cbuf[1024];
 	Uchar	*p;
@@ -390,8 +376,7 @@ has_profile(scgp, profile)
 }
 
 EXPORT int
-print_profiles(scgp)
-	SCSI	*scgp;
+print_profiles(SCSI *scgp)
 {
 	Uchar	cbuf[1024];
 	Uchar	*p;
@@ -440,13 +425,8 @@ print_profiles(scgp)
 }
 
 EXPORT int
-get_proflist(scgp, wp, cdp, dvdp, dvdplusp, ddcdp)
-	SCSI	*scgp;
-	BOOL	*wp;
-	BOOL	*cdp;
-	BOOL	*dvdp;
-	BOOL	*dvdplusp;
-	BOOL	*ddcdp;
+get_proflist(SCSI *scgp, BOOL *wp, BOOL *cdp, BOOL *dvdp, BOOL *dvdplusp,
+		BOOL *ddcdp)
 {
 	Uchar	cbuf[1024];
 	Uchar	*p;
@@ -517,12 +497,7 @@ get_proflist(scgp, wp, cdp, dvdp, dvdplusp, ddcdp)
 }
 
 EXPORT int
-get_wproflist(scgp, cdp, dvdp, dvdplusp, ddcdp)
-	SCSI	*scgp;
-	BOOL	*cdp;
-	BOOL	*dvdp;
-	BOOL	*dvdplusp;
-	BOOL	*ddcdp;
+get_wproflist(SCSI *scgp, BOOL *cdp, BOOL *dvdp, BOOL *dvdplusp, BOOL *ddcdp)
 {
 	Uchar	cbuf[1024];
 	Uchar	*p;
@@ -572,8 +547,7 @@ get_wproflist(scgp, cdp, dvdp, dvdplusp, ddcdp)
 }
 
 EXPORT int
-get_mediatype(scgp)
-	SCSI	*scgp;
+get_mediatype(SCSI *scgp)
 {
 	int	profile = get_curprofile(scgp);
 
@@ -592,8 +566,7 @@ get_mediatype(scgp)
 }
 
 EXPORT int
-get_singlespeed(mt)
-	int	mt;
+get_singlespeed(int mt)
 {
 	switch (mt) {
 
@@ -616,8 +589,7 @@ get_singlespeed(mt)
 }
 
 EXPORT float
-get_secsps(mt)
-	int	mt;
+get_secsps(int mt)
 {
 	switch (mt) {
 
@@ -640,8 +612,7 @@ get_secsps(mt)
 }
 
 EXPORT char *
-get_mclassname(mt)
-	int	mt;
+get_mclassname(int mt)
 {
 	switch (mt) {
 
@@ -667,8 +638,7 @@ get_mclassname(mt)
  * Guessed blocking factor based on media type
  */
 EXPORT int
-get_blf(mt)
-	int	mt;
+get_blf(int mt)
 {
 	switch (mt) {
 
@@ -687,13 +657,8 @@ get_blf(mt)
 }
 
 LOCAL int
-scsi_get_performance(scgp, bp, cnt, ndesc, type, datatype)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
-	int	ndesc;
-	int	type;
-	int	datatype;
+scsi_get_performance(SCSI *scgp, caddr_t bp, int cnt, int ndesc, int type,
+		int datatype)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -716,11 +681,7 @@ scsi_get_performance(scgp, bp, cnt, ndesc, type, datatype)
 
 
 EXPORT int
-scsi_get_perf_maxspeed(scgp, readp, writep, endp)
-	SCSI	*scgp;
-	Ulong	*readp;
-	Ulong	*writep;
-	Ulong	*endp;
+scsi_get_perf_maxspeed(SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 	struct mmc_performance_header	*ph;
@@ -799,11 +760,7 @@ scsi_get_perf_maxspeed(scgp, readp, writep, endp)
 }
 
 EXPORT int
-scsi_get_perf_curspeed(scgp, readp, writep, endp)
-	SCSI	*scgp;
-	Ulong	*readp;
-	Ulong	*writep;
-	Ulong	*endp;
+scsi_get_perf_curspeed(SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 	struct mmc_performance_header	*ph;
@@ -970,11 +927,7 @@ doread:
 }
 
 LOCAL int
-scsi_set_streaming(scgp, readp, writep, endp)
-	SCSI	*scgp;
-	Ulong	*readp;
-	Ulong	*writep;
-	Ulong	*endp;
+scsi_set_streaming(SCSI *scgp, Ulong *readp, Ulong *writep, Ulong *endp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 	struct mmc_streaming	str;
@@ -1022,10 +975,7 @@ scsi_set_streaming(scgp, readp, writep, endp)
  * set speed using the streaming descriptors
  */
 EXPORT int
-speed_select_mdvd(scgp, readspeed, writespeed)
-	SCSI	*scgp;
-	int	readspeed;
-	int	writespeed;
+speed_select_mdvd(SCSI *scgp, int readspeed, int writespeed)
 {
 	Ulong	end_lba = 0x7FFFFFFF;
 	Ulong	wspeed = writespeed;
@@ -1041,8 +991,7 @@ speed_select_mdvd(scgp, readspeed, writespeed)
 
 
 LOCAL char *
-fname(code)
-	Uint	code;
+fname(Uint code)
 {
 	UInt16_t	i;
 
@@ -1054,8 +1003,7 @@ fname(code)
 }
 
 LOCAL char *
-pname(code)
-	Uint	code;
+pname(Uint code)
 {
 	UInt16_t	i;
 
@@ -1067,8 +1015,7 @@ pname(code)
 }
 
 LOCAL BOOL
-fname_known(code)
-	Uint	code;
+fname_known(Uint code)
 {
 	UInt16_t	i;
 
@@ -1080,8 +1027,7 @@ fname_known(code)
 }
 
 LOCAL BOOL
-pname_known(code)
-	Uint	code;
+pname_known(Uint code)
 {
 	UInt16_t	i;
 
@@ -1093,8 +1039,7 @@ pname_known(code)
 }
 
 EXPORT int
-print_features(scgp)
-	SCSI	*scgp;
+print_features(SCSI *scgp)
 {
 	Uchar	fbuf[32 * 1024];
 	Uchar	*p;
@@ -1173,8 +1118,7 @@ LOCAL char *fdt[] = {
 };
 
 EXPORT void
-print_format_capacities(scgp)
-	SCSI	*scgp;
+print_format_capacities(SCSI *scgp)
 {
 	Uchar	b[1024];
 	int	i;
@@ -1215,10 +1159,7 @@ print_format_capacities(scgp)
 }
 
 EXPORT int
-get_format_capacities(scgp, bp, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
+get_format_capacities(SCSI *scgp, caddr_t bp, int cnt)
 {
 	int			len = sizeof (struct scsi_format_cap_header);
 	struct scsi_format_cap_header	*hp;
@@ -1250,10 +1191,7 @@ get_format_capacities(scgp, bp, cnt)
 }
 
 EXPORT int
-read_format_capacities(scgp, bp, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
+read_format_capacities(SCSI *scgp, caddr_t bp, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1273,8 +1211,7 @@ read_format_capacities(scgp, bp, cnt)
 }
 
 EXPORT void
-przone(rp)
-	struct rzone_info *rp;
+przone(struct rzone_info *rp)
 {
 	int	rsize = a_to_2_byte(rp->data_len)+2;
 
@@ -1310,10 +1247,7 @@ przone(rp)
 }
 
 EXPORT int
-get_diskinfo(scgp, dip, cnt)
-	SCSI		*scgp;
-	struct disk_info *dip;
-	int		cnt;
+get_diskinfo(SCSI *scgp, struct disk_info *dip, int cnt)
 {
 	int	len;
 	int	ret;
@@ -1345,8 +1279,7 @@ get_diskinfo(scgp, dip, cnt)
 LOCAL	char	res[] = "reserved";
 
 EXPORT char *
-get_ses_type(ses_type)
-	int	ses_type;
+get_ses_type(int ses_type)
 {
 static	char	ret[16];
 
@@ -1364,9 +1297,7 @@ static	char	ret[16];
 }
 
 EXPORT void
-print_diskinfo(dip, is_cd)
-	struct disk_info	*dip;
-	BOOL			is_cd;
+print_diskinfo(struct disk_info *dip, BOOL is_cd)
 {
 static	char *dt_name[] = { "standard", "track resources", "POW resources", res, res, res, res, res };
 static	char *ds_name[] = { "empty", "incomplete/appendable", "complete", "illegal" };
@@ -1422,10 +1353,7 @@ static	char *fd_name[] = { "none", "incomplete", "in progress", "completed", };
 }
 
 EXPORT int
-prdiskstatus(scgp, dp, is_cd)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	BOOL	is_cd;
+prdiskstatus(SCSI *scgp, cdr_t *dp, BOOL is_cd)
 {
 	struct disk_info	di;
 	struct rzone_info	rz;
@@ -1507,11 +1435,7 @@ prdiskstatus(scgp, dp, is_cd)
 }
 
 EXPORT int
-sessstatus(scgp, is_cd, offp, nwap)
-	SCSI	*scgp;
-	BOOL	is_cd;
-	long	*offp;
-	long	*nwap;
+sessstatus(SCSI *scgp, BOOL is_cd, long *offp, long *nwap)
 {
 	struct disk_info	di;
 	struct rzone_info	rz;
@@ -1567,8 +1491,7 @@ sessstatus(scgp, is_cd, offp, nwap)
 }
 
 EXPORT void
-print_performance_mmc(scgp)
-	SCSI	*scgp;
+print_performance_mmc(SCSI *scgp)
 {
 	Ulong	reads;
 	Ulong	writes;

@@ -201,41 +201,41 @@ struct sony_cue {
 
 #define	strbeg(s1, s2)	(strstr((s2), (s1)) == (s2))
 
-LOCAL	int	write_start_sony	__PR((SCSI *scgp, caddr_t bp, int size));
-LOCAL	int	write_continue_sony	__PR((SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks, BOOL islast));
-LOCAL	int	discontinue_sony	__PR((SCSI *scgp));
-LOCAL	int	write_track_sony	__PR((SCSI *scgp, long track, int sectype));
-LOCAL	int	close_track_sony	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
+LOCAL	int	write_start_sony(SCSI *scgp, caddr_t bp, int size);
+LOCAL	int	write_continue_sony(SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks, BOOL islast);
+LOCAL	int	discontinue_sony(SCSI *scgp);
+LOCAL	int	write_track_sony(SCSI *scgp, long track, int sectype);
+LOCAL	int	close_track_sony(SCSI *scgp, cdr_t *dp, track_t *trackp);
 #ifdef	__needed__
-LOCAL	int	flush_sony		__PR((SCSI *scgp, int track));
+LOCAL	int	flush_sony(SCSI *scgp, int track);
 #endif
-LOCAL	int	finalize_sony		__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	recover_sony		__PR((SCSI *scgp, cdr_t *dp, int track));
+LOCAL	int	finalize_sony(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	recover_sony(SCSI *scgp, cdr_t *dp, int track);
 #ifdef	__needed__
-LOCAL	int	set_wr_parameter_sony	__PR((SCSI *scgp, caddr_t bp, int size));
+LOCAL	int	set_wr_parameter_sony(SCSI *scgp, caddr_t bp, int size);
 #endif
-LOCAL	int	next_wr_addr_sony	__PR((SCSI *scgp, track_t *trackp, long *ap));
-LOCAL	int	reserve_track_sony	__PR((SCSI *scgp, unsigned long len));
-LOCAL	int	init_sony		__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	getdisktype_sony	__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	void	di_to_dstat_sony	__PR((struct sony_924_mode_page_22 *dip, dstat_t *dsp));
-LOCAL	int	speed_select_sony	__PR((SCSI *scgp, cdr_t *dp, int *speedp));
-LOCAL	int	next_writable_address_sony __PR((SCSI *scgp, long *ap, int track, int sectype, int tracktype));
-LOCAL	int	new_track_sony		__PR((SCSI *scgp, int track, int sectype, int tracktype));
-LOCAL	int	open_track_sony		__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	open_session_sony	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	abort_session_sony	__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	get_page22_sony		__PR((SCSI *scgp, char *mode));
-LOCAL	int	gen_cue_sony		__PR((track_t *trackp, void *vcuep, BOOL needgap));
-LOCAL	void	fillcue			__PR((struct sony_cue *cp, int ca, int tno, int idx, int dataform, int scms, msf_t *mp));
-LOCAL	int	send_cue_sony		__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	write_leadin_sony	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	sony_attach		__PR((SCSI *scgp, cdr_t *dp));
+LOCAL	int	next_wr_addr_sony(SCSI *scgp, track_t *trackp, long *ap);
+LOCAL	int	reserve_track_sony(SCSI *scgp, unsigned long len);
+LOCAL	int	init_sony(SCSI *scgp, cdr_t *dp);
+LOCAL	int	getdisktype_sony(SCSI *scgp, cdr_t *dp);
+LOCAL	void	di_to_dstat_sony(struct sony_924_mode_page_22 *dip, dstat_t *dsp);
+LOCAL	int	speed_select_sony(SCSI *scgp, cdr_t *dp, int *speedp);
+LOCAL	int	next_writable_address_sony(SCSI *scgp, long *ap, int track, int sectype, int tracktype);
+LOCAL	int	new_track_sony(SCSI *scgp, int track, int sectype, int tracktype);
+LOCAL	int	open_track_sony(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	open_session_sony(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	abort_session_sony(SCSI *scgp, cdr_t *dp);
+LOCAL	int	get_page22_sony(SCSI *scgp, char *mode);
+LOCAL	int	gen_cue_sony(track_t *trackp, void *vcuep, BOOL needgap);
+LOCAL	void	fillcue(struct sony_cue *cp, int ca, int tno, int idx, int dataform, int scms, msf_t *mp);
+LOCAL	int	send_cue_sony(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	write_leadin_sony(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	sony_attach(SCSI *scgp, cdr_t *dp);
 #ifdef	SONY_DEBUG
-LOCAL	void	print_sony_mp22		__PR((struct sony_924_mode_page_22 *xp, int len));
-LOCAL	void	print_sony_mp23		__PR((struct sony_924_mode_page_23 *xp, int len));
+LOCAL	void	print_sony_mp22(struct sony_924_mode_page_22 *xp, int len);
+LOCAL	void	print_sony_mp23(struct sony_924_mode_page_23 *xp, int len);
 #endif
-LOCAL	int	buf_cap_sony		__PR((SCSI *scgp, long *, long *));
+LOCAL	int	buf_cap_sony(SCSI *scgp, long *, long *);
 
 cdr_t	cdr_sony_cdu924 = {
 	0, 0, 0,
@@ -276,16 +276,13 @@ cdr_t	cdr_sony_cdu924 = {
 	cmd_dummy,					/* stats	*/
 	blank_dummy,
 	format_dummy,
-	(int(*)__PR((SCSI *, caddr_t, int, int)))NULL,	/* no OPC	*/
+	(int(*)(SCSI *, caddr_t, int, int))NULL,	/* no OPC	*/
 	cmd_dummy,					/* opt1		*/
 	cmd_dummy,					/* opt2		*/
 };
 
 LOCAL int
-write_start_sony(scgp, bp, size)
-	SCSI	*scgp;
-	caddr_t	bp;		/* address of CUE buffer */
-	int	size;		/* number of bytes in CUE buffer */
+write_start_sony(SCSI *scgp, caddr_t bp, int size)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -308,13 +305,8 @@ write_start_sony(scgp, bp, size)
 }
 
 LOCAL int
-write_continue_sony(scgp, bp, sectaddr, size, blocks, islast)
-	SCSI	*scgp;
-	caddr_t	bp;		/* address of buffer */
-	long	sectaddr;	/* disk address (sector) to put */
-	long	size;		/* number of bytes to transfer */
-	int	blocks;		/* sector count */
-	BOOL	islast;		/* last write for track */
+write_continue_sony(SCSI *scgp, caddr_t bp, long sectaddr, long size,
+		int blocks, BOOL islast)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -341,8 +333,7 @@ write_continue_sony(scgp, bp, sectaddr, size, blocks, islast)
 }
 
 LOCAL int
-discontinue_sony(scgp)
-	SCSI	*scgp;
+discontinue_sony(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -361,10 +352,7 @@ discontinue_sony(scgp)
 }
 
 LOCAL int
-write_track_sony(scgp, track, sectype)
-	SCSI	*scgp;
-	long	track;		/* track number 0 == new track */
-	int	sectype;	/* no sectype for Sony write track */
+write_track_sony(SCSI *scgp, long track, int sectype)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -385,10 +373,7 @@ write_track_sony(scgp, track, sectype)
 
 /* XXX NOCH NICHT FERTIG */
 LOCAL int
-close_track_sony(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+close_track_sony(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 	int	track = 0;
@@ -425,10 +410,7 @@ close_track_sony(scgp, dp, trackp)
 }
 
 LOCAL int
-finalize_sony(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+finalize_sony(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 	int	dummy = track_base(trackp)->tracktype & TOCF_DUMMY;
@@ -460,9 +442,7 @@ finalize_sony(scgp, dp, trackp)
 
 #ifdef	__needed__
 LOCAL int
-flush_sony(scgp, track)
-	SCSI	*scgp;
-	int	track;
+flush_sony(SCSI *scgp, int track)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -487,10 +467,7 @@ flush_sony(scgp, track)
 #endif
 
 LOCAL int
-recover_sony(scgp, dp, track)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	int	track;
+recover_sony(SCSI *scgp, cdr_t *dp, int track)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -511,10 +488,7 @@ recover_sony(scgp, dp, track)
 
 #ifdef	__needed__
 LOCAL int
-set_wr_parameter_sony(scgp, bp, size)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	size;
+set_wr_parameter_sony(SCSI *scgp, caddr_t bp, int size)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -537,10 +511,7 @@ set_wr_parameter_sony(scgp, bp, size)
 #endif
 
 LOCAL int
-next_wr_addr_sony(scgp, trackp, ap)
-	SCSI	*scgp;
-	track_t	*trackp;
-	long	*ap;
+next_wr_addr_sony(SCSI *scgp, track_t *trackp, long *ap)
 {
 	if (next_writable_address_sony(scgp, ap, 0, 0, 0) < 0)
 		return (-1);
@@ -548,9 +519,7 @@ next_wr_addr_sony(scgp, trackp, ap)
 }
 
 LOCAL int
-reserve_track_sony(scgp, len)
-	SCSI	*scgp;
-	unsigned long len;
+reserve_track_sony(SCSI *scgp, unsigned long len)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -570,9 +539,7 @@ reserve_track_sony(scgp, len)
 }
 
 LOCAL int
-init_sony(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+init_sony(SCSI *scgp, cdr_t *dp)
 {
 	return (speed_select_sony(scgp, dp, NULL));
 }
@@ -581,9 +548,7 @@ init_sony(scgp, dp)
 #define	IS(what, flag)	printf(_("  Is %s%s\n"), flag?"":_("not "), what);
 
 LOCAL int
-getdisktype_sony(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+getdisktype_sony(SCSI *scgp, cdr_t *dp)
 {
 	dstat_t	*dsp = dp->cdr_dstat;
 	long	dummy;
@@ -653,18 +618,12 @@ getdisktype_sony(scgp, dp)
 }
 
 LOCAL void
-di_to_dstat_sony(dip, dsp)
-	struct sony_924_mode_page_22	*dip;
-	dstat_t	*dsp;
+di_to_dstat_sony(struct sony_924_mode_page_22 *dip, dstat_t *dsp)
 {
 	msf_t	msf;
 
 	dsp->ds_diskid = a_to_u_4_byte(dip->disk_id_code);
-#ifdef	PROTOTYPES
 	if (dsp->ds_diskid != 0xFFFFFFFFUL)
-#else
-	if (dsp->ds_diskid != (Ulong)0xFFFFFFFF)
-#endif
 		dsp->ds_flags |= DSF_DID_V;
 	dsp->ds_diskstat = (dip->disk_status >> 6) & 0x03;
 #ifdef	XXX
@@ -716,10 +675,7 @@ int	sony_speeds[] = {
 };
 
 LOCAL int
-speed_select_sony(scgp, dp, speedp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	int	*speedp;
+speed_select_sony(SCSI *scgp, cdr_t *dp, int *speedp)
 {
 	struct cdd_52x_mode_data md;
 	int	count;
@@ -768,12 +724,8 @@ speed_select_sony(scgp, dp, speedp)
 }
 
 LOCAL int
-next_writable_address_sony(scgp, ap, track, sectype, tracktype)
-	SCSI	*scgp;
-	long	*ap;
-	int	track;
-	int	sectype;
-	int	tracktype;
+next_writable_address_sony(SCSI *scgp, long *ap, int track, int sectype,
+		int tracktype)
 {
 	struct	scsi_mode_page_header *mp;
 	char			mode[256];
@@ -810,11 +762,7 @@ next_writable_address_sony(scgp, ap, track, sectype, tracktype)
 
 
 LOCAL int
-new_track_sony(scgp, track, sectype, tracktype)
-	SCSI	*scgp;
-	int	track;
-	int	sectype;
-	int	tracktype;
+new_track_sony(SCSI *scgp, int track, int sectype, int tracktype)
 {
 	struct	scsi_mode_page_header *mp;
 	char			mode[256];
@@ -883,10 +831,7 @@ new_track_sony(scgp, track, sectype, tracktype)
 }
 
 LOCAL int
-open_track_sony(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t *trackp;
+open_track_sony(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	if (!is_tao(trackp) && !is_packet(trackp)) {
 		if (trackp->pregapsize > 0 && (trackp->flags & TI_PREGAP) == 0) {
@@ -928,10 +873,7 @@ open_track_sony(scgp, dp, trackp)
 }
 
 LOCAL int
-open_session_sony(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+open_session_sony(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	struct	scsi_mode_page_header *mp;
 	char			mode[256];
@@ -992,17 +934,13 @@ open_session_sony(scgp, dp, trackp)
 }
 
 LOCAL int
-abort_session_sony(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+abort_session_sony(SCSI *scgp, cdr_t *dp)
 {
 	return (discontinue_sony(scgp));
 }
 
 LOCAL int
-get_page22_sony(scgp, mode)
-	SCSI	*scgp;
-	char	*mode;
+get_page22_sony(SCSI *scgp, char *mode)
 {
 	struct	scsi_mode_page_header *mp;
 	int	len = 0x30;
@@ -1055,10 +993,7 @@ LOCAL Uchar	db2df[] = {
 };
 
 LOCAL int
-gen_cue_sony(trackp, vcuep, needgap)
-	track_t	*trackp;
-	void	*vcuep;
-	BOOL	needgap;
+gen_cue_sony(track_t *trackp, void *vcuep, BOOL needgap)
 {
 	int	tracks = trackp->tracks;
 	int	i;
@@ -1168,14 +1103,8 @@ gen_cue_sony(trackp, vcuep, needgap)
 
 
 LOCAL void
-fillcue(cp, ca, tno, idx, dataform, scms, mp)
-	struct sony_cue *cp;	/* The target cue entry		*/
-	int	ca;		/* Control/adr for this entry	*/
-	int	tno;		/* Track number for this entry	*/
-	int	idx;		/* Index for this entry		*/
-	int	dataform;	/* Data format for this entry	*/
-	int	scms;		/* Serial copy management	*/
-	msf_t	*mp;		/* MSF value for this entry	*/
+fillcue(struct sony_cue *cp, int ca, int tno, int idx, int dataform,
+		int scms, msf_t *mp)
 {
 	cp->cs_ctladr = ca;
 	if (tno <= 99)
@@ -1191,10 +1120,7 @@ fillcue(cp, ca, tno, idx, dataform, scms, mp)
 }
 
 LOCAL int
-send_cue_sony(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+send_cue_sony(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	struct sony_cue *cp;
 	int		ncue;
@@ -1237,10 +1163,7 @@ send_cue_sony(scgp, dp, trackp)
 }
 
 LOCAL int
-write_leadin_sony(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t *trackp;
+write_leadin_sony(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	Uint	i;
 	long	startsec = 0L;
@@ -1337,9 +1260,7 @@ static const char *sd_cdu_924_error_str[] = {
 };
 
 LOCAL int
-sony_attach(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+sony_attach(SCSI *scgp, cdr_t *dp)
 {
 	if (scgp->inq != NULL) {
 		if (strbeg("CD-R   CDU94", scgp->inq->inq_prod_ident)) {
@@ -1352,9 +1273,7 @@ sony_attach(scgp, dp)
 
 #ifdef	SONY_DEBUG
 LOCAL void
-print_sony_mp22(xp, len)
-	struct sony_924_mode_page_22	*xp;
-	int				len;
+print_sony_mp22(struct sony_924_mode_page_22 *xp, int len)
 {
 	printf("disk style: %X\n", xp->disk_style);
 	printf("disk type: %X\n", xp->disk_type);
@@ -1372,9 +1291,7 @@ print_sony_mp22(xp, len)
 }
 
 LOCAL void
-print_sony_mp23(xp, len)
-	struct sony_924_mode_page_23	*xp;
-	int				len;
+print_sony_mp23(struct sony_924_mode_page_23 *xp, int len)
 {
 	printf("len: %d\n", len);
 
@@ -1398,10 +1315,7 @@ print_sony_mp23(xp, len)
 #endif
 
 LOCAL int
-buf_cap_sony(scgp, sp, fp)
-	SCSI	*scgp;
-	long	*sp;	/* Size pointer */
-	long	*fp;	/* Free pointer */
+buf_cap_sony(SCSI *scgp, long *sp, long *fp)
 {
 	char	resp[8];
 	Ulong	freespace;

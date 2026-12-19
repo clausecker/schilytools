@@ -39,23 +39,22 @@ static	UConst char sccsid[] =
 extern	int	debug;
 extern	int	xdebug;
 
-LOCAL	int	auinfopen	__PR((char *name));
-EXPORT	BOOL	auinfosize	__PR((char *name, track_t *trackp));
-EXPORT	BOOL	auinfhidden	__PR((char *name, int track, track_t *trackp));
-EXPORT	void	auinfo		__PR((char *name, int track, track_t *trackp));
-EXPORT	textptr_t *gettextptr	__PR((int track, track_t *trackp));
-LOCAL	char 	*savestr	__PR((char *name));
-LOCAL	char 	*readtag	__PR((char *name));
-LOCAL	char 	*readtstr	__PR((char *name));
-EXPORT	void	setmcn		__PR((char *mcn, track_t *trackp));
-LOCAL	void	isrc_illchar	__PR((char *isrc, int c));
-EXPORT	void	setisrc		__PR((char *isrc, track_t *trackp));
-EXPORT	void	setindex	__PR((char *tindex, track_t *trackp));
+LOCAL	int	auinfopen(char *name);
+EXPORT	BOOL	auinfosize(char *name, track_t *trackp);
+EXPORT	BOOL	auinfhidden(char *name, int track, track_t *trackp);
+EXPORT	void	auinfo(char *name, int track, track_t *trackp);
+EXPORT	textptr_t *gettextptr(int track, track_t *trackp);
+LOCAL	char	*savestr(char *name);
+LOCAL	char	*readtag(char *name);
+LOCAL	char	*readtstr(char *name);
+EXPORT	void	setmcn(char *mcn, track_t *trackp);
+LOCAL	void	isrc_illchar(char *isrc, int c);
+EXPORT	void	setisrc(char *isrc, track_t *trackp);
+EXPORT	void	setindex(char *tindex, track_t *trackp);
 
 #ifdef	XXX
-main(ac, av)
-	int	ac;
-	char	*av[];
+int
+main(int ac, char *av[])
 {
 /*	auinfo("/etc/default/cdrecord");*/
 /*	auinfo("/mnt2/CD3/audio_01.inf");*/
@@ -64,8 +63,7 @@ main(ac, av)
 #endif
 
 LOCAL int
-auinfopen(name)
-	char	*name;
+auinfopen(char *name)
 {
 	char	infname[1024];
 	char	*p;
@@ -81,9 +79,7 @@ auinfopen(name)
 }
 
 EXPORT BOOL
-auinfosize(name, trackp)
-	char	*name;
-	track_t	*trackp;
+auinfosize(char *name, track_t *trackp)
 {
 	const	char	*p;
 	const	char	*tlp;
@@ -160,10 +156,7 @@ auinfosize(name, trackp)
 }
 
 EXPORT BOOL
-auinfhidden(name, track, trackp)
-	char	*name;
-	int	track;
-	track_t	*trackp;
+auinfhidden(char *name, int track, track_t *trackp)
 {
 	char	*p;
 	long	l;
@@ -194,10 +187,7 @@ auinfhidden(name, track, trackp)
 }
 
 EXPORT void
-auinfo(name, track, trackp)
-	char	*name;
-	int	track;
-	track_t	*trackp;
+auinfo(char *name, int track, track_t *trackp)
 {
 	char	*p;
 	track_t	*tp = &trackp[track];
@@ -377,9 +367,7 @@ auinfo(name, track, trackp)
 }
 
 EXPORT textptr_t *
-gettextptr(track, trackp)
-	int	track;
-	track_t	*trackp;
+gettextptr(int track, track_t *trackp)
 {
 	register textptr_t *txp;
 
@@ -395,8 +383,7 @@ gettextptr(track, trackp)
 }
 
 LOCAL char *
-savestr(str)
-	char	*str;
+savestr(char *str)
 {
 	char	*ret;
 
@@ -409,8 +396,7 @@ savestr(str)
 }
 
 LOCAL char *
-readtag(name)
-	char	*name;
+readtag(char *name)
 {
 	register char	*p;
 
@@ -425,8 +411,7 @@ readtag(name)
 }
 
 LOCAL char *
-readtstr(name)
-	char	*name;
+readtstr(char *name)
 {
 	register char	*p;
 	register char	*p2;
@@ -449,9 +434,7 @@ readtstr(name)
  * Media catalog number is a 13 digit number.
  */
 EXPORT void
-setmcn(mcn, trackp)
-	char	*mcn;
-	track_t	*trackp;
+setmcn(char *mcn, track_t *trackp)
 {
 	register char	*p;
 
@@ -473,9 +456,7 @@ setmcn(mcn, trackp)
 LOCAL	char	upper[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 LOCAL void
-isrc_illchar(isrc, c)
-	char	*isrc;
-	int	c;
+isrc_illchar(char *isrc, int c)
 {
 	errmsgno(EX_BAD, _("ISRC '%s' contains illegal character '%c'.\n"), isrc, c);
 }
@@ -491,9 +472,7 @@ isrc_illchar(isrc, c)
  *	CC-OOO-YY-SSSSS
  */
 EXPORT void
-setisrc(isrc, trackp)
-	char	*isrc;
-	track_t	*trackp;
+setisrc(char *isrc, track_t *trackp)
 {
 	char	ibuf[13];
 	char	*ip;
@@ -571,9 +550,7 @@ illchar:
 }
 
 EXPORT void
-setindex(tindex, trackp)
-	char	*tindex;
-	track_t	*trackp;
+setindex(char *tindex, track_t *trackp)
 {
 	char	*p;
 	int	i;

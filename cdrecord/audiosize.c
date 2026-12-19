@@ -91,28 +91,19 @@ typedef struct {
 				((((unsigned char *)a)[0]	& 0xFF) | \
 				(((unsigned char *)a)[1] << 8	& 0xFF00)))
 
-#ifdef	__STDC__
 #define	le_a_to_u_long(a)	((unsigned long) \
 				((((unsigned char *)a)[0]	& 0xFF) | \
 				(((unsigned  char *)a)[1] << 8	& 0xFF00) | \
 				(((unsigned  char *)a)[2] << 16	& 0xFF0000) | \
 				(((unsigned  char *)a)[3] << 24	& 0xFF000000UL)))
-#else
-#define	le_a_to_u_long(a)	((unsigned long) \
-				((((unsigned char *)a)[0]	& 0xFF) | \
-				(((unsigned  char *)a)[1] << 8	& 0xFF00) | \
-				(((unsigned  char *)a)[2] << 16	& 0xFF0000) | \
-				(((unsigned  char *)a)[3] << 24	& 0xFF000000)))
-#endif
 
-EXPORT	BOOL	is_auname	__PR((const char *name));
-EXPORT	off_t	ausize		__PR((int f));
-EXPORT	BOOL	is_wavname	__PR((const char *name));
-EXPORT	off_t	wavsize		__PR((int f));
+EXPORT	BOOL	is_auname(const char *name);
+EXPORT	off_t	ausize(int f);
+EXPORT	BOOL	is_wavname(const char *name);
+EXPORT	off_t	wavsize(int f);
 
 EXPORT	BOOL
-is_auname(name)
-	const	char	*name;
+is_auname(const char *name)
 {
 	const	char	*p;
 
@@ -125,8 +116,7 @@ is_auname(name)
  * Read Sun audio header, leave file seek pointer past auheader.
  */
 EXPORT off_t
-ausize(f)
-	int	f;
+ausize(int f)
 {
 	sun_au_t	hdr;
 	struct stat	sb;
@@ -187,8 +177,7 @@ err:
 }
 
 EXPORT	BOOL
-is_wavname(name)
-	const	char	*name;
+is_wavname(const char *name)
 {
 	const	char	*p;
 
@@ -201,8 +190,7 @@ is_wavname(name)
  * Read WAV header, leave file seek pointer past WAV header.
  */
 EXPORT off_t
-wavsize(f)
-	int	f;
+wavsize(int f)
 {
 	chunk_t		chunk;
 	riff_chunk	riff;

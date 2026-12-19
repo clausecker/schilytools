@@ -55,15 +55,13 @@ LOCAL xio_t	*x_root = &x_stdin;
 LOCAL xio_t	**x_tail = NULL;
 
 
-LOCAL	xio_t	*xnewnode	__PR((char *name));
-EXPORT	void	*xopen		__PR((char *name, int oflag, int mode,
-								int xflags));
-EXPORT	off_t	xmarkpos	__PR((void *vp));
-EXPORT	int	xclose		__PR((void *vp));
+LOCAL	xio_t	*xnewnode(char *name);
+EXPORT	void	*xopen(char *name, int oflag, int mode, int xflags);
+EXPORT	off_t	xmarkpos(void *vp);
+EXPORT	int	xclose(void *vp);
 
 LOCAL xio_t *
-xnewnode(name)
-	char	*name;
+xnewnode(char *name)
 {
 	xio_t	*xp;
 
@@ -87,11 +85,7 @@ xnewnode(name)
 }
 
 EXPORT void *
-xopen(name, oflag, mode, xflags)
-	char	*name;
-	int	oflag;
-	int	mode;
-	int	xflags;
+xopen(char *name, int oflag, int mode, int xflags)
 {
 	int	f;
 	xio_t	*xp;
@@ -136,8 +130,7 @@ xopen(name, oflag, mode, xflags)
 }
 
 EXPORT off_t
-xmarkpos(vp)
-	void	*vp;
+xmarkpos(void *vp)
 {
 	xio_t	*xp = vp;
 	off_t	off = (off_t)0;
@@ -158,8 +151,7 @@ xmarkpos(vp)
 }
 
 EXPORT int
-xclose(vp)
-	void	*vp;
+xclose(void *vp)
 {
 	xio_t	*xp = vp;
 	xio_t	*pp = x_root;

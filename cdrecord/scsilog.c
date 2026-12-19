@@ -41,22 +41,16 @@ static	UConst char sccsid[] =
 
 extern	int	lverbose;
 
-EXPORT	int	log_sense		__PR((SCSI *scgp, caddr_t bp, int cnt, int page, int pc, int pp));
-EXPORT	BOOL	has_log_page		__PR((SCSI *scgp, int page, int pc));
-EXPORT	int	get_log			__PR((SCSI *scgp, caddr_t bp, int *lenp, int page, int pc, int pp));
-EXPORT	void	print_logpages		__PR((SCSI *scgp));
+EXPORT	int	log_sense(SCSI *scgp, caddr_t bp, int cnt, int page, int pc, int pp);
+EXPORT	BOOL	has_log_page(SCSI *scgp, int page, int pc);
+EXPORT	int	get_log(SCSI *scgp, caddr_t bp, int *lenp, int page, int pc, int pp);
+EXPORT	void	print_logpages(SCSI *scgp);
 
 /*
  * Currently not implemented: PPC, SP
  */
 EXPORT int
-log_sense(scgp, bp, cnt, page, pc, pp)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
-	int	page;	/* Page code */
-	int	pc;	/* Page control */
-	int	pp;	/* Parameter Pointer */
+log_sense(SCSI *scgp, caddr_t bp, int cnt, int page, int pc, int pp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -83,10 +77,7 @@ log_sense(scgp, bp, cnt, page, pc, pp)
 }
 
 EXPORT BOOL
-has_log_page(scgp, page, pc)
-	SCSI	*scgp;
-	int	page;
-	int	pc;
+has_log_page(SCSI *scgp, int page, int pc)
 {
 	Uchar	log[0x3F + sizeof (scsi_log_hdr)];
 	int	len;
@@ -117,13 +108,7 @@ has_log_page(scgp, page, pc)
 }
 
 EXPORT int
-get_log(scgp, bp, lenp, page, pc, pp)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	*lenp;
-	int	page;
-	int	pc;
-	int	pp;
+get_log(SCSI *scgp, caddr_t bp, int *lenp, int page, int pc, int pp)
 {
 	Uchar		log[sizeof (scsi_log_hdr)];
 	scsi_log_hdr	*hp = (scsi_log_hdr *)log;
@@ -143,8 +128,7 @@ get_log(scgp, bp, lenp, page, pc, pp)
 }
 
 EXPORT void
-print_logpages(scgp)
-	SCSI	*scgp;
+print_logpages(SCSI *scgp)
 {
 	Uchar	log[0x3F + sizeof (scsi_log_hdr)];
 	int	len;

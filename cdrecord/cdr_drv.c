@@ -70,20 +70,20 @@ extern	cdr_t	cdr_cdr_simul;
 extern	cdr_t	cdr_dvd_simul;
 extern	cdr_t	cdr_bd_simul;
 
-EXPORT	cdr_t 	*drive_identify		__PR((SCSI *scgp, cdr_t *, struct scsi_inquiry *ip));
-EXPORT	int	drive_attach		__PR((SCSI *scgp, cdr_t *));
-EXPORT	int	attach_unknown		__PR((void));
-EXPORT	int	blank_dummy		__PR((SCSI *scgp, cdr_t *, long addr, int blanktype));
-EXPORT	int	blank_simul		__PR((SCSI *scgp, cdr_t *, long addr, int blanktype));
-EXPORT	int	format_dummy		__PR((SCSI *scgp, cdr_t *, int fmtflags));
-EXPORT	int	drive_getdisktype	__PR((SCSI *scgp, cdr_t *dp));
-EXPORT	int	cmd_ill			__PR((SCSI *scgp));
-EXPORT	int	cmd_dummy		__PR((SCSI *scgp, cdr_t *));
-EXPORT	int	no_sendcue		__PR((SCSI *scgp, cdr_t *, track_t *trackp));
-EXPORT	int	no_diskstatus		__PR((SCSI *scgp, cdr_t *));
-EXPORT	int	buf_dummy		__PR((SCSI *scgp, long *sp, long *fp));
-EXPORT	BOOL	set_cdrcmds		__PR((char *name, cdr_t **dpp));
-EXPORT	cdr_t	*get_cdrcmds		__PR((SCSI *scgp));
+EXPORT	cdr_t	*drive_identify(SCSI *scgp, cdr_t *, struct scsi_inquiry *ip);
+EXPORT	int	drive_attach(SCSI *scgp, cdr_t *);
+EXPORT	int	attach_unknown(void);
+EXPORT	int	blank_dummy(SCSI *scgp, cdr_t *, long addr, int blanktype);
+EXPORT	int	blank_simul(SCSI *scgp, cdr_t *, long addr, int blanktype);
+EXPORT	int	format_dummy(SCSI *scgp, cdr_t *, int fmtflags);
+EXPORT	int	drive_getdisktype(SCSI *scgp, cdr_t *dp);
+EXPORT	int	cmd_ill(SCSI *scgp);
+EXPORT	int	cmd_dummy(SCSI *scgp, cdr_t *);
+EXPORT	int	no_sendcue(SCSI *scgp, cdr_t *, track_t *trackp);
+EXPORT	int	no_diskstatus(SCSI *scgp, cdr_t *);
+EXPORT	int	buf_dummy(SCSI *scgp, long *sp, long *fp);
+EXPORT	BOOL	set_cdrcmds(char *name, cdr_t **dpp);
+EXPORT	cdr_t	*get_cdrcmds(SCSI *scgp);
 
 /*
  * List of CD-R drivers
@@ -123,46 +123,33 @@ cdr_t	*drivers[] = {
 };
 
 EXPORT cdr_t *
-drive_identify(scgp, dp, ip)
-	SCSI			*scgp;
-	cdr_t			*dp;
-	struct scsi_inquiry	*ip;
+drive_identify(SCSI *scgp, cdr_t *dp, struct scsi_inquiry *ip)
 {
 	return (dp);
 }
 
 EXPORT int
-drive_attach(scgp, dp)
-	SCSI			*scgp;
-	cdr_t			*dp;
+drive_attach(SCSI *scgp, cdr_t *dp)
 {
 	return (0);
 }
 
 EXPORT int
-attach_unknown()
+attach_unknown(void)
 {
 	errmsgno(EX_BAD, _("Unsupported drive type\n"));
 	return (-1);
 }
 
 EXPORT int
-blank_dummy(scgp, dp, addr, blanktype)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	long	addr;
-	int	blanktype;
+blank_dummy(SCSI *scgp, cdr_t *dp, long addr, int blanktype)
 {
 	printf(_("This drive or media does not support the 'BLANK media' command\n"));
 	return (-1);
 }
 
 EXPORT int
-blank_simul(scgp, dp, addr, blanktype)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	long	addr;
-	int	blanktype;
+blank_simul(SCSI *scgp, cdr_t *dp, long addr, int blanktype)
 {
 	track_t	*trackp = dp->cdr_dstat->ds_trackp;
 	int	secsize = trackp->secsize;
@@ -201,72 +188,54 @@ blank_simul(scgp, dp, addr, blanktype)
 }
 
 EXPORT int
-format_dummy(scgp, dp, fmtflags)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	int	fmtflags;
+format_dummy(SCSI *scgp, cdr_t *dp, int fmtflags)
 {
 	printf(_("This drive or media does not support the 'FORMAT media' command\n"));
 	return (-1);
 }
 
 EXPORT int
-drive_getdisktype(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+drive_getdisktype(SCSI *scgp, cdr_t *dp)
 {
 /*	dstat_t	*dsp = dp->cdr_dstat;*/
 	return (0);
 }
 
 EXPORT int
-cmd_ill(scgp)
-	SCSI	*scgp;
+cmd_ill(SCSI *scgp)
 {
 	errmsgno(EX_BAD, _("Unspecified command not implemented for this drive.\n"));
 	return (-1);
 }
 
 EXPORT int
-cmd_dummy(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+cmd_dummy(SCSI *scgp, cdr_t *dp)
 {
 	return (0);
 }
 
 EXPORT int
-no_sendcue(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+no_sendcue(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	errmsgno(EX_BAD, _("SAO writing not available or not implemented for this drive.\n"));
 	return (-1);
 }
 
 EXPORT int
-no_diskstatus(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+no_diskstatus(SCSI *scgp, cdr_t *dp)
 {
 	errmsgno(EX_BAD, _("Printing of disk status not implemented for this drive.\n"));
 	return (-1);
 }
 
 EXPORT int
-buf_dummy(scgp, sp, fp)
-	SCSI	*scgp;
-	long	*sp;
-	long	*fp;
+buf_dummy(SCSI *scgp, long *sp, long *fp)
 {
 	return (-1);
 }
 
 EXPORT BOOL
-set_cdrcmds(name, dpp)
-	char	*name;
-	cdr_t	**dpp;
+set_cdrcmds(char *name, cdr_t **dpp)
 {
 	cdr_t	**d;
 	int	n;
@@ -299,8 +268,7 @@ set_cdrcmds(name, dpp)
 }
 
 EXPORT cdr_t *
-get_cdrcmds(scgp)
-	SCSI	*scgp;
+get_cdrcmds(SCSI *scgp)
 {
 	cdr_t	*dp = (cdr_t *)0;
 	cdr_t	*odp = (cdr_t *)0;

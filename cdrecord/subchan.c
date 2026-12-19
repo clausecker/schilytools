@@ -36,28 +36,28 @@ static	UConst char sccsid[] =
 #include "cdrecord.h"
 #include "crc16.h"
 
-EXPORT	int	do_leadin	__PR((track_t *trackp));
-EXPORT	int	write_leadin	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp, int leadinstart));
-EXPORT	int	write_leadout	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-EXPORT	void	fillsubch	__PR((track_t *trackp, Uchar *sp, int secno, int nsecs));
-EXPORT	void	filltpoint	__PR((Uchar *sub, int ctrl_adr, int point, msf_t *mp));
-EXPORT	void	fillttime	__PR((Uchar *sub, msf_t *mp));
-LOCAL	void	filldsubq	__PR((Uchar *sub, int ca, int t, int i, msf_t *mrp, msf_t *mp));
-LOCAL	void	fillmcn		__PR((Uchar *sub, Uchar *mcn));
-LOCAL	void	fillisrc	__PR((Uchar *sub, Uchar *isrc));
-LOCAL	int	ascii2q		__PR((int c));
-LOCAL	void	qpto16		__PR((Uchar *sub, Uchar *subq, int dop));
-EXPORT	void	qpto96		__PR((Uchar *sub, Uchar *subq, int dop));
-EXPORT	void	addrw		__PR((Uchar *sub, Uchar	*subrwptr));
-EXPORT	void	qwto16		__PR((Uchar *subq, Uchar *subptr));
-EXPORT	void	subrecodesecs	__PR((track_t *trackp, Uchar *bp, int address, int nsecs));
+EXPORT	int	do_leadin(track_t *trackp);
+EXPORT	int	write_leadin(SCSI *scgp, cdr_t *dp, track_t *trackp, int leadinstart);
+EXPORT	int	write_leadout(SCSI *scgp, cdr_t *dp, track_t *trackp);
+EXPORT	void	fillsubch(track_t *trackp, Uchar *sp, int secno, int nsecs);
+EXPORT	void	filltpoint(Uchar *sub, int ctrl_adr, int point, msf_t *mp);
+EXPORT	void	fillttime(Uchar *sub, msf_t *mp);
+LOCAL	void	filldsubq(Uchar *sub, int ca, int t, int i, msf_t *mrp, msf_t *mp);
+LOCAL	void	fillmcn(Uchar *sub, Uchar *mcn);
+LOCAL	void	fillisrc(Uchar *sub, Uchar *isrc);
+LOCAL	int	ascii2q(int c);
+LOCAL	void	qpto16(Uchar *sub, Uchar *subq, int dop);
+EXPORT	void	qpto96(Uchar *sub, Uchar *subq, int dop);
+EXPORT	void	addrw(Uchar *sub, Uchar	*subrwptr);
+EXPORT	void	qwto16(Uchar *subq, Uchar *subptr);
+EXPORT	void	subrecodesecs(track_t *trackp, Uchar *bp, int address, int nsecs);
 #ifdef	DO_SUBINTERLEAVE
-LOCAL	void	subinterleave	__PR((Uchar *sub));
+LOCAL	void	subinterleave(Uchar *sub);
 #endif
 
 /*#define	TEST_CRC*/
 #ifdef	TEST_CRC
-LOCAL	void	testcrc		__PR((void));
+LOCAL	void	testcrc(void);
 #endif
 
 /*Die 96 Bits == 12 Bytes haben folgendes Aussehen:*/
@@ -87,8 +87,7 @@ extern	int	xdebug;
  * Prepare master sunchannel data for RAW TOC.
  */
 EXPORT int
-do_leadin(trackp)
-	track_t	*trackp;
+do_leadin(track_t *trackp)
 {
 	int	tracks = trackp->tracks;
 	msf_t	m;
@@ -178,11 +177,7 @@ do_leadin(trackp)
  * subchannel frames for the lead-in.
  */
 EXPORT int
-write_leadin(scgp, dp, trackp, leadinstart)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
-	int	leadinstart;
+write_leadin(SCSI *scgp, cdr_t *dp, track_t *trackp, int leadinstart)
 {
 	msf_t	m;
 	int	i;
@@ -293,10 +288,7 @@ write_leadin(scgp, dp, trackp, leadinstart)
  * Write Track 0xAA (lead-out)
  */
 EXPORT int
-write_leadout(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+write_leadout(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	int	tracks = trackp->tracks;
 	msf_t	m;
@@ -403,11 +395,7 @@ write_leadout(scgp, dp, trackp)
  * the data part of a CD (bewteen lead-in and lead-out).
  */
 EXPORT void
-fillsubch(trackp, sp, secno, nsecs)
-	track_t	*trackp;
-	Uchar	*sp;	/* Sector data pointer	*/
-	int	secno;	/* Starting sector #	*/
-	int	nsecs;	/* # of sectors to fill	*/
+fillsubch(track_t *trackp, Uchar *sp, int secno, int nsecs)
 {
 	msf_t	m;
 	msf_t	mr;
@@ -576,11 +564,7 @@ static	Uchar	lastindex = 255;
  * Ax Werte einfüllen.
  */
 EXPORT void
-filltpoint(sub, ctrl_adr, point, mp)
-	Uchar	*sub;
-	int	ctrl_adr;
-	int	point;
-	msf_t	*mp;
+filltpoint(Uchar *sub, int ctrl_adr, int point, msf_t *mp)
 {
 	sub[0] = ctrl_adr;
 	sub[2] = point;
@@ -594,9 +578,7 @@ filltpoint(sub, ctrl_adr, point, mp)
  * Aktuelle Zeit in TOC Sub-Q einfüllen.
  */
 EXPORT void
-fillttime(sub, mp)
-	Uchar	*sub;
-	msf_t	*mp;
+fillttime(Uchar *sub, msf_t *mp)
 {
 	sub[3] = to_bcd(mp->msf_min);
 	sub[4] = to_bcd(mp->msf_sec);
@@ -607,13 +589,7 @@ fillttime(sub, mp)
  * Q-Sub in Datenbereich füllen.
  */
 LOCAL void
-filldsubq(sub, ca, t, i, mrp, mp)
-	Uchar	*sub;
-	int	ca;	/* Control/Addr	*/
-	int	t;	/* Track	*/
-	int	i;	/* Index	*/
-	msf_t	*mrp;	/* Relative time*/
-	msf_t	*mp;	/* Absolute time*/
+filldsubq(Uchar *sub, int ca, int t, int i, msf_t *mrp, msf_t *mp)
 {
 	sub[0] = ca;
 	sub[1] = to_bcd(t);
@@ -632,9 +608,7 @@ filldsubq(sub, ca, t, i, mrp, mp)
  * MCN konvertieren und in Sub-Q einfüllen.
  */
 LOCAL void
-fillmcn(sub, mcn)
-	Uchar	*sub;
-	Uchar	*mcn;
+fillmcn(Uchar *sub, Uchar *mcn)
 {
 	register int	i;
 	register int	c;
@@ -666,9 +640,7 @@ fillmcn(sub, mcn)
  * ISRC konvertieren und in Sub-Q einfüllen.
  */
 LOCAL void
-fillisrc(sub, isrc)
-	Uchar	*sub;
-	Uchar	*isrc;
+fillisrc(Uchar *sub, Uchar *isrc)
 {
 	register int	i;
 	register int	j;
@@ -715,8 +687,7 @@ fillisrc(sub, isrc)
  * ASCII -> Sub-Q ISRC code conversion
  */
 LOCAL int
-ascii2q(c)
-	int	c;
+ascii2q(int c)
 {
 	if (c >= '0' && c <= '9')
 		return (c - '0');
@@ -731,10 +702,7 @@ ascii2q(c)
  * OUT: sub, IN: subqptr
  */
 LOCAL void
-qpto16(sub, subqptr, dop)
-	Uchar	*sub;
-	Uchar	*subqptr;
-	int	dop;
+qpto16(Uchar *sub, Uchar *subqptr, int dop)
 {
 	if (sub != subqptr)
 		movebytes(subqptr, sub, 12);
@@ -753,10 +721,7 @@ qpto16(sub, subqptr, dop)
  * OUT: sub, IN: subqptr
  */
 EXPORT void
-qpto96(sub, subqptr, dop)
-	Uchar	*sub;
-	Uchar	*subqptr;
-	int	dop;
+qpto96(Uchar *sub, Uchar *subqptr, int dop)
 {
 	Uchar	tmp[16];
 	Uchar	*p;
@@ -824,9 +789,7 @@ qpto96(sub, subqptr, dop)
  * OUT: sub, IN: subrwptr
  */
 EXPORT void
-addrw(sub, subrwptr)
-	register Uchar	*sub;
-	register Uchar	*subrwptr;
+addrw(register Uchar *sub, register Uchar *subrwptr)
 {
 	register int	i;
 
@@ -843,9 +806,7 @@ addrw(sub, subrwptr)
  * OUT: subq, IN: subptr
  */
 EXPORT void
-qwto16(subq, subptr)
-	Uchar	*subq;
-	Uchar	*subptr;
+qwto16(Uchar *subq, Uchar *subptr)
 {
 	register int	i;
 	register int	np = 0;
@@ -896,11 +857,7 @@ qwto16(subq, subptr)
  * Recode subchannels of sectors from 2352 + 96 bytes to 2352 + 16 bytes
  */
 EXPORT void
-subrecodesecs(trackp, bp, address, nsecs)
-	track_t	*trackp;
-	Uchar	*bp;
-	int	address;
-	int	nsecs;
+subrecodesecs(track_t *trackp, Uchar *bp, int address, int nsecs)
 {
 	bp += 2352;
 	while (--nsecs >= 0) {
@@ -911,11 +868,7 @@ subrecodesecs(trackp, bp, address, nsecs)
 
 #ifndef	HAVE_LIB_EDC_ECC
 EXPORT void
-encsectors(trackp, bp, address, nsecs)
-	track_t	*trackp;
-	Uchar	*bp;
-	int	address;
-	int	nsecs;
+encsectors(track_t *trackp, Uchar *bp, int address, int nsecs)
 {
 	int	sectype = trackp->sectype;
 
@@ -926,11 +879,7 @@ encsectors(trackp, bp, address, nsecs)
 }
 
 EXPORT void
-scrsectors(trackp, bp, address, nsecs)
-	track_t	*trackp;
-	Uchar	*bp;
-	int	address;
-	int	nsecs;
+scrsectors(track_t *trackp, Uchar *bp, int address, int nsecs)
 {
 	comerrno(EX_BAD, _("Cannot write in clone RAW mode.\n"));
 }
@@ -958,18 +907,17 @@ Uchar	tq[12] = { 0x01, 0x00, 0xA0, 0x98, 0x06, 0x12, 0x00, 0x01, 0x00, 0x00, 0xE
 
 */
 
-LOCAL	int	b	__PR((int bcd));
+LOCAL	int	b(int bcd);
 
 
 LOCAL int
-b(bcd)
-	int	bcd;
+b(int bcd)
 {
 	return ((bcd & 0x0F) + 10 * (((bcd)>> 4) & 0x0F));
 }
 
 LOCAL void
-testcrc()
+testcrc(void)
 {
 	struct q q;
 	int	ocrc;
@@ -1021,8 +969,7 @@ delay index mod 8
  * Sub 96 Bytes Interleave
  */
 LOCAL void
-subinterleave(sub)
-	Uchar	*sub;
+subinterleave(Uchar *sub)
 {
 	Uchar	*p;
 	int	i;

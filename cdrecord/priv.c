@@ -36,24 +36,24 @@ static	UConst char sccsid[] =
 #endif
 
 #ifdef	CDDA2WAV
-EXPORT	void	priv_init	__PR((void));
-EXPORT	void	priv_on		__PR((void));
-EXPORT	void	priv_off	__PR((void));
+EXPORT	void	priv_init(void);
+EXPORT	void	priv_on(void);
+EXPORT	void	priv_off(void);
 #endif
 #if	defined(CDRECORD) || defined(READCD)
-EXPORT	void	priv_drop	__PR((void));
-EXPORT	BOOL	priv_from_priv	__PR((void));
+EXPORT	void	priv_drop(void);
+EXPORT	BOOL	priv_from_priv(void);
 #endif
-EXPORT	BOOL	priv_eff_priv	__PR((int pname));
+EXPORT	BOOL	priv_eff_priv(int pname);
 #ifdef	HAVE_SOLARIS_PPRIV
-LOCAL	BOOL	priv_eff	__PR((const char *pname));
+LOCAL	BOOL	priv_eff(const char *pname);
 #endif
 #ifdef	HAVE_LINUX_CAPS
-LOCAL	BOOL	priv_eff	__PR((int pname));
+LOCAL	BOOL	priv_eff(int pname);
 #endif
 
 #ifdef	HAVE_SOLARIS_PPRIV
-EXPORT	void	do_pfexec	__PR((int ac, char *av[], ...));
+EXPORT	void	do_pfexec(int ac, char *av[], ...);
 #endif
 
 /*
@@ -95,7 +95,7 @@ EXPORT	void	do_pfexec	__PR((int ac, char *av[], ...));
  * -	Remove all effective privileges that are not needed all the time
  */
 EXPORT void
-priv_init()
+priv_init(void)
 {
 #ifdef	HAVE_PRIV_SET
 	/*
@@ -139,7 +139,7 @@ priv_init()
  * Get back those effective privileges that are needed for parts of the time
  */
 EXPORT void
-priv_on()
+priv_on(void)
 {
 #ifdef	HAVE_PRIV_SET
 	/*
@@ -177,7 +177,7 @@ priv_on()
  * Get rid of those effective privileges that are needed for parts of the time
  */
 EXPORT void
-priv_off()
+priv_off(void)
 {
 #ifdef	HAVE_PRIV_SET
 	/*
@@ -217,7 +217,7 @@ priv_off()
  * Drop all privileges that are no longer needed after startup
  */
 EXPORT void
-priv_drop()
+priv_drop(void)
 {
 #ifdef	HAVE_PRIV_SET
 #ifdef	PRIVILEGES_DEBUG	/* PRIV_DEBUG is defined in <sys/priv.h> */
@@ -272,7 +272,7 @@ priv_drop()
  * Return TRUE if we have privileges that are not from a suid-root operation.
  */
 EXPORT BOOL
-priv_from_priv()
+priv_from_priv(void)
 {
 #ifdef	HAVE_PRIV_SET
 	return (priv_ineffect(PRIV_FILE_DAC_READ) &&
@@ -307,8 +307,7 @@ priv_from_priv()
  * should not count.
  */
 EXPORT BOOL
-priv_eff_priv(pname)
-	int	pname;
+priv_eff_priv(int pname)
 {
 #if	!defined(HAVE_SETEUID) || !defined(HAVE_GETEUID)
 	return (TRUE);
@@ -360,8 +359,7 @@ priv_eff_priv(pname)
 
 #ifdef	HAVE_SOLARIS_PPRIV
 LOCAL BOOL
-priv_eff(pname)
-	const char	*pname;
+priv_eff(const char *pname)
 {
 	return (priv_ineffect(pname));
 }
@@ -369,8 +367,7 @@ priv_eff(pname)
 
 #ifdef	HAVE_LINUX_CAPS
 LOCAL BOOL
-priv_eff(pname)
-	int		pname;
+priv_eff(int pname)
 {
 	cap_t			cset;
 	cap_flag_value_t	val = CAP_CLEAR;
@@ -400,16 +397,8 @@ priv_eff(pname)
  * privileges even without a wrapper script.
  */
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT void
 do_pfexec(int ac, char *av[], ...)
-#else
-EXPORT void
-do_pfexec(ac, av, va_list)
-	int	ac;
-	char	*av[];
-	va_decl
-#endif
 {
 #ifdef	PRIV_PFEXEC
 	va_list		args;
@@ -453,11 +442,7 @@ do_pfexec(ac, av, va_list)
 	/*
 	 * If we already have the needed privileges, we are done.
 	 */
-#ifdef	PROTOTYPES
 	va_start(args, av);
-#else
-	va_start(args);
-#endif
 	while (priv_ok && (priv = va_arg(args, const char *)) != NULL) {
 		if (!priv_ismember(pset, priv))
 			priv_ok = FALSE;

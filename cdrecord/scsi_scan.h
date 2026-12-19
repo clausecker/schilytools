@@ -21,7 +21,7 @@
 #ifndef	_SCSI_SCAN_H
 #define	_SCSI_SCAN_H
 
-extern	int	select_target		__PR((SCSI *scgp, FILE *f));
-extern	int	find_target		__PR((SCSI *scgp, int type, int idx));
+extern	int	select_target(SCSI *scgp, FILE *f);
+extern	int	find_target(SCSI *scgp, int type, int idx);
 
 #endif	/* _SCSI_SCAN_H */

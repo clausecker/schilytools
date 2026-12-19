@@ -47,9 +47,8 @@ typedef struct xio {
 
 #define	xfileno(p)	(((xio_t *)(p))->x_file)
 
-extern	void	*xopen		__PR((char *name, int oflag, int mode,
-								int xflags));
-extern	off_t	xmarkpos	__PR((void *vp));
-extern	int	xclose		__PR((void *vp));
+extern	void	*xopen(char *name, int oflag, int mode, int xflags);
+extern	off_t	xmarkpos(void *vp);
+extern	int	xclose(void *vp);
 
 #endif

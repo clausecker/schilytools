@@ -209,41 +209,41 @@ struct isrc_subcode {		/* subcode for ISRC code */
 #endif
 
 
-LOCAL	int	teac_attach		__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	teac_init		__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	teac_getdisktype	__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	speed_select_teac	__PR((SCSI *scgp, cdr_t *dp, int *speedp));
-LOCAL	int	select_secsize_teac	__PR((SCSI *scgp, track_t *trackp));
-LOCAL	int	next_wr_addr_jvc	__PR((SCSI *scgp, track_t *, long *ap));
-LOCAL	int	write_teac_xg1		__PR((SCSI *scgp, caddr_t, long, long, int, BOOL));
-LOCAL	int	cdr_write_teac		__PR((SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks, BOOL islast));
-LOCAL	int	open_track_jvc		__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	teac_fixation		__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	close_track_teac	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	teac_open_session	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	initsub_teac		__PR((SCSI *scgp, int toctype, int multi));
-LOCAL	int	teac_doopc		__PR((SCSI *scgp));
-LOCAL	int	teac_opc		__PR((SCSI *scgp, caddr_t, int cnt, int doopc));
-LOCAL	int	opt_power_judge		__PR((SCSI *scgp, int judge));
-LOCAL	int	clear_subcode		__PR((SCSI *scgp));
-LOCAL	int	set_limits		__PR((SCSI *scgp, long lba, long length));
-LOCAL	int	set_subcode		__PR((SCSI *scgp, Uchar *subcode_data, int length));
+LOCAL	int	teac_attach(SCSI *scgp, cdr_t *dp);
+LOCAL	int	teac_init(SCSI *scgp, cdr_t *dp);
+LOCAL	int	teac_getdisktype(SCSI *scgp, cdr_t *dp);
+LOCAL	int	speed_select_teac(SCSI *scgp, cdr_t *dp, int *speedp);
+LOCAL	int	select_secsize_teac(SCSI *scgp, track_t *trackp);
+LOCAL	int	next_wr_addr_jvc(SCSI *scgp, track_t *, long *ap);
+LOCAL	int	write_teac_xg1(SCSI *scgp, caddr_t, long, long, int, BOOL);
+LOCAL	int	cdr_write_teac(SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks, BOOL islast);
+LOCAL	int	open_track_jvc(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	teac_fixation(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	close_track_teac(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	teac_open_session(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	initsub_teac(SCSI *scgp, int toctype, int multi);
+LOCAL	int	teac_doopc(SCSI *scgp);
+LOCAL	int	teac_opc(SCSI *scgp, caddr_t, int cnt, int doopc);
+LOCAL	int	opt_power_judge(SCSI *scgp, int judge);
+LOCAL	int	clear_subcode(SCSI *scgp);
+LOCAL	int	set_limits(SCSI *scgp, long lba, long length);
+LOCAL	int	set_subcode(SCSI *scgp, Uchar *subcode_data, int length);
 #ifdef	XDI
-LOCAL	int	read_disk_info_teac	__PR((SCSI *scgp, Uchar *data, int length, int type));
+LOCAL	int	read_disk_info_teac(SCSI *scgp, Uchar *data, int length, int type);
 #endif
-LOCAL	int	teac_freeze		__PR((SCSI *scgp, int bp_flag));
-LOCAL	int	teac_wr_pma		__PR((SCSI *scgp));
-LOCAL	int	teac_rd_pma		__PR((SCSI *scgp));
-LOCAL	int	next_wr_addr_teac	__PR((SCSI *scgp, long start_lba, long last_lba));
-LOCAL	int	blank_jvc		__PR((SCSI *scgp, cdr_t *dp, long addr, int blanktype));
-LOCAL	int	buf_cap_teac		__PR((SCSI *scgp, long *sp, long *fp));
-LOCAL	long	read_peak_buffer_cap_teac __PR((SCSI *scgp));
+LOCAL	int	teac_freeze(SCSI *scgp, int bp_flag);
+LOCAL	int	teac_wr_pma(SCSI *scgp);
+LOCAL	int	teac_rd_pma(SCSI *scgp);
+LOCAL	int	next_wr_addr_teac(SCSI *scgp, long start_lba, long last_lba);
+LOCAL	int	blank_jvc(SCSI *scgp, cdr_t *dp, long addr, int blanktype);
+LOCAL	int	buf_cap_teac(SCSI *scgp, long *sp, long *fp);
+LOCAL	long	read_peak_buffer_cap_teac(SCSI *scgp);
 #ifdef	XXBUFFER
-LOCAL	int	buffer_inquiry_teac	__PR((SCSI *scgp, int fmt));
-LOCAL	void	check_buffer_teac	__PR((SCSI *scgp));
+LOCAL	int	buffer_inquiry_teac(SCSI *scgp, int fmt);
+LOCAL	void	check_buffer_teac(SCSI *scgp);
 #endif
 #ifdef	XXDEBUG
-LOCAL	void	xxtest_teac		__PR((SCSI *scgp));
+LOCAL	void	xxtest_teac(SCSI *scgp);
 #endif
 
 
@@ -268,15 +268,15 @@ cdr_t	cdr_teac_cdr50 = {
 	scsi_unload,
 	buf_cap_teac,
 	cmd_dummy,					/* recovery_needed */
-	(int(*)__PR((SCSI *, cdr_t *, int)))cmd_dummy,	/* recover	*/
+	(int(*)(SCSI *, cdr_t *, int))cmd_dummy,	/* recover	*/
 	speed_select_teac,
 	select_secsize,
 	next_wr_addr_jvc,
-	(int(*)__PR((SCSI *, Ulong)))cmd_ill,	/* reserve_track	*/
+	(int(*)(SCSI *, Ulong))cmd_ill,		/* reserve_track	*/
 	cdr_write_teac,
-	(int(*)__PR((track_t *, void *, BOOL)))cmd_dummy,	/* gen_cue */
+	(int(*)(track_t *, void *, BOOL))cmd_dummy,	/* gen_cue */
 	no_sendcue,
-	(int(*)__PR((SCSI *, cdr_t *, track_t *)))cmd_dummy, /* leadin */
+	(int(*)(SCSI *, cdr_t *, track_t *))cmd_dummy, /* leadin */
 	open_track_jvc,
 	close_track_teac,
 	teac_open_session,
@@ -294,17 +294,13 @@ cdr_t	cdr_teac_cdr50 = {
 };
 
 LOCAL int
-teac_init(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+teac_init(SCSI *scgp, cdr_t *dp)
 {
 	return (speed_select_teac(scgp, dp, NULL));
 }
 
 LOCAL int
-teac_getdisktype(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+teac_getdisktype(SCSI *scgp, cdr_t *dp)
 {
 	dstat_t	*dsp = dp->cdr_dstat;
 	struct scsi_mode_data md;
@@ -331,10 +327,7 @@ teac_getdisktype(scgp, dp)
 }
 
 LOCAL int
-speed_select_teac(scgp, dp, speedp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	int	*speedp;
+speed_select_teac(SCSI *scgp, cdr_t *dp, int *speedp)
 {
 	struct cdd_52x_mode_data md;
 	int	count;
@@ -375,9 +368,7 @@ speed_select_teac(scgp, dp, speedp)
 }
 
 LOCAL int
-select_secsize_teac(scgp, trackp)
-	SCSI	*scgp;
-	track_t	*trackp;
+select_secsize_teac(SCSI *scgp, track_t *trackp)
 {
 	struct scsi_mode_data md;
 	int	count = sizeof (struct scsi_mode_header) +
@@ -408,10 +399,7 @@ select_secsize_teac(scgp, trackp)
 }
 
 LOCAL int
-next_wr_addr_jvc(scgp, trackp, ap)
-	SCSI	*scgp;
-	track_t	*trackp;
-	long	*ap;
+next_wr_addr_jvc(SCSI *scgp, track_t *trackp, long *ap)
 {
 	if (trackp != 0 && trackp->track > 0) {
 		*ap = lba_addr;
@@ -427,13 +415,8 @@ next_wr_addr_jvc(scgp, trackp, ap)
 }
 
 LOCAL int
-write_teac_xg1(scgp, bp, sectaddr, size, blocks, extwr)
-	SCSI	*scgp;
-	caddr_t	bp;		/* address of buffer */
-	long	sectaddr;	/* disk address (sector) to put */
-	long	size;		/* number of bytes to transfer */
-	int	blocks;		/* sector count */
-	BOOL	extwr;		/* is an extended write */
+write_teac_xg1(SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks,
+		BOOL extwr)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -458,13 +441,8 @@ write_teac_xg1(scgp, bp, sectaddr, size, blocks, extwr)
 }
 
 LOCAL int
-cdr_write_teac(scgp, bp, sectaddr, size, blocks, islast)
-	SCSI	*scgp;
-	caddr_t	bp;		/* address of buffer */
-	long	sectaddr;	/* disk address (sector) to put */
-	long	size;		/* number of bytes to transfer */
-	int	blocks;		/* sector count */
-	BOOL	islast;		/* last write for track */
+cdr_write_teac(SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks,
+		BOOL islast)
 {
 	int	ret;
 
@@ -483,10 +461,7 @@ cdr_write_teac(scgp, bp, sectaddr, size, blocks, islast)
 }
 
 LOCAL int
-open_track_jvc(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+open_track_jvc(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	int	status;
 	long	blocks;
@@ -614,10 +589,7 @@ if (!is_last(trackp) && trackp[1].pregapsize == 0) {
 LOCAL	char	sector[3000];
 
 LOCAL int
-close_track_teac(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+close_track_teac(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	int	ret = 0;
 
@@ -703,9 +675,7 @@ static const char *sd_teac50_error_str[] = {
 };
 
 LOCAL int
-teac_attach(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+teac_attach(SCSI *scgp, cdr_t *dp)
 {
 	scg_setnonstderrs(scgp, sd_teac50_error_str);
 #ifdef	XXDEBUG
@@ -716,10 +686,7 @@ teac_attach(scgp, dp)
 }
 
 LOCAL int
-teac_fixation(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+teac_fixation(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	long	lba;
 	int	status;
@@ -832,10 +799,7 @@ extern	char	*buf;
 }
 
 LOCAL int
-teac_open_session(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+teac_open_session(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	Uint	i;
 
@@ -855,10 +819,7 @@ teac_open_session(scgp, dp, trackp)
 }
 
 LOCAL int
-initsub_teac(scgp, toctype, multi)
-	SCSI	*scgp;
-	int	toctype;
-	int	multi;
+initsub_teac(SCSI *scgp, int toctype, int multi)
 {
 	int	status;
 
@@ -875,8 +836,7 @@ initsub_teac(scgp, toctype, multi)
 }
 
 LOCAL int
-teac_doopc(scgp)
-	SCSI	*scgp;
+teac_doopc(SCSI *scgp)
 {
 	int	status;
 
@@ -911,11 +871,7 @@ teac_doopc(scgp)
 }
 
 LOCAL int
-teac_opc(scgp, bp, cnt, doopc)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
-	int	doopc;
+teac_opc(SCSI *scgp, caddr_t bp, int cnt, int doopc)
 {
 	int	status;
 	int	count = 0;
@@ -946,9 +902,7 @@ teac_opc(scgp, bp, cnt, doopc)
  * Optimum power calibration for Teac Drives.
  */
 LOCAL int
-opt_power_judge(scgp, judge)
-	SCSI	*scgp;
-	int	judge;
+opt_power_judge(SCSI *scgp, int judge)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -973,8 +927,7 @@ opt_power_judge(scgp, judge)
  * Clear subcodes for Teac Drives.
  */
 LOCAL int
-clear_subcode(scgp)
-	SCSI	*scgp;
+clear_subcode(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -998,10 +951,7 @@ clear_subcode(scgp)
  * Set limits for command linking for Teac Drives.
  */
 LOCAL int
-set_limits(scgp, lba, length)
-	SCSI	*scgp;
-	long	lba;
-	long	length;
+set_limits(SCSI *scgp, long lba, long length)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1026,10 +976,7 @@ set_limits(scgp, lba, length)
  * Set subcode for Teac Drives.
  */
 LOCAL int
-set_subcode(scgp, subcode_data, length)
-	SCSI	*scgp;
-	Uchar	*subcode_data;
-	int	length;
+set_subcode(SCSI *scgp, Uchar *subcode_data, int length)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1051,11 +998,7 @@ set_subcode(scgp, subcode_data, length)
 
 #ifdef	XDI
 LOCAL int
-read_disk_info_teac(scgp, data, length, type)
-	SCSI	*scgp;
-	Uchar	*data;
-	int	length;
-	int	type;
+read_disk_info_teac(SCSI *scgp, Uchar *data, int length, int type)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1082,9 +1025,7 @@ read_disk_info_teac(scgp, data, length, type)
  * Perform the freeze command for Teac Drives.
  */
 LOCAL int
-teac_freeze(scgp, bp_flag)
-	SCSI	*scgp;
-	int	bp_flag;
+teac_freeze(SCSI *scgp, int bp_flag)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1106,8 +1047,7 @@ teac_freeze(scgp, bp_flag)
 }
 
 LOCAL int
-teac_wr_pma(scgp)
-	SCSI	*scgp;
+teac_wr_pma(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1130,8 +1070,7 @@ teac_wr_pma(scgp)
  * Read PMA for Teac Drives.
  */
 LOCAL int
-teac_rd_pma(scgp)
-	SCSI	*scgp;
+teac_rd_pma(SCSI *scgp)
 {
 	unsigned char	xx[256];
 	register struct	scg_cmd	*scmd = scgp->scmd;
@@ -1177,10 +1116,7 @@ teac_rd_pma(scgp)
  * Next writable address for Teac Drives.
  */
 LOCAL int
-next_wr_addr_teac(scgp, start_lba, last_lba)
-	SCSI	*scgp;
-	long	start_lba;
-	long	last_lba;
+next_wr_addr_teac(SCSI *scgp, long start_lba, long last_lba)
 {
 	unsigned char	xx[256];
 	register struct	scg_cmd	*scmd = scgp->scmd;
@@ -1217,11 +1153,7 @@ next_wr_addr_teac(scgp, start_lba, last_lba)
 }
 
 LOCAL int
-blank_jvc(scgp, dp, addr, blanktype)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	long	addr;
-	int	blanktype;
+blank_jvc(SCSI *scgp, cdr_t *dp, long addr, int blanktype)
 {
 	extern	char	*blank_types[];
 
@@ -1234,10 +1166,7 @@ blank_jvc(scgp, dp, addr, blanktype)
 }
 
 LOCAL int
-buf_cap_teac(scgp, sp, fp)
-	SCSI	*scgp;
-	long	*sp;	/* Size pointer */
-	long	*fp;	/* Free pointer */
+buf_cap_teac(SCSI *scgp, long *sp, long *fp)
 {
 	Ulong	freespace;
 	Ulong	bufsize;
@@ -1268,8 +1197,7 @@ buf_cap_teac(scgp, sp, fp)
 }
 
 LOCAL long
-read_peak_buffer_cap_teac(scgp)
-	SCSI	*scgp;
+read_peak_buffer_cap_teac(SCSI *scgp)
 {
 	Uchar	xx[4];
 	register struct	scg_cmd	*scmd = scgp->scmd;
@@ -1309,9 +1237,7 @@ read_peak_buffer_cap_teac(scgp)
 
 #ifdef	XXBUFFER
 LOCAL int
-buffer_inquiry_teac(scgp, fmt)
-	SCSI	*scgp;
-	int	fmt;
+buffer_inquiry_teac(SCSI *scgp, int fmt)
 {
 	Uchar	xx[448];
 	register struct	scg_cmd	*scmd = scgp->scmd;
@@ -1360,8 +1286,7 @@ buffer_inquiry_teac(scgp, fmt)
 }
 
 LOCAL void
-check_buffer_teac(scgp)
-	SCSI	*scgp;
+check_buffer_teac(SCSI *scgp)
 {
 	printf("-------\n");
 	buffer_inquiry_teac(scgp, 0);
@@ -1376,12 +1301,11 @@ check_buffer_teac(scgp)
 #ifdef	XXDEBUG
 #include "scsimmc.h"
 
-LOCAL	int	g7_teac			__PR((SCSI *scgp));
-LOCAL	int	g6_teac			__PR((SCSI *scgp));
+LOCAL	int	g7_teac(SCSI *scgp);
+LOCAL	int	g6_teac(SCSI *scgp);
 
 LOCAL int
-g7_teac(scgp)
-	SCSI	*scgp;
+g7_teac(SCSI *scgp)
 {
 	Uchar	xx[2048];
 	register struct	scg_cmd	*scmd = scgp->scmd;
@@ -1421,8 +1345,7 @@ g7_teac(scgp)
 }
 
 LOCAL int
-g6_teac(scgp)
-	SCSI	*scgp;
+g6_teac(SCSI *scgp)
 {
 	Uchar	xx[2048];
 	register struct	scg_cmd	*scmd = scgp->scmd;
@@ -1461,8 +1384,7 @@ g6_teac(scgp)
 }
 
 LOCAL void
-xxtest_teac(scgp)
-	SCSI	*scgp;
+xxtest_teac(SCSI *scgp)
 {
 	read_peak_buffer_cap_teac(scgp);
 

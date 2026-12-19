@@ -53,32 +53,28 @@ extern	int	silent;
 extern	int	verbose;
 extern	int	lverbose;
 
-LOCAL	int	simul_load		__PR((SCSI *scgp, cdr_t *));
-LOCAL	int	simul_unload		__PR((SCSI *scgp, cdr_t *));
-LOCAL	cdr_t	*identify_simul		__PR((SCSI *scgp, cdr_t *, struct scsi_inquiry *));
-LOCAL	int	init_simul		__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	getdisktype_simul	__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	speed_select_simul	__PR((SCSI *scgp, cdr_t *dp, int *speedp));
-LOCAL	int	next_wr_addr_simul	__PR((SCSI *scgp, track_t *trackp, long *ap));
-LOCAL	int	cdr_write_simul		__PR((SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks, BOOL islast));
-LOCAL	int	open_track_simul	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	close_track_simul	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	open_session_simul	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	fixate_simul		__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	void	tv_sub			__PR((struct timeval *tvp1, struct timeval *tvp2));
+LOCAL	int	simul_load(SCSI *scgp, cdr_t *);
+LOCAL	int	simul_unload(SCSI *scgp, cdr_t *);
+LOCAL	cdr_t	*identify_simul(SCSI *scgp, cdr_t *, struct scsi_inquiry *);
+LOCAL	int	init_simul(SCSI *scgp, cdr_t *dp);
+LOCAL	int	getdisktype_simul(SCSI *scgp, cdr_t *dp);
+LOCAL	int	speed_select_simul(SCSI *scgp, cdr_t *dp, int *speedp);
+LOCAL	int	next_wr_addr_simul(SCSI *scgp, track_t *trackp, long *ap);
+LOCAL	int	cdr_write_simul(SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks, BOOL islast);
+LOCAL	int	open_track_simul(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	close_track_simul(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	open_session_simul(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	fixate_simul(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	void	tv_sub(struct timeval *tvp1, struct timeval *tvp2);
 
 LOCAL int
-simul_load(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+simul_load(SCSI *scgp, cdr_t *dp)
 {
 	return (0);
 }
 
 LOCAL int
-simul_unload(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+simul_unload(SCSI *scgp, cdr_t *dp)
 {
 	return (0);
 }
@@ -103,15 +99,15 @@ cdr_t	cdr_cdr_simul = {
 	simul_unload,
 	buf_dummy,
 	cmd_dummy,					/* recovery_needed */
-	(int(*)__PR((SCSI *, cdr_t *, int)))cmd_dummy,	/* recover	*/
+	(int(*)(SCSI *, cdr_t *, int))cmd_dummy,	/* recover	*/
 	speed_select_simul,
 	select_secsize,
 	next_wr_addr_simul,
-	(int(*)__PR((SCSI *, Ulong)))cmd_ill,	/* reserve_track	*/
+	(int(*)(SCSI *, Ulong))cmd_ill,		/* reserve_track	*/
 	cdr_write_simul,
-	(int(*)__PR((track_t *, void *, BOOL)))cmd_dummy,	/* gen_cue */
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy, /* send_cue */
-	(int(*)__PR((SCSI *, cdr_t *, track_t *)))cmd_dummy, /* leadin */
+	(int(*)(track_t *, void *, BOOL))cmd_dummy,	/* gen_cue */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy, /* send_cue */
+	(int(*)(SCSI *, cdr_t *, track_t *))cmd_dummy, /* leadin */
 	open_track_simul,
 	close_track_simul,
 	open_session_simul,
@@ -122,7 +118,7 @@ cdr_t	cdr_cdr_simul = {
 	cmd_dummy,					/* stats	*/
 	blank_dummy,
 	format_dummy,
-	(int(*)__PR((SCSI *, caddr_t, int, int)))NULL,	/* no OPC	*/
+	(int(*)(SCSI *, caddr_t, int, int))NULL,	/* no OPC	*/
 	cmd_dummy,					/* opt1		*/
 	cmd_dummy,					/* opt2		*/
 };
@@ -147,15 +143,15 @@ cdr_t	cdr_dvd_simul = {
 	simul_unload,
 	buf_dummy,
 	cmd_dummy,					/* recovery_needed */
-	(int(*)__PR((SCSI *, cdr_t *, int)))cmd_dummy,	/* recover	*/
+	(int(*)(SCSI *, cdr_t *, int))cmd_dummy,	/* recover	*/
 	speed_select_simul,
 	select_secsize,
 	next_wr_addr_simul,
-	(int(*)__PR((SCSI *, Ulong)))cmd_ill,	/* reserve_track	*/
+	(int(*)(SCSI *, Ulong))cmd_ill,		/* reserve_track	*/
 	cdr_write_simul,
-	(int(*)__PR((track_t *, void *, BOOL)))cmd_dummy,	/* gen_cue */
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy, /* send_cue */
-	(int(*)__PR((SCSI *, cdr_t *, track_t *)))cmd_dummy, /* leadin */
+	(int(*)(track_t *, void *, BOOL))cmd_dummy,	/* gen_cue */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy, /* send_cue */
+	(int(*)(SCSI *, cdr_t *, track_t *))cmd_dummy, /* leadin */
 	open_track_simul,
 	close_track_simul,
 	open_session_simul,
@@ -166,7 +162,7 @@ cdr_t	cdr_dvd_simul = {
 	cmd_dummy,					/* stats	*/
 	blank_dummy,
 	format_dummy,
-	(int(*)__PR((SCSI *, caddr_t, int, int)))NULL,	/* no OPC	*/
+	(int(*)(SCSI *, caddr_t, int, int))NULL,	/* no OPC	*/
 	cmd_dummy,					/* opt1		*/
 	cmd_dummy,					/* opt2		*/
 };
@@ -191,15 +187,15 @@ cdr_t	cdr_bd_simul = {
 	simul_unload,
 	buf_dummy,
 	cmd_dummy,					/* recovery_needed */
-	(int(*)__PR((SCSI *, cdr_t *, int)))cmd_dummy,	/* recover	*/
+	(int(*)(SCSI *, cdr_t *, int))cmd_dummy,	/* recover	*/
 	speed_select_simul,
 	select_secsize,
 	next_wr_addr_simul,
-	(int(*)__PR((SCSI *, Ulong)))cmd_ill,	/* reserve_track	*/
+	(int(*)(SCSI *, Ulong))cmd_ill,		/* reserve_track	*/
 	cdr_write_simul,
-	(int(*)__PR((track_t *, void *, BOOL)))cmd_dummy,	/* gen_cue */
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy, /* send_cue */
-	(int(*)__PR((SCSI *, cdr_t *, track_t *)))cmd_dummy, /* leadin */
+	(int(*)(track_t *, void *, BOOL))cmd_dummy,	/* gen_cue */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy, /* send_cue */
+	(int(*)(SCSI *, cdr_t *, track_t *))cmd_dummy, /* leadin */
 	open_track_simul,
 	close_track_simul,
 	open_session_simul,
@@ -210,16 +206,13 @@ cdr_t	cdr_bd_simul = {
 	cmd_dummy,					/* stats	*/
 	blank_dummy,
 	format_dummy,
-	(int(*)__PR((SCSI *, caddr_t, int, int)))NULL,	/* no OPC	*/
+	(int(*)(SCSI *, caddr_t, int, int))NULL,	/* no OPC	*/
 	cmd_dummy,					/* opt1		*/
 	cmd_dummy,					/* opt2		*/
 };
 
 LOCAL cdr_t *
-identify_simul(scgp, dp, ip)
-	SCSI			*scgp;
-	cdr_t			*dp;
-	struct scsi_inquiry	*ip;
+identify_simul(SCSI *scgp, cdr_t *dp, struct scsi_inquiry *ip)
 {
 	return (dp);
 }
@@ -235,17 +228,13 @@ LOCAL	Uint	sleep_max;
 LOCAL	Uint	sleep_min;
 
 LOCAL int
-init_simul(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+init_simul(SCSI *scgp, cdr_t *dp)
 {
 	return (speed_select_simul(scgp, dp, NULL));
 }
 
 LOCAL int
-getdisktype_simul(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+getdisktype_simul(SCSI *scgp, cdr_t *dp)
 {
 	dstat_t	*dsp = dp->cdr_dstat;
 
@@ -267,10 +256,7 @@ getdisktype_simul(scgp, dp)
 
 
 LOCAL int
-speed_select_simul(scgp, dp, speedp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	int	*speedp;
+speed_select_simul(SCSI *scgp, cdr_t *dp, int *speedp)
 {
 	long	val;
 	char	*p;
@@ -318,10 +304,7 @@ speed_select_simul(scgp, dp, speedp)
 }
 
 LOCAL int
-next_wr_addr_simul(scgp, trackp, ap)
-	SCSI	*scgp;
-	track_t	*trackp;
-	long	*ap;
+next_wr_addr_simul(SCSI *scgp, track_t *trackp, long *ap)
 {
 	/*
 	 * This will most likely not 100% correct for TAO CDs
@@ -333,13 +316,8 @@ next_wr_addr_simul(scgp, trackp, ap)
 }
 
 LOCAL int
-cdr_write_simul(scgp, bp, sectaddr, size, blocks, islast)
-	SCSI	*scgp;
-	caddr_t	bp;		/* address of buffer */
-	long	sectaddr;	/* disk address (sector) to put */
-	long	size;		/* number of bytes to transfer */
-	int	blocks;		/* sector count */
-	BOOL	islast;		/* last write for track */
+cdr_write_simul(SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks,
+		BOOL islast)
 {
 	Uint	sleep_time;
 	Uint	sleep_diff;
@@ -421,20 +399,14 @@ static	struct timeval	tv2;
 }
 
 LOCAL int
-open_track_simul(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t *trackp;
+open_track_simul(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	sleep_min = 999 * 1000000;
 	return (0);
 }
 
 LOCAL int
-close_track_simul(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+close_track_simul(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	if (lverbose) {
 		printf(_("Remaining reserve time in drive buffer: %d.%3.3d ms\n"),
@@ -450,28 +422,20 @@ close_track_simul(scgp, dp, trackp)
 }
 
 LOCAL int
-open_session_simul(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+open_session_simul(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	simul_nwa = 0L;
 	return (0);
 }
 
 LOCAL int
-fixate_simul(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+fixate_simul(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	return (0);
 }
 
 LOCAL void
-tv_sub(tvp1, tvp2)
-	struct timeval	*tvp1;
-	struct timeval	*tvp2;
+tv_sub(struct timeval *tvp1, struct timeval *tvp2)
 {
 	tvp1->tv_sec -= tvp2->tv_sec;
 	tvp1->tv_usec -= tvp2->tv_usec;

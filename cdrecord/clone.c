@@ -45,8 +45,8 @@ static	UConst char sccsid[] =
 
 /*#define	SAO_RAW*/
 
-EXPORT	void	clone_toc	__PR((track_t *trackp));
-EXPORT	void	clone_tracktype	__PR((track_t *trackp));
+EXPORT	void	clone_toc(track_t *trackp);
+EXPORT	void	clone_tracktype(track_t *trackp);
 
 extern	int	lverbose;
 extern	int	xdebug;
@@ -66,8 +66,7 @@ LOCAL	long	loutstart;
  * Read Clone TOC description from full toc file.
  */
 EXPORT void
-clone_toc(trackp)
-	track_t	*trackp;
+clone_toc(track_t *trackp)
 {
 	char	filename[1024];
 	msf_t	m;
@@ -204,8 +203,7 @@ clone_toc(trackp)
  * Control 5 = packet data
  */
 EXPORT void
-clone_tracktype(trackp)
-	track_t	*trackp;
+clone_tracktype(track_t *trackp)
 {
 	int	tracks = trackp->tracks;
 	int	sectype;

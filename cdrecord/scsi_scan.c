@@ -42,18 +42,16 @@ static	UConst char sccsid[] =
 #include "scsi_scan.h"
 #include "cdrecord.h"
 
-LOCAL	void	print_product		__PR((FILE *f, struct scsi_inquiry *ip));
-EXPORT	int	select_target		__PR((SCSI *scgp, FILE *f));
-EXPORT	int	find_target		__PR((SCSI *scgp, int type, int idx));
-LOCAL	int	_select_target		__PR((SCSI *scgp, FILE *f, int type, int idx));
+LOCAL	void	print_product(FILE *f, struct scsi_inquiry *ip);
+EXPORT	int	select_target(SCSI *scgp, FILE *f);
+EXPORT	int	find_target(SCSI *scgp, int type, int idx);
+LOCAL	int	_select_target(SCSI *scgp, FILE *f, int type, int idx);
 #ifdef	__ready__
-LOCAL	int	select_unit		__PR((SCSI *scgp, FILE *f));
+LOCAL	int	select_unit(SCSI *scgp, FILE *f);
 #endif
 
 LOCAL void
-print_product(f, ip)
-	FILE			*f;
-	struct	scsi_inquiry	*ip;
+print_product(FILE *f, struct scsi_inquiry *ip)
 {
 	fprintf(f, "'%.8s' ", ip->inq_vendor_info);
 	fprintf(f, "'%.16s' ", ip->inq_prod_ident);
@@ -65,28 +63,19 @@ print_product(f, ip)
 }
 
 EXPORT int
-select_target(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+select_target(SCSI *scgp, FILE *f)
 {
 	return (_select_target(scgp, f, -1, -1));
 }
 
 EXPORT int
-find_target(scgp, type, idx)
-	SCSI	*scgp;
-	int	type;
-	int	idx;
+find_target(SCSI *scgp, int type, int idx)
 {
 	return (_select_target(scgp, (FILE *)NULL, type, idx));
 }
 
 LOCAL int
-_select_target(scgp, f, type, idx)
-	SCSI	*scgp;
-	FILE	*f;
-	int	type;
-	int	idx;
+_select_target(SCSI *scgp, FILE *f, int type, int idx)
 {
 	int	initiator;
 	int	cscsibus = scg_scsibus(scgp);
@@ -205,9 +194,7 @@ _select_target(scgp, f, type, idx)
 
 #ifdef	__ready__
 LOCAL int
-select_unit(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+select_unit(SCSI *scgp, FILE *f)
 {
 	int	initiator;
 	int	clun	= scg_lun(scgp);

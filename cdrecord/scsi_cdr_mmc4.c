@@ -49,14 +49,13 @@ static	UConst char sccsid[] =
 #include "scsimmc.h"
 #include "cdrecord.h"
 
-EXPORT	void	print_capabilities_mmc4 __PR((SCSI *scgp));
+EXPORT	void	print_capabilities_mmc4(SCSI *scgp);
 
 #define	DOES(what, flag)	printf(_("  Does %s%s\n"), flag?"":_("not "), what)
 
 
 EXPORT void
-print_capabilities_mmc4(scgp)
-	SCSI	*scgp;
+print_capabilities_mmc4(SCSI *scgp)
 {
 	int	cdrw_types;
 

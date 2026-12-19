@@ -33,10 +33,10 @@ static	UConst char sccsid[] =
 
 #include "cdrecord.h"
 
-EXPORT	void	pr_manufacturer		__PR((msf_t *mp, BOOL rw, BOOL audio));
-LOCAL	struct disk_man * man_ptr	__PR((msf_t *mp));
-EXPORT	int	manufacturer_id		__PR((msf_t *mp));
-EXPORT	long	disk_rcap		__PR((msf_t *mp, long maxblock, BOOL rw, BOOL audio));
+EXPORT	void	pr_manufacturer(msf_t *mp, BOOL rw, BOOL audio);
+LOCAL	struct disk_man * man_ptr(msf_t *mp);
+EXPORT	int	manufacturer_id(msf_t *mp);
+EXPORT	long	disk_rcap(msf_t *mp, long maxblock, BOOL rw, BOOL audio);
 
 struct disk_man {
 	msf_t	mi_msf;
@@ -322,8 +322,7 @@ LOCAL	struct disk_man dman[] = {
 #define	ndman	(sizeof (dman)/sizeof (dman[0]))
 
 LOCAL struct disk_man *
-man_ptr(mp)
-	msf_t	*mp;
+man_ptr(msf_t *mp)
 {
 	struct disk_man * dp;
 	int	frame;
@@ -359,10 +358,7 @@ man_ptr(mp)
 }
 
 EXPORT void
-pr_manufacturer(mp, rw, audio)
-	msf_t	*mp;
-	BOOL	rw;
-	BOOL	audio;
+pr_manufacturer(msf_t *mp, BOOL rw, BOOL audio)
 {
 	struct disk_man * dp;
 	struct disk_man xdman;
@@ -417,8 +413,7 @@ pr_manufacturer(mp, rw, audio)
 }
 
 EXPORT int
-manufacturer_id(mp)
-	msf_t	*mp;
+manufacturer_id(msf_t *mp)
 {
 	struct disk_man * dp;
 
@@ -506,11 +501,7 @@ LOCAL	struct disk_rcap rcap[] = {
 };
 
 EXPORT long
-disk_rcap(mp, maxblock, rw, audio)
-	msf_t	*mp;
-	long	maxblock;
-	BOOL	rw;
-	BOOL	audio;
+disk_rcap(msf_t *mp, long maxblock, BOOL rw, BOOL audio)
 {
 	struct disk_rcap * dp;
 

@@ -32,11 +32,11 @@ static	UConst char sccsid[] =
 #include <schily/utypes.h>
 #include "crc16.h"
 
-LOCAL	UInt16_t	updcrc		__PR((Uint p_crc, UInt8_t *cp, Uint cnt));
-/*LOCAL	UInt16_t	calcCRC		__PR((Uchar *buf, Uint bsize));*/
-EXPORT	UInt16_t	calcCRC		__PR((Uchar *buf, Uint bsize));
-EXPORT	UInt16_t	fillcrc		__PR((Uchar *buf, Uint bsize));
-EXPORT	UInt16_t	flip_crc_error_corr	__PR((Uchar *b, Uint bsize, Uint p_crc));
+LOCAL	UInt16_t	updcrc(Uint p_crc, UInt8_t *cp, Uint cnt);
+/*LOCAL	UInt16_t	calcCRC(Uchar *buf, Uint bsize);*/
+EXPORT	UInt16_t	calcCRC(Uchar *buf, Uint bsize);
+EXPORT	UInt16_t	fillcrc(Uchar *buf, Uint bsize);
+EXPORT	UInt16_t	flip_crc_error_corr(Uchar *b, Uint bsize, Uint p_crc);
 
 
 	/* number of bits in CRC: don't change it. */
@@ -83,10 +83,7 @@ LOCAL UInt16_t crctab[1<<BPB] = {
 #define	SUBSIZE	96	/* 12 bytes with 8 bits */
 
 LOCAL UInt16_t
-updcrc(p_crc, cp, cnt)
-	Uint			p_crc;
-	register UInt8_t	*cp;
-	register Uint		cnt;
+updcrc(Uint p_crc, register UInt8_t *cp, register Uint cnt)
 {
 	register UInt16_t	crc = p_crc;
 
@@ -98,9 +95,7 @@ updcrc(p_crc, cp, cnt)
 
 /*LOCAL UInt16_t*/
 EXPORT UInt16_t
-calcCRC(buf, bsize)
-	Uchar	*buf;
-	Uint	bsize;
+calcCRC(Uchar *buf, Uint bsize)
 {
 	return (updcrc(0x0000, (UInt8_t *)buf, bsize));
 }
@@ -109,9 +104,7 @@ calcCRC(buf, bsize)
  * CRC für Q-Sub füllen
  */
 EXPORT UInt16_t
-fillcrc(buf, bsize)
-	Uchar	*buf;
-	Uint	bsize;
+fillcrc(Uchar *buf, Uint bsize)
 {
 	UInt16_t	crc = calcCRC(buf, bsize-2);
 
@@ -137,10 +130,7 @@ LOCAL UInt8_t fliptab[BPB] = {
 };
 
 EXPORT UInt16_t
-flip_crc_error_corr(b, bsize, p_crc)
-	Uchar	*b;
-	Uint	bsize;
-	Uint	p_crc;
+flip_crc_error_corr(Uchar *b, Uint bsize, Uint p_crc)
 {
 	register UInt16_t	crc = p_crc;
 	register Uint		btsize = bsize * BPB;

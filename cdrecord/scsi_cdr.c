@@ -59,98 +59,97 @@ static	UConst char sccsid[] =
 
 #define	strbeg(s1, s2)	(strstr((s2), (s1)) == (s2))
 
-EXPORT	BOOL	unit_ready	__PR((SCSI *scgp));
-EXPORT	BOOL	wait_unit_ready	__PR((SCSI *scgp, int secs));
-EXPORT	BOOL	scsi_in_progress __PR((SCSI *scgp));
-EXPORT	BOOL	cdr_underrun	__PR((SCSI *scgp));
-EXPORT	int	test_unit_ready	__PR((SCSI *scgp));
-EXPORT	int	rezero_unit	__PR((SCSI *scgp));
-EXPORT	int	request_sense	__PR((SCSI *scgp));
-EXPORT	int	request_sense_b	__PR((SCSI *scgp, caddr_t bp, int cnt));
-EXPORT	int	inquiry		__PR((SCSI *scgp, caddr_t, int));
-EXPORT	int	read_capacity	__PR((SCSI *scgp));
-EXPORT	void	print_capacity	__PR((SCSI *scgp, FILE *f));
-EXPORT	int	scsi_load_unload __PR((SCSI *scgp, int));
-EXPORT	int	scsi_prevent_removal __PR((SCSI *scgp, int));
-EXPORT	int	scsi_start_stop_unit __PR((SCSI *scgp, int, int, BOOL immed));
-EXPORT	int	scsi_set_speed	__PR((SCSI *scgp, int readspeed, int writespeed, int rotctl));
-EXPORT	int	scsi_get_speed	__PR((SCSI *scgp, int *readspeedp, int *writespeedp));
-EXPORT	int	qic02		__PR((SCSI *scgp, int));
-EXPORT	int	write_xscsi	__PR((SCSI *scgp, caddr_t, long, long, int));
-EXPORT	int	write_xg0	__PR((SCSI *scgp, caddr_t, long, long, int));
-EXPORT	int	write_xg1	__PR((SCSI *scgp, caddr_t, long, long, int));
-EXPORT	int	write_xg5	__PR((SCSI *scgp, caddr_t, long, long, int));
-EXPORT	int	seek_scsi	__PR((SCSI *scgp, long addr));
-EXPORT	int	seek_g0		__PR((SCSI *scgp, long addr));
-EXPORT	int	seek_g1		__PR((SCSI *scgp, long addr));
-EXPORT	int	scsi_flush_cache __PR((SCSI *scgp, BOOL immed));
-EXPORT	int	read_buffer	__PR((SCSI *scgp, caddr_t bp, int cnt, int mode));
-EXPORT	int	write_buffer	__PR((SCSI *scgp, char *buffer, long length, int mode, int bufferid, long offset));
-EXPORT	int	read_subchannel	__PR((SCSI *scgp, caddr_t bp, int track,
-					int cnt, int msf, int subq, int fmt));
-EXPORT	int	read_toc	__PR((SCSI *scgp, caddr_t, int, int, int, int));
-EXPORT	int	read_toc_philips __PR((SCSI *scgp, caddr_t, int, int, int, int));
-EXPORT	int	read_header	__PR((SCSI *scgp, caddr_t, long, int, int));
-EXPORT	int	read_disk_info	__PR((SCSI *scgp, caddr_t, int));
-EXPORT	int	read_track_info	__PR((SCSI *scgp, caddr_t, int type, int addr, int cnt));
-EXPORT	int	get_trackinfo	__PR((SCSI *scgp, caddr_t, int type, int addr, int cnt));
-EXPORT	int	read_rzone_info	__PR((SCSI *scgp, caddr_t bp, int cnt));
-EXPORT	int	reserve_tr_rzone __PR((SCSI *scgp, long size));
-EXPORT	int	read_dvd_structure __PR((SCSI *scgp, caddr_t bp, int cnt, int mt, int addr, int layer, int fmt));
-EXPORT	int	send_dvd_structure __PR((SCSI *scgp, caddr_t bp, int cnt, int fmt));
-EXPORT	int	send_opc	__PR((SCSI *scgp, caddr_t, int cnt, int doopc));
-EXPORT	int	read_track_info_philips	__PR((SCSI *scgp, caddr_t, int, int));
-EXPORT	int	scsi_close_tr_session __PR((SCSI *scgp, int type, int track, BOOL immed));
-EXPORT	int	read_master_cue	__PR((SCSI *scgp, caddr_t bp, int sheet, int cnt));
-EXPORT	int	send_cue_sheet	__PR((SCSI *scgp, caddr_t bp, long size));
-EXPORT	int	read_buff_cap	__PR((SCSI *scgp, long *, long *));
-EXPORT	int	scsi_blank	__PR((SCSI *scgp, long addr, int blanktype, BOOL immed));
-EXPORT	BOOL	allow_atapi	__PR((SCSI *scgp, BOOL new));
-EXPORT	int	mode_select	__PR((SCSI *scgp, Uchar *, int, int, int));
-EXPORT	int	mode_sense	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf));
-EXPORT	int	mode_select_sg0	__PR((SCSI *scgp, Uchar *, int, int, int));
-EXPORT	int	mode_sense_sg0	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf));
-EXPORT	int	mode_select_g0	__PR((SCSI *scgp, Uchar *, int, int, int));
-EXPORT	int	mode_select_g1	__PR((SCSI *scgp, Uchar *, int, int, int));
-EXPORT	int	mode_sense_g0	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf));
-EXPORT	int	mode_sense_g1	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf));
-EXPORT	int	read_tochdr	__PR((SCSI *scgp, cdr_t *, int *, int *));
-EXPORT	int	read_cdtext	__PR((SCSI *scgp));
-EXPORT	int	read_trackinfo	__PR((SCSI *scgp, int, long *, struct msf *, int *, int *, int *));
-EXPORT	int	read_B0		__PR((SCSI *scgp, BOOL isbcd, long *b0p, long *lop));
-EXPORT	int	read_session_offset __PR((SCSI *scgp, long *));
-EXPORT	int	read_session_offset_philips __PR((SCSI *scgp, long *));
-EXPORT	int	sense_secsize	__PR((SCSI *scgp, int current));
-EXPORT	int	select_secsize	__PR((SCSI *scgp, int));
-EXPORT	BOOL	is_cddrive	__PR((SCSI *scgp));
-EXPORT	BOOL	is_unknown_dev	__PR((SCSI *scgp));
-EXPORT	int	read_scsi	__PR((SCSI *scgp, caddr_t, long, int));
-EXPORT	int	read_g0		__PR((SCSI *scgp, caddr_t, long, int));
-EXPORT	int	read_g1		__PR((SCSI *scgp, caddr_t, long, int));
-EXPORT	BOOL	getdev		__PR((SCSI *scgp, BOOL));
-EXPORT	void	printinq	__PR((SCSI *scgp, FILE *f));
-EXPORT	void	printdev	__PR((SCSI *scgp));
-EXPORT	BOOL	do_inquiry	__PR((SCSI *scgp, BOOL));
-EXPORT	BOOL	recovery_needed	__PR((SCSI *scgp, cdr_t *));
-EXPORT	int	scsi_load	__PR((SCSI *scgp, cdr_t *));
-EXPORT	int	scsi_unload	__PR((SCSI *scgp, cdr_t *));
-EXPORT	int	scsi_cdr_write	__PR((SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks, BOOL islast));
-EXPORT	struct cd_mode_page_2A * mmc_cap __PR((SCSI *scgp, Uchar *modep));
-EXPORT	void	mmc_getval	__PR((struct cd_mode_page_2A *mp,
+EXPORT	BOOL	unit_ready(SCSI *scgp);
+EXPORT	BOOL	wait_unit_ready(SCSI *scgp, int secs);
+EXPORT	BOOL	scsi_in_progress(SCSI *scgp);
+EXPORT	BOOL	cdr_underrun(SCSI *scgp);
+EXPORT	int	test_unit_ready(SCSI *scgp);
+EXPORT	int	rezero_unit(SCSI *scgp);
+EXPORT	int	request_sense(SCSI *scgp);
+EXPORT	int	request_sense_b(SCSI *scgp, caddr_t bp, int cnt);
+EXPORT	int	inquiry(SCSI *scgp, caddr_t, int);
+EXPORT	int	read_capacity(SCSI *scgp);
+EXPORT	void	print_capacity(SCSI *scgp, FILE *f);
+EXPORT	int	scsi_load_unload(SCSI *scgp, int);
+EXPORT	int	scsi_prevent_removal(SCSI *scgp, int);
+EXPORT	int	scsi_start_stop_unit(SCSI *scgp, int, int, BOOL immed);
+EXPORT	int	scsi_set_speed(SCSI *scgp, int readspeed, int writespeed, int rotctl);
+EXPORT	int	scsi_get_speed(SCSI *scgp, int *readspeedp, int *writespeedp);
+EXPORT	int	qic02(SCSI *scgp, int);
+EXPORT	int	write_xscsi(SCSI *scgp, caddr_t, long, long, int);
+EXPORT	int	write_xg0(SCSI *scgp, caddr_t, long, long, int);
+EXPORT	int	write_xg1(SCSI *scgp, caddr_t, long, long, int);
+EXPORT	int	write_xg5(SCSI *scgp, caddr_t, long, long, int);
+EXPORT	int	seek_scsi(SCSI *scgp, long addr);
+EXPORT	int	seek_g0(SCSI *scgp, long addr);
+EXPORT	int	seek_g1(SCSI *scgp, long addr);
+EXPORT	int	scsi_flush_cache(SCSI *scgp, BOOL immed);
+EXPORT	int	read_buffer(SCSI *scgp, caddr_t bp, int cnt, int mode);
+EXPORT	int	write_buffer(SCSI *scgp, char *buffer, long length, int mode, int bufferid, long offset);
+EXPORT	int	read_subchannel(SCSI *scgp, caddr_t bp, int track,
+					int cnt, int msf, int subq, int fmt);
+EXPORT	int	read_toc(SCSI *scgp, caddr_t, int, int, int, int);
+EXPORT	int	read_toc_philips(SCSI *scgp, caddr_t, int, int, int, int);
+EXPORT	int	read_header(SCSI *scgp, caddr_t, long, int, int);
+EXPORT	int	read_disk_info(SCSI *scgp, caddr_t, int);
+EXPORT	int	read_track_info(SCSI *scgp, caddr_t, int type, int addr, int cnt);
+EXPORT	int	get_trackinfo(SCSI *scgp, caddr_t, int type, int addr, int cnt);
+EXPORT	int	read_rzone_info(SCSI *scgp, caddr_t bp, int cnt);
+EXPORT	int	reserve_tr_rzone(SCSI *scgp, long size);
+EXPORT	int	read_dvd_structure(SCSI *scgp, caddr_t bp, int cnt, int mt, int addr, int layer, int fmt);
+EXPORT	int	send_dvd_structure(SCSI *scgp, caddr_t bp, int cnt, int fmt);
+EXPORT	int	send_opc(SCSI *scgp, caddr_t, int cnt, int doopc);
+EXPORT	int	read_track_info_philips(SCSI *scgp, caddr_t, int, int);
+EXPORT	int	scsi_close_tr_session(SCSI *scgp, int type, int track, BOOL immed);
+EXPORT	int	read_master_cue(SCSI *scgp, caddr_t bp, int sheet, int cnt);
+EXPORT	int	send_cue_sheet(SCSI *scgp, caddr_t bp, long size);
+EXPORT	int	read_buff_cap(SCSI *scgp, long *, long *);
+EXPORT	int	scsi_blank(SCSI *scgp, long addr, int blanktype, BOOL immed);
+EXPORT	BOOL	allow_atapi(SCSI *scgp, BOOL new);
+EXPORT	int	mode_select(SCSI *scgp, Uchar *, int, int, int);
+EXPORT	int	mode_sense(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf);
+EXPORT	int	mode_select_sg0(SCSI *scgp, Uchar *, int, int, int);
+EXPORT	int	mode_sense_sg0(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf);
+EXPORT	int	mode_select_g0(SCSI *scgp, Uchar *, int, int, int);
+EXPORT	int	mode_select_g1(SCSI *scgp, Uchar *, int, int, int);
+EXPORT	int	mode_sense_g0(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf);
+EXPORT	int	mode_sense_g1(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf);
+EXPORT	int	read_tochdr(SCSI *scgp, cdr_t *, int *, int *);
+EXPORT	int	read_cdtext(SCSI *scgp);
+EXPORT	int	read_trackinfo(SCSI *scgp, int, long *, struct msf *, int *, int *, int *);
+EXPORT	int	read_B0(SCSI *scgp, BOOL isbcd, long *b0p, long *lop);
+EXPORT	int	read_session_offset(SCSI *scgp, long *);
+EXPORT	int	read_session_offset_philips(SCSI *scgp, long *);
+EXPORT	int	sense_secsize(SCSI *scgp, int current);
+EXPORT	int	select_secsize(SCSI *scgp, int);
+EXPORT	BOOL	is_cddrive(SCSI *scgp);
+EXPORT	BOOL	is_unknown_dev(SCSI *scgp);
+EXPORT	int	read_scsi(SCSI *scgp, caddr_t, long, int);
+EXPORT	int	read_g0(SCSI *scgp, caddr_t, long, int);
+EXPORT	int	read_g1(SCSI *scgp, caddr_t, long, int);
+EXPORT	BOOL	getdev(SCSI *scgp, BOOL);
+EXPORT	void	printinq(SCSI *scgp, FILE *f);
+EXPORT	void	printdev(SCSI *scgp);
+EXPORT	BOOL	do_inquiry(SCSI *scgp, BOOL);
+EXPORT	BOOL	recovery_needed(SCSI *scgp, cdr_t *);
+EXPORT	int	scsi_load(SCSI *scgp, cdr_t *);
+EXPORT	int	scsi_unload(SCSI *scgp, cdr_t *);
+EXPORT	int	scsi_cdr_write(SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks, BOOL islast);
+EXPORT	struct cd_mode_page_2A * mmc_cap(SCSI *scgp, Uchar *modep);
+EXPORT	void	mmc_getval(struct cd_mode_page_2A *mp,
 					BOOL *cdrrp, BOOL *cdwrp,
 					BOOL *cdrrwp, BOOL *cdwrwp,
-					BOOL *dvdp, BOOL *dvdwp));
-EXPORT	BOOL	is_mmc		__PR((SCSI *scgp, BOOL *cdwp, BOOL *dvdwp));
-EXPORT	BOOL	mmc_check	__PR((SCSI *scgp, BOOL *cdrrp, BOOL *cdwrp,
+					BOOL *dvdp, BOOL *dvdwp);
+EXPORT	BOOL	is_mmc(SCSI *scgp, BOOL *cdwp, BOOL *dvdwp);
+EXPORT	BOOL	mmc_check(SCSI *scgp, BOOL *cdrrp, BOOL *cdwrp,
 					BOOL *cdrrwp, BOOL *cdwrwp,
-					BOOL *dvdp, BOOL *dvdwp));
-LOCAL	void	print_speed	__PR((char *fmt, int val));
-EXPORT	void	print_capabilities __PR((SCSI *scgp));
-extern	int	verify		__PR((SCSI *scgp, long start, int count, long *bad_block));
+					BOOL *dvdp, BOOL *dvdwp);
+LOCAL	void	print_speed(char *fmt, int val);
+EXPORT	void	print_capabilities(SCSI *scgp);
+extern	int	verify(SCSI *scgp, long start, int count, long *bad_block);
 
 EXPORT BOOL
-unit_ready(scgp)
-	SCSI	*scgp;
+unit_ready(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -181,9 +180,7 @@ unit_ready(scgp)
 }
 
 EXPORT BOOL
-wait_unit_ready(scgp, secs)
-	SCSI	*scgp;
-	int	secs;
+wait_unit_ready(SCSI *scgp, int secs)
 {
 	int	i;
 	int	c;
@@ -237,8 +234,7 @@ wait_unit_ready(scgp, secs)
 }
 
 EXPORT BOOL
-scsi_in_progress(scgp)
-	SCSI	*scgp;
+scsi_in_progress(SCSI *scgp)
 {
 	if (scg_sense_key(scgp) == SC_NOT_READY &&
 		/*
@@ -257,8 +253,7 @@ scsi_in_progress(scgp)
 }
 
 EXPORT BOOL
-cdr_underrun(scgp)
-	SCSI	*scgp;
+cdr_underrun(SCSI *scgp)
 {
 	if ((scg_sense_key(scgp) != SC_ILLEGAL_REQUEST &&
 	    scg_sense_key(scgp) != SC_MEDIUM_ERROR))
@@ -281,8 +276,7 @@ cdr_underrun(scgp)
 }
 
 EXPORT int
-test_unit_ready(scgp)
-	SCSI	*scgp;
+test_unit_ready(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -301,8 +295,7 @@ test_unit_ready(scgp)
 }
 
 EXPORT int
-rezero_unit(scgp)
-	SCSI	*scgp;
+rezero_unit(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -321,8 +314,7 @@ rezero_unit(scgp)
 }
 
 EXPORT int
-request_sense(scgp)
-	SCSI	*scgp;
+request_sense(SCSI *scgp)
 {
 		char	sensebuf[CCS_SENSE_LEN];
 		char	*cmdsave;
@@ -337,10 +329,7 @@ request_sense(scgp)
 }
 
 EXPORT int
-request_sense_b(scgp, bp, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
+request_sense_b(SCSI *scgp, caddr_t bp, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -363,10 +352,7 @@ request_sense_b(scgp, bp, cnt)
 }
 
 EXPORT int
-inquiry(scgp, bp, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
+inquiry(SCSI *scgp, caddr_t bp, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -391,8 +377,7 @@ inquiry(scgp, bp, cnt)
 }
 
 EXPORT int
-read_capacity(scgp)
-	SCSI	*scgp;
+read_capacity(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -427,9 +412,7 @@ read_capacity(scgp)
 }
 
 EXPORT void
-print_capacity(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+print_capacity(SCSI *scgp, FILE *f)
 {
 	long	kb;
 	long	mb;
@@ -446,9 +429,7 @@ print_capacity(scgp, f)
 }
 
 EXPORT int
-scsi_load_unload(scgp, load)
-	SCSI	*scgp;
-	int	load;
+scsi_load_unload(SCSI *scgp, int load)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -469,9 +450,7 @@ scsi_load_unload(scgp, load)
 }
 
 EXPORT int
-scsi_prevent_removal(scgp, prevent)
-	SCSI	*scgp;
-	int	prevent;
+scsi_prevent_removal(SCSI *scgp, int prevent)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -492,11 +471,7 @@ scsi_prevent_removal(scgp, prevent)
 
 
 EXPORT int
-scsi_start_stop_unit(scgp, flg, loej, immed)
-	SCSI	*scgp;
-	int	flg;
-	int	loej;
-	BOOL	immed;
+scsi_start_stop_unit(SCSI *scgp, int flg, int loej, BOOL immed)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -517,11 +492,7 @@ scsi_start_stop_unit(scgp, flg, loej, immed)
 }
 
 EXPORT int
-scsi_set_speed(scgp, readspeed, writespeed, rotctl)
-	SCSI	*scgp;
-	int	readspeed;
-	int	writespeed;
-	int	rotctl;
+scsi_set_speed(SCSI *scgp, int readspeed, int writespeed, int rotctl)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -551,10 +522,7 @@ scsi_set_speed(scgp, readspeed, writespeed, rotctl)
 }
 
 EXPORT int
-scsi_get_speed(scgp, readspeedp, writespeedp)
-	SCSI	*scgp;
-	int	*readspeedp;
-	int	*writespeedp;
+scsi_get_speed(SCSI *scgp, int *readspeedp, int *writespeedp)
 {
 	struct	cd_mode_page_2A *mp;
 	Uchar	m[256];
@@ -582,9 +550,7 @@ scsi_get_speed(scgp, readspeedp, writespeedp)
 
 
 EXPORT int
-qic02(scgp, cmd)
-	SCSI	*scgp;
-	int	cmd;
+qic02(SCSI *scgp, int cmd)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -605,12 +571,7 @@ qic02(scgp, cmd)
 #define	G0_MAXADDR	0x1FFFFFL
 
 EXPORT int
-write_xscsi(scgp, bp, addr, size, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;		/* address of buffer */
-	long	addr;		/* disk address (sector) to put */
-	long	size;		/* number of bytes to transfer */
-	int	cnt;		/* sectorcount */
+write_xscsi(SCSI *scgp, caddr_t bp, long addr, long size, int cnt)
 {
 	if (addr <= G0_MAXADDR)
 		return (write_xg0(scgp, bp, addr, size, cnt));
@@ -619,12 +580,7 @@ write_xscsi(scgp, bp, addr, size, cnt)
 }
 
 EXPORT int
-write_xg0(scgp, bp, addr, size, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;		/* address of buffer */
-	long	addr;		/* disk address (sector) to put */
-	long	size;		/* number of bytes to transfer */
-	int	cnt;		/* sectorcount */
+write_xg0(SCSI *scgp, caddr_t bp, long addr, long size, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -648,12 +604,7 @@ write_xg0(scgp, bp, addr, size, cnt)
 }
 
 EXPORT int
-write_xg1(scgp, bp, addr, size, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;		/* address of buffer */
-	long	addr;		/* disk address (sector) to put */
-	long	size;		/* number of bytes to transfer */
-	int	cnt;		/* sectorcount */
+write_xg1(SCSI *scgp, caddr_t bp, long addr, long size, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -677,12 +628,7 @@ write_xg1(scgp, bp, addr, size, cnt)
 }
 
 EXPORT int
-write_xg5(scgp, bp, addr, size, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;		/* address of buffer */
-	long	addr;		/* disk address (sector) to put */
-	long	size;		/* number of bytes to transfer */
-	int	cnt;		/* sectorcount */
+write_xg5(SCSI *scgp, caddr_t bp, long addr, long size, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -706,9 +652,7 @@ write_xg5(scgp, bp, addr, size, cnt)
 }
 
 EXPORT int
-seek_scsi(scgp, addr)
-	SCSI	*scgp;
-	long	addr;
+seek_scsi(SCSI *scgp, long addr)
 {
 	if (addr <= G0_MAXADDR)
 		return (seek_g0(scgp, addr));
@@ -717,9 +661,7 @@ seek_scsi(scgp, addr)
 }
 
 EXPORT int
-seek_g0(scgp, addr)
-	SCSI	*scgp;
-	long	addr;
+seek_g0(SCSI *scgp, long addr)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -737,9 +679,7 @@ seek_g0(scgp, addr)
 }
 
 EXPORT int
-seek_g1(scgp, addr)
-	SCSI	*scgp;
-	long	addr;
+seek_g1(SCSI *scgp, long addr)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -757,9 +697,7 @@ seek_g1(scgp, addr)
 }
 
 EXPORT int
-scsi_flush_cache(scgp, immed)
-	SCSI	*scgp;
-	BOOL	immed;
+scsi_flush_cache(SCSI *scgp, BOOL immed)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -782,11 +720,7 @@ scsi_flush_cache(scgp, immed)
 }
 
 EXPORT int
-read_buffer(scgp, bp, cnt, mode)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
-	int	mode;
+read_buffer(SCSI *scgp, caddr_t bp, int cnt, int mode)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -807,13 +741,8 @@ read_buffer(scgp, bp, cnt, mode)
 }
 
 EXPORT int
-write_buffer(scgp, buffer, length, mode, bufferid, offset)
-	SCSI	*scgp;
-	char	*buffer;
-	long	length;
-	int	mode;
-	int	bufferid;
-	long	offset;
+write_buffer(SCSI *scgp, char *buffer, long length, int mode, int bufferid,
+		long offset)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 	char			*cdb;
@@ -845,15 +774,8 @@ write_buffer(scgp, buffer, length, mode, bufferid, offset)
 }
 
 EXPORT int
-read_subchannel(scgp, bp, track, cnt, msf, subq, fmt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	track;
-	int	cnt;
-	int	msf;
-	int	subq;
-	int	fmt;
-
+read_subchannel(SCSI *scgp, caddr_t bp, int track, int cnt, int msf, int subq,
+		int fmt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -881,14 +803,7 @@ read_subchannel(scgp, bp, track, cnt, msf, subq, fmt)
 }
 
 EXPORT int
-read_toc(scgp, bp, track, cnt, msf, fmt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	track;
-	int	cnt;
-	int	msf;
-	int	fmt;
-
+read_toc(SCSI *scgp, caddr_t bp, int track, int cnt, int msf, int fmt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -914,14 +829,7 @@ read_toc(scgp, bp, track, cnt, msf, fmt)
 }
 
 EXPORT int
-read_toc_philips(scgp, bp, track, cnt, msf, fmt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	track;
-	int	cnt;
-	int	msf;
-	int	fmt;
-
+read_toc_philips(SCSI *scgp, caddr_t bp, int track, int cnt, int msf, int fmt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -952,12 +860,7 @@ read_toc_philips(scgp, bp, track, cnt, msf, fmt)
 }
 
 EXPORT int
-read_header(scgp, bp, addr, cnt, msf)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
-	int	msf;
+read_header(SCSI *scgp, caddr_t bp, long addr, int cnt, int msf)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -982,11 +885,7 @@ read_header(scgp, bp, addr, cnt, msf)
 }
 
 EXPORT int
-read_disk_info(scgp, bp, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
-
+read_disk_info(SCSI *scgp, caddr_t bp, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1009,13 +908,7 @@ read_disk_info(scgp, bp, cnt)
 }
 
 EXPORT int
-read_track_info(scgp, bp, type, addr, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	type;
-	int	addr;
-	int	cnt;
-
+read_track_info(SCSI *scgp, caddr_t bp, int type, int addr, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1041,12 +934,7 @@ read_track_info(scgp, bp, type, addr, cnt)
 }
 
 EXPORT int
-get_trackinfo(scgp, bp, type, addr, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	type;
-	int	addr;
-	int	cnt;
+get_trackinfo(SCSI *scgp, caddr_t bp, int type, int addr, int cnt)
 {
 	int	len;
 	int	ret;
@@ -1075,18 +963,13 @@ get_trackinfo(scgp, bp, type, addr, cnt)
 }
 
 EXPORT int
-read_rzone_info(scgp, bp, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
+read_rzone_info(SCSI *scgp, caddr_t bp, int cnt)
 {
 	return (get_trackinfo(scgp, bp, TI_TYPE_LBA, 0, cnt));
 }
 
 EXPORT int
-reserve_tr_rzone(scgp, size)
-	SCSI	*scgp;
-	long	size;		/* number of blocks */
+reserve_tr_rzone(SCSI *scgp, long size)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1109,14 +992,8 @@ reserve_tr_rzone(scgp, size)
 }
 
 EXPORT int
-read_dvd_structure(scgp, bp, cnt, mt, addr, layer, fmt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
-	int	mt;
-	int	addr;
-	int	layer;
-	int	fmt;
+read_dvd_structure(SCSI *scgp, caddr_t bp, int cnt, int mt, int addr,
+		int layer, int fmt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1143,11 +1020,7 @@ read_dvd_structure(scgp, bp, cnt, mt, addr, layer, fmt)
 }
 
 EXPORT int
-send_dvd_structure(scgp, bp, cnt, fmt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
-	int	fmt;
+send_dvd_structure(SCSI *scgp, caddr_t bp, int cnt, int fmt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1172,11 +1045,7 @@ send_dvd_structure(scgp, bp, cnt, fmt)
 }
 
 EXPORT int
-send_opc(scgp, bp, cnt, doopc)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
-	int	doopc;
+send_opc(SCSI *scgp, caddr_t bp, int cnt, int doopc)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1200,12 +1069,7 @@ send_opc(scgp, bp, cnt, doopc)
 }
 
 EXPORT int
-read_track_info_philips(scgp, bp, track, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	track;
-	int	cnt;
-
+read_track_info_philips(SCSI *scgp, caddr_t bp, int track, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1228,11 +1092,7 @@ read_track_info_philips(scgp, bp, track, cnt)
 }
 
 EXPORT int
-scsi_close_tr_session(scgp, type, track, immed)
-	SCSI	*scgp;
-	int	type;
-	int	track;
-	BOOL	immed;
+scsi_close_tr_session(SCSI *scgp, int type, int track, BOOL immed)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1261,11 +1121,7 @@ scsi_close_tr_session(scgp, type, track, immed)
 }
 
 EXPORT int
-read_master_cue(scgp, bp, sheet, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;		/* address of master cue sheet	*/
-	int	sheet;		/* Sheet number			*/
-	int	cnt;		/* Transfer count		*/
+read_master_cue(SCSI *scgp, caddr_t bp, int sheet, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1288,10 +1144,7 @@ read_master_cue(scgp, bp, sheet, cnt)
 }
 
 EXPORT int
-send_cue_sheet(scgp, bp, size)
-	SCSI	*scgp;
-	caddr_t	bp;		/* address of cue sheet buffer */
-	long	size;		/* number of bytes to transfer */
+send_cue_sheet(SCSI *scgp, caddr_t bp, long size)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1313,10 +1166,7 @@ send_cue_sheet(scgp, bp, size)
 }
 
 EXPORT int
-read_buff_cap(scgp, sp, fp)
-	SCSI	*scgp;
-	long	*sp;	/* Size pointer */
-	long	*fp;	/* Free pointer */
+read_buff_cap(SCSI *scgp, long *sp, long *fp)
 {
 	char	resp[12];
 	Ulong	freespace;
@@ -1360,11 +1210,7 @@ read_buff_cap(scgp, sp, fp)
 }
 
 EXPORT int
-scsi_blank(scgp, addr, blanktype, immed)
-	SCSI	*scgp;
-	long	addr;
-	int	blanktype;
-	BOOL	immed;
+scsi_blank(SCSI *scgp, long addr, int blanktype, BOOL immed)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1394,9 +1240,7 @@ scsi_blank(scgp, addr, blanktype, immed)
 LOCAL BOOL	is_atapi;
 
 EXPORT BOOL
-allow_atapi(scgp, new)
-	SCSI	*scgp;
-	BOOL	new;
+allow_atapi(SCSI *scgp, BOOL new)
 {
 	BOOL	old = is_atapi;
 	Uchar	mode[256];
@@ -1421,12 +1265,7 @@ allow_atapi(scgp, new)
 }
 
 EXPORT int
-mode_select(scgp, dp, cnt, smp, pf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	smp;
-	int	pf;
+mode_select(SCSI *scgp, Uchar *dp, int cnt, int smp, int pf)
 {
 	if (is_atapi)
 		return (mode_select_sg0(scgp, dp, cnt, smp, pf));
@@ -1434,12 +1273,7 @@ mode_select(scgp, dp, cnt, smp, pf)
 }
 
 EXPORT int
-mode_sense(scgp, dp, cnt, page, pcf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	page;
-	int	pcf;
+mode_sense(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf)
 {
 	if (is_atapi)
 		return (mode_sense_sg0(scgp, dp, cnt, page, pcf));
@@ -1450,12 +1284,7 @@ mode_sense(scgp, dp, cnt, page, pcf)
  * Simulate mode select g0 with mode select g1.
  */
 EXPORT int
-mode_select_sg0(scgp, dp, cnt, smp, pf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	smp;
-	int	pf;
+mode_select_sg0(SCSI *scgp, Uchar *dp, int cnt, int smp, int pf)
 {
 	Uchar	xmode[256+4];
 	int	amt = cnt;
@@ -1488,12 +1317,7 @@ mode_select_sg0(scgp, dp, cnt, smp, pf)
  * Simulate mode sense g0 with mode sense g1.
  */
 EXPORT int
-mode_sense_sg0(scgp, dp, cnt, page, pcf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	page;
-	int	pcf;
+mode_sense_sg0(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf)
 {
 	Uchar	xmode[256+4];
 	int	amt = cnt;
@@ -1540,12 +1364,7 @@ mode_sense_sg0(scgp, dp, cnt, page, pcf)
 }
 
 EXPORT int
-mode_select_g0(scgp, dp, cnt, smp, pf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	smp;
-	int	pf;
+mode_select_g0(SCSI *scgp, Uchar *dp, int cnt, int smp, int pf)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1571,12 +1390,7 @@ mode_select_g0(scgp, dp, cnt, smp, pf)
 }
 
 EXPORT int
-mode_select_g1(scgp, dp, cnt, smp, pf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	smp;
-	int	pf;
+mode_select_g1(SCSI *scgp, Uchar *dp, int cnt, int smp, int pf)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1602,12 +1416,7 @@ mode_select_g1(scgp, dp, cnt, smp, pf)
 }
 
 EXPORT int
-mode_sense_g0(scgp, dp, cnt, page, pcf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	page;
-	int	pcf;
+mode_sense_g0(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1636,12 +1445,7 @@ mode_sense_g0(scgp, dp, cnt, page, pcf)
 }
 
 EXPORT int
-mode_sense_g1(scgp, dp, cnt, page, pcf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	page;
-	int	pcf;
+mode_sense_g1(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1718,11 +1522,7 @@ struct trackheader {
 
 
 EXPORT	int
-read_tochdr(scgp, dp, fp, lp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	int	*fp;
-	int	*lp;
+read_tochdr(SCSI *scgp, cdr_t *dp, int *fp, int *lp)
 {
 	struct	tocheader *tp;
 	char	xb[256];
@@ -1748,8 +1548,7 @@ read_tochdr(scgp, dp, fp, lp)
 }
 
 EXPORT	int
-read_cdtext(scgp)
-	SCSI	*scgp;
+read_cdtext(SCSI *scgp)
 {
 	struct	tocheader *tp;
 	char	xb[256];
@@ -1780,14 +1579,8 @@ read_cdtext(scgp)
 }
 
 EXPORT	int
-read_trackinfo(scgp, track, offp, msfp, adrp, controlp, modep)
-	SCSI	*scgp;
-	int	track;
-	long	*offp;
-	struct msf *msfp;
-	int	*adrp;
-	int	*controlp;
-	int	*modep;
+read_trackinfo(SCSI *scgp, int track, long *offp, struct msf *msfp, int *adrp,
+		int *controlp, int *modep)
 {
 	struct	diskinfo *dp;
 	char	xb[256];
@@ -1861,11 +1654,7 @@ read_trackinfo(scgp, track, offp, msfp, adrp, controlp, modep)
 }
 
 EXPORT	int
-read_B0(scgp, isbcd, b0p, lop)
-	SCSI	*scgp;
-	BOOL	isbcd;
-	long	*b0p;
-	long	*lop;
+read_B0(SCSI *scgp, BOOL isbcd, long *b0p, long *lop)
 {
 	struct	fdiskinfo *dp;
 	struct	ftrackdesc *tp;
@@ -1948,9 +1737,7 @@ read_B0(scgp, isbcd, b0p, lop)
  * Return address of first track in last session (SCSI-3/mmc version).
  */
 EXPORT int
-read_session_offset(scgp, offp)
-	SCSI	*scgp;
-	long	*offp;
+read_session_offset(SCSI *scgp, long *offp)
 {
 	struct	diskinfo *dp;
 	char	xb[256];
@@ -1988,9 +1775,7 @@ read_session_offset(scgp, offp)
  * Return address of first track in last session (pre SCSI-3 version).
  */
 EXPORT int
-read_session_offset_philips(scgp, offp)
-	SCSI	*scgp;
-	long	*offp;
+read_session_offset_philips(SCSI *scgp, long *offp)
 {
 	struct	sinfo *sp;
 	char	xb[256];
@@ -2023,9 +1808,7 @@ read_session_offset_philips(scgp, offp)
 }
 
 EXPORT int
-sense_secsize(scgp, current)
-	SCSI	*scgp;
-	int	current;
+sense_secsize(SCSI *scgp, int current)
 {
 	Uchar	mode[0x100];
 	Uchar	*p;
@@ -2089,9 +1872,7 @@ sense_secsize(scgp, current)
 }
 
 EXPORT int
-select_secsize(scgp, secsize)
-	SCSI	*scgp;
-	int	secsize;
+select_secsize(SCSI *scgp, int secsize)
 {
 	struct scsi_mode_data md;
 	int	count = sizeof (struct scsi_mode_header) +
@@ -2107,15 +1888,13 @@ select_secsize(scgp, secsize)
 }
 
 EXPORT BOOL
-is_cddrive(scgp)
-	SCSI	*scgp;
+is_cddrive(SCSI *scgp)
 {
 	return (scgp->inq->type == INQ_ROMD || scgp->inq->type == INQ_WORM);
 }
 
 EXPORT BOOL
-is_unknown_dev(scgp)
-	SCSI	*scgp;
+is_unknown_dev(SCSI *scgp)
 {
 	return (scgp->dev == DEV_UNKNOWN);
 }
@@ -2126,11 +1905,7 @@ is_unknown_dev(scgp)
 #ifdef	DEBUG
 
 EXPORT int
-read_scsi(scgp, bp, addr, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+read_scsi(SCSI *scgp, caddr_t bp, long addr, int cnt)
 {
 	if (addr <= G0_MAXADDR && cnt < 256 && !is_atapi)
 		return (read_g0(scgp, bp, addr, cnt));
@@ -2139,11 +1914,7 @@ read_scsi(scgp, bp, addr, cnt)
 }
 
 EXPORT int
-read_g0(scgp, bp, addr, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+read_g0(SCSI *scgp, caddr_t bp, long addr, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -2168,11 +1939,7 @@ read_g0(scgp, bp, addr, cnt)
 }
 
 EXPORT int
-read_g1(scgp, bp, addr, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+read_g1(SCSI *scgp, caddr_t bp, long addr, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -2197,9 +1964,7 @@ read_g1(scgp, bp, addr, cnt)
 #endif	/* DEBUG */
 
 EXPORT BOOL
-getdev(scgp, print)
-	SCSI	*scgp;
-	BOOL	print;
+getdev(SCSI *scgp, BOOL print)
 {
 		BOOL	got_inquiry = TRUE;
 		char	vendor_info[8+1];
@@ -2608,9 +2373,7 @@ getdev(scgp, print)
 }
 
 EXPORT void
-printinq(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+printinq(SCSI *scgp, FILE *f)
 {
 	register struct scsi_inquiry *inq = scgp->inq;
 
@@ -2642,8 +2405,7 @@ printinq(scgp, f)
 }
 
 EXPORT void
-printdev(scgp)
-	SCSI	*scgp;
+printdev(SCSI *scgp)
 {
 	printf(_("Device seems to be: "));
 
@@ -2702,9 +2464,7 @@ printdev(scgp)
 }
 
 EXPORT BOOL
-do_inquiry(scgp, print)
-	SCSI	*scgp;
-	int	print;
+do_inquiry(SCSI *scgp, BOOL print)
 {
 	if (getdev(scgp, print)) {
 		if (print)
@@ -2716,9 +2476,7 @@ do_inquiry(scgp, print)
 }
 
 EXPORT BOOL
-recovery_needed(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+recovery_needed(SCSI *scgp, cdr_t *dp)
 {
 		int err;
 	register struct	scg_cmd	*scmd = scgp->scmd;
@@ -2740,9 +2498,7 @@ recovery_needed(scgp, dp)
 }
 
 EXPORT int
-scsi_load(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+scsi_load(SCSI *scgp, cdr_t *dp)
 {
 	int	key;
 	int	code;
@@ -2767,29 +2523,20 @@ scsi_load(scgp, dp)
 }
 
 EXPORT int
-scsi_unload(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+scsi_unload(SCSI *scgp, cdr_t *dp)
 {
 	return (scsi_start_stop_unit(scgp, 0, 1, dp && (dp->cdr_cmdflags&F_IMMED)));
 }
 
 EXPORT int
-scsi_cdr_write(scgp, bp, sectaddr, size, blocks, islast)
-	SCSI	*scgp;
-	caddr_t	bp;		/* address of buffer */
-	long	sectaddr;	/* disk address (sector) to put */
-	long	size;		/* number of bytes to transfer */
-	int	blocks;		/* sector count */
-	BOOL	islast;		/* last write for track */
+scsi_cdr_write(SCSI *scgp, caddr_t bp, long sectaddr, long size, int blocks,
+		BOOL islast)
 {
 	return (write_xg1(scgp, bp, sectaddr, size, blocks));
 }
 
 EXPORT struct cd_mode_page_2A *
-mmc_cap(scgp, modep)
-	SCSI	*scgp;
-	Uchar	*modep;
+mmc_cap(SCSI *scgp, Uchar *modep)
 {
 	int	len;
 	int	val;
@@ -2847,14 +2594,8 @@ retry:
 }
 
 EXPORT void
-mmc_getval(mp, cdrrp, cdwrp, cdrrwp, cdwrwp, dvdp, dvdwp)
-	struct	cd_mode_page_2A *mp;
-	BOOL	*cdrrp;				/* CD ROM		*/
-	BOOL	*cdwrp;				/* CD-R writer		*/
-	BOOL	*cdrrwp;			/* CD-RW reader		*/
-	BOOL	*cdwrwp;			/* CD-RW writer		*/
-	BOOL	*dvdp;				/* DVD reader		*/
-	BOOL	*dvdwp;				/* DVD writer		*/
+mmc_getval(struct cd_mode_page_2A *mp, BOOL *cdrrp, BOOL *cdwrp, BOOL *cdrrwp,
+		BOOL *cdwrwp, BOOL *dvdp, BOOL *dvdwp)
 {
 	BOOL	isdvd;				/* Any DVD reader	*/
 	BOOL	isdvd_wr;			/* DVD writer (R / RAM)	*/
@@ -2887,10 +2628,7 @@ mmc_getval(mp, cdrrp, cdwrp, cdrrwp, cdwrwp, dvdp, dvdwp)
 }
 
 EXPORT BOOL
-is_mmc(scgp, cdwp, dvdwp)
-	SCSI	*scgp;
-	BOOL	*cdwp;				/* CD  writer		*/
-	BOOL	*dvdwp;				/* DVD writer		*/
+is_mmc(SCSI *scgp, BOOL *cdwp, BOOL *dvdwp)
 {
 	BOOL	cdwr	= FALSE;
 	BOOL	cdwrw	= FALSE;
@@ -2910,14 +2648,8 @@ is_mmc(scgp, cdwp, dvdwp)
 }
 
 EXPORT BOOL
-mmc_check(scgp, cdrrp, cdwrp, cdrrwp, cdwrwp, dvdp, dvdwp)
-	SCSI	*scgp;
-	BOOL	*cdrrp;				/* CD ROM		*/
-	BOOL	*cdwrp;				/* CD-R writer		*/
-	BOOL	*cdrrwp;			/* CD-RW reader		*/
-	BOOL	*cdwrwp;			/* CD-RW writer		*/
-	BOOL	*dvdp;				/* DVD reader		*/
-	BOOL	*dvdwp;				/* DVD writer		*/
+mmc_check(SCSI *scgp, BOOL *cdrrp, BOOL *cdwrp, BOOL *cdrrwp, BOOL *cdwrwp,
+		BOOL *dvdp, BOOL *dvdwp)
 {
 	Uchar	mode[0x100];
 	BOOL	was_atapi;
@@ -2942,9 +2674,7 @@ mmc_check(scgp, cdrrp, cdwrp, cdrrwp, cdwrwp, dvdp, dvdwp)
 }
 
 LOCAL void
-print_speed(fmt, val)
-	char	*fmt;
-	int	val;
+print_speed(char *fmt, int val)
 {
 	printf("  %s: %5d kB/s", fmt, val);
 	printf(" (CD %3ux,", val/176);
@@ -2958,8 +2688,7 @@ print_speed(fmt, val)
 #define	SVAL(what, val)		printf(_("  %s: %s\n"), what, val)
 
 EXPORT void
-print_capabilities(scgp)
-	SCSI	*scgp;
+print_capabilities(SCSI *scgp)
 {
 	BOOL	was_atapi;
 	Uchar	mode[0x100];
@@ -3086,11 +2815,7 @@ static	const	char	*rotctl[4] = {"CLV/PCAV", "CAV", "reserved(2)", "reserved(3)"}
 }
 
 EXPORT int
-verify(scgp, start, count, bad_block)
-	SCSI	*scgp;
-	long	start;
-	int	count;
-	long	*bad_block;
+verify(SCSI *scgp, long start, int count, long *bad_block)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 

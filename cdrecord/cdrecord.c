@@ -185,88 +185,88 @@ struct timeval	fixtime;
 
 static	long	fs = -1L;	/* fifo (ring buffer) size */
 
-EXPORT	int 	main		__PR((int ac, char **av));
-LOCAL	void	scg_openerr	__PR((char *errstr));
-LOCAL	int	find_drive	__PR((SCSI *scgp, char *dev, int flags));
-LOCAL	int	gracewait	__PR((cdr_t *dp, BOOL *didgracep));
-LOCAL	void	cdrstats	__PR((cdr_t *dp));
-LOCAL	void	susage		__PR((int));
-LOCAL	void	usage		__PR((int));
-LOCAL	void	blusage		__PR((int));
-LOCAL	void	intr		__PR((int sig));
-LOCAL	void	catchsig	__PR((int sig));
-LOCAL	int	scsi_cb		__PR((void *arg));
-LOCAL	void	intfifo		__PR((int sig));
-LOCAL	void	exscsi		__PR((int excode, void *arg));
-LOCAL	void	excdr		__PR((int excode, void *arg));
-EXPORT	int	read_buf	__PR((int f, char *bp, int size));
-EXPORT	int	fill_buf	__PR((int f, track_t *trackp, long secno,
-							char *bp, int size));
-EXPORT	int	get_buf		__PR((int f, track_t *trackp, long secno,
-							char **bpp, int size));
-EXPORT	int	write_secs	__PR((SCSI *scgp, cdr_t *dp, char *bp,
+EXPORT	int 	main(int ac, char **av);
+LOCAL	void	scg_openerr(char *errstr);
+LOCAL	int	find_drive(SCSI *scgp, char *dev, int flags);
+LOCAL	int	gracewait(cdr_t *dp, BOOL *didgracep);
+LOCAL	void	cdrstats(cdr_t *dp);
+LOCAL	void	susage(int);
+LOCAL	void	usage(int);
+LOCAL	void	blusage(int);
+LOCAL	void	intr(int sig);
+LOCAL	void	catchsig(int sig);
+LOCAL	int	scsi_cb(void *arg);
+LOCAL	void	intfifo(int sig);
+LOCAL	void	exscsi(int excode, void *arg);
+LOCAL	void	excdr(int excode, void *arg);
+EXPORT	int	read_buf(int f, char *bp, int size);
+EXPORT	int	fill_buf(int f, track_t *trackp, long secno,
+							char *bp, int size);
+EXPORT	int	get_buf(int f, track_t *trackp, long secno,
+							char **bpp, int size);
+EXPORT	int	write_secs(SCSI *scgp, cdr_t *dp, char *bp,
 						long startsec, int bytespt,
-						int secspt, BOOL islast));
-EXPORT	int	write_track_data __PR((SCSI *scgp, cdr_t *, track_t *));
-EXPORT	int	pad_track	__PR((SCSI *scgp, cdr_t *dp,
+						int secspt, BOOL islast);
+EXPORT	int	write_track_data(SCSI *scgp, cdr_t *, track_t *);
+EXPORT	int	pad_track(SCSI *scgp, cdr_t *dp,
 					track_t *trackp,
 					long startsec, Llong amt,
-					BOOL dolast, Llong *bytesp));
-EXPORT	int	write_buf	__PR((SCSI *scgp, cdr_t *dp,
+					BOOL dolast, Llong *bytesp);
+EXPORT	int	write_buf(SCSI *scgp, cdr_t *dp,
 					track_t *trackp,
 					char *bp, long startsec, Llong amt,
 					int secsize,
-					BOOL dolast, Llong *bytesp));
-LOCAL	void	printdata	__PR((int, track_t *));
-LOCAL	void	printaudio	__PR((int, track_t *));
-LOCAL	void	checkfile	__PR((int, track_t *));
-LOCAL	int	checkfiles	__PR((int, track_t *));
-LOCAL	void	setleadinout	__PR((int, track_t *));
-LOCAL	void	setpregaps	__PR((int, track_t *));
-LOCAL	long	checktsize	__PR((int, track_t *));
-LOCAL	void	opentracks	__PR((track_t *));
-LOCAL	int	cvt_hidden	__PR((track_t *));
-LOCAL	void	checksize	__PR((track_t *));
-LOCAL	BOOL	checkdsize	__PR((SCSI *scgp, cdr_t *dp,
-					long tsize, UInt32_t flags));
-LOCAL	void	raise_fdlim	__PR((void));
-LOCAL	void	raise_memlock	__PR((void));
-LOCAL	int	getfilecount	__PR((int ac, char *const *av, const char *fmt));
-LOCAL	void	gargs		__PR((int, char **, int *, track_t *,
+					BOOL dolast, Llong *bytesp);
+LOCAL	void	printdata(int, track_t *);
+LOCAL	void	printaudio(int, track_t *);
+LOCAL	void	checkfile(int, track_t *);
+LOCAL	int	checkfiles(int, track_t *);
+LOCAL	void	setleadinout(int, track_t *);
+LOCAL	void	setpregaps(int, track_t *);
+LOCAL	long	checktsize(int, track_t *);
+LOCAL	void	opentracks(track_t *);
+LOCAL	int	cvt_hidden(track_t *);
+LOCAL	void	checksize(track_t *);
+LOCAL	BOOL	checkdsize(SCSI *scgp, cdr_t *dp,
+					long tsize, UInt32_t flags);
+LOCAL	void	raise_fdlim(void);
+LOCAL	void	raise_memlock(void);
+LOCAL	int	getfilecount(int ac, char *const *av, const char *fmt);
+LOCAL	void	gargs(int, char **, int *, track_t *,
 					char **, char **,
 					int *, cdr_t **,
-					int *, UInt32_t *, int *));
-LOCAL	int	default_wr_mode	__PR((int tracks, track_t *trackp,
-					UInt32_t *flagsp, int *wmp, int flags));
-LOCAL	void	etracks		__PR((char *opt));
-LOCAL	void	set_trsizes	__PR((cdr_t *, int, track_t *));
-EXPORT	void	load_media	__PR((SCSI *scgp, cdr_t *, BOOL));
-EXPORT	void	unload_media	__PR((SCSI *scgp, cdr_t *, UInt32_t));
-EXPORT	void	reload_media	__PR((SCSI *scgp, cdr_t *));
-EXPORT	void	set_secsize	__PR((SCSI *scgp, int secsize));
-LOCAL	int	_read_buffer	__PR((SCSI *scgp, int));
-LOCAL	int	get_dmaspeed	__PR((SCSI *scgp, cdr_t *));
-LOCAL	BOOL	do_opc		__PR((SCSI *scgp, cdr_t *, UInt32_t));
-LOCAL	void	check_recovery	__PR((SCSI *scgp, cdr_t *, UInt32_t));
-	void	audioread	__PR((SCSI *scgp, cdr_t *, int));
-LOCAL	void	print_msinfo	__PR((SCSI *scgp, cdr_t *));
-LOCAL	void	print_toc	__PR((SCSI *scgp, cdr_t *));
-LOCAL	void	print_track	__PR((int, long, struct msf *, int, int, int));
+					int *, UInt32_t *, int *);
+LOCAL	int	default_wr_mode(int tracks, track_t *trackp,
+					UInt32_t *flagsp, int *wmp, int flags);
+LOCAL	void	etracks(char *opt);
+LOCAL	void	set_trsizes(cdr_t *, int, track_t *);
+EXPORT	void	load_media(SCSI *scgp, cdr_t *, BOOL);
+EXPORT	void	unload_media(SCSI *scgp, cdr_t *, UInt32_t);
+EXPORT	void	reload_media(SCSI *scgp, cdr_t *);
+EXPORT	void	set_secsize(SCSI *scgp, int secsize);
+LOCAL	int	_read_buffer(SCSI *scgp, int);
+LOCAL	int	get_dmaspeed(SCSI *scgp, cdr_t *);
+LOCAL	BOOL	do_opc(SCSI *scgp, cdr_t *, UInt32_t);
+LOCAL	void	check_recovery(SCSI *scgp, cdr_t *, UInt32_t);
+	void	audioread(SCSI *scgp, cdr_t *, int);
+LOCAL	void	print_msinfo(SCSI *scgp, cdr_t *);
+LOCAL	void	print_toc(SCSI *scgp, cdr_t *);
+LOCAL	void	print_track(int, long, struct msf *, int, int, int);
 #if !defined(HAVE_SYS_PRIOCNTL_H)
-LOCAL	int	rt_raisepri	__PR((int));
+LOCAL	int	rt_raisepri(int);
 #endif
-EXPORT	void	raisepri	__PR((int));
-LOCAL	void	wait_input	__PR((void));
-LOCAL	void	checkgui	__PR((void));
-LOCAL	int	getbltype	__PR((char *optstr, long *typep));
-LOCAL	void	print_drflags	__PR((cdr_t *dp));
-LOCAL	void	print_wrmodes	__PR((cdr_t *dp));
-LOCAL	BOOL	check_wrmode	__PR((cdr_t *dp, UInt32_t wmode, int tflags));
-LOCAL	void	set_wrmode	__PR((cdr_t *dp, UInt32_t wmode, int tflags));
-LOCAL	void	linuxcheck	__PR((void));
-LOCAL	void	priv_warn	__PR((const char *what, const char *msg));
+EXPORT	void	raisepri(int);
+LOCAL	void	wait_input(void);
+LOCAL	void	checkgui(void);
+LOCAL	int	getbltype(char *optstr, long *typep);
+LOCAL	void	print_drflags(cdr_t *dp);
+LOCAL	void	print_wrmodes(cdr_t *dp);
+LOCAL	BOOL	check_wrmode(cdr_t *dp, UInt32_t wmode, int tflags);
+LOCAL	void	set_wrmode(cdr_t *dp, UInt32_t wmode, int tflags);
+LOCAL	void	linuxcheck(void);
+LOCAL	void	priv_warn(const char *what, const char *msg);
 #ifdef	TR_DEBUG
-EXPORT	void	prtrack		__PR((track_t *trackp));
+EXPORT	void	prtrack(track_t *trackp);
 #endif
 
 struct exargs {
@@ -278,9 +278,7 @@ struct exargs {
 } exargs;
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	char	*dev = NULL;
 #if	defined(USE_NLS)
@@ -354,7 +352,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#if defined(INS_BASE)
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -1724,8 +1722,7 @@ restore_it:
 }
 
 LOCAL void
-scg_openerr(errstr)
-	char	*errstr;
+scg_openerr(char *errstr)
 {
 	errmsg(_("%s%sCannot open or use SCSI driver.\n"), errstr, errstr[0]?". ":"");
 	errmsgno(EX_BAD, _("For possible targets try 'cdrecord -scanbus'.%s\n"),
@@ -1735,10 +1732,7 @@ scg_openerr(errstr)
 }
 
 LOCAL int
-find_drive(scgp, dev, flags)
-	SCSI	*scgp;
-	char	*dev;
-	int	flags;
+find_drive(SCSI *scgp, char *dev, int flags)
 {
 	int	ntarget;
 
@@ -1779,9 +1773,7 @@ find_drive(scgp, dev, flags)
 }
 
 LOCAL int
-gracewait(dp, didgracep)
-	cdr_t	*dp;
-	BOOL	*didgracep;
+gracewait(cdr_t *dp, BOOL *didgracep)
 {
 	int	i;
 	BOOL	didgrace = FALSE;
@@ -1874,8 +1866,7 @@ grace_done:
 }
 
 LOCAL void
-cdrstats(dp)
-	cdr_t	*dp;
+cdrstats(cdr_t *dp)
 {
 	float	secsps = 75.0;
 	int	nsecs;
@@ -1952,8 +1943,7 @@ cdrstats(dp)
  * Short usage
  */
 LOCAL void
-susage(ret)
-	int	ret;
+susage(int ret)
 {
 	error(_("Usage: %s [options] track1...trackn\n"), get_progname());
 	error(_("\nUse\t%s -help\n"), get_progname());
@@ -1969,8 +1959,7 @@ susage(ret)
 }
 
 LOCAL void
-usage(excode)
-	int excode;
+usage(int excode)
 {
 	error(_("Usage: %s [options] track1...trackn\n"), get_progname());
 	error(_("Options:\n"));
@@ -2068,8 +2057,7 @@ usage(excode)
 }
 
 LOCAL void
-blusage(ret)
-	int	ret;
+blusage(int ret)
 {
 	error(_("Blanking options:\n"));
 	error(_("\tall\t\tblank the entire disk\n"));
@@ -2089,8 +2077,7 @@ blusage(ret)
 
 /* ARGSUSED */
 LOCAL void
-intr(sig)
-	int	sig;
+intr(int sig)
 {
 	sig = 0;	/* Fake usage for gcc */
 
@@ -2101,8 +2088,7 @@ intr(sig)
 }
 
 LOCAL void
-catchsig(sig)
-	int	sig;
+catchsig(int sig)
 {
 #ifdef	HAVE_SIGNAL
 	signal(sig, catchsig);
@@ -2110,8 +2096,7 @@ catchsig(sig)
 }
 
 LOCAL int
-scsi_cb(arg)
-	void	*arg;
+scsi_cb(void *arg)
 {
 	comexit(EX_BAD);
 	/* NOTREACHED */
@@ -2119,8 +2104,7 @@ scsi_cb(arg)
 }
 
 LOCAL void
-intfifo(sig)
-	int	sig;
+intfifo(int sig)
 {
 	errmsgno(EX_BAD, _("Caught interrupt.\n"));
 	if (exargs.scgp) {
@@ -2144,9 +2128,7 @@ intfifo(sig)
  */
 /* ARGSUSED */
 LOCAL void
-exscsi(excode, arg)
-	int	excode;
-	void	*arg;
+exscsi(int excode, void *arg)
 {
 	struct exargs	*exp = (struct exargs *)arg;
 
@@ -2179,9 +2161,7 @@ exscsi(excode, arg)
  * We call exscsi() from here to control the order of calls.
  */
 LOCAL void
-excdr(excode, arg)
-	int	excode;
-	void	*arg;
+excdr(int excode, void *arg)
 {
 	struct exargs	*exp = (struct exargs *)arg;
 
@@ -2213,10 +2193,7 @@ excdr(excode, arg)
 }
 
 EXPORT int
-read_buf(f, bp, size)
-	int	f;
-	char	*bp;
-	int	size;
+read_buf(int f, char *bp, int size)
 {
 	char	*p = bp;
 	int	amount = 0;
@@ -2249,12 +2226,7 @@ read_buf(f, bp, size)
 }
 
 EXPORT int
-fill_buf(f, trackp, secno, bp, size)
-	int	f;
-	track_t	*trackp;
-	long	secno;
-	char	*bp;
-	int	size;
+fill_buf(int f, track_t *trackp, long secno, char *bp, int size)
 {
 	int	amount = 0;
 	int	nsecs;
@@ -2337,12 +2309,7 @@ fill_buf(f, trackp, secno, bp, size)
 }
 
 EXPORT int
-get_buf(f, trackp, secno, bpp, size)
-	int	f;
-	track_t	*trackp;
-	long	secno;
-	char	**bpp;
-	int	size;
+get_buf(int f, track_t *trackp, long secno, char **bpp, int size)
 {
 	if (fs > 0) {
 /*		return (faio_read_buf(f, *bpp, size));*/
@@ -2353,14 +2320,8 @@ get_buf(f, trackp, secno, bpp, size)
 }
 
 EXPORT int
-write_secs(scgp, dp, bp, startsec, bytespt, secspt, islast)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	char	*bp;
-	long	startsec;
-	int	bytespt;
-	int	secspt;
-	BOOL	islast;
+write_secs(SCSI *scgp, cdr_t *dp, char *bp, long startsec, int bytespt,
+		int secspt, BOOL islast)
 {
 	int	amount;
 
@@ -2399,10 +2360,7 @@ again:
 }
 
 EXPORT int
-write_track_data(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+write_track_data(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	int	track = trackp->trackno;
 	int	f = -1;
@@ -2694,14 +2652,8 @@ int oper = -1;
 }
 
 EXPORT int
-pad_track(scgp, dp, trackp, startsec, amt, dolast, bytesp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
-	long	startsec;
-	Llong	amt;
-	BOOL	dolast;
-	Llong	*bytesp;
+pad_track(SCSI *scgp, cdr_t *dp, track_t *trackp, long startsec, Llong amt,
+		BOOL dolast, Llong *bytesp)
 {
 	int	track = trackp->trackno;
 	Llong	bytes	= 0;
@@ -2844,16 +2796,8 @@ int oper = -1;
 
 #ifdef	USE_WRITE_BUF
 EXPORT int
-write_buf(scgp, dp, trackp, bp, startsec, amt, secsize, dolast, bytesp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
-	char	*bp;
-	long	startsec;
-	Llong	amt;
-	int	secsize;
-	BOOL	dolast;
-	Llong	*bytesp;
+write_buf(SCSI *scgp, cdr_t *dp, track_t *trackp, char *bp, long startsec,
+		Llong amt, int secsize, BOOL dolast, Llong *bytesp)
 {
 	int	track = trackp->trackno;
 	Llong	bytes	= 0;
@@ -2915,9 +2859,7 @@ write_buf(scgp, dp, trackp, bp, startsec, amt, secsize, dolast, bytesp)
 #endif	/* USE_WRITE_BUF */
 
 LOCAL void
-printdata(track, trackp)
-	int	track;
-	track_t	*trackp;
+printdata(int track, track_t *trackp)
 {
 	if (trackp->itracksize >= 0) {
 		printf(_("Track %02d: data  %4lld MB        "),
@@ -2944,9 +2886,7 @@ printdata(track, trackp)
 }
 
 LOCAL void
-printaudio(track, trackp)
-	int	track;
-	track_t	*trackp;
+printaudio(int track, track_t *trackp)
 {
 	if (trackp->itracksize >= 0) {
 		printf(_("Track %02d: audio %4lld MB (%02d:%02d.%02d) %spreemp%s%s"),
@@ -2994,9 +2934,7 @@ printaudio(track, trackp)
 }
 
 LOCAL void
-checkfile(track, trackp)
-	int	track;
-	track_t	*trackp;
+checkfile(int track, track_t *trackp)
 {
 	if (trackp->itracksize > 0 &&
 			is_audio(trackp) &&
@@ -3025,9 +2963,7 @@ checkfile(track, trackp)
 }
 
 LOCAL int
-checkfiles(tracks, trackp)
-	int	tracks;
-	track_t	*trackp;
+checkfiles(int tracks, track_t *trackp)
 {
 	int	i;
 	int	isaudio = 1;
@@ -3052,9 +2988,7 @@ checkfiles(tracks, trackp)
 }
 
 LOCAL void
-setleadinout(tracks, trackp)
-	int	tracks;
-	track_t	*trackp;
+setleadinout(int tracks, track_t *trackp)
 {
 	/*
 	 * Set some values for track 0 (the lead-in)
@@ -3089,9 +3023,7 @@ setleadinout(tracks, trackp)
 }
 
 LOCAL void
-setpregaps(tracks, trackp)
-	int	tracks;
-	track_t	*trackp;
+setpregaps(int tracks, track_t *trackp)
 {
 	int	i;
 	int	sectype;
@@ -3134,9 +3066,7 @@ setpregaps(tracks, trackp)
  * Check total size of the medium
  */
 LOCAL long
-checktsize(tracks, trackp)
-	int	tracks;
-	track_t	*trackp;
+checktsize(int tracks, track_t *trackp)
 {
 	int	i;
 	Llong	curr;
@@ -3213,8 +3143,7 @@ checktsize(tracks, trackp)
 }
 
 LOCAL void
-opentracks(trackp)
-	track_t	*trackp;
+opentracks(track_t *trackp)
 {
 	track_t	*tp;
 	int	i;
@@ -3308,8 +3237,7 @@ opentracks(trackp)
 }
 
 LOCAL int
-cvt_hidden(trackp)
-	track_t	*trackp;
+cvt_hidden(track_t *trackp)
 {
 	register int	i;
 	register int	tracks;
@@ -3347,8 +3275,7 @@ cvt_hidden(trackp)
 }
 
 LOCAL void
-checksize(trackp)
-	track_t	*trackp;
+checksize(track_t *trackp)
 {
 	struct stat	st;
 	Llong		lsize;
@@ -3417,11 +3344,7 @@ checksize(trackp)
 }
 
 LOCAL BOOL
-checkdsize(scgp, dp, tsize, flags)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	long	tsize;
-	UInt32_t flags;
+checkdsize(SCSI *scgp, cdr_t *dp, long tsize, UInt32_t flags)
 {
 	long	startsec = 0L;
 	long	endsec = 0L;
@@ -3594,7 +3517,7 @@ toolarge:
 }
 
 LOCAL void
-raise_fdlim()
+raise_fdlim(void)
 {
 #ifdef	RLIMIT_NOFILE
 
@@ -3618,7 +3541,7 @@ raise_fdlim()
 }
 
 LOCAL void
-raise_memlock()
+raise_memlock(void)
 {
 #ifdef	RLIMIT_MEMLOCK
 	struct rlimit rlim;
@@ -3631,10 +3554,7 @@ raise_memlock()
 }
 
 LOCAL int
-getfilecount(ac, av, fmt)
-	int		ac;
-	char	*const *av;
-	const char	*fmt;
+getfilecount(int ac, char *const *av, const char *fmt)
 {
 	int	files = 0;
 
@@ -3660,18 +3580,9 @@ char	*opts =
 #define	M_PACKET	8	/* Packed mode */
 
 LOCAL void
-gargs(ac, av, tracksp, trackp, devp, scgoptp, timeoutp, dpp, speedp, flagsp, blankp)
-	int	ac;
-	char	**av;
-	int	*tracksp;
-	track_t	*trackp;
-	cdr_t	**dpp;
-	char	**devp;
-	char	**scgoptp;
-	int	*timeoutp;
-	int	*speedp;
-	UInt32_t *flagsp;
-	int	*blankp;
+gargs(int ac, char **av, int *tracksp, track_t *trackp, char **devp,
+		char **scgoptp, int *timeoutp, cdr_t **dpp, int *speedp,
+		UInt32_t *flagsp, int *blankp)
 {
 	int	cac;
 	char	* const*cav;
@@ -4428,12 +4339,8 @@ gargs(ac, av, tracksp, trackp, devp, scgoptp, timeoutp, dpp, speedp, flagsp, bla
 }
 
 LOCAL int
-default_wr_mode(tracks, trackp, flagsp, wmp, flags)
-	int	tracks;
-	track_t	*trackp;
-	UInt32_t *flagsp;
-	int	*wmp;
-	int	flags;
+default_wr_mode(int tracks, track_t *trackp, UInt32_t *flagsp, int *wmp,
+		int flags)
 {
 	if (tracks == 0 && (*wmp == 0)) {
 		errmsgno(EX_BAD, _("No write mode specified.\n"));
@@ -4457,18 +4364,14 @@ default_wr_mode(tracks, trackp, flagsp, wmp, flags)
 }
 
 LOCAL void
-etracks(opt)
-	char	*opt;
+etracks(char *opt)
 {
 	errmsgno(EX_BAD, _("No tracks allowed with '-%s'.\n"), opt);
 	susage(EX_BAD);
 }
 
 LOCAL void
-set_trsizes(dp, tracks, trackp)
-	cdr_t	*dp;
-	int	tracks;
-	track_t	*trackp;
+set_trsizes(cdr_t *dp, int tracks, track_t *trackp)
 {
 	int	i;
 	int	secsize;
@@ -4523,10 +4426,7 @@ set_trsizes(dp, tracks, trackp)
 }
 
 EXPORT void
-load_media(scgp, dp, doexit)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	BOOL	doexit;
+load_media(SCSI *scgp, cdr_t *dp, BOOL doexit)
 {
 	int	code;
 	int	key;
@@ -4589,10 +4489,7 @@ load_media(scgp, dp, doexit)
 }
 
 EXPORT void
-unload_media(scgp, dp, flags)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	UInt32_t flags;
+unload_media(SCSI *scgp, cdr_t *dp, UInt32_t flags)
 {
 	scsi_prevent_removal(scgp, 0);
 	if ((flags & F_EJECT) != 0) {
@@ -4602,9 +4499,7 @@ unload_media(scgp, dp, flags)
 }
 
 EXPORT void
-reload_media(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+reload_media(SCSI *scgp, cdr_t *dp)
 {
 	char	ans[2];
 #ifdef	F_GETFL
@@ -4659,9 +4554,7 @@ reload_media(scgp, dp)
 }
 
 EXPORT void
-set_secsize(scgp, secsize)
-	SCSI	*scgp;
-	int	secsize;
+set_secsize(SCSI *scgp, int secsize)
 {
 	if (secsize > 0) {
 		/*
@@ -4678,9 +4571,7 @@ set_secsize(scgp, secsize)
  * Work around the inability to get the DMA residual count on Linux.
  */
 LOCAL int
-_read_buffer(scgp, size)
-	SCSI	*scgp;
-	int	size;
+_read_buffer(SCSI *scgp, int size)
 {
 	buf[size-2] = (char)0x55; buf[size-1] = (char)0xFF;
 	if (read_buffer(scgp, buf, size, 0) < 0 ||
@@ -4703,9 +4594,7 @@ _read_buffer(scgp, size)
 }
 
 LOCAL int
-get_dmaspeed(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+get_dmaspeed(SCSI *scgp, cdr_t *dp)
 {
 	int	i;
 	long	t;
@@ -4815,10 +4704,7 @@ get_dmaspeed(scgp, dp)
 
 
 LOCAL BOOL
-do_opc(scgp, dp, flags)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	UInt32_t flags;
+do_opc(SCSI *scgp, cdr_t *dp, UInt32_t flags)
 {
 	if ((flags & F_DUMMY) == 0 && dp->cdr_opc) {
 		if (debug || lverbose) {
@@ -4835,10 +4721,7 @@ do_opc(scgp, dp, flags)
 }
 
 LOCAL void
-check_recovery(scgp, dp, flags)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	UInt32_t flags;
+check_recovery(SCSI *scgp, cdr_t *dp, UInt32_t flags)
 {
 	if ((*dp->cdr_check_recovery)(scgp, dp)) {
 		errmsgno(EX_BAD, _("Recovery needed.\n"));
@@ -4851,10 +4734,7 @@ check_recovery(scgp, dp, flags)
 #define	DEBUG
 #endif
 void
-audioread(scgp, dp, flags)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	int	flags;
+audioread(SCSI *scgp, cdr_t *dp, int flags)
 {
 #ifdef	DEBUG
 	int speed = 1;
@@ -4879,9 +4759,7 @@ audioread(scgp, dp, flags)
 }
 
 LOCAL void
-print_msinfo(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+print_msinfo(SCSI *scgp, cdr_t *dp)
 {
 	long	off = 0;
 	long	fa = 0;
@@ -4906,9 +4784,7 @@ print_msinfo(scgp, dp)
 }
 
 LOCAL void
-print_toc(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+print_toc(SCSI *scgp, cdr_t *dp)
 {
 	int	first;
 	int	last;
@@ -4956,13 +4832,8 @@ print_toc(scgp, dp)
 }
 
 LOCAL void
-print_track(track, lba, msp, adr, control, mode)
-	int	track;
-	long	lba;
-	struct msf *msp;
-	int	adr;
-	int	control;
-	int	mode;
+print_track(int track, long lba, struct msf *msp, int adr, int control,
+		int mode)
 {
 	long	lba_512 = lba*4;
 
@@ -4986,8 +4857,7 @@ print_track(track, lba, msp, adr, control, mode)
 #include <sys/rtpriocntl.h>
 
 EXPORT	void
-raisepri(pri)
-	int pri;
+raisepri(int pri)
 {
 	int		pid;
 	int		classes;
@@ -5041,8 +4911,7 @@ raisepri(pri)
 #endif
 
 LOCAL	int
-rt_raisepri(pri)
-	int pri;
+rt_raisepri(int pri)
 {
 	struct sched_param scp;
 
@@ -5092,8 +4961,7 @@ rt_raisepri(pri)
 #undef interface
 
 LOCAL	int
-rt_raisepri(pri)
-	int pri;
+rt_raisepri(int pri)
 {
 	int prios[] = {THREAD_PRIORITY_TIME_CRITICAL, THREAD_PRIORITY_HIGHEST};
 
@@ -5116,8 +4984,7 @@ rt_raisepri(pri)
  * This OS does not support real time scheduling.
  */
 LOCAL	int
-rt_raisepri(pri)
-	int pri;
+rt_raisepri(int pri)
 {
 	return (-1);
 }
@@ -5127,8 +4994,7 @@ rt_raisepri(pri)
 #endif	/* !USE_POSIX_PRIORITY_SCHEDULING */
 
 EXPORT	void
-raisepri(pri)
-	int pri;
+raisepri(int pri)
 {
 	if (rt_raisepri(pri) >= 0)
 		return;
@@ -5181,7 +5047,7 @@ raisepri(pri)
 #include <schily/select.h>
 
 LOCAL void
-wait_input()
+wait_input(void)
 {
 #ifdef	HAVE_SELECT
 	fd_set	in;
@@ -5207,7 +5073,7 @@ wait_input()
 }
 
 LOCAL void
-checkgui()
+checkgui(void)
 {
 	struct stat st;
 
@@ -5219,9 +5085,7 @@ checkgui()
 }
 
 LOCAL int
-getbltype(optstr, typep)
-	char	*optstr;
-	long	*typep;
+getbltype(char *optstr, long *typep)
 {
 	if (streql(optstr, "all")) {
 		*typep = BLANK_DISC;
@@ -5254,8 +5118,7 @@ getbltype(optstr, typep)
 }
 
 LOCAL void
-print_drflags(dp)
-	cdr_t	*dp;
+print_drflags(cdr_t *dp)
 {
 	printf(_("Driver flags   : "));
 
@@ -5297,8 +5160,7 @@ print_drflags(dp)
 }
 
 LOCAL void
-print_wrmodes(dp)
-	cdr_t	*dp;
+print_wrmodes(cdr_t *dp)
 {
 	BOOL	needblank = FALSE;
 
@@ -5349,10 +5211,7 @@ print_wrmodes(dp)
 }
 
 LOCAL BOOL
-check_wrmode(dp, wmode, tflags)
-	cdr_t	*dp;
-	UInt32_t wmode;
-	int	tflags;
+check_wrmode(cdr_t *dp, UInt32_t wmode, int tflags)
 {
 	int	cdflags = dp->cdr_flags;
 
@@ -5422,10 +5281,7 @@ badsecs:
 }
 
 LOCAL void
-set_wrmode(dp, wmode, tflags)
-	cdr_t	*dp;
-	UInt32_t wmode;
-	int	tflags;
+set_wrmode(cdr_t *dp, UInt32_t wmode, int tflags)
 {
 	dstat_t	*dsp = dp->cdr_dstat;
 
@@ -5490,7 +5346,7 @@ set_wrmode(dp, wmode, tflags)
 #endif
 
 LOCAL void
-linuxcheck()				/* For version 1.417 of cdrecord.c */
+linuxcheck(void)			/* For version 1.417 of cdrecord.c */
 {
 #if	defined(linux) || defined(__linux) || defined(__linux__)
 #ifdef	HAVE_UNAME
@@ -5514,17 +5370,14 @@ linuxcheck()				/* For version 1.417 of cdrecord.c */
 }
 
 LOCAL void
-priv_warn(what, msg)
-	const char	*what;
-	const char	*msg;
+priv_warn(const char *what, const char *msg)
 {
 	errmsgno(EX_BAD, "Insufficient '%s' privileges. %s\n", what, msg);
 }
 
 #ifdef	TR_DEBUG
 EXPORT void
-prtrack(trackp)
-	track_t	*trackp;
+prtrack(track_t *trackp)
 {
 	error("Track:		%d\n", (int)(trackp - track_base(trackp)));
 	error("xfp:		%p\n", trackp->xfp);

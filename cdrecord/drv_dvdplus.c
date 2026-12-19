@@ -97,40 +97,40 @@ extern	int	xdebug;
 
 #define	strbeg(s1, s2)	(strstr((s2), (s1)) == (s2))
 
-LOCAL	cdr_t	*identify_dvdplus	__PR((SCSI *scgp, cdr_t *, struct scsi_inquiry *));
-LOCAL	int	attach_dvdplus		__PR((SCSI *scgp, cdr_t *));
-LOCAL	void	di_to_dstat		__PR((struct disk_info *dip, dstat_t *dsp));
-LOCAL	int	init_dvdplus		__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	getdisktype_dvdplus	__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	prdiskstatus_dvdplus	__PR((SCSI *scgp, cdr_t *dp));
-LOCAL	int	speed_select_dvdplus	__PR((SCSI *scgp, cdr_t *dp, int *speedp));
-LOCAL	int	next_wr_addr_dvdplusrw	__PR((SCSI *scgp, track_t *trackp, long *ap));
-LOCAL	int	next_wr_addr_dvdplusr	__PR((SCSI *scgp, track_t *trackp, long *ap));
-LOCAL	int	open_track_dvdplus	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	long	rzone_size		__PR((track_t *trackp));
-LOCAL	int	close_track_dvdplus	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-/*LOCAL	int	open_session_dvdplus	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));*/
-LOCAL	int	fixate_dvdplusrw	__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	int	fixate_dvdplusr		__PR((SCSI *scgp, cdr_t *dp, track_t *trackp));
-LOCAL	BOOL	dvdplus_ricohbased	__PR((SCSI *scgp));
-LOCAL	int	blank_dvdplus		__PR((SCSI *scgp, cdr_t *dp, long addr, int blanktype));
-LOCAL	int	format_dvdplus		__PR((SCSI *scgp, cdr_t *dp, int fmtflags));
-LOCAL	int	waitformat		__PR((SCSI *scgp, int secs));
-LOCAL	int	stats_dvdplus		__PR((SCSI *scgp, cdr_t *dp));
+LOCAL	cdr_t	*identify_dvdplus(SCSI *scgp, cdr_t *, struct scsi_inquiry *);
+LOCAL	int	attach_dvdplus(SCSI *scgp, cdr_t *);
+LOCAL	void	di_to_dstat(struct disk_info *dip, dstat_t *dsp);
+LOCAL	int	init_dvdplus(SCSI *scgp, cdr_t *dp);
+LOCAL	int	getdisktype_dvdplus(SCSI *scgp, cdr_t *dp);
+LOCAL	int	prdiskstatus_dvdplus(SCSI *scgp, cdr_t *dp);
+LOCAL	int	speed_select_dvdplus(SCSI *scgp, cdr_t *dp, int *speedp);
+LOCAL	int	next_wr_addr_dvdplusrw(SCSI *scgp, track_t *trackp, long *ap);
+LOCAL	int	next_wr_addr_dvdplusr(SCSI *scgp, track_t *trackp, long *ap);
+LOCAL	int	open_track_dvdplus(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	long	rzone_size(track_t *trackp);
+LOCAL	int	close_track_dvdplus(SCSI *scgp, cdr_t *dp, track_t *trackp);
+/*LOCAL	int	open_session_dvdplus(SCSI *scgp, cdr_t *dp, track_t *trackp);*/
+LOCAL	int	fixate_dvdplusrw(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	int	fixate_dvdplusr(SCSI *scgp, cdr_t *dp, track_t *trackp);
+LOCAL	BOOL	dvdplus_ricohbased(SCSI *scgp);
+LOCAL	int	blank_dvdplus(SCSI *scgp, cdr_t *dp, long addr, int blanktype);
+LOCAL	int	format_dvdplus(SCSI *scgp, cdr_t *dp, int fmtflags);
+LOCAL	int	waitformat(SCSI *scgp, int secs);
+LOCAL	int	stats_dvdplus(SCSI *scgp, cdr_t *dp);
 
-EXPORT	int	format_unit		__PR((SCSI *scgp,
+EXPORT	int	format_unit(SCSI *scgp,
 						void *fmt, int length,
 						int list_format, int dgdl,
-						int interlv, int pattern, int timeout));
-LOCAL	int	set_p_layerbreak	__PR((SCSI *scgp, long tsize, Int32_t lbreak));
+						int interlv, int pattern, int timeout);
+LOCAL	int	set_p_layerbreak(SCSI *scgp, long tsize, Int32_t lbreak);
 
 #define	CHANGE_SETTING	1
 #define	DVD_PLUS_R	2
 #define	DC_ERASE	4
-LOCAL	int	ricoh_dvdsetting	__PR((SCSI *scgp, int erase_size, int flags, int immed));
+LOCAL	int	ricoh_dvdsetting(SCSI *scgp, int erase_size, int flags, int immed);
 
 #ifdef	__needed__
-LOCAL	int	dummy_plextor		__PR((SCSI *scgp, int modecode));
+LOCAL	int	dummy_plextor(SCSI *scgp, int modecode);
 #endif
 
 /*
@@ -151,33 +151,33 @@ cdr_t	cdr_dvdplus = {
 	(dstat_t *)0,
 	identify_dvdplus,
 	attach_dvdplus,
-	(int(*)__PR((SCSI *scgp, cdr_t *)))cmd_ill,	/* init */
+	(int(*)(SCSI *scgp, cdr_t *))cmd_ill,		/* init */
 	drive_getdisktype,
 	no_diskstatus,
 	scsi_load,
 	scsi_unload,
 	read_buff_cap,
 	cmd_dummy,					/* recovery_needed */
-	(int(*)__PR((SCSI *, cdr_t *, int)))cmd_dummy,	/* recover	*/
-	(int(*)__PR((SCSI *scgp, cdr_t *, int *)))cmd_dummy,		/* Speed */
+	(int(*)(SCSI *, cdr_t *, int))cmd_dummy,	/* recover	*/
+	(int(*)(SCSI *scgp, cdr_t *, int *))cmd_dummy,		/* Speed */
 	select_secsize,
-	(int(*)__PR((SCSI *scgp, track_t *, long *)))cmd_ill,	/* next_wr_addr	 */
-	(int(*)__PR((SCSI *, Ulong)))cmd_ill,			/* reserve_track */
+	(int(*)(SCSI *scgp, track_t *, long *))cmd_ill,	/* next_wr_addr	 */
+	(int(*)(SCSI *, Ulong))cmd_ill,			/* reserve_track */
 	scsi_cdr_write,
-	(int(*)__PR((track_t *, void *, BOOL)))cmd_dummy,	/* gen_cue */
+	(int(*)(track_t *, void *, BOOL))cmd_dummy,	/* gen_cue */
 	no_sendcue,
-	(int(*)__PR((SCSI *, cdr_t *, track_t *)))cmd_dummy,		/* leadin */
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy,	/* open track */
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy,	/* close track */
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy,	/* open session */
+	(int(*)(SCSI *, cdr_t *, track_t *))cmd_dummy,		/* leadin */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy,	/* open track */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy,	/* close track */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy,	/* open session */
 	cmd_dummy,					/* close session */
 	cmd_dummy,					/* abort */
 	read_session_offset,
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy,	/* fixation */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy,	/* fixation */
 	cmd_dummy,					/* stats	*/
 	blank_dummy,
 	format_dummy,
-	(int(*)__PR((SCSI *, caddr_t, int, int)))NULL,	/* no OPC	*/
+	(int(*)(SCSI *, caddr_t, int, int))NULL,	/* no OPC	*/
 	cmd_dummy,					/* opt1		*/
 	cmd_dummy,					/* opt2		*/
 };
@@ -205,18 +205,18 @@ cdr_t	cdr_dvdplusr = {
 	scsi_unload,
 	read_buff_cap,
 	cmd_dummy,					/* recovery_needed */
-	(int(*)__PR((SCSI *, cdr_t *, int)))cmd_dummy,	/* recover	*/
+	(int(*)(SCSI *, cdr_t *, int))cmd_dummy,	/* recover	*/
 	speed_select_dvdplus,
 	select_secsize,
 	next_wr_addr_dvdplusr,
-	(int(*)__PR((SCSI *, Ulong)))cmd_ill,		/* reserve_track */
+	(int(*)(SCSI *, Ulong))cmd_ill,		/* reserve_track */
 	scsi_cdr_write,
-	(int(*)__PR((track_t *, void *, BOOL)))cmd_dummy,	/* gen_cue */
+	(int(*)(track_t *, void *, BOOL))cmd_dummy,	/* gen_cue */
 	no_sendcue,
-	(int(*)__PR((SCSI *, cdr_t *, track_t *)))cmd_dummy, /* leadin */
+	(int(*)(SCSI *, cdr_t *, track_t *))cmd_dummy, /* leadin */
 	open_track_dvdplus,
 	close_track_dvdplus,
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy,	/* open session */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy,	/* open session */
 	cmd_dummy,					/* close session */
 	cmd_dummy,					/* abort	*/
 	read_session_offset,
@@ -224,7 +224,7 @@ cdr_t	cdr_dvdplusr = {
 	stats_dvdplus,
 	blank_dvdplus,
 	format_dummy,
-	(int(*)__PR((SCSI *, caddr_t, int, int)))NULL,	/* no OPC	*/
+	(int(*)(SCSI *, caddr_t, int, int))NULL,	/* no OPC	*/
 	cmd_dummy,					/* opt1		*/
 	cmd_dummy,					/* opt2		*/
 };
@@ -252,18 +252,18 @@ cdr_t	cdr_dvdplusrw = {
 	scsi_unload,
 	read_buff_cap,
 	cmd_dummy,					/* recovery_needed */
-	(int(*)__PR((SCSI *, cdr_t *, int)))cmd_dummy,	/* recover	*/
+	(int(*)(SCSI *, cdr_t *, int))cmd_dummy,	/* recover	*/
 	speed_select_dvdplus,
 	select_secsize,
 	next_wr_addr_dvdplusrw,
-	(int(*)__PR((SCSI *, Ulong)))cmd_ill,		/* reserve_track */
+	(int(*)(SCSI *, Ulong))cmd_ill,		/* reserve_track */
 	scsi_cdr_write,
-	(int(*)__PR((track_t *, void *, BOOL)))cmd_dummy,	/* gen_cue */
+	(int(*)(track_t *, void *, BOOL))cmd_dummy,	/* gen_cue */
 	no_sendcue,
-	(int(*)__PR((SCSI *, cdr_t *, track_t *)))cmd_dummy, /* leadin */
+	(int(*)(SCSI *, cdr_t *, track_t *))cmd_dummy, /* leadin */
 	open_track_dvdplus,
 	close_track_dvdplus,
-	(int(*)__PR((SCSI *scgp, cdr_t *, track_t *)))cmd_dummy,	/* open session */
+	(int(*)(SCSI *scgp, cdr_t *, track_t *))cmd_dummy,	/* open session */
 	cmd_dummy,					/* close session */
 	cmd_dummy,					/* abort	*/
 	read_session_offset,
@@ -271,16 +271,13 @@ cdr_t	cdr_dvdplusrw = {
 	stats_dvdplus,
 	blank_dvdplus,
 	format_dvdplus,
-	(int(*)__PR((SCSI *, caddr_t, int, int)))NULL,	/* no OPC	*/
+	(int(*)(SCSI *, caddr_t, int, int))NULL,	/* no OPC	*/
 	cmd_dummy,					/* opt1		*/
 	cmd_dummy,					/* opt2		*/
 };
 
 LOCAL cdr_t *
-identify_dvdplus(scgp, dp, ip)
-	SCSI			*scgp;
-	cdr_t			*dp;
-	struct scsi_inquiry	*ip;
+identify_dvdplus(SCSI *scgp, cdr_t *dp, struct scsi_inquiry *ip)
 {
 	Uchar	mode[0x100];
 	struct	cd_mode_page_2A *mp;
@@ -326,9 +323,7 @@ identify_dvdplus(scgp, dp, ip)
 }
 
 LOCAL int
-attach_dvdplus(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+attach_dvdplus(SCSI *scgp, cdr_t *dp)
 {
 	Uchar	mode[0x100];
 	struct	cd_mode_page_2A *mp;
@@ -521,9 +516,7 @@ attach_dvdplus(scgp, dp)
 }
 
 LOCAL void
-di_to_dstat(dip, dsp)
-	struct disk_info	*dip;
-	dstat_t	*dsp;
+di_to_dstat(struct disk_info *dip, dstat_t *dsp)
 {
 	dsp->ds_diskid = a_to_u_4_byte(dip->disk_id);
 
@@ -553,17 +546,13 @@ di_to_dstat(dip, dsp)
 }
 
 LOCAL int
-init_dvdplus(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+init_dvdplus(SCSI *scgp, cdr_t *dp)
 {
 	return (speed_select_dvdplus(scgp, dp, NULL));
 }
 
 LOCAL int
-getdisktype_dvdplus(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+getdisktype_dvdplus(SCSI *scgp, cdr_t *dp)
 {
 extern	char	*buf;
 	dstat_t	*dsp = dp->cdr_dstat;
@@ -594,7 +583,7 @@ extern	char	*buf;
 	if ((dp->cdr_dstat->ds_cdrflags & RF_PRATIP) != 0) {
 		if (((dsp->ds_cdrflags & (RF_WRITE|RF_BLANK)) == 0) ||
 				lverbose > 1) {
-			extern	void print_dvd_info __PR((SCSI *_scgp));
+			extern	void print_dvd_info(SCSI *_scgp);
 
 			/*
 			 * Das DVD Medieninfo ist so lang, daß wir es
@@ -851,19 +840,14 @@ error("end_lba: %lu\n", end_lba);
 }
 
 LOCAL int
-prdiskstatus_dvdplus(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+prdiskstatus_dvdplus(SCSI *scgp, cdr_t *dp)
 {
 	return (prdiskstatus(scgp, dp, FALSE));
 }
 
 
 LOCAL int
-speed_select_dvdplus(scgp, dp, speedp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	int	*speedp;
+speed_select_dvdplus(SCSI *scgp, cdr_t *dp, int *speedp)
 {
 	Uchar	mode[0x100];
 	Uchar	moder[0x100];
@@ -1008,10 +992,7 @@ speed_select_dvdplus(scgp, dp, speedp)
 LOCAL long	dvd_next_addr;
 
 LOCAL int
-next_wr_addr_dvdplusrw(scgp, trackp, ap)
-	SCSI	*scgp;
-	track_t	*trackp;
-	long	*ap;
+next_wr_addr_dvdplusrw(SCSI *scgp, track_t *trackp, long *ap)
 {
 	if (trackp == 0 || trackp->track <= 1) {
 		dvd_next_addr = 0;
@@ -1022,10 +1003,7 @@ next_wr_addr_dvdplusrw(scgp, trackp, ap)
 }
 
 LOCAL int
-next_wr_addr_dvdplusr(scgp, trackp, ap)
-	SCSI	*scgp;
-	track_t	*trackp;
-	long	*ap;
+next_wr_addr_dvdplusr(SCSI *scgp, track_t *trackp, long *ap)
 {
 	struct disk_info	di;
 	struct rzone_info	rz;
@@ -1070,10 +1048,7 @@ error("NWA: %ld valid: %d\n", dvd_next_addr, rz.nwa_v);
 }
 
 LOCAL int
-open_track_dvdplus(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t *trackp;
+open_track_dvdplus(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	Uchar	mode[0x100];
 	int	len;
@@ -1151,8 +1126,7 @@ open_track_dvdplus(scgp, dp, trackp)
  * XXX Calculate track size and reserve rzone.
  */
 LOCAL long
-rzone_size(trackp)
-	track_t *trackp;	/* Called with &track[1] */
+rzone_size(track_t *trackp)
 {
 	int	i;
 	BOOL	vtracks = FALSE;
@@ -1207,10 +1181,7 @@ rzone_size(trackp)
 }
 
 LOCAL int
-close_track_dvdplus(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+close_track_dvdplus(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	long	sectors = 0L;
 	Llong	amount;
@@ -1232,10 +1203,7 @@ close_track_dvdplus(scgp, dp, trackp)
 
 #ifdef	__needed_for_dvd_plusr__
 LOCAL int
-open_session_dvd(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+open_session_dvd(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	Uchar	mode[0x100];
 	Uchar	moder[0x100];
@@ -1323,10 +1291,7 @@ open_session_dvd(scgp, dp, trackp)
  * We need to loop here because of a firmware bug in Pioneer DVD writers.
  */
 LOCAL int
-fixate_dvdplusrw(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+fixate_dvdplusrw(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	int	oldtimeout = scgp->deftimeout;
 	int	ret = 0;
@@ -1389,10 +1354,7 @@ fixate_dvdplusrw(scgp, dp, trackp)
 
 
 LOCAL int
-fixate_dvdplusr(scgp, dp, trackp)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	track_t	*trackp;
+fixate_dvdplusr(SCSI *scgp, cdr_t *dp, track_t *trackp)
 {
 	int	oldtimeout = scgp->deftimeout;
 	int	ret = 0;
@@ -1493,8 +1455,7 @@ fixate_dvdplusr(scgp, dp, trackp)
 /*--------------------------------------------------------------------------*/
 
 LOCAL BOOL
-dvdplus_ricohbased(scgp)
-	SCSI	*scgp;
+dvdplus_ricohbased(SCSI *scgp)
 {
 	if (scgp->inq == NULL)
 		return (FALSE);
@@ -1513,11 +1474,7 @@ dvdplus_ricohbased(scgp)
 }
 
 LOCAL int
-blank_dvdplus(scgp, dp, addr, blanktype)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	long	addr;
-	int	blanktype;
+blank_dvdplus(SCSI *scgp, cdr_t *dp, long addr, int blanktype)
 {
 /*XXX*/extern char *blank_types[];
 
@@ -1603,10 +1560,7 @@ error("Flags: %d blanksize: %d (0x%X)\n", flags, blanksize, blanksize);
 }
 
 LOCAL int
-format_dvdplus(scgp, dp, fmtflags)
-	SCSI	*scgp;
-	cdr_t	*dp;
-	int	fmtflags;
+format_dvdplus(SCSI *scgp, cdr_t *dp, int fmtflags)
 {
 	/*
 	 * 1.3 Formatting
@@ -1755,9 +1709,7 @@ error("------------> CLOSE SESSION\n");
 }
 
 LOCAL int
-waitformat(scgp, secs)
-	SCSI	*scgp;
-	int	secs;
+waitformat(SCSI *scgp, int secs)
 {
 	Uchar   sensebuf[CCS_SENSE_LEN];
 	int	printed = 0;
@@ -1809,9 +1761,7 @@ scg_printerr(scgp);
 }
 
 LOCAL int
-stats_dvdplus(scgp, dp)
-	SCSI	*scgp;
-	cdr_t	*dp;
+stats_dvdplus(SCSI *scgp, cdr_t *dp)
 {
 	Uchar mode[256];
 	struct	ricoh_mode_page_30 *rp;
@@ -1838,15 +1788,8 @@ stats_dvdplus(scgp, dp)
 #define	CMPLST	0x08
 
 EXPORT int
-format_unit(scgp, fmt, length, list_format, dgdl, interlv, pattern, timeout)
-	SCSI	*scgp;
-	void	*fmt;
-	int	length;
-	int	list_format;	/* 0 if fmt == 0			*/
-	int	dgdl;		/* disable grown defect list		*/
-	int	interlv;
-	int	pattern;
-	int	timeout;
+format_unit(SCSI *scgp, void *fmt, int length, int list_format, int dgdl,
+		int interlv, int pattern, int timeout)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1878,10 +1821,7 @@ format_unit(scgp, fmt, length, list_format, dgdl, interlv, pattern, timeout)
 }
 
 LOCAL int
-set_p_layerbreak(scgp, tsize, lbreak)
-	SCSI	*scgp;
-	long	tsize;
-	Int32_t	lbreak;
+set_p_layerbreak(SCSI *scgp, long tsize, Int32_t lbreak)
 {
 	struct dvd_structure_20	lb;
 	int			ret;
@@ -1935,11 +1875,7 @@ set_p_layerbreak(scgp, tsize, lbreak)
 }
 
 LOCAL int
-ricoh_dvdsetting(scgp, erase_size, flags, immed)
-	SCSI	*scgp;
-	int	erase_size;
-	int	flags;
-	int	immed;
+ricoh_dvdsetting(SCSI *scgp, int erase_size, int flags, int immed)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1966,9 +1902,7 @@ ricoh_dvdsetting(scgp, erase_size, flags, immed)
  * 0xFF Disk is loading
  */
 LOCAL int
-dummy_plextor(scgp, modecode)
-	SCSI	*scgp;
-	int	modecode;
+dummy_plextor(SCSI *scgp, int modecode)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 

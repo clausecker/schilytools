@@ -273,73 +273,71 @@ LOCAL keyw_t	dtypes[] = {
 
 
 #ifdef	CUE_MAIN
-EXPORT	int	main		__PR((int ac, char **av));
+EXPORT	int	main(int ac, char **av);
 #endif
-EXPORT	int	parsecue	__PR((char *cuefname, track_t trackp[]));
-EXPORT	void	fparsecue	__PR((FILE *f, track_t trackp[]));
-LOCAL	void	parse_arranger	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_mcn	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_textfile	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_composer	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_file	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_flags	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_index	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_isrc	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_message	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_performer	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_postgap	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_pregap	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_rem	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_songwriter __PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_title	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_track	__PR((track_t trackp[], state_t *sp));
-LOCAL	void	parse_offset	__PR((long *lp));
-LOCAL	void	newtrack	__PR((track_t trackp[], state_t *sp));
+EXPORT	int	parsecue(char *cuefname, track_t trackp[]);
+EXPORT	void	fparsecue(FILE *f, track_t trackp[]);
+LOCAL	void	parse_arranger(track_t trackp[], state_t *sp);
+LOCAL	void	parse_mcn(track_t trackp[], state_t *sp);
+LOCAL	void	parse_textfile(track_t trackp[], state_t *sp);
+LOCAL	void	parse_composer(track_t trackp[], state_t *sp);
+LOCAL	void	parse_file(track_t trackp[], state_t *sp);
+LOCAL	void	parse_flags(track_t trackp[], state_t *sp);
+LOCAL	void	parse_index(track_t trackp[], state_t *sp);
+LOCAL	void	parse_isrc(track_t trackp[], state_t *sp);
+LOCAL	void	parse_message(track_t trackp[], state_t *sp);
+LOCAL	void	parse_performer(track_t trackp[], state_t *sp);
+LOCAL	void	parse_postgap(track_t trackp[], state_t *sp);
+LOCAL	void	parse_pregap(track_t trackp[], state_t *sp);
+LOCAL	void	parse_rem(track_t trackp[], state_t *sp);
+LOCAL	void	parse_songwriter(track_t trackp[], state_t *sp);
+LOCAL	void	parse_title(track_t trackp[], state_t *sp);
+LOCAL	void	parse_track(track_t trackp[], state_t *sp);
+LOCAL	void	parse_offset(long *lp);
+LOCAL	void	newtrack(track_t trackp[], state_t *sp);
 
-LOCAL	keyw_t	*lookup		__PR((char *word, keyw_t table[]));
-LOCAL	char	*state_name	__PR((int st));
+LOCAL	keyw_t	*lookup(char *word, keyw_t table[]);
+LOCAL	char	*state_name(int st);
 #ifdef	DEBUG
-LOCAL	void	wdebug		__PR((void));
+LOCAL	void	wdebug(void);
 #endif
-LOCAL	FILE	*cueopen	__PR((char *name));
-LOCAL	char	*cuename	__PR((void));
-LOCAL	char	*nextline	__PR((FILE *f));
+LOCAL	FILE	*cueopen(char *name);
+LOCAL	char	*cuename(void);
+LOCAL	char	*nextline(FILE *f);
 #ifdef	__needed__
-LOCAL	void	ungetline	__PR((void));
+LOCAL	void	ungetline(void);
 #endif
-LOCAL	char	*skipwhite	__PR((const char *s));
-LOCAL	char	*peekword	__PR((void));
-LOCAL	char	*lineend	__PR((void));
-LOCAL	char	*markword	__PR((char *delim));
-LOCAL	char	getworddelim	__PR((void));
-LOCAL	char	*getnextitem	__PR((char *delim));
-LOCAL	char	*neednextitem	__PR((char *delim, char *type));
+LOCAL	char	*skipwhite(const char *s);
+LOCAL	char	*peekword(void);
+LOCAL	char	*lineend(void);
+LOCAL	char	*markword(char *delim);
+LOCAL	char	getworddelim(void);
+LOCAL	char	*getnextitem(char *delim);
+LOCAL	char	*neednextitem(char *delim, char *type);
 #ifdef	__needed__
-LOCAL	char	*nextword	__PR((void));
+LOCAL	char	*nextword(void);
 #endif
-LOCAL	char	*needword	__PR((char *type));
-LOCAL	char	*curword	__PR((void));
-LOCAL	char	*nextitem	__PR((void));
-LOCAL	char	*needitem	__PR((char *type));
-LOCAL	void	checkextra	__PR((void));
-LOCAL	void	statewarn	__PR((state_t *sp, const char *fmt, ...));
+LOCAL	char	*needword(char *type);
+LOCAL	char	*curword(void);
+LOCAL	char	*nextitem(void);
+LOCAL	char	*needitem(char *type);
+LOCAL	void	checkextra(void);
+LOCAL	void	statewarn(state_t *sp, const char *fmt, ...);
 #ifdef	__needed__
-LOCAL	void	cuewarn		__PR((const char *fmt, ...));
+LOCAL	void	cuewarn(const char *fmt, ...);
 #endif
-LOCAL	void	cueabort	__PR((const char *fmt, ...));
-LOCAL	void	extabort	__PR((const char *fmt, ...));
+LOCAL	void	cueabort(const char *fmt, ...);
+LOCAL	void	extabort(const char *fmt, ...);
 
 #ifdef	CUE_MAIN
 int	debug;
 int	xdebug = 1;
 
-int write_secs	__PR((void));
-int write_secs() { return (-1); }
+int write_secs(void);
+int write_secs(void) { return (-1); }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	i;
 	track_t	track[MAX_TRACK+2];	/* Max tracks + track 0 + track AA */
@@ -360,9 +358,7 @@ extern	int	xdebug;
 #endif
 
 EXPORT int
-parsecue(cuefname, trackp)
-	char	*cuefname;
-	track_t	trackp[];
+parsecue(char *cuefname, track_t trackp[])
 {
 	FILE	*f = cueopen(cuefname);
 
@@ -371,9 +367,7 @@ parsecue(cuefname, trackp)
 }
 
 EXPORT void
-fparsecue(f, trackp)
-	FILE	*f;
-	track_t	trackp[];
+fparsecue(FILE *f, track_t trackp[])
 {
 	char	*word;
 	struct keyw *kp;
@@ -478,9 +472,7 @@ fparsecue(f, trackp)
 }
 
 LOCAL void
-parse_arranger(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_arranger(track_t trackp[], state_t *sp)
 {
 	char	*word;
 	textptr_t *txp;
@@ -501,9 +493,7 @@ parse_arranger(trackp, sp)
 }
 
 LOCAL void
-parse_mcn(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_mcn(track_t trackp[], state_t *sp)
 {
 	char	*word;
 	textptr_t *txp;
@@ -520,9 +510,7 @@ parse_mcn(trackp, sp)
 }
 
 LOCAL void
-parse_textfile(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_textfile(track_t trackp[], state_t *sp)
 {
 	char	*word;
 
@@ -547,9 +535,7 @@ parse_textfile(trackp, sp)
 }
 
 LOCAL void
-parse_composer(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_composer(track_t trackp[], state_t *sp)
 {
 	char	*word;
 	textptr_t *txp;
@@ -570,9 +556,7 @@ parse_composer(trackp, sp)
 }
 
 LOCAL void
-parse_file(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_file(track_t trackp[], state_t *sp)
 {
 	char	cname[1024];
 	char	newname[1024];
@@ -707,9 +691,7 @@ file_ok:
 }
 
 LOCAL void
-parse_flags(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_flags(track_t trackp[], state_t *sp)
 {
 	struct keyw *kp;
 	char	*word;
@@ -743,9 +725,7 @@ parse_flags(trackp, sp)
 }
 
 LOCAL void
-parse_index(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_index(track_t trackp[], state_t *sp)
 {
 	char	*word;
 	long	l;
@@ -830,9 +810,7 @@ index_ok:
 }
 
 LOCAL void
-parse_isrc(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_isrc(track_t trackp[], state_t *sp)
 {
 	char	*word;
 	textptr_t *txp;
@@ -861,9 +839,7 @@ parse_isrc(trackp, sp)
 }
 
 LOCAL void
-parse_message(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_message(track_t trackp[], state_t *sp)
 {
 	char	*word;
 	textptr_t *txp;
@@ -884,9 +860,7 @@ parse_message(trackp, sp)
 }
 
 LOCAL void
-parse_performer(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_performer(track_t trackp[], state_t *sp)
 {
 	char	*word;
 	textptr_t *txp;
@@ -904,9 +878,7 @@ parse_performer(trackp, sp)
 }
 
 LOCAL void
-parse_postgap(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_postgap(track_t trackp[], state_t *sp)
 {
 	long	l;
 
@@ -930,9 +902,7 @@ parse_postgap(trackp, sp)
 }
 
 LOCAL void
-parse_pregap(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_pregap(track_t trackp[], state_t *sp)
 {
 	long	l;
 
@@ -950,9 +920,7 @@ parse_pregap(trackp, sp)
 }
 
 LOCAL void
-parse_rem(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_rem(track_t trackp[], state_t *sp)
 {
 	char	*oword = curword();
 	char	*word;
@@ -981,9 +949,7 @@ parse_rem(trackp, sp)
 }
 
 LOCAL void
-parse_songwriter(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_songwriter(track_t trackp[], state_t *sp)
 {
 	char	*word;
 	textptr_t *txp;
@@ -1000,9 +966,7 @@ parse_songwriter(trackp, sp)
 }
 
 LOCAL void
-parse_title(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_title(track_t trackp[], state_t *sp)
 {
 	char	*word;
 	textptr_t *txp;
@@ -1019,9 +983,7 @@ parse_title(trackp, sp)
 }
 
 LOCAL void
-parse_track(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+parse_track(track_t trackp[], state_t *sp)
 {
 	struct keyw *kp;
 	char	*word;
@@ -1146,8 +1108,7 @@ parse_track(trackp, sp)
 }
 
 LOCAL void
-parse_offset(lp)
-	long	*lp;
+parse_offset(long *lp)
 {
 	char	*word;
 	char	*p;
@@ -1184,9 +1145,7 @@ parse_offset(lp)
 
 /*--------------------------------------------------------------------------*/
 LOCAL void
-newtrack(trackp, sp)
-	track_t	trackp[];
-	state_t	*sp;
+newtrack(track_t trackp[], state_t *sp)
 {
 	register int	i;
 	register int	track = sp->track;
@@ -1365,9 +1324,7 @@ newtrack(trackp, sp)
 
 /*--------------------------------------------------------------------------*/
 LOCAL keyw_t *
-lookup(word, table)
-	char	*word;
-	keyw_t	table[];
+lookup(char *word, keyw_t table[])
 {
 	register keyw_t	*kp = table;
 
@@ -1380,8 +1337,7 @@ lookup(word, table)
 }
 
 LOCAL char *
-state_name(st)
-	int	st;
+state_name(int st)
 {
 	if (st < STATE_NONE || st > STATE_MAX)
 		return ("UNKNOWN");
@@ -1407,7 +1363,7 @@ LOCAL	char	nulldelim[] = "";
 
 #ifdef	DEBUG
 LOCAL void
-wdebug()
+wdebug(void)
 {
 		printf("WORD: '%s' rest '%s'\n", linep, peekword());
 		printf("linep %lX peekword %lX end %lX\n",
@@ -1416,8 +1372,7 @@ wdebug()
 #endif
 
 LOCAL FILE *
-cueopen(name)
-	char	*name;
+cueopen(char *name)
 {
 	FILE	*f;
 
@@ -1430,14 +1385,13 @@ cueopen(name)
 }
 
 LOCAL char *
-cuename()
+cuename(void)
 {
 	return (fname);
 }
 
 LOCAL char *
-nextline(f)
-	FILE	*f;
+nextline(FILE *f)
 {
 	register int	len;
 
@@ -1464,7 +1418,7 @@ nextline(f)
 
 #ifdef	__needed__
 LOCAL void
-ungetline()
+ungetline(void)
 {
 	linelen = olinelen;
 	linep = linebuf;
@@ -1475,8 +1429,7 @@ ungetline()
 #endif
 
 LOCAL char *
-skipwhite(s)
-	const char	*s;
+skipwhite(const char *s)
 {
 	register const Uchar	*p = (const Uchar *)s;
 
@@ -1489,20 +1442,19 @@ skipwhite(s)
 }
 
 LOCAL char *
-peekword()
+peekword(void)
 {
 	return (&wordendp[1]);
 }
 
 LOCAL char *
-lineend()
+lineend(void)
 {
 	return (&linebuf[linelen]);
 }
 
 LOCAL char *
-markword(delim)
-	char	*delim;
+markword(char *delim)
 {
 	register	BOOL	quoted = FALSE;
 	register	Uchar	c;
@@ -1536,14 +1488,13 @@ linelen--;
 }
 
 LOCAL char
-getworddelim()
+getworddelim(void)
 {
 	return (wordendc);
 }
 
 LOCAL char *
-getnextitem(delim)
-	char	*delim;
+getnextitem(char *delim)
 {
 	*wordendp = wordendc;
 
@@ -1552,9 +1503,7 @@ getnextitem(delim)
 }
 
 LOCAL char *
-neednextitem(delim, type)
-	char	*delim;
-	char	*type;
+neednextitem(char *delim, char *type)
 {
 	char	*olinep = linep;
 	char	*nlinep;
@@ -1573,64 +1522,50 @@ neednextitem(delim, type)
 
 #ifdef	__needed__
 LOCAL char *
-nextword()
+nextword(void)
 {
 	return (getnextitem(worddelim));
 }
 #endif
 
 LOCAL char *
-needword(type)
-	char	*type;
+needword(char *type)
 {
 	return (neednextitem(worddelim, type));
 }
 
 LOCAL char *
-curword()
+curword(void)
 {
 	return (linep);
 }
 
 LOCAL char *
-nextitem()
+nextitem(void)
 {
 	return (getnextitem(nulldelim));
 }
 
 LOCAL char *
-needitem(type)
-	char	*type;
+needitem(char *type)
 {
 	return (neednextitem(nulldelim, type));
 }
 
 LOCAL void
-checkextra()
+checkextra(void)
 {
 	if (peekword() < lineend())
 		cueabort(_("Extra text '%s'"), peekword());
 }
 
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 LOCAL void
 statewarn(state_t *sp, const char *fmt, ...)
-#else
-LOCAL void
-statewarn(sp, fmt, va_alist)
-	state_t	*sp;
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	errmsgno(EX_BAD, _("%r. Current state is '%s'.\n"),
 		fmt, args, state_name(sp->state));
 	va_end(args);
@@ -1638,23 +1573,12 @@ statewarn(sp, fmt, va_alist)
 
 #ifdef	__needed__
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 LOCAL void
 cuewarn(const char *fmt, ...)
-#else
-LOCAL void
-cuewarn(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	errmsgno(EX_BAD, _("%r on line %d col %d in '%s'.\n"),
 		fmt, args, lineno, linep - linebuf, fname);
 	va_end(args);
@@ -1662,23 +1586,12 @@ cuewarn(fmt, va_alist)
 #endif
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 LOCAL void
 cueabort(const char *fmt, ...)
-#else
-LOCAL void
-cueabort(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 #ifdef	PARSE_DEBUG
 	errmsgno(EX_BAD, _("%r on line %d col %d in '%s'.\n"),
 #else
@@ -1689,23 +1602,12 @@ cueabort(fmt, va_alist)
 }
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 LOCAL void
 extabort(const char *fmt, ...)
-#else
-LOCAL void
-extabort(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	errmsgno(EX_BAD, _("Unsupported by CDRWIN: %r on line %d col %d in '%s'.\n"),
 		fmt, args, lineno, linep - linebuf, fname);
 	va_end(args);
