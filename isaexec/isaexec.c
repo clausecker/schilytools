@@ -45,17 +45,14 @@
 #include <schily/nlsdefs.h>
 #include <schily/systeminfo.h>
 
-int	main __PR((int argc, char **argv, char **envp));
+int	main(int argc, char **argv, char **envp);
 #ifndef	HAVE_GETEXECNAME
-static char	*getexecpath __PR((void));
+static char	*getexecpath(void);
 #endif
 
 /*ARGSUSED*/
 int
-main(argc, argv, envp)
-	int	argc;
-	char	**argv;
-	char	**envp;
+main(int argc, char **argv, char **envp)
 {
 	const char *execname;
 	const char *fname;
@@ -190,7 +187,7 @@ cannotfind:
 #endif	/* HAVE_SYS_AUXV_H */
 
 static char *
-getexecpath()
+getexecpath(void)
 {
 #ifdef	METHOD_GETAUXVAL			/* Linux */
 	return ((char *)getauxval(AT_EXECFN));
