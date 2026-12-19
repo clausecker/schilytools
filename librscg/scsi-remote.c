@@ -105,59 +105,59 @@ LOCAL	BOOL	debug = 1;
 LOCAL	char	_scg_trans_version[] = "remote-1.34";	/* The version for remote SCSI	*/
 LOCAL	char	_scg_auth_schily[]	= "schily";	/* The author for this module	*/
 
-LOCAL	int	scgo_rsend		__PR((SCSI *scgp));
-LOCAL	char *	scgo_rversion		__PR((SCSI *scgp, int what));
-LOCAL	int	scgo_rhelp		__PR((SCSI *scgp, FILE *f));
-LOCAL	int	scgo_ropen		__PR((SCSI *scgp, char *device));
-LOCAL	int	scgo_rclose		__PR((SCSI *scgp));
-LOCAL	long	scgo_rmaxdma		__PR((SCSI *scgp, long amt));
-LOCAL	void *	scgo_rgetbuf		__PR((SCSI *scgp, long amt));
-LOCAL	void	scgo_rfreebuf		__PR((SCSI *scgp));
-LOCAL	int	scgo_rnumbus		__PR((SCSI *scgp));
-LOCAL	BOOL	scgo_rhavebus		__PR((SCSI *scgp, int busno));
-LOCAL	int	scgo_rfileno		__PR((SCSI *scgp, int busno, int tgt, int tlun));
-LOCAL	int	scgo_rinitiator_id	__PR((SCSI *scgp));
-LOCAL	int	scgo_risatapi		__PR((SCSI *scgp));
-LOCAL	int	scgo_rreset		__PR((SCSI *scgp, int what));
+LOCAL	int	scgo_rsend(SCSI *scgp);
+LOCAL	char *	scgo_rversion(SCSI *scgp, int what);
+LOCAL	int	scgo_rhelp(SCSI *scgp, FILE *f);
+LOCAL	int	scgo_ropen(SCSI *scgp, char *device);
+LOCAL	int	scgo_rclose(SCSI *scgp);
+LOCAL	long	scgo_rmaxdma(SCSI *scgp, long amt);
+LOCAL	void *	scgo_rgetbuf(SCSI *scgp, long amt);
+LOCAL	void	scgo_rfreebuf(SCSI *scgp);
+LOCAL	int	scgo_rnumbus(SCSI *scgp);
+LOCAL	BOOL	scgo_rhavebus(SCSI *scgp, int busno);
+LOCAL	int	scgo_rfileno(SCSI *scgp, int busno, int tgt, int tlun);
+LOCAL	int	scgo_rinitiator_id(SCSI *scgp);
+LOCAL	int	scgo_risatapi(SCSI *scgp);
+LOCAL	int	scgo_rreset(SCSI *scgp, int what);
 
 /*
  * XXX We should rethink the fd parameter now that we introduced
  * XXX the rscsirchar() function and most access of remfd is done
  * XXX via scglocal(scgp)->remfd.
  */
-LOCAL	void	rscsiabrt		__PR((int sig));
-LOCAL	int	rscsigetconn		__PR((SCSI *scgp, char *host));
-LOCAL	char	*rscsiversion		__PR((SCSI *scgp, int fd, int what));
-LOCAL	int	rscsiopen		__PR((SCSI *scgp, int fd, char *fname));
-LOCAL	int	rscsiclose		__PR((SCSI *scgp, int fd));
-LOCAL	int	rscsimaxdma		__PR((SCSI *scgp, int fd, long amt));
-LOCAL	int	rscsigetbuf		__PR((SCSI *scgp, int fd, long amt));
-LOCAL	int	rscsifreebuf		__PR((SCSI *scgp, int fd));
-LOCAL	int	rscsinumbus		__PR((SCSI *scgp, int fd));
-LOCAL	int	rscsihavebus		__PR((SCSI *scgp, int fd, int bus));
-LOCAL	int	rscsifileno		__PR((SCSI *scgp, int fd, int busno, int tgt, int tlun));
-LOCAL	int	rscsiinitiator_id	__PR((SCSI *scgp, int fd));
-LOCAL	int	rscsiisatapi		__PR((SCSI *scgp, int fd));
-LOCAL	int	rscsireset		__PR((SCSI *scgp, int fd, int what));
-LOCAL	int	rscsiscmd		__PR((SCSI *scgp, int fd, struct scg_cmd *sp));
-LOCAL	int	rscsifillrbuf		__PR((SCSI *scgp));
-LOCAL	int	rscsirchar		__PR((SCSI *scgp, char *cp));
-LOCAL	int	rscsireadbuf		__PR((SCSI *scgp, int fd, char *buf, int count));
-LOCAL	void	rscsivoidarg		__PR((SCSI *scgp, int fd, int count));
-LOCAL	int	rscsicmd		__PR((SCSI *scgp, int fd, char *name, char *cbuf));
-LOCAL	void	rscsisendcmd		__PR((SCSI *scgp, int fd, char *name, char *cbuf));
-LOCAL	int	rscsigetline		__PR((SCSI *scgp, int fd, char *line, int count));
-LOCAL	int	rscsireadnum		__PR((SCSI *scgp, int fd));
-LOCAL	int	rscsigetstatus		__PR((SCSI *scgp, int fd, char *name));
-LOCAL	int	rscsiaborted		__PR((SCSI *scgp, int fd));
+LOCAL	void	rscsiabrt(int sig);
+LOCAL	int	rscsigetconn(SCSI *scgp, char *host);
+LOCAL	char	*rscsiversion(SCSI *scgp, int fd, int what);
+LOCAL	int	rscsiopen(SCSI *scgp, int fd, char *fname);
+LOCAL	int	rscsiclose(SCSI *scgp, int fd);
+LOCAL	int	rscsimaxdma(SCSI *scgp, int fd, long amt);
+LOCAL	int	rscsigetbuf(SCSI *scgp, int fd, long amt);
+LOCAL	int	rscsifreebuf(SCSI *scgp, int fd);
+LOCAL	int	rscsinumbus(SCSI *scgp, int fd);
+LOCAL	int	rscsihavebus(SCSI *scgp, int fd, int bus);
+LOCAL	int	rscsifileno(SCSI *scgp, int fd, int busno, int tgt, int tlun);
+LOCAL	int	rscsiinitiator_id(SCSI *scgp, int fd);
+LOCAL	int	rscsiisatapi(SCSI *scgp, int fd);
+LOCAL	int	rscsireset(SCSI *scgp, int fd, int what);
+LOCAL	int	rscsiscmd(SCSI *scgp, int fd, struct scg_cmd *sp);
+LOCAL	int	rscsifillrbuf(SCSI *scgp);
+LOCAL	int	rscsirchar(SCSI *scgp, char *cp);
+LOCAL	int	rscsireadbuf(SCSI *scgp, int fd, char *buf, int count);
+LOCAL	void	rscsivoidarg(SCSI *scgp, int fd, int count);
+LOCAL	int	rscsicmd(SCSI *scgp, int fd, char *name, char *cbuf);
+LOCAL	void	rscsisendcmd(SCSI *scgp, int fd, char *name, char *cbuf);
+LOCAL	int	rscsigetline(SCSI *scgp, int fd, char *line, int count);
+LOCAL	int	rscsireadnum(SCSI *scgp, int fd);
+LOCAL	int	rscsigetstatus(SCSI *scgp, int fd, char *name);
+LOCAL	int	rscsiaborted(SCSI *scgp, int fd);
 #ifdef	USE_RCMD_RSH
-LOCAL	int	_rcmdrsh		__PR((char **ahost, int inport,
+LOCAL	int	_rcmdrsh(char **ahost, int inport,
 						const char *locuser,
 						const char *remuser,
 						const char *cmd,
-						const char *rsh));
+						const char *rsh);
 #if	defined(HAVE_SOLARIS_PPRIV) || defined(HAVE_LINUX_CAPS)
-LOCAL	BOOL	ppriv_ok		__PR((void));
+LOCAL	BOOL	ppriv_ok(void);
 #endif
 #endif
 
@@ -202,7 +202,7 @@ scg_ops_t remote_ops = {
  * Return our ops ptr.
  */
 scg_ops_t *
-scg_remote()
+scg_remote(void)
 {
 	return (&remote_ops);
 }
@@ -213,9 +213,7 @@ scg_remote()
  * in applications.
  */
 LOCAL char *
-scgo_rversion(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_rversion(SCSI *scgp, int what)
 {
 	int	f;
 
@@ -258,9 +256,7 @@ scgo_rversion(scgp, what)
 }
 
 LOCAL int
-scgo_rhelp(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+scgo_rhelp(SCSI *scgp, FILE *f)
 {
 	__scg_help(f, "RSCSI", "Remote SCSI",
 		"REMOTE:", "rscsi@host:bus,target,lun", "REMOTE:rscsi@host:1,2,0", TRUE, FALSE);
@@ -268,9 +264,7 @@ scgo_rhelp(scgp, f)
 }
 
 LOCAL int
-scgo_ropen(scgp, device)
-	SCSI	*scgp;
-	char	*device;
+scgo_ropen(SCSI *scgp, char *device)
 {
 		int	busno	= scg_scsibus(scgp);
 		int	tgt	= scg_target(scgp);
@@ -340,8 +334,7 @@ scgo_ropen(scgp, device)
 }
 
 LOCAL int
-scgo_rclose(scgp)
-	SCSI	*scgp;
+scgo_rclose(SCSI *scgp)
 {
 	register int	f;
 		int	ret;
@@ -373,9 +366,7 @@ scgo_rclose(scgp)
 }
 
 LOCAL long
-scgo_rmaxdma(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_rmaxdma(SCSI *scgp, long amt)
 {
 	if (scgp->local == NULL)
 		return (-1L);
@@ -384,9 +375,7 @@ scgo_rmaxdma(scgp, amt)
 }
 
 LOCAL void *
-scgo_rgetbuf(scgp, amt)
-	SCSI	*scgp;
-	long	amt;
+scgo_rgetbuf(SCSI *scgp, long amt)
 {
 	int	ret;
 
@@ -410,8 +399,7 @@ scgo_rgetbuf(scgp, amt)
 }
 
 LOCAL void
-scgo_rfreebuf(scgp)
-	SCSI	*scgp;
+scgo_rfreebuf(SCSI *scgp)
 {
 	int	f;
 
@@ -429,16 +417,13 @@ scgo_rfreebuf(scgp)
 }
 
 LOCAL int
-scgo_rnumbus(scgp)
-	SCSI	*scgp;
+scgo_rnumbus(SCSI *scgp)
 {
 	return (rscsinumbus(scgp, scglocal(scgp)->remfd));
 }
 
 LOCAL BOOL
-scgo_rhavebus(scgp, busno)
-	SCSI	*scgp;
-	int	busno;
+scgo_rhavebus(SCSI *scgp, int busno)
 {
 	if (scgp->local == NULL || busno < 0 || busno >= MAX_SCG)
 		return (FALSE);
@@ -447,11 +432,7 @@ scgo_rhavebus(scgp, busno)
 }
 
 LOCAL int
-scgo_rfileno(scgp, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	busno;
-	int	tgt;
-	int	tlun;
+scgo_rfileno(SCSI *scgp, int busno, int tgt, int tlun)
 {
 	int	f;
 
@@ -468,8 +449,7 @@ scgo_rfileno(scgp, busno, tgt, tlun)
 }
 
 LOCAL int
-scgo_rinitiator_id(scgp)
-	SCSI	*scgp;
+scgo_rinitiator_id(SCSI *scgp)
 {
 	if (scgp->local == NULL)
 		return (-1);
@@ -478,8 +458,7 @@ scgo_rinitiator_id(scgp)
 }
 
 LOCAL int
-scgo_risatapi(scgp)
-	SCSI	*scgp;
+scgo_risatapi(SCSI *scgp)
 {
 	if (scgp->local == NULL)
 		return (-1);
@@ -488,9 +467,7 @@ scgo_risatapi(scgp)
 }
 
 LOCAL int
-scgo_rreset(scgp, what)
-	SCSI	*scgp;
-	int	what;
+scgo_rreset(SCSI *scgp, int what)
 {
 	if (scgp->local == NULL)
 		return (-1);
@@ -499,8 +476,7 @@ scgo_rreset(scgp, what)
 }
 
 LOCAL int
-scgo_rsend(scgp)
-	SCSI		*scgp;
+scgo_rsend(SCSI *scgp)
 {
 	struct scg_cmd	*sp = scgp->scmd;
 	int		ret;
@@ -519,16 +495,13 @@ scgo_rsend(scgp)
 
 /*--------------------------------------------------------------------------*/
 LOCAL void
-rscsiabrt(sig)
-	int	sig;
+rscsiabrt(int sig)
 {
 	rscsiaborted((SCSI *)0, -1);
 }
 
 LOCAL int
-rscsigetconn(scgp, host)
-	SCSI	*scgp;
-	char	*host;
+rscsigetconn(SCSI *scgp, char *host)
 {
 	static	struct servent	*sp = 0;
 	static	struct passwd	*pw = 0;
@@ -592,10 +565,7 @@ rscsigetconn(scgp, host)
 }
 
 LOCAL char *
-rscsiversion(scgp, fd, what)
-	SCSI	*scgp;
-	int	fd;
-	int	what;
+rscsiversion(SCSI *scgp, int fd, int what)
 {
 	char	cbuf[CMD_SIZE];
 	char	*p;
@@ -613,10 +583,7 @@ rscsiversion(scgp, fd, what)
 }
 
 LOCAL int
-rscsiopen(scgp, fd, fname)
-	SCSI	*scgp;
-	int	fd;
-	char	*fname;
+rscsiopen(SCSI *scgp, int fd, char *fname)
 {
 	char	cbuf[CMD_SIZE];
 	int	ret;
@@ -640,18 +607,13 @@ rscsiopen(scgp, fd, fname)
 }
 
 LOCAL int
-rscsiclose(scgp, fd)
-	SCSI	*scgp;
-	int	fd;
+rscsiclose(SCSI *scgp, int fd)
 {
 	return (rscsicmd(scgp, fd, "close", "C\n"));
 }
 
 LOCAL int
-rscsimaxdma(scgp, fd, amt)
-	SCSI	*scgp;
-	int	fd;
-	long	amt;
+rscsimaxdma(SCSI *scgp, int fd, long amt)
 {
 	char	cbuf[CMD_SIZE];
 
@@ -660,10 +622,7 @@ rscsimaxdma(scgp, fd, amt)
 }
 
 LOCAL int
-rscsigetbuf(scgp, fd, amt)
-	SCSI	*scgp;
-	int	fd;
-	long	amt;
+rscsigetbuf(SCSI *scgp, int fd, long amt)
 {
 	char	cbuf[CMD_SIZE];
 	int	size;
@@ -704,26 +663,19 @@ rscsigetbuf(scgp, fd, amt)
 }
 
 LOCAL int
-rscsifreebuf(scgp, fd)
-	SCSI	*scgp;
-	int	fd;
+rscsifreebuf(SCSI *scgp, int fd)
 {
 	return (rscsicmd(scgp, fd, "freebuf", "F\n"));
 }
 
 LOCAL int
-rscsinumbus(scgp, fd)
-	SCSI	*scgp;
-	int	fd;
+rscsinumbus(SCSI *scgp, int fd)
 {
 	return (rscsicmd(scgp, fd, "numbus", "N\n"));
 }
 
 LOCAL int
-rscsihavebus(scgp, fd, busno)
-	SCSI	*scgp;
-	int	fd;
-	int	busno;
+rscsihavebus(SCSI *scgp, int fd, int busno)
 {
 	char	cbuf[2*CMD_SIZE];
 
@@ -734,12 +686,7 @@ rscsihavebus(scgp, fd, busno)
 }
 
 LOCAL int
-rscsifileno(scgp, fd, busno, tgt, tlun)
-	SCSI	*scgp;
-	int	fd;
-	int	busno;
-	int	tgt;
-	int	tlun;
+rscsifileno(SCSI *scgp, int fd, int busno, int tgt, int tlun)
 {
 	char	cbuf[3*CMD_SIZE];
 
@@ -752,26 +699,19 @@ rscsifileno(scgp, fd, busno, tgt, tlun)
 }
 
 LOCAL int
-rscsiinitiator_id(scgp, fd)
-	SCSI	*scgp;
-	int	fd;
+rscsiinitiator_id(SCSI *scgp, int fd)
 {
 	return (rscsicmd(scgp, fd, "initiator id", "I\n"));
 }
 
 LOCAL int
-rscsiisatapi(scgp, fd)
-	SCSI	*scgp;
-	int	fd;
+rscsiisatapi(SCSI *scgp, int fd)
 {
 	return (rscsicmd(scgp, fd, "isatapi", "A\n"));
 }
 
 LOCAL int
-rscsireset(scgp, fd, what)
-	SCSI	*scgp;
-	int	fd;
-	int	what;
+rscsireset(SCSI *scgp, int fd, int what)
 {
 	char	cbuf[CMD_SIZE];
 
@@ -780,10 +720,7 @@ rscsireset(scgp, fd, what)
 }
 
 LOCAL int
-rscsiscmd(scgp, fd, sp)
-	SCSI	*scgp;
-	int	fd;
-	struct scg_cmd  *sp;
+rscsiscmd(SCSI *scgp, int fd, struct scg_cmd *sp)
 {
 	char	cbuf[1600];
 	int	ret;
@@ -840,8 +777,7 @@ rscsiscmd(scgp, fd, sp)
 }
 
 LOCAL int
-rscsifillrbuf(scgp)
-	SCSI	*scgp;
+rscsifillrbuf(SCSI *scgp)
 {
 	scglocal(scgp)->readbptr = scglocal(scgp)->readbuf;
 
@@ -851,9 +787,7 @@ rscsifillrbuf(scgp)
 }
 
 LOCAL int
-rscsirchar(scgp, cp)
-	SCSI	*scgp;
-	char	*cp;
+rscsirchar(SCSI *scgp, char *cp)
 {
 	if (--(scglocal(scgp)->readbcnt) < 0) {
 		if (rscsifillrbuf(scgp) <= 0)
@@ -865,11 +799,7 @@ rscsirchar(scgp, cp)
 }
 
 LOCAL int
-rscsireadbuf(scgp, fd, buf, count)
-	SCSI	*scgp;
-	int	fd;
-	char	*buf;
-	int	count;
+rscsireadbuf(SCSI *scgp, int fd, char *buf, int count)
 {
 	register int	n = count;
 	register int	amt = 0;
@@ -894,10 +824,7 @@ rscsireadbuf(scgp, fd, buf, count)
 }
 
 LOCAL void
-rscsivoidarg(scgp, fd, n)
-	SCSI	*scgp;
-	int	fd;
-	register int	n;
+rscsivoidarg(SCSI *scgp, int fd, register int n)
 {
 	register int	i;
 	register int	amt;
@@ -912,22 +839,14 @@ rscsivoidarg(scgp, fd, n)
 }
 
 LOCAL int
-rscsicmd(scgp, fd, name, cbuf)
-	SCSI	*scgp;
-	int	fd;
-	char	*name;
-	char	*cbuf;
+rscsicmd(SCSI *scgp, int fd, char *name, char *cbuf)
 {
 	rscsisendcmd(scgp, fd, name, cbuf);
 	return (rscsigetstatus(scgp, fd, name));
 }
 
 LOCAL void
-rscsisendcmd(scgp, fd, name, cbuf)
-	SCSI	*scgp;
-	int	fd;
-	char	*name;
-	char	*cbuf;
+rscsisendcmd(SCSI *scgp, int fd, char *name, char *cbuf)
 {
 	int	buflen = strlen(cbuf);
 
@@ -937,11 +856,7 @@ rscsisendcmd(scgp, fd, name, cbuf)
 }
 
 LOCAL int
-rscsigetline(scgp, fd, line, count)
-	SCSI	*scgp;
-	int	fd;
-	char	*line;
-	int	count;
+rscsigetline(SCSI *scgp, int fd, char *line, int count)
 {
 	register char	*cp;
 
@@ -958,9 +873,7 @@ rscsigetline(scgp, fd, line, count)
 }
 
 LOCAL int
-rscsireadnum(scgp, fd)
-	SCSI	*scgp;
-	int	fd;
+rscsireadnum(SCSI *scgp, int fd)
 {
 	char	cbuf[CMD_SIZE];
 
@@ -969,10 +882,7 @@ rscsireadnum(scgp, fd)
 }
 
 LOCAL int
-rscsigetstatus(scgp, fd, name)
-	SCSI	*scgp;
-	int	fd;
-	char	*name;
+rscsigetstatus(SCSI *scgp, int fd, char *name)
 {
 	char	cbuf[CMD_SIZE];
 	char	code;
@@ -1019,9 +929,7 @@ rscsigetstatus(scgp, fd, name)
 }
 
 LOCAL int
-rscsiaborted(scgp, fd)
-	SCSI	*scgp;
-	int	fd;
+rscsiaborted(SCSI *scgp, int fd)
 {
 	if ((scgp && scgp->debug > 0) || debug)
 		errmsgno(EX_BAD, "Lost connection to remote host ??\n");
@@ -1045,13 +953,10 @@ rscsiaborted(scgp, fd)
  */
 #include <schily/wait.h>
 LOCAL int
-_rcmdrsh(ahost, inport, locuser, remuser, cmd, rsh)
-	char		**ahost;
-	int		inport;		/* port is ignored */
-	const char	*locuser;
-	const char	*remuser;
-	const char	*cmd;
-	const char	*rsh;
+_rcmdrsh(char **ahost,
+		int inport,		/* port is ignored */
+		const char *locuser, const char *remuser,
+		const char *cmd, const char *rsh)
 {
 	struct passwd	*pw;
 	int	pp[2];
@@ -1195,7 +1100,7 @@ _rcmdrsh(ahost, inport, locuser, remuser, cmd, rsh)
 #ifdef	HAVE_SOLARIS_PPRIV
 
 LOCAL BOOL
-ppriv_ok()
+ppriv_ok(void)
 {
 	priv_set_t	*privset;
 	BOOL		net_privaddr = FALSE;
@@ -1219,7 +1124,7 @@ ppriv_ok()
 
 #ifdef	HAVE_LINUX_CAPS
 LOCAL BOOL
-ppriv_ok()
+ppriv_ok(void)
 {
 	cap_t			cset;
 	cap_flag_value_t	val = CAP_CLEAR;
