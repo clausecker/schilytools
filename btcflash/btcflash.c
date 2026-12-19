@@ -35,15 +35,14 @@ static	const char _sccsid[] =
 
 #define	FLASHSIZE	0x100000	/* BTC flash is 1MB */
 
-EXPORT	unsigned char 	*loadfirmware __PR((const char *));
-LOCAL	int		getbyte		__PR((char **));
-LOCAL	unsigned short	calcsum		__PR((unsigned char *));
-LOCAL	int		btcmain		__PR((SCSI *scgp, const char *fwfile));
+EXPORT	unsigned char	*loadfirmware(const char *);
+LOCAL	int		getbyte(char **);
+LOCAL	unsigned short	calcsum(unsigned char *);
+LOCAL	int		btcmain(SCSI *scgp, const char *fwfile);
 
 
 EXPORT unsigned char *
-loadfirmware(firmware)
-	const char *	firmware;
+loadfirmware(const char *firmware)
 {
 	FILE		*f;
 	char		line[80];
@@ -160,8 +159,7 @@ loadfirmware(firmware)
 }
 
 LOCAL int
-getbyte(pp)
-	char	**pp;
+getbyte(char **pp)
 {
 	int	h;
 	int	l;
@@ -191,8 +189,7 @@ getbyte(pp)
 }
 
 LOCAL unsigned short
-calcsum(fwbuf)
-	unsigned char	*fwbuf;
+calcsum(unsigned char *fwbuf)
 {
 	unsigned int	flashsum;
 	unsigned int	i;
@@ -204,9 +201,7 @@ calcsum(fwbuf)
 }
 
 LOCAL int
-btcmain(scgp, fwfile)
-	SCSI		*scgp;
-	const char	*fwfile;
+btcmain(SCSI *scgp, const char *fwfile)
 {
 	char		confirm[5];
 	unsigned char	*fwbuf;

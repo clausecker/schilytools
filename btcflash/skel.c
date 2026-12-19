@@ -47,8 +47,8 @@ static	UConst char sccsid[] =
 
 char	skel_version[] = "1.1";
 
-extern	BOOL	getlong		__PR((char *, long *, long, long));
-extern	BOOL	getint		__PR((char *, int *, int, int));
+extern	BOOL	getlong(char *, long *, long, long);
+extern	BOOL	getint(char *, int *, int, int);
 
 struct exargs {
 	SCSI	*scgp;
@@ -58,17 +58,17 @@ struct exargs {
 	char	oerr[3];
 } exargs;
 
-LOCAL	void	usage		__PR((int ret));
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	void	intr		__PR((int sig));
-LOCAL	void	exscsi		__PR((int excode, void *arg));
+LOCAL	void	usage(int ret);
+EXPORT	int	main(int ac, char **av);
+LOCAL	void	intr(int sig);
+LOCAL	void	exscsi(int excode, void *arg);
 #ifdef	__needed__
-LOCAL	void	excdr		__PR((int excode, void *arg));
-LOCAL	int	prstats		__PR((void));
-LOCAL	int	prstats_silent	__PR((void));
+LOCAL	void	excdr(int excode, void *arg);
+LOCAL	int	prstats(void);
+LOCAL	int	prstats_silent(void);
 #endif
-LOCAL	void	doit		__PR((SCSI *scgp));
-LOCAL	void	dofile		__PR((SCSI *scgp, char *filename));
+LOCAL	void	doit(SCSI *scgp);
+LOCAL	void	dofile(SCSI *scgp, char *filename);
 
 struct timeval	starttime;
 struct timeval	stoptime;
@@ -85,8 +85,7 @@ int	quiet;
 BOOL	is_suid;
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 	error(_("Usage:\tbtcflash [options] f=firmwarefile\n"));
 	error(_("Options:\n"));
@@ -110,9 +109,7 @@ usage(ret)
 char	opts[]   = "debug#,d+,kdebug#,kd#,timeout#,quiet,q,verbose+,v+,Verbose+,V+,x+,xd#,silent,s,help,h,version,scanbus,dev*,scgopts*,ts&,f*";
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	char	*dev = NULL;
 	char	*scgopts = NULL;
@@ -148,7 +145,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -363,8 +360,7 @@ main(ac, av)
  * XXX Eine Loesung waere ein Abort Callback in SCSI *.
  */
 LOCAL void
-intr(sig)
-	int	sig;
+intr(int sig)
 {
 	didintr++;
 	exsig = sig;
@@ -373,9 +369,7 @@ intr(sig)
 
 /* ARGSUSED */
 LOCAL void
-exscsi(excode, arg)
-	int	excode;
-	void	*arg;
+exscsi(int excode, void *arg)
 {
 	struct exargs	*exp = (struct exargs *)arg;
 		int	i;
@@ -412,9 +406,7 @@ exscsi(excode, arg)
 
 #ifdef	__needed__
 LOCAL void
-excdr(excode, arg)
-	int	excode;
-	void	*arg;
+excdr(int excode, void *arg)
 {
 	exscsi(excode, arg);
 
@@ -429,7 +421,7 @@ excdr(excode, arg)
  * Return milliseconds since start time.
  */
 LOCAL int
-prstats()
+prstats(void)
 {
 	int	sec;
 	int	usec;
@@ -459,7 +451,7 @@ prstats()
  * Return milliseconds since start time, but be silent this time.
  */
 LOCAL int
-prstats_silent()
+prstats_silent(void)
 {
 	int	sec;
 	int	usec;
@@ -484,8 +476,7 @@ prstats_silent()
 #endif
 
 LOCAL void
-doit(scgp)
-	SCSI	*scgp;
+doit(SCSI *scgp)
 {
 	int	i = 0;
 
@@ -509,12 +500,10 @@ doit(scgp)
 	}
 }
 
-LOCAL int btcmain		__PR((SCSI *scgp, const char *fwfile));
+LOCAL int btcmain(SCSI *scgp, const char *fwfile);
 
 LOCAL void
-dofile(scgp, filename)
-	SCSI	*scgp;
-	char	*filename;
+dofile(SCSI *scgp, char *filename)
 {
 	if (btcmain(scgp, filename) != 0)
 		exit(EX_BAD);
