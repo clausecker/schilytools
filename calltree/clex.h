@@ -46,7 +46,7 @@ extern	char		*lexfile;	/* the current filename	*/
 extern	int		lexline;	/* the current line #	*/
 extern	char		*lextnames[];	/* lex token types names*/
 
-extern	void	initkeyw	__PR((void));
-extern	BOOL	keyword		__PR((char *name));
-extern	void	clexinit	__PR((void));
-extern	int	clex		__PR((FILE *fp));
+extern	void	initkeyw(void);
+extern	BOOL	keyword(char *name);
+extern	void	clexinit(void);
+extern	int	clex(FILE *fp);

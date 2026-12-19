@@ -33,13 +33,11 @@ static	UConst char sccsid[] =
 #include <schily/schily.h>
 #include "strsubs.h"
 
-EXPORT	char	*xmalloc	__PR((unsigned int amt, char *txt));
-EXPORT	char	*concat		__PR((char *first, ...));
+EXPORT	char	*xmalloc(unsigned int amt, char *txt);
+EXPORT	char	*concat(char *first, ...);
 
 EXPORT char *
-xmalloc(amt, txt)
-	unsigned int	amt;
-	char		*txt;
+xmalloc(unsigned int amt, char *txt)
 {
 	char	*ret;
 
@@ -49,15 +47,8 @@ xmalloc(amt, txt)
 }
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT char *
 concat(char *first, ...)
-#else
-EXPORT char *
-concat(first, va_alist)
-	char	*first;
-	va_dcl
-#endif
 {
 	va_list		args;
 	char		*ret;
@@ -67,11 +58,7 @@ concat(first, va_alist)
 	register char	*p1;
 	register char	*p2;
 
-#ifdef	PROTOTYPES
 	va_start(args, first);
-#else
-	va_start(args);
-#endif
 	p1 = first;
 	for (nstr = 0, len = 0; p1 != NULL; nstr++, p1 = va_arg(args, char *)) {
 		len += strlen(p1);
@@ -80,11 +67,7 @@ concat(first, va_alist)
 
 	p2 = ret = xmalloc(len + 1, "string concat");
 
-#ifdef	PROTOTYPES
 	va_start(args, first);
-#else
-	va_start(args);
-#endif
 	p1 = first;
 	for (i = 0; i < nstr; i++) {
 		for (; (*p2 = *p1++) != '\0'; p2++);

@@ -42,15 +42,15 @@ EXPORT	int	lexline;
 LOCAL	int	lnextc;
 LOCAL	int	lextype;
 
-EXPORT	void	clexinit	__PR((void));
-EXPORT	int	clex		__PR((FILE *fp));
-LOCAL	void	sympanic	__PR((char *txt));
+EXPORT	void	clexinit(void);
+EXPORT	int	clex(FILE *fp);
+LOCAL	void	sympanic(char *txt);
 
 /*
  * Initialize lexter state.
  */
 EXPORT void
-clexinit()
+clexinit(void)
 {
 	lnextc = ' ';
 	lextype = T_NONE;
@@ -62,8 +62,7 @@ clexinit()
  * Get next token from input.
  */
 EXPORT int
-clex(fp)
-	FILE	*fp;
+clex(FILE *fp)
 {
 	register unsigned char	*bp;
 	register int		c;
@@ -324,8 +323,7 @@ out:
 }
 
 LOCAL void
-sympanic(txt)
-	char	*txt;
+sympanic(char *txt)
 {
 	comerrno(EX_BAD, "PANIC: Symbol buffer too short %s line %d in file '%s'\n",
 		txt,

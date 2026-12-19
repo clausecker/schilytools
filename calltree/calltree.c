@@ -96,29 +96,28 @@ char	*Env[2] = { "PATH=/lib;/usr/ccs/lib;/usr/bin;/bin", 0 };
 char	*Env[2] = { "PATH=/lib:/usr/ccs/lib:/usr/bin:/bin", 0 };
 #endif
 
-LOCAL	void	usage		__PR((int exitcode));
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	FILE	*mkcpppipe	__PR((FILE *f, char *fname));
-LOCAL	void	printfuncs	__PR((sym_t *table));
-LOCAL	void	printafunc	__PR((sym_t *sym));
-LOCAL	void	printusage	__PR((int indt, sym_t *tab));
-LOCAL	void	printflatusage	__PR((sym_t *tab));
-LOCAL	void	printxvcgusage	__PR((sym_t *caller, sym_t *tab));
-LOCAL	void	printdotusage	__PR((sym_t *caller, sym_t *tab));
-LOCAL	void	cleartree	__PR((sym_t *sym));
-LOCAL	void	flattree	__PR((sym_t *tab));
-LOCAL	BOOL	findclose	__PR((FILE *fp));
-LOCAL	void	findfname	__PR((FILE *fp, char *fname));
-LOCAL	int	checkfunc	__PR((FILE *fp, int *ftype));
-LOCAL	int	findfunc	__PR((FILE *fp, char *name, char *fname));
-LOCAL	void	nesterror	__PR((void));
-LOCAL	void	parsefile	__PR((FILE *fp, char *filename));
-LOCAL	int	readfuncs	__PR((char *filename, sym_t **tab));
-LOCAL	int	got_cpp_arg	__PR((char *name, char *type));
+LOCAL	void	usage(int exitcode);
+EXPORT	int	main(int ac, char **av);
+LOCAL	FILE	*mkcpppipe(FILE *f, char *fname);
+LOCAL	void	printfuncs(sym_t *table);
+LOCAL	void	printafunc(sym_t *sym);
+LOCAL	void	printusage(int indt, sym_t *tab);
+LOCAL	void	printflatusage(sym_t *tab);
+LOCAL	void	printxvcgusage(sym_t *caller, sym_t *tab);
+LOCAL	void	printdotusage(sym_t *caller, sym_t *tab);
+LOCAL	void	cleartree(sym_t *sym);
+LOCAL	void	flattree(sym_t *tab);
+LOCAL	BOOL	findclose(FILE *fp);
+LOCAL	void	findfname(FILE *fp, char *fname);
+LOCAL	int	checkfunc(FILE *fp, int *ftype);
+LOCAL	int	findfunc(FILE *fp, char *name, char *fname);
+LOCAL	void	nesterror(void);
+LOCAL	void	parsefile(FILE *fp, char *filename);
+LOCAL	int	readfuncs(char *filename, sym_t **tab);
+LOCAL	int	got_cpp_arg(char *name, char *type);
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	calltree [calltree_options] [cpp_options] file1..filen\n");
 	error("Options:\n");
@@ -150,9 +149,7 @@ usage(exitcode)
 LOCAL	char	*opts = "b,r,f,g,m,p,np,u,e,x,dot,xvcg,v,ignorefile&,i&,listfile&,l&,list*,lf*,depth#,d#,s#,help,version,debug+,db+,I&,D&,U&";
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	FILE	*f;
 	int	i;
@@ -176,7 +173,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -330,9 +327,7 @@ main(ac, av)
 }
 
 LOCAL FILE *
-mkcpppipe(f, fname)
-	FILE	*f;
-	char	*fname;
+mkcpppipe(FILE *f, char *fname)
 {
 #ifdef	HAVE_FORK
 	FILE	*fpp[2];
@@ -400,8 +395,7 @@ mkcpppipe(f, fname)
  * Print the known information for all functions
  */
 LOCAL void
-printfuncs(tab)
-	sym_t	*tab;
+printfuncs(sym_t *tab)
 {
 	if (tab) {
 		printfuncs(tab->s_left);
@@ -415,8 +409,7 @@ printfuncs(tab)
  * Print the known information for one function
  */
 LOCAL void
-printafunc(sym)
-	sym_t	*sym;
+printafunc(sym_t *sym)
 {
 	if (listfuncs && !lookup(sym->s_name, &listfuncs, L_LOOK))
 		return;
@@ -480,9 +473,7 @@ printafunc(sym)
  * Print the known caller/callee information for one function.
  */
 LOCAL void
-printusage(indt, tab)
-	int	indt;
-	sym_t	*tab;
+printusage(int indt, sym_t *tab)
 {
 	int	i;
 	sym_t	*sym;
@@ -523,8 +514,7 @@ printusage(indt, tab)
  * Print the known caller/callee information for one function in flat form.
  */
 LOCAL void
-printflatusage(tab)
-	sym_t	*tab;
+printflatusage(sym_t *tab)
 {
 	if (tab) {
 		printflatusage(tab->s_left);
@@ -546,9 +536,7 @@ printflatusage(tab)
  * Print the known caller/callee information formatted for xvcg.
  */
 LOCAL void
-printxvcgusage(caller, tab)
-	sym_t	*caller;
-	sym_t	*tab;
+printxvcgusage(sym_t *caller, sym_t *tab)
 {
 	if (tab) {
 		sym_t	*called;
@@ -564,9 +552,7 @@ printxvcgusage(caller, tab)
 }
 
 LOCAL void
-printdotusage(caller, tab)
-	sym_t	*caller;
-	sym_t	*tab;
+printdotusage(sym_t *caller, sym_t *tab)
 {
 	if (tab) {
 		sym_t	*called;
@@ -584,8 +570,7 @@ printdotusage(caller, tab)
  * Clear all markers in the symbol tree
  */
 LOCAL void
-cleartree(sym)
-	sym_t	*sym;
+cleartree(sym_t *sym)
 {
 	if (sym) {
 		cleartree(sym->s_left);
@@ -598,8 +583,7 @@ cleartree(sym)
  * Prepare a tree for flat (cumulative) printing.
  */
 LOCAL void
-flattree(tab)
-	sym_t	*tab;
+flattree(sym_t *tab)
 {
 	sym_t	*sym;
 
@@ -617,8 +601,7 @@ flattree(tab)
  * Find a matching close bracket ')'.
  */
 LOCAL BOOL
-findclose(fp)
-	FILE	*fp;
+findclose(FILE *fp)
 {
 	register int	n = 1;
 	register int	tktype;
@@ -646,9 +629,7 @@ findclose(fp)
  * Parse a lineno/filename directive from the C-preprocessor.
  */
 LOCAL void
-findfname(fp, fname)
-	FILE	*fp;
-	char	*fname;
+findfname(FILE *fp, char *fname)
 {
 	register int	tktype;
 		char	*p;
@@ -709,9 +690,7 @@ findfname(fp, fname)
  * Check for function call/definition.
  */
 LOCAL int
-checkfunc(fp, ftypep)
-	FILE	*fp;
-	int	*ftypep;
+checkfunc(FILE *fp, int *ftypep)
 {
 	register int	tktype = T_NONE;
 
@@ -762,10 +741,7 @@ checkfunc(fp, ftypep)
  * Find functions in C-syntax.
  */
 LOCAL int
-findfunc(fp, name, fname)
-	FILE	*fp;
-	char	*name;
-	char	*fname;
+findfunc(FILE *fp, char *name, char *fname)
 {
 	register int	tktype;
 		int	ftype = 0;		/* init to make GCC quiet */
@@ -812,7 +788,7 @@ recheck:
  * Warn about a {} nesting error and reset nestlevel.
  */
 LOCAL void
-nesterror()
+nesterror(void)
 {
 	error("Found '}' without open on line %d.\n", lexline);
 	if (debug)
@@ -850,9 +826,7 @@ nesterror()
  *
  */
 LOCAL void
-parsefile(fp, filename)
-	FILE	*fp;
-	char	*filename;
+parsefile(FILE *fp, char *filename)
 {
 	char	name[LEXBSIZE];
 	char	fname[LEXBSIZE];
@@ -935,9 +909,7 @@ parsefile(fp, filename)
  * Read a file containung a list of function names.
  */
 LOCAL int
-readfuncs(filename, tab)
-	char	*filename;
-	sym_t	**tab;
+readfuncs(char *filename, sym_t **tab)
 {
 	FILE	*fp;
 	char	fname[LEXBSIZE];
@@ -955,9 +927,7 @@ readfuncs(filename, tab)
  * Handle CPP command line options.
  */
 LOCAL int
-got_cpp_arg(name, type)
-	char	*name;
-	char	*type;
+got_cpp_arg(char *name, char *type)
 {
 	if (debug)
 		error("Got CPP arg: %s %s\n", type, name);

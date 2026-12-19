@@ -67,4 +67,4 @@ struct symbol {
 #define	L_LOOK		((sym_t *)0)	/* Only lookup a symbol		    */
 #define	L_CREATE	((sym_t *)1)	/* Create the symbol if not yet def'd */
 
-extern	sym_t	*lookup		__PR((char *name, sym_t **table, sym_t *gtab));
+extern	sym_t	*lookup(char *name, sym_t **table, sym_t *gtab);

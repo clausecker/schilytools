@@ -30,8 +30,8 @@ static	UConst char sccsid[] =
 #include "sym.h"
 #include "clex.h"
 
-EXPORT	void	initkeyw	__PR((void));
-EXPORT	BOOL	keyword		__PR((char * name));
+EXPORT	void	initkeyw(void);
+EXPORT	BOOL	keyword(char *name);
 
 LOCAL	sym_t	*keywords = NULL;
 
@@ -49,7 +49,7 @@ LOCAL	char *keywlist[] = {
 };
 
 EXPORT void
-initkeyw()
+initkeyw(void)
 {
 	register char	**np = keywlist;
 
@@ -58,8 +58,7 @@ initkeyw()
 }
 
 EXPORT BOOL
-keyword(name)
-	char	*name;
+keyword(char *name)
 {
 	return (lookup(name, &keywords, L_LOOK) != NULL);
 }

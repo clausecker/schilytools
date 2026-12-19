@@ -31,13 +31,11 @@ static	UConst char sccsid[] =
 #include "sym.h"
 #include "strsubs.h"
 
-LOCAL	sym_t	*newsym		__PR((char *name, sym_t *gtab));
-EXPORT	sym_t	*lookup		__PR((char *name, sym_t **table, sym_t *gtab));
+LOCAL	sym_t	*newsym(char *name, sym_t *gtab);
+EXPORT	sym_t	*lookup(char *name, sym_t **table, sym_t *gtab);
 
 LOCAL sym_t *
-newsym(name, gtab)
-	char	*name;
-	sym_t	*gtab;
+newsym(char *name, sym_t *gtab)
 {
 	sym_t *tmp;
 	sym_t *t = (sym_t *)0;
@@ -62,10 +60,7 @@ newsym(name, gtab)
 }
 
 EXPORT sym_t *
-lookup(name, table, gtab)
-		char	*name;
-	register sym_t	**table;
-		sym_t	*gtab;
+lookup(char *name, register sym_t **table, sym_t *gtab)
 {
 	register int	cmp;
 

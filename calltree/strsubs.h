@@ -20,5 +20,5 @@
  * file and include the License file CDDL.Schily.txt from this distribution.
  */
 
-extern	char	*xmalloc	__PR((unsigned int amt, char *txt));
-extern	char	*concat		__PR((char *first, ...));
+extern	char	*xmalloc(unsigned int amt, char *txt);
+extern	char	*concat(char *first, ...);
