@@ -38,18 +38,14 @@ static	UConst char sccsid[] =
 
 #include "libscgcmd.h"
 
-EXPORT	int	read_scsi	__PR((SCSI *scgp, caddr_t, long, int));
-EXPORT	int	read_g0		__PR((SCSI *scgp, caddr_t, long, int));
-EXPORT	int	read_g1		__PR((SCSI *scgp, caddr_t, long, int));
+EXPORT	int	read_scsi(SCSI *scgp, caddr_t, long, int);
+EXPORT	int	read_g0(SCSI *scgp, caddr_t, long, int);
+EXPORT	int	read_g1(SCSI *scgp, caddr_t, long, int);
 
 #define	G0_MAXADDR	0x1FFFFFL
 
 EXPORT int
-read_scsi(scgp, bp, addr, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+read_scsi(SCSI *scgp, caddr_t bp, long addr, int cnt)
 {
 	if (addr <= G0_MAXADDR && cnt < 256 && !__is_atapi())
 		return (read_g0(scgp, bp, addr, cnt));
@@ -58,11 +54,7 @@ read_scsi(scgp, bp, addr, cnt)
 }
 
 EXPORT int
-read_g0(scgp, bp, addr, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+read_g0(SCSI *scgp, caddr_t bp, long addr, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -87,11 +79,7 @@ read_g0(scgp, bp, addr, cnt)
 }
 
 EXPORT int
-read_g1(scgp, bp, addr, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+read_g1(SCSI *scgp, caddr_t bp, long addr, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 

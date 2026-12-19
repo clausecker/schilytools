@@ -38,13 +38,12 @@ static	UConst char sccsid[] =
 
 #include "libscgcmd.h"
 
-EXPORT	int	read_capacity	__PR((SCSI *scgp));
-EXPORT	void	print_capacity	__PR((SCSI *scgp, FILE *f));
+EXPORT	int	read_capacity(SCSI *scgp);
+EXPORT	void	print_capacity(SCSI *scgp, FILE *f);
 
 
 EXPORT int
-read_capacity(scgp)
-	SCSI	*scgp;
+read_capacity(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -79,9 +78,7 @@ read_capacity(scgp)
 }
 
 EXPORT void
-print_capacity(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+print_capacity(SCSI *scgp, FILE *f)
 {
 	long	kb;
 	long	mb;

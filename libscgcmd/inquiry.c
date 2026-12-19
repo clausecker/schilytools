@@ -38,14 +38,11 @@ static	UConst char sccsid[] =
 
 #include "libscgcmd.h"
 
-EXPORT	int	inquiry		__PR((SCSI *scgp, caddr_t, int));
+EXPORT	int	inquiry(SCSI *scgp, caddr_t, int);
 
 
 EXPORT int
-inquiry(scgp, bp, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
+inquiry(SCSI *scgp, caddr_t bp, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 

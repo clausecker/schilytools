@@ -38,16 +38,12 @@ static	UConst char sccsid[] =
 
 #include "libscgcmd.h"
 
-EXPORT	int	read_buffer	__PR((SCSI *scgp, caddr_t bp, int cnt, int mode));
-EXPORT	int	write_buffer	__PR((SCSI *scgp, char *buffer, long length, int mode, int bufferid, long offset));
+EXPORT	int	read_buffer(SCSI *scgp, caddr_t bp, int cnt, int mode);
+EXPORT	int	write_buffer(SCSI *scgp, char *buffer, long length, int mode, int bufferid, long offset);
 
 
 EXPORT int
-read_buffer(scgp, bp, cnt, mode)
-	SCSI	*scgp;
-	caddr_t	bp;
-	int	cnt;
-	int	mode;
+read_buffer(SCSI *scgp, caddr_t bp, int cnt, int mode)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -68,13 +64,8 @@ read_buffer(scgp, bp, cnt, mode)
 }
 
 EXPORT int
-write_buffer(scgp, buffer, length, mode, bufferid, offset)
-	SCSI	*scgp;
-	char	*buffer;
-	long	length;
-	int	mode;
-	int	bufferid;
-	long	offset;
+write_buffer(SCSI *scgp, char *buffer, long length,
+		int mode, int bufferid, long offset)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 	char			*cdb;

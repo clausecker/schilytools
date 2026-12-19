@@ -38,16 +38,16 @@ static	UConst char sccsid[] =
 
 #include "libscgcmd.h"
 
-EXPORT	BOOL	__is_atapi	__PR((void));
-EXPORT	BOOL	allow_atapi	__PR((SCSI *scgp, BOOL new));
-EXPORT	int	mode_select	__PR((SCSI *scgp, Uchar *, int, int, int));
-EXPORT	int	mode_sense	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf));
-EXPORT	int	mode_select_sg0	__PR((SCSI *scgp, Uchar *, int, int, int));
-EXPORT	int	mode_sense_sg0	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf));
-EXPORT	int	mode_select_g0	__PR((SCSI *scgp, Uchar *, int, int, int));
-EXPORT	int	mode_select_g1	__PR((SCSI *scgp, Uchar *, int, int, int));
-EXPORT	int	mode_sense_g0	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf));
-EXPORT	int	mode_sense_g1	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf));
+EXPORT	BOOL	__is_atapi(void);
+EXPORT	BOOL	allow_atapi(SCSI *scgp, BOOL new);
+EXPORT	int	mode_select(SCSI *scgp, Uchar *, int, int, int);
+EXPORT	int	mode_sense(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf);
+EXPORT	int	mode_select_sg0(SCSI *scgp, Uchar *, int, int, int);
+EXPORT	int	mode_sense_sg0(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf);
+EXPORT	int	mode_select_g0(SCSI *scgp, Uchar *, int, int, int);
+EXPORT	int	mode_select_g1(SCSI *scgp, Uchar *, int, int, int);
+EXPORT	int	mode_sense_g0(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf);
+EXPORT	int	mode_sense_g1(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf);
 
 /*
  * XXX First try to handle ATAPI:
@@ -57,15 +57,13 @@ EXPORT	int	mode_sense_g1	__PR((SCSI *scgp, Uchar *dp, int cnt, int page, int pcf
 LOCAL BOOL	is_atapi;
 
 EXPORT BOOL
-__is_atapi()
+__is_atapi(void)
 {
 	return (is_atapi);
 }
 
 EXPORT BOOL
-allow_atapi(scgp, new)
-	SCSI	*scgp;
-	BOOL	new;
+allow_atapi(SCSI *scgp, BOOL new)
 {
 	BOOL	old = is_atapi;
 	Uchar	mode[256];
@@ -90,12 +88,7 @@ allow_atapi(scgp, new)
 }
 
 EXPORT int
-mode_select(scgp, dp, cnt, smp, pf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	smp;
-	int	pf;
+mode_select(SCSI *scgp, Uchar *dp, int cnt, int smp, int pf)
 {
 	if (is_atapi)
 		return (mode_select_sg0(scgp, dp, cnt, smp, pf));
@@ -103,12 +96,7 @@ mode_select(scgp, dp, cnt, smp, pf)
 }
 
 EXPORT int
-mode_sense(scgp, dp, cnt, page, pcf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	page;
-	int	pcf;
+mode_sense(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf)
 {
 	if (is_atapi)
 		return (mode_sense_sg0(scgp, dp, cnt, page, pcf));
@@ -119,12 +107,7 @@ mode_sense(scgp, dp, cnt, page, pcf)
  * Simulate mode select g0 with mode select g1.
  */
 EXPORT int
-mode_select_sg0(scgp, dp, cnt, smp, pf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	smp;
-	int	pf;
+mode_select_sg0(SCSI *scgp, Uchar *dp, int cnt, int smp, int pf)
 {
 	Uchar	xmode[256+4];
 	int	amt = cnt;
@@ -157,12 +140,7 @@ mode_select_sg0(scgp, dp, cnt, smp, pf)
  * Simulate mode sense g0 with mode sense g1.
  */
 EXPORT int
-mode_sense_sg0(scgp, dp, cnt, page, pcf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	page;
-	int	pcf;
+mode_sense_sg0(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf)
 {
 	Uchar	xmode[256+4];
 	int	amt = cnt;
@@ -209,12 +187,7 @@ mode_sense_sg0(scgp, dp, cnt, page, pcf)
 }
 
 EXPORT int
-mode_select_g0(scgp, dp, cnt, smp, pf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	smp;
-	int	pf;
+mode_select_g0(SCSI *scgp, Uchar *dp, int cnt, int smp, int pf)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -240,12 +213,7 @@ mode_select_g0(scgp, dp, cnt, smp, pf)
 }
 
 EXPORT int
-mode_select_g1(scgp, dp, cnt, smp, pf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	smp;
-	int	pf;
+mode_select_g1(SCSI *scgp, Uchar *dp, int cnt, int smp, int pf)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -271,12 +239,7 @@ mode_select_g1(scgp, dp, cnt, smp, pf)
 }
 
 EXPORT int
-mode_sense_g0(scgp, dp, cnt, page, pcf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	page;
-	int	pcf;
+mode_sense_g0(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -305,12 +268,7 @@ mode_sense_g0(scgp, dp, cnt, page, pcf)
 }
 
 EXPORT int
-mode_sense_g1(scgp, dp, cnt, page, pcf)
-	SCSI	*scgp;
-	Uchar	*dp;
-	int	cnt;
-	int	page;
-	int	pcf;
+mode_sense_g1(SCSI *scgp, Uchar *dp, int cnt, int page, int pcf)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 

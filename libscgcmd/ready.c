@@ -44,13 +44,12 @@ static	UConst char sccsid[] =
 
 #include "libscgcmd.h"
 
-EXPORT	BOOL	unit_ready	__PR((SCSI *scgp));
-EXPORT	BOOL	wait_unit_ready	__PR((SCSI *scgp, int secs));
-EXPORT	int	test_unit_ready	__PR((SCSI *scgp));
+EXPORT	BOOL	unit_ready(SCSI *scgp);
+EXPORT	BOOL	wait_unit_ready(SCSI *scgp, int secs);
+EXPORT	int	test_unit_ready(SCSI *scgp);
 
 EXPORT BOOL
-unit_ready(scgp)
-	SCSI	*scgp;
+unit_ready(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -81,9 +80,7 @@ unit_ready(scgp)
 }
 
 EXPORT BOOL
-wait_unit_ready(scgp, secs)
-	SCSI	*scgp;
-	int	secs;
+wait_unit_ready(SCSI *scgp, int secs)
 {
 	int	i;
 	int	c;
@@ -137,8 +134,7 @@ wait_unit_ready(scgp, secs)
 }
 
 EXPORT int
-test_unit_ready(scgp)
-	SCSI	*scgp;
+test_unit_ready(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
