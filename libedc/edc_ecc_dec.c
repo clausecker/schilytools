@@ -397,7 +397,7 @@ typedef struct globdata {
 } gdat, *gdatp;
 
 
-static void kill_erasure __PR((unsigned position, unsigned msb, gdatp gdp));
+static void kill_erasure(unsigned position, unsigned msb, gdatp gdp);
 
 
 /***************** cyclic redundancy check function **************/
@@ -420,13 +420,12 @@ static void kill_erasure __PR((unsigned position, unsigned msb, gdatp gdp));
  *
  */
 
-static int do_crc_check __PR((unsigned char inout[(L2_RAW + L2_Q + L2_P)], int type, int loops, gdatp gdp));
+static int do_crc_check(unsigned char inout[(L2_RAW + L2_Q + L2_P)],
+		int type, int loops, gdatp gdp);
 
-static int do_crc_check(inout, type, loops, gdp)
-	unsigned char inout[(L2_RAW + L2_Q + L2_P)];
-	int type;
-	int loops;
-	gdatp	gdp;
+static int
+do_crc_check(unsigned char inout[(L2_RAW + L2_Q + L2_P)],
+		int type, int loops, gdatp gdp)
 {
 	unsigned result;
 	unsigned low;
@@ -479,11 +478,9 @@ static int do_crc_check(inout, type, loops, gdp)
  *			0, if errors are present.
  *
  */
-int crc_check __PR((unsigned char inout[(L2_RAW + L2_Q + L2_P)], int type));
+int crc_check(unsigned char inout[(L2_RAW + L2_Q + L2_P)], int type);
 int
-crc_check(inout, type)
-	unsigned char inout[(L2_RAW + L2_Q + L2_P)];
-	int type;
+crc_check(unsigned char inout[(L2_RAW + L2_Q + L2_P)], int type)
 {
 	return (do_crc_check(inout, type, 1, NULL));
 }
@@ -508,14 +505,12 @@ crc_check(inout, type)
  *			0, if errors are present.
  */
 static int
-calc_L2_Q_syndrome __PR((unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P + L2_Q],
-	unsigned diagonal, unsigned char syndrome[L2_Q/2+2]));
+calc_L2_Q_syndrome(unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P + L2_Q],
+	unsigned diagonal, unsigned char syndrome[L2_Q/2+2]);
 
 static int
-calc_L2_Q_syndrome(inout, diagonal, syndrome)
-	unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P + L2_Q];
-	unsigned diagonal;
-	unsigned char syndrome[L2_Q/2+2];
+calc_L2_Q_syndrome(unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P + L2_Q],
+		unsigned diagonal, unsigned char syndrome[L2_Q/2+2])
 {
 	register unsigned		dp0, dp1;
 	register const	unsigned	short	*qa;
@@ -575,14 +570,12 @@ calc_L2_Q_syndrome(inout, diagonal, syndrome)
  *			0, if errors are present.
  */
 static int
-calc_L2_P_syndrome __PR((unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P],
-	unsigned column, unsigned char syndrome[L2_P/2+2]));
+calc_L2_P_syndrome(unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P],
+	unsigned column, unsigned char syndrome[L2_P/2+2]);
 
 static int
-calc_L2_P_syndrome(inout, column, syndrome)
-	unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P];
-	unsigned column;
-	unsigned char syndrome[L2_P/2+2];
+calc_L2_P_syndrome(unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P],
+		unsigned column, unsigned char syndrome[L2_P/2+2])
 {
 	register unsigned char  *P;
 	register unsigned dp0, dp1;
@@ -630,12 +623,10 @@ calc_L2_P_syndrome(inout, column, syndrome)
  *				0 for the least significant byte.
  *  gdp:	  pointer to auxiliary structure.
  */
-static void set_erasure __PR((unsigned position, unsigned msb, gdatp gdp));
+static void set_erasure(unsigned position, unsigned msb, gdatp gdp);
 
-static void set_erasure(position, msb, gdp)
-	unsigned position;
-	unsigned	msb;
-	gdatp	gdp;
+static void
+set_erasure(unsigned position, unsigned msb, gdatp gdp)
 {
 	unsigned	dia;
 	unsigned	cpos;
@@ -693,10 +684,7 @@ static void set_erasure(position, msb, gdp)
  */
 
 static void
-kill_erasure(position, msb, gdp)
-	unsigned position;
-	unsigned msb;
-	gdatp gdp;
+kill_erasure(unsigned position, unsigned msb, gdatp gdp)
 {
 	unsigned i, j;
 	unsigned dia;
@@ -803,12 +791,9 @@ kill_erasure(position, msb, gdp)
  * Return
  */
 
-static unsigned	unify_erasures __PR((int have_erasures, unsigned char *inout, gdatp gdp));
+static unsigned	unify_erasures(int have_erasures, unsigned char *inout, gdatp gdp);
 static unsigned
-unify_erasures(have_erasures, inout, gdp)
-	int	have_erasures;
-	unsigned char	*inout;
-	gdatp gdp;
+unify_erasures(int have_erasures, unsigned char *inout, gdatp gdp)
 {
 	unsigned	i;
 	unsigned	msb;
@@ -980,13 +965,12 @@ unify_erasures(have_erasures, inout, gdp)
  *	gdp:			is a pointer to auxiliary book keeping data.
  */
 static void
-init_erasures __PR((int have_erasures, unsigned char erasures[(L2_RAW + L2_Q + L2_P)], gdatp gdp));
+init_erasures(int have_erasures,
+		unsigned char erasures[(L2_RAW + L2_Q + L2_P)], gdatp gdp);
 
 static void
-init_erasures(have_erasures, erasures, gdp)
-	int	have_erasures;
-	unsigned char	erasures[(L2_RAW + L2_Q + L2_P)];
-	gdatp gdp;
+init_erasures(int have_erasures,
+		unsigned char erasures[(L2_RAW + L2_Q + L2_P)], gdatp gdp)
 {
 	int	i;
 
@@ -1102,16 +1086,13 @@ init_erasures(have_erasures, erasures, gdp)
  */
 
 static
-void check_P_for_decoding_failures __PR((unsigned char syndrome[],
-	unsigned msb, unsigned position, gdatp gdp));
+void check_P_for_decoding_failures(unsigned char syndrome[],
+	unsigned msb, unsigned position, gdatp gdp);
 
 static
 void
-check_P_for_decoding_failures(syndrome, msb, position, gdp)
-	unsigned char syndrome[];
-	unsigned	msb;
-	unsigned	position;
-	gdatp gdp;
+check_P_for_decoding_failures(unsigned char syndrome[], unsigned msb,
+		unsigned position, gdatp gdp)
 {
 	unsigned	pos = msb+2*DIALO(position);
 	/* check Q syndrome at that position */
@@ -1138,16 +1119,13 @@ fprintf(stderr, " inval Q d %d", DIALO(position));
  */
 
 static
-void check_Q_for_decoding_failures __PR((unsigned char syndrome[],
-	unsigned msb, unsigned position, gdatp gdp));
+void check_Q_for_decoding_failures(unsigned char syndrome[],
+	unsigned msb, unsigned position, gdatp gdp);
 
 static
 void
-check_Q_for_decoding_failures(syndrome, msb, position, gdp)
-	unsigned char syndrome[];
-	unsigned	msb;
-	unsigned	position;
-	gdatp gdp;
+check_Q_for_decoding_failures(unsigned char syndrome[], unsigned msb,
+		unsigned position, gdatp gdp)
 {
 	unsigned	pos;
 
@@ -1197,24 +1175,18 @@ fprintf(stderr, " inval P c %d", COL(position));
  *	gdp:		is a pointer to auxiliary book keeping data.
  */
 static int
-correct_P __PR((unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P],
+correct_P(unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P],
 	unsigned msb,
 	unsigned column, unsigned char syndrome[L2_P/2+2],
 	unsigned erasures, unsigned char Perasures[L12_Q_LENGTH],
-	unsigned low_taboo, unsigned high_taboo, int loops, gdatp gdp));
+	unsigned low_taboo, unsigned high_taboo, int loops, gdatp gdp);
 
 static int
-correct_P(inout, msb, column, syndrome, erasures, Perasures, low_taboo, high_taboo, loops, gdp)
-	unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P];
-	unsigned msb;
-	unsigned column;
-	unsigned char syndrome[L2_P/2+2];
-	unsigned erasures;
-	unsigned char Perasures[L12_Q_LENGTH];
-	unsigned low_taboo;
-	unsigned high_taboo;
-	int loops;
-	gdatp gdp;
+correct_P(unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P],
+		unsigned msb, unsigned column,
+		unsigned char syndrome[L2_P/2+2],
+		unsigned erasures, unsigned char Perasures[L12_Q_LENGTH],
+		unsigned low_taboo, unsigned high_taboo, int loops, gdatp gdp)
 {
 	unsigned	i;
 	unsigned	j;
@@ -1346,25 +1318,19 @@ fprintf(stderr, "tab(%u-%u), era(%u)", low_taboo, high_taboo, erasures);
 
 #define	SYND(a)		syndrome[(a)*L12_Q_LENGTH*2]
 static int
-correct_Q __PR((unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P + L2_Q],
+correct_Q(unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P + L2_Q],
 	unsigned msb,
 	unsigned diagonal, unsigned char syndrome[L2_Q/2+2],
 	unsigned erasures, unsigned char Qerasures[L12_P_LENGTH],
-	unsigned low_taboo, unsigned high_taboo, unsigned *q_changed_p, gdatp gdp));
+	unsigned low_taboo, unsigned high_taboo, unsigned *q_changed_p, gdatp gdp);
 
 static int
-correct_Q(inout, msb, diagonal, syndrome, erasures, Qerasures, low_taboo, high_taboo,
-	q_changed_p, gdp)
-	unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P + L2_Q];
-	unsigned msb;
-	unsigned diagonal;
-	unsigned char syndrome[L2_Q/2+2];
-	unsigned erasures;
-	unsigned char Qerasures[L12_P_LENGTH];
-	unsigned low_taboo;
-	unsigned high_taboo;
-	unsigned *q_changed_p;
-	gdatp gdp;
+correct_Q(unsigned char inout[4 + L2_RAW + 4 + 8 + L2_P + L2_Q],
+		unsigned msb, unsigned diagonal,
+		unsigned char syndrome[L2_Q/2+2],
+		unsigned erasures, unsigned char Qerasures[L12_P_LENGTH],
+		unsigned low_taboo, unsigned high_taboo,
+		unsigned *q_changed_p, gdatp gdp)
 {
 	unsigned	i;
 	unsigned	j;
@@ -1489,17 +1455,12 @@ fprintf(stderr, "tab(%u-%u), era(%u)", low_taboo, high_taboo, erasures);
  */
 
 static int
-p_correct_all __PR((unsigned char inout_pq[], unsigned *p_changed,
-	unsigned low_taboo, unsigned high_taboo, int loops, gdatp gdp));
+p_correct_all(unsigned char inout_pq[], unsigned *p_changed,
+	unsigned low_taboo, unsigned high_taboo, int loops, gdatp gdp);
 
 static int
-p_correct_all(inout_pq, p_changed, low_taboo, high_taboo, loops, gdp)
-	unsigned char	inout_pq[];
-	unsigned	*p_changed;
-	unsigned	low_taboo;
-	unsigned	high_taboo;
-	int	loops;
-	gdatp gdp;
+p_correct_all(unsigned char inout_pq[], unsigned *p_changed,
+		unsigned low_taboo, unsigned high_taboo, int loops, gdatp gdp)
 {
 	int	have_error[2];
 	unsigned	i;
@@ -1596,18 +1557,13 @@ fprintf(stderr, "p: %d stale erasures in column %d, MSB=%d\n", gdp->Pcount[msb][
  */
 
 static int
-q_correct_all __PR((unsigned char inout_pq[], unsigned *q_changed, unsigned *q_changed_p,
-	unsigned low_taboo, unsigned high_taboo, int loops, gdatp gdp));
+q_correct_all(unsigned char inout_pq[], unsigned *q_changed, unsigned *q_changed_p,
+	unsigned low_taboo, unsigned high_taboo, int loops, gdatp gdp);
 
 static int
-q_correct_all(inout_pq, q_changed, q_changed_p, low_taboo, high_taboo, loops, gdp)
-	unsigned char	inout_pq[];
-	unsigned *q_changed;
-	unsigned *q_changed_p;
-	unsigned	low_taboo;
-	unsigned	high_taboo;
-	int	loops;
-	gdatp gdp;
+q_correct_all(unsigned char inout_pq[], unsigned *q_changed,
+		unsigned *q_changed_p, unsigned low_taboo, unsigned high_taboo,
+		int loops, gdatp gdp)
 {
 	int	have_error[2];
 	unsigned	i;
@@ -1698,17 +1654,15 @@ fprintf(stderr, "q: %d stale erasures in diagonal %d, MSB=%d\n", gdp->Qcount[msb
  */
 
 int
-do_decode_L2 __PR((unsigned char inout[(L2_RAW + L2_Q + L2_P)],
+do_decode_L2(unsigned char inout[(L2_RAW + L2_Q + L2_P)],
 			int sectortype,
 			int have_erasures,
-			unsigned char erasures[(L2_RAW + L2_Q + L2_P)]));
+			unsigned char erasures[(L2_RAW + L2_Q + L2_P)]);
 
 int
-do_decode_L2(inout, sectortype, have_erasures, erasures)
-	unsigned char	inout[(L2_RAW + L2_Q + L2_P)];
-	int		sectortype;
-	int		have_erasures;
-	unsigned char	erasures[(L2_RAW + L2_Q + L2_P)];
+do_decode_L2(unsigned char inout[(L2_RAW + L2_Q + L2_P)],
+		int sectortype, int have_erasures,
+		unsigned char erasures[(L2_RAW + L2_Q + L2_P)])
 {
 	int	crc_ok;
 	int	q_ok = -1;
@@ -1870,13 +1824,12 @@ fprintf(stderr, "loop:%d crc=%d, p=%d, p_chan=%d, q=%d, q_chan=%d, q_chan_p=%d l
 
 
 static int
-calc_LSUB_Q_syndrome __PR((unsigned char inout[LSUB_QRAW + LSUB_Q],
-unsigned char syndrome[LSUB_Q]));
+calc_LSUB_Q_syndrome(unsigned char inout[LSUB_QRAW + LSUB_Q],
+unsigned char syndrome[LSUB_Q]);
 
 static int
-calc_LSUB_Q_syndrome(inout, syndrome)
-	unsigned char inout[LSUB_QRAW + LSUB_Q];
-	unsigned char syndrome[LSUB_Q];
+calc_LSUB_Q_syndrome(unsigned char inout[LSUB_QRAW + LSUB_Q],
+		unsigned char syndrome[LSUB_Q])
 {
 	unsigned    data;
     unsigned char *Q = syndrome;
@@ -1903,13 +1856,12 @@ calc_LSUB_Q_syndrome(inout, syndrome)
 }
 
 static int
-calc_LSUB_P_syndrome __PR((unsigned char inout[LSUB_RAW + LSUB_Q + LSUB_P],
-unsigned char syndrome[LSUB_P]));
+calc_LSUB_P_syndrome(unsigned char inout[LSUB_RAW + LSUB_Q + LSUB_P],
+unsigned char syndrome[LSUB_P]);
 
 static int
-calc_LSUB_P_syndrome(inout, syndrome)
-	unsigned char inout[LSUB_RAW + LSUB_Q + LSUB_P];
-	unsigned char syndrome[LSUB_P];
+calc_LSUB_P_syndrome(unsigned char inout[LSUB_RAW + LSUB_Q + LSUB_P],
+		unsigned char syndrome[LSUB_P])
 {
 	unsigned    data;
     unsigned char *P = syndrome;
@@ -1943,16 +1895,14 @@ calc_LSUB_P_syndrome(inout, syndrome)
 #ifdef	__needed__
 #define	SYND(a)		syndrome[a]
 static int
-correct_QSUB __PR((unsigned char inout[LSUB_RAW + LSUB_P + LSUB_Q],
+correct_QSUB(unsigned char inout[LSUB_RAW + LSUB_P + LSUB_Q],
 	unsigned char syndrome[LSUB_Q],
-	unsigned erasures, unsigned char Qerasures[LSUB_Q_LENGTH]));
+	unsigned erasures, unsigned char Qerasures[LSUB_Q_LENGTH]);
 
 static int
-correct_QSUB(inout, syndrome, erasures, Qerasures)
-	unsigned char inout[LSUB_RAW + LSUB_P + LSUB_Q];
-	unsigned char syndrome[LSUB_Q];
-	unsigned erasures;
-	unsigned char Qerasures[LSUB_Q_LENGTH];
+correct_QSUB(unsigned char inout[LSUB_RAW + LSUB_P + LSUB_Q],
+		unsigned char syndrome[LSUB_Q],
+		unsigned erasures, unsigned char Qerasures[LSUB_Q_LENGTH])
 {
 	unsigned	i;
 	unsigned	j;
@@ -2032,16 +1982,14 @@ correct_QSUB(inout, syndrome, erasures, Qerasures)
 #ifdef	__needed__
 #define	SYND(a)		syndrome[a]
 static int
-correct_PSUB __PR((unsigned char inout[LSUB_RAW + LSUB_P + LSUB_Q],
+correct_PSUB(unsigned char inout[LSUB_RAW + LSUB_P + LSUB_Q],
 	unsigned char syndrome[LSUB_P],
-	unsigned erasures, unsigned char Perasures[LSUB_P_LENGTH]));
+	unsigned erasures, unsigned char Perasures[LSUB_P_LENGTH]);
 
 static int
-correct_PSUB(inout, syndrome, erasures, Perasures)
-	unsigned char inout[LSUB_RAW + LSUB_P + LSUB_Q];
-	unsigned char syndrome[LSUB_P];
-	unsigned erasures;
-	unsigned char Perasures[LSUB_P_LENGTH];
+correct_PSUB(unsigned char inout[LSUB_RAW + LSUB_P + LSUB_Q],
+		unsigned char syndrome[LSUB_P],
+		unsigned erasures, unsigned char Perasures[LSUB_P_LENGTH])
 {
 	unsigned	i;
 	unsigned	j;
@@ -2123,19 +2071,19 @@ fprintf(stderr, "k=%d, l(errors)=%d, e0=%d, e1=%d, B0=%d, B1=%d\n",
 
 #ifdef	DECODE_SUB_IN_ENCODER	/* XXX we need to fix this in edc_ecc.c */
 int
-do_decode_sub __PR((
+do_decode_sub(
 	unsigned char inout[(LSUB_RAW + LSUB_Q + LSUB_P)*PACKETS_PER_SUBCHANNELFRAME],
 	int have_erasures,
 	unsigned char erasures[(LSUB_RAW +LSUB_Q +LSUB_P)*PACKETS_PER_SUBCHANNELFRAME],
 	int results[PACKETS_PER_SUBCHANNELFRAME]
-));
+);
 
 int
-do_decode_sub(inout, have_erasures, erasures, results)
-	unsigned char inout[(LSUB_RAW + LSUB_Q + LSUB_P) * PACKETS_PER_SUBCHANNELFRAME];
-	int have_erasures;
-	unsigned char erasures[(LSUB_RAW + LSUB_Q + LSUB_P) * PACKETS_PER_SUBCHANNELFRAME];
-	int results[PACKETS_PER_SUBCHANNELFRAME];
+do_decode_sub(
+	unsigned char inout[(LSUB_RAW + LSUB_Q + LSUB_P) * PACKETS_PER_SUBCHANNELFRAME],
+	int have_erasures,
+	unsigned char erasures[(LSUB_RAW + LSUB_Q + LSUB_P) * PACKETS_PER_SUBCHANNELFRAME],
+	int results[PACKETS_PER_SUBCHANNELFRAME])
 {
 	static unsigned char Psyndromes[LSUB_P * PACKETS_PER_SUBCHANNELFRAME];
 	static unsigned char Qsyndromes[LSUB_Q * PACKETS_PER_SUBCHANNELFRAME];
@@ -2240,11 +2188,10 @@ fprintf(stderr, "\nSubQ internal error in %s, %d\n", __FILE__, __LINE__);
 }
 #endif	/* DECODE_SUB_IN_ENCODER	XXX we need to fix this in edc_ecc.c */
 
-int check_sub __PR((unsigned char input[]));
+int check_sub(unsigned char input[]);
 
 int
-check_sub(input)
-	unsigned char input[];
+check_sub(unsigned char input[])
 {
 	int error = 0;
 	int packet;

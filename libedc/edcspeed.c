@@ -30,11 +30,11 @@ static	UConst char sccsid[] =
 #define	EXPORT
 #define	Uchar	unsigned char
 
-LOCAL	int	encspeed	__PR((void));
-EXPORT	int	main		__PR(());
+LOCAL	int	encspeed(void);
+EXPORT	int	main(void);
 
 LOCAL int
-encspeed()
+encspeed(void)
 {
 		Uchar	sbuf[2352];
 	register Uchar	*sect = sbuf;
@@ -78,7 +78,7 @@ encspeed()
 }
 
 int
-main()
+main(void)
 {
 /*	lec_init();*/
 

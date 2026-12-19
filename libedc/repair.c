@@ -44,7 +44,7 @@ char	ooo[2352];
 char	xxx[2352];
 
 int
-main()
+main(void)
 {
 	int	f = open("OOO", O_RDONLY);
 	int	f2;
