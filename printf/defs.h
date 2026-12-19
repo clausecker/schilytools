@@ -53,19 +53,19 @@
 
 extern	int	exitval;
 
-extern int	main			__PR((int argc, char **argv));
-extern int	sysprintf		__PR((int argc, unsigned char **argv));
+extern int	main(int argc, char **argv);
+extern int	sysprintf(int argc, unsigned char **argv);
 
-extern unsigned char *escape_char	__PR((unsigned char *cp,
+extern unsigned char *escape_char(unsigned char *cp,
 						unsigned char *res,
-						int echomode));
+						int echomode);
 
-extern int	optskip			__PR((int argc, unsigned char **argv,
-						const char *use));
+extern int	optskip(int argc, unsigned char **argv,
+						const char *use);
 
-extern unsigned char *growstak		__PR((unsigned char *newtop));
-extern unsigned char *movstrstak	__PR((unsigned char *a,
-							unsigned char *b));
+extern unsigned char *growstak(unsigned char *newtop);
+extern unsigned char *movstrstak(unsigned char *a,
+							unsigned char *b);
 
 extern unsigned char	*stakbot;
 extern unsigned char	*staktop;

@@ -27,10 +27,8 @@ static	UConst char sccsid[] =
 int	exitval;
 
 unsigned char *
-escape_char(cp, res, echomode)
-	unsigned char	*cp;
-	unsigned char	*res;
-	int		echomode;	/* echo mode vs. C mode */
+escape_char(unsigned char *cp, unsigned char *res,
+		int echomode)		/* echo mode vs. C mode */
 {
 	int		j;
 	int		wd;
@@ -95,8 +93,7 @@ unsigned char	*brkend;
  * Return new corrected address for "newtop".
  */
 unsigned char *
-growstak(newtop)
-	unsigned char	*newtop;
+growstak(unsigned char *newtop)
 {
 	UIntptr_t	incr;
 	UIntptr_t	newoff = newtop - stakbot;
@@ -132,9 +129,7 @@ growstak(newtop)
  * The stack is kept growable.
  */
 unsigned char *
-movstrstak(a, b)
-	unsigned char	*a;
-	unsigned char	*b;
+movstrstak(unsigned char *a, unsigned char *b)
 {
 	do {
 		if (b >= brkend)
@@ -151,10 +146,7 @@ movstrstak(a, b)
  *		> 0	Arg index for next file type argument.
  */
 int
-optskip(argc, argv, use)
-	int	argc;
-	unsigned char	**argv;
-	const	 char	*use;
+optskip(int argc, unsigned char **argv, const char *use)
 {
 	int	opt_ind = 1;
 
