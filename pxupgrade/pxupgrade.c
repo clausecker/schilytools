@@ -3,12 +3,10 @@
 #include <schily/standard.h>
 #include <schily/getargs.h>
 
-EXPORT	int	main		__PR((int ac, char **av));
+EXPORT	int	main(int ac, char **av);
 
 int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 		int	cac = ac; 
 		char	* const *cav = av; 
