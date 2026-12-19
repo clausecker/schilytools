@@ -276,33 +276,33 @@ STATIC	int	exfail;
 STATIC	struct symtab *lastsym;
 
 
-LOCAL	void		sayline	__PR((char *));
-LOCAL	void		dump	__PR((void));
-LOCAL	char		*refill	__PR((char *));
-LOCAL	char		*cotoken __PR((char *));
-EXPORT	char		*skipbl	__PR((char *));
-LOCAL	char		*unfill	__PR((char *));
-LOCAL	char		*doincl	__PR((char *));
-LOCAL	int		equfrm	__PR((char *, char *, char *));
-LOCAL	char		*dodef	__PR((char *));
-LOCAL	void		control __PR((char *));
-LOCAL	int		iscomment __PR((char *));
-LOCAL	struct symtab	*stsym	__PR((char *));
-LOCAL	struct symtab	*ppsym	__PR((char *));
-EXPORT	void		pperror	__PR((char *fmt, ...));
-EXPORT	void		yyerror	__PR((char *fmt, ...));
-LOCAL	void		ppwarn	__PR((char *fmt, ...));
-EXPORT	struct symtab	*lookup	__PR((char *, int));
-LOCAL	struct symtab	*slookup __PR((char *, char *, int));
-LOCAL	char		*subst	__PR((char *, struct symtab *));
-LOCAL	char		*trmdir	__PR((char *));
-LOCAL	char		*copy	__PR((char *));
-LOCAL	char		*strdex	__PR((char *, int));
-EXPORT	int		yywrap	__PR((void));
-EXPORT	int		main	__PR((int argc, char **argav));
-LOCAL	void		newsbf	__PR((void));
-LOCAL	struct symtab	*newsym	__PR((void));
-LOCAL	void		usage	__PR((void));
+LOCAL	void		sayline(char *);
+LOCAL	void		dump(void);
+LOCAL	char		*refill(char *);
+LOCAL	char		*cotoken(char *);
+EXPORT	char		*skipbl(char *);
+LOCAL	char		*unfill(char *);
+LOCAL	char		*doincl(char *);
+LOCAL	int		equfrm(char *, char *, char *);
+LOCAL	char		*dodef(char *);
+LOCAL	void		control(char *);
+LOCAL	int		iscomment(char *);
+LOCAL	struct symtab	*stsym(char *);
+LOCAL	struct symtab	*ppsym(char *);
+EXPORT	void		pperror(char *fmt, ...);
+EXPORT	void		yyerror(char *fmt, ...);
+LOCAL	void		ppwarn(char *fmt, ...);
+EXPORT	struct symtab	*lookup(char *, int);
+LOCAL	struct symtab	*slookup(char *, char *, int);
+LOCAL	char		*subst(char *, struct symtab *);
+LOCAL	char		*trmdir(char *);
+LOCAL	char		*copy(char *);
+LOCAL	char		*strdex(char *, int);
+EXPORT	int		yywrap(void);
+EXPORT	int		main(int argc, char **argav);
+LOCAL	void		newsbf(void);
+LOCAL	struct symtab	*newsym(void);
+LOCAL	void		usage(void);
 
 
 # if gcos
@@ -353,8 +353,7 @@ STATIC	int	elslvl;
 
 /* ARGSUSED */
 STATIC void
-sayline(what)
-	char	*what;
+sayline(char *what)
 {
 #ifdef	SUN_SAYLINE
 	if (pflag==0) fprintf(fout,"# %d \"%s\" %s\n", lineno[ifno], fnames[ifno], what);
@@ -418,7 +417,8 @@ sayline(what)
  */
 
 STATIC void
-dump() {
+dump(void)
+{
 /*
  * write part of buffer which lies between  outptr  and  inptr .
  * this should be a direct call to 'write', but the system slows to a crawl
@@ -466,7 +466,8 @@ dump() {
 }
 
 STATIC char *
-refill(p) register char *p; {
+refill(register char *p)
+{
 /*
  * dump buffer.  save chars from inptr to p.  read into buffer at pbuf,
  * contiguous with p.  update pointers, return new p.
@@ -513,7 +514,8 @@ refill(p) register char *p; {
 #define LF 1
 
 STATIC char *
-cotoken(p) register char *p; {
+cotoken(register char *p)
+{
 	register int c,i; char quoc;
 	int	cppcom = 0;
 	static int state = BEG;
@@ -686,13 +688,15 @@ prevlf:
 }
 
 char *
-skipbl(p) register char *p; {/* get next non-blank token */
+skipbl(register char *p)
+{	/* get next non-blank token */
 	do {outptr=inptr=p; p=cotoken(p);} while ((toktyp+COFF)[(int)*inptr]==BLANK);
 	return(p);
 }
 
 STATIC char *
-unfill(p) register char *p; {
+unfill(register char *p)
+{
 /*
  * take <= BUFFERSIZ chars from right end of buffer and put them on instack .
  * slide rest of buffer to the right, update pointers, return new p.
@@ -729,7 +733,8 @@ unfill(p) register char *p; {
 }
 
 STATIC char *
-doincl(p) register char *p; {
+doincl(register char *p)
+{
 	int filok,inctype;
 	register char *cp; char **dirp,*nfil; char filname[BUFFERSIZ];
 
@@ -815,14 +820,16 @@ doincl(p) register char *p; {
 }
 
 STATIC int
-equfrm(a,p1,p2) register char *a,*p1,*p2; {
+equfrm(register char *a, register char *p1, register char *p2)
+{
 	register char c; int flag;
 	c= *p2; *p2='\0';
 	flag=strcmp(a,p1); *p2=c; return(flag==SAME);
 }
 
 STATIC char *
-dodef(p) char *p; {/* process '#define' */
+dodef(char *p)
+{	/* process '#define' */
 	register char *pin,*psav,*cf;
 	char **pf,**qf; int b,c,params; struct symtab *np;
 	char *oldval,*oldsavch;
@@ -930,7 +937,8 @@ dodef(p) char *p; {/* process '#define' */
 #define sloscan() ptrtab=slotab+COFF
 
 STATIC void
-control(p) register char *p; {/* find and handle preprocessor control lines */
+control(register char *p)
+{	/* find and handle preprocessor control lines */
 	register struct symtab *np;
 	int	didwarn;
 for (;;) {
@@ -1155,8 +1163,7 @@ for (;;) {
 }
 
 STATIC int
-iscomment(s)
-	register char *s;
+iscomment(register char *s)
 {
 	if (*s++ == '/') {
 		if (*s == '*' || (cppflag && *s == '/'))
@@ -1166,7 +1173,8 @@ iscomment(s)
 }
 
 STATIC struct symtab *
-stsym(s) register char *s; {
+stsym(register char *s)
+{
 	char buf[BUFFERSIZ]; register char *p;
 
 	/* make definition look exactly like end of #define line */
@@ -1180,21 +1188,15 @@ stsym(s) register char *s; {
 }
 
 STATIC struct symtab *
-ppsym(s) char *s; {/* kluge */
+ppsym(char *s)
+{	/* kluge */
 	register struct symtab *sp;
 	cinit=SALT; *savch++=SALT; sp=stsym(s); --sp->name; cinit=0; return(sp);
 }
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT void
 pperror(char *fmt, ...)
-#else
-EXPORT void
-pperror(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 
@@ -1207,11 +1209,7 @@ pperror(fmt, va_alist)
 				 fnames[ifno]);
 	fprintf(stderr, "%d: ",lineno[ifno]);
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	(void)js_fprintf(stderr, "%r\n", fmt, args);
 	va_end(args);
 #ifdef	INCR_EXCODE
@@ -1226,46 +1224,24 @@ pperror(fmt, va_alist)
 #endif
 }
 
-#ifdef	PROTOTYPES
 EXPORT void
 yyerror(char *fmt, ...)
-#else
-EXPORT void
-yyerror(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	pperror("%r", fmt, args);
 	va_end(args);
 }
 
-#ifdef	PROTOTYPES
 STATIC void
 ppwarn(char *fmt, ...)
-#else
-STATIC void
-ppwarn(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int fail = exfail;
 	exfail = -1;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	pperror("%r", fmt, args);
 	va_end(args);
 
@@ -1273,9 +1249,7 @@ ppwarn(fmt, va_alist)
 }
 
 struct symtab *
-lookup(namep, enterf)
-char *namep;
-int enterf;
+lookup(char *namep, int enterf)
 {
 	register char *np, *snp;
 #ifdef	SIGNED_HASH
@@ -1341,7 +1315,8 @@ static struct symtab nsym;		/* Hack: Dummy nulled symtab */
 }
 
 STATIC struct symtab *
-slookup(p1,p2,enterf) register char *p1,*p2; int enterf;{
+slookup(register char *p1, register char *p2, int enterf)
+{
 	register char *p3; char c2,c3; struct symtab *np;
 	         c2= *p2; *p2='\0';	/* mark end of token */
 	if ((p2-p1)>symlen) p3=p1+symlen; else p3=p2;
@@ -1354,7 +1329,8 @@ slookup(p1,p2,enterf) register char *p1,*p2; int enterf;{
 }
 
 STATIC char *
-subst(p,sp) register char *p; struct symtab *sp; {
+subst(register char *p, struct symtab *sp)
+{
 	static char match[]="%s: argument mismatch";
 	register char *ca,*vp; int params;
 	char *actual[MAXFRM]; /* actual[n] is text of nth actual */
@@ -1453,7 +1429,8 @@ subst(p,sp) register char *p; struct symtab *sp; {
 
 
 STATIC char *
-trmdir(s) register char *s; {
+trmdir(register char *s)
+{
 	register char *p = s;
 
 	while (*p++)
@@ -1470,7 +1447,8 @@ trmdir(s) register char *s; {
 }
 
 STATIC char *
-copy(s) register char *s; {
+copy(register char *s)
+{
 	register char *old;
 
 	old = savch; while ((*savch++ = *s++) != '\0');
@@ -1478,18 +1456,20 @@ copy(s) register char *s; {
 }
 
 STATIC char *
-strdex(s,c) char *s,c; {
+strdex(char *s, int c)
+{
 	while (*s) if (*s++==c) return(--s);
 	return(0);
 }
 
 int
-yywrap(){ return(1); }
+yywrap(void)
+{
+	return(1);
+}
 
 int
-main(argc,argv)
-	char *argv[];
-	int  argc;
+main(int argc, char *argv[])
 {
 	register int i,c;
 	register char *p;
@@ -1913,7 +1893,7 @@ main(argc,argv)
 }
 
 STATIC void
-newsbf()
+newsbf(void)
 {
 	/*
 	 * All name space in symbols is obtained from sbf[] via copy(), so we
@@ -1929,7 +1909,7 @@ newsbf()
 }
 
 STATIC struct symtab *
-newsym()
+newsym(void)
 {
 	static	int		nelem = 0;
 	static struct symtab	*syms = NULL;
@@ -1947,7 +1927,7 @@ newsym()
 }
 
 STATIC void
-usage()
+usage(void)
 {
 	fprintf(stderr, "Usage: cpp [options] [input-file [output-file]]\n");
 	fprintf(stderr, "Options:\n");

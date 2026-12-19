@@ -95,20 +95,12 @@ static	char y_sccsid[] =
 #include <schily/string.h>
 #define	YYCONST	const
 #else
-#ifdef __STDC__
 #include <stdlib.h>
 #include <string.h>
 #define	YYCONST	const
-#else
-#include <malloc.h>
-#include <memory.h>
-#define	YYCONST
-#endif
 #endif
 
 #include <schily/values.h>
-
-#if defined(__cplusplus) || defined(__STDC__)
 
 #if defined(__cplusplus) && defined(__EXTERN_C__)
 extern "C" {
@@ -124,8 +116,6 @@ extern "C" {
 	int yyparse(void);
 #if defined(__cplusplus) && defined(__EXTERN_C__)
 }
-#endif
-
 #endif
 
 #define yyclearin yychar = -1
@@ -455,11 +445,8 @@ int yychar;			/* current input token number */
 **	If i<255, i itself is the token.  If i>255 but the neither 
 **	of the 30th or 31st bit is on, i is already a token.
 */
-#if defined(__STDC__) || defined(__cplusplus)
-int yycvtok(int i)
-#else
-int yycvtok(i) int i;
-#endif
+int
+yycvtok(int i)
 {
 	int first = 0;
 	int last = YYNMBCHARS - 1;
@@ -494,11 +481,8 @@ int yycvtok(i) int i;
 /*
 ** yyparse - return 0 if worked, 1 if syntax error not recovered from
 */
-#if defined(__STDC__) || defined(__cplusplus)
-int yyparse(void)
-#else
-int yyparse()
-#endif
+int
+yyparse(void)
 {
 	register YYSTYPE *yypvt = 0;	/* top of value stack for $vars */
 

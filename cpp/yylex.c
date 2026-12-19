@@ -86,11 +86,11 @@ static	UConst char sccsid[] =
 #define COFF 0
 #endif
 
-EXPORT	int	yylex	 __PR((void));
-LOCAL	int	tobinary __PR((char *, int));
+EXPORT	int	yylex(void);
+LOCAL	int	tobinary(char *, int);
 
 int
-yylex()
+yylex(void)
 {
 	static int ifdef=0;
 	static char *op2[]={"||",  "&&" , ">>", "<<", ">=", "<=", "!=", "=="};
@@ -128,11 +128,7 @@ for (;;) {
 		val=number;
 		if (inptr[1]=='\\') {/* escaped */
 			char		c;
-#if	defined(__STDC__) || defined(CHAR_IS_UNSIGNED)
 			signed char	sc;
-#else
-			char		sc;
-#endif
 			unsigned char	uc;
 
 			if (newp[-1] == '\'')
@@ -161,9 +157,7 @@ ret:
 }
 
 LOCAL int
-tobinary(st, b)
-	char	*st;
-	int	b;
+tobinary(char *st, int b)
 {
 	int n, c, t;
 	char *s;

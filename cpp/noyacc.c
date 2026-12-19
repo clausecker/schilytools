@@ -38,7 +38,7 @@ static	char ny_sccsid[] =
 
 #ifdef	NO_PRE_YACC
 int
-yyparse()
+yyparse(void)
 {
 	fprintf(stderr, "ERROR: cpp was compiled on a system without yacc\n");
 	fprintf(stderr, "ERROR: cpp cannot handle #if <expression>\n");

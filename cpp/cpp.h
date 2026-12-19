@@ -39,11 +39,11 @@ struct symtab {
 	struct symtab *next;
 };
 
-extern	char	*skipbl	__PR((char *));
-extern	void	pperror	__PR((char *fmt, ...));
-extern	void	yyerror	__PR((char *fmt, ...));
-extern	int	yyparse	__PR((void));
-extern	int	yylex	__PR((void));
-extern	struct symtab	*lookup	__PR((char *, int));
+extern	char	*skipbl(char *);
+extern	void	pperror(char *fmt, ...);
+extern	void	yyerror(char *fmt, ...);
+extern	int	yyparse(void);
+extern	int	yylex(void);
+extern	struct symtab	*lookup(char *, int);
 
 #endif	/* _CPP_H */
