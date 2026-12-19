@@ -62,16 +62,15 @@ LOCAL	size_t linesize;
  */
 LOCAL	int  pr_fields[MAX_FIELDS+4];
 
-LOCAL	void	usage		__PR((int exitcode));
-EXPORT	int	main		__PR((int ac, char ** av));
-LOCAL	int	parse_range	__PR((int cut_type, char * digstr));
-LOCAL	int	get_num		__PR((int cut_type, char ** dgpp));
-LOCAL	void	cut_fields	__PR((FILE *fp, int nfields));
-LOCAL	void	cut_cols	__PR((FILE *fp, int nfields));
+LOCAL	void	usage(int exitcode);
+EXPORT	int	main(int ac, char **av);
+LOCAL	int	parse_range(int cut_type, char *digstr);
+LOCAL	int	get_num(int cut_type, char **dgpp);
+LOCAL	void	cut_fields(FILE *fp, int nfields);
+LOCAL	void	cut_cols(FILE *fp, int nfields);
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	cut [d=C][od=C][-nod][c=range][f=range][-s] file\n");
 	error("\td=C\t\tSet input delimiter.\n");
@@ -88,9 +87,7 @@ usage(exitcode)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	**av;
+main(int ac, char **av)
 {
 	int	nfields = 0;
 	char	*options = "d?,od?,nod,c*,f*,s,help,version";
@@ -117,7 +114,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -196,9 +193,7 @@ main(ac, av)
  * Returns the number of int entries in the pr_fields[] array.
  */
 LOCAL int
-parse_range(cut_type, digstr)
-	int	cut_type;
-	char	*digstr;
+parse_range(int cut_type, char *digstr)
 {
 	register int nfields = 1, i, a;
 	int	b;
@@ -276,9 +271,7 @@ parse_range(cut_type, digstr)
 #define	isdigit(c)	('0' <= (c) && (c) <= '9')
 
 LOCAL int
-get_num(cut_type, dgpp)
-	int	cut_type;
-	char	**dgpp;
+get_num(int cut_type, char **dgpp)
 {
 	int	ret = 0;
 	int	imax;
@@ -315,9 +308,7 @@ get_num(cut_type, dgpp)
  * Cut a file based on fields.
  */
 LOCAL void
-cut_fields(fp, nfields)
-	FILE	*fp;
-	int	nfields;
+cut_fields(FILE *fp, int nfields)
 {
 	BOOL	has_delim;
 	BOOL	printed;	/* Whether we need to add delimiter to output */
@@ -408,9 +399,7 @@ cut_fields(fp, nfields)
  * Cut a file based on columns.
  */
 LOCAL void
-cut_cols(fp, nfields)
-	FILE	*fp;
-	int	nfields;
+cut_cols(FILE *fp, int nfields)
 {
 	register int	 i;
 	register ssize_t len;
