@@ -43,20 +43,17 @@ char	opt[] = "help,version,print,p,Prpart,P,set,s,if*,lproto*,of*,lname*,f*";
 extern char	*Lname;
 extern char	*Lproto;
 
-LOCAL	void	usage		__PR((int ret));
-EXPORT	int	main		__PR((int, char **));
-EXPORT	void	disk_null	__PR((struct disk *dp, int init));
+LOCAL	void	usage(int ret);
+EXPORT	int	main(int, char **);
+EXPORT	void	disk_null(struct disk *dp, int init);
 
 void
-get_lgeom_defaults(scgp, dp)
-	SCSI	*scgp;
-	struct disk	*dp;
+get_lgeom_defaults(SCSI *scgp, struct disk *dp)
 {
 }
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 	error("Usage: label [options]\n");
 	error("Options:\n");
@@ -73,9 +70,7 @@ usage(ret)
 }
 
 int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	BOOL	help	= FALSE;
 	BOOL	prversion = FALSE;
@@ -100,7 +95,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -188,9 +183,7 @@ main(ac, av)
 }
 
 EXPORT void
-disk_null(dp, init)
-	struct disk	*dp;
-	int		init;
+disk_null(struct disk *dp, int init)
 {
 	register int i = sizeof(struct disk);
 	register char *p = (char *)dp;
