@@ -40,16 +40,15 @@ static	UConst char sccsid[] =
 #define	LSHIFT	1000
 #define	RSHIFT	1001
 
-LOCAL	void	usage	__PR((int));
-EXPORT	int	main	__PR((int, char **));
-LOCAL	void	prdig	__PR((int));
-LOCAL	void	prlldig	__PR((Llong));
-LOCAL	void	kommentar __PR((void));
-LOCAL	int	xbreakline __PR((char *, char *, char **, int));
+LOCAL	void	usage(int);
+EXPORT	int	main(int, char **);
+LOCAL	void	prdig(int);
+LOCAL	void	prlldig(Llong);
+LOCAL	void	kommentar(void);
+LOCAL	int	xbreakline(char *, char *, char **, int);
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage: calc [options]\n");
 	error("Options:\n");
@@ -61,9 +60,7 @@ usage(exitcode)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	**av;
+main(int ac, char **av)
 {
 	int	cac;
 	char	* const* cav;
@@ -97,7 +94,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -320,8 +317,7 @@ print:
 }
 
 LOCAL void
-prdig(n)
-	int	n;
+prdig(int n)
 {
 	register int	i;
 
@@ -345,8 +341,7 @@ prdig(n)
 }
 
 LOCAL void
-prlldig(n)
-	Llong	n;
+prlldig(Llong n)
 {
 	register int	i;
 
@@ -370,7 +365,7 @@ prlldig(n)
 }
 
 LOCAL void
-kommentar()
+kommentar(void)
 {
 	error("                    Taschenrechnerprogramm\n");
 	error("                    ======================\n");
@@ -396,11 +391,8 @@ kommentar()
 #include <schily/string.h>
 
 LOCAL int
-xbreakline(buf, delim, array, len)
-		char	*buf;
-	register char	*delim;
-	register char	*array[];
-	register int	len;
+xbreakline(char *buf, register char *delim, register char *array[],
+		register int len)
 {
 	register char	*bp = buf;
 	register char	*dp;
