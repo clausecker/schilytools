@@ -128,18 +128,18 @@
 #ifdef	__cplusplus
 extern "C" {
 #endif
-extern	long		gethostid	__PR((void));
-extern	int		strcasecmp	__PR((const char *, const char *));
+extern	long		gethostid(void);
+extern	int		strcasecmp(const char *, const char *);
 
-extern	int		mkstemp		__PR((char *));
-extern	int		putenv		__PR((char *));
-extern	int		unsetenv	__PR((char *));
-extern	int		symlink		__PR((const char *, const char *));
-extern	ssize_t		readlink	__PR((const char *, char *, size_t));
+extern	int		mkstemp(char *);
+extern	int		putenv(char *);
+extern	int		unsetenv(char *);
+extern	int		symlink(const char *, const char *);
+extern	ssize_t		readlink(const char *, char *, size_t);
 
-extern	int		getopt		__PR((int, char *const *, const char *));
+extern	int		getopt(int, char *const *, const char *);
 #ifdef	IPC_CREAT
-extern	key_t		ftok		__PR((const char *, int));
+extern	key_t		ftok(const char *, int);
 #endif
 #ifdef	__cplusplus
 }

@@ -90,23 +90,20 @@ typedef struct Stritem 	Stritem;
 static char 		*depend_file = NULL;
 static Stritem		*list = NULL;
 
-	void mk_state_init		__PR((void));
-static	void prepend_str		__PR((Stritem **listpp,
-						const char *str));
-	void mk_state_collect_dep	__PR((const char *file));
-	void mk_state_update_exit	__PR((void));
-static	void ld_support_init		__PR((void));
-	void ld_file			__PR((const char *file,
-						const Elf_Kind ekind,
-						int flags, Elf *elf));
-	void ld_atexit			__PR((int exit_code));
-	void ld_file64			__PR((const char *file,
-						const Elf_Kind ekind,
-						int flags, Elf *elf));
-	void ld_atexit64		__PR((int exit_code));
+	void mk_state_init(void);
+static	void prepend_str(Stritem **listpp, const char *str);
+	void mk_state_collect_dep(const char *file);
+	void mk_state_update_exit(void);
+static	void ld_support_init(void);
+	void ld_file(const char *file, const Elf_Kind ekind,
+				int flags, Elf *elf);
+	void ld_atexit(int exit_code);
+	void ld_file64(const char *file, const Elf_Kind ekind,
+				int flags, Elf *elf);
+	void ld_atexit64(int exit_code);
 
 void
-mk_state_init()
+mk_state_init(void)
 {
 	depend_file = getenv(SUNPRO_DEPENDENCIES);
 } /* mk_state_init() */
@@ -114,9 +111,7 @@ mk_state_init()
 
 
 static void
-prepend_str(listpp, str)
-	Stritem		**listpp;
-	const char	*str;
+prepend_str(Stritem **listpp, const char *str)
 {
 	Stritem	*new;
 	char 	*newstr;
@@ -139,8 +134,7 @@ prepend_str(listpp, str)
 
 
 void
-mk_state_collect_dep(file)
-	const char	*file;
+mk_state_collect_dep(const char *file)
 {
 	/*
 	 * SUNPRO_DEPENDENCIES wasn't set, we don't collect .make.state
@@ -155,7 +149,7 @@ mk_state_collect_dep(file)
 
 
 void
-mk_state_update_exit()
+mk_state_update_exit(void)
 {
 	Stritem 	*cur;
 	char		lockfile[MAXPATHLEN],	*err, *space, *target;
@@ -195,7 +189,7 @@ mk_state_update_exit()
 
 static void
 /* LINTED static unused */
-ld_support_init()
+ld_support_init(void)
 {
 	mk_state_init();
 
@@ -203,11 +197,7 @@ ld_support_init()
 
 /* ARGSUSED */
 void
-ld_file(file, ekind, flags, elf)
-	const char	*file;
-	const Elf_Kind	ekind;
-	int		flags;
-	Elf		*elf;
+ld_file(const char *file, const Elf_Kind ekind, int flags, Elf *elf)
 {
 	if (! ((flags & LD_SUP_DERIVED) && !(flags & LD_SUP_EXTRACTED)))
 		return;
@@ -217,8 +207,7 @@ ld_file(file, ekind, flags, elf)
 } /* ld_file */
 
 void
-ld_atexit(exit_code)
-	int	exit_code;
+ld_atexit(int exit_code)
 {
 	if (exit_code)
 		return;
@@ -231,11 +220,7 @@ ld_atexit(exit_code)
  * Supporting 64-bit objects
  */
 void
-ld_file64(file, ekind, flags, elf)
-	const char	*file;
-	const Elf_Kind	ekind;
-	int		flags;
-	Elf		*elf;
+ld_file64(const char *file, const Elf_Kind ekind, int flags, Elf *elf)
 {
 	if (! ((flags & LD_SUP_DERIVED) && !(flags & LD_SUP_EXTRACTED)))
 		return;
@@ -245,8 +230,7 @@ ld_file64(file, ekind, flags, elf)
 } /* ld_file64 */
 
 void
-ld_atexit64(exit_code)
-	int	exit_code;
+ld_atexit64(int exit_code)
 {
 	if (exit_code)
 		return;

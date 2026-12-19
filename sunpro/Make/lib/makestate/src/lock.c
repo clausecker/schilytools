@@ -72,11 +72,9 @@ extern	char	*sys_errlist[];
 extern	int	sys_nerr;
 #endif /* #_LP64 */
 
-	char	*file_lock		__PR((char *name, char *lockname,
-						int timeout));
-static	void	file_lock_error		__PR((char *msg, char *file,
-						const char *str,
-						char *arg1, char *arg2));
+	char	*file_lock(char *name, char *lockname, int timeout);
+static	void	file_lock_error(char *msg, char *file, const char *str,
+					char *arg1, char *arg2);
 
 /*
  * This code stolen from the NSE library and changed to not depend
@@ -106,10 +104,7 @@ static	void	file_lock_error		__PR((char *msg, char *file,
  *
  */
 char *
-file_lock(name, lockname, timeout)
-	char	*name;
-	char	*lockname;
-	int	timeout;
+file_lock(char *name, char *lockname, int timeout)
 {
 	int		r;
 	int		fd;
@@ -187,12 +182,7 @@ file_lock(name, lockname, timeout)
  */
 /* VARARGS4 */
 static	void
-file_lock_error(msg, file, str, arg1, arg2)
-	char		*msg;
-	char		*file;
-	const char	*str;
-	char		*arg1;
-	char		*arg2;
+file_lock_error(char *msg, char *file, const char *str, char *arg1, char *arg2)
 {
 	int	len;
 #ifdef	HAVE_STRERROR
