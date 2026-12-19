@@ -66,39 +66,33 @@ int	xdebug	  = 0;			/* eXtended debug level		*/
 GINFO	_grinfo;			/* Global read information	*/
 GINFO	*grip = &_grinfo;		/* Global read info pointer	*/
 
-LOCAL	void	star_mkvers	__PR((void));
-LOCAL	void	usage		__PR((int ret));
-EXPORT	int	main		__PR((int ac, char *av[]));
-LOCAL	void	make_symtab	__PR((int ac, char *av[]));
+LOCAL	void	star_mkvers(void);
+LOCAL	void	usage(int ret);
+EXPORT	int	main(int ac, char *av[]);
+LOCAL	void	make_symtab(int ac, char *av[]);
 
 
 EXPORT int
-hdr_type(name)
-	char	*name;
+hdr_type(char *name)
 {
 	return (-1);
 }
 
 EXPORT BOOL
-remove_file(name, isfirst)
-	register char	*name;
-		BOOL	isfirst;
+remove_file(register char *name, BOOL isfirst)
 {
 	return (FALSE);
 }
 
 EXPORT BOOL
-make_adir(info)
-	register FINFO	*info;
+make_adir(register FINFO *info)
 {
 	return (FALSE);
 }
 
 #include <schily/stat.h>
 EXPORT BOOL
-_getinfo(name, info)
-	char	*name;
-	register FINFO	*info;
+_getinfo(char *name, register FINFO *info)
 {
 	struct stat sb;
 
@@ -138,12 +132,7 @@ _getinfo(name, info)
 #endif
 
 EXPORT mode_t
-#ifdef	PROTOTYPES
 osmode(register mode_t tarmode)
-#else
-osmode(tarmode)
-	register mode_t		tarmode;
-#endif
 {
 	register mode_t		_osmode;
 
@@ -153,50 +142,44 @@ osmode(tarmode)
 
 
 EXPORT char *
-hdr_name(type)
-	int	type;
+hdr_name(int type)
 {
 	return ("XXX");
 }
 
 EXPORT BOOL
-create_dirs(name)
-	register char	*name;
+create_dirs(register char *name)
 {
 	return (TRUE);
 }
 
 EXPORT char *
-dt_name(type)
-	int	type;
+dt_name(int type)
 {
 	return ("unknown");
 }
 
 EXPORT int
-dt_type(name)
-	char	*name;
+dt_type(char *name)
 {
 	return (DT_UNKN);
 }
 
 EXPORT BOOL
-same_symlink(info)
-	FINFO	*info;
+same_symlink(FINFO *info)
 {
 	return (FALSE);
 }
 
 EXPORT BOOL
-same_special(info)
-	FINFO	*info;
+same_special(FINFO *info)
 {
 	return (FALSE);
 }
 
 LOCAL char	strvers[] = "1.5";
 LOCAL void
-star_mkvers()
+star_mkvers(void)
 {
 	char	buf[512];
 
@@ -210,8 +193,7 @@ star_mkvers()
 }
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 	error("Usage:\t%s [options] < file\n", get_progname());
 	error("Options:\n");
@@ -223,9 +205,7 @@ usage(ret)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 extern	BOOL		is_star;
 	int		cac = ac;
@@ -249,7 +229,7 @@ extern	BOOL		is_star;
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -304,13 +284,11 @@ extern	BOOL		is_star;
 #include <schily/find.h>
 
 
-LOCAL	int	walkfunc	__PR((char *nm, struct stat *fs, int type, struct WALK *state));
-EXPORT	int	doscan		__PR((int ac, char **av));
+LOCAL	int	walkfunc(char *nm, struct stat *fs, int type, struct WALK *state);
+EXPORT	int	doscan(int ac, char **av);
 
 LOCAL void
-make_symtab(ac, av)
-	int	ac;
-	char	*av[];
+make_symtab(int ac, char *av[])
 {
 extern	BOOL	restore_valid;
 
@@ -322,11 +300,7 @@ extern	BOOL	restore_valid;
 
 
 LOCAL int
-walkfunc(nm, fs, type, state)
-	char		*nm;
-	struct stat	*fs;
-	int		type;
-	struct WALK	*state;
+walkfunc(char *nm, struct stat *fs, int type, struct WALK *state)
 {
 	if (state->quitfun) {
 		/*
@@ -401,9 +375,7 @@ walkfunc(nm, fs, type, state)
 
 
 EXPORT int
-doscan(ac, av)
-	int	ac;
-	char	**av;
+doscan(int ac, char **av)
 {
 	finda_t	fa;
 	findn_t	*Tree;
