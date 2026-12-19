@@ -67,36 +67,36 @@ static	UConst char sccsid[] =
 #undef	USE_REMOTE
 #endif
 
-EXPORT	int	main		__PR((int argc, char **argv));
+EXPORT	int	main(int argc, char **argv);
 #ifdef	USE_REMOTE
-LOCAL	void	checkuser	__PR((void));
-LOCAL	char	*getpeer	__PR((void));
-LOCAL	BOOL	checkaccess	__PR((char *device));
-LOCAL	BOOL	strmatch	__PR((char *str, char *pat));
-LOCAL	void	dormt		__PR((void));
-LOCAL	void	opentape	__PR((void));
-LOCAL	int	rmtoflags	__PR((char *omode));
-LOCAL	void	closetape	__PR((void));
-LOCAL	void	readtape	__PR((void));
-LOCAL	void	writetape	__PR((void));
-LOCAL	void	ioctape		__PR((int cmd));
+LOCAL	void	checkuser(void);
+LOCAL	char	*getpeer(void);
+LOCAL	BOOL	checkaccess(char *device);
+LOCAL	BOOL	strmatch(char *str, char *pat);
+LOCAL	void	dormt(void);
+LOCAL	void	opentape(void);
+LOCAL	int	rmtoflags(char *omode);
+LOCAL	void	closetape(void);
+LOCAL	void	readtape(void);
+LOCAL	void	writetape(void);
+LOCAL	void	ioctape(int cmd);
 #ifdef	HAVE_SYS_MTIO_H
-LOCAL	int	rmtmapold	__PR((int cmd));
-LOCAL	int	rmtmapnew	__PR((int cmd));
+LOCAL	int	rmtmapold(int cmd);
+LOCAL	int	rmtmapnew(int cmd);
 #endif
-LOCAL	void	statustape	__PR((int cmd));
-LOCAL	void	seektape	__PR((void));
-LOCAL	void	doversion	__PR((void));
-LOCAL	int	fillrdbuf	__PR((void));
-LOCAL	void	tryfillrdbuf	__PR((void));
-LOCAL	int	readchar	__PR((char *cp));
-LOCAL	void	readbuf		__PR((char *buf, int n));
-LOCAL	int	readarg		__PR((char *buf, int n));
-LOCAL	char *	preparebuffer	__PR((int size));
-LOCAL	int	checktape	__PR((char *device));
-LOCAL	BOOL	has_dotdot	__PR((char *name));
-LOCAL	void	rmtrespond	__PR((long ret, int err));
-LOCAL	void	rmterror	__PR((char *str));
+LOCAL	void	statustape(int cmd);
+LOCAL	void	seektape(void);
+LOCAL	void	doversion(void);
+LOCAL	int	fillrdbuf(void);
+LOCAL	void	tryfillrdbuf(void);
+LOCAL	int	readchar(char *cp);
+LOCAL	void	readbuf(char *buf, int n);
+LOCAL	int	readarg(char *buf, int n);
+LOCAL	char *	preparebuffer(int size);
+LOCAL	int	checktape(char *device);
+LOCAL	BOOL	has_dotdot(char *name);
+LOCAL	void	rmtrespond(long ret, int err);
+LOCAL	void	rmterror(char *str);
 
 #define	CMD_SIZE	80
 
@@ -117,9 +117,7 @@ LOCAL	BOOL	found_dfltfile;
 #endif	/* USE_REMOTE */
 
 EXPORT int
-main(argc, argv)
-	int	argc;
-	char	**argv;
+main(int argc, char **argv)
 {
 	save_args(argc, argv);
 #ifndef	USE_REMOTE
@@ -189,7 +187,7 @@ main(argc, argv)
 
 #ifdef	USE_REMOTE
 LOCAL void
-checkuser()
+checkuser(void)
 {
 	uid_t	uid = getuid();
 	char	*uname;
@@ -226,7 +224,7 @@ notfound:
 #endif
 
 LOCAL char *
-getpeer()
+getpeer(void)
 {
 #ifdef	HAVE_GETNAMEINFO
 #ifdef	HAVE_SOCKADDR_STORAGE
@@ -312,8 +310,7 @@ static	char		buffer[NI_MAXHOST];
 }
 
 LOCAL BOOL
-checkaccess(device)
-	char	*device;
+checkaccess(char *device)
 {
 	char	*target;
 	char	*user;
@@ -362,9 +359,7 @@ checkaccess(device)
 }
 
 LOCAL BOOL
-strmatch(str, pat)
-	char	*str;
-	char	*pat;
+strmatch(char *str, char *pat)
 {
 	int	*aux;
 	int	*state;
@@ -403,7 +398,7 @@ strmatch(str, pat)
  * The main work loop
  */
 LOCAL void
-dormt()
+dormt(void)
 {
 	char	c;
 
@@ -453,7 +448,7 @@ dormt()
 }
 
 LOCAL void
-opentape()
+opentape(void)
 {
 	char	device[4096];
 	char	omode[CMD_SIZE];
@@ -551,8 +546,7 @@ LOCAL struct oflags {
 };
 
 LOCAL int
-rmtoflags(omode)
-	char	*omode;
+rmtoflags(char *omode)
 {
 	register char		*p = omode;
 	register struct oflags	*op;
@@ -588,7 +582,7 @@ rmtoflags(omode)
 }
 
 LOCAL void
-closetape()
+closetape(void)
 {
 	int	ret;
 	char	device[CMD_SIZE];
@@ -601,7 +595,7 @@ closetape()
 }
 
 LOCAL void
-readtape()
+readtape(void)
 {
 	int	n;
 	long	ret;
@@ -620,7 +614,7 @@ readtape()
 }
 
 LOCAL void
-writetape()
+writetape(void)
 {
 	int	n;
 	long	ret;
@@ -657,8 +651,7 @@ writetape()
 
 #ifndef	HAVE_SYS_MTIO_H
 LOCAL void
-ioctape(cmd)
-	int	cmd;
+ioctape(int cmd)
 {
 	char	count[CMD_SIZE];
 	char	opcode[CMD_SIZE];
@@ -675,8 +668,7 @@ ioctape(cmd)
 #else
 
 LOCAL void
-ioctape(cmd)
-	int	cmd;
+ioctape(int cmd)
 {
 	long	ret = 0;
 	int	i;
@@ -754,8 +746,7 @@ static	BOOL	version_seen = FALSE;
  * uses an incompatible opcode mapping even in the range 0..7.
  */
 LOCAL int
-rmtmapold(cmd)
-	int	cmd;
+rmtmapold(int cmd)
 {
 	switch (cmd) {
 
@@ -824,8 +815,7 @@ rmtmapold(cmd)
  * to numbers that are understood by the local driver.
  */
 LOCAL int
-rmtmapnew(cmd)
-	int	cmd;
+rmtmapnew(int cmd)
 {
 	switch (cmd) {
 
@@ -871,8 +861,7 @@ rmtmapnew(cmd)
 
 #ifndef	HAVE_SYS_MTIO_H
 LOCAL void
-statustape(cmd)
-	int	cmd;
+statustape(int cmd)
 {
 	char	subcmd;
 
@@ -888,8 +877,7 @@ statustape(cmd)
 #else
 
 LOCAL void
-statustape(cmd)
-	int	cmd;
+statustape(int cmd)
 {
 	int	ret;
 	char	subcmd;
@@ -970,7 +958,7 @@ statustape(cmd)
 #endif
 
 LOCAL void
-seektape()
+seektape(void)
 {
 	off_t	ret;
 	char	count[CMD_SIZE];
@@ -1018,7 +1006,7 @@ seektape()
 }
 
 LOCAL void
-doversion()
+doversion(void)
 {
 	char	arg[CMD_SIZE];
 
@@ -1033,7 +1021,7 @@ LOCAL	char		*readbptr;
 LOCAL	int		readbcnt;
 
 LOCAL int
-fillrdbuf()
+fillrdbuf(void)
 {
 	readbptr = readb;
 
@@ -1047,7 +1035,7 @@ fillrdbuf()
  * will just do nothing.
  */
 LOCAL void
-tryfillrdbuf()
+tryfillrdbuf(void)
 {
 #if	defined(F_GETFL) && defined(F_SETFL) && defined(O_NONBLOCK)
 	int	fl;
@@ -1062,8 +1050,7 @@ tryfillrdbuf()
 }
 
 LOCAL int
-readchar(cp)
-	char	*cp;
+readchar(char *cp)
 {
 	if (--readbcnt < 0) {
 		if (fillrdbuf() <= 0)
@@ -1075,9 +1062,7 @@ readchar(cp)
 }
 
 LOCAL void
-readbuf(buf, n)
-	register char	*buf;
-	register int	n;
+readbuf(register char *buf, register int n)
 {
 	register int	i = 0;
 	register int	amt;
@@ -1103,9 +1088,7 @@ readbuf(buf, n)
 }
 
 LOCAL int
-readarg(buf, n)
-	char	*buf;
-	int	n;
+readarg(char *buf, int n)
 {
 	int	i;
 	char	c;
@@ -1143,8 +1126,7 @@ readarg(buf, n)
 }
 
 LOCAL char *
-preparebuffer(size)
-	int	size;
+preparebuffer(int size)
 {
 static	char	*buffer		= 0;
 static	int	buffersize	= 0;
@@ -1187,8 +1169,7 @@ static	int	buffersize	= 0;
  * Otherwise permissions depend on the content of /etc/default/rmt.
  */
 LOCAL int
-checktape(device)
-	char	*device;
+checktape(char *device)
 {
 	if (!found_dfltfile) {
 		if (has_dotdot(device))
@@ -1201,8 +1182,7 @@ checktape(device)
 }
 
 LOCAL BOOL
-has_dotdot(name)
-	char	*name;
+has_dotdot(char *name)
 {
 	register char	*p = name;
 
@@ -1222,9 +1202,7 @@ has_dotdot(name)
 	return (FALSE);
 }
 LOCAL void
-rmtrespond(ret, err)
-	long	ret;
-	int	err;
+rmtrespond(long ret, int err)
 {
 	char	rbuf[2*CMD_SIZE];
 
@@ -1240,8 +1218,7 @@ rmtrespond(ret, err)
 }
 
 LOCAL void
-rmterror(str)
-	char	*str;
+rmterror(char *str)
 {
 	char	rbuf[2*CMD_SIZE];
 
