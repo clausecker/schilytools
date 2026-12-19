@@ -26,14 +26,14 @@ static	UConst char sccsid[] =
 
 #include "schilyio.h"
 
-static int	getbufc	__PR((void));
+static int	getbufc(void);
 
 static unsigned char	inbuf[64];
 static unsigned char	*bufp;
 static int		bamt;
 
 static int
-getbufc()
+getbufc(void)
 {
 	if (--bamt < 0) {
 		bamt = read(STDIN_FILENO, inbuf, sizeof (inbuf));
@@ -46,8 +46,7 @@ getbufc()
 }
 
 int
-getc(f)
-	FILE	*f;
+getc(FILE *f)
 {
 	unsigned char	c;
 
@@ -59,8 +58,7 @@ getc(f)
 }
 
 int
-fgetc(f)
-	FILE	*f;
+fgetc(FILE *f)
 {
 	unsigned char	c;
 
@@ -72,9 +70,7 @@ fgetc(f)
 }
 
 int
-putc(c, f)
-	int	c;
-	FILE	*f;
+putc(int c, FILE *f)
 {
 	unsigned char	ch;
 
@@ -86,19 +82,13 @@ putc(c, f)
 }
 
 ssize_t
-fileread(f, buf, n)
-	FILE	*f;
-	void	*buf;
-	size_t	n;
+fileread(FILE *f, void *buf, size_t n)
 {
 	return (read(*f, buf, n));
 }
 
 ssize_t
-filewrite(f, buf, n)
-	FILE	*f;
-	void	*buf;
-	size_t	n;
+filewrite(FILE *f, void *buf, size_t n)
 {
 	return (write(*f, buf, n));
 }

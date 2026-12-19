@@ -35,14 +35,13 @@ typedef struct {
 	FILE	*f;
 } *BUF, _BUF;
 
-LOCAL	void	_bflush	__PR((BUF));
-LOCAL	void	_bput	__PR((char, void *));
-EXPORT	int	fprintf	__PR((FILE *, const char *, ...)) __printflike__(2, 3);
-EXPORT	int	printf	__PR((const char *, ...))	  __printflike__(1, 2);
+LOCAL	void	_bflush(BUF);
+LOCAL	void	_bput(char, void *);
+EXPORT	int	fprintf(FILE *, const char *, ...) __printflike__(2, 3);
+EXPORT	int	printf(const char *, ...)	  __printflike__(1, 2);
 
 LOCAL void
-_bflush(bp)
-	register BUF	bp;
+_bflush(register BUF bp)
 {
 	bp->count += bp->ptr - bp->buf;
 	if (filewrite(bp->f, bp->buf, bp->ptr - bp->buf) < 0)
@@ -51,15 +50,8 @@ _bflush(bp)
 	bp->cnt = BFSIZ;
 }
 
-#ifdef	PROTOTYPES
 LOCAL void
 _bput(char c, void *l)
-#else
-LOCAL void
-_bput(c, l)
-		char	c;
-		void	*l;
-#endif
 {
 	register BUF	bp = (BUF)l;
 
@@ -69,15 +61,8 @@ _bput(c, l)
 }
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT int
 printf(const char *form, ...)
-#else
-EXPORT int
-printf(form, va_alist)
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	_BUF	bb;
@@ -86,11 +71,7 @@ printf(form, va_alist)
 	bb.cnt = BFSIZ;
 	bb.count = 0;
 	bb.f = stdout;
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	format(_bput, &bb, form, args);
 	va_end(args);
 	if (bb.cnt < BFSIZ)
@@ -99,16 +80,8 @@ printf(form, va_alist)
 }
 
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT int
 fprintf(FILE *file, const char *form, ...)
-#else
-EXPORT int
-fprintf(file, form, va_alist)
-	FILE	*file;
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	_BUF	bb;
@@ -117,11 +90,7 @@ fprintf(file, form, va_alist)
 	bb.cnt = BFSIZ;
 	bb.count = 0;
 	bb.f = file;
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	format(_bput, &bb, form, args);
 	va_end(args);
 	if (bb.cnt < BFSIZ)
@@ -130,42 +99,23 @@ fprintf(file, form, va_alist)
 }
 /* -------------------------------------------------------------------------- */
 
-EXPORT	int sprintf __PR((char *, const char *, ...));
+EXPORT	int sprintf(char *, const char *, ...);
 
-#ifdef	PROTOTYPES
 static void
 _cput(char c, void *ba)
-#else
-static void
-_cput(c, ba)
-	char	c;
-	void	*ba;
-#endif
 {
 	*(*(char **)ba)++ = c;
 }
 
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT int
 sprintf(char *buf, const char *form, ...)
-#else
-EXPORT int
-sprintf(buf, form, va_alist)
-	char	*buf;
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	cnt;
 	char	*bp = buf;
 
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	cnt = format(_cput, &bp, form,  args);
 	va_end(args);
 	*bp = '\0';
@@ -173,22 +123,15 @@ sprintf(buf, form, va_alist)
 	return (cnt);
 }
 
-EXPORT	int snprintf __PR((char *, size_t maxcnt, const char *, ...));
+EXPORT	int snprintf(char *, size_t maxcnt, const char *, ...);
 
 typedef struct {
 	char	*ptr;
 	int	count;
 } *SBUF, _SBUF;
 
-#ifdef	PROTOTYPES
 static void
 _scput(char c, void *l)
-#else
-static void
-_scput(c, l)
-	char	c;
-	void	*l;
-#endif
 {
 	register SBUF	bp = (SBUF)l;
 
@@ -203,17 +146,8 @@ _scput(c, l)
 }
 
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT int
 snprintf(char *buf, size_t maxcnt, const char *form, ...)
-#else
-EXPORT int
-snprintf(buf, maxcnt, form, va_alist)
-	char	*buf;
-	unsigned maxcnt;
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	cnt;
@@ -222,11 +156,7 @@ snprintf(buf, maxcnt, form, va_alist)
 	bb.ptr = buf;
 	bb.count = maxcnt;
 
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	cnt = format(_scput, &bb, form,  args);
 	va_end(args);
 	if (maxcnt > 0)

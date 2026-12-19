@@ -19,9 +19,7 @@
 #include "schilyio.h"
 
 EXPORT FILE *
-fileopen(name, mode)
-	const char	*name;
-	const char	*mode;
+fileopen(const char *name, const char *mode)
 {
 	int	ret;
 	int	omode = 0;
@@ -43,8 +41,7 @@ fileopen(name, mode)
 }
 
 EXPORT int
-fclose(f)
-	FILE	*f;
+fclose(FILE *f)
 {
 	int	ret = close(*f);
 

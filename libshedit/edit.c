@@ -35,22 +35,21 @@ static	UConst char sccsid[] =
 LOCAL fstream	*instrm = (fstream *) NULL;	/* Aliasexpanded input stream */
 LOCAL fstream	*rawstrm = (fstream *) NULL;	/* Unexpanded input stream */
 
-LOCAL	void	einit		__PR((void));
-LOCAL	int	readchar	__PR((fstream *fsp));
-EXPORT	int	shedit_egetc	__PR((void));
-EXPORT	int	shedit_getdelim	__PR((void));
-EXPORT	void	shedit_treset	__PR((void));
-EXPORT	void	shedit_bhist	__PR((int **ctlcpp));
-EXPORT	void	shedit_bshist	__PR((int **ctlcpp));
-LOCAL	int	lstatat	__PR((char *name, struct stat *buf, int flag));
+LOCAL	void	einit(void);
+LOCAL	int	readchar(fstream *fsp);
+EXPORT	int	shedit_egetc(void);
+EXPORT	int	shedit_getdelim(void);
+EXPORT	void	shedit_treset(void);
+EXPORT	void	shedit_bhist(int **ctlcpp);
+EXPORT	void	shedit_bshist(int **ctlcpp);
+LOCAL	int	lstatat(char *name, struct stat *buf, int flag);
 
 /*
  * Set up file from where the inout should be read,
  * returns the old FILE * value.
  */
 EXPORT FILE *
-setinput(f)
-	FILE	*f;
+setinput(FILE *f)
 {
 	if (rawstrm == (fstream *) NULL)
 		rawstrm = mkfstream(f,
@@ -71,10 +70,7 @@ extern	char	*inithome;
 
 #ifndef	LIB_SHEDIT
 int
-main(ac, av, ev)
-	int	ac;
-	char	*av[];
-	char	*ev[];
+main(int ac, char *av[], char *ev[])
 {
 	editloop();
 }
@@ -83,7 +79,7 @@ main(ac, av, ev)
 LOCAL	int	__init;
 
 LOCAL void
-einit()
+einit(void)
 {
 	char	*p;
 	FILE	*f;
@@ -109,8 +105,7 @@ einit()
 }
 
 LOCAL int
-readchar(fsp)
-	register fstream	*fsp;
+readchar(register fstream *fsp)
 {
 #ifdef	INTERACTIVE
 extern	int	ttyflg;
@@ -125,7 +120,7 @@ extern	int	prflg;
 }
 
 EXPORT int
-shedit_egetc()
+shedit_egetc(void)
 {
 	if (!__init)
 		einit();
@@ -133,7 +128,7 @@ shedit_egetc()
 }
 
 EXPORT size_t
-shedit_getlen()
+shedit_getlen(void)
 {
 	if (!__init)
 		einit();
@@ -141,13 +136,14 @@ shedit_getlen()
 }
 
 EXPORT int
-shedit_getdelim()
+shedit_getdelim(void)
 {
 	return (delim);
 }
 
 #ifndef	LIB_SHEDIT
-editloop()
+int
+editloop(void)
 {
 	int	c;
 	int	i = 0;
@@ -167,10 +163,7 @@ editloop()
 #endif
 
 EXPORT BOOL
-toint(std, s, i)
-	FILE	*std[];
-	char	*s;
-	int	*i;
+toint(FILE *std[], char *s, int *i)
 {
 	if (*s == '\0' || *astoi(s, i)) {
 		fprintf(std[2], "Not a number: %s.\n", s);
@@ -180,31 +173,20 @@ toint(std, s, i)
 	return (TRUE);
 }
 
-char	*
-myhome()
+char *
+myhome(void)
 {
 	return (makestr(inithome));
 }
 
-#ifdef	PROTOTYPES
-EXPORT int
-berror(const char *s, ...)
-#else
 /* VARARGS1 */
 EXPORT int
-berror(s, va_alist)
-	char	*s;
-	va_dcl
-#endif
+berror(const char *s, ...)
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, s);
-#else
-	va_start(args);
-#endif
 	ret = fprintf(stderr, "%r\n", s, args);
 	va_end(args);
 	(void) fflush(stderr);
@@ -219,8 +201,7 @@ berror(s, va_alist)
 #endif
 
 EXPORT char *
-errstr(err)
-	int	err;
+errstr(int err)
 {
 	static	char	errbuf[12];
 	char	*estr;
@@ -241,8 +222,7 @@ errstr(err)
  * Push back a complete line
  */
 EXPORT void
-pushline(s)
-	char	*s;
+pushline(char *s)
 {
 	if (s && rawstrm != (fstream *) NULL) {
 		fspushcha(rawstrm, delim);
@@ -254,9 +234,7 @@ pushline(s)
  * Check the current environment array against name and tval.
  */
 EXPORT BOOL
-ev_eql(name, tval)
-	char	*name;
-	char	*tval;
+ev_eql(char *name, char *tval)
 {
 	char	*val;
 
@@ -266,8 +244,7 @@ ev_eql(name, tval)
 }
 
 EXPORT BOOL
-is_dir(name)
-	char	*name;
+is_dir(char *name)
 {
 	struct	stat	buf;
 
@@ -279,8 +256,7 @@ is_dir(name)
 
 
 EXPORT void
-exitbsh(excode)
-	int	excode;
+exitbsh(int excode)
 {
 int	sflg = 1;
 
@@ -301,7 +277,7 @@ int	sflg = 1;
 }
 
 EXPORT void
-shedit_treset()
+shedit_treset(void)
 {
 	save_history(HI_NOINTR);
 	reset_tty_modes();
@@ -310,8 +286,7 @@ shedit_treset()
 }
 
 EXPORT void
-shedit_bhist(ctlcpp)
-	int	**ctlcpp;
+shedit_bhist(int **ctlcpp)
 {
 	if (ctlcpp)
 		*ctlcpp = &ctlc;
@@ -320,13 +295,8 @@ shedit_bhist(ctlcpp)
 }
 
 EXPORT int
-shedit_history(f, ctlcpp, flags, first, last, subst)
-	FILE	*f;
-	int	**ctlcpp;
-	int	flags;
-	int	first;
-	int	last;
-	char	*subst;
+shedit_history(FILE *f, int **ctlcpp, int flags, int first, int last,
+		char *subst)
 {
 	if (ctlcpp)
 		*ctlcpp = &ctlc;
@@ -335,11 +305,7 @@ shedit_history(f, ctlcpp, flags, first, last, subst)
 }
 
 EXPORT int
-shedit_search_history(ctlcpp, flags, first, pat)
-	int	**ctlcpp;
-	int	flags;
-	int	first;
-	char	*pat;
+shedit_search_history(int **ctlcpp, int flags, int first, char *pat)
 {
 	if (ctlcpp)
 		*ctlcpp = &ctlc;
@@ -348,11 +314,7 @@ shedit_search_history(ctlcpp, flags, first, pat)
 }
 
 EXPORT int
-shedit_remove_history(ctlcpp, flags, first, pat)
-	int	**ctlcpp;
-	int	flags;
-	int	first;
-	char	*pat;
+shedit_remove_history(int **ctlcpp, int flags, int first, char *pat)
 {
 	if (ctlcpp)
 		*ctlcpp = &ctlc;
@@ -361,10 +323,7 @@ shedit_remove_history(ctlcpp, flags, first, pat)
 }
 
 EXPORT int
-shedit_read_history(f, ctlcpp, flags)
-	FILE	*f;
-	int	**ctlcpp;
-	int	flags;
+shedit_read_history(FILE *f, int **ctlcpp, int flags)
 {
 	if (ctlcpp)
 		*ctlcpp = &ctlc;
@@ -374,8 +333,7 @@ shedit_read_history(f, ctlcpp, flags)
 }
 
 EXPORT void
-shedit_bshist(ctlcpp)
-	int	**ctlcpp;
+shedit_bshist(int **ctlcpp)
 {
 	if (ctlcpp)
 		*ctlcpp = &ctlc;
@@ -384,10 +342,9 @@ shedit_bshist(ctlcpp)
 }
 
 EXPORT char *
-shell_getenv(name)
-	char	*name;
+shell_getenv(char *name)
 {
-	extern	char	*(*__get_env)	__PR((char *__name));
+	extern	char	*(*__get_env)(char *__name);
 
 	if (name == NULL)
 		return ((char *)NULL);
@@ -397,10 +354,9 @@ shell_getenv(name)
 }
 
 EXPORT void
-shell_putenv(name)
-	char	*name;
+shell_putenv(char *name)
 {
-	extern	void	(*__put_env)	__PR((char *__name));
+	extern	void	(*__put_env)(char *__name);
 
 	if (name == NULL)
 		return;
@@ -411,37 +367,31 @@ shell_putenv(name)
 }
 
 EXPORT void
-shedit_getenv(genv)
-	char	*(*genv) __PR((char *name));
+shedit_getenv(char *(*genv)(char *name))
 {
-	extern	char	*(*__get_env)	__PR((char *__name));
+	extern	char	*(*__get_env)(char *__name);
 
 	__get_env = genv;
 }
 
 EXPORT void
-shedit_putenv(penv)
-	void	(*penv) __PR((char *name));
+shedit_putenv(void (*penv)(char *name))
 {
-	extern	void	(*__put_env)	__PR((char *__name));
+	extern	void	(*__put_env)(char *__name);
 
 	__put_env = penv;
 }
 
 EXPORT void
-shedit_igneof(ieof)
-	BOOL	(*ieof) __PR((void));
+shedit_igneof(BOOL (*ieof)(void))
 {
-	extern	BOOL	(*__ign_eof)	__PR((void));
+	extern	BOOL	(*__ign_eof)(void);
 
 	__ign_eof = ieof;
 }
 
 EXPORT void
-shedit_setprompts(promptidx, nprompts, newprompts)
-	int	promptidx;
-	int	nprompts;
-	char	*newprompts[];
+shedit_setprompts(int promptidx, int nprompts, char *newprompts[])
 {
 	int	i;
 
@@ -455,8 +405,7 @@ shedit_setprompts(promptidx, nprompts, newprompts)
 }
 
 EXPORT void
-shedit_spromptidx(promptidx)
-	int	promptidx;
+shedit_spromptidx(int promptidx)
 {
 	prompt = promptidx;
 
@@ -465,16 +414,13 @@ shedit_spromptidx(promptidx)
 }
 
 EXPORT int
-shedit_gpromptidx()
+shedit_gpromptidx(void)
 {
 	return (prompt);
 }
 
 LOCAL int
-lstatat(name, buf, flag)
-	char		*name;
-	struct stat	*buf;
-	int		flag;
+lstatat(char *name, struct stat *buf, int flag)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;

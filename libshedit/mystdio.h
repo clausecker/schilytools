@@ -106,10 +106,10 @@ extern	int	__err__;
 #define	fdown(f)	(*(f))
 
 
-extern	int	fclose	__PR((FILE *f));
-extern	int	getc	__PR((FILE *f));
-extern	int	fgetc	__PR((FILE *f));
-extern	int	putc	__PR((int c, FILE *f));
+extern	int	fclose(FILE *f);
+extern	int	getc(FILE *f);
+extern	int	fgetc(FILE *f);
+extern	int	putc(int c, FILE *f);
 
 /*
  * shedit_* names are external symbols.

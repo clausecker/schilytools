@@ -39,5 +39,5 @@ int	prompt;
 char	*prompts[2] = { "prompt1 > ", "prompt2 > " };
 char	*inithome = ".";
 
-char	*(*__get_env)	__PR((char *name));
-void	(*__put_env)	__PR((char *name));
+char	*(*__get_env)(char *name);
+void	(*__put_env)(char *name);
