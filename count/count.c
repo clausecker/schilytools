@@ -63,16 +63,15 @@ int	help	= 0;
 int	prversion = 0;
 char	*filename = 0;	/* current file name */
 
-LOCAL	void	usage	__PR((int exitcode));
-EXPORT	int	main	__PR((int ac, char **av));
-LOCAL	void	count	__PR((FILE * f));
-LOCAL	void	phead	__PR((void));
-LOCAL	void	p	__PR((Llong val));
-LOCAL	int	statfile __PR((FILE * f));
+LOCAL	void	usage(int exitcode);
+EXPORT	int	main(int ac, char **av);
+LOCAL	void	count(FILE *f);
+LOCAL	void	phead(void);
+LOCAL	void	p(Llong val);
+LOCAL	int	statfile(FILE *f);
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	count [options] file1...filen\n");
 	error("Options:\n");
@@ -90,9 +89,7 @@ usage(exitcode)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	cac;
 	char	* const *cav;
@@ -117,11 +114,7 @@ main(ac, av)
 #if	!defined(INS_BASE)
 #define	INS_BASE	"/usr"
 #endif
-#ifdef	PROTOTYPES
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
-#else
-	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
-#endif
 	(void) textdomain(TEXT_DOMAIN);
 #endif
 
@@ -208,8 +201,7 @@ main(ac, av)
 }
 
 LOCAL void
-count(f)
-	register FILE *f;
+count(register FILE *f)
 {
 	register wint_t	c;
 	register BOOL	inword	= FALSE;
@@ -383,7 +375,7 @@ count(f)
 }
 
 LOCAL void
-phead()
+phead(void)
 {
 	head++;
 	if (lflg)
@@ -400,8 +392,7 @@ phead()
 }
 
 LOCAL void
-p(val)
-	Llong	val;
+p(Llong val)
 {
 	if (sizeof (val) > sizeof (long))
 		printf(" %7lld", val);
@@ -412,8 +403,7 @@ p(val)
 #include <schily/stat.h>
 
 LOCAL int
-statfile(f)
-	FILE	*f;
+statfile(FILE *f)
 {
 	struct	stat	sb;
 
