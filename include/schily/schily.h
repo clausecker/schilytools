@@ -19,6 +19,7 @@
  *	and defines EOF in ctype.h
  *
  *	Copyright (c) 1985-2018 J. Schilling
+ *	Copyright (c) 2026 the schilytools team
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -197,6 +198,7 @@ extern	ssize_t	ffilewrite(FILE *, void *, size_t);
 #endif
 extern	int	flush(void);
 extern	int	fpipe(FILE **);
+extern	FILE	*opentty(void);
 #ifdef	__never__
 extern	int	fprintf(FILE *, const char *, ...) __printflike__(2, 3);
 #endif

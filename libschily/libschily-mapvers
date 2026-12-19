@@ -8,6 +8,7 @@ SCHILY_3.0 {
 } SCHILY_2.0;
 
 SCHILY_2.0 {
+	opentty;
 	wcastoi;
 	wcastol;
 	wcastolb;
