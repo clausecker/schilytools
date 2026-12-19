@@ -42,7 +42,7 @@ static	UConst char sccsid[] =
 /*#define	OFF_ALIGN*/
 /*#define	CHECK_ALIGN*/
 
-EXPORT	int	main	__PR((int ac, char **av));
+EXPORT	int	main(int ac, char **av);
 
 #if	!defined(FORCE_ALIGN) && !defined(OFF_ALIGN) &&	!defined(CHECK_ALIGN)
 #define	OFF_ALIGN
@@ -86,31 +86,30 @@ char	*buf_aligned;
 #include <schily/setjmp.h>
 LOCAL	jmp_buf	jb;
 
-LOCAL	int	check_align	__PR((int (*)(char *, int),
-					void (*)(char *, int), int));
-LOCAL	int	check_short	__PR((char *, int));
-LOCAL	int	check_int	__PR((char *, int));
-LOCAL	int	check_long	__PR((char *, int));
-LOCAL	int	check_longlong	__PR((char *, int));
-LOCAL	int	check_float	__PR((char *, int));
-LOCAL	int	check_double	__PR((char *, int));
+LOCAL	int	check_align(int (*)(char *, int),
+				void (*)(char *, int), int);
+LOCAL	int	check_short(char *, int);
+LOCAL	int	check_int(char *, int);
+LOCAL	int	check_long(char *, int);
+LOCAL	int	check_longlong(char *, int);
+LOCAL	int	check_float(char *, int);
+LOCAL	int	check_double(char *, int);
 #ifdef	HAVE_LONGDOUBLE
-LOCAL	int	check_ldouble	__PR((char *, int));
+LOCAL	int	check_ldouble(char *, int);
 #endif
-LOCAL	int	check_ptr	__PR((char *, int));
+LOCAL	int	check_ptr(char *, int);
 
-LOCAL	int	speed_check	__PR((char *,
-					void (*)(char *, int), int));
-LOCAL	void	speed_short	__PR((char *, int));
-LOCAL	void	speed_int	__PR((char *, int));
-LOCAL	void	speed_long	__PR((char *, int));
-LOCAL	void	speed_longlong	__PR((char *, int));
-LOCAL	void	speed_float	__PR((char *, int));
-LOCAL	void	speed_double	__PR((char *, int));
+LOCAL	int	speed_check(char *, void (*)(char *, int), int);
+LOCAL	void	speed_short(char *, int);
+LOCAL	void	speed_int(char *, int);
+LOCAL	void	speed_long(char *, int);
+LOCAL	void	speed_longlong(char *, int);
+LOCAL	void	speed_float(char *, int);
+LOCAL	void	speed_double(char *, int);
 #ifdef	HAVE_LONGDOUBLE
-LOCAL	void	speed_ldouble	__PR((char *, int));
+LOCAL	void	speed_ldouble(char *, int);
 #endif
-LOCAL	void	speed_ptr	__PR((char *, int));
+LOCAL	void	speed_ptr(char *, int);
 
 #define	ALIGN_short	check_align(check_short, speed_short, sizeof (short))
 #define	ALIGN_int	check_align(check_int, speed_int, sizeof (int))
@@ -127,17 +126,17 @@ LOCAL	void	speed_ptr	__PR((char *, int));
 
 #define	sm_off(s, m)	((size_t)&((s)0)->m)
 
-LOCAL	void	used		__PR((int i));
-LOCAL	int	off_short	__PR((void));
-LOCAL	int	off_int		__PR((void));
-LOCAL	int	off_long	__PR((void));
-LOCAL	int	off_longlong	__PR((void));
-LOCAL	int	off_float	__PR((void));
-LOCAL	int	off_double	__PR((void));
+LOCAL	void	used(int i);
+LOCAL	int	off_short(void);
+LOCAL	int	off_int(void);
+LOCAL	int	off_long(void);
+LOCAL	int	off_longlong(void);
+LOCAL	int	off_float(void);
+LOCAL	int	off_double(void);
 #ifdef	HAVE_LONGDOUBLE
-LOCAL	int	off_ldouble	__PR((void));
+LOCAL	int	off_ldouble(void);
 #endif
-LOCAL	int	off_ptr		__PR((void));
+LOCAL	int	off_ptr(void);
 
 #define	ALIGN_short	off_short()
 #define	ALIGN_int	off_int()
@@ -150,14 +149,13 @@ LOCAL	int	off_ptr		__PR((void));
 
 #endif
 
-LOCAL	void	printmacs	__PR((void));
+LOCAL	void	printmacs(void);
 
 #ifdef	CHECK_ALIGN
-LOCAL	void	sig		__PR((int));
+LOCAL	void	sig(int);
 
 LOCAL void
-sig(signo)
-	int	signo;
+sig(int signo)
 {
 	signal(signo, sig);
 	longjmp(jb, 1);
@@ -193,9 +191,7 @@ LOCAL	char	mt[] = "max type";
 #define	xalign(x, a, m)		(((char *)(x)) + ((a) - (((UIntptr_t)(x))&(m))))
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	**av;
+main(int ac, char **av)
 {
 	char	*p;
 	int	i;
@@ -339,7 +335,7 @@ main(ac, av)
 }
 
 LOCAL void
-printmacs()
+printmacs(void)
 {
 printf("\n\n");
 printf("/*\n * There used to be a cast to an int but we get a warning from GCC.\n");
@@ -405,10 +401,7 @@ printf("#define	malign(x)		xalign((x), ALIGN_TMAX, ALIGN_TMMASK)\n");
  * because unaligned fetches will take more time.
  */
 LOCAL int
-check_align(cfunc, sfunc, tsize)
-	int	(*cfunc)();
-	void	(*sfunc)();
-	int	tsize;
+check_align(int (*cfunc)(char *, int), void (*sfunc)(char *, int), int tsize)
 {
 		int	calign;
 		int	align;
@@ -453,9 +446,7 @@ check_align(cfunc, sfunc, tsize)
 }
 
 LOCAL int
-check_short(p, i)
-	char	*p;
-	int	i;
+check_short(char *p, int i)
 {
 	short	*sp;
 
@@ -465,9 +456,7 @@ check_short(p, i)
 }
 
 LOCAL int
-check_int(p, i)
-	char	*p;
-	int	i;
+check_int(char *p, int i)
 {
 	int	*ip;
 
@@ -477,9 +466,7 @@ check_int(p, i)
 }
 
 LOCAL int
-check_long(p, i)
-	char	*p;
-	int	i;
+check_long(char *p, int i)
 {
 	long	*lp;
 
@@ -490,9 +477,7 @@ check_long(p, i)
 
 #ifdef	HAVE_LONGLONG
 LOCAL int
-check_longlong(p, i)
-	char	*p;
-	int	i;
+check_longlong(char *p, int i)
 {
 	Llong	*llp;
 
@@ -503,9 +488,7 @@ check_longlong(p, i)
 #endif
 
 LOCAL int
-check_float(p, i)
-	char	*p;
-	int	i;
+check_float(char *p, int i)
 {
 	float	*fp;
 
@@ -515,9 +498,7 @@ check_float(p, i)
 }
 
 LOCAL int
-check_double(p, i)
-	char	*p;
-	int	i;
+check_double(char *p, int i)
 {
 	double	*dp;
 
@@ -528,9 +509,7 @@ check_double(p, i)
 
 #ifdef	HAVE_LONGDOUBLE
 LOCAL int
-check_ldouble(p, i)
-	char	*p;
-	int	i;
+check_ldouble(char *p, int i)
 {
 	long double	*dp;
 
@@ -541,9 +520,7 @@ check_ldouble(p, i)
 #endif
 
 LOCAL int
-check_ptr(p, i)
-	char	*p;
-	int	i;
+check_ptr(char *p, int i)
 {
 	char	**pp;
 
@@ -560,9 +537,7 @@ check_ptr(p, i)
  * because unaligned fetches will take more time.
  */
 LOCAL void
-speed_short(p, n)
-	char	*p;
-	int	n;
+speed_short(char *p, int n)
 {
 	short	*sp;
 	int	i;
@@ -574,9 +549,7 @@ speed_short(p, n)
 }
 
 LOCAL void
-speed_int(p, n)
-	char	*p;
-	int	n;
+speed_int(char *p, int n)
 {
 	int	*ip;
 	int	i;
@@ -588,9 +561,7 @@ speed_int(p, n)
 }
 
 LOCAL void
-speed_long(p, n)
-	char	*p;
-	int	n;
+speed_long(char *p, int n)
 {
 	long	*lp;
 	int	i;
@@ -603,9 +574,7 @@ speed_long(p, n)
 
 #ifdef	HAVE_LONGLONG
 LOCAL void
-speed_longlong(p, n)
-	char	*p;
-	int	n;
+speed_longlong(char *p, int n)
 {
 	Llong *llp;
 	int	i;
@@ -618,9 +587,7 @@ speed_longlong(p, n)
 #endif
 
 LOCAL void
-speed_float(p, n)
-	char	*p;
-	int	n;
+speed_float(char *p, int n)
 {
 	float	*fp;
 	int	i;
@@ -632,9 +599,7 @@ speed_float(p, n)
 }
 
 LOCAL void
-speed_double(p, n)
-	char	*p;
-	int	n;
+speed_double(char *p, int n)
 {
 	double	*dp;
 	int	i;
@@ -647,9 +612,7 @@ speed_double(p, n)
 
 #ifdef	HAVE_LONGDOUBLE
 LOCAL void
-speed_ldouble(p, n)
-	char	*p;
-	int	n;
+speed_ldouble(char *p, int n)
 {
 	long double	*dp;
 	int	i;
@@ -662,9 +625,7 @@ speed_ldouble(p, n)
 #endif
 
 LOCAL void
-speed_ptr(p, n)
-	char	*p;
-	int	n;
+speed_ptr(char *p, int n)
 {
 	char	**pp;
 	int	i;
@@ -678,10 +639,7 @@ speed_ptr(p, n)
 #include <schily/time.h>
 #include <schily/times.h>
 LOCAL int
-speed_check(p, sfunc, n)
-	char	*p;
-	void	(*sfunc)();
-	int	n;
+speed_check(char *p, void (*sfunc)(char *, int), int n)
 {
 	struct tms tm1;
 	struct tms tm2;
@@ -709,14 +667,13 @@ speed_check(p, sfunc, n)
  */
 LOCAL	int	used_var;
 LOCAL void
-used(i)
-	int	i;
+used(int i)
 {
 	used_var = i;
 }
 
 LOCAL int
-off_short()
+off_short(void)
 {
 	struct ss {
 		char	c;
@@ -729,7 +686,7 @@ off_short()
 }
 
 LOCAL int
-off_int()
+off_int(void)
 {
 	struct si {
 		char	c;
@@ -742,7 +699,7 @@ off_int()
 }
 
 LOCAL int
-off_long()
+off_long(void)
 {
 	struct sl {
 		char	c;
@@ -756,7 +713,7 @@ off_long()
 
 #ifdef	HAVE_LONGLONG
 LOCAL int
-off_longlong()
+off_longlong(void)
 {
 	struct sll {
 		char	c;
@@ -770,7 +727,7 @@ off_longlong()
 #endif
 
 LOCAL int
-off_float()
+off_float(void)
 {
 	struct sf {
 		char	c;
@@ -783,7 +740,7 @@ off_float()
 }
 
 LOCAL int
-off_double()
+off_double(void)
 {
 	struct sd {
 		char	c;
@@ -797,7 +754,7 @@ off_double()
 
 #ifdef	HAVE_LONGDOUBLE
 LOCAL int
-off_ldouble()
+off_ldouble(void)
 {
 	struct sd {
 		char		c;
@@ -811,7 +768,7 @@ off_ldouble()
 #endif
 
 LOCAL int
-off_ptr()
+off_ptr(void)
 {
 	struct sp {
 		char	c;

@@ -39,13 +39,12 @@ static	UConst char sccsid[] =
 #	include <schily/stkframe.h>
 #endif
 
-LOCAL	RETSIGTYPE	handler 	__PR((int signo));
-EXPORT	int		main		__PR((int ac, char **av));
-LOCAL	int		stack_direction	__PR((long *lp));
+LOCAL	RETSIGTYPE	handler(int signo);
+EXPORT	int		main(int ac, char **av);
+LOCAL	int		stack_direction(long *lp);
 
-LOCAL	RETSIGTYPE
-handler(signo)
-	int	signo;
+LOCAL RETSIGTYPE
+handler(int signo)
 {
 	fprintf(stderr, "Warning: Cannot scan stack on this environment.\n");
 	fprintf(stderr, "This is not an error, we just disable stack scannig.\n");
@@ -57,9 +56,7 @@ handler(signo)
 
 
 int
-main(ac, av)
-	int	ac;
-	char	**av;
+main(int ac, char **av)
 {
 	int		stdir;
 #ifdef	HAVE_SCANSTACK
@@ -178,8 +175,7 @@ main(ac, av)
 #endif
 
 LOCAL __NO_INL__ int
-stack_direction(lp)
-	long	*lp;
+stack_direction(long *lp)
 {
 	auto long	*dummy[4];
 	int		i;
