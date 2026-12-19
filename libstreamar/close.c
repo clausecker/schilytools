@@ -33,8 +33,7 @@ static	UConst char sccsid[] =
 extern	mode_t	strar_old_umask;
 
 int
-strar_close(info)
-	register FINFO	*info;
+strar_close(register FINFO *info)
 {
 	if (info->f_fp && info->f_fp != stdin && info->f_fp != stdout) {
 		fclose(info->f_fp);

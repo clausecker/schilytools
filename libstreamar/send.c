@@ -36,16 +36,14 @@ static	UConst char sccsid[] =
 #include "header.h"
 #include "table.h"
 
-LOCAL	int	sendnulls	__PR((strar *s,
-					off_t len, char *buf, size_t bufsize));
+LOCAL	int	sendnulls(strar *s, off_t len, char *buf, size_t bufsize);
 
 #define	S_ALLPERM	(S_IRWXU|S_IRWXG|S_IRWXO)
 #define	S_ALLFLAGS	(S_ISUID|S_ISGID|S_ISVTX)
 #define	S_ALLMODES	(S_ALLFLAGS | S_ALLPERM)
 
 void
-strar_archtype(s)
-	strar		*s;
+strar_archtype(strar *s)
 {
 	strar_xbreset();
 	strar_gen_text("archtype", "StreamArchive", (size_t)-1, 0);
@@ -53,8 +51,7 @@ strar_archtype(s)
 }
 
 void
-strar_eof(s)
-	strar		*s;
+strar_eof(strar *s)
 {
 	strar_xbreset();
 	strar_gen_text("status", "EOF", (size_t)-1, 0);
@@ -62,9 +59,7 @@ strar_eof(s)
 }
 
 int
-strar_send(s, name)
-	strar		*s;
-	const char	*name;
+strar_send(strar *s, const char *name)
 {
 	struct stat	sb;
 
@@ -76,9 +71,7 @@ strar_send(s, name)
 }
 
 int
-strar_st_send(s, sp)
-	strar		*s;
-	struct stat	*sp;
+strar_st_send(strar *s, struct stat *sp)
 {
 	struct stat sb;
 	int	f = -1;		/* Make sily GCC quiet */
@@ -255,11 +248,7 @@ strar_st_send(s, sp)
 }
 
 LOCAL int
-sendnulls(s, len, buf, bufsize)
-	strar	*s;
-	off_t	len;
-	char	*buf;
-	size_t	bufsize;
+sendnulls(strar *s, off_t len, char *buf, size_t bufsize)
 {
 	off_t	amt = 0;
 	int	cnt = 0;

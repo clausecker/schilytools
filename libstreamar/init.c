@@ -29,8 +29,7 @@ static	UConst char sccsid[] =
 #include <schily/strar.h>
 
 void
-strar_init(info)
-	register strar	*info;
+strar_init(register strar *info)
 {
 	fillbytes(info, sizeof (*info), '\0');
 }

@@ -110,22 +110,15 @@ extern	BOOL	dofind;
 #define	verbose		(info->f_cmdflags & CMD_VERBOSE)
 /*--------------------------------------------------------------------------*/
 
-LOCAL	void	modstr		__PR((FINFO *info, char *s, mode_t  mode));
-EXPORT	void	list_file	__PR((FINFO *info));
-EXPORT	void	vprint		__PR((FINFO *info));
+LOCAL	void	modstr(FINFO *info, char *s, mode_t mode);
+EXPORT	void	list_file(FINFO *info);
+EXPORT	void	vprint(FINFO *info);
 
 /*
  * Convert POSIX.1 TAR mode/permission flags into string.
  */
 LOCAL void
-#ifdef	PROTOTYPES
-modstr(FINFO *info, char *s, register mode_t  mode)
-#else
-modstr(info, s, mode)
-		FINFO	*info;
-		char	*s;
-	register mode_t	mode;
-#endif
+modstr(FINFO *info, char *s, register mode_t mode)
 {
 	register char	*mstr = "xwrxwrxwr";
 	register char	*str = s;
@@ -181,8 +174,7 @@ modstr(info, s, mode)
 }
 
 EXPORT void
-list_file(info)
-	register FINFO	*info;
+list_file(register FINFO *info)
 {
 		FILE	*f;
 		time_t	*tp;
@@ -307,8 +299,7 @@ list_file(info)
 }
 
 EXPORT void
-vprint(info)
-	FINFO	*info;
+vprint(FINFO *info)
 {
 		FILE	*f;
 	char	*mode;

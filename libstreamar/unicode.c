@@ -44,33 +44,25 @@ static	UConst char sccsid[] =
 #include "header.h"
 #endif
 
-EXPORT	void	utf8_init	__PR((int type));
-EXPORT	void	utf8_fini	__PR((void));
-EXPORT	size_t	to_utf8		__PR((Uchar *to, size_t tolen,
-					Uchar *from, size_t len));
-LOCAL	size_t	_to_utf8	__PR((Uchar *to, size_t tolen,
-					Uchar *from, size_t len));
+EXPORT	void	utf8_init(int type);
+EXPORT	void	utf8_fini(void);
+EXPORT	size_t	to_utf8(Uchar *to, size_t tolen, Uchar *from, size_t len);
+LOCAL	size_t	_to_utf8(Uchar *to, size_t tolen, Uchar *from, size_t len);
 #ifdef	USE_ICONV
-LOCAL	size_t	_to_iconv	__PR((Uchar *to, size_t tolen,
-					Uchar *from, size_t len));
+LOCAL	size_t	_to_iconv(Uchar *to, size_t tolen, Uchar *from, size_t len);
 #endif
-LOCAL	size_t	_to_none	__PR((Uchar *to, size_t tolen,
-					Uchar *from, size_t len));
-EXPORT	BOOL	from_utf8	__PR((Uchar *to, size_t tolen,
-					Uchar *from, size_t *len));
-LOCAL	BOOL	_from_utf8	__PR((Uchar *to, size_t tolen,
-					Uchar *from, size_t *len));
+LOCAL	size_t	_to_none(Uchar *to, size_t tolen, Uchar *from, size_t len);
+EXPORT	BOOL	from_utf8(Uchar *to, size_t tolen, Uchar *from, size_t *len);
+LOCAL	BOOL	_from_utf8(Uchar *to, size_t tolen, Uchar *from, size_t *len);
 #ifdef	USE_ICONV
-LOCAL	BOOL	_from_iconv	__PR((Uchar *to, size_t tolen,
-					Uchar *from, size_t *len));
+LOCAL	BOOL	_from_iconv(Uchar *to, size_t tolen, Uchar *from, size_t *len);
 #endif
-LOCAL	BOOL	_from_none	__PR((Uchar *to, size_t tolen,
-					Uchar *from, size_t *len));
+LOCAL	BOOL	_from_none(Uchar *to, size_t tolen, Uchar *from, size_t *len);
 
-LOCAL	size_t	(*p_to_utf8)	__PR((Uchar *to, size_t tolen,
-					Uchar *from, size_t len)) = _to_utf8;
-LOCAL	BOOL	(*p_from_utf8)	__PR((Uchar *to, size_t tolen,
-					Uchar *from, size_t *len)) = _from_utf8;
+LOCAL	size_t	(*p_to_utf8)(Uchar *to, size_t tolen,
+					Uchar *from, size_t len) = _to_utf8;
+LOCAL	BOOL	(*p_from_utf8)(Uchar *to, size_t tolen,
+					Uchar *from, size_t *len) = _from_utf8;
 
 LOCAL	iconv_t	ic_from	= (iconv_t)-1;
 LOCAL	iconv_t	ic_to	= (iconv_t)-1;
@@ -81,8 +73,7 @@ extern	char		*codeset;
 LOCAL	const char	*codeset;
 
 EXPORT void
-utf8_codeset(code_set)
-	const	char	*code_set;
+utf8_codeset(const char *code_set)
 {
 	codeset = code_set;
 }
@@ -90,8 +81,7 @@ utf8_codeset(code_set)
 
 
 EXPORT void
-utf8_init(type)
-	int	type;
+utf8_init(int type)
 {
 	if (codeset == NULL)
 		codeset = "ISO8859-1";
@@ -147,7 +137,7 @@ utf8_init(type)
 }
 
 EXPORT void
-utf8_fini()
+utf8_fini(void)
 {
 #ifdef	USE_ICONV
 	if (ic_to != (iconv_t)-1) {
@@ -162,11 +152,8 @@ utf8_fini()
 }
 
 EXPORT size_t
-to_utf8(to, tolen, from, len)
-	register Uchar	*to;
-		size_t	tolen;
-	register Uchar	*from;
-	register size_t	len;
+to_utf8(register Uchar *to, size_t tolen, register Uchar *from,
+		register size_t len)
 {
 	return (p_to_utf8(to, tolen, from, len));
 }
@@ -178,11 +165,8 @@ to_utf8(to, tolen, from, len)
  * (strlen(to)).
  */
 LOCAL size_t
-_to_utf8(to, tolen, from, len)
-	register Uchar	*to;
-		size_t	tolen;
-	register Uchar	*from;
-	register size_t	len;
+_to_utf8(register Uchar *to, size_t tolen, register Uchar *from,
+		register size_t len)
 {
 	register Uchar	*oto = to;
 	register Uchar	c;
@@ -213,11 +197,7 @@ out:
 
 #ifdef	USE_ICONV
 LOCAL size_t
-_to_iconv(to, tolen, from, len)
-	Uchar	*to;
-	size_t	tolen;
-	Uchar	*from;
-	size_t	len;
+_to_iconv(Uchar *to, size_t tolen, Uchar *from, size_t len)
 {
 #ifdef	HAVE_ICONV_CONST
 	const char	*fp = (char *)from;
@@ -254,22 +234,14 @@ _to_iconv(to, tolen, from, len)
 #endif
 
 LOCAL size_t
-_to_none(to, tolen, from, len)
-	Uchar	*to;
-	size_t	tolen;
-	Uchar	*from;
-	size_t	len;
+_to_none(Uchar *to, size_t tolen, Uchar *from, size_t len)
 {
 	*movebytes(from, to, len) = '\0';
 	return (len);
 }
 
 EXPORT BOOL
-from_utf8(to, tolen, from, lenp)
-	Uchar	*to;
-	size_t	tolen;
-	Uchar	*from;
-	size_t	*lenp;
+from_utf8(Uchar *to, size_t tolen, Uchar *from, size_t *lenp)
 {
 	return (p_from_utf8(to, tolen, from, lenp));
 }
@@ -282,11 +254,7 @@ from_utf8(to, tolen, from, lenp)
  * UTF-8 stream.
  */
 LOCAL BOOL
-_from_utf8(to, tolen, from, lenp)
-	register Uchar	*to;
-		size_t	tolen;
-	register Uchar	*from;
-		size_t	*lenp;
+_from_utf8(register Uchar *to, size_t tolen, register Uchar *from, size_t *lenp)
 {
 	register Uchar	*oto = to;
 	register Uchar	c;
@@ -377,11 +345,7 @@ out:
 
 #ifdef	USE_ICONV
 LOCAL BOOL
-_from_iconv(to, tolen, from, len)
-	Uchar	*to;
-	size_t	tolen;
-	Uchar	*from;
-	size_t	*len;
+_from_iconv(Uchar *to, size_t tolen, Uchar *from, size_t *len)
 {
 #ifdef	HAVE_ICONV_CONST
 	const char	*fp = (char *)from;
@@ -428,11 +392,7 @@ _from_iconv(to, tolen, from, len)
 #endif
 
 LOCAL BOOL
-_from_none(to, tolen, from, len)
-	Uchar	*to;
-	size_t	tolen;
-	Uchar	*from;
-	size_t	*len;
+_from_none(Uchar *to, size_t tolen, Uchar *from, size_t *len)
 {
 	*movebytes(from, to, *len) = '\0';
 	return (TRUE);

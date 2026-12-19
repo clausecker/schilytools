@@ -33,8 +33,7 @@ static	UConst char sccsid[] =
 #include "table.h"
 
 EXPORT void
-strar_reset(info)
-	register strar	*info;
+strar_reset(register strar *info)
 {
 	info->f_mode = 0;
 	info->f_size = 0;
@@ -51,8 +50,7 @@ strar_reset(info)
 }
 
 EXPORT BOOL
-strar_hparse(info)
-	register strar	*info;
+strar_hparse(register strar *info)
 {
 	register char	*p;
 	register char	*ep;

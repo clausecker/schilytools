@@ -56,14 +56,13 @@ static	UConst char sccsid[] =
 extern	uid_t	my_uid;
 extern	mode_t	mode_mask;
 
-LOCAL	int	strar_getfile	__PR((FINFO *info, const char *name));
-LOCAL	BOOL	strar_tmpname	__PR((FINFO *info, char	*xname));
-LOCAL	BOOL	_create_dirs	__PR((char *name));
-LOCAL	BOOL	create_dirs	__PR((char *name));
+LOCAL	int	strar_getfile(FINFO *info, const char *name);
+LOCAL	BOOL	strar_tmpname(FINFO *info, char *xname);
+LOCAL	BOOL	_create_dirs(char *name);
+LOCAL	BOOL	create_dirs(char *name);
 
 int
-strar_get(info)
-	register FINFO	*info;
+strar_get(register FINFO *info)
 {
 	char	nbuf[4096];
 	int	n;
@@ -140,9 +139,7 @@ err:
 }
 
 LOCAL int
-strar_getfile(info, name)
-	register FINFO	*info;
-	const	char	*name;
+strar_getfile(register FINFO *info, const char *name)
 {
 	char	buf[32*1024];
 	off_t	n;
@@ -186,9 +183,7 @@ err:
  * Create a temporary path name for the extraction in -install mode.
  */
 LOCAL BOOL
-strar_tmpname(info, xname)
-	FINFO	*info;
-	char	*xname;
+strar_tmpname(FINFO *info, char *xname)
 {
 	register char	*xp = xname;
 	register char	*np;
@@ -225,8 +220,7 @@ strar_tmpname(info, xname)
  * directory stack.
  */
 LOCAL BOOL
-_create_dirs(name)
-	register char	*name;
+_create_dirs(register char *name)
 {
 	mode_t	mode;
 
@@ -260,8 +254,7 @@ _create_dirs(name)
  * Be very careful not to overwrite sgid directory semantics.
  */
 LOCAL void
-_dir_setownwer(name)
-	char	*name;
+_dir_setownwer(char *name)
 {
 	FINFO	dinfo;
 
@@ -284,8 +277,7 @@ _dir_setownwer(name)
 #endif
 
 EXPORT BOOL
-create_dirs(name)
-	register char	*name;
+create_dirs(register char *name)
 {
 	register char	*np;
 	register char	*dp;

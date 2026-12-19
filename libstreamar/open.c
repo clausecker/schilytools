@@ -50,10 +50,10 @@ EXPORT	mode_t	old_umask;
 
 #define	PERM_BITS	(S_IRWXU|S_IRWXG|S_IRWXO)	/* u/g/o basic perm */
 
-LOCAL	void	init_umask	__PR((void));
+LOCAL	void	init_umask(void);
 
 LOCAL void
-init_umask()
+init_umask(void)
 {
 	old_umask = umask((mode_t)0);
 	mode_mask = PERM_BITS & ~old_umask;
@@ -64,12 +64,8 @@ init_umask()
 }
 
 int
-strar_open(info, arname, arfd, mode, codeset)
-	register FINFO	*info;
-	const	char	*arname;
-		int	arfd;
-		int	mode;
-	const	char	*codeset;
+strar_open(register FINFO *info, const char *arname, int arfd, int mode,
+		const char *codeset)
 {
 	strar_init(info);
 

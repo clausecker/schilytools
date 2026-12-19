@@ -44,31 +44,27 @@
 #define	S_CREATE	1
 #define	S_EXTRACT	2
 
-extern	void	strar_xbreset		__PR((void));
-extern	char	*strar_gxbuf		__PR((void));
-extern	size_t	strar_gxbsize		__PR((void));
-extern	size_t	strar_gxblen		__PR((void));
-extern	void	strar_xbgrow		__PR((size_t newsize));
+extern	void	strar_xbreset(void);
+extern	char	*strar_gxbuf(void);
+extern	size_t	strar_gxbsize(void);
+extern	size_t	strar_gxblen(void);
+extern	void	strar_xbgrow(size_t newsize);
 
-extern	void	strar_gen_text		__PR((char *keyword,
-						char *arg, size_t alen,
-						Uint flags));
-extern	void	strar_gen_xtime		__PR((char *keyword, time_t sec,
-						Ulong nsec));
-extern	void	strar_gen_number	__PR((char *keyword, Llong arg));
-extern	void	strar_gen_unumber	__PR((char *keyword, ULlong arg));
+extern	void	strar_gen_text(char *keyword, char *arg, size_t alen,
+					Uint flags);
+extern	void	strar_gen_xtime(char *keyword, time_t sec, Ulong nsec);
+extern	void	strar_gen_number(char *keyword, Llong arg);
+extern	void	strar_gen_unumber(char *keyword, ULlong arg);
 
-extern	BOOL	strar_xhparse		__PR((FINFO *info, char	*p, char *ep));
+extern	BOOL	strar_xhparse(FINFO *info, char *p, char *ep);
 
 /*
  * unicode.c
  */
-extern	void	utf8_codeset	__PR((const char *code_set));
-extern	void	utf8_init	__PR((int type));
-extern	void	utf8_fini	__PR((void));
-extern	size_t	to_utf8		__PR((Uchar *to, size_t tolen,
-					Uchar *from, size_t len));
-extern	BOOL	from_utf8	__PR((Uchar *to, size_t tolen,
-					Uchar *from, size_t *len));
+extern	void	utf8_codeset(const char *code_set);
+extern	void	utf8_init(int type);
+extern	void	utf8_fini(void);
+extern	size_t	to_utf8(Uchar *to, size_t tolen, Uchar *from, size_t len);
+extern	BOOL	from_utf8(Uchar *to, size_t tolen, Uchar *from, size_t *len);
 
 #endif	/* _HEADER_H */

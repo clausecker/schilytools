@@ -29,8 +29,7 @@ static	UConst char sccsid[] =
 #include <schily/strar.h>
 
 int
-strar_skip(info)
-	register FINFO	*info;
+strar_skip(register FINFO *info)
 {
 	off_t	n;
 	FILE	*f = info->f_fp;

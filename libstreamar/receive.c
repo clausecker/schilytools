@@ -31,9 +31,7 @@ static	UConst char sccsid[] =
 #include "table.h"
 
 int
-strar_receive(info, func)
-	strar	*info;
-	int	(*func) __PR((strar *));
+strar_receive(strar *info, int (*func)(strar *))
 {
 	char nbuf[4096];
 	char lbuf[4096];
