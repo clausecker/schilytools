@@ -1053,7 +1053,27 @@ dnl AC_CHECK_FILES(/dev/stdin /dev/stdout /dev/stderr)
 dnl AC_CHECK_FILES(/dev/fd/0 /dev/fd/1 /dev/fd/2)
 dnl AC_CHECK_FILES(/usr/src/linux/include)
 
+ac_dev_tty_cached=no
+if test "${ac_cv_file__dev_tty+set}" = set; then
+	ac_dev_tty_cached=yes
+fi
 AC_STAT_FILES(/dev/tty /dev/null /dev/zero)
+if test .$ac_cv_file__dev_tty = .no; then
+if test .$ac_dev_tty_cached = .no; then
+	AC_CACHE_CHECK([if _PATH_TTY is defined in paths.h], ac_cv_have__path_tty,
+		[AC_TRY_COMPILE([#include <paths.h>],
+[#ifndef _PATH_TTY
+choke me;
+#endif],
+		[ac_cv_have__path_tty=yes],
+		[ac_cv_have__path_tty=no])])
+	if test .$ac_cv_have__path_tty = .yes; then
+		AC_MSG_RESULT([Presuming /dev/tty exists because _PATH_TTY is defined in <paths.h>.])
+		ac_cv_file__dev_tty=yes
+		AC_DEFINE(HAVE__DEV_TTY)
+	fi
+fi
+fi
 AC_STAT_FILES(/dev/stdin /dev/stdout /dev/stderr)
 AC_STAT_FILES(/dev/fd/0 /dev/fd/1 /dev/fd/2)
 AC_STAT_FILES(/usr/src/linux/include)
