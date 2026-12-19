@@ -20,15 +20,14 @@
  * io.c:
  */
 #ifdef	D_OK_MASK
-extern	BOOL	cvt_std		__PR((char *, long *, long, long,
-							struct disk *));
-extern	BOOL	getvalue	__PR((char *, long *, long, long,
+extern	BOOL	cvt_std(char *, long *, long, long, struct disk *);
+extern	BOOL	getvalue(char *, long *, long, long,
 				void (*)(char *, long, long, long, struct disk *),
 				BOOL (*)(char *, long *, long, long, struct disk *),
-				struct disk *));
+				struct disk *);
 #endif
-extern	BOOL	getlong		__PR((char *, long *, long, long));
-extern	BOOL	getint		__PR((char *, int *, int, int));
-extern	BOOL	yes		__PR((char *, ...)) __printflike__(1, 2);
+extern	BOOL	getlong(char *, long *, long, long);
+extern	BOOL	getint(char *, int *, int, int);
+extern	BOOL	yes(char *, ...) __printflike__(1, 2);
 
 #endif	/* _IODEFS_H */

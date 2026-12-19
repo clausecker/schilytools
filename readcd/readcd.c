@@ -56,21 +56,13 @@ static	UConst char sccsid[] =
 
 char	cdr_version[] = VERSION;
 
-#if	defined(PROTOTYPES)
 #define	UINT_C(a)	(a##u)
 #define	ULONG_C(a)	(a##ul)
 #define	USHORT_C(a)	(a##uh)
 #define	CONCAT(a, b)	a##b
-#else
-#define	UINT_C(a)	((unsigned)(a))
-#define	ULONG_C(a)	((unsigned long)(a))
-#define	USHORT_C(a)	((unsigned short)(a))
-/* CSTYLED */
-#define	CONCAT(a, b)	a/**/b
-#endif
 
-extern	BOOL	getlong		__PR((char *, long *, long, long));
-extern	BOOL	getint		__PR((char *, int *, int, int));
+extern	BOOL	getlong(char *, long *, long, long);
+extern	BOOL	getint(char *, int *, int, int);
 
 typedef struct {
 	long	start;
@@ -98,11 +90,11 @@ typedef struct {
 	int	pi_errors;
 } cxerror_t;
 
-typedef int (*start_cx_func_t)	__PR((SCSI*));	/* initiates a scan */
-typedef int (*end_cx_func_t)	__PR((SCSI*));	/* ends a scan */
-typedef int (*one_interval_func_t) __PR((SCSI *, /* scans a certain range, */
+typedef int (*start_cx_func_t)(SCSI *); /* initiates a scan */
+typedef int (*end_cx_func_t)(SCSI *); /* ends a scan */
+typedef int (*one_interval_func_t)(SCSI *, /* scans a certain range, */
 				cxerror_t *,	/* should be 75 sectors. */
-				long, void *));	/* Return value is the next */
+				long, void *);	/* Return value is the next */
 						/* sector to be scanned */
 /*
  * Describes one set of functions needed to perform an cx scan.
@@ -113,17 +105,17 @@ typedef struct {
 	one_interval_func_t	one_interval_func;
 } cx_scan_procedure_t;
 
-LOCAL	BOOL	mmc_isplextor		__PR((SCSI* scgp));
-LOCAL	int	plextor_init_cx_scan	__PR((SCSI* scgp));
-LOCAL	int	plextor_init_pi8_scan	__PR((SCSI* scgp));
-LOCAL	int	plextor_init_pif_scan	__PR((SCSI* scgp));
-LOCAL	int	plextor_end_scan	__PR((SCSI* scgp));
-LOCAL	int	plextor_read_cx_values	__PR((SCSI* scgp, cxerror_t *pe, BOOL dopi));
-LOCAL	int	nec_init_cx_scan	__PR((SCSI* scgp));
-LOCAL	int	nec_end_scan		__PR((SCSI* scgp));
-LOCAL	int	nec_scan_one_interval	__PR((SCSI* scgp, cxerror_t *pe, long addr, void *p));
-LOCAL	int	plextor_scan_one_interval __PR((SCSI* scgp, cxerror_t *pe, long addr, void *p));
-LOCAL	int	plextor_scan_one_dvd_interval __PR((SCSI* scgp, cxerror_t *pe, long addr, void *p));
+LOCAL	BOOL	mmc_isplextor(SCSI *scgp);
+LOCAL	int	plextor_init_cx_scan(SCSI *scgp);
+LOCAL	int	plextor_init_pi8_scan(SCSI *scgp);
+LOCAL	int	plextor_init_pif_scan(SCSI *scgp);
+LOCAL	int	plextor_end_scan(SCSI *scgp);
+LOCAL	int	plextor_read_cx_values(SCSI *scgp, cxerror_t *pe, BOOL dopi);
+LOCAL	int	nec_init_cx_scan(SCSI *scgp);
+LOCAL	int	nec_end_scan(SCSI *scgp);
+LOCAL	int	nec_scan_one_interval(SCSI *scgp, cxerror_t *pe, long addr, void *p);
+LOCAL	int	plextor_scan_one_interval(SCSI *scgp, cxerror_t *pe, long addr, void *p);
+LOCAL	int	plextor_scan_one_dvd_interval(SCSI *scgp, cxerror_t *pe, long addr, void *p);
 
 
 /*
@@ -150,86 +142,85 @@ struct exargs {
 	char	oerr[3];
 } exargs;
 
-EXPORT	BOOL	cvt_cyls	__PR((void));
-EXPORT	BOOL	cvt_bcyls	__PR((void));
-EXPORT	void	print_defect_list __PR((void));
-LOCAL	void	usage		__PR((int ret));
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	void	scg_openerr	__PR((char *errstr));
-LOCAL	int	find_drive	__PR((SCSI *scgp, char *dev));
-LOCAL	void	intr		__PR((int sig));
-LOCAL	void	exscsi		__PR((int excode, void *arg));
+EXPORT	BOOL	cvt_cyls(void);
+EXPORT	BOOL	cvt_bcyls(void);
+EXPORT	void	print_defect_list(void);
+LOCAL	void	usage(int ret);
+EXPORT	int	main(int ac, char **av);
+LOCAL	void	scg_openerr(char *errstr);
+LOCAL	int	find_drive(SCSI *scgp, char *dev);
+LOCAL	void	intr(int sig);
+LOCAL	void	exscsi(int excode, void *arg);
 #ifdef	__needed__
-LOCAL	void	excdr		__PR((int excode, void *arg));
+LOCAL	void	excdr(int excode, void *arg);
 #endif
-LOCAL	int	prstats		__PR((void));
-LOCAL	int	prstats_silent	__PR((void));
-LOCAL	void	dorw		__PR((SCSI *scgp, char *filename, char *sectors));
-LOCAL	void	doit		__PR((SCSI *scgp));
-LOCAL	void	read_disk	__PR((SCSI *scgp, parm_t *parmp));
+LOCAL	int	prstats(void);
+LOCAL	int	prstats_silent(void);
+LOCAL	void	dorw(SCSI *scgp, char *filename, char *sectors);
+LOCAL	void	doit(SCSI *scgp);
+LOCAL	void	read_disk(SCSI *scgp, parm_t *parmp);
 #ifdef	CLONE_WRITE
-LOCAL	void	readcd_disk	__PR((SCSI *scgp, parm_t *parmp));
-LOCAL	void	read_lin	__PR((SCSI *scgp, parm_t *parmp));
-LOCAL	int	read_secheader	__PR((SCSI *scgp, long addr));
-LOCAL	int	read_ftoc	__PR((SCSI *scgp, parm_t *parmp, BOOL do_sectype));
-LOCAL	void	read_sectypes	__PR((SCSI *scgp, FILE *f));
-LOCAL	void	get_sectype	__PR((SCSI *scgp, long addr, char *st));
+LOCAL	void	readcd_disk(SCSI *scgp, parm_t *parmp);
+LOCAL	void	read_lin(SCSI *scgp, parm_t *parmp);
+LOCAL	int	read_secheader(SCSI *scgp, long addr);
+LOCAL	int	read_ftoc(SCSI *scgp, parm_t *parmp, BOOL do_sectype);
+LOCAL	void	read_sectypes(SCSI *scgp, FILE *f);
+LOCAL	void	get_sectype(SCSI *scgp, long addr, char *st);
 #endif
 
-LOCAL	void	readc2_disk	__PR((SCSI *scgp, parm_t *parmp));
-LOCAL	void	readcx_disk	__PR((SCSI *scgp, parm_t *parmp));
-LOCAL	void	readpi_disk	__PR((SCSI *scgp, parm_t *parmp));
-LOCAL	int	fread_data	__PR((SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt));
+LOCAL	void	readc2_disk(SCSI *scgp, parm_t *parmp);
+LOCAL	void	readcx_disk(SCSI *scgp, parm_t *parmp);
+LOCAL	void	readpi_disk(SCSI *scgp, parm_t *parmp);
+LOCAL	int	fread_data(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt);
 #ifdef	CLONE_WRITE
-LOCAL	int	fread_2448	__PR((SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt));
-LOCAL	int	fread_2448_16	__PR((SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt));
-LOCAL	int	fread_2352	__PR((SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt));
-LOCAL	int	fread_2048	__PR((SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt));
-LOCAL	int	fread_lin	__PR((SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt));
+LOCAL	int	fread_2448(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt);
+LOCAL	int	fread_2448_16(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt);
+LOCAL	int	fread_2352(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt);
+LOCAL	int	fread_2048(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt);
+LOCAL	int	fread_lin(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt);
 #endif
-LOCAL	int	bits		__PR((int c));
-LOCAL	int	bitidx		__PR((int c));
-LOCAL	int	fread_c2	__PR((SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt));
+LOCAL	int	bits(int c);
+LOCAL	int	bitidx(int c);
+LOCAL	int	fread_c2(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt);
 
-LOCAL	int	fdata_null	__PR((rparm_t *rp, caddr_t bp, long addr, int cnt));
-LOCAL	int	fdata_c2	__PR((rparm_t *rp, caddr_t bp, long addr, int cnt));
+LOCAL	int	fdata_null(rparm_t *rp, caddr_t bp, long addr, int cnt);
+LOCAL	int	fdata_c2(rparm_t *rp, caddr_t bp, long addr, int cnt);
 
 #ifdef	used
-LOCAL	int read_scsi_g1	__PR((SCSI *scgp, caddr_t bp, long addr, int cnt));
+LOCAL	int read_scsi_g1(SCSI *scgp, caddr_t bp, long addr, int cnt);
 #endif
 
-EXPORT	int	write_scsi	__PR((SCSI *scgp, caddr_t bp, long addr, int cnt));
-EXPORT	int	write_g0	__PR((SCSI *scgp, caddr_t bp, long addr, int cnt));
-EXPORT	int	write_g1	__PR((SCSI *scgp, caddr_t bp, long addr, int cnt));
+EXPORT	int	write_scsi(SCSI *scgp, caddr_t bp, long addr, int cnt);
+EXPORT	int	write_g0(SCSI *scgp, caddr_t bp, long addr, int cnt);
+EXPORT	int	write_g1(SCSI *scgp, caddr_t bp, long addr, int cnt);
 
 #ifdef	used
-LOCAL	void	Xrequest_sense	__PR((SCSI *scgp));
+LOCAL	void	Xrequest_sense(SCSI *scgp);
 #endif
-LOCAL	int	read_retry	__PR((SCSI *scgp, caddr_t bp, long addr, long cnt,
+LOCAL	int	read_retry(SCSI *scgp, caddr_t bp, long addr, long cnt,
 					int (*rfunc)(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt),
-					rparm_t *rp));
-LOCAL	void	read_generic	__PR((SCSI *scgp, parm_t *parmp,
+					rparm_t *rp);
+LOCAL	void	read_generic(SCSI *scgp, parm_t *parmp,
 					int (*rfunc)(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt),
 					rparm_t *rp,
-					int (*dfunc)(rparm_t *rp, caddr_t bp, long addr, int cnt)
-));
-LOCAL	void	write_disk	__PR((SCSI *scgp, parm_t *parmp));
-LOCAL	int	choice		__PR((int n));
-LOCAL	void	ra		__PR((SCSI *scgp));
+					int (*dfunc)(rparm_t *rp, caddr_t bp, long addr, int cnt));
+LOCAL	void	write_disk(SCSI *scgp, parm_t *parmp);
+LOCAL	int	choice(int n);
+LOCAL	void	ra(SCSI *scgp);
 
-EXPORT	int	read_da		__PR((SCSI *scgp, caddr_t bp, long addr, int cnt, int framesize, int subcode));
-LOCAL	int	read_sectors	__PR((SCSI *scgp, void *p, long addr, int cnt));
-LOCAL	int	read_dvd_sectors __PR((SCSI *scgp, void *p, long addr, int cnt));
-EXPORT	int	read_cd		__PR((SCSI *scgp, caddr_t bp, long addr, int cnt, int framesize, int data, int subch));
+EXPORT	int	read_da(SCSI *scgp, caddr_t bp, long addr, int cnt, int framesize, int subcode);
+LOCAL	int	read_sectors(SCSI *scgp, void *p, long addr, int cnt);
+LOCAL	int	read_dvd_sectors(SCSI *scgp, void *p, long addr, int cnt);
+EXPORT	int	read_cd(SCSI *scgp, caddr_t bp, long addr, int cnt, int framesize, int data, int subch);
 
-LOCAL	void	oldmode		__PR((SCSI *scgp, int *errp, int *retrp));
-LOCAL	void	domode		__PR((SCSI *scgp, int err, int retr));
+LOCAL	void	oldmode(SCSI *scgp, int *errp, int *retrp);
+LOCAL	void	domode(SCSI *scgp, int err, int retr);
 
-LOCAL	void	qpto96		__PR((Uchar *sub, Uchar *subq, int dop));
-LOCAL	void	ovtime		__PR((SCSI *scgp));
-LOCAL	void	add_bad		__PR((long addr));
-LOCAL	void	print_bad	__PR((void));
-LOCAL	void	priv_warn	__PR((const char *what, const char *msg));
+LOCAL	void	qpto96(Uchar *sub, Uchar *subq, int dop);
+LOCAL	void	ovtime(SCSI *scgp);
+LOCAL	void	add_bad(long addr);
+LOCAL	void	print_bad(void);
+LOCAL	void	priv_warn(const char *what, const char *msg);
 
 struct timeval	starttime;
 struct timeval	stoptime;
@@ -270,13 +261,12 @@ BOOL	do_factor;
 
 struct	scsi_format_data fmt;
 
-/*XXX*/EXPORT	BOOL cvt_cyls() { return (FALSE); }
-/*XXX*/EXPORT	BOOL cvt_bcyls() { return (FALSE); }
-/*XXX*/EXPORT	void print_defect_list() {}
+/*XXX*/EXPORT	BOOL cvt_cyls(void) { return (FALSE); }
+/*XXX*/EXPORT	BOOL cvt_bcyls(void) { return (FALSE); }
+/*XXX*/EXPORT	void print_defect_list(void) {}
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 	error(_("Usage:\treadcd [options]\n"));
 	error(_("Options:\n"));
@@ -325,9 +315,7 @@ usage(ret)
 char	opts[]   = "debug#,d+,kdebug#,kd#,timeout#,quiet,q,verbose+,v+,Verbose+,V+,x+,xd#,silent,s,help,h,version,scanbus,dev*,scgopts*,sectors*,w,c2scan,cxscan,pi8scan,pifscan,plot,fulltoc,clone,edc-corr,noerror,nocorr,notrunc,retries#,factor,f*,speed#,ts&,spt#,overhead,meshpoints#";
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	char	*dev = NULL;
 	char	*scgopts = NULL;
@@ -375,7 +363,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -691,8 +679,7 @@ main(ac, av)
 }
 
 LOCAL void
-scg_openerr(errstr)
-	char	*errstr;
+scg_openerr(char *errstr)
 {
 	int	err = geterrno();
 
@@ -704,9 +691,7 @@ scg_openerr(errstr)
 }
 
 LOCAL int
-find_drive(scgp, dev)
-	SCSI	*scgp;
-	char	*dev;
+find_drive(SCSI *scgp, char *dev)
 {
 	int	ntarget;
 
@@ -749,8 +734,7 @@ find_drive(scgp, dev)
  * XXX Eine Loesung waere ein Abort Callback in SCSI *.
  */
 LOCAL void
-intr(sig)
-	int	sig;
+intr(int sig)
 {
 	didintr++;
 	exsig = sig;
@@ -759,9 +743,7 @@ intr(sig)
 
 /* ARGSUSED */
 LOCAL void
-exscsi(excode, arg)
-	int	excode;
-	void	*arg;
+exscsi(int excode, void *arg)
 {
 	struct exargs	*exp = (struct exargs *)arg;
 		int	i;
@@ -793,9 +775,7 @@ exscsi(excode, arg)
 
 #ifdef	__needed__
 LOCAL void
-excdr(excode, arg)
-	int	excode;
-	void	*arg;
+excdr(int excode, void *arg)
 {
 	exscsi(excode, arg);
 
@@ -809,7 +789,7 @@ excdr(excode, arg)
  * Return milliseconds since start time.
  */
 LOCAL int
-prstats()
+prstats(void)
 {
 	int	sec;
 	int	usec;
@@ -837,7 +817,7 @@ prstats()
  * Return milliseconds since start time, but be silent this time.
  */
 LOCAL int
-prstats_silent()
+prstats_silent(void)
 {
 	int	sec;
 	int	usec;
@@ -861,10 +841,7 @@ prstats_silent()
 }
 
 LOCAL void
-dorw(scgp, filename, sectors)
-	SCSI	*scgp;
-	char	*filename;
-	char	*sectors;
+dorw(SCSI *scgp, char *filename, char *sectors)
 {
 	parm_t	params;
 	char	*p = NULL;
@@ -944,8 +921,7 @@ dorw(scgp, filename, sectors)
 }
 
 LOCAL void
-doit(scgp)
-	SCSI	*scgp;
+doit(SCSI *scgp)
 {
 	int	i = 0;
 	parm_t	params;
@@ -989,9 +965,7 @@ doit(scgp)
 }
 
 LOCAL void
-read_disk(scgp, parmp)
-	SCSI	*scgp;
-	parm_t	*parmp;
+read_disk(SCSI *scgp, parm_t *parmp)
 {
 	rparm_t	rp;
 
@@ -1010,15 +984,13 @@ read_disk(scgp, parmp)
 
 #ifdef	CLONE_WRITE
 LOCAL void
-readcd_disk(scgp, parmp)
-	SCSI	*scgp;
-	parm_t	*parmp;
+readcd_disk(SCSI *scgp, parm_t *parmp)
 {
 	rparm_t	rp;
 	int	osecsize = 2048;
 	int	oerr = 0;
 	int	oretr = 10;
-	int	(*funcp)__PR((SCSI *_scgp, rparm_t *_rp, caddr_t bp, long addr, int cnt));
+	int	(*funcp)(SCSI *_scgp, rparm_t *_rp, caddr_t bp, long addr, int cnt);
 
 	scgp->silent++;
 	if (read_capacity(scgp) >= 0)
@@ -1072,9 +1044,7 @@ readcd_disk(scgp, parmp)
 
 /* ARGSUSED */
 LOCAL void
-read_lin(scgp, parmp)
-	SCSI	*scgp;
-	parm_t	*parmp;
+read_lin(SCSI *scgp, parm_t *parmp)
 {
 	parm_t	parm;
 	rparm_t	rp;
@@ -1098,9 +1068,7 @@ read_lin(scgp, parmp)
 }
 
 LOCAL int
-read_secheader(scgp, addr)
-	SCSI	*scgp;
-	long	addr;
+read_secheader(SCSI *scgp, long addr)
 {
 	rparm_t	rp;
 	int	osecsize = 2048;
@@ -1136,10 +1104,7 @@ read_secheader(scgp, addr)
 
 /* ARGSUSED */
 LOCAL int
-read_ftoc(scgp, parmp, do_sectype)
-	SCSI	*scgp;
-	parm_t	*parmp;
-	BOOL	do_sectype;
+read_ftoc(SCSI *scgp, parm_t *parmp, BOOL do_sectype)
 {
 	FILE	*f;
 	int	i;
@@ -1230,9 +1195,7 @@ itworked:
 }
 
 LOCAL void
-read_sectypes(scgp, f)
-	SCSI	*scgp;
-	FILE	*f;
+read_sectypes(SCSI *scgp, FILE *f)
 {
 	char	sect;
 
@@ -1254,10 +1217,7 @@ read_sectypes(scgp, f)
 }
 
 LOCAL void
-get_sectype(scgp, addr, st)
-	SCSI	*scgp;
-	long	addr;
-	char	*st;
+get_sectype(SCSI *scgp, long addr, char *st)
 {
 	char	*synchdr = "\0\377\377\377\377\377\377\377\377\377\377\0";
 	int	sectype = SECT_AUDIO;
@@ -1334,9 +1294,7 @@ get_sectype(scgp, addr, st)
 char	zeroblk[512];
 
 LOCAL void
-readc2_disk(scgp, parmp)
-	SCSI	*scgp;
-	parm_t	*parmp;
+readc2_disk(SCSI *scgp, parm_t *parmp)
 {
 	rparm_t	rp;
 	int	osecsize = 2048;
@@ -1383,9 +1341,7 @@ readc2_disk(scgp, parmp)
 
 
 LOCAL void
-readcx_disk(scgp, parmp)
-	SCSI	*scgp;
-	parm_t	*parmp;
+readcx_disk(SCSI *scgp, parm_t *parmp)
 {
 	long			addr = 0L;
 	long			end = 0L;
@@ -1485,9 +1441,7 @@ readcx_disk(scgp, parmp)
 
 
 LOCAL void
-readpi_disk(scgp, parmp)
-	SCSI	*scgp;
-	parm_t	*parmp;
+readpi_disk(SCSI *scgp, parm_t *parmp)
 {
 	long			addr = 0L;
 	long			end = 0L;
@@ -1577,24 +1531,14 @@ readpi_disk(scgp, parmp)
 
 /* ARGSUSED */
 LOCAL int
-fread_data(scgp, rp, bp, addr, cnt)
-	SCSI	*scgp;
-	rparm_t	*rp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+fread_data(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt)
 {
 	return (read_g1(scgp, bp, addr, cnt));
 }
 
 #ifdef	CLONE_WRITE
 LOCAL int
-fread_2448(scgp, rp, bp, addr, cnt)
-	SCSI	*scgp;
-	rparm_t	*rp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+fread_2448(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt)
 {
 	if (rp->ismmc) {
 		return (read_cd(scgp, bp, addr, cnt, rp->secsize,
@@ -1610,12 +1554,7 @@ fread_2448(scgp, rp, bp, addr, cnt)
 }
 
 LOCAL int
-fread_2448_16(scgp, rp, bp, addr, cnt)
-	SCSI	*scgp;
-	rparm_t	*rp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+fread_2448_16(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt)
 {
 
 	if (rp->ismmc) {
@@ -1658,12 +1597,7 @@ fread_2448_16(scgp, rp, bp, addr, cnt)
 }
 
 LOCAL int
-fread_2352(scgp, rp, bp, addr, cnt)
-	SCSI	*scgp;
-	rparm_t	*rp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+fread_2352(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt)
 {
 	if (rp->ismmc) {
 		return (read_cd(scgp, bp, addr, cnt, rp->secsize,
@@ -1686,12 +1620,7 @@ fread_2352(scgp, rp, bp, addr, cnt)
  */
 int edc_OK = 0;
 LOCAL int
-fread_2048(scgp, rp, bp, addr, cnt)
-	SCSI	*scgp;
-	rparm_t	*rp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+fread_2048(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt)
 {
 	int	ret;
 	char	*from;
@@ -1735,12 +1664,7 @@ fread_2048(scgp, rp, bp, addr, cnt)
 }
 
 LOCAL int
-fread_lin(scgp, rp, bp, addr, cnt)
-	SCSI	*scgp;
-	rparm_t	*rp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+fread_lin(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt)
 {
 	if (addr != ULONG_C(0xF0000000))
 		addr = ULONG_C(0xFFFFFFFF);
@@ -1754,8 +1678,7 @@ fread_lin(scgp, rp, bp, addr, cnt)
 #endif	/* CLONE_WRITE */
 
 LOCAL int
-bits(c)
-	int	c;
+bits(int c)
 {
 	int	n = 0;
 
@@ -1779,8 +1702,7 @@ bits(c)
 }
 
 LOCAL int
-bitidx(c)
-	int	c;
+bitidx(int c)
 {
 	if (c & 0x80)
 		return (0);
@@ -1802,12 +1724,7 @@ bitidx(c)
 }
 
 LOCAL int
-fread_c2(scgp, rp, bp, addr, cnt)
-	SCSI	*scgp;
-	rparm_t	*rp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+fread_c2(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt)
 {
 	if (rp->ismmc) {
 		return (read_cd(scgp, bp, addr, cnt, rp->secsize,
@@ -1825,21 +1742,13 @@ fread_c2(scgp, rp, bp, addr, cnt)
 
 /* ARGSUSED */
 LOCAL int
-fdata_null(rp, bp, addr, cnt)
-	rparm_t	*rp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+fdata_null(rparm_t *rp, caddr_t bp, long addr, int cnt)
 {
 	return (0);
 }
 
 LOCAL int
-fdata_c2(rp, bp, addr, cnt)
-	rparm_t	*rp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+fdata_c2(rparm_t *rp, caddr_t bp, long addr, int cnt)
 {
 	int	i;
 	int	j;
@@ -1870,11 +1779,7 @@ fdata_c2(rp, bp, addr, cnt)
 
 #ifdef	used
 LOCAL int
-read_scsi_g1(scgp, bp, addr, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+read_scsi_g1(SCSI *scgp, caddr_t bp, long addr, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1899,11 +1804,7 @@ read_scsi_g1(scgp, bp, addr, cnt)
 #define	G0_MAXADDR	0x1FFFFFL
 
 EXPORT int
-write_scsi(scgp, bp, addr, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+write_scsi(SCSI *scgp, caddr_t bp, long addr, int cnt)
 {
 	if (addr <= G0_MAXADDR)
 		return (write_g0(scgp, bp, addr, cnt));
@@ -1912,11 +1813,7 @@ write_scsi(scgp, bp, addr, cnt)
 }
 
 EXPORT int
-write_g0(scgp, bp, addr, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+write_g0(SCSI *scgp, caddr_t bp, long addr, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1940,11 +1837,7 @@ write_g0(scgp, bp, addr, cnt)
 }
 
 EXPORT int
-write_g1(scgp, bp, addr, cnt)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
+write_g1(SCSI *scgp, caddr_t bp, long addr, int cnt)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -1969,8 +1862,7 @@ write_g1(scgp, bp, addr, cnt)
 
 #ifdef	used
 LOCAL void
-Xrequest_sense(scgp)
-	SCSI	*scgp;
+Xrequest_sense(SCSI *scgp)
 {
 	char	sense_buf[32];
 	struct	scg_cmd ocmd;
@@ -2010,13 +1902,9 @@ Xrequest_sense(scgp)
 #endif
 
 LOCAL int
-read_retry(scgp, bp, addr, cnt, rfunc, rp)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	long	cnt;
-	int	(*rfunc)__PR((SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt));
-	rparm_t	*rp;
+read_retry(SCSI *scgp, caddr_t bp, long addr, long cnt,
+		int (*rfunc)(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt),
+		rparm_t *rp)
 {
 /*	int	secsize = scgp->cap->c_bsize;*/
 	int	secsize = rp->secsize;
@@ -2119,12 +2007,10 @@ read_retry(scgp, bp, addr, cnt, rfunc, rp)
 }
 
 LOCAL void
-read_generic(scgp, parmp, rfunc, rp, dfunc)
-	SCSI	*scgp;
-	parm_t	*parmp;
-	int	(*rfunc)__PR((SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt));
-	rparm_t	*rp;
-	int	(*dfunc)__PR((rparm_t *rp, caddr_t bp, long addr, int cnt));
+read_generic(SCSI *scgp, parm_t *parmp,
+		int (*rfunc)(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt),
+		rparm_t *rp,
+		int (*dfunc)(rparm_t *rp, caddr_t bp, long addr, int cnt))
 {
 	char	filename[512];
 	char	*defname = NULL;
@@ -2341,9 +2227,7 @@ out:
 }
 
 LOCAL void
-write_disk(scgp, parmp)
-	SCSI	*scgp;
-	parm_t	*parmp;
+write_disk(SCSI *scgp, parm_t *parmp)
 {
 	char	filename[512];
 	char	*defname = "disk.out";
@@ -2442,16 +2326,15 @@ write_disk(scgp, parmp)
 }
 
 LOCAL int
-choice(n)
-	int	n;
+choice(int n)
 {
 #if	defined(HAVE_DRAND48)
-	extern	double	drand48 __PR((void));
+	extern	double	drand48(void);
 
 	return (drand48() * n);
 #else
 #	if	defined(HAVE_RAND)
-	extern	int	rand __PR((void));
+	extern	int	rand(void);
 
 	return (rand() % n);
 #	else
@@ -2461,8 +2344,7 @@ choice(n)
 }
 
 LOCAL void
-ra(scgp)
-	SCSI	*scgp;
+ra(SCSI *scgp)
 {
 /*	char	filename[512];*/
 	FILE	*f;
@@ -2490,13 +2372,7 @@ ra(scgp)
 				(cdb)->count[2] = (len) & 0xFF)
 
 EXPORT int
-read_da(scgp, bp, addr, cnt, framesize, subcode)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
-	int	framesize;
-	int	subcode;
+read_da(SCSI *scgp, caddr_t bp, long addr, int cnt, int framesize, int subcode)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -2521,11 +2397,7 @@ read_da(scgp, bp, addr, cnt, framesize, subcode)
 }
 
 LOCAL int
-read_sectors(scgp, p, addr, cnt)
-	SCSI	*scgp;
-	void	*p;
-	long	addr;
-	int	cnt;
+read_sectors(SCSI *scgp, void *p, long addr, int cnt)
 {
 	int	csize;
 	int	clusters;
@@ -2555,11 +2427,7 @@ read_sectors(scgp, p, addr, cnt)
 }
 
 LOCAL int
-read_dvd_sectors(scgp, p, addr, cnt)
-	SCSI	*scgp;
-	void	*p;
-	long	addr;
-	int	cnt;
+read_dvd_sectors(SCSI *scgp, void *p, long addr, int cnt)
 {
 	int	csize;
 	int	clusters;
@@ -2589,8 +2457,7 @@ read_dvd_sectors(scgp, p, addr, cnt)
 }
 
 LOCAL BOOL
-mmc_isplextor(scgp)
-	SCSI	*scgp;
+mmc_isplextor(SCSI *scgp)
 {
 	if (scgp->inq != NULL &&
 			strncmp(scgp->inq->inq_vendor_info, "PLEXTOR", 7) == 0) {
@@ -2600,8 +2467,7 @@ mmc_isplextor(scgp)
 }
 
 LOCAL int
-plextor_init_cx_scan(scgp)
-	SCSI	*scgp;
+plextor_init_cx_scan(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -2625,8 +2491,7 @@ plextor_init_cx_scan(scgp)
 }
 
 LOCAL int
-plextor_init_pi8_scan(scgp)
-	SCSI	*scgp;
+plextor_init_pi8_scan(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -2651,8 +2516,7 @@ plextor_init_pi8_scan(scgp)
 }
 
 LOCAL int
-plextor_init_pif_scan(scgp)
-	SCSI	*scgp;
+plextor_init_pif_scan(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -2677,8 +2541,7 @@ plextor_init_pif_scan(scgp)
 }
 
 LOCAL int
-nec_init_cx_scan(scgp)
-	SCSI	*scgp;
+nec_init_cx_scan(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 	int		ret;
@@ -2721,11 +2584,7 @@ nec_init_cx_scan(scgp)
 }
 
 LOCAL int
-plextor_scan_one_interval(scgp, pe, addr, p)
-	SCSI*		scgp;
-	cxerror_t	*pe;
-	long		addr;
-	void		*p;
+plextor_scan_one_interval(SCSI *scgp, cxerror_t *pe, long addr, void *p)
 {
 	int	i;
 
@@ -2736,11 +2595,7 @@ plextor_scan_one_interval(scgp, pe, addr, p)
 }
 
 LOCAL int
-plextor_scan_one_dvd_interval(scgp, pe, addr, p)
-	SCSI*		scgp;
-	cxerror_t	*pe;
-	long		addr;
-	void		*p;
+plextor_scan_one_dvd_interval(SCSI *scgp, cxerror_t *pe, long addr, void *p)
 {
 	int	i;
 
@@ -2755,11 +2610,7 @@ plextor_scan_one_dvd_interval(scgp, pe, addr, p)
 
 /* ARGSUSED */
 LOCAL int
-nec_scan_one_interval(scgp, pe, addr, p)
-	SCSI		*scgp;
-	cxerror_t	*pe;
-	long		addr;
-	void		*p;
+nec_scan_one_interval(SCSI *scgp, cxerror_t *pe, long addr, void *p)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 	Uchar		data[8];
@@ -2791,8 +2642,7 @@ nec_scan_one_interval(scgp, pe, addr, p)
 }
 
 LOCAL int
-plextor_end_scan(scgp)
-	SCSI	*scgp;
+plextor_end_scan(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -2812,8 +2662,7 @@ plextor_end_scan(scgp)
 }
 
 LOCAL int
-nec_end_scan(scgp)
-	SCSI	*scgp;
+nec_end_scan(SCSI *scgp)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 	char		data[8];
@@ -2836,10 +2685,7 @@ nec_end_scan(scgp)
 }
 
 LOCAL int
-plextor_read_cx_values(scgp, pe, dopi)
-	SCSI		*scgp;
-	cxerror_t	*pe;
-	BOOL		dopi;
+plextor_read_cx_values(SCSI *scgp, cxerror_t *pe, BOOL dopi)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 	char		data[52];
@@ -2879,14 +2725,8 @@ plextor_read_cx_values(scgp, pe, dopi)
 }
 
 EXPORT int
-read_cd(scgp, bp, addr, cnt, framesize, data, subch)
-	SCSI	*scgp;
-	caddr_t	bp;
-	long	addr;
-	int	cnt;
-	int	framesize;
-	int	data;
-	int	subch;
+read_cd(SCSI *scgp, caddr_t bp, long addr, int cnt, int framesize, int data,
+		int subch)
 {
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
@@ -2911,10 +2751,7 @@ read_cd(scgp, bp, addr, cnt, framesize, data, subch)
 }
 
 LOCAL void
-oldmode(scgp, errp, retrp)
-	SCSI	*scgp;
-	int	*errp;
-	int	*retrp;
+oldmode(SCSI *scgp, int *errp, int *retrp)
 {
 	Uchar	mode[0x100];
 	Uchar	cmode[0x100];
@@ -2951,10 +2788,7 @@ oldmode(scgp, errp, retrp)
 }
 
 LOCAL void
-domode(scgp, err, retr)
-	SCSI	*scgp;
-	int	err;
-	int	retr;
+domode(SCSI *scgp, int err, int retr)
 {
 	Uchar	mode[0x100];
 	Uchar	cmode[0x100];
@@ -3011,8 +2845,8 @@ domode(scgp, err, retr)
 
 
 /*--------------------------------------------------------------------------*/
-LOCAL	void	qpto96		__PR((Uchar *sub, Uchar *subq, int dop));
-/*EXPORT	void	qpto96		__PR((Uchar *sub, Uchar *subq, int dop));*/
+LOCAL	void	qpto96(Uchar *sub, Uchar *subq, int dop);
+/*EXPORT	void	qpto96(Uchar *sub, Uchar *subq, int dop);*/
 /*
  * Q-Sub auf 96 Bytes blähen und P-Sub addieren
  *
@@ -3020,10 +2854,7 @@ LOCAL	void	qpto96		__PR((Uchar *sub, Uchar *subq, int dop));
  */
 LOCAL void
 /*EXPORT void*/
-qpto96(sub, subqptr, dop)
-	Uchar	*sub;
-	Uchar	*subqptr;
-	int	dop;
+qpto96(Uchar *sub, Uchar *subqptr, int dop)
 {
 	Uchar	tmp[16];
 	Uchar	*p;
@@ -3081,8 +2912,7 @@ qpto96(sub, subqptr, dop)
 /*--------------------------------------------------------------------------*/
 
 LOCAL void
-ovtime(scgp)
-	SCSI	*scgp;
+ovtime(SCSI *scgp)
 {
 	register int	i;
 
@@ -3156,8 +2986,7 @@ int	nbad;
 int	maxbad;
 
 LOCAL void
-add_bad(addr)
-	long	addr;
+add_bad(long addr)
 {
 	if (maxbad == 0) {
 		maxbad = BAD_INC;
@@ -3175,7 +3004,7 @@ add_bad(addr)
 }
 
 LOCAL void
-print_bad()
+print_bad(void)
 {
 	int	i;
 
@@ -3191,9 +3020,7 @@ print_bad()
 }
 
 LOCAL void
-priv_warn(what, msg)
-	const char	*what;
-	const char	*msg;
+priv_warn(const char *what, const char *msg)
 {
 	errmsgno(EX_BAD, "Insufficient '%s' privileges. %s\n", what, msg);
 }

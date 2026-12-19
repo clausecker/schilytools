@@ -38,20 +38,19 @@ struct disk {
 	int	dummy;
 };
 
-LOCAL	char	*skipwhite	__PR((const char *));
-LOCAL	void	prt_std		__PR((char *, long, long, long, struct disk *));
-EXPORT	BOOL	cvt_std		__PR((char *, long *, long, long, struct disk *));
-extern	BOOL	getvalue	__PR((char *, long *, long, long,
+LOCAL	char	*skipwhite(const char *);
+LOCAL	void	prt_std(char *, long, long, long, struct disk *);
+EXPORT	BOOL	cvt_std(char *, long *, long, long, struct disk *);
+extern	BOOL	getvalue(char *, long *, long, long,
 				void (*)(char *, long, long, long, struct disk *),
 				BOOL (*)(char *, long *, long, long, struct disk *),
-				struct disk *));
-extern	BOOL	getlong		__PR((char *, long *, long, long));
-extern	BOOL	getint		__PR((char *, int *, int, int));
-extern	BOOL	yes		__PR((char *, ...));
+				struct disk *);
+extern	BOOL	getlong(char *, long *, long, long);
+extern	BOOL	getint(char *, int *, int, int);
+extern	BOOL	yes(char *, ...);
 
 LOCAL char *
-skipwhite(s)
-		const char	*s;
+skipwhite(const char *s)
 {
 	register const Uchar	*p = (const Uchar *)s;
 
@@ -65,12 +64,7 @@ skipwhite(s)
 
 /* ARGSUSED */
 EXPORT BOOL
-cvt_std(linep, lp, mini, maxi, dp)
-	char	*linep;
-	long	*lp;
-	long	mini;
-	long	maxi;
-	struct disk	*dp;
+cvt_std(char *linep, long *lp, long mini, long maxi, struct disk *dp)
 {
 	long	l	= -1L;
 
@@ -112,25 +106,16 @@ cvt_std(linep, lp, mini, maxi, dp)
 
 /* ARGSUSED */
 LOCAL void
-prt_std(s, l, mini, maxi, dp)
-	char	*s;
-	long	l;
-	long	mini;
-	long	maxi;
-	struct disk *dp;
+prt_std(char *s, long l, long mini, long maxi, struct disk *dp)
 {
 	printf("%s %ld (%ld - %ld)/<cr>:", s, l, mini, maxi);
 }
 
 EXPORT BOOL
-getvalue(s, lp, mini, maxi, prt, cvt, dp)
-	char	*s;
-	long	*lp;
-	long	mini;
-	long	maxi;
-	void	(*prt) __PR((char *, long, long, long, struct disk *));
-	BOOL	(*cvt) __PR((char *, long *, long, long, struct disk *));
-	struct disk	*dp;
+getvalue(char *s, long *lp, long mini, long maxi,
+		void (*prt)(char *, long, long, long, struct disk *),
+		BOOL (*cvt)(char *, long *, long, long, struct disk *),
+		struct disk *dp)
 {
 	char	line[128];
 	char	*linep;
@@ -160,21 +145,13 @@ getvalue(s, lp, mini, maxi, prt, cvt, dp)
 }
 
 EXPORT BOOL
-getlong(s, lp, mini, maxi)
-	char	*s;
-	long	*lp;
-	long	mini;
-	long	maxi;
+getlong(char *s, long *lp, long mini, long maxi)
 {
 	return (getvalue(s, lp, mini, maxi, prt_std, cvt_std, (void *)0));
 }
 
 EXPORT BOOL
-getint(s, ip, mini, maxi)
-	char	*s;
-	int	*ip;
-	int	mini;
-	int	maxi;
+getint(char *s, int *ip, int mini, int maxi)
 {
 	long	l = *ip;
 	BOOL	ret;
@@ -185,25 +162,14 @@ getint(s, ip, mini, maxi)
 }
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT BOOL
 yes(char *form, ...)
-#else
-EXPORT BOOL
-yes(form, va_alist)
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	char okbuf[10];
 
 again:
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	printf("%r", form, args);
 	va_end(args);
 	flush();
