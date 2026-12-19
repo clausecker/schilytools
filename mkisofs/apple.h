@@ -2,6 +2,7 @@
 /*
  *      Copyright (c) 1997, 1998, 1999, 2000 James Pearson
  *	Copyright (c) 2004 J. Schilling
+ *	Copyright (c) 2026 the schilytools team
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -260,6 +261,7 @@ typedef struct {
 
 #define	MB_NAMELEN 63		/* maximum legal Mac file name length */
 #define	MB_SIZE 128
+#define	MB_VERS2 129		/* minimum uploadvers for MacBinary II */
 
 /*
  * Format of a bin file:

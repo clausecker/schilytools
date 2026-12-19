@@ -7,6 +7,7 @@ static	UConst char sccsid[] =
 /*
  *      Copyright (c) 1997, 1998, 1999, 2000 James Pearson
  *	Copyright (c) 2000-2019 J. Schilling
+ *	Copyright (c) 2026 the schilytools team
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -125,6 +126,7 @@ LOCAL	int	hfs_num;	/* number of file types */
 LOCAL	char	p_buf[PATH_MAX]; /* info working buffer */
 LOCAL	FILE	*p_fp = NULL;	/* probe File pointer */
 LOCAL	int	p_num = 0;	/* probe bytes read */
+LOCAL	off_t	p_size = 0;	/* probe file size */
 LOCAL	unsigned int hselect;	/* type of HFS file selected */
 
 struct hfs_type {	/* Types of various HFS Unix files */
@@ -781,6 +783,11 @@ get_mb_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 	hfsdirent	*hfs_ent;
 	dir_ent		*s_entry1;
 	int		i;
+	off_t		headlen;
+	off_t		doff;
+	off_t		roff;
+	off_t		dsize;
+	off_t		rsize;
 
 #ifdef TEST_CODE
 	unsigned short	crc_file,
@@ -837,6 +844,25 @@ get_mb_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 		for (i = 0; i < 4; i++)
 			if (info->type[i] == 0 || info->auth[i] == 0)
 				return (TYPE_NONE);
+
+		/*
+		 * Check that the declared fork sizes (accounting for any
+		 * MacBinary II/III secondary header) fit within the host file.
+		 */
+		headlen = (info->uploadvers >= MB_VERS2) ?
+			(off_t)(unsigned short)d_getw(info->headlen) : (off_t)0;
+		doff = (off_t)MB_SIZE + ROUND_UP(headlen, (off_t)MB_SIZE);
+		dsize = (off_t)(UInt32_t)d_getl(info->dflen);
+		rsize = (off_t)(UInt32_t)d_getl(info->rflen);
+		if (dsize < 0 || rsize < 0 || doff > p_size ||
+		    dsize > p_size - doff)
+			return (TYPE_NONE);
+		if (rsize > 0) {
+			roff = doff + ROUND_UP(dsize, (off_t)MB_SIZE);
+			if (roff < doff || roff > p_size ||
+			    rsize > p_size - roff)
+				return (TYPE_NONE);
+		}
 	} else {
 		/* we have a vaild MacBinary file, so fill in the bits */
 
@@ -881,12 +907,17 @@ get_mb_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 			(char *)(info->name), MIN(HFS_MAX_FLEN, info->nlen));
 
 		/* set correct fork sizes */
-		hfs_ent->u.file.dsize = d_getl(info->dflen);
-		hfs_ent->u.file.rsize = d_getl(info->rflen);
+		headlen = (info->uploadvers >= MB_VERS2) ?
+			(off_t)(unsigned short)d_getw(info->headlen) : (off_t)0;
+		doff = (off_t)MB_SIZE + ROUND_UP(headlen, (off_t)MB_SIZE);
+		dsize = (off_t)(UInt32_t)d_getl(info->dflen);
+		rsize = (off_t)(UInt32_t)d_getl(info->rflen);
+		hfs_ent->u.file.dsize = (unsigned long)dsize;
+		hfs_ent->u.file.rsize = (unsigned long)rsize;
 
 		/* update directory entries for data fork */
 		s_entry->size = hfs_ent->u.file.dsize;
-		s_entry->hfs_off = MB_SIZE;
+		s_entry->hfs_off = doff;
 		set_733((char *)s_entry->isorec.size, s_entry->size);
 
 		/*
@@ -894,7 +925,7 @@ get_mb_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 		 * MB_SIZE)
 		 */
 		s_entry1->size = hfs_ent->u.file.rsize;
-		s_entry1->hfs_off = MB_SIZE + ROUND_UP(hfs_ent->u.file.dsize, MB_SIZE);
+		s_entry1->hfs_off = doff + ROUND_UP(dsize, (off_t)MB_SIZE);
 		set_733((char *)s_entry1->isorec.size, s_entry1->size);
 	}
 
@@ -2166,15 +2197,19 @@ get_hfs_rname(char *wname, char *dname, char *rname)
 					/* can't open it, then give up */
 					return (TYPE_NONE);
 				} else {
-					if ((p_num = read(p_fd, p_buf,
+					struct stat	p_st;
+
+					if (fstat(p_fd, &p_st) < 0 ||
+					    (p_num = read(p_fd, p_buf,
 							sizeof (p_buf))) <= 0) {
 						/*
-						 * can't read, or zero length
-						 * - give up
+						 * can't stat/read, or zero
+						 * length - give up
 						 */
 						close(p_fd);
 						return (TYPE_NONE);
 					}
+					p_size = p_st.st_size;
 					/* get file pointer file */
 					p_fp = fdopen(p_fd, "rb");
 					if (p_fp == NULL) {
