@@ -103,15 +103,12 @@ static	UConst char sccsid[] =
 #define	errmsgno		_errmsgno
 #define	errmsgstr		strerror
 
-LOCAL	int _niread	__PR((int f, void *buf, int count));
-LOCAL	int _niwrite	__PR((int f, void *buf, int count));
-LOCAL	int errmsgno	__PR((int, const char *, ...));
+LOCAL	int _niread(int f, void *buf, int count);
+LOCAL	int _niwrite(int f, void *buf, int count);
+LOCAL	int errmsgno(int, const char *, ...);
 
 LOCAL int
-_niread(f, buf, count)
-	int	f;
-	void	*buf;
-	int	count;
+_niread(int f, void *buf, int count)
 {
 	int ret;
 
@@ -121,10 +118,7 @@ _niread(f, buf, count)
 }
 
 LOCAL int
-_niwrite(f, buf, count)
-	int	f;
-	void	*buf;
-	int	count;
+_niwrite(int f, void *buf, int count)
 {
 	int ret;
 
@@ -142,14 +136,7 @@ _niwrite(f, buf, count)
 
 /* VARARGS2 */
 LOCAL int
-#ifdef	PROTOTYPES
 errmsgno(int err, const char *msg, ...)
-#else
-errmsgno(err, msg, va_alist)
-	int	err;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ret;
@@ -172,11 +159,7 @@ errmsgno(err, msg, va_alist)
 			return (ret);
 	}
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	ret = vfprintf(stderr, msg, args);
 	va_end(args);
 	return (ret);
@@ -191,75 +174,72 @@ errmsgno(err, msg, va_alist)
 LOCAL	BOOL	rmt_debug;
 LOCAL	const char *rmt_program;
 LOCAL	const char *rsh_program;
-LOCAL	int	(*rmt_errmsgno)		__PR((int, const char *, ...))	= errmsgno;
-LOCAL	void	(*rmt_exit)		__PR((int))			= exit;
+LOCAL	int	(*rmt_errmsgno)(int, const char *, ...)	= errmsgno;
+LOCAL	void	(*rmt_exit)(int)			= exit;
 
-EXPORT	void	rmtinit			__PR((int (*errmsgn)(int, const char *, ...),
-						void (*eexit)(int)));
-EXPORT	int	rmtdebug		__PR((int dlevel));
-EXPORT	const char *rmtrmt		__PR((const char *rmt_name));
-EXPORT	const char *rmtrsh		__PR((const char *rsh_name));
-EXPORT	char	*rmtfilename		__PR((char *name));
-EXPORT	char	*rmthostname		__PR((char *hostname, int hnsize, char *rmtspec));
-EXPORT	int	rmtgetconn		__PR((char *host, int trsize, int excode));
+EXPORT	void	rmtinit(int (*errmsgn)(int, const char *, ...),
+						void (*eexit)(int));
+EXPORT	int	rmtdebug(int dlevel);
+EXPORT	const char *rmtrmt(const char *rmt_name);
+EXPORT	const char *rmtrsh(const char *rsh_name);
+EXPORT	char	*rmtfilename(char *name);
+EXPORT	char	*rmthostname(char *hostname, int hnsize, char *rmtspec);
+EXPORT	int	rmtgetconn(char *host, int trsize, int excode);
 
 #ifdef	USE_REMOTE
-LOCAL	void	rmtabrt			__PR((int sig));
-LOCAL	BOOL	okuser			__PR((char *name));
-LOCAL	void	rmtoflags		__PR((int fmode, char *cmode));
-EXPORT	int	rmtopen			__PR((int fd, char *fname, int fmode));
-EXPORT	int	rmtclose		__PR((int fd));
-EXPORT	int	rmtread			__PR((int fd, char *buf, int count));
-EXPORT	int	rmtwrite		__PR((int fd, char *buf, int count));
-EXPORT	off_t	rmtseek			__PR((int fd, off_t offset, int whence));
-EXPORT	int	rmtioctl		__PR((int fd, int cmd, int count));
-LOCAL	int	rmtmapold		__PR((int cmd));
-LOCAL	int	rmtmapnew		__PR((int cmd));
-LOCAL	Llong	rmtxgstatus		__PR((int fd, int cmd));
-LOCAL	int	rmt_v1_status		__PR((int fd, struct rmtget *mtp));
-LOCAL	int	rmt_v0_status		__PR((int fd, struct mtget *mtp));
-EXPORT	int	rmxtstatus		__PR((int fd, struct rmtget *mtp));
-EXPORT	int	rmtstatus		__PR((int fd, struct mtget *mtp));
-LOCAL	Llong	rmtcmd			__PR((int fd, char *name, char *cbuf));
-LOCAL	void	rmtsendcmd		__PR((int fd, char *name, char *cbuf));
-LOCAL	int	rmtfillrdbuf		__PR((int fd));
-LOCAL	int	rmtreadchar		__PR((int fd, char *cp));
-LOCAL	int	rmtreadbuf		__PR((int fd, char *buf, int count));
-LOCAL	int	rmtgetline		__PR((int fd, char *line, int count));
-LOCAL	Llong	rmtgetstatus		__PR((int fd, char *name));
-LOCAL	int	rmtaborted		__PR((int fd));
-EXPORT	void	_rmtg2mtg		__PR((struct mtget *mtp, struct rmtget *rmtp));
-EXPORT	int	_mtg2rmtg		__PR((struct rmtget *rmtp, struct mtget *mtp));
+LOCAL	void	rmtabrt(int sig);
+LOCAL	BOOL	okuser(char *name);
+LOCAL	void	rmtoflags(int fmode, char *cmode);
+EXPORT	int	rmtopen(int fd, char *fname, int fmode);
+EXPORT	int	rmtclose(int fd);
+EXPORT	int	rmtread(int fd, char *buf, int count);
+EXPORT	int	rmtwrite(int fd, char *buf, int count);
+EXPORT	off_t	rmtseek(int fd, off_t offset, int whence);
+EXPORT	int	rmtioctl(int fd, int cmd, int count);
+LOCAL	int	rmtmapold(int cmd);
+LOCAL	int	rmtmapnew(int cmd);
+LOCAL	Llong	rmtxgstatus(int fd, int cmd);
+LOCAL	int	rmt_v1_status(int fd, struct rmtget *mtp);
+LOCAL	int	rmt_v0_status(int fd, struct mtget *mtp);
+EXPORT	int	rmxtstatus(int fd, struct rmtget *mtp);
+EXPORT	int	rmtstatus(int fd, struct mtget *mtp);
+LOCAL	Llong	rmtcmd(int fd, char *name, char *cbuf);
+LOCAL	void	rmtsendcmd(int fd, char *name, char *cbuf);
+LOCAL	int	rmtfillrdbuf(int fd);
+LOCAL	int	rmtreadchar(int fd, char *cp);
+LOCAL	int	rmtreadbuf(int fd, char *buf, int count);
+LOCAL	int	rmtgetline(int fd, char *line, int count);
+LOCAL	Llong	rmtgetstatus(int fd, char *name);
+LOCAL	int	rmtaborted(int fd);
+EXPORT	void	_rmtg2mtg(struct mtget *mtp, struct rmtget *rmtp);
+EXPORT	int	_mtg2rmtg(struct rmtget *rmtp, struct mtget *mtp);
 #ifdef	USE_RCMD_RSH
-LOCAL	int	_rcmdrsh		__PR((char **ahost, int inport,
+LOCAL	int	_rcmdrsh(char **ahost, int inport,
 						const char *locuser,
 						const char *remuser,
 						const char *cmd,
-						const char *rsh));
+						const char *rsh);
 #if	defined(HAVE_SOLARIS_PPRIV) || defined(HAVE_LINUX_CAPS)
-LOCAL	BOOL	ppriv_ok		__PR((void));
+LOCAL	BOOL	ppriv_ok(void);
 #endif
 #endif
 
 #endif
 
 EXPORT void
-rmtinit(errmsgn, eexit)
-	int	(*errmsgn) __PR((int, const char *, ...));
-	void	(*eexit)   __PR((int));
+rmtinit(int (*errmsgn)(int, const char *, ...), void (*eexit)(int))
 {
 	rmt_errmsgno = errmsgn;
-	if (rmt_errmsgno == (int (*)  __PR((int, const char *, ...)))0)
+	if (rmt_errmsgno == (int (*)(int, const char *, ...))0)
 		rmt_errmsgno = errmsgno;
 
 	rmt_exit = eexit;
-	if (rmt_exit == (void (*) __PR((int)))0)
+	if (rmt_exit == (void (*)(int))0)
 		rmt_exit = exit;
 }
 
 EXPORT int
-rmtdebug(dlevel)
-	int	dlevel;
+rmtdebug(int dlevel)
 {
 	int	odebug = rmt_debug;
 
@@ -268,8 +248,7 @@ rmtdebug(dlevel)
 }
 
 EXPORT const char *
-rmtrmt(rmt_name)
-	const char	*rmt_name;
+rmtrmt(const char *rmt_name)
 {
 	const char	*ormt = rmt_program;
 
@@ -281,8 +260,7 @@ rmtrmt(rmt_name)
 }
 
 EXPORT const char *
-rmtrsh(rsh_name)
-	const char	*rsh_name;
+rmtrsh(const char *rsh_name)
 {
 	const char	*orsh = rsh_program;
 
@@ -294,8 +272,7 @@ rmtrsh(rsh_name)
 }
 
 EXPORT char *
-rmtfilename(name)
-	char	*name;
+rmtfilename(char *name)
 {
 	char	*ret;
 
@@ -319,10 +296,7 @@ rmtfilename(name)
 }
 
 EXPORT char *
-rmthostname(hostname, hnsize, rmtspec)
-		char	*hostname;
-	register int	hnsize;
-		char	*rmtspec;
+rmthostname(char *hostname, register int hnsize, char *rmtspec)
 {
 	register int	i;
 	register char	*hp;
@@ -345,10 +319,9 @@ rmthostname(hostname, hnsize, rmtspec)
 #ifdef	USE_REMOTE
 
 EXPORT int
-rmtgetconn(host, trsize, excode)
-	char	*host;		/* The host name to connect to		    */
-	int	trsize;		/* Max transfer size for SO_SNDBUF/SO_RCVBUF */
-	int	excode;		/* If != 0 use value to exit() in this func  */
+rmtgetconn(char *host,	/* The host name to connect to		    */
+		int trsize,	/* Max transfer size for SO_SNDBUF/SO_RCVBUF */
+		int excode)	/* If != 0 use value to exit() in this func  */
 {
 	static	struct servent	*sp = 0;
 	static	struct passwd	*pw = 0;
@@ -458,8 +431,7 @@ rmtgetconn(host, trsize, excode)
 }
 
 LOCAL void
-rmtabrt(sig)
-	int	sig;
+rmtabrt(int sig)
 {
 	rmtaborted(-1);
 }
@@ -471,8 +443,7 @@ rmtabrt(sig)
  * XXX N.B. The FreeBSD function excludes '_' in addition.
  */
 LOCAL BOOL
-okuser(name)
-	char	*name;
+okuser(char *name)
 {
 	register char	*p;
 	register Uchar	c;
@@ -488,9 +459,7 @@ okuser(name)
 }
 
 LOCAL void
-rmtoflags(fmode, cmode)
-	int	fmode;
-	char	*cmode;
+rmtoflags(int fmode, char *cmode)
 {
 	register char	*p;
 	register int	amt;
@@ -630,10 +599,7 @@ rmtoflags(fmode, cmode)
 }
 
 EXPORT int
-rmtopen(fd, fname, fmode)
-	int	fd;
-	char	*fname;
-	int	fmode;
+rmtopen(int fd, char *fname, int fmode)
 {
 	char	cbuf[4096+CMD_SIZE];
 	char	cmode[CMD_SIZE];
@@ -669,8 +635,7 @@ rmtopen(fd, fname, fmode)
 }
 
 EXPORT int
-rmtclose(fd)
-	int	fd;
+rmtclose(int fd)
 {
 	return (rmtcmd(fd, "close", "C\n"));
 }
@@ -679,10 +644,7 @@ rmtclose(fd)
  * Check all our callers once we make "count" size_t
  */
 EXPORT int
-rmtread(fd, buf, count)
-	int	fd;
-	char	*buf;
-	int	count;
+rmtread(int fd, char *buf, int count)
 {
 	char	cbuf[CMD_SIZE];
 	int	n;
@@ -720,10 +682,7 @@ rmtread(fd, buf, count)
  * Check all our callers once we make "count" size_t
  */
 EXPORT int
-rmtwrite(fd, buf, count)
-	int	fd;
-	char	*buf;
-	int	count;
+rmtwrite(int fd, char *buf, int count)
 {
 	char	cbuf[CMD_SIZE];
 	int	n;
@@ -740,10 +699,7 @@ rmtwrite(fd, buf, count)
 }
 
 EXPORT off_t
-rmtseek(fd, offset, whence)
-	int	fd;
-	off_t	offset;
-	int	whence;
+rmtseek(int fd, off_t offset, int whence)
 {
 	char	cbuf[CMD_SIZE];
 	int	n;
@@ -774,10 +730,7 @@ rmtseek(fd, offset, whence)
 }
 
 EXPORT int
-rmtioctl(fd, cmd, count)
-	int	fd;
-	int	cmd;
-	int	count;
+rmtioctl(int fd, int cmd, int count)
 {
 	char	cbuf[CMD_SIZE];
 	char	c = 'I';
@@ -828,8 +781,7 @@ rmtioctl(fd, cmd, count)
  * This is needed because Linux does not follow the UNIX conventions.
  */
 LOCAL int
-rmtmapold(cmd)
-	int	cmd;
+rmtmapold(int cmd)
 {
 	switch (cmd) {
 
@@ -873,8 +825,7 @@ rmtmapold(cmd)
  * values expected by the 'i' command of /etc/rmt.
  */
 LOCAL int
-rmtmapnew(cmd)
-	int	cmd;
+rmtmapnew(int cmd)
 {
 	switch (cmd) {
 
@@ -909,9 +860,7 @@ rmtmapnew(cmd)
  * Get one (single) member of struct mtget from remote
  */
 LOCAL Llong
-rmtxgstatus(fd, cmd)
-	int	fd;
-	char	cmd;
+rmtxgstatus(int fd, int cmd)
 {
 	char	cbuf[CMD_SIZE];
 	int	n;
@@ -927,9 +876,7 @@ rmtxgstatus(fd, cmd)
 }
 
 LOCAL int
-rmt_v1_status(fd, mtp)
-	int		fd;
-	struct  rmtget	*mtp;
+rmt_v1_status(int fd, struct rmtget *mtp)
 {
 	mtp->mt_xflags	= 0;
 
@@ -972,9 +919,7 @@ rmt_v1_status(fd, mtp)
 }
 
 LOCAL int
-rmt_v0_status(fd, mtp)
-	int		fd;
-	struct  mtget	*mtp;
+rmt_v0_status(int fd, struct mtget *mtp)
 {
 	register int i;
 	register char *cp;
@@ -1024,9 +969,7 @@ rmt_v0_status(fd, mtp)
 }
 
 EXPORT int
-rmtxstatus(fd, mtp)
-	int		fd;
-	struct  rmtget	*mtp;
+rmtxstatus(int fd, struct rmtget *mtp)
 {
 	struct  mtget	mtget;
 
@@ -1042,9 +985,7 @@ rmtxstatus(fd, mtp)
 }
 
 EXPORT int
-rmtstatus(fd, mtp)
-	int		fd;
-	struct  mtget	*mtp;
+rmtstatus(int fd, struct mtget *mtp)
 {
 	struct  rmtget	rmtget;
 	int	ret = -1;
@@ -1066,20 +1007,14 @@ rmtstatus(fd, mtp)
 }
 
 LOCAL Llong
-rmtcmd(fd, name, cbuf)
-	int	fd;
-	char	*name;
-	char	*cbuf;
+rmtcmd(int fd, char *name, char *cbuf)
 {
 	rmtsendcmd(fd, name, cbuf);
 	return (rmtgetstatus(fd, name));
 }
 
 LOCAL void
-rmtsendcmd(fd, name, cbuf)
-	int	fd;
-	char	*name;
-	char	*cbuf;
+rmtsendcmd(int fd, char *name, char *cbuf)
 {
 	int	buflen = strlen(cbuf);
 
@@ -1094,8 +1029,7 @@ LOCAL	char		*readbptr;
 LOCAL	int		readbcnt;
 
 LOCAL int
-rmtfillrdbuf(fd)
-	int	fd;
+rmtfillrdbuf(int fd)
 {
 	readbptr = readb;
 
@@ -1103,9 +1037,7 @@ rmtfillrdbuf(fd)
 }
 
 LOCAL int
-rmtreadchar(fd, cp)
-	int	fd;
-	char	*cp;
+rmtreadchar(int fd, char *cp)
 {
 	if (--readbcnt < 0) {
 		if (rmtfillrdbuf(fd) <= 0)
@@ -1117,10 +1049,7 @@ rmtreadchar(fd, cp)
 }
 
 LOCAL int
-rmtreadbuf(fd, buf, count)
-	register int	fd;
-	register char	*buf;
-	register int	count;
+rmtreadbuf(register int fd, register char *buf, register int count)
 {
 	register int	amt = 0;
 	register int	cnt;
@@ -1144,10 +1073,7 @@ rmtreadbuf(fd, buf, count)
 }
 
 LOCAL int
-rmtgetline(fd, line, count)
-	int	fd;
-	char	*line;
-	int	count;
+rmtgetline(int fd, char *line, int count)
 {
 	register char	*cp;
 
@@ -1166,9 +1092,7 @@ rmtgetline(fd, line, count)
 }
 
 LOCAL Llong
-rmtgetstatus(fd, name)
-	int	fd;
-	char	*name;
+rmtgetstatus(int fd, char *name)
 {
 	char	cbuf[CMD_SIZE];
 	char	code;
@@ -1200,8 +1124,7 @@ rmtgetstatus(fd, name)
 }
 
 LOCAL int
-rmtaborted(fd)
-	int	fd;
+rmtaborted(int fd)
 {
 	if (rmt_debug)
 		rmt_errmsgno(EX_BAD, "Lost connection to remote host ??\n");
@@ -1224,10 +1147,9 @@ rmtaborted(fd)
 
 /* ARGSUSED */
 EXPORT int
-rmtgetconn(host, trsize, excode)
-	char	*host;		/* The host name to connect to		    */
-	int	trsize;		/* Max transfer size for SO_SNDBUF/SO_RCVBUF */
-	int	excode;		/* If != 0 use value to exit() in this func  */
+rmtgetconn(char *host,	/* The host name to connect to		    */
+		int trsize,	/* Max transfer size for SO_SNDBUF/SO_RCVBUF */
+		int excode)	/* If != 0 use value to exit() in this func  */
 {
 	rmt_errmsgno(EX_BAD, "Remote tape support not present.\n");
 
@@ -1241,10 +1163,7 @@ rmtgetconn(host, trsize, excode)
 
 /* ARGSUSED */
 EXPORT int
-rmtopen(fd, fname, fmode)
-	int	fd;
-	char	*fname;
-	int	fmode;
+rmtopen(int fd, char *fname, int fmode)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -1256,8 +1175,7 @@ rmtopen(fd, fname, fmode)
 
 /* ARGSUSED */
 EXPORT int
-rmtclose(fd)
-	int	fd;
+rmtclose(int fd)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -1269,10 +1187,7 @@ rmtclose(fd)
 
 /* ARGSUSED */
 EXPORT int
-rmtread(fd, buf, count)
-	int	fd;
-	char	*buf;
-	int	count;
+rmtread(int fd, char *buf, int count)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -1284,10 +1199,7 @@ rmtread(fd, buf, count)
 
 /* ARGSUSED */
 EXPORT int
-rmtwrite(fd, buf, count)
-	int	fd;
-	char	*buf;
-	int	count;
+rmtwrite(int fd, char *buf, int count)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -1299,10 +1211,7 @@ rmtwrite(fd, buf, count)
 
 /* ARGSUSED */
 EXPORT off_t
-rmtseek(fd, offset, whence)
-	int	fd;
-	off_t	offset;
-	int	whence;
+rmtseek(int fd, off_t offset, int whence)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -1314,10 +1223,7 @@ rmtseek(fd, offset, whence)
 
 /* ARGSUSED */
 EXPORT int
-rmtioctl(fd, cmd, count)
-	int	fd;
-	int	cmd;
-	int	count;
+rmtioctl(int fd, int cmd, int count)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -1329,9 +1235,7 @@ rmtioctl(fd, cmd, count)
 
 /* ARGSUSED */
 EXPORT int
-rmtxstatus(fd, mtp)
-	int		fd;
-	struct  rmtget	*mtp;
+rmtxstatus(int fd, struct rmtget *mtp)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -1343,9 +1247,7 @@ rmtxstatus(fd, mtp)
 
 /* ARGSUSED */
 EXPORT int
-rmtstatus(fd, mtp)
-	int		fd;
-	struct  mtget	*mtp;
+rmtstatus(int fd, struct mtget *mtp)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -1360,9 +1262,7 @@ rmtstatus(fd, mtp)
 
 
 EXPORT void
-_rmtg2mtg(mtp, rmtp)
-	struct  mtget	*mtp;
-	struct  rmtget	*rmtp;
+_rmtg2mtg(struct mtget *mtp, struct rmtget *rmtp)
 {
 #ifdef	HAVE_MTGET_TYPE
 	if (rmtp->mt_xflags & RMT_TYPE)
@@ -1415,9 +1315,7 @@ _rmtg2mtg(mtp, rmtp)
 }
 
 EXPORT int
-_mtg2rmtg(rmtp, mtp)
-	struct  rmtget	*rmtp;
-	struct  mtget	*mtp;
+_mtg2rmtg(struct rmtget *rmtp, struct mtget *mtp)
 {
 	rmtp->mt_xflags	= 0;
 
@@ -1490,13 +1388,10 @@ _mtg2rmtg(rmtp, mtp)
  */
 #include <schily/wait.h>
 LOCAL int
-_rcmdrsh(ahost, inport, locuser, remuser, cmd, rsh)
-	char		**ahost;
-	int		inport;		/* port is ignored */
-	const char	*locuser;
-	const char	*remuser;
-	const char	*cmd;
-	const char	*rsh;
+_rcmdrsh(char **ahost,
+		int inport,		/* port is ignored */
+		const char *locuser, const char *remuser,
+		const char *cmd, const char *rsh)
 {
 	struct passwd	*pw;
 	int	pp[2];
@@ -1641,7 +1536,7 @@ _rcmdrsh(ahost, inport, locuser, remuser, cmd, rsh)
 #ifdef	HAVE_SOLARIS_PPRIV
 
 LOCAL BOOL
-ppriv_ok()
+ppriv_ok(void)
 {
 	priv_set_t	*privset;
 	BOOL		net_privaddr = FALSE;
@@ -1665,7 +1560,7 @@ ppriv_ok()
 
 #ifdef	HAVE_LINUX_CAPS
 LOCAL BOOL
-ppriv_ok()
+ppriv_ok(void)
 {
 	cap_t			cset;
 	cap_flag_value_t	val = CAP_CLEAR;
