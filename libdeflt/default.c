@@ -36,13 +36,13 @@ static	FILE	*dfltfile	= (FILE *)NULL;
 static	const char *dfltsect	= NULL;
 static	int	dfltflags	= DC_STD;
 
-EXPORT	int	defltopen	__PR((const char *name));
-EXPORT	int	defltclose	__PR((void));
-EXPORT	int	defltsect	__PR((const char *name));
-EXPORT	int	defltfirst	__PR((void));
-EXPORT	char	*defltread	__PR((const char *name));
-EXPORT	char	*defltnext	__PR((const char *name));
-EXPORT	int	defltcntl	__PR((int cmd, int flags));
+EXPORT	int	defltopen(const char *name);
+EXPORT	int	defltclose(void);
+EXPORT	int	defltsect(const char *name);
+EXPORT	int	defltfirst(void);
+EXPORT	char	*defltread(const char *name);
+EXPORT	char	*defltnext(const char *name);
+EXPORT	int	defltcntl(int cmd, int flags);
 
 /*
 	This opens the file 'name' and closes openfile referenced by static variable dfltfile.
@@ -52,8 +52,7 @@ EXPORT	int	defltcntl	__PR((int cmd, int flags));
 	The dfltflags are set to not ignore case and the dfltsect is set to NULL.
 */
 EXPORT int
-defltopen(name)
-	const char	*name;
+defltopen(const char *name)
 {
 	if (dfltfile != (FILE *)NULL) {
 		fclose(dfltfile);
@@ -78,7 +77,7 @@ defltopen(name)
 	It will pass-through the return of fclose. Or 0 if dfltfile is NULL.
 */
 EXPORT int
-defltclose()
+defltclose(void)
 {
 	int	ret;
 
@@ -97,8 +96,7 @@ defltclose()
 	The name must have the form '[<name>]' and can't be '[]'.
 */
 EXPORT int
-defltsect(name)
-	const char	*name;
+defltsect(const char *name)
 {
 	size_t	len;
 
@@ -127,7 +125,7 @@ defltsect(name)
 	File is not opened is considered an error.
 */
 EXPORT int
-defltfirst()
+defltfirst(void)
 {
 	if (dfltfile == (FILE *)NULL) {
 		return (-1);
@@ -167,8 +165,7 @@ defltfirst()
 	This function will find and return the property 'name' set in the current section.
 */
 EXPORT char *
-defltread(name)
-	const char	*name;
+defltread(const char *name)
 {
 	if (dfltfile == (FILE *)NULL) {
 		return ((char *)NULL);
@@ -181,8 +178,7 @@ defltread(name)
 	This will be called called recursively to find property 'name' in the current section.
 */
 EXPORT char *
-defltnext(name)
-	const char	*name;
+defltnext(const char *name)
 {
 	register int	len;
 	register int	namelen;
@@ -222,9 +218,7 @@ defltnext(name)
 }
 
 EXPORT int
-defltcntl(cmd, flags)
-	int	cmd;
-	int	flags;
+defltcntl(int cmd, int flags)
 {
 	int  oldflags = dfltflags;
 
