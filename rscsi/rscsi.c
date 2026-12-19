@@ -53,38 +53,38 @@ static	UConst char sccsid[] =
 				/* but inet_ntaoa() is in <netdb.h> */
 #include <schily/netdb.h>
 
-EXPORT	int	main		__PR((int argc, char **argv));
+EXPORT	int	main(int argc, char **argv);
 #ifdef	USE_REMOTE
-LOCAL	void	checkuser	__PR((void));
-LOCAL	char	*getpeer	__PR((void));
-LOCAL	BOOL	checktarget	__PR((void));
-LOCAL	BOOL	strmatch	__PR((char *str, char *pat));
-LOCAL	void	dorscsi		__PR((void));
-LOCAL	void	scsiversion	__PR((void));
-LOCAL	void	openscsi	__PR((void));
-LOCAL	void	closescsi	__PR((void));
-LOCAL	void	maxdma		__PR((void));
-LOCAL	void	getbuf		__PR((void));
-LOCAL	void	freebuf		__PR((void));
-LOCAL	void	numbus		__PR((void));
-LOCAL	void	havebus		__PR((void));
-LOCAL	void	scsifileno	__PR((void));
-LOCAL	void	initiator_id	__PR((void));
-LOCAL	void	isatapi		__PR((void));
-LOCAL	void	scsireset	__PR((void));
-LOCAL	void	sendcmd		__PR((void));
+LOCAL	void	checkuser(void);
+LOCAL	char	*getpeer(void);
+LOCAL	BOOL	checktarget(void);
+LOCAL	BOOL	strmatch(char *str, char *pat);
+LOCAL	void	dorscsi(void);
+LOCAL	void	scsiversion(void);
+LOCAL	void	openscsi(void);
+LOCAL	void	closescsi(void);
+LOCAL	void	maxdma(void);
+LOCAL	void	getbuf(void);
+LOCAL	void	freebuf(void);
+LOCAL	void	numbus(void);
+LOCAL	void	havebus(void);
+LOCAL	void	scsifileno(void);
+LOCAL	void	initiator_id(void);
+LOCAL	void	isatapi(void);
+LOCAL	void	scsireset(void);
+LOCAL	void	sendcmd(void);
 
-LOCAL	int	fillrdbuf	__PR((void));
-LOCAL	int	readchar	__PR((char *cp));
+LOCAL	int	fillrdbuf(void);
+LOCAL	int	readchar(char *cp);
 
-LOCAL	void	readbuf		__PR((char *buf, int n));
-LOCAL	void	voidarg		__PR((int n));
-LOCAL	void	readarg		__PR((char *buf, int n));
-LOCAL	char *	preparebuffer	__PR((int size));
-LOCAL	int	checkscsi	__PR((char *decive));
-LOCAL	void	rscsirespond	__PR((int ret, int err));
-LOCAL	void	rscsireply	__PR((int ret));
-LOCAL	void	rscsierror	__PR((int err, char *str, char *xstr));
+LOCAL	void	readbuf(char *buf, int n);
+LOCAL	void	voidarg(int n);
+LOCAL	void	readarg(char *buf, int n);
+LOCAL	char *	preparebuffer(int size);
+LOCAL	int	checkscsi(char *decive);
+LOCAL	void	rscsirespond(int ret, int err);
+LOCAL	void	rscsireply(int ret);
+LOCAL	void	rscsierror(int err, char *str, char *xstr);
 
 #define	CMD_SIZE	80
 
@@ -108,9 +108,7 @@ LOCAL	FILE	*debug_file;
 #endif	/* USE_REMOTE */
 
 EXPORT int
-main(argc, argv)
-	int	argc;
-	char	**argv;
+main(int argc, char **argv)
 {
 	save_args(argc, argv);
 #ifndef	USE_REMOTE
@@ -182,7 +180,7 @@ main(argc, argv)
 
 #ifdef	USE_REMOTE
 LOCAL void
-checkuser()
+checkuser(void)
 {
 	uid_t	uid = getuid();
 	char	*uname;
@@ -221,7 +219,7 @@ notfound:
 #endif
 
 LOCAL char *
-getpeer()
+getpeer(void)
 {
 #ifdef	HAVE_GETNAMEINFO
 #ifdef	HAVE_SOCKADDR_STORAGE
@@ -305,7 +303,7 @@ static	char		buffer[NI_MAXHOST];
 }
 
 LOCAL BOOL
-checktarget()
+checktarget(void)
 {
 	char	*target;
 	char	*user;
@@ -368,9 +366,7 @@ checktarget()
 }
 
 LOCAL BOOL
-strmatch(str, pat)
-	char	*str;
-	char	*pat;
+strmatch(char *str, char *pat)
 {
 	int	*aux;
 	int	*state;
@@ -406,7 +402,7 @@ strmatch(str, pat)
 }
 
 LOCAL void
-dorscsi()
+dorscsi(void)
 {
 	char	c;
 
@@ -465,7 +461,7 @@ dorscsi()
 }
 
 LOCAL void
-scsiversion()
+scsiversion(void)
 {
 	int	ret;
 	char	*str;
@@ -491,7 +487,7 @@ scsiversion()
 }
 
 LOCAL void
-openscsi()
+openscsi(void)
 {
 	char	device[CMD_SIZE];
 	char	errstr[80];
@@ -546,7 +542,7 @@ openscsi()
 }
 
 LOCAL void
-closescsi()
+closescsi(void)
 {
 	int	ret;
 	char	device[CMD_SIZE];
@@ -559,7 +555,7 @@ closescsi()
 }
 
 LOCAL void
-maxdma()
+maxdma(void)
 {
 	int	ret;
 	char	amt[CMD_SIZE];
@@ -575,7 +571,7 @@ maxdma()
 }
 
 LOCAL void
-getbuf()
+getbuf(void)
 {
 	int	ret = 0;
 	char	amt[CMD_SIZE];
@@ -593,7 +589,7 @@ getbuf()
 }
 
 LOCAL void
-freebuf()
+freebuf(void)
 {
 	int	ret = 0;
 	char	dummy[CMD_SIZE];
@@ -610,7 +606,7 @@ freebuf()
 }
 
 LOCAL void
-numbus()
+numbus(void)
 {
 	int	ret;
 
@@ -627,7 +623,7 @@ numbus()
 }
 
 LOCAL void
-havebus()
+havebus(void)
 {
 	int	ret;
 	char	bus[CMD_SIZE];
@@ -645,7 +641,7 @@ havebus()
 }
 
 LOCAL void
-scsifileno()
+scsifileno(void)
 {
 	int	ret;
 	char	bus[CMD_SIZE];
@@ -675,7 +671,7 @@ scsifileno()
 }
 
 LOCAL void
-initiator_id()
+initiator_id(void)
 {
 	int	ret;
 	char	dummy[CMD_SIZE];
@@ -695,7 +691,7 @@ initiator_id()
 }
 
 LOCAL void
-isatapi()
+isatapi(void)
 {
 	int	ret;
 	char	dummy[CMD_SIZE];
@@ -715,7 +711,7 @@ isatapi()
 }
 
 LOCAL void
-scsireset()
+scsireset(void)
 {
 	int	ret;
 	char	what[CMD_SIZE];
@@ -731,7 +727,7 @@ scsireset()
 }
 
 LOCAL void
-sendcmd()
+sendcmd(void)
 {
 	register struct	scg_cmd	*scmd;
 	int	n;
@@ -857,7 +853,7 @@ LOCAL	char		*readbptr;
 LOCAL	int		readbcnt;
 
 LOCAL int
-fillrdbuf()
+fillrdbuf(void)
 {
 	readbptr = readb;
 
@@ -865,8 +861,7 @@ fillrdbuf()
 }
 
 LOCAL int
-readchar(cp)
-	char	*cp;
+readchar(char *cp)
 {
 	if (--readbcnt < 0) {
 		if (fillrdbuf() <= 0)
@@ -878,9 +873,7 @@ readchar(cp)
 }
 
 LOCAL void
-readbuf(buf, n)
-	register char	*buf;
-	register int	n;
+readbuf(register char *buf, register int n)
 {
 	register int	i = 0;
 	register int	amt;
@@ -906,8 +899,7 @@ readbuf(buf, n)
 }
 
 LOCAL void
-voidarg(n)
-	register int	n;
+voidarg(register int n)
 {
 	register int	i;
 	register int	amt;
@@ -922,9 +914,7 @@ voidarg(n)
 }
 
 LOCAL void
-readarg(buf, n)
-	char	*buf;
-	int	n;
+readarg(char *buf, int n)
 {
 	int	i;
 
@@ -938,8 +928,7 @@ readarg(buf, n)
 }
 
 LOCAL char *
-preparebuffer(size)
-	int	size;
+preparebuffer(int size)
 {
 	Sbufsize = size;
 	if ((Sbuf = scg_getbuf(scsi_ptr, Sbufsize)) == NULL) {
@@ -964,8 +953,7 @@ preparebuffer(size)
 }
 
 LOCAL int
-checkscsi(device)
-	char	*device;
+checkscsi(char *device)
 {
 #ifdef	CHECKTAPE
 	if (strncmp(device, "/dev/rst", 8) == 0 ||
@@ -980,9 +968,7 @@ checkscsi(device)
 }
 
 LOCAL void
-rscsirespond(ret, err)
-	int	ret;
-	int	err;
+rscsirespond(int ret, int err)
 {
 	if (ret < 0) {
 		rscsierror(err, errmsgstr(err), NULL);
@@ -992,8 +978,7 @@ rscsirespond(ret, err)
 }
 
 LOCAL void
-rscsireply(ret)
-	int	ret;
+rscsireply(int ret)
 {
 	char	rbuf[CMD_SIZE];
 
@@ -1003,10 +988,7 @@ rscsireply(ret)
 }
 
 LOCAL void
-rscsierror(err, str, xstr)
-	int	err;
-	char	*str;
-	char	*xstr;
+rscsierror(int err, char *str, char *xstr)
 {
 	char	rbuf[1600];
 	int	xlen = 0;
