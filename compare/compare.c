@@ -57,21 +57,20 @@ char	buf2[8*1024];
 char *options =
 	"help,version,s,silent,b&,begin&,b1&,begin1&,b2&,begin2&,c&,count&,all,a,long,l,lines,L";
 
-LOCAL	void	usage	__PR((int exitcode));
-EXPORT	int	main	__PR((int ac, char **av));
-LOCAL	int	fsame	__PR((FILE *f1, FILE *f2));
-LOCAL	void	skip	__PR((FILE * f, off_t pos));
-LOCAL	void	compare	__PR((FILE * f1, FILE * f2, off_t pos1, off_t pos2,
-				off_t count));
-LOCAL	char	*printc	__PR((int c, char *bp));
-LOCAL	void	prc	__PR((int c, char *bp));
-LOCAL	void	prchar	__PR((int c, char *bp));
-LOCAL	FILE	*ofile	__PR((char *s));
-LOCAL	int	cntnl	__PR((const char *p, int size));
+LOCAL	void	usage(int exitcode);
+EXPORT	int	main(int ac, char **av);
+LOCAL	int	fsame(FILE *f1, FILE *f2);
+LOCAL	void	skip(FILE *f, off_t pos);
+LOCAL	void	compare(FILE *f1, FILE *f2, off_t pos1, off_t pos2,
+			off_t count);
+LOCAL	char	*printc(int c, char *bp);
+LOCAL	void	prc(int c, char *bp);
+LOCAL	void	prchar(int c, char *bp);
+LOCAL	FILE	*ofile(char *s);
+LOCAL	int	cntnl(const char *p, int size);
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	compare [options] file1 [file2]\n");
 	error("Options:\n");
@@ -90,9 +89,7 @@ usage(exitcode)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	FILE	*f1;
 	FILE	*f2;
@@ -120,7 +117,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -228,9 +225,7 @@ main(ac, av)
 }
 
 LOCAL int
-fsame(f1, f2)
-	FILE	*f1;
-	FILE	*f2;
+fsame(FILE *f1, FILE *f2)
 {
 	struct	stat	sb1;
 	struct	stat	sb2;
@@ -256,9 +251,7 @@ fsame(f1, f2)
 #define	min(a, b)	((a) > (b) ? (b) : (a))
 
 LOCAL void
-skip(f, pos)
-	register FILE	*f;
-	register off_t	pos;
+skip(register FILE *f, register off_t pos)
 {
 	register off_t	i;
 	register long	n;
@@ -277,12 +270,7 @@ skip(f, pos)
 }
 
 LOCAL void
-compare(f1, f2, pos1, pos2, count)
-	FILE	*f1;
-	FILE	*f2;
-	off_t	pos1;
-	off_t	pos2;
-	off_t	count;
+compare(FILE *f1, FILE *f2, off_t pos1, off_t pos2, off_t count)
 {
 	register unsigned char	*p1 = NULL;
 	register unsigned char	*p2 = NULL;
@@ -428,19 +416,15 @@ compare(f1, f2, pos1, pos2, count)
 	exit(exitcode);
 }
 
-LOCAL char
-*printc(c, bp)
-	register int	c;
-		char	*bp;
+LOCAL char *
+printc(register int c, char *bp)
 {
 	prc(c, bp);
 	return (bp);
 }
 
 LOCAL void
-prc(c, bp)
-	register int	c;
-		char	*bp;
+prc(register int c, char *bp)
 {
 	if (c > 0177)
 		*bp++ = '~';
@@ -448,9 +432,7 @@ prc(c, bp)
 }
 
 LOCAL void
-prchar(c, bp)
-	register int	c;
-		char	*bp;
+prchar(register int c, char *bp)
 {
 	if (c >= 040 && c != 0177) {
 		*bp++	= c;
@@ -463,8 +445,7 @@ prchar(c, bp)
 }
 
 LOCAL FILE *
-ofile(s)
-	char	*s;
+ofile(char *s)
 {
 	FILE	*f;
 
@@ -480,9 +461,7 @@ ofile(s)
 #define	DO8(a)	a; a; a; a; a; a; a; a;
 
 LOCAL int
-cntnl(p, size)
-	register const char	*p;
-	register int		size;
+cntnl(register const char *p, register int size)
 {
 	register int n	= 0;
 	register char nl = '\n';
