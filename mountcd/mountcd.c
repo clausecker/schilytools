@@ -40,13 +40,12 @@ static	UConst char sccsid[] =
 
 BOOL	debug = FALSE;
 
-LOCAL	void	usage		__PR((int excode));
-EXPORT	int	main		__PR((int ac, char *av[]));
-LOCAL	int	trymount	__PR((char *name, char *volid));
+LOCAL	void	usage(int excode);
+EXPORT	int	main(int ac, char *av[]);
+LOCAL	int	trymount(char *name, char *volid);
 
 LOCAL void
-usage(excode)
-	int	excode;
+usage(int excode)
 {
 	error("Usage:	mountcd [options] [device path ...]\n");
 	error("Options:\n");
@@ -59,9 +58,7 @@ usage(excode)
 
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	cac = ac;
 	char	* const *cav = av;
@@ -88,7 +85,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -157,9 +154,7 @@ main(ac, av)
 #endif
 
 LOCAL int
-trymount(name, volid)
-	char	*name;
-	char	*volid;
+trymount(char *name, char *volid)
 {
 	char	buf[2048];
 	int	len = 0;
