@@ -8,6 +8,7 @@ static	UConst char sccsid[] =
  *	find pattern and substitute in files
  *
  *	Copyright (c) 1985, 87-90, 95-99, 2000-2021 J. Schilling
+ *	Copyright (c) 2026 the schilytools team
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -230,12 +231,14 @@ main(int ac, char **av)
 		 * If no args, change is a filter from stdin to stdout.
 		 */
 		if (Iflag) {
+			if ((tty = opentty()) == (FILE *)NULL) {
 #ifdef	HAVE__DEV_TTY
-			if ((tty = fileopen("/dev/tty", "r")) == NULL)
 				comerr("Can't open '/dev/tty'\n");
 #else
-			tty = stderr;
+				comerrno(EX_BAD,
+				"No tty available when reading from stdin.\n");
 #endif
+			}
 		}
 		(void) change("", stdin, stdout, pat, subst, aux, alt);
 		flush();
@@ -475,7 +478,9 @@ yes(char *form, ...)
 	fprintf(stderr, "%r", form, args);
 	va_end(args);
 	flush();
-	fgetline(tty, okbuf, sizeof (okbuf));
+	okbuf[0] = '\0';
+	if (fgetline(tty, okbuf, sizeof (okbuf)) == EOF)
+		return (FALSE);
 	if (streql(okbuf, "y") || streql(okbuf, "yes"))
 		return (TRUE);
 	else
