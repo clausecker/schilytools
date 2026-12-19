@@ -66,6 +66,7 @@ XMK_FILE=	Makefile.man hybridman.mk Makefile.doc
 
 ###########################################################################
 include		$(SRCROOT)/$(RULESDIR)/rules.cmd
+include		$(SRCROOT)/$(RULESDIR)/rules.tst
 ###########################################################################
 count:	$(CFILES) $(HFILES)
 	count $r1
