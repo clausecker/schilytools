@@ -28,6 +28,7 @@
  */
 /*
  * Copyright 2006-2019 J. Schilling
+ * Copyright 2024, 2026 the schilytools team
  *
  * @(#)date_ab.c	1.25 20/07/12 J. Schilling
  */
@@ -164,10 +165,13 @@ date_abz(char *adt, dtime_t *bdt, int flags)
 		int	oerr = errno;
 
 		errno = 0;
+		tm.tm_wday = -1;
 		tim = mktime(&tm);
-		if (errno)
+		if (tim == (time_t)-1 && tm.tm_wday == -1) {
+			if (errno == 0)
+				errno = EOVERFLOW;
 			fatal(gettext("time stamp conversion error (cm19)"));
-		else
+		} else
 			errno = oerr;
 	}
 #else
@@ -285,9 +289,13 @@ parse_datez(char *adt, dtime_t *bdt, int flags)
 		int	oerr = errno;
 
 		errno = 0;
+		tm.tm_wday = -1;
 		tim = mktime(&tm);
-		if (errno)
+		if (tim == (time_t)-1 && tm.tm_wday == -1) {
+			if (errno == 0)
+				errno = EOVERFLOW;
 			fatal(gettext("time stamp conversion error (cm19)"));
+		}
 
 		if (flags & PF_V6) {
 			time_t	off = gmtoff(tim);

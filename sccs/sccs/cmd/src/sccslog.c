@@ -6,6 +6,7 @@ static	UConst char sccsid[] =
 #endif
 /*
  *	Copyright (c) 1997-2020 J. Schilling
+ *	Copyright (c) 2024, 2026 the schilytools team
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -687,6 +688,7 @@ dofile(char *name)
 				tm.tm_year += 100;
 			tm.tm_isdst = -1;		/* let mktime() do it */
 			tm.tm_mon -= 1;
+			tm.tm_wday = -1;
 			seterrno(0);
 			if (tm.tm_year >= 138 &&	/* >= year 2038 && */
 			    sizeof (t) < sizeof (lt)) {	/* 32 bit time_t */
@@ -718,11 +720,15 @@ dofile(char *name)
 					lt = t = mktime(&tm);
 				}
 			}
-			/*
-			 * Be careful, on IRIX mktime() sets errno but
-			 * returns a time_t != -1.
-			 */
-			if (t == (time_t)-1 && geterrno() != 0) {
+
+			if (len < 9 && t == (time_t)-1 && tm.tm_wday == -1) {
+				if (geterrno() == 0) {
+#ifdef	EOVERFLOW
+					seterrno(EOVERFLOW);
+#else
+					seterrno(EINVAL);
+#endif
+				}
 				comerr("Cannot convert date '%s' from '%s'.\n",
 				p, name);
 			}

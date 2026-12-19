@@ -26,6 +26,7 @@
  */
 /*
  * Copyright 2006-2020 J. Schilling
+ * Copyright 2024, 2026 the schilytools team
  *
  * @(#)strptim.c	1.14 20/09/06 J. Schilling
  */
@@ -129,8 +130,9 @@ mystrptime(char *p, struct tm *t, int val)
 #endif
 
 #if defined(BUG_1205145) || defined(GMT_TIME)
+		t->tm_wday = -1;
 		gtime = mktime(t);		/* local time -> GMT time_t */
-		if (gtime == -1) return(-1);
+		if (gtime == (time_t)-1 && t->tm_wday == -1) return(-1);
 		*t = *(gmtime(&gtime));		/* GMT time_t -> GMT tm *   */
 #endif
 	} else {

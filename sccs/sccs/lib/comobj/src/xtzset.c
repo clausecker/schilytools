@@ -12,6 +12,8 @@
 /*
  *
  * @(#)xtzset.c	1.7 19/05/15  Copyright 2006-2019 J. Schilling
+ *
+ * Copyright (c) 2024, 2026 the schilytools team
  */
 #if defined(sun)
 #pragma ident "@(#)xtzset.c 1.7 19/05/15 J. Schilling"
@@ -79,10 +81,34 @@ xtzset(void)
 	t -= tm->tm_mon * 30 * 24 * 3600;	/* shift to aprox. winter */
 	tm = gmtime(&t);	/* struct tm from last winter time in GMT */
 	TMCHK();
+	tm->tm_wday = -1;
 	t2 = mktime(tm);	/* GMT assuming tm is local time */
+	if (t2 == (time_t)-1 && tm->tm_wday == -1) {
+		if (errno == 0) {
+#ifdef	EOVERFLOW
+			errno = EOVERFLOW;
+#else
+			errno = EINVAL;
+#endif
+		}
+		fatal(gettext("time stamp conversion error (cm19)"));
+	}
+	errno = 0;
 	tm = localtime(&t);
 	TMCHK();
+	tm->tm_wday = -1;
 	t3 = mktime(tm);	/* t3 should be == t */
+	if (t3 == (time_t)-1 && tm->tm_wday == -1) {
+		if (errno == 0) {
+#ifdef	EOVERFLOW
+			errno = EOVERFLOW;
+#else
+			errno = EINVAL;
+#endif
+		}
+		fatal(gettext("time stamp conversion error (cm19)"));
+	}
+	errno = oerr;
 #else
 #if	defined(HAVE_GMTIME) && defined(HAVE_TIMELOCAL) && defined(HAVE_TIMEGM)
 	tm = gmtime(&t);	/* struct tm from current time in GMT */
@@ -93,11 +119,11 @@ xtzset(void)
 	t2 = timelocal(tm);	/* GMT assuming tm is local time */
 	t3 = timegm(tm);	/* GMT assuming tm is GMT	 */
 #endif
-#endif
 	if (errno)
 		fatal(gettext("time stamp conversion error (cm19)"));
 	else
 		errno = oerr;
+#endif
 
 	timezone = t2 - t3;
 
