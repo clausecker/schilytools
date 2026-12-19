@@ -53,6 +53,7 @@ MAN_MK_FILES=			\
 	handlecond.mk3		\
 	movebytes.mk3		\
 	ofindline.mk3		\
+	opentty.mk3		\
 	patcompile.mk3		\
 	patmatch.mk3		\
 	peekc.mk3		\
