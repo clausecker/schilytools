@@ -1,0 +1,7 @@
+#!/bin/sh
+
+SRCROOT=`../../../conf/srcroot.sh`
+. ${SRCROOT}/tests/bin/base
+
+mkisofs="${mkisofs:-../../OBJ/"`../../../conf/oarch.sh`"/mkisofs}"
+isoinfo="${isoinfo:-../../diag/OBJ/"`../../../conf/oarch.sh`"/isoinfo}"
