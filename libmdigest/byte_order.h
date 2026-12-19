@@ -95,7 +95,6 @@ extern "C" {
 #endif
 
 
-#ifdef	PROTOTYPES
 #if defined(_MSC_VER) || defined(__BORLANDC__)
 #define	I64(x) x##ui64
 #define	UI64(x) x##ui64
@@ -103,27 +102,18 @@ extern "C" {
 #define	I64(x) x##LL
 #define	UI64(x) x##ULL
 #endif
-#else	/* !PROTOTYPES */
-#ifdef	__hpux
-#define	I64(x) x/**/LL
-#define	UI64(x) x/**/ULL
-#else
-#define	I64(x) ((long long)(x))
-#define	UI64(x) ((unsigned long long)(x))
-#endif
-#endif	/* !PROTOTYPES */
 
 /* convert a hash flag to index */
 #if __GNUC__ >= 4 || (__GNUC__ == 3 && __GNUC_MINOR__ >= 4) /* GCC < 3.4 */
 #define	rhash_ctz(x) __builtin_ctz(x)
 #else
-unsigned rhash_ctz __PR((unsigned)); /* define as function */
+unsigned rhash_ctz(unsigned); /* define as function */
 #endif
 
-void rhash_swap_copy_str_to_u32	__PR((void* to, int idx, const void* from, size_t length));
-void rhash_swap_copy_str_to_u64 __PR((void* to, int idx, const void* from, size_t length));
-void rhash_swap_copy_u64_to_str __PR((void* to, const void* from, size_t length));
-void rhash_u32_mem_swap __PR((unsigned *p, int length_in_u32));
+void rhash_swap_copy_str_to_u32(void *to, int idx, const void *from, size_t length);
+void rhash_swap_copy_str_to_u64(void *to, int idx, const void *from, size_t length);
+void rhash_swap_copy_u64_to_str(void *to, const void *from, size_t length);
+void rhash_u32_mem_swap(unsigned *p, int length_in_u32);
 
 /* define bswap_32 */
 #if defined(__GNUC__) && (__GNUC__ >= 4) && (__GNUC__ > 4 || __GNUC_MINOR__ >= 3)
@@ -139,9 +129,9 @@ static inline UInt32_t bswap_32(UInt32_t x) {
 # define bswap_32(x) _byteswap_ulong((unsigned long)x)
 #elif !defined(__STRICT_ANSI__)
 /* general bswap_32 definition */
-static inline UInt32_t bswap_32 __PR((UInt32_t x));
-static inline UInt32_t bswap_32(x)
-	UInt32_t	x;
+static inline UInt32_t bswap_32(UInt32_t x);
+static inline UInt32_t
+bswap_32(UInt32_t x)
 {
 	x = ((x << 8) & 0xFF00FF00) | ((x >> 8) & 0x00FF00FF);
 	return ((x >> 16) | (x << 16));
@@ -156,9 +146,9 @@ static inline UInt32_t bswap_32(x)
 #elif (_MSC_VER > 1300) && (defined(CPU_IA32) || defined(CPU_X64)) /* MS VC */
 # define bswap_64(x) _byteswap_uint64((__int64)x)
 #elif !defined(__STRICT_ANSI__)
-static inline UInt64_t bswap_64 __PR((UInt64_t x));
-static inline UInt64_t bswap_64(x)
-	UInt64_t	x;
+static inline UInt64_t bswap_64(UInt64_t x);
+static inline UInt64_t
+bswap_64(UInt64_t x)
 {
 	union {
 		UInt64_t ll;

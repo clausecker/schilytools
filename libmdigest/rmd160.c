@@ -70,7 +70,6 @@ static	UConst char sccsid[] =
 	(cp)[1] = (value) >> 8;                                         \
 	(cp)[0] = (value); } while (0)
 
-#ifdef	PROTOTYPES
 #define	H0	0x67452301U
 #define	H1	0xEFCDAB89U
 #define	H2	0x98BADCFEU
@@ -88,25 +87,6 @@ static	UConst char sccsid[] =
 #define	KK2	0x6D703EF3U
 #define	KK3	0x7A6D76E9U
 #define	KK4	0x00000000U
-#else
-#define	H0	0x67452301
-#define	H1	0xEFCDAB89
-#define	H2	0x98BADCFE
-#define	H3	0x10325476
-#define	H4	0xC3D2E1F0
-
-#define	K0	0x00000000
-#define	K1	0x5A827999
-#define	K2	0x6ED9EBA1
-#define	K3	0x8F1BBCDC
-#define	K4	0xA953FD4E
-
-#define	KK0	0x50A28BE6
-#define	KK1	0x5C4DD124
-#define	KK2	0x6D703EF3
-#define	KK3	0x7A6D76E9
-#define	KK4	0x00000000
-#endif
 
 /* rotate x left n bits.  */
 #define	ROL(n, x) (((x) << (n)) | ((x) >> (32-(n))))
@@ -132,8 +112,7 @@ static UInt8_t PADDING[RMD160_BLOCK_LENGTH] = {
 };
 
 void
-RMD160Init(ctx)
-	RMD160_CTX	*ctx;
+RMD160Init(RMD160_CTX *ctx)
 {
 	ctx->count[0] = ctx->count[1] = 0;
 	ctx->state[0] = H0;
@@ -144,10 +123,7 @@ RMD160Init(ctx)
 }
 
 void
-RMD160Update(ctx, input, len)
-		RMD160_CTX	*ctx;
-	const	UInt8_t		*input;
-		size_t		len;
+RMD160Update(RMD160_CTX *ctx, const UInt8_t *input, size_t len)
 {
 	size_t have, off, need;
 
@@ -178,8 +154,7 @@ RMD160Update(ctx, input, len)
 }
 
 void
-RMD160Pad(ctx)
-	RMD160_CTX	*ctx;
+RMD160Pad(RMD160_CTX *ctx)
 {
 	UInt8_t size[8];
 	size_t padlen;
@@ -198,9 +173,7 @@ RMD160Pad(ctx)
 }
 
 void
-RMD160Final(digest, ctx)
-	UInt8_t		digest[RMD160_DIGEST_LENGTH];
-	RMD160_CTX	*ctx;
+RMD160Final(UInt8_t digest[RMD160_DIGEST_LENGTH], RMD160_CTX *ctx)
 {
 	int i;
 
@@ -213,9 +186,7 @@ RMD160Final(digest, ctx)
 }
 
 void
-RMD160Transform(state, block)
-		UInt32_t	state[5];
-	const	UInt8_t		block[RMD160_BLOCK_LENGTH];
+RMD160Transform(UInt32_t state[5], const UInt8_t block[RMD160_BLOCK_LENGTH])
 {
 	UInt32_t a, b, c, d, e, aa, bb, cc, dd, ee, t, x[16];
 

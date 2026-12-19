@@ -210,7 +210,6 @@ error Define BYTE_ORDER to be equal to either LITTLE_ENDIAN or BIG_ENDIAN
 
 /*** SHA-XYZ INITIAL HASH VALUES AND CONSTANTS ************************/
 
-#ifdef	PROTOTYPES
 /* Hash constant words K for SHA-256: */
 static const UInt32_t K256[64] = {
 	0x428a2f98UL, 0x71374491UL, 0xb5c0fbcfUL, 0xe9b5dba5UL,
@@ -242,39 +241,6 @@ static const UInt32_t sha256_initial_hash_value[8] = {
 	0x1f83d9abUL,
 	0x5be0cd19UL
 };
-#else
-/* Hash constant words K for SHA-256: */
-static const UInt32_t K256[64] = {
-	0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5,
-	0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-	0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
-	0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-	0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc,
-	0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-	0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
-	0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-	0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
-	0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-	0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3,
-	0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-	0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5,
-	0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-	0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
-	0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-};
-
-/* Initial hash value H for SHA-256: */
-static const UInt32_t sha256_initial_hash_value[8] = {
-	0x6a09e667,
-	0xbb67ae85,
-	0x3c6ef372,
-	0xa54ff53a,
-	0x510e527f,
-	0x9b05688c,
-	0x1f83d9ab,
-	0x5be0cd19
-};
-#endif
 
 #ifndef SHA256_ONLY
 /* Hash constant words K for SHA-384 and SHA-512: */
@@ -348,8 +314,7 @@ static const UInt64_t sha512_initial_hash_value[8] = {
 
 /*** SHA-256: *********************************************************/
 void
-SHA256Init(context)
-	SHA2_CTX	*context;
+SHA256Init(SHA2_CTX *context)
 {
 	if (context == NULL)
 		return;
@@ -385,9 +350,7 @@ SHA256Init(context)
 } while (0)
 
 void
-SHA256Transform(state, data)
-		UInt32_t	state[8];
-	const	UInt8_t		data[SHA256_BLOCK_LENGTH];
+SHA256Transform(UInt32_t state[8], const UInt8_t data[SHA256_BLOCK_LENGTH])
 {
 	UInt32_t	a, b, c, d, e, f, g, h, s0, s1;
 	UInt32_t	T1, W256[16];
@@ -445,9 +408,7 @@ SHA256Transform(state, data)
 #else /* SHA2_UNROLL_TRANSFORM */
 
 void
-SHA256Transform(state, data)
-		UInt32_t	state[8];
-	const	UInt8_t		data[SHA256_BLOCK_LENGTH];
+SHA256Transform(UInt32_t state[8], const UInt8_t data[SHA256_BLOCK_LENGTH])
 {
 	UInt32_t	a, b, c, d, e, f, g, h, s0, s1;
 	UInt32_t	T1, T2, W256[16];
@@ -522,10 +483,7 @@ SHA256Transform(state, data)
 #endif /* SHA2_UNROLL_TRANSFORM */
 
 void
-SHA256Update(context, data, len)
-		SHA2_CTX	*context;
-	const	UInt8_t		*data;
-		size_t		len;
+SHA256Update(SHA2_CTX *context, const UInt8_t *data, size_t len)
 {
 	size_t	freespace, usedspace;
 
@@ -587,8 +545,7 @@ SHA256Update(context, data, len)
 }
 
 void
-SHA256Pad(context)
-	SHA2_CTX	*context;
+SHA256Pad(SHA2_CTX *context)
 {
 	unsigned int	usedspace;
 
@@ -636,9 +593,7 @@ SHA256Pad(context)
 }
 
 void
-SHA256Final(digest, context)
-	UInt8_t		digest[SHA256_DIGEST_LENGTH];
-	SHA2_CTX	*context;
+SHA256Final(UInt8_t digest[SHA256_DIGEST_LENGTH], SHA2_CTX *context)
 {
 	SHA256Pad(context);
 
@@ -661,8 +616,7 @@ SHA256Final(digest, context)
 #ifndef SHA256_ONLY
 /*** SHA-512: *********************************************************/
 void
-SHA512Init(context)
-	SHA2_CTX	*context;
+SHA512Init(SHA2_CTX *context)
 {
 	if (context == NULL)
 		return;
@@ -699,9 +653,7 @@ SHA512Init(context)
 } while (0)
 
 void
-SHA512Transform(state, data)
-		UInt64_t	state[8];
-	const	UInt8_t		data[SHA512_BLOCK_LENGTH];
+SHA512Transform(UInt64_t state[8], const UInt8_t data[SHA512_BLOCK_LENGTH])
 {
 	UInt64_t	a, b, c, d, e, f, g, h, s0, s1;
 	UInt64_t	T1, W512[16];
@@ -759,9 +711,7 @@ SHA512Transform(state, data)
 #else /* SHA2_UNROLL_TRANSFORM */
 
 void
-SHA512Transform(state, data)
-		UInt64_t	state[8];
-	const	UInt8_t		data[SHA512_BLOCK_LENGTH];
+SHA512Transform(UInt64_t state[8], const UInt8_t data[SHA512_BLOCK_LENGTH])
 {
 	UInt64_t	a, b, c, d, e, f, g, h, s0, s1;
 	UInt64_t	T1, T2, W512[16];
@@ -836,10 +786,7 @@ SHA512Transform(state, data)
 #endif /* SHA2_UNROLL_TRANSFORM */
 
 void
-SHA512Update(context, data, len)
-		SHA2_CTX	*context;
-	const	UInt8_t		*data;
-		size_t		len;
+SHA512Update(SHA2_CTX *context, const UInt8_t *data, size_t len)
 {
 	size_t	freespace, usedspace;
 
@@ -885,8 +832,7 @@ SHA512Update(context, data, len)
 }
 
 void
-SHA512Pad(context)
-	SHA2_CTX	*context;
+SHA512Pad(SHA2_CTX *context)
 {
 	unsigned int	usedspace;
 
@@ -929,9 +875,7 @@ SHA512Pad(context)
 }
 
 void
-SHA512Final(digest, context)
-	UInt8_t		digest[SHA512_DIGEST_LENGTH];
-	SHA2_CTX	*context;
+SHA512Final(UInt8_t digest[SHA512_DIGEST_LENGTH], SHA2_CTX *context)
 {
 	SHA512Pad(context);
 
@@ -953,8 +897,7 @@ SHA512Final(digest, context)
 
 /*** SHA-384: *********************************************************/
 void
-SHA384Init(context)
-	SHA2_CTX	*context;
+SHA384Init(SHA2_CTX *context)
 {
 	if (context == NULL)
 		return;
@@ -965,9 +908,7 @@ SHA384Init(context)
 }
 
 void
-SHA384Final(digest, context)
-	UInt8_t		digest[SHA384_DIGEST_LENGTH];
-	SHA2_CTX	*context;
+SHA384Final(UInt8_t digest[SHA384_DIGEST_LENGTH], SHA2_CTX *context)
 {
 	SHA384Pad(context);
 
@@ -1001,25 +942,19 @@ SHA384Final(digest, context)
 #pragma weak SHA384Pad = SHA512Pad
 #else
 void
-SHA384Transform(state, data)
-		UInt64_t	state[8];
-	const	UInt8_t		data[SHA512_BLOCK_LENGTH];
+SHA384Transform(UInt64_t state[8], const UInt8_t data[SHA512_BLOCK_LENGTH])
 {
 	SHA512Transform(state, data);
 }
 
 void
-SHA384Update(context, data, len)
-		SHA2_CTX	*context;
-	const	UInt8_t		*data;
-		size_t		len;
+SHA384Update(SHA2_CTX *context, const UInt8_t *data, size_t len)
 {
 	SHA512Update(context, data, len);
 }
 
 void
-SHA384Pad(context)
-	SHA2_CTX	*context;
+SHA384Pad(SHA2_CTX *context)
 {
 	SHA512Pad(context);
 }

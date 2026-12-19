@@ -52,9 +52,7 @@ static const UInt64_t BLAKE2b_iv[8] = {
  * Compression function. "last" flag indicates last block.
  */
 static void
-BLAKE2b_compress(ctx, last)
-	BLAKE2b_CTX	*ctx;
-	int		 last;
+BLAKE2b_compress(BLAKE2b_CTX *ctx, int last)
 {
 	const UInt8_t sigma[12][16] = {
 		{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 },
@@ -108,11 +106,8 @@ BLAKE2b_compress(ctx, last)
  *      Secret key (also <= 64 bytes) is optional (keylen = 0).
  */
 int
-BLAKE2b_Init(ctx, outlen, key, keylen)
-	BLAKE2b_CTX *ctx;
-	size_t outlen;
-	const void *key;
-	size_t keylen;        /* (keylen=0: no key) */
+BLAKE2b_Init(BLAKE2b_CTX *ctx, size_t outlen, const void *key,
+		size_t keylen)        /* (keylen=0: no key) */
 {
 	size_t i;
 
@@ -142,10 +137,7 @@ BLAKE2b_Init(ctx, outlen, key, keylen)
  * Add "inlen" bytes from "in" into the hash.
  */
 void
-BLAKE2b_Update(ctx, in, inlen)
-	BLAKE2b_CTX	*ctx;
-	const void	*in;
-	size_t		 inlen;
+BLAKE2b_Update(BLAKE2b_CTX *ctx, const void *in, size_t inlen)
 {
 	size_t i;
 
@@ -166,9 +158,7 @@ BLAKE2b_Update(ctx, in, inlen)
  * Result placed in "out".
  */
 void
-BLAKE2b_Final(ctx, out)
-	BLAKE2b_CTX	*ctx;
-	void		*out;
+BLAKE2b_Final(BLAKE2b_CTX *ctx, void *out)
 {
 	size_t i;
 
@@ -189,31 +179,25 @@ BLAKE2b_Final(ctx, out)
 
 /* Convenience functions for mdigest(1L) */
 int
-BLAKE2b_256_Init(ctx)
-	BLAKE2b_CTX	*ctx;
+BLAKE2b_256_Init(BLAKE2b_CTX *ctx)
 {
 	return (BLAKE2b_Init(ctx, BLAKE2B_256_DIGEST_LENGTH, NULL, 0));
 }
 
 int
-BLAKE2b_512_Init(ctx)
-	BLAKE2b_CTX	*ctx;
+BLAKE2b_512_Init(BLAKE2b_CTX *ctx)
 {
 	return (BLAKE2b_Init(ctx, BLAKE2B_512_DIGEST_LENGTH, NULL, 0));
 }
 
 void
-BLAKE2b_256_Final(out, ctx)
-	UInt8_t		out[BLAKE2B_256_DIGEST_LENGTH];
-	BLAKE2b_CTX	*ctx;
+BLAKE2b_256_Final(UInt8_t out[BLAKE2B_256_DIGEST_LENGTH], BLAKE2b_CTX *ctx)
 {
 	BLAKE2b_Final(ctx, out);
 }
 
 void
-BLAKE2b_512_Final(out, ctx)
-	UInt8_t		out[BLAKE2B_512_DIGEST_LENGTH];
-	BLAKE2b_CTX	*ctx;
+BLAKE2b_512_Final(UInt8_t out[BLAKE2B_512_DIGEST_LENGTH], BLAKE2b_CTX *ctx)
 {
 	BLAKE2b_Final(ctx, out);
 }

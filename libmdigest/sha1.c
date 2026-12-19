@@ -129,9 +129,7 @@ do_R4(UInt32_t *a, UInt32_t *b, UInt32_t *c, UInt32_t *d, UInt32_t *e, CHAR64LON
  * Hash a single 512-bit block. This is the core of the algorithm.
  */
 EXPORT void
-SHA1Transform(state, buffer)
-		UInt32_t	state[5];
-	const	UInt8_t		buffer[SHA1_BLOCK_LENGTH];
+SHA1Transform(UInt32_t state[5], const UInt8_t buffer[SHA1_BLOCK_LENGTH])
 {
 	UInt32_t a, b, c, d, e;
 	UInt8_t workspace[SHA1_BLOCK_LENGTH];
@@ -193,8 +191,7 @@ SHA1Transform(state, buffer)
  * SHA1Init - Initialize new context
  */
 EXPORT void
-SHA1Init(context)
-	SHA1_CTX	*context;
+SHA1Init(SHA1_CTX *context)
 {
 
 	/* SHA1 initialization constants */
@@ -211,10 +208,7 @@ SHA1Init(context)
  * Run your data through this.
  */
 EXPORT void
-SHA1Update(context, data, len)
-		SHA1_CTX	*context;
-	const	UInt8_t		*data;
-		size_t		len;
+SHA1Update(SHA1_CTX *context, const UInt8_t *data, size_t len)
 {
 	size_t i, j;
 
@@ -238,8 +232,7 @@ SHA1Update(context, data, len)
  * Add padding and return the message digest.
  */
 EXPORT void
-SHA1Pad(context)
-	SHA1_CTX	*context;
+SHA1Pad(SHA1_CTX *context)
 {
 	UInt8_t finalcount[8];
 	u_int i;
@@ -255,9 +248,7 @@ SHA1Pad(context)
 }
 
 EXPORT void
-SHA1Final(digest, context)
-	UInt8_t		digest[SHA1_DIGEST_LENGTH];
-	SHA1_CTX	*context;
+SHA1Final(UInt8_t digest[SHA1_DIGEST_LENGTH], SHA1_CTX *context)
 {
 	u_int i;
 

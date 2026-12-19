@@ -60,8 +60,7 @@ rhash_ctz(unsigned x)
  * @return zero-based index of the trailing bit
  */
 unsigned
-rhash_ctz(x)
-	unsigned	x;
+rhash_ctz(unsigned x)
 {
 	/* array for conversion to bit position */
 	static unsigned char bit_pos[32] =  {
@@ -93,11 +92,7 @@ rhash_ctz(x)
  * @param length length of the memory block
  */
 void
-rhash_swap_copy_str_to_u32(to, idx, from, length)
-	void	*to;
-	int	idx;
-	const void	*from;
-	size_t	length;
+rhash_swap_copy_str_to_u32(void *to, int idx, const void *from, size_t length)
 {
 	/* if all pointers and length are 32-bits aligned */
 	if (0 == (((int)((char *)to - (char *)0) | ((char *)from - (char *)0) | idx | length) & 3)) {
@@ -123,11 +118,7 @@ rhash_swap_copy_str_to_u32(to, idx, from, length)
  * @param length length of the memory block
  */
 void
-rhash_swap_copy_str_to_u64(to, idx, from, length)
-	void	*to;
-	int	idx;
-	const void	*from;
-	size_t	length;
+rhash_swap_copy_str_to_u64(void *to, int idx, const void *from, size_t length)
 {
 	/* if all pointers and length are 64-bits aligned */
 	if (0 == (((int)((char *)to - (char *)0) | ((char *)from - (char *)0) | idx | length) & 7)) {
@@ -151,10 +142,7 @@ rhash_swap_copy_str_to_u64(to, idx, from, length)
  * @param length the size in bytes of the data being copied
  */
 void
-rhash_swap_copy_u64_to_str(to, from, length)
-	void	*to;
-	const void	*from;
-	size_t	length;
+rhash_swap_copy_u64_to_str(void *to, const void *from, size_t length)
 {
 	/* if all pointers and length are 64-bits aligned */
 	if (0 == (((int)((char *)to - (char *)0) | ((char *)from - (char *)0) | length) & 7)) {
@@ -177,9 +165,7 @@ rhash_swap_copy_u64_to_str(to, from, length)
  * @param length array length
  */
 void
-rhash_u32_mem_swap(arr, length)
-	unsigned	*arr;
-	int		length;
+rhash_u32_mem_swap(unsigned *arr, int length)
 {
 	unsigned *end = arr + length;
 	for (; arr < end; arr++) {

@@ -45,9 +45,7 @@ static const UInt32_t BLAKE2s_iv[8] =
 /* Compression function. "last" flag indicates last block. */
 
 static void
-BLAKE2s_compress(ctx, last)
-	BLAKE2s_CTX	*ctx;
-	int		last;
+BLAKE2s_compress(BLAKE2s_CTX *ctx, int last)
 {
 	const UInt8_t sigma[10][16] = {
 		{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 },
@@ -98,11 +96,8 @@ BLAKE2s_compress(ctx, last)
  *      Secret key (also <= 32 bytes) is optional (keylen = 0).
  */
 int
-BLAKE2s_Init(ctx, outlen, key, keylen)
-	BLAKE2s_CTX	*ctx;
-	size_t		outlen;
-	const void	*key;
-	size_t		keylen;     /* (keylen=0: no key) */
+BLAKE2s_Init(BLAKE2s_CTX *ctx, size_t outlen, const void *key,
+		size_t keylen)     /* (keylen=0: no key) */
 {
 	size_t i;
 
@@ -133,10 +128,8 @@ BLAKE2s_Init(ctx, outlen, key, keylen)
  * Add "inlen" bytes from "in" into the hash.
  */
 void
-BLAKE2s_Update(ctx, in, inlen)
-	BLAKE2s_CTX	*ctx;
-	const void	*in;
-	size_t		inlen;     /* data bytes */
+BLAKE2s_Update(BLAKE2s_CTX *ctx, const void *in,
+		size_t inlen)     /* data bytes */
 {
 	size_t i;
 
@@ -157,9 +150,7 @@ BLAKE2s_Update(ctx, in, inlen)
  *      Result placed in "out".
  */
 void
-BLAKE2s_Final(ctx, out)
-	BLAKE2s_CTX	*ctx;
-	void		*out;
+BLAKE2s_Final(BLAKE2s_CTX *ctx, void *out)
 {
 	size_t i;
 
@@ -180,31 +171,25 @@ BLAKE2s_Final(ctx, out)
 
 /* Convenience functions for mdigest(1L) */
 int
-BLAKE2s_128_Init(ctx)
-	BLAKE2s_CTX	*ctx;
+BLAKE2s_128_Init(BLAKE2s_CTX *ctx)
 {
 	return (BLAKE2s_Init(ctx, BLAKE2S_128_DIGEST_LENGTH, NULL, 0));
 }
 
 int
-BLAKE2s_256_Init(ctx)
-	BLAKE2s_CTX	*ctx;
+BLAKE2s_256_Init(BLAKE2s_CTX *ctx)
 {
 	return (BLAKE2s_Init(ctx, BLAKE2S_256_DIGEST_LENGTH, NULL, 0));
 }
 
 void
-BLAKE2s_128_Final(out, ctx)
-	UInt8_t		out[BLAKE2S_128_DIGEST_LENGTH];
-	BLAKE2s_CTX	*ctx;
+BLAKE2s_128_Final(UInt8_t out[BLAKE2S_128_DIGEST_LENGTH], BLAKE2s_CTX *ctx)
 {
 	BLAKE2s_Final(ctx, out);
 }
 
 void
-BLAKE2s_256_Final(out, ctx)
-	UInt8_t		out[BLAKE2S_256_DIGEST_LENGTH];
-	BLAKE2s_CTX	*ctx;
+BLAKE2s_256_Final(UInt8_t out[BLAKE2S_256_DIGEST_LENGTH], BLAKE2s_CTX *ctx)
 {
 	BLAKE2s_Final(ctx, out);
 }

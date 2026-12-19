@@ -71,8 +71,7 @@ static UInt8_t PADDING[MD5_BLOCK_LENGTH] = {
  * initialization constants.
  */
 void
-MD5Init(ctx)
-	MD5_CTX	*ctx;
+MD5Init(MD5_CTX *ctx)
 {
 	ctx->count[0] = ctx->count[1] = 0;
 	ctx->state[0] = 0x67452301;
@@ -86,10 +85,7 @@ MD5Init(ctx)
  * of bytes.
  */
 void
-MD5Update(ctx, inputv, len)
-	MD5_CTX		*ctx;
-	const void	*inputv;
-	size_t		len;
+MD5Update(MD5_CTX *ctx, const void *inputv, size_t len)
 {
 	const unsigned char	*input = inputv;
 	size_t have, need;
@@ -129,8 +125,7 @@ MD5Update(ctx, inputv, len)
  * 1 0* (64-bit count of bits processed, MSB-first)
  */
 void
-MD5Pad(ctx)
-	MD5_CTX	*ctx;
+MD5Pad(MD5_CTX *ctx)
 {
 	UInt8_t count[8];
 	size_t padlen;
@@ -151,9 +146,7 @@ MD5Pad(ctx)
  * Final wrapup--call MD5Pad, fill in digest and zero out ctx.
  */
 void
-MD5Final(digest, ctx)
-	unsigned char	digest[MD5_DIGEST_LENGTH];
-	MD5_CTX		*ctx;
+MD5Final(unsigned char digest[MD5_DIGEST_LENGTH], MD5_CTX *ctx)
 {
 	int i;
 
@@ -184,9 +177,7 @@ MD5Final(digest, ctx)
  * the data and converts bytes into longwords for this routine.
  */
 void
-MD5Transform(state, block)
-	UInt32_t	state[4];
-	const UInt8_t	block[MD5_BLOCK_LENGTH];
+MD5Transform(UInt32_t state[4], const UInt8_t block[MD5_BLOCK_LENGTH])
 {
 	UInt32_t a, b, c, d, in[MD5_BLOCK_LENGTH / 4];
 
