@@ -26,9 +26,7 @@
 #ifndef	HAVE_WCSSTR
 
 EXPORT wchar_t *
-wcsstr(s1, s2)
-	register const wchar_t	*s1;
-		const wchar_t	*s2;
+wcsstr(register const wchar_t *s1, const wchar_t *s2)
 {
 	register const wchar_t	*a;
 	register const wchar_t	*b;

@@ -38,8 +38,7 @@ const	Int64_t MS_FTIME_SECS	= 10000000LL;
 #endif
 
 EXPORT int
-setnstimeofday(tp)
-	struct timespec	*tp;
+setnstimeofday(struct timespec *tp)
 {
 	FILETIME	ft;
 	SYSTEMTIME	st;
@@ -71,8 +70,7 @@ setnstimeofday(tp)
 #include <schily/schily.h>
 
 EXPORT int
-setnstimeofday(tp)
-	struct timespec	*tp;
+setnstimeofday(struct timespec *tp)
 {
 	struct timeval	tv;
 

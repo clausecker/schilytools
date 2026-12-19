@@ -31,13 +31,13 @@ static	UConst char sccsid[] =
 
 #include <schily/nlsdefs.h>
 
-EXPORT	int	getperm		__PR((FILE *f, char *perm, char *opname,
-					mode_t *modep, int smode, int flag));
-LOCAL	char	*getsperm	__PR((FILE *f, char *p, char *opname,
-					mode_t *mp, int smode, int flag));
-LOCAL	mode_t	iswho		__PR((int c));
-LOCAL	int	isop		__PR((int c));
-LOCAL	mode_t	isperm		__PR((int c, int isX));
+EXPORT	int	getperm(FILE *f, char *perm, char *opname,
+			mode_t *modep, int smode, int flag);
+LOCAL	char	*getsperm(FILE *f, char *p, char *opname,
+			mode_t *mp, int smode, int flag);
+LOCAL	mode_t	iswho(int c);
+LOCAL	int	isop(int c);
+LOCAL	mode_t	isperm(int c, int isX);
 
 /*
  * This is the mode bit translation code stolen from star...
@@ -87,13 +87,12 @@ LOCAL	mode_t	isperm		__PR((int c, int isX));
 #endif
 
 EXPORT int
-getperm(f, perm, opname, modep, smode, flag)
-	FILE	*f;			/* FILE * to print error messages to */
-	char	*perm;			/* Perm string to parse		    */
-	char	*opname;		/* find(1) operator name / NULL	    */
-	mode_t	*modep;			/* The mode result		    */
-	int	smode;			/* The start mode for the computation */
-	int	flag;			/* Flags, see getperm() flag defs */
+getperm(FILE *f,		/* FILE * to print error messages to */
+		char *perm,	/* Perm string to parse		    */
+		char *opname,	/* find(1) operator name / NULL	    */
+		mode_t *modep,	/* The mode result		    */
+		int smode,	/* The start mode for the computation */
+		int flag)	/* Flags, see getperm() flag defs */
 {
 	char	*p;
 	Llong	ll;
@@ -150,13 +149,12 @@ getperm(f, perm, opname, modep, smode, flag)
 }
 
 LOCAL char *
-getsperm(f, p, opname, mp, smode, flag)
-	FILE	*f;
-	char	*p;		/* The perm input string		*/
-	char	*opname;	/* find(1) operator name / NULL	    */
-	mode_t	*mp;		/* To set the mode			*/
-	int	smode;		/* The start mode for the computation	*/
-	int	flag;		/* Flags, see getperm() flag defs	*/
+getsperm(FILE *f,
+		char *p,	/* The perm input string		*/
+		char *opname,	/* find(1) operator name / NULL	    */
+		mode_t *mp,	/* To set the mode			*/
+		int smode,	/* The start mode for the computation	*/
+		int flag)	/* Flags, see getperm() flag defs	*/
 {
 #ifdef	OLD
 	mode_t	permval = 0;	/* POSIX start value for "find" */
@@ -303,8 +301,7 @@ nextop:
 }
 
 LOCAL mode_t
-iswho(c)
-	int	c;
+iswho(int c)
 {
 	switch (c) {
 
@@ -322,8 +319,7 @@ iswho(c)
 }
 
 LOCAL int
-isop(c)
-	int	c;		/* The current perm character to parse	*/
+isop(int c)			/* The current perm character to parse	*/
 {
 	switch (c) {
 
@@ -337,9 +333,8 @@ isop(c)
 }
 
 LOCAL mode_t
-isperm(c, isX)
-	int	c;		/* The current perm character to parse	*/
-	int	isX;		/* -1: Ignore X, 0: no dir/X 1: X OK	*/
+isperm(int c,			/* The current perm character to parse	*/
+		int isX)	/* -1: Ignore X, 0: no dir/X 1: X OK	*/
 {
 	switch (c) {
 

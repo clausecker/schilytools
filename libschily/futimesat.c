@@ -42,9 +42,6 @@
 
 /* CSTYLED */
 #define	PROTO_DECL	, const struct timeval times[2]
-#define	KR_DECL		const struct timeval times[2];
-/* CSTYLED */
-#define	KR_ARGS		, times
 #define	FUNC_CALL(n)	utimes(n, times)
 #define	FLAG_CHECK()
 #define	FUNC_NAME	futimesat

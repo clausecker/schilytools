@@ -26,19 +26,16 @@
 #include <schily/standard.h>
 #include <schily/schily.h>
 
-EXPORT	char	*abspath	__PR((const char *relp, char *absp, size_t asize));
-EXPORT	char	*absnpath	__PR((const char *relp, char *absp, size_t asize));
-LOCAL	char	*pathabs	__PR((const char *relp, char *absp, size_t asize, int flags));
-LOCAL	void	ashorten	__PR((char *name));
+EXPORT	char	*abspath(const char *relp, char *absp, size_t asize);
+EXPORT	char	*absnpath(const char *relp, char *absp, size_t asize);
+LOCAL	char	*pathabs(const char *relp, char *absp, size_t asize, int flags);
+LOCAL	void	ashorten(char *name);
 
 /*
  * Expands a relative pathname to a full (absolute) pathname.
  */
 EXPORT char *
-abspath(relp, absp, asize)
-		const	char	*relp;
-			char	*absp;
-			size_t	asize;
+abspath(const char *relp, char *absp, size_t asize)
 {
 	return (pathabs(relp, absp, asize, RSPF_EXIST));
 }
@@ -48,10 +45,7 @@ abspath(relp, absp, asize)
  * Not all path elements need to exist.
  */
 EXPORT char *
-absnpath(relp, absp, asize)
-		const	char	*relp;
-			char	*absp;
-			size_t	asize;
+absnpath(const char *relp, char *absp, size_t asize)
 {
 	return (pathabs(relp, absp, asize, 0));
 }
@@ -61,11 +55,7 @@ absnpath(relp, absp, asize)
  * The behavior may be controlled via flags.
  */
 EXPORT char *
-absfpath(relp, absp, asize, flags)
-		const	char	*relp;
-			char	*absp;
-			size_t	asize;
-			int	flags;
+absfpath(const char *relp, char *absp, size_t asize, int flags)
 {
 	return (pathabs(relp, absp, asize, flags));
 }
@@ -74,11 +64,7 @@ absfpath(relp, absp, asize, flags)
  * Expands a relative pathname to a full (absolute) pathname.
  */
 LOCAL char *
-pathabs(relp, absp, asize, flags)
-		const	char	*relp;
-			char	*absp;
-			size_t	asize;
-			int	flags;
+pathabs(const char *relp, char *absp, size_t asize, int flags)
 {
 	register	char	*rel;
 	register	char	*full;
@@ -193,8 +179,7 @@ pathabs(relp, absp, asize, flags)
  * Removes last path name component in absolute path name.
  */
 LOCAL void
-ashorten(name)
-	register	char	*name;
+ashorten(register char *name)
 {
 	register	char	*p;
 

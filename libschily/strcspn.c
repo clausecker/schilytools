@@ -25,9 +25,8 @@
 #ifndef	HAVE_STRCSPN
 
 EXPORT size_t
-strcspn(s1, s2)
-	register const char	*s1;	/* The string to search */
-		const char	*s2;	/* The charset used to search */
+strcspn(register const char *s1,	/* The string to search */
+		const char *s2)		/* The charset used to search */
 {
 	register const char	*a;
 	register const char	*b;

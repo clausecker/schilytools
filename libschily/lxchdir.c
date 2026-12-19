@@ -34,12 +34,11 @@
 #define	ENAMETOOLONG	EINVAL
 #endif
 
-EXPORT	int	lxchdir	__PR((char *p));
-LOCAL	int	xchdir	__PR((char *p));
+EXPORT	int	lxchdir(char *p);
+LOCAL	int	xchdir(char *p);
 
 EXPORT int
-lxchdir(p)
-	char	*p;
+lxchdir(char *p)
 {
 	if (chdir(p) < 0) {
 		if (geterrno() != ENAMETOOLONG)
@@ -51,8 +50,7 @@ lxchdir(p)
 }
 
 LOCAL int
-xchdir(p)
-	char	*p;
+xchdir(char *p)
 {
 	char	*p2;
 	BOOL	first = TRUE;

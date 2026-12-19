@@ -40,11 +40,7 @@
 #ifndef	HAVE_READLINK
 /* ARGSUSED */
 EXPORT ssize_t
-readlinkat(fd, name, lbuf, lbufsize)
-	int		fd;
-	const char	*name;
-	char		*lbuf;
-	size_t		lbufsize;
+readlinkat(int fd, const char *name, char *lbuf, size_t lbufsize)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -57,9 +53,6 @@ readlinkat(fd, name, lbuf, lbufsize)
 
 /* CSTYLED */
 #define	PROTO_DECL	, char *lbuf, size_t lbufsize
-#define	KR_DECL		char *lbuf; size_t lbufsize;
-/* CSTYLED */
-#define	KR_ARGS		, lbuf, lbufsize
 #define	FUNC_CALL(n)	readlink(n, lbuf, lbufsize)
 #define	FLAG_CHECK()
 #define	FUNC_NAME	readlinkat

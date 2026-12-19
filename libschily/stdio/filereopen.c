@@ -54,10 +54,7 @@ LOCAL	char	*fmtab[] = {
  */
 
 EXPORT FILE *
-filereopen(name, mode, fp)
-	const char	*name;
-	const char 	*mode;
-	FILE		*fp;
+filereopen(const char *name, const char *mode, FILE *fp)
 {
 	int	ret = -1;
 	int	omode = 0;

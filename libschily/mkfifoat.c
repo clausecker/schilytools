@@ -40,9 +40,6 @@
 
 /* CSTYLED */
 #define	PROTO_DECL	, mode_t mode
-#define	KR_DECL		mode_t mode;
-/* CSTYLED */
-#define	KR_ARGS		, mode
 #define	FUNC_CALL(n)	mkfifo(n, mode)
 #define	FLAG_CHECK()
 #define	FUNC_NAME	mkfifoat

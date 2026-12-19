@@ -44,13 +44,13 @@ static	UConst char sccsid[] =
 #define	even(p)		(((long)(p)) - 1) /* will this work with 64 bit ?? */
 #endif
 
-EXPORT	char	**getmainfp	__PR((void));
-EXPORT	char	**getavp	__PR((void));
-EXPORT	char	*getav0		__PR((void));
+EXPORT	char	**getmainfp(void);
+EXPORT	char	**getavp(void);
+EXPORT	char	*getav0(void);
 
 
 EXPORT char **
-getmainfp()
+getmainfp(void)
 {
 	register struct frame *fp;
 		char	**av;
@@ -115,7 +115,7 @@ getmainfp()
 }
 
 EXPORT char **
-getavp()
+getavp(void)
 {
 	register struct frame *fp;
 		char	**av;
@@ -130,7 +130,7 @@ getavp()
 }
 
 EXPORT char *
-getav0()
+getav0(void)
 {
 	return (getavp()[0]);
 }
@@ -138,21 +138,21 @@ getav0()
 #else
 
 EXPORT char **
-getmainfp()
+getmainfp(void)
 {
 	raisecond("getmainfp", 0);
 	return ((char **)0);
 }
 
 EXPORT char **
-getavp()
+getavp(void)
 {
 	raisecond("getavp", 0);
 	return ((char **)0);
 }
 
 EXPORT char *
-getav0()
+getav0(void)
 {
 	return ("???");
 }

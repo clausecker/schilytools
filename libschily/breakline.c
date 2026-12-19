@@ -28,20 +28,9 @@
 #include <schily/standard.h>
 #include <schily/schily.h>
 
-#ifdef	PROTOTYPES
 EXPORT int
-breakline(char *buf,
-		register char delim,
-		register char *array[],
+breakline(char *buf, register char delim, register char *array[],
 		register int len)
-#else
-EXPORT int
-breakline(buf, delim, array, len)
-		char	*buf;
-	register char	delim;
-	register char	*array[];
-	register int	len;
-#endif
 {
 	register char	*bp = buf;
 	register char	*dp;

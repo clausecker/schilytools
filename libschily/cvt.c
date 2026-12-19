@@ -31,11 +31,11 @@
 
 #ifdef	HAVE_DTOA	/* 4.4BSD floating point implementation */
 #ifdef	HAVE_DTOA_R
-extern	char *__dtoa	__PR((double value, int mode, int ndigit, int *decpt,
-					int *sign, char **ep, char **resultp));
+extern	char *__dtoa(double value, int mode, int ndigit, int *decpt,
+					int *sign, char **ep, char **resultp);
 #else
-extern	char *__dtoa	__PR((double value, int mode, int ndigit, int *decpt,
-					int *sign, char **ep));
+extern	char *__dtoa(double value, int mode, int ndigit, int *decpt,
+					int *sign, char **ep);
 #endif
 #else
 
@@ -62,23 +62,19 @@ extern	char *__dtoa	__PR((double value, int mode, int ndigit, int *decpt,
 #endif	/* HAVE_DTOA */
 
 #ifndef	HAVE_ECVT
-EXPORT	char *ecvt	__PR((double value, int ndigit, int *decpt, int *sign));
+EXPORT	char *ecvt(double value, int ndigit, int *decpt, int *sign);
 #endif
 #ifndef	HAVE_FCVT
-EXPORT	char *fcvt	__PR((double value, int ndigit, int *decpt, int *sign));
+EXPORT	char *fcvt(double value, int ndigit, int *decpt, int *sign);
 #endif
 #ifndef	HAVE_GCVT
-EXPORT	char *gcvt	__PR((double value, int ndigit, char *buf));
+EXPORT	char *gcvt(double value, int ndigit, char *buf);
 #endif
 
 #if	!defined(HAVE_ECVT) && defined(HAVE_DTOA)
 #define	HAVE_ECVT
 char *
-ecvt(value, ndigit, decpt, sign)
-	double	value;
-	int	ndigit;
-	int	*decpt;
-	int	*sign;
+ecvt(double value, int ndigit, int *decpt, int *sign)
 {
 static	Uint	bufsize;
 static	char	*buf;
@@ -132,11 +128,7 @@ static	char	*result;
 #if	!defined(HAVE_FCVT) && defined(HAVE_DTOA)
 #define	HAVE_FCVT
 char *
-fcvt(value, ndigit, decpt, sign)
-	double	value;
-	int	ndigit;
-	int	*decpt;
-	int	*sign;
+fcvt(double value, int ndigit, int *decpt, int *sign)
 {
 static	Uint	bufsize;
 static	char	*buf;
@@ -191,10 +183,7 @@ static	char	*result;
 #ifndef	HAVE_GCVT
 #define	HAVE_GCVT
 char *
-gcvt(number, ndigit, buf)
-	double	number;
-	int	ndigit;
-	char	*buf;
+gcvt(double number, int ndigit, char *buf)
 {
 		int	sign;
 		int	decpt;

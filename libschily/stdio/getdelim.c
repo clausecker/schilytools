@@ -22,16 +22,12 @@
 #include <schily/stdlib.h>
 
 #ifndef	HAVE_GETDELIM
-EXPORT	ssize_t	getdelim	__PR((char **, size_t *, int, FILE *));
+EXPORT	ssize_t	getdelim(char **, size_t *, int, FILE *);
 
 #define	DEF_LINE_SIZE	128
 
 EXPORT ssize_t
-getdelim(bufp, lenp, delim, f)
-			char	**bufp;
-			size_t	*lenp;
-	register	int	delim;
-	register	FILE	*f;
+getdelim(char **bufp, size_t *lenp, register int delim, register FILE *f)
 {
 	register char	*lp;
 	register char	*ep;

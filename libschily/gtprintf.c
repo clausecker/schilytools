@@ -41,49 +41,26 @@
  */
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT int
 gtprintf(const char *form, ...)
-#else
-EXPORT int
-gtprintf(form, va_alist)
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	ret = fprformat(stdout, _(form), args);
 	va_end(args);
 	return (ret);
 }
 
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT int
 fgtprintf(FILE *file, const char *form, ...)
-#else
-EXPORT int
-fgtprintf(file, form, va_alist)
-	FILE	*file;
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	ret = fprformat(file, _(form), args);
 	va_end(args);
 	return (ret);
@@ -104,14 +81,13 @@ typedef struct {
 	FILE	*f;
 } *BUF, _BUF;
 
-LOCAL	void	_bflush		__PR((BUF));
-LOCAL	void	_bput		__PR((char, void *));
-EXPORT	int	fgtprintf	__PR((FILE *, const char *, ...));
-EXPORT	int	gtprintf	__PR((const char *, ...));
+LOCAL	void	_bflush(BUF);
+LOCAL	void	_bput(char, void *);
+EXPORT	int	fgtprintf(FILE *, const char *, ...);
+EXPORT	int	gtprintf(const char *, ...);
 
 LOCAL void
-_bflush(bp)
-	register BUF	bp;
+_bflush(register BUF bp)
 {
 	bp->count += bp->ptr - bp->buf;
 	if (filewrite(bp->f, bp->buf, bp->ptr - bp->buf) < 0)
@@ -120,15 +96,8 @@ _bflush(bp)
 	bp->cnt = BFSIZ;
 }
 
-#ifdef	PROTOTYPES
 LOCAL void
 _bput(char c, void *l)
-#else
-LOCAL void
-_bput(c, l)
-		char	c;
-		void	*l;
-#endif
 {
 	register BUF	bp = (BUF)l;
 
@@ -138,15 +107,8 @@ _bput(c, l)
 }
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT int
 gtprintf(const char *form, ...)
-#else
-EXPORT int
-gtprintf(form, va_alist)
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	_BUF	bb;
@@ -155,11 +117,7 @@ gtprintf(form, va_alist)
 	bb.cnt = BFSIZ;
 	bb.count = 0;
 	bb.f = stdout;
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	format(_bput, &bb, _(form), args);
 	va_end(args);
 	if (bb.cnt < BFSIZ)
@@ -168,16 +126,8 @@ gtprintf(form, va_alist)
 }
 
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT int
 fgtprintf(FILE *file, const char *form, ...)
-#else
-EXPORT int
-fgtprintf(file, form, va_alist)
-	FILE	*file;
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	_BUF	bb;
@@ -186,11 +136,7 @@ fgtprintf(file, form, va_alist)
 	bb.cnt = BFSIZ;
 	bb.count = 0;
 	bb.f = file;
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	format(_bput, &bb, _(form), args);
 	va_end(args);
 	if (bb.cnt < BFSIZ)

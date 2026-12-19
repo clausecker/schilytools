@@ -26,24 +26,13 @@
 #include <schily/nlsdefs.h>
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT int
 gterror(const char *fmt, ...)
-#else
-EXPORT int
-gterror(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	ret = js_fprintf(stderr, "%r", _(fmt), args);
 	va_end(args);
 	return (ret);

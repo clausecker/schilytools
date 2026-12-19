@@ -19,14 +19,7 @@
 #include "schilyio.h"
 
 EXPORT FILE *
-#ifdef	PROTOTYPES
 filemopen(const char *name, const char *mode, mode_t cmode)
-#else
-filemopen(name, mode, cmode)
-	const char	*name;
-	const char	*mode;
-	mode_t		cmode;
-#endif
 {
 	int	ret;
 	int	omode = 0;

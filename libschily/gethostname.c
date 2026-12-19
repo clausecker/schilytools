@@ -27,15 +27,13 @@ static	UConst char sccsid[] =
 #include <schily/hostname.h>
 
 #ifndef	HAVE_GETHOSTNAME
-EXPORT	int	gethostname	__PR((char *name, int namelen));
+EXPORT	int	gethostname(char *name, int namelen);
 
 
 #ifdef	SI_HOSTNAME
 
 EXPORT int
-gethostname(name, namelen)
-	char	*name;
-	int	namelen;
+gethostname(char *name, int namelen)
 {
 	if (sysinfo(SI_HOSTNAME, name, namelen) < 0)
 		return (-1);
@@ -48,9 +46,7 @@ gethostname(name, namelen)
 #include <schily/string.h>
 
 EXPORT int
-gethostname(name, namelen)
-	char	*name;
-	int	namelen;
+gethostname(char *name, int namelen)
 {
 	struct utsname	uts;
 
@@ -70,9 +66,7 @@ gethostname(name, namelen)
 #undef	gethostname
 
 EXPORT int
-gethostname(name, namelen)
-	char	*name;
-	int	namelen;
+gethostname(char *name, int namelen)
 {
 	UInt32_t	len = namelen;
 	char		nbuf[MAX_COMPUTERNAME_LENGTH+1];
@@ -102,9 +96,7 @@ gethostname(name, namelen)
 #include <schily/errno.h>
 
 EXPORT int
-gethostname(name, namelen)
-	char	*name;
-	int	namelen;
+gethostname(char *name, int namelen)
 {
 	if (namelen < 0) {
 		seterrno(EINVAL);

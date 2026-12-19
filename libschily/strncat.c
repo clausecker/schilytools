@@ -30,10 +30,7 @@ static	UConst char sccsid[] =
 #ifndef	HAVE_STRNCAT
 
 EXPORT char *
-strncat(s1, s2, len)
-	register char		*s1;
-	register const char	*s2;
-	register size_t		len;
+strncat(register char *s1, register const char *s2, register size_t len)
 {
 	char	 *ret	= s1;
 

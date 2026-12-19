@@ -26,8 +26,7 @@
 
 #ifndef	HAVE_MKSTEMP
 EXPORT int
-mkstemp(path)
-	char	*path;
+mkstemp(char *path)
 {
 #ifdef	HAVE_MKTEMP
 	mktemp(path);

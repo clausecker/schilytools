@@ -40,10 +40,7 @@
 #ifndef	HAVE_SYMLINK
 /* ARGSUSED */
 EXPORT int
-symlinkat(content, fd, name)
-	const char	*content;
-	int		fd;
-	const char	*name;
+symlinkat(const char *content, int fd, const char *name)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -54,22 +51,17 @@ symlinkat(content, fd, name)
 }
 #else
 
-EXPORT int	rev_symlink __PR((const char *name, const char *content));
-EXPORT int	rev_symlinkat __PR((int fd, const char *name, const char *content));
+EXPORT int	rev_symlink(const char *name, const char *content);
+EXPORT int	rev_symlinkat(int fd, const char *name, const char *content);
 
 EXPORT int
-rev_symlink(name, content)
-	const char	*name;
-	const char	*content;
+rev_symlink(const char *name, const char *content)
 {
 	return (symlink(content, name));
 }
 
 /* CSTYLED */
 #define	PROTO_DECL	, const char *content
-#define	KR_DECL		const char *content;
-/* CSTYLED */
-#define	KR_ARGS		, content
 #define	FUNC_CALL(n)	rev_symlink(n, content)
 #define	FLAG_CHECK()
 #define	FUNC_NAME	rev_symlinkat
@@ -78,10 +70,7 @@ rev_symlink(name, content)
 #include "at-base.c"
 
 EXPORT int
-symlinkat(content, fd, name)
-	const char	*content;
-	int		fd;
-	const char	*name;
+symlinkat(const char *content, int fd, const char *name)
 {
 	return (rev_symlinkat(fd, name, content));
 }

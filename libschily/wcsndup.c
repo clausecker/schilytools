@@ -34,9 +34,7 @@ static	UConst char sccsid[] =
 #ifndef	HAVE_WCSNDUP
 
 EXPORT wchar_t *
-wcsndup(s, len)
-	const wchar_t	*s;
-	size_t		len;
+wcsndup(const wchar_t *s, size_t len)
 {
 	size_t	i	= wcsnlen(s, len) + 1;
 	wchar_t	 *res	= malloc(i);

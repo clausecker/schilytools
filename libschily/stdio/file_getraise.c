@@ -19,8 +19,7 @@
 #include "schilyio.h"
 
 EXPORT int
-file_getraise(f)
-	register FILE *f;
+file_getraise(register FILE *f)
 {
 	int	oflag;
 extern	int	_io_glflag;

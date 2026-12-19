@@ -23,22 +23,19 @@
 #include "at-defs.h"
 
 void
-savewd_abort(err)
-	int	err;
+savewd_abort(int err)
 {
 	comerrno(err, "Cannot save current working directory.\n");
 }
 
 void
-fchdir_abort(err)
-	int	err;
+fchdir_abort(int err)
 {
 	comerrno(err, "Cannot completely chdir() to new directory.\n");
 }
 
 void
-restorewd_abort(err)
-	int	err;
+restorewd_abort(int err)
 {
 	comerrno(err, "Cannot restore current working directory.\n");
 }

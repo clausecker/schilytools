@@ -32,13 +32,12 @@ typedef struct {
 	int	fd;
 } *BUF, _BUF;
 
-LOCAL	void	_bflush	__PR((BUF));
-LOCAL	void	_bput	__PR((char, void *));
-EXPORT	int	js_dprintf __PR((int, const char *, ...))	__printflike__(2, 3);
+LOCAL	void	_bflush(BUF);
+LOCAL	void	_bput(char, void *);
+EXPORT	int	js_dprintf(int, const char *, ...)	__printflike__(2, 3);
 
 LOCAL void
-_bflush(bp)
-	register BUF	bp;
+_bflush(register BUF bp)
 {
 	bp->count += bp->ptr - bp->buf;
 	if (write(bp->fd, bp->buf, bp->ptr - bp->buf) < 0)
@@ -47,15 +46,8 @@ _bflush(bp)
 	bp->cnt = BFSIZ;
 }
 
-#ifdef	PROTOTYPES
 LOCAL void
 _bput(char c, void *l)
-#else
-LOCAL void
-_bput(c, l)
-		char	c;
-		void	*l;
-#endif
 {
 	register BUF	bp = (BUF)l;
 
@@ -65,16 +57,8 @@ _bput(c, l)
 }
 
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT int
 js_dprintf(int fd, const char *form, ...)
-#else
-EXPORT int
-js_dprintf(fd, form, va_alist)
-	int	fd;
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	_BUF	bb;
@@ -83,11 +67,7 @@ js_dprintf(fd, form, va_alist)
 	bb.cnt = BFSIZ;
 	bb.count = 0;
 	bb.fd = fd;
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	format(_bput, &bb, form, args);
 	va_end(args);
 	if (bb.cnt < BFSIZ)

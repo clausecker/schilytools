@@ -37,13 +37,13 @@
 
 #define	SIGNFLG		0x10000	/* sign flag from *cvt() */
 
-extern	int	_ftoes __PR((char *, double, int, int, int));
-extern	int	_ftofs __PR((char *, double, int, int, int));
-extern	int	_ftogs __PR((char *, double, int, int, int));
+extern	int	_ftoes(char *, double, int, int, int);
+extern	int	_ftofs(char *, double, int, int, int);
+extern	int	_ftogs(char *, double, int, int, int);
 #ifdef	HAVE_LONGDOUBLE
-extern	int	_qftoes __PR((char *, long double, int, int, int));
-extern	int	_qftofs __PR((char *, long double, int, int, int));
-extern	int	_qftogs __PR((char *, long double, int, int, int));
+extern	int	_qftoes(char *, long double, int, int, int);
+extern	int	_qftofs(char *, long double, int, int, int);
+extern	int	_qftogs(char *, long double, int, int, int);
 #endif
 
 #endif	/* _FORMAT_H */

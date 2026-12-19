@@ -30,9 +30,7 @@ static	UConst char sccsid[] =
 #ifndef	HAVE_WCSCAT
 
 EXPORT wchar_t *
-wcscat(s1, s2)
-	register wchar_t	*s1;
-	register const wchar_t	*s2;
+wcscat(register wchar_t *s1, register const wchar_t *s2)
 {
 	wchar_t	 *ret	= s1;
 

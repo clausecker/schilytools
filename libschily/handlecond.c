@@ -73,22 +73,11 @@ extern	SIGBLK	*__roothandle;
 #define	even(p)		(((long)(p)) - 1) /* will this work with 64 bit ?? */
 #endif
 
-EXPORT	void	starthandlecond	__PR((SIGBLK *sp));
+EXPORT	void	starthandlecond(SIGBLK *sp);
 
-#ifdef	PROTOTYPES
 EXPORT void
-handlecond(const char	*signame,
-		register SIGBLK	*sp,
-		int		(*func)(const char *, long, long),
-		long		arg1)
-#else
-EXPORT void
-handlecond(signame, sp, func, arg1)
-		char	*signame;
-	register SIGBLK *sp;
-		BOOL	(*func)();
-		long	arg1;
-#endif
+handlecond(const char *signame, register SIGBLK *sp,
+		int (*func)(const char *, long, long), long arg1)
 {
 	register SIGBLK	*this;
 	register SIGBLK	*last = (SIGBLK *)NULL;
@@ -194,8 +183,7 @@ handlecond(signame, sp, func, arg1)
 }
 
 EXPORT void
-starthandlecond(sp)
-	register SIGBLK *sp;
+starthandlecond(register SIGBLK *sp)
 {
 #ifdef	HAVE_SCANSTACK
 	struct frame	*fp = NULL;
@@ -236,8 +224,7 @@ starthandlecond(sp)
 }
 
 EXPORT void
-unhandlecond(sp)
-	register SIGBLK *sp;
+unhandlecond(register SIGBLK *sp)
 {
 #ifdef	HAVE_SCANSTACK
 	register struct frame	*fp;

@@ -45,9 +45,6 @@
 
 /* CSTYLED */
 #define	PROTO_DECL	, uid_t owner, gid_t group, int flag
-#define	KR_DECL		uid_t owner; gid_t group; int flag;
-/* CSTYLED */
-#define	KR_ARGS		, owner, group, flag
 #define	FUNC_CALL(n)	(flag & AT_SYMLINK_NOFOLLOW ? \
 				lchown(n, owner, group) : chown(n, owner, group))
 #define	FLAG_CHECK()	if (flag & ~(AT_SYMLINK_NOFOLLOW)) { \

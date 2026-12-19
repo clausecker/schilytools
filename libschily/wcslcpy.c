@@ -31,10 +31,7 @@ static	UConst char sccsid[] =
 #ifndef	HAVE_WCSLCPY
 
 EXPORT size_t
-wcslcpy(s1, s2, len)
-	register wchar_t	*s1;
-	register const wchar_t	*s2;
-	register size_t		len;
+wcslcpy(register wchar_t *s1, register const wchar_t *s2, register size_t len)
 {
 	const wchar_t		 *os2	= s2;
 

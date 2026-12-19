@@ -40,9 +40,6 @@
 
 /* CSTYLED */
 #define	PROTO_DECL	, mode_t mode
-#define	KR_DECL		mode_t mode;
-/* CSTYLED */
-#define	KR_ARGS		, mode
 #if defined(_MSC_VER) || defined(__MINGW32__)
 #define	FUNC_CALL(n)	mkdir(n)
 #else

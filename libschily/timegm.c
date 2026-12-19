@@ -27,12 +27,11 @@ static	UConst char sccsid[] =
 #include <schily/time.h>
 #include <schily/schily.h>
 
-EXPORT	time_t	timegm	__PR((struct tm *tp));
+EXPORT	time_t	timegm(struct tm *tp);
 
 #ifndef	HAVE_TIMEGM
 EXPORT time_t
-timegm(tp)
-	struct tm	*tp;
+timegm(struct tm *tp)
 {
 	return (mkgmtime(tp));
 }

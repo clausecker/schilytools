@@ -85,15 +85,14 @@ extern	char **environ;
 #pragma	weak fexecve =	js_fexecve
 #else
 
-EXPORT	int	fexecl __PR((const char *, FILE *, FILE *, FILE *,
-							const char *, ...));
-EXPORT	int	fexecle __PR((const char *, FILE *, FILE *, FILE *,
-							const char *, ...));
+EXPORT	int	fexecl(const char *, FILE *, FILE *, FILE *,
+			const char *, ...);
+EXPORT	int	fexecle(const char *, FILE *, FILE *, FILE *,
+			const char *, ...);
 		/* 6th arg not const, fexecv forces av[ac] = NULL */
-EXPORT	int	fexecv __PR((const char *, FILE *, FILE *, FILE *, int,
-							char **));
-EXPORT	int	fexecve __PR((const char *, FILE *, FILE *, FILE *,
-					char * const *, char * const *));
+EXPORT	int	fexecv(const char *, FILE *, FILE *, FILE *, int, char **);
+EXPORT	int	fexecve(const char *, FILE *, FILE *, FILE *,
+			char * const *, char * const *);
 
 #define	__DO__FEXEC__
 #define	js_fexecl	fexecl
@@ -107,11 +106,7 @@ EXPORT	int	fexecve __PR((const char *, FILE *, FILE *, FILE *,
  * Use ac == -1 together with a NULL terminated arg vector.
  */
 EXPORT int
-fexecv(name, in, out, err, ac, av)
-	const char *name;
-	FILE *in, *out, *err;
-	int ac;
-	char *av[];
+fexecv(const char *name, FILE *in, FILE *out, FILE *err, int ac, char *av[])
 {
 	if (ac >= 0)
 		av[ac] = NULL;		/*  force list to be null terminated */
@@ -119,10 +114,8 @@ fexecv(name, in, out, err, ac, av)
 }
 
 EXPORT int
-fexecve(name, in, out, err, av, env)
-	const char *name;
-	FILE *in, *out, *err;
-	char * const av[], * const env[];
+fexecve(const char *name, FILE *in, FILE *out, FILE *err, char * const av[],
+		char * const env[])
 {
 	return (js_fexecve(name, in, out, err, av, env));
 }
@@ -143,11 +136,11 @@ fexecve(name, in, out, err, av, env)
 #endif
 
 #ifndef	set_child_standard_fds
-LOCAL void	 fdcopy __PR((int, int));
-LOCAL void	 fdmove __PR((int, int));
+LOCAL void	fdcopy(int, int);
+LOCAL void	fdmove(int, int);
 #endif
-LOCAL const char *chkname __PR((const char *, const char *));
-LOCAL const char *getpath __PR((char * const *));
+LOCAL const char *chkname(const char *, const char *);
+LOCAL const char *getpath(char * const *);
 
 #ifdef	F_GETFD
 #define	fd_getfd(fd)		fcntl((fd), F_GETFD, 0)
@@ -161,20 +154,9 @@ LOCAL const char *getpath __PR((char * const *));
 #endif
 #endif	/* __DO__FEXEC__ */
 
-#ifdef	PROTOTYPES
 EXPORT int
 js_fexecl(const char *name, FILE *in, FILE *out, FILE *err, const char *arg0,
-	    ...)
-#else
-EXPORT int
-js_fexecl(name, in, out, err, arg0, va_alist)
-	char		*name;
-	FILE		*in;
-	FILE		*out;
-	FILE		*err;
-	const char	*arg0;
-	va_dcl
-#endif
+		...)
 {
 	va_list	args;
 	int	ac = 0;
@@ -184,11 +166,7 @@ const	char	**pav;
 	char	*p;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, arg0);
-#else
-	va_start(args);
-#endif
 	if (arg0) {
 		ac++;
 		while (va_arg(args, char *) != NULL)
@@ -205,11 +183,7 @@ const	char	**pav;
 	}
 	pav = (const char **)av;
 
-#ifdef	PROTOTYPES
 	va_start(args, arg0);
-#else
-	va_start(args);
-#endif
 	*pav++ = arg0;
 	if (arg0) do {
 		p = va_arg(args, char *);
@@ -223,20 +197,9 @@ const	char	**pav;
 	return (ret);
 }
 
-#ifdef	PROTOTYPES
 EXPORT int
 js_fexecle(const char *name, FILE *in, FILE *out, FILE *err, const char *arg0,
-	    ...)
-#else
-EXPORT int
-js_fexecle(name, in, out, err, arg0, va_alist)
-	char		*name;
-	FILE		*in;
-	FILE		*out;
-	FILE		*err;
-	const char	*arg0;
-	va_dcl
-#endif
+		...)
 {
 	va_list	args;
 	int	ac = 0;
@@ -247,11 +210,7 @@ const	char	**pav;
 	char	**env;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, arg0);
-#else
-	va_start(args);
-#endif
 	if (arg0) {
 		ac++;
 		while (va_arg(args, char *) != NULL)
@@ -269,11 +228,7 @@ const	char	**pav;
 	}
 	pav = (const char **)av;
 
-#ifdef	PROTOTYPES
 	va_start(args, arg0);
-#else
-	va_start(args);
-#endif
 	*pav++ = arg0;
 	if (arg0) do {
 		p = va_arg(args, char *);
@@ -292,11 +247,7 @@ const	char	**pav;
  * Use ac == -1 together with a NULL terminated arg vector.
  */
 EXPORT int
-js_fexecv(name, in, out, err, ac, av)
-	const char *name;
-	FILE *in, *out, *err;
-	int ac;
-	char *av[];
+js_fexecv(const char *name, FILE *in, FILE *out, FILE *err, int ac, char *av[])
 {
 	if (ac >= 0)
 		av[ac] = NULL;		/*  force list to be null terminated */
@@ -304,10 +255,8 @@ js_fexecv(name, in, out, err, ac, av)
 }
 
 EXPORT int
-js_fexecve(name, in, out, err, av, env)
-	const char *name;
-	FILE *in, *out, *err;
-	char * const av[], * const env[];
+js_fexecve(const char *name, FILE *in, FILE *out, FILE *err, char * const av[],
+		char * const env[])
 {
 	char	nbuf[MAXPATHNAME+1];
 	char	*np;
@@ -488,9 +437,7 @@ js_fexecve(name, in, out, err, av, env)
 #ifndef	set_child_standard_fds
 
 LOCAL void
-fdcopy(fd1, fd2)
-	int	fd1;
-	int	fd2;
+fdcopy(int fd1, int fd2)
 {
 	close(fd2);
 #ifdef	F_DUPFD
@@ -503,9 +450,7 @@ fdcopy(fd1, fd2)
 }
 
 LOCAL void
-fdmove(fd1, fd2)
-	int	fd1;
-	int	fd2;
+fdmove(int fd1, int fd2)
 {
 	fdcopy(fd1, fd2);
 	close(fd1);
@@ -518,8 +463,7 @@ fdmove(fd1, fd2)
  * get PATH from env
  */
 LOCAL const char *
-getpath(env)
-	char	* const *env;
+getpath(char * const *env)
 {
 	char * const *p = env;
 	const char *p2;
@@ -540,9 +484,7 @@ getpath(env)
  * Return pointer to value name is found.
  */
 LOCAL const char *
-chkname(name, ev)
-	const char	*name;
-	const char	*ev;
+chkname(const char *name, const char *ev)
 {
 	for (;;) {
 		if (*name != *ev) {

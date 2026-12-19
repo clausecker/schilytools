@@ -28,7 +28,7 @@ static	UConst char sccsid[] =
 #include <schily/stat.h>
 #include <schily/schily.h>
 
-EXPORT	void	permtostr	__PR((mode_t mode, char *s));
+EXPORT	void	permtostr(mode_t mode, char *s);
 
 LOCAL mode_t modebits[9] = {
 	S_IXOTH, S_IWOTH, S_IROTH,
@@ -41,15 +41,8 @@ LOCAL mode_t modebits[9] = {
  * If all permission related mode bits are set, the generated string will
  * be: "u=srwx,g=srwx,o=rwx,a+t".
  */
-#ifdef	PROTOTYPES
 EXPORT void
 permtostr(register mode_t mode, char *s)
-#else
-EXPORT void
-permtostr(mode, s)
-	register mode_t	mode;
-	char		*s;
-#endif
 {
 	register char	*mstr = "xwrxwrxwr";
 	register char	*str = s;

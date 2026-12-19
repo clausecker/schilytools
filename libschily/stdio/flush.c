@@ -19,7 +19,7 @@
 #include "schilyio.h"
 
 EXPORT int
-flush()
+flush(void)
 {
 	return (fflush(stdout));
 }

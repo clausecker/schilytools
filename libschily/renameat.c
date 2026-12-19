@@ -46,8 +46,7 @@
 
 #ifndef	HAVE_RENAMEAT
 
-#define	KR_DECL
-#define	KR_ARGS
+#define	PROTO_DECL
 #define	FUNC_CALL(n1, n2)	rename(n2, n2)
 #define	FLAG_CHECK()
 #define	FUNC_NAME		renameat

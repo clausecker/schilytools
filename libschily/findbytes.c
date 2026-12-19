@@ -34,16 +34,8 @@
 /*
  * findbytes(p, cnt, val) is the same as memchr(p, val, cnt)
  */
-#ifdef	PROTOTYPES
 EXPORT char *
 findbytes(const void *vp, ssize_t cnt, char val)
-#else
-EXPORT char *
-findbytes(vp, cnt, val)
-		const	void	*vp;
-	register	ssize_t	cnt;
-			char	val;
-#endif
 {
 	register	Uchar	uval = (Uchar)val;
 	register const	Uchar	*cp  = (Uchar *)vp;

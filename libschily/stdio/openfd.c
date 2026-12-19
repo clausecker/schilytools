@@ -23,9 +23,7 @@
 #endif
 
 EXPORT int
-_openfd(name, omode)
-	const char	*name;
-	int		omode;
+_openfd(const char *name, int omode)
 {
 	return (open(name, omode, (mode_t)0666));
 }

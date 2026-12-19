@@ -27,8 +27,8 @@ static	UConst char sccsid[] =
 #include <schily/utypes.h>
 #include <schily/schily.h>
 
-EXPORT	int	getnum		__PR((char *arg, long *valp));
-EXPORT	int	getllnum	__PR((char *arg, Llong *lvalp));
+EXPORT	int	getnum(char *arg, long *valp);
+EXPORT	int	getllnum(char *arg, Llong *lvalp);
 
 LOCAL gnmult_t	nums[] = {
 #ifdef	HAVE_LONGLONG
@@ -59,17 +59,13 @@ LOCAL gnmult_t	nums[] = {
 };
 
 EXPORT int
-getnum(arg, valp)
-	char	*arg;
-	long	*valp;
+getnum(char *arg, long *valp)
 {
 	return (getxnum(arg, valp, nums));
 }
 
 EXPORT int
-getllnum(arg, lvalp)
-	char	*arg;
-	Llong	*lvalp;
+getllnum(char *arg, Llong *lvalp)
 {
 	return (getllxnum(arg, lvalp, nums));
 }

@@ -23,10 +23,7 @@ static	char	_writeerr[]	= "file_write_err";
 #ifdef	HAVE_USG_STDIO
 
 EXPORT ssize_t
-filewrite(f, vbuf, len)
-	register FILE	*f;
-	void	*vbuf;
-	size_t	len;
+filewrite(register FILE *f, void *vbuf, size_t len)
 {
 	register int	n;
 	ssize_t	cnt;
@@ -70,10 +67,7 @@ filewrite(f, vbuf, len)
 #else
 
 EXPORT ssize_t
-filewrite(f, vbuf, len)
-	register FILE	*f;
-	void	*vbuf;
-	size_t	len;
+filewrite(register FILE *f, void *vbuf, size_t len)
 {
 	ssize_t	cnt;
 	char	*buf = vbuf;

@@ -25,14 +25,11 @@
 
 #ifndef	HAVE_STRNCASECMP
 
-EXPORT	int	strncasecmp	__PR((const char *s1, const char *s2,
-					size_t len));
+EXPORT	int	strncasecmp(const char *s1, const char *s2, size_t len);
 
 EXPORT int
-strncasecmp(s1, s2, len)
-	register const char	*s1;
-	register const char	*s2;
-	register size_t		len;
+strncasecmp(register const char *s1, register const char *s2,
+		register size_t len)
 {
 extern	const char	js_strcase_charmap[];
 	register const char	*chm = js_strcase_charmap;

@@ -91,7 +91,7 @@
 
 
 EXPORT char *
-getexecpath()
+getexecpath(void)
 {
 #ifdef	PATH_IMPL
 #ifdef	METHOD_GETEXECNAME			/* Solaris */

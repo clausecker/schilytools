@@ -25,9 +25,7 @@
 #ifndef	HAVE_WCSCHR
 
 EXPORT wchar_t *
-wcschr(s, c)
-	register const wchar_t	*s;
-	register	wchar_t	c;
+wcschr(register const wchar_t *s, register wchar_t c)
 {
 	do {
 		if (*s == c)

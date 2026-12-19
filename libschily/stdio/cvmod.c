@@ -26,10 +26,7 @@
 #endif
 
 EXPORT int
-_cvmod(mode, omode, flag)
-	const char	*mode;
-	int		*omode;
-	int		*flag;
+_cvmod(const char *mode, int *omode, int *flag)
 {
 	while (*mode) {
 		switch (*mode) {

@@ -48,17 +48,8 @@
 #endif
 
 /* VARARGS3 */
-#ifdef  PROTOTYPES
 EXPORT int
 openat(int fd, const char *name, int oflag, ...)
-#else
-EXPORT int
-openat(fd, name, oflag, va_alist)
-	int		fd;
-	const char	*name;
-	int		oflag;
-	va_dcl
-#endif
 {
 	va_list	args;
 	mode_t	omode = 0;
@@ -69,11 +60,7 @@ openat(fd, name, oflag, va_alist)
 	struct save_wd save_wd;
 
 	if (oflag & O_CREAT) {
-#ifdef	PROTOTYPES
 		va_start(args, oflag);
-#else
-		va_start(args);
-#endif
 		/*
 		 * If sizeof (mode_t) is < sizeof (int) and used with va_arg(),
 		 * GCC4 will abort the code. So we need to use the promoted

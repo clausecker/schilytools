@@ -37,7 +37,7 @@ static	UConst char sccsid[] =
 #undef	usleep
 
 #ifndef	HAVE_USLEEP
-EXPORT	int	usleep		__PR((int usec));
+EXPORT	int	usleep(int usec);
 #endif
 
 #ifdef	OPENSERVER
@@ -62,8 +62,7 @@ EXPORT	int	usleep		__PR((int usec));
 #if	!defined(HAVE_USLEEP)
 
 EXPORT int
-usleep(usec)
-	int	usec;
+usleep(int usec)
 {
 #if defined(apollo)
 	/*

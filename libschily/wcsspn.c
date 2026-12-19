@@ -26,9 +26,8 @@
 #ifndef	HAVE_WCSSPN
 
 EXPORT size_t
-wcsspn(s1, s2)
-	register const wchar_t	*s1;	/* The string to search */
-		const wchar_t	*s2;	/* The charset used to search */
+wcsspn(register const wchar_t *s1,	/* The string to search */
+		const wchar_t *s2)	/* The charset used to search */
 {
 	register const wchar_t	*a;
 	register const wchar_t	*b;

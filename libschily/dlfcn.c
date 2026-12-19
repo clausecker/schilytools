@@ -32,9 +32,7 @@
 LOCAL	int	_dl_lasterror;
 
 EXPORT void *
-dlopen(pathname, mode)
-	const char	*pathname;
-	int		mode;
+dlopen(const char *pathname, int mode)
 {
 	void	*ret = NULL;
 
@@ -52,8 +50,7 @@ dlopen(pathname, mode)
 }
 
 EXPORT int
-dlclose(handle)
-	void		*handle;
+dlclose(void *handle)
 {
 	int	ret = 0;
 
@@ -66,9 +63,7 @@ dlclose(handle)
 }
 
 EXPORT void *
-dlsym(handle, name)
-	void		*handle;
-	const char	*name;
+dlsym(void *handle, const char *name)
 {
 	void	*ret = NULL;
 
@@ -81,7 +76,7 @@ dlsym(handle, name)
 
 #define	ERROR_BUFFER_SIZE	1024
 EXPORT char *
-dlerror()
+dlerror(void)
 {
 	char	*ret = NULL;
 	DWORD	dwMsgLen;
@@ -116,9 +111,7 @@ static	char	buff[ERROR_BUFFER_SIZE + 1];
 LOCAL	int	_dl_lasterror;
 
 EXPORT void *
-dlopen(pathname, mode)
-	const char	*pathname;
-	int		mode;
+dlopen(const char *pathname, int mode)
 {
 	void	*ret;
 	int	flags = BIND_IMMEDIATE;
@@ -134,16 +127,13 @@ dlopen(pathname, mode)
 }
 
 EXPORT int
-dlclose(handle)
-	void		*handle;
+dlclose(void *handle)
 {
 	return (shl_unload(handle));
 }
 
 EXPORT void *
-dlsym(handle, name)
-	void		*handle;
-	const char	*name;
+dlsym(void *handle, const char *name)
 {
 	void	*ret = NULL;
 
@@ -154,7 +144,7 @@ dlsym(handle, name)
 }
 
 EXPORT char *
-dlerror()
+dlerror(void)
 {
 	char	*ret = NULL;
 
@@ -177,9 +167,7 @@ dlerror()
  */
 
 EXPORT void *
-dlopen(pathname, mode)
-	const char	*pathname;
-	int		mode;
+dlopen(const char *pathname, int mode)
 {
 	void	*ret = NULL;
 
@@ -187,8 +175,7 @@ dlopen(pathname, mode)
 }
 
 EXPORT int
-dlclose(handle)
-	void		*handle;
+dlclose(void *handle)
 {
 	int	ret = 0;
 
@@ -196,9 +183,7 @@ dlclose(handle)
 }
 
 EXPORT void *
-dlsym(handle, name)
-	void		*handle;
-	const char	*name;
+dlsym(void *handle, const char *name)
 {
 	void	*ret = NULL;
 
@@ -206,7 +191,7 @@ dlsym(handle, name)
 }
 
 EXPORT char *
-dlerror()
+dlerror(void)
 {
 	char	*ret = NULL;
 

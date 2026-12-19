@@ -39,29 +39,28 @@ static	UConst char sccsid[] =
 #include <schily/stdlib.h>
 #include <schily/fstream.h>
 
-EXPORT	fstream *mkfstream	__PR((FILE *f, fstr_fun sfun, fstr_rfun rfun,
-					fstr_efun efun));
-EXPORT	fstream *fspush		__PR((fstream *fsp, fstr_efun efun));
-EXPORT	fstream *fspop		__PR((fstream *fsp));
-EXPORT	fstream *fspushed	__PR((fstream *fsp));
-EXPORT	void	fsclose		__PR((fstream *fsp));
-EXPORT	FILE	*fssetfile	__PR((fstream *fsp, FILE *f));
-EXPORT	int	fsgetc		__PR((fstream *fsp));
-EXPORT	void	fspushstr	__PR((fstream *fsp, char *ss));
-EXPORT	void	fspushcha	__PR((fstream *fsp, int c));
-LOCAL	void	s_ccpy		__PR((CHAR *ts, unsigned char *ss));
-LOCAL	void	s_scpy		__PR((CHAR *ts, CHAR *ss));
-LOCAL	void	s_scat		__PR((CHAR *ts, CHAR *ss));
+EXPORT	fstream *mkfstream(FILE *f, fstr_fun sfun, fstr_rfun rfun,
+			fstr_efun efun);
+EXPORT	fstream *fspush(fstream *fsp, fstr_efun efun);
+EXPORT	fstream *fspop(fstream *fsp);
+EXPORT	fstream *fspushed(fstream *fsp);
+EXPORT	void	fsclose(fstream *fsp);
+EXPORT	FILE	*fssetfile(fstream *fsp, FILE *f);
+EXPORT	int	fsgetc(fstream *fsp);
+EXPORT	void	fspushstr(fstream *fsp, char *ss);
+EXPORT	void	fspushcha(fstream *fsp, int c);
+LOCAL	void	s_ccpy(CHAR *ts, unsigned char *ss);
+LOCAL	void	s_scpy(CHAR *ts, CHAR *ss);
+LOCAL	void	s_scat(CHAR *ts, CHAR *ss);
 
 /*
  * Set up a new stream
  */
 EXPORT fstream *
-mkfstream(f, sfun, rfun, efun)
-	FILE		*f;	/* The "file" parameter may be a fstream * */
-	fstr_fun	sfun;	/* The fstream transfer/filter function	   */
-	fstr_rfun	rfun;	/* The read/input function		   */
-	fstr_efun	efun;	/* The error function used by this func	   */
+mkfstream(FILE *f,		/* The "file" parameter may be a fstream * */
+		fstr_fun sfun,	/* The fstream transfer/filter function	   */
+		fstr_rfun rfun,	/* The read/input function		   */
+		fstr_efun efun)	/* The error function used by this func	   */
 {
 	register fstream *fsp;
 
@@ -85,9 +84,7 @@ mkfstream(f, sfun, rfun, efun)
  * Push a new stream
  */
 EXPORT fstream *
-fspush(fsp, efun)
-	fstream		*fsp;
-	fstr_efun	efun;	/* The error function used by this func	   */
+fspush(fstream *fsp, fstr_efun efun) /* efun: error function used by this func */
 {
 	fstream	*new = mkfstream((FILE *)0, (fstr_fun)0, (fstr_rfun)0, efun);
 
@@ -103,8 +100,7 @@ fspush(fsp, efun)
  * Pop a stream
  */
 EXPORT fstream *
-fspop(fsp)
-	fstream		*fsp;
+fspop(fstream *fsp)
 {
 	fstream	*prev = fsp->fstr_pushed;
 
@@ -121,8 +117,7 @@ fspop(fsp)
  * Return pushed stream
  */
 EXPORT fstream *
-fspushed(fsp)
-	fstream		*fsp;
+fspushed(fstream *fsp)
 {
 	return (fsp->fstr_pushed);
 }
@@ -132,8 +127,7 @@ fspushed(fsp)
  * Do not close the file fsp->fstr_file!
  */
 EXPORT void
-fsclose(fsp)
-	fstream	*fsp;
+fsclose(fstream *fsp)
 {
 	if (fsp->fstr_buf != fsp->fstr_sbuf)
 		free(fsp->fstr_buf);
@@ -144,9 +138,7 @@ fsclose(fsp)
  * Change the FILE * member of the stream.
  */
 EXPORT FILE *
-fssetfile(fsp, f)
-	register fstream	*fsp;
-		FILE		*f;
+fssetfile(register fstream *fsp, FILE *f)
 {
 	FILE *tmp = fsp->fstr_file;
 
@@ -158,8 +150,7 @@ fssetfile(fsp, f)
  * get next character from stream
  */
 EXPORT int
-fsgetc(fsp)
-	register fstream	*fsp;
+fsgetc(register fstream *fsp)
 {
 	/*
 	 * If there are pushed streams, refer to the top of pushed streams.
@@ -205,8 +196,7 @@ fsgetc(fsp)
  * get # of characters in stream
  */
 EXPORT size_t
-fsgetlen(fsp)
-	register fstream	*fsp;
+fsgetlen(register fstream *fsp)
 {
 	CHAR	*bp;
 
@@ -226,9 +216,7 @@ fsgetlen(fsp)
  * Push a null terminated string on the stream
  */
 EXPORT void
-fspushstr(fsp, ss)
-	register fstream *fsp;
-	register char	*ss;
+fspushstr(register fstream *fsp, register char *ss)
 {
 	register CHAR	*tp;
 		CHAR	*ts;
@@ -281,9 +269,7 @@ fspushstr(fsp, ss)
  * Push a character on the stream
  */
 EXPORT void
-fspushcha(fsp, c)
-	fstream	*fsp;
-	int	c;
+fspushcha(fstream *fsp, int c)
 {
 	char t[2];
 
@@ -309,9 +295,7 @@ fspushcha(fsp, c)
  * Copy from narrow char string to wide char string
  */
 LOCAL void
-s_ccpy(ts, ss)
-	register CHAR	*ts;
-	register unsigned char	*ss;
+s_ccpy(register CHAR *ts, register unsigned char *ss)
 {
 	while (*ss)
 		*ts++ = *ss++;
@@ -322,9 +306,7 @@ s_ccpy(ts, ss)
  * Copy from wide char string to wide char string
  */
 LOCAL void
-s_scpy(ts, ss)
-	register CHAR	*ts;
-	register CHAR	*ss;
+s_scpy(register CHAR *ts, register CHAR *ss)
 {
 	while (*ss)
 		*ts++ = *ss++;
@@ -333,9 +315,7 @@ s_scpy(ts, ss)
 
 #ifdef	__needed__
 LOCAL void
-s_ccat(ts, ss)
-	register string	ts;
-	register unsigned char	*ss;
+s_ccat(register string ts, register unsigned char *ss)
 {
 	while (*ts)
 		ts++;
@@ -346,9 +326,7 @@ s_ccat(ts, ss)
 #endif
 
 LOCAL void
-s_scat(ts, ss)
-	register CHAR	*ts;
-	register CHAR	*ss;
+s_scat(register CHAR *ts, register CHAR *ss)
 {
 	while (*ts)
 		ts++;

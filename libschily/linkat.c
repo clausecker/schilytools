@@ -49,11 +49,9 @@
 #define	ENAMETOOLONG	EINVAL
 #endif
 
-EXPORT int	linkfollow	__PR((const char *old, const char *new));
+EXPORT int	linkfollow(const char *old, const char *new);
 EXPORT int
-linkfollow(old, new)
-	const char	*old;
-	const char	*new;
+linkfollow(const char *old, const char *new)
 {
 	char	buf[max(8192, PATH_MAX+1)];
 	int	blen;
@@ -70,9 +68,8 @@ linkfollow(old, new)
 	return (link(buf, new));
 }
 
-#define	KR_DECL		int flag;
 /* CSTYLED */
-#define	KR_ARGS		, flag
+#define	PROTO_DECL	, int flag
 #define	FUNC_CALL(n1, n2)	(flag & AT_SYMLINK_FOLLOW ? \
 					linkfollow(n1, n2) : link(n1, n2))
 #define	FLAG_CHECK()	if (flag & ~(AT_SYMLINK_FOLLOW)) { \

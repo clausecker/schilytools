@@ -26,11 +26,10 @@
 
 #ifndef	HAVE_UNSETENV
 
-EXPORT	int	unsetenv		__PR((const char *name));
+EXPORT	int	unsetenv(const char *name);
 
 EXPORT int
-unsetenv(name)
-	const char	*name;
+unsetenv(const char *name)
 {
 	register int		i = 0;
 	register const char	*ep;

@@ -27,7 +27,7 @@ static	UConst char sccsid[] =
 #include <schily/hostname.h>
 
 #ifndef	HAVE_GETDOMAINNAME
-EXPORT	int	getdomainname	__PR((char *name, int namelen));
+EXPORT	int	getdomainname(char *name, int namelen);
 #endif
 
 
@@ -35,9 +35,7 @@ EXPORT	int	getdomainname	__PR((char *name, int namelen));
 #define	FUNC_GETDOMAINNAME
 
 EXPORT int
-getdomainname(name, namelen)
-	char	*name;
-	int	namelen;
+getdomainname(char *name, int namelen)
 {
 	if (sysinfo(SI_SRPC_DOMAIN, name, namelen) < 0)
 		return (-1);
@@ -53,9 +51,7 @@ getdomainname(name, namelen)
 #include <schily/schily.h>
 
 EXPORT int
-getdomainname(name, namelen)
-	char	*name;
-	int	namelen;
+getdomainname(char *name, int namelen)
 {
 	FILE	*f;
 	char	name1[1024];

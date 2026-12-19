@@ -59,9 +59,7 @@ static	UConst char sccsid[] =
 #endif
 
 EXPORT int
-rename(old, new)
-	const char	*old;
-	const char	*new;
+rename(const char *old, const char *new)
 {
 	char	bakname[MAXNAME];
 	char	*p;

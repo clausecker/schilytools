@@ -48,8 +48,7 @@
 #endif
 
 EXPORT DIR *
-fdopendir(fd)
-	int		fd;
+fdopendir(int fd)
 {
 	int	n;
 	DIR	*ret = 0;

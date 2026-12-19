@@ -33,9 +33,7 @@ static	UConst char sccsid[] =
 #ifndef	HAVE_STRNDUP
 
 EXPORT char *
-strndup(s, len)
-	const char	*s;
-	size_t		len;
+strndup(const char *s, size_t len)
 {
 	size_t	i	= strnlen(s, len) + 1;
 	char	 *res	= malloc(i);

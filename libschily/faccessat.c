@@ -41,9 +41,6 @@
 
 /* CSTYLED */
 #define	PROTO_DECL	, int amode, int flag
-#define	KR_DECL		int amode; int flag;
-/* CSTYLED */
-#define	KR_ARGS		, amode, flag
 #define	FUNC_CALL(n)	(flag & AT_EACCESS ? \
 				eaccess(n, amode) : access(n, amode))
 #define	FLAG_CHECK()	if (flag & ~(AT_EACCESS)) { \

@@ -35,9 +35,7 @@ static	UConst char sccsid[] =
  * Return the index of the first non-null character
  */
 EXPORT ssize_t
-cmpnullbytes(fromp, cnt)
-	const void	*fromp;
-	ssize_t		cnt;
+cmpnullbytes(const void *fromp, ssize_t cnt)
 {
 	register const char	*from	= (char *)fromp;
 	register ssize_t	n;

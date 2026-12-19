@@ -26,12 +26,10 @@ static	UConst char sccsid[] =
 #include <schily/standard.h>
 #include <schily/schily.h>
 
-EXPORT	char	*ovstrcpy	__PR((char *s1, const char *s2));
+EXPORT	char	*ovstrcpy(char *s1, const char *s2);
 
 EXPORT char *
-ovstrcpy(s1, s2)
-	register char		*s1;
-	register const char	*s2;
+ovstrcpy(register char *s1, register const char *s2)
 {
 	char	 *ret	= s1;
 

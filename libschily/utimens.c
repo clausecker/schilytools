@@ -31,9 +31,7 @@
 #ifndef	HAVE_UTIMENS
 
 EXPORT int
-utimens(name, times)
-	const char		*name;
-	const struct timespec	times[2];
+utimens(const char *name, const struct timespec times[2])
 {
 #ifdef	HAVE_UTIMENSAT
 	return (utimensat(AT_FDCWD, name, times, 0));

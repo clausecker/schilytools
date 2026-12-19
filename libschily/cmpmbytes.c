@@ -36,10 +36,7 @@ static	UConst char sccsid[] =
  * This interface is compatible to memcmp()
  */
 EXPORT int
-cmpmbytes(fromp, top, cnt)
-	const void	*fromp;
-	const void	*top;
-	ssize_t		cnt;
+cmpmbytes(const void *fromp, const void *top, ssize_t cnt)
 {
 	register const char	*from	= (char *)fromp;
 	register const char	*to	= (char *)top;

@@ -24,9 +24,7 @@
 #ifndef	HAVE_STRCMP
 
 EXPORT int
-strcmp(s1, s2)
-	register const char	*s1;
-	register const char	*s2;
+strcmp(register const char *s1, register const char *s2)
 {
 	if (s1 == s2)
 		return (0);

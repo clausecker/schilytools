@@ -40,22 +40,17 @@
 #pragma	weak getline =	js_getline
 #else
 
-EXPORT	int	fgetline	__PR((FILE *, char *, int));
-EXPORT 	int	getline		__PR((char *, int));
+EXPORT	int	fgetline(FILE *, char *, int);
+EXPORT	int	getline(char *, int);
 
 EXPORT int
-fgetline(f, buf, len)
-	FILE	*f;
-	char	*buf;
-	int	len;
+fgetline(FILE *f, char *buf, int len)
 {
 	return (js_fgetline(f, buf, len));
 }
 
 EXPORT int
-getline(buf, len)
-	char	*buf;
-	int	len;
+getline(char *buf, int len)
 {
 	return (js_fgetline(stdin, buf, len));
 }
@@ -69,10 +64,7 @@ getline(buf, len)
  * Warning: this prevents us from being able to have embedded null chars.
  */
 EXPORT int
-js_fgetline(f, buf, len)
-	register	FILE	*f;
-			char	*buf;
-	register	int	len;
+js_fgetline(register FILE *f, char *buf, register int len)
 {
 	char	*bp = fgets(buf, len, f);
 
@@ -91,10 +83,7 @@ js_fgetline(f, buf, len)
 
 #else
 EXPORT int
-js_fgetline(f, buf, len)
-	register	FILE	*f;
-			char	*buf;
-	register	int	len;
+js_fgetline(register FILE *f, char *buf, register int len)
 {
 	register char	*bp	= buf;
 #if	defined(HAVE_USG_STDIO) || defined(FAST_GETC_PUTC)
@@ -177,9 +166,7 @@ js_fgetline(f, buf, len)
 #endif
 
 EXPORT int
-js_getline(buf, len)
-	char	*buf;
-	int	len;
+js_getline(char *buf, int len)
 {
 	return (js_fgetline(stdin, buf, len));
 }

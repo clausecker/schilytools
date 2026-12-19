@@ -37,8 +37,7 @@ static	UConst char sccsid[] =
 #include <schily/standard.h>
 #include <schily/schily.h>
 
-EXPORT	char	*findinpath	__PR((char *name, int mode, BOOL plain_file,
-								char *path));
+EXPORT	char	*findinpath(char *name, int mode, BOOL plain_file, char *path);
 
 #ifdef	JOS
 #define	enofile(t)			((t) == EMISSDIR || \
@@ -53,11 +52,10 @@ EXPORT	char	*findinpath	__PR((char *name, int mode, BOOL plain_file,
 #endif
 
 EXPORT char *
-findinpath(name, mode, plain_file, path)
-	char	*name;			/* The name to execute			*/
-	int	mode;			/* Mode for access() e.g. X_OK		*/
-	BOOL	plain_file;		/* Whether to check only plain files	*/
-	char	*path;			/* PATH to use if not NULL		*/
+findinpath(char *name,		/* The name to execute			*/
+		int mode,	/* Mode for access() e.g. X_OK		*/
+		BOOL plain_file, /* Whether to check only plain files	*/
+		char *path)	/* PATH to use if not NULL		*/
 {
 	char	*pathlist;
 	char	*p1;

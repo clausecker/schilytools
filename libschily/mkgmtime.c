@@ -29,8 +29,8 @@ static	UConst char sccsid[] =
 #include <schily/errno.h>
 #include <schily/schily.h>
 
-EXPORT	Llong	mklgmtime	__PR((struct tm *tp));
-EXPORT	time_t	mkgmtime	__PR((struct tm *tp));
+EXPORT	Llong	mklgmtime(struct tm *tp);
+EXPORT	time_t	mkgmtime(struct tm *tp);
 
 /*
  * The Gregorian leap year formula
@@ -55,8 +55,7 @@ EXPORT	time_t	mkgmtime	__PR((struct tm *tp));
 LOCAL	int dmbeg[12] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334};
 
 EXPORT Llong
-mklgmtime(tp)
-	struct tm	*tp;
+mklgmtime(struct tm *tp)
 {
 	register Llong	tim;
 
@@ -98,8 +97,7 @@ mklgmtime(tp)
 }
 
 EXPORT time_t
-mkgmtime(tp)
-	struct tm	*tp;
+mkgmtime(struct tm *tp)
 {
 	Llong	tim;
 	time_t	t;

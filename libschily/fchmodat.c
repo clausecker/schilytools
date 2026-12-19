@@ -40,16 +40,8 @@
 #ifndef	HAVE_FCHMODAT
 #ifndef	HAVE_CHMOD
 /* ARGSUSED */
-#ifdef	PROTOTYPES
 EXPORT int
-fchmodat(int fd, const char *name, mode_t mode)
-#else
-EXPORT int
-fchmodat(fd, name, mode)
-	int		fd;
-	const char	*name;
-	mode_t		mode;
-#endif
+fchmodat(int fd, const char *name, mode_t mode, int flag)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -62,9 +54,6 @@ fchmodat(fd, name, mode)
 
 /* CSTYLED */
 #define	PROTO_DECL	, mode_t mode, int flag
-#define	KR_DECL		mode_t mode; int flag;
-/* CSTYLED */
-#define	KR_ARGS		, mode, flag
 #define	FUNC_CALL(n)	(flag & AT_SYMLINK_NOFOLLOW ? \
 				lchmod(n, mode) : chmod(n, mode))
 #define	FLAG_CHECK()	if (flag & ~(AT_SYMLINK_NOFOLLOW)) { \

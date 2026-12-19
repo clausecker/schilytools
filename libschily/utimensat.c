@@ -42,9 +42,6 @@
 
 /* CSTYLED */
 #define	PROTO_DECL	, const struct timespec times[2], int flag
-#define	KR_DECL		const struct timespec times[2]; int flag;
-/* CSTYLED */
-#define	KR_ARGS		, times, flag
 #define	FUNC_CALL(n)	(flag & AT_SYMLINK_NOFOLLOW ? \
 				lutimens(n, times) : utimens(n, times))
 #define	FLAG_CHECK()	if (flag & ~(AT_SYMLINK_NOFOLLOW)) { \

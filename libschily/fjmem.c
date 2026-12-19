@@ -32,16 +32,16 @@ static	UConst char sccsid[] =
 #include <schily/schily.h>
 #include <schily/nlsdefs.h>
 
-EXPORT	int	__fjmexval	__PR((int exval));
-EXPORT	void	*__fjmalloc	__PR((FILE *f, size_t size, char *msg, sigjmps_t *jmp));
-EXPORT	void	*__fjrealloc	__PR((FILE *f, void *ptr, size_t size, char *msg, sigjmps_t *jmp));
-EXPORT	char	*__fjsavestr	__PR((FILE *f, const char *s, sigjmps_t *jmp));
+EXPORT	int	__fjmexval(int exval);
+EXPORT	void	*__fjmalloc(FILE *f, size_t size, char *msg, sigjmps_t *jmp);
+EXPORT	void	*__fjrealloc(FILE *f, void *ptr, size_t size, char *msg,
+			sigjmps_t *jmp);
+EXPORT	char	*__fjsavestr(FILE *f, const char *s, sigjmps_t *jmp);
 
 LOCAL	int	fjmexval;
 
 EXPORT	int
-__fjmexval(exval)
-	int	exval;
+__fjmexval(int exval)
 {
 	int	ret = fjmexval;
 
@@ -51,11 +51,7 @@ __fjmexval(exval)
 }
 
 EXPORT void *
-__fjmalloc(f, size, msg, jmp)
-	FILE		*f;
-	size_t		size;
-	char		*msg;
-	sigjmps_t	*jmp;
+__fjmalloc(FILE *f, size_t size, char *msg, sigjmps_t *jmp)
 {
 	void	*ret;
 
@@ -79,12 +75,7 @@ __fjmalloc(f, size, msg, jmp)
 }
 
 EXPORT void *
-__fjrealloc(f, ptr, size, msg, jmp)
-	FILE		*f;
-	void		*ptr;
-	size_t		size;
-	char		*msg;
-	sigjmps_t	*jmp;
+__fjrealloc(FILE *f, void *ptr, size_t size, char *msg, sigjmps_t *jmp)
 {
 	void	*ret;
 
@@ -111,10 +102,7 @@ __fjrealloc(f, ptr, size, msg, jmp)
 }
 
 EXPORT char *
-__fjsavestr(f, s, jmp)
-	FILE		*f;
-	const char	*s;
-	sigjmps_t		*jmp;
+__fjsavestr(FILE *f, const char *s, sigjmps_t *jmp)
 {
 	char	*ret = __fjmalloc(f, strlen(s)+1, "saved string", jmp);
 

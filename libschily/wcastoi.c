@@ -49,20 +49,15 @@
 #endif
 
 #ifndef	HAVE_WCSTOL
-EXPORT	long	wcstol		__PR((const wchar_t *nptr,
-					wchar_t **endptr,
-					int base));
+EXPORT	long	wcstol(const wchar_t *nptr, wchar_t **endptr, int base);
 #endif
-EXPORT	wchar_t	*wcastoi	__PR((const wchar_t *s, int *l));
-EXPORT	wchar_t	*wcastol	__PR((const wchar_t *s, long *l));
-EXPORT	wchar_t	*wcastolb	__PR((const wchar_t *s, long *l, int base));
+EXPORT	wchar_t	*wcastoi(const wchar_t *s, int *l);
+EXPORT	wchar_t	*wcastol(const wchar_t *s, long *l);
+EXPORT	wchar_t	*wcastolb(const wchar_t *s, long *l, int base);
 
 #ifndef	HAVE_WCSTOL
 EXPORT long
-wcstol(nptr, endptr, base)
-	const wchar_t	*nptr;
-	wchar_t		**endptr;
-	int		base;
+wcstol(const wchar_t *nptr, wchar_t **endptr, int base)
 {
 	long	l;
 	wchar_t	*ep;
@@ -75,9 +70,7 @@ wcstol(nptr, endptr, base)
 #endif	/* HAVE_WCSTOL */
 
 EXPORT wchar_t *
-wcastoi(s, i)
-	const wchar_t *s;
-	int *i;
+wcastoi(const wchar_t *s, int *i)
 {
 	long	l;
 	wchar_t	*ret;
@@ -98,18 +91,13 @@ wcastoi(s, i)
 }
 
 EXPORT wchar_t *
-wcastol(s, l)
-	register const wchar_t *s;
-	long *l;
+wcastol(register const wchar_t *s, long *l)
 {
 	return (wcastolb(s, l, 0));
 }
 
 EXPORT wchar_t *
-wcastolb(s, l, base)
-	register const wchar_t *s;
-	long *l;
-	register int base;
+wcastolb(register const wchar_t *s, long *l, register int base)
 {
 	int neg = 0;
 	register unsigned long ret = 0L;

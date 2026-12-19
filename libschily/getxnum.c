@@ -28,15 +28,12 @@ static	UConst char sccsid[] =
 #include <schily/utypes.h>
 #include <schily/schily.h>
 
-LOCAL	Llong	number		__PR((char *arg, int *retp, gnmult_t *mult));
-EXPORT	int	getxnum		__PR((char *arg, long *valp, gnmult_t *mult));
-EXPORT	int	getllxnum	__PR((char *arg, Llong *lvalp, gnmult_t *mult));
+LOCAL	Llong	number(char *arg, int *retp, gnmult_t *mult);
+EXPORT	int	getxnum(char *arg, long *valp, gnmult_t *mult);
+EXPORT	int	getllxnum(char *arg, Llong *lvalp, gnmult_t *mult);
 
 LOCAL Llong
-number(arg, retp, mult)
-	register char	*arg;
-		int	*retp;
-		gnmult_t *mult;
+number(register char *arg, int *retp, gnmult_t *mult)
 {
 	Llong	val	= 0;
 
@@ -63,10 +60,7 @@ number(arg, retp, mult)
 }
 
 EXPORT int
-getxnum(arg, valp, mult)
-	char	*arg;
-	long	*valp;
-	gnmult_t *mult;
+getxnum(char *arg, long *valp, gnmult_t *mult)
 {
 	Llong	llval;
 	int	ret = 1;
@@ -83,10 +77,7 @@ getxnum(arg, valp, mult)
 }
 
 EXPORT int
-getllxnum(arg, lvalp, mult)
-	char	*arg;
-	Llong	*lvalp;
-	gnmult_t *mult;
+getllxnum(char *arg, Llong *lvalp, gnmult_t *mult)
 {
 	int	ret = 1;
 

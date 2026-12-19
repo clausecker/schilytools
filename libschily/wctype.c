@@ -45,8 +45,7 @@ LOCAL struct wct {
 };
 
 wctype_t
-wctype(n)
-	const char	*n;
+wctype(const char *n)
 {
 	register struct wct *wp = wct;
 
@@ -60,9 +59,7 @@ wctype(n)
 }
 
 int
-iswctype(wc, t)
-	wint_t		wc;
-	wctype_t	t;
+iswctype(wint_t wc, wctype_t t)
 {
 	switch (t) {
 

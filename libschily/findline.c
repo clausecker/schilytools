@@ -50,32 +50,15 @@
 #define	NO_MEM		-4	/* No memory:				*/
 				/* calls raisescond("findline_storage") before */
 
-EXPORT	int	ofindline	__PR((FILE *, char, const char *, int,
-								char **, int));
-EXPORT	int	findline	__PR((const char *, char, const char *, int,
-								char **, int));
-EXPORT	int	getbroken	__PR((FILE *, char *, char, char **, int));
+EXPORT	int	ofindline(FILE *, char, const char *, int, char **, int);
+EXPORT	int	findline(const char *, char, const char *, int, char **, int);
+EXPORT	int	getbroken(FILE *, char *, char, char **, int);
 
-LOCAL	char	*savestr	__PR((const char *));
+LOCAL	char	*savestr(const char *);
 
-#ifdef	PROTOTYPES
 EXPORT int
-ofindline(FILE	*f,
-		char	delim,
-		const char *string,
-		int	field,
-		char	*array[],
-		int	arraysize)
-#else
-EXPORT int
-ofindline(f, delim, string, field, array, arraysize)
-	FILE	*f;
-	char	delim;
-	char	*string;
-	int	field;
-	char	*array[];
-	int	arraysize;
-#endif
+ofindline(FILE *f, char delim, const char *string, int field,
+		char *array[], int arraysize)
 {
 	int	i;
 	char	lbuf[MAXLBUF];
@@ -104,24 +87,9 @@ ofindline(f, delim, string, field, array, arraysize)
 	}
 }
 
-#ifdef	PROTOTYPES
 EXPORT int
-findline(const char *fname,
-		char	delim,
-		const char *string,
-		int	field,
-		char	*array[],
-		int	arraysize)
-#else
-EXPORT int
-findline(fname, delim, string, field, array, arraysize)
-	char	*fname;
-	char	delim;
-	char	*string;
-	int	field;
-	char	*array[];
-	int	arraysize;
-#endif
+findline(const char *fname, char delim, const char *string, int field,
+		char *array[], int arraysize)
 {
 	FILE	*f;
 	int	ret;
@@ -134,22 +102,8 @@ findline(fname, delim, string, field, array, arraysize)
 	return (ret);
 }
 
-#ifdef	PROTOTYPES
 EXPORT int
-getbroken(FILE	*f,
-		char	*linebuf,
-		char	delim,
-		char	*array[],
-		int 	len)
-#else
-EXPORT int
-getbroken(f, linebuf, delim, array, len)
-	FILE	*f;
-	char	*linebuf;
-	char	delim;
-	char	*array[];
-	int	len;
-#endif
+getbroken(FILE *f, char *linebuf, char delim, char *array[], int len)
 {
 	if (fgetline(f, linebuf, MAXLBUF) < 0)
 		return (EOF);
@@ -159,8 +113,7 @@ getbroken(f, linebuf, delim, array, len)
 }
 
 LOCAL char *
-savestr(s)
-	register const char	*s;
+savestr(register const char *s)
 {
 	register char	*p;
 		char	*ret;

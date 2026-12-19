@@ -19,8 +19,7 @@
 #include "schilyio.h"
 
 EXPORT int
-fileclose(f)
-	FILE	*f;
+fileclose(FILE *f)
 {
 	down(f);
 	return (fclose(f));

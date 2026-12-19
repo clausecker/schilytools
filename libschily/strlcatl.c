@@ -32,27 +32,15 @@
 #include <schily/schily.h>
 
 /* VARARGS3 */
-#ifdef	PROTOTYPES
 EXPORT size_t
 strlcatl(char *to, size_t len, ...)
-#else
-EXPORT size_t
-strlcatl(to, len, va_alist)
-	char	*to;
-	size_t	len;
-	va_dcl
-#endif
 {
 		va_list	args;
 	register char	*p;
 	register char	*tor = to;
 		size_t	olen = len;
 
-#ifdef	PROTOTYPES
 	va_start(args, len);
-#else
-	va_start(args);
-#endif
 	if (len > 0) {
 		while (--len > 0 && *tor++ != '\0')
 			;

@@ -21,16 +21,13 @@
 #include <schily/stdlib.h>
 #include <schily/string.h>
 
-EXPORT	ssize_t	fgetaline	__PR((FILE *, char **, size_t *));
-EXPORT 	ssize_t	getaline	__PR((char **, size_t *));
+EXPORT	ssize_t	fgetaline(FILE *, char **, size_t *);
+EXPORT	ssize_t	getaline(char **, size_t *);
 
 #define	DEF_LINE_SIZE	128
 
 EXPORT ssize_t
-fgetaline(f, bufp, lenp)
-	register	FILE	*f;
-			char	**bufp;
-	register	size_t	*lenp;
+fgetaline(register FILE *f, char **bufp, register size_t *lenp)
 {
 #if	defined(HAVE_GETDELIM) || !defined(USE_FGETS_FOR_FGETALINE)
 	return (getdelim(bufp, lenp, '\n', f));
@@ -92,9 +89,7 @@ fgetaline(f, bufp, lenp)
 }
 
 EXPORT ssize_t
-getaline(bufp, lenp)
-	char	**bufp;
-	size_t	*lenp;
+getaline(char **bufp, size_t *lenp)
 {
 	return (fgetaline(stdin, bufp, lenp));
 }

@@ -24,9 +24,7 @@
 #ifndef	HAVE_STRRCHR
 
 EXPORT char *
-strrchr(s, c)
-	register const char	*s;
-	register	int	c;
+strrchr(register const char *s, register int c)
 {
 	register char		*p = NULL;
 

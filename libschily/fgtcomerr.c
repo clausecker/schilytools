@@ -30,35 +30,23 @@
 #include <schily/errno.h>
 #include <schily/nlsdefs.h>
 
-EXPORT	void	fgtcomerr	__PR((FILE *, const char *, ...));
-EXPORT	void	fgtxcomerr	__PR((FILE *, int, const char *, ...));
-EXPORT	void	fgtcomerrno	__PR((FILE *, int, const char *, ...));
-EXPORT	void	fgtxcomerrno	__PR((FILE *, int, int, const char *, ...));
-EXPORT	int	fgterrmsg	__PR((FILE *, const char *, ...));
-EXPORT	int	fgterrmsgno	__PR((FILE *, int, const char *, ...));
+EXPORT	void	fgtcomerr(FILE *, const char *, ...);
+EXPORT	void	fgtxcomerr(FILE *, int, const char *, ...);
+EXPORT	void	fgtcomerrno(FILE *, int, const char *, ...);
+EXPORT	void	fgtxcomerrno(FILE *, int, int, const char *, ...);
+EXPORT	int	fgterrmsg(FILE *, const char *, ...);
+EXPORT	int	fgterrmsgno(FILE *, int, const char *, ...);
 
 /*
  * Fetch current errno, print a related message and exit(errno).
  */
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT void
 fgtcomerr(FILE *f, const char *msg, ...)
-#else
-EXPORT void
-fgtcomerr(f, msg, va_alist)
-	FILE	*f;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	(void) _comerr(f, COMERR_EXIT, 0, geterrno(), _(msg), args);
 	/* NOTREACHED */
 	va_end(args);
@@ -68,25 +56,12 @@ fgtcomerr(f, msg, va_alist)
  * Fetch current errno, print a related message and exit(exc).
  */
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT void
 fgtxcomerr(FILE *f, int exc, const char *msg, ...)
-#else
-EXPORT void
-fgtxcomerr(f, exc, msg, va_alist)
-	int	exc;
-	FILE	*f;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	(void) _comerr(f, COMERR_EXCODE, exc, geterrno(), _(msg), args);
 	/* NOTREACHED */
 	va_end(args);
@@ -96,25 +71,12 @@ fgtxcomerr(f, exc, msg, va_alist)
  * Print a message related to err and exit(err).
  */
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT void
 fgtcomerrno(FILE *f, int err, const char *msg, ...)
-#else
-EXPORT void
-fgtcomerrno(f, err, msg, va_alist)
-	FILE	*f;
-	int	err;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	(void) _comerr(f, COMERR_EXIT, 0, err, _(msg), args);
 	/* NOTREACHED */
 	va_end(args);
@@ -124,26 +86,12 @@ fgtcomerrno(f, err, msg, va_alist)
  * Print a message related to err and exit(exc).
  */
 /* VARARGS3 */
-#ifdef	PROTOTYPES
 EXPORT void
 fgtxcomerrno(FILE *f, int exc, int err, const char *msg, ...)
-#else
-EXPORT void
-fgtxcomerrno(f, exc, err, msg, va_alist)
-	FILE	*f;
-	int	exc;
-	int	err;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	(void) _comerr(f, COMERR_EXCODE, exc, err, _(msg), args);
 	/* NOTREACHED */
 	va_end(args);
@@ -153,25 +101,13 @@ fgtxcomerrno(f, exc, err, msg, va_alist)
  * Fetch current errno, print a related message and return(errno).
  */
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT int
 fgterrmsg(FILE *f, const char *msg, ...)
-#else
-EXPORT int
-fgterrmsg(f, msg, va_alist)
-	FILE	*f;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	ret = _comerr(f, COMERR_RETURN, 0, geterrno(), _(msg), args);
 	va_end(args);
 	return (ret);
@@ -181,26 +117,13 @@ fgterrmsg(f, msg, va_alist)
  * Print a message related to err and return(err).
  */
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT int
 fgterrmsgno(FILE *f, int err, const char *msg, ...)
-#else
-EXPORT int
-fgterrmsgno(f, err, msg, va_alist)
-	FILE	*f;
-	int	err;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	ret = _comerr(f, COMERR_RETURN, 0, err, _(msg), args);
 	va_end(args);
 	return (ret);

@@ -31,25 +31,14 @@
 #include <schily/schily.h>
 
 /* VARARGS3 */
-#ifdef	PROTOTYPES
 EXPORT wchar_t *
 wcscatl(wchar_t *to, ...)
-#else
-EXPORT wchar_t *
-wcscatl(to, va_alist)
-	wchar_t *to;
-	va_dcl
-#endif
 {
 		va_list		args;
 	register wchar_t	*p;
 	register wchar_t	*tor = to;
 
-#ifdef	PROTOTYPES
 	va_start(args, to);
-#else
-	va_start(args);
-#endif
 	while ((p = va_arg(args, wchar_t *)) != NULL) {
 		while ((*tor = *p++) != '\0') {
 			tor++;

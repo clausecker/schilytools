@@ -49,8 +49,7 @@
 
 #ifdef	notdef
 EXPORT int
-atoi(s)
-	char	*s;
+atoi(char *s)
 {
 	long	l;
 
@@ -59,8 +58,7 @@ atoi(s)
 }
 
 EXPORT long
-atol(s)
-	char	*s;
+atol(char *s)
 {
 	long	l;
 
@@ -70,9 +68,7 @@ atol(s)
 #endif
 
 EXPORT char *
-astoi(s, i)
-	const char *s;
-	int *i;
+astoi(const char *s, int *i)
 {
 	long l;
 	char *ret;
@@ -93,18 +89,13 @@ astoi(s, i)
 }
 
 EXPORT char *
-astol(s, l)
-	register const char *s;
-	long *l;
+astol(register const char *s, long *l)
 {
 	return (astolb(s, l, 0));
 }
 
 EXPORT char *
-astolb(s, l, base)
-	register const char *s;
-	long *l;
-	register int base;
+astolb(register const char *s, long *l, register int base)
 {
 	int neg = 0;
 	register unsigned long ret = 0L;

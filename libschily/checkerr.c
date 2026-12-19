@@ -53,21 +53,20 @@ LOCAL	ec_t	**ec_last = &ec_root;	/* Last pointer in root node list   */
 LOCAL	int	maxplen;
 LOCAL	BOOL	_errflag = TRUE;	/* Abort on all errors		    */
 
-EXPORT	int	errconfig	__PR((char *name));
-LOCAL	char	*_endword	__PR((char *p));
-LOCAL	void	parse_errctl	__PR((char *line));
-LOCAL	UInt32_t errflags	__PR((char *eflag, BOOL doexit, UInt32_t fla[E_NFL]));
-LOCAL	ec_t	*_errptr	__PR((int etype, const char *fname));
-EXPORT	BOOL	errhidden	__PR((int etype, const char *fname));
-EXPORT	BOOL	errwarnonly	__PR((int etype, const char *fname));
-EXPORT	BOOL	errabort	__PR((int etype, const char *fname, BOOL doexit));
+EXPORT	int	errconfig(char *name);
+LOCAL	char	*_endword(char *p);
+LOCAL	void	parse_errctl(char *line);
+LOCAL	UInt32_t errflags(char *eflag, BOOL doexit, UInt32_t fla[E_NFL]);
+LOCAL	ec_t	*_errptr(int etype, const char *fname);
+EXPORT	BOOL	errhidden(int etype, const char *fname);
+EXPORT	BOOL	errwarnonly(int etype, const char *fname);
+EXPORT	BOOL	errabort(int etype, const char *fname, BOOL doexit);
 
 /*
  * Read and parse error configuration file
  */
 EXPORT int
-errconfig(name)
-	char	*name;
+errconfig(char *name)
 {
 	char	line[8192];
 	FILE	*f;
@@ -92,8 +91,7 @@ errconfig(name)
 }
 
 LOCAL char *
-_endword(p)
-	char	*p;
+_endword(char *p)
 {
 	/*
 	 * Find end of word.
@@ -109,8 +107,7 @@ _endword(p)
 }
 
 LOCAL void
-parse_errctl(line)
-	char	*line;
+parse_errctl(char *line)
 {
 	int	plen;
 	char	*pattern;
@@ -194,10 +191,7 @@ LOCAL struct eflags {
  * Convert error condition string into flag word
  */
 LOCAL UInt32_t
-errflags(eflag, doexit, fla)
-	char	*eflag;
-	BOOL	doexit;
-	UInt32_t fla[E_NFL];
+errflags(char *eflag, BOOL doexit, UInt32_t fla[E_NFL])
 {
 	register char		*p = eflag;
 		char		*ef = _endword(eflag);
@@ -239,9 +233,7 @@ errflags(eflag, doexit, fla)
 }
 
 LOCAL ec_t *
-_errptr(etype, fname)
-		int	etype;
-	const	char	*fname;
+_errptr(int etype, const char *fname)
 {
 	ec_t		*ep = ec_root;
 	char		*ret;
@@ -276,9 +268,7 @@ _errptr(etype, fname)
  * Check whether error condition should be ignored for file name.
  */
 EXPORT BOOL
-errhidden(etype, fname)
-		int	etype;
-	const	char	*fname;
+errhidden(int etype, const char *fname)
 {
 	ec_t		*ep;
 
@@ -294,9 +284,7 @@ errhidden(etype, fname)
  * Check whether error condition should not affect exit code for file name.
  */
 EXPORT BOOL
-errwarnonly(etype, fname)
-		int	etype;
-	const	char	*fname;
+errwarnonly(int etype, const char *fname)
 {
 	ec_t		*ep;
 
@@ -312,10 +300,7 @@ errwarnonly(etype, fname)
  * Check whether error condition should be fatal for file name.
  */
 EXPORT BOOL
-errabort(etype, fname, doexit)
-		int	etype;
-	const	char	*fname;
-		BOOL	doexit;
+errabort(int etype, const char *fname, BOOL doexit)
 {
 	ec_t	*ep;
 

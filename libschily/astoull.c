@@ -57,22 +57,17 @@
 
 
 
-EXPORT	char *astoull	__PR((const char *s, Ullong *l));
-EXPORT	char *astoullb	__PR((const char *s, Ullong *l, int base));
+EXPORT	char *astoull(const char *s, Ullong *l);
+EXPORT	char *astoullb(const char *s, Ullong *l, int base);
 
 EXPORT char *
-astoull(s, l)
-	register const char *s;
-	Ullong *l;
+astoull(register const char *s, Ullong *l)
 {
 	return (astoullb(s, l, 0));
 }
 
 EXPORT char *
-astoullb(s, l, base)
-	register const char *s;
-	Ullong *l;
-	register int base;
+astoullb(register const char *s, Ullong *l, register int base)
 {
 #ifdef	DO_SIGNED
 	int neg = 0;

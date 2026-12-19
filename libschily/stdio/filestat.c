@@ -20,9 +20,7 @@
 #include <schily/stat.h>
 
 EXPORT int
-filestat(f, stbuf)
-	FILE		*f;
-	struct stat	*stbuf;
+filestat(FILE *f, struct stat *stbuf)
 {
 	down(f);
 	return (fstat(fileno(f), stbuf));

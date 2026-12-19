@@ -34,12 +34,12 @@ LOCAL	struct group	grp;
 LOCAL	struct group	rootgrp = { "root", "*", 0, list };
 LOCAL	char		grpbuf[128];
 
-LOCAL	struct group *mkgrp	__PR((char *arr[]));
-LOCAL	struct group *findgrent	__PR((const char *string, int field));
+LOCAL	struct group *mkgrp(char *arr[]);
+LOCAL	struct group *findgrent(const char *string, int field);
 
 
 EXPORT struct group *
-getgrent()
+getgrent(void)
 {
 	char	*arr[7];
 
@@ -55,7 +55,7 @@ getgrent()
 }
 
 EXPORT void
-setgrent()
+setgrent(void)
 {
 	if (grpf == (FILE *)NULL) {
 		grpf = fileopen("/etc/group", "r");
@@ -66,7 +66,7 @@ setgrent()
 }
 
 EXPORT void
-endgrent()
+endgrent(void)
 {
 	if (grpf != (FILE *)NULL) {
 		fclose(grpf);
@@ -75,8 +75,7 @@ endgrent()
 }
 
 EXPORT struct group *
-getgrnam(name)
-	const char	*name;
+getgrnam(const char *name)
 {
 	setgrent();
 	if (grpf == (FILE *)NULL) {
@@ -89,8 +88,7 @@ getgrnam(name)
 }
 
 EXPORT struct group *
-getgrgid(gid)
-	gid_t	gid;
+getgrgid(gid_t gid)
 {
 	char	sgid[32];
 
@@ -106,8 +104,7 @@ getgrgid(gid)
 }
 
 LOCAL struct group *
-mkgrp(arr)
-	char	*arr[];
+mkgrp(char *arr[])
 {
 	long	l;
 
@@ -124,9 +121,7 @@ mkgrp(arr)
 }
 
 LOCAL struct group *
-findgrent(string, field)
-	const char	*string;
-	int		field;
+findgrent(const char *string, int field)
 {
 	char	*arr[7];
 

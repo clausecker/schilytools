@@ -21,7 +21,7 @@
 
 #ifndef	HAVE_GETLOGIN
 EXPORT char *
-getlogin()
+getlogin(void)
 {
 	return ("root");
 }

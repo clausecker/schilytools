@@ -26,9 +26,7 @@
 static	char	_seekerr[]	= "file_seek_err";
 
 EXPORT int
-fileseek(f, pos)
-	register FILE	*f;
-	off_t	pos;
+fileseek(register FILE *f, off_t pos)
 {
 	int	ret;
 

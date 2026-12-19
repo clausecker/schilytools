@@ -23,9 +23,7 @@
 #ifndef	HAVE_WCSCMP
 
 EXPORT int
-wcscmp(s1, s2)
-	register const wchar_t	*s1;
-	register const wchar_t	*s2;
+wcscmp(register const wchar_t *s1, register const wchar_t *s2)
 {
 	if (s1 == s2)
 		return (0);

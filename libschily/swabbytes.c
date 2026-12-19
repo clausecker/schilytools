@@ -25,9 +25,7 @@
 #define	DO8(a)	a; a; a; a; a; a; a; a;
 
 EXPORT void
-swabbytes(vp, cnt)
-		void	*vp;
-	register ssize_t cnt;
+swabbytes(void *vp, register ssize_t cnt)
 {
 	register char	*bp = (char *)vp;
 	register char	c;

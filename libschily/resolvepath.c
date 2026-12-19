@@ -40,15 +40,13 @@
 #endif
 
 #ifndef	HAVE_RESOLVEPATH
-EXPORT	int	resolvepath	__PR((const char *path, char *buf,
-					size_t bufsiz));
+EXPORT	int	resolvepath(const char *path, char *buf, size_t bufsiz);
 #endif
-EXPORT	int	resolvenpath	__PR((const char *path, char *buf,
-					size_t bufsiz));
-LOCAL	int	pathresolve	__PR((const char *path, const char *p,
+EXPORT	int	resolvenpath(const char *path, char *buf, size_t bufsiz);
+LOCAL	int	pathresolve(const char *path, const char *p,
 					char *buf, char *b,
-					size_t bufsiz, int flags));
-LOCAL	int	shorten		__PR((char *path));
+					size_t bufsiz, int flags);
+LOCAL	int	shorten(char *path);
 
 #ifndef	HAVE_RESOLVEPATH
 /*
@@ -62,10 +60,7 @@ LOCAL	int	shorten		__PR((char *path));
  * Note: Path needs to exist.
  */
 EXPORT int
-resolvepath(path, buf, bufsiz)
-	register const char	*path;
-			char	*buf;
-			size_t	bufsiz;
+resolvepath(register const char *path, char *buf, size_t bufsiz)
 {
 	return (pathresolve(path, path, buf, buf, bufsiz, RSPF_EXIST));
 }
@@ -75,10 +70,7 @@ resolvepath(path, buf, bufsiz)
  * Path may not exist.
  */
 EXPORT int
-resolvenpath(path, buf, bufsiz)
-	register const char	*path;
-			char	*buf;
-			size_t	bufsiz;
+resolvenpath(register const char *path, char *buf, size_t bufsiz)
 {
 	return (pathresolve(path, path, buf, buf, bufsiz, 0));
 }
@@ -90,23 +82,14 @@ resolvenpath(path, buf, bufsiz)
  * RSPF_NOFOLLOW_LAST	Do not follow link in last path component
  */
 EXPORT int
-resolvefpath(path, buf, bufsiz, flags)
-	register const char	*path;
-			char	*buf;
-			size_t	bufsiz;
-			int	flags;
+resolvefpath(register const char *path, char *buf, size_t bufsiz, int flags)
 {
 	return (pathresolve(path, path, buf, buf, bufsiz, flags));
 }
 
 LOCAL int
-pathresolve(path, p, buf, b, bufsiz, flags)
-	register const char	*path;
-	register const char	*p;
-			char	*buf;
-	register	char	*b;
-			size_t	bufsiz;
-			int	flags;
+pathresolve(register const char *path, register const char *p,
+		char *buf, register char *b, size_t bufsiz, int flags)
 {
 register 	char	*e;
 		int	len = 0;
@@ -300,8 +283,7 @@ register 	char	*e;
  * Does not remove path components if already at root direcory.
  */
 LOCAL int
-shorten(path)
-	register	char	*path;
+shorten(register char *path)
 {
 	register	char	*p = path;
 

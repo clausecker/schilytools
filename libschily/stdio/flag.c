@@ -37,11 +37,10 @@ EXPORT	int	_fl_max = FL_INIT;	/* max fd currently in _io_myfl */
 LOCAL	_io_fl	_io_smyfl[FL_INIT];	/* initial static space */
 EXPORT	_io_fl	*_io_myfl = _io_smyfl;	/* init to static space */
 
-LOCAL int _more_flags	__PR((FILE *));
+LOCAL int _more_flags(FILE *);
 
 LOCAL int
-_more_flags(fp)
-	FILE	*fp;
+_more_flags(FILE *fp)
 {
 	register int	f = fileno(fp);
 	register int	n = _fl_max;
@@ -69,8 +68,7 @@ _more_flags(fp)
 }
 
 EXPORT int
-_io_get_my_flag(fp)
-	register FILE	*fp;
+_io_get_my_flag(register FILE *fp)
 {
 	register int	f = fileno(fp);
 	register _io_fl	*fl;
@@ -93,9 +91,7 @@ _io_get_my_flag(fp)
 }
 
 EXPORT void
-_io_set_my_flag(fp, flag)
-	FILE	*fp;
-	int	flag;
+_io_set_my_flag(FILE *fp, int flag)
 {
 	register int	f = fileno(fp);
 	register _io_fl	*fl;
@@ -123,9 +119,7 @@ _io_set_my_flag(fp, flag)
 }
 
 EXPORT void
-_io_add_my_flag(fp, flag)
-	FILE	*fp;
-	int	flag;
+_io_add_my_flag(FILE *fp, int flag)
 {
 	int	oflag = _io_get_my_flag(fp);
 

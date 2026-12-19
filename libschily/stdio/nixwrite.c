@@ -21,10 +21,7 @@
 #include "schilyio.h"
 
 EXPORT ssize_t
-_nixwrite(f, buf, count)
-	int	f;
-	void	*buf;
-	size_t	count;
+_nixwrite(int f, void *buf, size_t count)
 {
 	register char	*p = (char *)buf;
 	register ssize_t ret;

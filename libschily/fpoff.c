@@ -28,7 +28,7 @@
 #	define	FP_OFF		0
 #endif
 
-EXPORT	void	**___fpoff	__PR((char *cp));
+EXPORT	void	**___fpoff(char *cp);
 
 /*
  * Don't make it static to avoid inline optimization.
@@ -37,8 +37,7 @@ EXPORT	void	**___fpoff	__PR((char *cp));
  * from outside the functions local address space.
  */
 EXPORT void **
-___fpoff(cp)
-	char	*cp;
+___fpoff(char *cp)
 {
 	long ***lp;
 

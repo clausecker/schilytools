@@ -24,8 +24,7 @@
  */
 
 EXPORT FILE *
-fdup(f)
-	register FILE  *f;
+fdup(register FILE *f)
 {
 	int  newfd;
 

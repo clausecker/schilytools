@@ -31,10 +31,10 @@ static	UConst char sccsid[] =
 #include <OS.h>		/* BeOS for B_PAGE_SIZE */
 #endif
 
-EXPORT	int	getpagesize	__PR((void));
+EXPORT	int	getpagesize(void);
 
 EXPORT int
-getpagesize()
+getpagesize(void)
 {
 	register int	pagesize;
 

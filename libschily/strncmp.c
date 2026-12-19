@@ -30,10 +30,7 @@ static	UConst char sccsid[] =
 #ifndef	HAVE_STRNCMP
 
 EXPORT int
-strncmp(s1, s2, len)
-	register const char	*s1;
-	register const char	*s2;
-	register size_t		len;
+strncmp(register const char *s1, register const char *s2, register size_t len)
 {
 	if (s1 == s2)
 		return (0);

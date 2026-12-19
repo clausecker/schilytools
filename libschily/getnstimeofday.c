@@ -38,8 +38,7 @@ const	Int64_t MS_FTIME_SECS	= 10000000LL;
 #endif
 
 EXPORT int
-getnstimeofday(tp)
-	struct timespec	*tp;
+getnstimeofday(struct timespec *tp)
 {
 	FILETIME	ft;
 	Int64_t		T;
@@ -68,8 +67,7 @@ getnstimeofday(tp)
 #include <schily/schily.h>
 
 EXPORT int
-getnstimeofday(tp)
-	struct timespec	*tp;
+getnstimeofday(struct timespec *tp)
 {
 	struct timeval	tv;
 	int		ret;

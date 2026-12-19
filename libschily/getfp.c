@@ -60,12 +60,12 @@
 #define	ATTRIBUTE_NO_SANITIZE_ADDRESS
 #endif
 
-EXPORT	void	**___fpoff	__PR((char *cp));
+EXPORT	void	**___fpoff(char *cp);
 
 ATTRIBUTE_NO_SANITIZE_ADDRESS
 __NO_INL__
 EXPORT void **
-getfp()
+getfp(void)
 {
 		long	**dummy[1];
 
@@ -78,8 +78,7 @@ getfp()
 #ifdef	sparc
 __NO_INL__
 EXPORT int
-flush_reg_windows(n)
-	int	n;
+flush_reg_windows(int n)
 {
 	if (--n > 0)
 		flush_reg_windows(n);
@@ -90,7 +89,7 @@ flush_reg_windows(n)
 #else	/* HAVE_SCANSTACK */
 
 EXPORT void **
-getfp()
+getfp(void)
 {
 	raisecond("getfp", 0);
 	return ((void **)0);

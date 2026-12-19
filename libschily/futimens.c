@@ -31,9 +31,7 @@
 #ifndef	HAVE_FUTIMENS
 
 EXPORT int
-futimens(fd, times)
-	int			fd;
-	const struct timespec	times[2];
+futimens(int fd, const struct timespec times[2])
 {
 #if defined(HAVE_UTIMENSAT) && defined(sun)
 	/*

@@ -29,12 +29,10 @@ static	UConst char sccsid[] =
 #include <schily/schily.h>
 
 #ifndef	HAVE_EACCESS
-EXPORT	int	eaccess		__PR((const char *name, int mode));
+EXPORT	int	eaccess(const char *name, int mode);
 
 EXPORT int
-eaccess(name, mode)
-	const	char	*name;
-		int	mode;
+eaccess(const char *name, int mode)
 {
 #ifdef	HAVE_EUIDACCESS
 	return (euidaccess(name, mode));

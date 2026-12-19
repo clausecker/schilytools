@@ -23,11 +23,9 @@
 
 #ifndef	HAVE_WAITID
 EXPORT int
-waitid(idtype, id, infop, opts)
-	idtype_t	idtype;
-	id_t		id;
-	siginfo_t	*infop;		/* Must be != NULL */
-	int		opts;
+waitid(idtype_t idtype, id_t id,
+		siginfo_t *infop,	/* Must be != NULL */
+		int opts)
 {
 	int		exstat;
 	pid_t		pid;

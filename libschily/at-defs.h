@@ -67,14 +67,14 @@
 /*
  * From procnameat.c
  */
-extern char	*proc_fd2name	__PR((char *buf, int fd, const char *name));
+extern char	*proc_fd2name(char *buf, int fd, const char *name);
 
 /*
  * From wdabort.c
  */
-extern	void	savewd_abort	__PR((int err));
-extern	void	fchdir_abort	__PR((int err));
-extern	void	restorewd_abort	__PR((int err));
+extern	void	savewd_abort(int err);
+extern	void	fchdir_abort(int err);
+extern	void	restorewd_abort(int err);
 
 #ifdef	HAVE_LARGEFILES
 #define	fstatat	fstatat64

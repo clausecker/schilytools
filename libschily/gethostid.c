@@ -28,7 +28,7 @@ static	UConst char sccsid[] =
 #include <schily/libport.h>
 
 #ifndef	HAVE_GETHOSTID
-EXPORT	long	gethostid	__PR((void));
+EXPORT	long	gethostid(void);
 #endif
 
 
@@ -37,7 +37,7 @@ EXPORT	long	gethostid	__PR((void));
 #if	defined(SI_HW_SERIAL)
 
 EXPORT long
-gethostid()
+gethostid(void)
 {
 	long	id;
 
@@ -50,7 +50,7 @@ gethostid()
 
 #include <schily/errno.h>
 EXPORT long
-gethostid()
+gethostid(void)
 {
 	long	id = -1L;
 

@@ -23,9 +23,7 @@
 #include <schily/schily.h>
 
 EXPORT int
-wcseql(a, b)
-	const wchar_t	*a;
-	const wchar_t	*b;
+wcseql(const wchar_t *a, const wchar_t *b)
 {
 	register const wchar_t	*s1 = a;
 	register const wchar_t	*s2 = b;

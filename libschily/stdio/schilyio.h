@@ -140,9 +140,9 @@ extern	int	_fl_max;	/* max fd currently in _io_myfl */
 #define	set_my_flag(p, v) _io_set_my_flag(p, v)
 #define	add_my_flag(p, v) _io_add_my_flag(p, v)
 
-extern	int	_io_get_my_flag __PR((FILE *));
-extern	void	_io_set_my_flag __PR((FILE *, int));
-extern	void	_io_add_my_flag __PR((FILE *, int));
+extern	int	_io_get_my_flag(FILE *);
+extern	void	_io_set_my_flag(FILE *, int);
+extern	void	_io_add_my_flag(FILE *, int);
 
 #else	/* DO_MYFLAG */
 
@@ -174,7 +174,7 @@ extern	void	_io_add_my_flag __PR((FILE *, int));
 /*
  * Define prototypes to verify if our interface is right
  */
-extern	int	__filbuf		__PR((FILE *));
+extern	int	__filbuf(FILE *);
 #else	/* !HAVE___FILBUF */
 #	ifdef	HAVE__FILBUF
 #	define	usg_filbuf(fp)		_filbuf(fp)
@@ -182,7 +182,7 @@ extern	int	__filbuf		__PR((FILE *));
 /*
  * Define prototypes to verify if our interface is right
  */
-extern	int	_filbuf			__PR((FILE *));
+extern	int	_filbuf(FILE *);
 #	else
 /*
  * no filbuf() but this will not happen on USG_STDIO systems.

@@ -34,8 +34,7 @@
 LOCAL	char	*dnames[DN_SIZE];
 
 EXPORT int
-fchdir(fd)
-	int	fd;
+fchdir(int fd)
 {
 	if (fd < 0) {
 		seterrno(EBADF);
@@ -53,9 +52,7 @@ fchdir(fd)
 }
 
 EXPORT int
-fdsetname(fd, name)
-	int		fd;
-	const char	*name;
+fdsetname(int fd, const char *name)
 {
 	if (fd < 0) {
 		seterrno(EBADF);
@@ -81,8 +78,7 @@ fdsetname(fd, name)
 }
 
 EXPORT int
-fdclosename(fd)
-	int	fd;
+fdclosename(int fd)
 {
 	if (fd < 0) {
 		seterrno(EBADF);
@@ -102,22 +98,19 @@ fdclosename(fd)
 #undef	fdsetname
 #undef	fdclosename
 
-extern	int	fdsetname __PR((int fd, const char *name));
-extern	int	fdclosename __PR((int fd));
+extern	int	fdsetname(int fd, const char *name);
+extern	int	fdclosename(int fd);
 
 /* ARGSUSED */
 EXPORT int
-fdsetname(fd, name)
-		int	fd;
-	const char	*name;
+fdsetname(int fd, const char *name)
 {
 	return (0);
 }
 
 /* ARGSUSED */
 EXPORT int
-fdclosename(fd)
-	int	fd;
+fdclosename(int fd)
 {
 	return (0);
 }

@@ -25,8 +25,7 @@
 #ifndef	HAVE_DIRNAME
 
 EXPORT char *
-dirname(name)
-	char	*name;
+dirname(char *name)
 {
 	char	*n;
 

@@ -25,8 +25,7 @@
 #ifndef	HAVE_BASENAME
 
 EXPORT char *
-basename(name)
-	char	*name;
+basename(char *name)
 {
 	char	*n;
 

@@ -32,12 +32,10 @@
 #include <schily/standard.h>
 #include <schily/schily.h>
 
-LOCAL int	__diropen	__PR((const char *name, int oflag));
+LOCAL int	__diropen(const char *name, int oflag);
 
 LOCAL int
-__diropen(name, oflag)
-	const char	*name;
-		int	oflag;
+__diropen(const char *name, int oflag)
 {
 	int	f = open(name, oflag);
 #if O_DIRECTORY == 0
@@ -68,8 +66,7 @@ __diropen(name, oflag)
  * This avoids permission errors when trying to open a non-readable dir.
  */
 EXPORT int
-diropen(name)
-	const char	*name;
+diropen(const char *name)
 {
 	return (__diropen(name, O_SEARCH|O_DIRECTORY|O_NDELAY));
 }
@@ -78,15 +75,13 @@ diropen(name)
  * Open for reading (e.g. needed for readdir())
  */
 EXPORT int
-dirrdopen(name)
-	const char	*name;
+dirrdopen(const char *name)
 {
 	return (__diropen(name, O_RDONLY|O_DIRECTORY|O_NDELAY));
 }
 
 EXPORT int
-dirclose(f)
-	int	f;
+dirclose(int f)
 {
 #ifndef	HAVE_FCHDIR
 	fdclosename(f);

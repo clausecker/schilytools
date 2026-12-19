@@ -20,8 +20,7 @@
 #include <schily/stat.h>
 
 EXPORT off_t
-filesize(f)
-	register FILE	*f;
+filesize(register FILE *f)
 {
 	struct stat buf;
 

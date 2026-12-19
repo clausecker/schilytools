@@ -22,10 +22,7 @@
 
 #ifndef	HAVE_CHOWN
 EXPORT int
-chown(path, owner, group)
-	const char	*path;
-		uid_t	owner;
-		gid_t	group;
+chown(const char *path, uid_t owner, gid_t group)
 {
 	return (0);	/* Fake success */
 }

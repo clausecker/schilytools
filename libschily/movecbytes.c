@@ -28,11 +28,7 @@
  * movecbytes(from, to, c, cnt) is the same as memccpy(to, from, c, cnt)
  */
 EXPORT char *
-movecbytes(fromv, tov, c, cnt)
-	const void	*fromv;
-	void		*tov;
-	register int	c;
-	size_t		cnt;
+movecbytes(const void *fromv, void *tov, register int c, size_t cnt)
 {
 	register const char	*from	= fromv;
 	register char		*to	= tov;

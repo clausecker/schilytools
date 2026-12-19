@@ -26,10 +26,7 @@
  * Warning: this prevents us from being able to have embedded null chars.
  */
 EXPORT int
-fgetstr(f, buf, len)
-	register	FILE	*f;
-			char	*buf;
-	register	int	len;
+fgetstr(register FILE *f, char *buf, register int len)
 {
 	char	*bp = fgets(buf, len, f);
 
@@ -43,10 +40,7 @@ fgetstr(f, buf, len)
 #else
 
 EXPORT int
-fgetstr(f, buf, len)
-	register	FILE	*f;
-			char	*buf;
-	register	int	len;
+fgetstr(register FILE *f, char *buf, register int len)
 {
 	register char	*bp	= buf;
 #if	defined(HAVE_USG_STDIO) || defined(FAST_GETC_PUTC)
@@ -117,9 +111,7 @@ fgetstr(f, buf, len)
 #endif
 
 EXPORT int
-getstr(buf, len)
-	char	*buf;
-	int	len;
+getstr(char *buf, int len)
 {
 	return (fgetstr(stdin, buf, len));
 }

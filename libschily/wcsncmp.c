@@ -31,10 +31,8 @@ static	UConst char sccsid[] =
 #ifndef	HAVE_WCSNCMP
 
 EXPORT int
-wcsncmp(s1, s2, len)
-	register const wchar_t	*s1;
-	register const wchar_t	*s2;
-	register size_t		len;
+wcsncmp(register const wchar_t *s1, register const wchar_t *s2,
+		register size_t len)
 {
 	if (s1 == s2)
 		return (0);

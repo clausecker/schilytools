@@ -40,16 +40,8 @@
 #define	_AT_TRIGGER	0
 #endif
 
-#ifdef  PROTOTYPES
 EXPORT FUNC_RESULT
 FUNC_NAME(int fd, const char *name PROTO_DECL)
-#else
-EXPORT FUNC_RESULT
-FUNC_NAME(fd, name KR_ARGS)
-	int		fd;
-	const char	*name;
-	KR_DECL
-#endif
 {
 	int	n;
 	FUNC_RESULT	ret = 0;

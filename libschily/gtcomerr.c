@@ -30,34 +30,23 @@
 #include <schily/errno.h>
 #include <schily/nlsdefs.h>
 
-EXPORT	void	gtcomerr	__PR((const char *, ...));
-EXPORT	void	gtxcomerr	__PR((int, const char *, ...));
-EXPORT	void	gtcomerrno	__PR((int, const char *, ...));
-EXPORT	void	gtxcomerrno	__PR((int, int, const char *, ...));
-EXPORT	int	gterrmsg	__PR((const char *, ...));
-EXPORT	int	gterrmsgno	__PR((int, const char *, ...));
+EXPORT	void	gtcomerr(const char *, ...);
+EXPORT	void	gtxcomerr(int, const char *, ...);
+EXPORT	void	gtcomerrno(int, const char *, ...);
+EXPORT	void	gtxcomerrno(int, int, const char *, ...);
+EXPORT	int	gterrmsg(const char *, ...);
+EXPORT	int	gterrmsgno(int, const char *, ...);
 
 /*
  * Fetch current errno, print a related message and exit(errno).
  */
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT void
 gtcomerr(const char *msg, ...)
-#else
-EXPORT void
-gtcomerr(msg, va_alist)
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	(void) _comerr(stderr, COMERR_EXIT, 0, geterrno(), _(msg), args);
 	/* NOTREACHED */
 	va_end(args);
@@ -67,24 +56,12 @@ gtcomerr(msg, va_alist)
  * Fetch current errno, print a related message and exit(exc).
  */
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT void
 gtxcomerr(int exc, const char *msg, ...)
-#else
-EXPORT void
-gtxcomerr(exc, msg, va_alist)
-	int	exc;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	(void) _comerr(stderr, COMERR_EXCODE, exc, geterrno(), _(msg), args);
 	/* NOTREACHED */
 	va_end(args);
@@ -94,24 +71,12 @@ gtxcomerr(exc, msg, va_alist)
  * Print a message related to err and exit(err).
  */
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT void
 gtcomerrno(int err, const char *msg, ...)
-#else
-EXPORT void
-gtcomerrno(err, msg, va_alist)
-	int	err;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	(void) _comerr(stderr, COMERR_EXIT, 0, err, _(msg), args);
 	/* NOTREACHED */
 	va_end(args);
@@ -121,25 +86,12 @@ gtcomerrno(err, msg, va_alist)
  * Print a message related to err and exit(exc).
  */
 /* VARARGS3 */
-#ifdef	PROTOTYPES
 EXPORT void
 gtxcomerrno(int exc, int err, const char *msg, ...)
-#else
-EXPORT void
-gtxcomerrno(exc, err, msg, va_alist)
-	int	exc;
-	int	err;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	(void) _comerr(stderr, COMERR_EXCODE, exc, err, _(msg), args);
 	/* NOTREACHED */
 	va_end(args);
@@ -149,24 +101,13 @@ gtxcomerrno(exc, err, msg, va_alist)
  * Fetch current errno, print a related message and return(errno).
  */
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT int
 gterrmsg(const char *msg, ...)
-#else
-EXPORT int
-gterrmsg(msg, va_alist)
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	ret = _comerr(stderr, COMERR_RETURN, 0, geterrno(), _(msg), args);
 	va_end(args);
 	return (ret);
@@ -176,25 +117,13 @@ gterrmsg(msg, va_alist)
  * Print a message related to err and return(err).
  */
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT int
 gterrmsgno(int err, const char *msg, ...)
-#else
-EXPORT int
-gterrmsgno(err, msg, va_alist)
-	int	err;
-	char	*msg;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, msg);
-#else
-	va_start(args);
-#endif
 	ret = _comerr(stderr, COMERR_RETURN, 0, err, _(msg), args);
 	va_end(args);
 	return (ret);

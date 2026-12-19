@@ -34,11 +34,11 @@ LOCAL	struct passwd	pwd;
 LOCAL	struct passwd	rootpwd = { "root", "*", 0, 0, "", "/", "" };
 LOCAL	char		pwdbuf[128];
 
-LOCAL	struct passwd *mkpwd	__PR((char *arr[]));
-LOCAL	struct passwd *findpwent __PR((const char *string, int field));
+LOCAL	struct passwd *mkpwd(char *arr[]);
+LOCAL	struct passwd *findpwent(const char *string, int field);
 
 EXPORT struct passwd *
-getpwent()
+getpwent(void)
 {
 	char	*arr[7];
 
@@ -54,7 +54,7 @@ getpwent()
 }
 
 EXPORT void
-setpwent()
+setpwent(void)
 {
 	if (pwdf == (FILE *)NULL) {
 		pwdf = fileopen("/etc/passwd", "r");
@@ -65,7 +65,7 @@ setpwent()
 }
 
 EXPORT void
-endpwent()
+endpwent(void)
 {
 	if (pwdf != (FILE *)NULL) {
 		fclose(pwdf);
@@ -74,8 +74,7 @@ endpwent()
 }
 
 EXPORT struct passwd *
-getpwnam(name)
-	const char	*name;
+getpwnam(const char *name)
 {
 	setpwent();
 	if (pwdf == (FILE *)NULL) {
@@ -87,8 +86,7 @@ getpwnam(name)
 }
 
 EXPORT struct passwd *
-getpwuid(uid)
-	uid_t	uid;
+getpwuid(uid_t uid)
 {
 	char	suid[32];
 
@@ -103,8 +101,7 @@ getpwuid(uid)
 }
 
 LOCAL struct passwd *
-mkpwd(arr)
-	char	*arr[];
+mkpwd(char *arr[])
 {
 	long	l;
 
@@ -122,9 +119,7 @@ mkpwd(arr)
 }
 
 LOCAL struct passwd *
-findpwent(string, field)
-	const char	*string;
-	int		field;
+findpwent(const char *string, int field)
 {
 	char	*arr[7];
 

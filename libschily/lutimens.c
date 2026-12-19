@@ -43,9 +43,7 @@
 #endif
 
 EXPORT int
-lutimens(name, times)
-	const char		*name;
-	const struct timespec	times[2];
+lutimens(const char *name, const struct timespec times[2])
 {
 #ifdef	HAVE_UTIMENSAT
 	return (utimensat(AT_FDCWD, name, times, AT_SYMLINK_NOFOLLOW));

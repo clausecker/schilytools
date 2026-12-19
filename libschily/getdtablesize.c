@@ -24,7 +24,7 @@
 
 #ifndef	HAVE_GETDTABLESIZE
 EXPORT int
-getdtablesize()
+getdtablesize(void)
 {
 #ifdef	RLIMIT_NOFILE
 	struct rlimit	rlim;

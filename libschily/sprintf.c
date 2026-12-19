@@ -22,40 +22,23 @@
 /*
  * Do not include stdio.h, BSD systems define sprintf the wrong way!
  */
-EXPORT	int sprintf __PR((char *, const char *, ...));
+EXPORT	int sprintf(char *, const char *, ...);
 
-#ifdef	PROTOTYPES
-static void _cput(char c, long ba)
-#else
-static void _cput(c, ba)
-	char	c;
-	long	ba;
-#endif
+static void
+_cput(char c, long ba)
 {
 	*(*(char **)ba)++ = c;
 }
 
 /* VARARGS2 */
-#ifdef	PROTOTYPES
 EXPORT int
 sprintf(char *buf, const char *form, ...)
-#else
-EXPORT int
-sprintf(buf, form, va_alist)
-	char	*buf;
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	cnt;
 	char	*bp = buf;
 
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	cnt = format(_cput, (long)&bp, form,  args);
 	va_end(args);
 	*bp = '\0';

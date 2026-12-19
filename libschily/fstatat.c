@@ -46,9 +46,6 @@
 
 /* CSTYLED */
 #define	PROTO_DECL	, struct stat *sbuf, int flag
-#define	KR_DECL		struct stat *sbuf; int flag;
-/* CSTYLED */
-#define	KR_ARGS		, sbuf, flag
 #define	FUNC_CALL(n)	(flag & AT_SYMLINK_NOFOLLOW ? \
 				lstat(n, sbuf) : stat(n, sbuf))
 #define	FLAG_CHECK()	if (flag & ~(AT_SYMLINK_NOFOLLOW|_AT_TRIGGER)) { \

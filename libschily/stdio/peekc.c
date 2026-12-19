@@ -19,8 +19,7 @@
 #include "schilyio.h"
 
 EXPORT int
-peekc(f)
-	FILE *f;
+peekc(FILE *f)
 {
 	int	c;
 

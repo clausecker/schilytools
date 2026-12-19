@@ -33,8 +33,8 @@
 #include "format.h"
 
 #if	!defined(HAVE_STDLIB_H) || defined(HAVE_DTOA)
-extern	char	*ecvt __PR((double, int, int *, int *));
-extern	char	*fcvt __PR((double, int, int *, int *));
+extern	char	*ecvt(double, int, int *, int *);
+extern	char	*fcvt(double, int, int *, int *);
 #endif
 
 #if	defined(HAVE_ISNAN) && defined(HAVE_ISINF)
@@ -198,12 +198,12 @@ static	char	_js_nan[] = "nan";
 static	char	_js_inf[] = "inf";
 #endif
 
-static	int	_ferr __PR((char *, double, int));
+static	int	_ferr(char *, double, int);
 
-static	int	_ecv __PR((char *s, char *b, int fieldwidth, int ndigits,
-				int decpt, int sign, int flags));
-static	int	_fcv __PR((char *s, char *b, int fieldwidth, int ndigits,
-				int decpt, int sign, int flags));
+static	int	_ecv(char *s, char *b, int fieldwidth, int ndigits,
+			int decpt, int sign, int flags);
+static	int	_fcv(char *s, char *b, int fieldwidth, int ndigits,
+			int decpt, int sign, int flags);
 
 #endif	/* __DO_LONG_DOUBLE__ */
 
@@ -221,11 +221,8 @@ static	int	_fcv __PR((char *s, char *b, int fieldwidth, int ndigits,
 #define	abs(i)	((i) < 0 ? -(i) : (i))
 
 EXPORT int
-ftoes(s, val, fieldwidth, ndigits)
-	register	char 	*s;
-			MDOUBLE	val;
-	register	int	fieldwidth;
-	register	int	ndigits;
+ftoes(register char *s, MDOUBLE val, register int fieldwidth,
+		register int ndigits)
 {
 	int	flags = 0;
 
@@ -237,12 +234,8 @@ ftoes(s, val, fieldwidth, ndigits)
 }
 
 EXPORT int
-_ftoes(s, val, fieldwidth, ndigits, flags)
-	register	char 	*s;
-			MDOUBLE	val;
-	register	int	fieldwidth;
-	register	int	ndigits;
-			int	flags;
+_ftoes(register char *s, MDOUBLE val, register int fieldwidth,
+		register int ndigits, int flags)
 {
 	register	char	*b;
 	register	int	len;
@@ -283,15 +276,9 @@ _ftoes(s, val, fieldwidth, ndigits, flags)
 }
 
 #ifndef	__DO_LONG_DOUBLE__
-int
-_ecv(s, b, fieldwidth, ndigits, rdecpt, sign, flags)
-	register char	*s;
-	register char	*b;
-	register int	fieldwidth;
-	register int	ndigits;
-	register int	rdecpt;
-	int	sign;
-	int	flags;
+LOCAL int
+_ecv(register char *s, register char *b, register int fieldwidth,
+		register int ndigits, register int rdecpt, int sign, int flags)
 {
 	register int	len;
 	register char	*rs = s;
@@ -380,11 +367,8 @@ _ecv(s, b, fieldwidth, ndigits, rdecpt, sign, flags)
 #endif
 
 EXPORT int
-ftofs(s, val, fieldwidth, ndigits)
-	register	char 	*s;
-			MDOUBLE	val;
-	register	int	fieldwidth;
-	register	int	ndigits;
+ftofs(register char *s, MDOUBLE val, register int fieldwidth,
+		register int ndigits)
 {
 	int	flags = 0;
 
@@ -396,12 +380,8 @@ ftofs(s, val, fieldwidth, ndigits)
 }
 
 EXPORT int
-_ftofs(s, val, fieldwidth, ndigits, flags)
-	register	char 	*s;
-			MDOUBLE	val;
-	register	int	fieldwidth;
-	register	int	ndigits;
-			int	flags;
+_ftofs(register char *s, MDOUBLE val, register int fieldwidth,
+		register int ndigits, int flags)
 {
 	register	char	*b;
 	register	int	len;
@@ -449,14 +429,8 @@ _ftofs(s, val, fieldwidth, ndigits, flags)
 
 #ifndef	__DO_LONG_DOUBLE__
 LOCAL int
-_fcv(s, b, fieldwidth, ndigits, rdecpt, sign, flags)
-	register char	*s;
-	register char	*b;
-	register int	fieldwidth;
-	register int	ndigits;
-	register int	rdecpt;
-	int	sign;
-	int	flags;
+_fcv(register char *s, register char *b, register int fieldwidth,
+		register int ndigits, register int rdecpt, int sign, int flags)
 {
 	register int	len;
 	register char	*rs = s;
@@ -539,12 +513,8 @@ _fcv(s, b, fieldwidth, ndigits, rdecpt, sign, flags)
 #endif	/* __DO_LONG_DOUBLE__ */
 
 EXPORT int
-_ftogs(s, val, fieldwidth, ndigits, flags)
-	register	char 	*s;
-			MDOUBLE	val;
-	register	int	fieldwidth;
-	register	int	ndigits;
-			int	flags;
+_ftogs(register char *s, MDOUBLE val, register int fieldwidth,
+		register int ndigits, int flags)
 {
 	register	char	*b;
 	register	int	len;
@@ -621,10 +591,7 @@ _ftogs(s, val, fieldwidth, ndigits, flags)
  * to  while (*s++) *s = toupper(*s).
  */
 LOCAL int
-_ferr(s, val, flags)
-	char	*s;
-	double	val;
-	int	flags;
+_ferr(char *s, double val, int flags)
 {
 	char	*old = s;
 	char	*p;

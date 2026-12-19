@@ -32,22 +32,15 @@
  */
 #if	!defined(HAVE_VSNPRINTF) || !defined(PORT_ONLY)
 
-EXPORT	int vsnprintf __PR((char *, size_t maxcnt, const char *, va_list));
+EXPORT	int vsnprintf(char *, size_t maxcnt, const char *, va_list);
 
 typedef struct {
 	char	*ptr;
 	int	count;
 } *BUF, _BUF;
 
-#ifdef	PROTOTYPES
 static void
 _cput(char c, void *l)
-#else
-static void
-_cput(c, l)
-	char	c;
-	void	*l;
-#endif
 {
 	register BUF	bp = (BUF)l;
 
@@ -62,11 +55,7 @@ _cput(c, l)
 }
 
 EXPORT int
-vsnprintf(buf, maxcnt, form, args)
-	char		*buf;
-	size_t		maxcnt;
-	const char	*form;
-	va_list		args;
+vsnprintf(char *buf, size_t maxcnt, const char *form, va_list args)
 {
 	int	cnt;
 	_BUF	bb;

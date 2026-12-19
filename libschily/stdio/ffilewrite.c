@@ -19,10 +19,7 @@
 #include "schilyio.h"
 
 EXPORT ssize_t
-ffilewrite(f, buf, len)
-	register FILE	*f;
-	void	*buf;
-	size_t	len;
+ffilewrite(register FILE *f, void *buf, size_t len)
 {
 	register int		fd;
 	register ssize_t	ret;

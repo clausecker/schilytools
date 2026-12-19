@@ -42,7 +42,7 @@ static	UConst char sccsid[] =
 typedef BOOL(WINAPI *LPFN_ISWOW64PROCESS) (HANDLE, PBOOL);
 
 LOCAL BOOL
-iswow64()
+iswow64(void)
 {
 	BOOL			IsWow64 = FALSE;
 	LPFN_ISWOW64PROCESS	IsWow64Processp;
@@ -62,8 +62,7 @@ iswow64()
 }
 
 EXPORT int
-uname(ubuf)
-	struct utsname	*ubuf;
+uname(struct utsname *ubuf)
 {
 	SYSTEM_INFO	sysinfo;
 	UInt32_t	version;
@@ -195,8 +194,7 @@ uname(ubuf)
 
 #else
 EXPORT int
-uname(ubuf)
-	struct utsname	*ubuf;
+uname(struct utsname *ubuf)
 {
 	strlcpy(ubuf->sysname, "unknown", sizeof (ubuf->sysname));
 	strlcpy(ubuf->nodename, "unknown", sizeof (ubuf->nodename));

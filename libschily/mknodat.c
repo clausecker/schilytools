@@ -39,17 +39,8 @@
 #ifndef	HAVE_MKNODAT
 #ifndef	HAVE_MKNOD
 /* ARGSUSED */
-#ifdef	PROTOTYPES
 EXPORT int
 mknodat(int fd, const char *name, mode_t mode, dev_t dev)
-#else
-EXPORT int
-mknodat(fd, name, mode, dev)
-	int		fd;
-	const char	*name;
-	mode_t		mode;
-	dev_t		dev;
-#endif
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -62,9 +53,6 @@ mknodat(fd, name, mode, dev)
 
 /* CSTYLED */
 #define	PROTO_DECL	, mode_t mode, dev_t dev
-#define	KR_DECL		mode_t mode; dev_t dev;
-/* CSTYLED */
-#define	KR_ARGS		, mode, dev
 #define	FUNC_CALL(n)	mknod(n, mode, dev)
 #define	FLAG_CHECK()
 #define	FUNC_NAME	mknodat

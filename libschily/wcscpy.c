@@ -31,9 +31,7 @@ static	UConst char sccsid[] =
 #ifndef	HAVE_WCSCPY
 
 EXPORT wchar_t *
-wcscpy(s1, s2)
-	register wchar_t	*s1;
-	register const wchar_t	*s2;
+wcscpy(register wchar_t *s1, register const wchar_t *s2)
 {
 	wchar_t	 *ret	= s1;
 

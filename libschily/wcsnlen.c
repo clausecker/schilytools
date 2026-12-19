@@ -26,9 +26,7 @@
 #ifndef	HAVE_WCSNLEN
 
 EXPORT size_t
-wcsnlen(s, len)
-	register const wchar_t	*s;
-	register size_t		len;
+wcsnlen(register const wchar_t *s, register size_t len)
 {
 	register const wchar_t	*rs = s;
 

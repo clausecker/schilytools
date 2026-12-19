@@ -36,12 +36,7 @@
 #endif
 
 EXPORT FUNC_RESULT
-FUNC_NAME(fd1, name1, fd2, name2 KR_ARGS)
-	int		fd1;
-	const char	*name1;
-	int		fd2;
-	const char	*name2;
-	KR_DECL
+FUNC_NAME(int fd1, const char *name1, int fd2, const char *name2 PROTO_DECL)
 {
 	int	n;
 	BOOL	same_fd =  FALSE;

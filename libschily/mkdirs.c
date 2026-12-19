@@ -50,31 +50,16 @@
 #define	mkdir(a, b)	mkdir(a)
 #endif
 
-EXPORT	BOOL	makedirs	__PR((char *name, mode_t mode, int striplast));
+EXPORT	BOOL	makedirs(char *name, mode_t mode, int striplast);
 
-#ifdef	PROTOTYPES
 EXPORT int
 mkdirs(register char *name, mode_t mode)
-#else
-EXPORT int
-mkdirs(name, mode)
-	register char	*name;
-		mode_t	mode;
-#endif
 {
 	return (makedirs(name, mode, FALSE));
 }
 
-#ifdef	PROTOTYPES
 EXPORT int
 makedirs(register char *name, mode_t mode, int striplast)
-#else
-EXPORT int
-makedirs(name, mode, striplast)
-	register char	*name;
-		mode_t	mode;
-		int	striplast;
-#endif
 {
 	register char	*p;
 		char	*ls = NULL;

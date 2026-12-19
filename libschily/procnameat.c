@@ -54,10 +54,7 @@
 #define	PT_PID_FD		3
 
 char *
-proc_fd2name(buf, fd, name)
-	char		*buf;
-	int		fd;
-	const char	*name;
+proc_fd2name(char *buf, int fd, const char *name)
 {
 static	int	proc_type;
 

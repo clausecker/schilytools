@@ -62,29 +62,19 @@
 #pragma	weak fspawnv_nowait =	js_fspawnv_nowait
 #else
 
-EXPORT	int	fspawnv __PR((FILE *, FILE *, FILE *, int, char * const *));
-EXPORT	int	fspawnl __PR((FILE *, FILE *, FILE *, const char *, ...));
-EXPORT	int	fspawnv_nowait __PR((FILE *, FILE *, FILE *,
-					const char *, int, char *const*));
+EXPORT	int	fspawnv(FILE *, FILE *, FILE *, int, char * const *);
+EXPORT	int	fspawnl(FILE *, FILE *, FILE *, const char *, ...);
+EXPORT	int	fspawnv_nowait(FILE *, FILE *, FILE *,
+					const char *, int, char *const*);
 EXPORT int
-fspawnv(in, out, err, argc, argv)
-	FILE	*in;
-	FILE	*out;
-	FILE	*err;
-	int	argc;
-	char	* const argv[];
+fspawnv(FILE *in, FILE *out, FILE *err, int argc, char * const argv[])
 {
 	return (js_fspawnv(in, out, err, argc, argv));
 }
 
 EXPORT int
-fspawnv_nowait(in, out, err, name, argc, argv)
-	FILE		*in;
-	FILE		*out;
-	FILE		*err;
-	const char	*name;
-	int		argc;
-	char		* const argv[];
+fspawnv_nowait(FILE *in, FILE *out, FILE *err,
+		const char *name, int argc, char * const argv[])
 {
 	return (js_fspawnv_nowait(in, out, err, name, argc, argv));
 }
@@ -99,12 +89,7 @@ fspawnv_nowait(in, out, err, name, argc, argv)
 #endif	/* NO_FSPAWN_COMPAT */
 
 EXPORT int
-js_fspawnv(in, out, err, argc, argv)
-	FILE	*in;
-	FILE	*out;
-	FILE	*err;
-	int	argc;
-	char	* const argv[];
+js_fspawnv(FILE *in, FILE *out, FILE *err, int argc, char * const argv[])
 {
 	int	pid;
 
@@ -116,18 +101,8 @@ js_fspawnv(in, out, err, argc, argv)
 #endif	/* __DO__FSPAWNL__ */
 
 /* VARARGS3 */
-#ifdef	PROTOTYPES
 EXPORT int
 js_fspawnl(FILE *in, FILE *out, FILE *err, const char *arg0, ...)
-#else
-EXPORT int
-js_fspawnl(in, out, err, arg0, va_alist)
-	FILE		*in;
-	FILE		*out;
-	FILE		*err;
-	const char	*arg0;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ac = 0;
@@ -137,11 +112,7 @@ const	char	**pav;
 	char	*p;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, arg0);
-#else
-	va_start(args);
-#endif
 	if (arg0) {
 		ac++;
 		while (va_arg(args, char *) != NULL)
@@ -158,11 +129,7 @@ const	char	**pav;
 	}
 	pav = (const char **)av;
 
-#ifdef	PROTOTYPES
 	va_start(args, arg0);
-#else
-	va_start(args);
-#endif
 	*pav++ = arg0;
 	if (arg0) do {
 		p = va_arg(args, char *);
@@ -178,13 +145,8 @@ const	char	**pav;
 
 #ifndef	__DO__FSPAWNL__
 EXPORT int
-js_fspawnv_nowait(in, out, err, name, argc, argv)
-	FILE		*in;
-	FILE		*out;
-	FILE		*err;
-	const char	*name;
-	int		argc;
-	char		* const argv[];
+js_fspawnv_nowait(FILE *in, FILE *out, FILE *err,
+		const char *name, int argc, char * const argv[])
 {
 	int	pid = -1;	/* Initialization needed to make GCC happy */
 	volatile int	i;
@@ -209,8 +171,7 @@ js_fspawnv_nowait(in, out, err, name, argc, argv)
 }
 
 EXPORT int
-wait_chld(pid)
-	int	pid;
+wait_chld(int pid)
 {
 	int	died;
 	WAIT_T	status;

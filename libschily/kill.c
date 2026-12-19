@@ -28,7 +28,7 @@ static	UConst char sccsid[] =
 #include <schily/schily.h>
 #include <schily/errno.h>
 
-EXPORT	int		kill __PR((pid_t pid, int sig));
+EXPORT	int		kill(pid_t pid, int sig);
 
 #if	defined(__MINGW32__) || defined(_MSC_VER)
 #include <schily/windows.h>
@@ -37,13 +37,12 @@ EXPORT	int		kill __PR((pid_t pid, int sig));
 
 #pragma comment(lib, "Psapi.lib")
 
-LOCAL	int		have_pid __PR((pid_t pid));
+LOCAL	int		have_pid(pid_t pid);
 
 #define	MAX_PIDS	1024
 
 LOCAL int
-have_pid(pid)
-	pid_t	pid;
+have_pid(pid_t pid)
 {
 	UInt32_t	procs[MAX_PIDS];
 	UInt32_t	nents;
@@ -67,9 +66,7 @@ have_pid(pid)
 }
 
 EXPORT int
-kill(pid, sig)
-	pid_t	pid;
-	int	sig;
+kill(pid_t pid, int sig)
 {
 	if (sig != 0) {
 		seterrno(ENOSYS);
@@ -80,10 +77,8 @@ kill(pid, sig)
 
 #else	/* defined(__MINGW32__) || defined(_MSC_VER) */
 
-EXPORT	int
-kill(pid, sig)
-	pid_t	pid;
-	int	sig;
+EXPORT int
+kill(pid_t pid, int sig)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);

@@ -19,8 +19,7 @@
 #include "schilyio.h"
 
 EXPORT int
-fdown(f)
-	register FILE *f;
+fdown(register FILE *f)
 {
 	down(f);
 	return (fileno(f));

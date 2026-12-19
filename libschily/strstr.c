@@ -25,9 +25,7 @@
 #ifndef	HAVE_STRSTR
 
 EXPORT char *
-strstr(s1, s2)
-	register const char	*s1;
-		const char	*s2;
+strstr(register const char *s1, const char *s2)
 {
 	register const char	*a;
 	register const char	*b;

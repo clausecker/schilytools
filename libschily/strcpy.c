@@ -29,9 +29,7 @@ static	UConst char sccsid[] =
 #ifndef	HAVE_STRCPY
 
 EXPORT char *
-strcpy(s1, s2)
-	register char		*s1;
-	register const char	*s2;
+strcpy(register char *s1, register const char *s2)
 {
 	char	 *ret	= s1;
 

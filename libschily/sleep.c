@@ -28,8 +28,7 @@ static	UConst char sccsid[] =
 #include <schily/standard.h>
 
 EXPORT unsigned int
-sleep(secs)
-	unsigned int	secs;
+sleep(unsigned int secs)
 {
 	DWORD		ms;
 
@@ -42,8 +41,7 @@ sleep(secs)
 }
 
 EXPORT int
-usleep(usecs)
-	unsigned int	usecs;
+usleep(unsigned int usecs)
 {
 	DWORD		ms;
 

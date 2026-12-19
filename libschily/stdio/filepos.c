@@ -24,8 +24,7 @@
  */
 
 EXPORT off_t
-filepos(f)
-	register FILE	*f;
+filepos(register FILE *f)
 {
 	down(f);
 	return (ftell(f));

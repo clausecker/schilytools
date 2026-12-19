@@ -40,9 +40,6 @@
 
 /* CSTYLED */
 #define	PROTO_DECL	, int flag
-#define	KR_DECL		int flag;
-/* CSTYLED */
-#define	KR_ARGS		, flag
 #define	FUNC_CALL(n)	(flag & AT_REMOVEDIR ? \
 				rmdir(n) : unlink(n))
 #define	FLAG_CHECK()	if (flag & ~(AT_REMOVEDIR)) {			 \

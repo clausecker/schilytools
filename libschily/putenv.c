@@ -27,14 +27,13 @@
 
 #ifndef	HAVE_PUTENV
 
-EXPORT	int	putenv		__PR((char *new));
-LOCAL	int	ev_find		__PR((const char *s));
+EXPORT	int	putenv(char *new);
+LOCAL	int	ev_find(const char *s);
 
 LOCAL	BOOL	ealloc = FALSE;	/* TRUE if environ is already allocated */
 
 EXPORT int
-putenv(new)
-	char		*new;
+putenv(char *new)
 {
 	char 		**newenv;
 	register int	idx;
@@ -80,8 +79,7 @@ putenv(new)
  * Return index on success and -environ_size if not.
  */
 LOCAL int
-ev_find(s)
-	register const char	*s;
+ev_find(register const char *s)
 {
 	register int		i = 0;
 	register const char	*ep;

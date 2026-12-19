@@ -33,15 +33,8 @@
 #define	S_ALLFLAGS	(S_ISUID|S_ISGID|S_ISVTX)
 #define	S_ALLMODES	(S_ALLFLAGS | S_ALLPERM)
 
-#ifdef	PROTOTYPES
 EXPORT int
 mkfifo(const char *name, mode_t mode)
-#else
-EXPORT int
-mkfifo(name, mode)
-	const char		*name;
-	mode_t			mode;
-#endif
 {
 #ifdef	HAVE_MKNOD
 	return (mknod(name, S_IFIFO | (mode & S_ALLMODES), 0));

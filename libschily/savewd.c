@@ -30,14 +30,13 @@
 #include <schily/schily.h>
 #include "at-defs.h"
 
-EXPORT	int	savewd	__PR((struct save_wd *sp));
-EXPORT	void	closewd	__PR((struct save_wd *sp));
-EXPORT	int	restorewd __PR((struct save_wd *sp));
+EXPORT	int	savewd(struct save_wd *sp);
+EXPORT	void	closewd(struct save_wd *sp);
+EXPORT	int	restorewd(struct save_wd *sp);
 
 
 EXPORT int
-savewd(sp)
-	struct save_wd	*sp;
+savewd(struct save_wd *sp)
 {
 	sp->fd = -1;
 	sp->name = NULL;
@@ -67,8 +66,7 @@ savewd(sp)
 }
 
 EXPORT void
-closewd(sp)
-	struct save_wd	*sp;
+closewd(struct save_wd *sp)
 {
 	if (sp->fd >= 0)
 		close(sp->fd);
@@ -79,8 +77,7 @@ closewd(sp)
 }
 
 EXPORT int
-restorewd(sp)
-	struct save_wd	*sp;
+restorewd(struct save_wd *sp)
 {
 #ifdef	HAVE_FCHDIR
 	if (sp->fd >= 0)

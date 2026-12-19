@@ -23,10 +23,7 @@ static	char	_readerr[]	= "file_read_err";
 #ifdef	HAVE_USG_STDIO
 
 EXPORT ssize_t
-fileread(f, buf, len)
-	register FILE	*f;
-	void	*buf;
-	size_t	len;
+fileread(register FILE *f, void *buf, size_t len)
 {
 	ssize_t	cnt;
 	register int	n;
@@ -69,10 +66,7 @@ fileread(f, buf, len)
 #else
 
 EXPORT ssize_t
-fileread(f, buf, len)
-	register FILE	*f;
-	void	*buf;
-	size_t	len;
+fileread(register FILE *f, void *buf, size_t len)
 {
 	ssize_t	cnt;
 

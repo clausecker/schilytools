@@ -40,9 +40,7 @@
  *	fileluopen - open a stream for lun
  */
 EXPORT FILE *
-fileluopen(f, mode)
-	int		f;
-	const char	*mode;
+fileluopen(int f, const char *mode)
 {
 	int	omode = 0;
 	int	flag = 0;

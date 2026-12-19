@@ -35,11 +35,10 @@
 #define	MAXWINDOWS	32
 #define	NWINDOWS	7
 
-extern	void	**___fpoff	__PR((char *cp));
+extern	void	**___fpoff(char *cp);
 
 EXPORT void
-setfp(fp)
-	void	* const *fp;
+setfp(void * const *fp)
 {
 		long	**dummy[1];
 
@@ -56,8 +55,7 @@ setfp(fp)
 #else
 
 EXPORT void
-setfp(fp)
-	void	* const *fp;
+setfp(void * const *fp)
 {
 	raisecond("setfp_not_implemented", 0L);
 }

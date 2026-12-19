@@ -25,8 +25,7 @@
 #ifndef	HAVE_STRLEN
 
 EXPORT size_t
-strlen(s)
-	register const char	*s;
+strlen(register const char *s)
 {
 	register const char	*rs = s;
 

@@ -21,10 +21,7 @@
 #include "schilyio.h"
 
 EXPORT ssize_t
-_niwrite(f, buf, count)
-	int	f;
-	void	*buf;
-	size_t	count;
+_niwrite(int f, void *buf, size_t count)
 {
 	ssize_t	ret;
 	int	oerrno = geterrno();

@@ -34,15 +34,8 @@
 #include <schily/schily.h>
 
 #ifndef	HAVE_LCHMOD
-#ifdef	PROTOTYPES
 EXPORT int
 lchmod(const char *name, mode_t mode)
-#else
-EXPORT int
-lchmod(name, mode)
-	const char	*name;
-	mode_t		mode;
-#endif
 {
 	struct stat	statbuf;
 

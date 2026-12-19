@@ -24,9 +24,7 @@
 #ifndef	HAVE_STRCHR
 
 EXPORT char *
-strchr(s, c)
-	register const char	*s;
-	register	int	c;
+strchr(register const char *s, register int c)
 {
 	do {
 		if (*s == (char)c)

@@ -19,8 +19,7 @@
 #include "schilyio.h"
 
 EXPORT int
-fpipe(pipef)
-	FILE *pipef[];
+fpipe(FILE *pipef[])
 {
 	int filedes[2];
 

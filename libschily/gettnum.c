@@ -36,8 +36,8 @@ static	UConst char sccsid[] =
 #define	YEARSECS	(365 * DAYSECS)		/* A non leap year */
 
 
-EXPORT	int	gettnum		__PR((char *arg, time_t *valp));
-EXPORT	int	getlltnum	__PR((char *arg, Llong *lvalp));
+EXPORT	int	gettnum(char *arg, time_t *valp);
+EXPORT	int	getlltnum(char *arg, Llong *lvalp);
 
 LOCAL gnmult_t	nums[] = {
 	{ 'y', YEARSECS, },
@@ -50,17 +50,13 @@ LOCAL gnmult_t	nums[] = {
 };
 
 EXPORT int
-gettnum(arg, valp)
-	char	*arg;
-	time_t	*valp;
+gettnum(char *arg, time_t *valp)
 {
 	return (getxtnum(arg, valp, nums));
 }
 
 EXPORT int
-getlltnum(arg, lvalp)
-	char	*arg;
-	Llong	*lvalp;
+getlltnum(char *arg, Llong *lvalp)
 {
 	return (getllxtnum(arg, lvalp, nums));
 }

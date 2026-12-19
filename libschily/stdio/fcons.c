@@ -52,10 +52,7 @@ LOCAL	char	*fmtab[] = {
 
 
 EXPORT FILE *
-_fcons(fd, f, flag)
-	register FILE	*fd;
-		int	f;
-		int	flag;
+_fcons(register FILE *fd, int f, int flag)
 {
 	int	my_gflag = _io_glflag;
 
