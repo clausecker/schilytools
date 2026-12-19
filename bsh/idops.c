@@ -48,13 +48,13 @@ static	UConst char sccsid[] =
 extern BOOL 	firstsh;
 extern BOOL	vflg;
 
-extern	char	*crypt		__PR((const char *key, const char *salt));
+extern	char	*crypt(const char *key, const char *salt);
 
 #ifdef	DO_SUID
-EXPORT	void	bsuid		__PR((Argvec * vp, FILE ** std, int flag));
+EXPORT	void	bsuid(Argvec * vp, FILE ** std, int flag);
 #endif
-LOCAL	void	dosyslog	__PR((char *type));
-LOCAL	int	readpw		__PR((FILE ** std, char *passwd, int size));
+LOCAL	void	dosyslog(char *type);
+LOCAL	int	readpw(FILE ** std, char *passwd, int size);
 
 
 #ifdef	DO_SUID
@@ -62,10 +62,7 @@ LOCAL	int	readpw		__PR((FILE ** std, char *passwd, int size));
 #if	defined(HAVE_GETSPNAM) || defined(HAVE_GETSPWNAM) || defined(HAVE_PW_PASSWD)
 /* ARGSUSED */
 EXPORT void
-bsuid(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bsuid(Argvec *vp, FILE *std[], int flag)
 {
 	char		passwd[100];
 	struct passwd	*pw;
@@ -253,10 +250,7 @@ error  No function to set uid available
 #else
 /* ARGSUSED */
 EXPORT void
-bsuid(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bsuid(Argvec *vp, FILE *std[], int flag)
 {
 	fprintf(std[2], "suid: unsupported.\n");
 	ex_status = 1;
@@ -265,8 +259,7 @@ bsuid(vp, std, flag)
 
 #ifdef	SYSLOG
 LOCAL void
-dosyslog(type)
-	char	*type;
+dosyslog(char *type)
 {
 	char	*uname;
 
@@ -278,8 +271,7 @@ dosyslog(type)
 }
 #else
 LOCAL void
-dosyslog(type)
-	char	*type;
+dosyslog(char *type)
 {
 #ifdef	DOSYSLOG
 	extern	char	**evarray;
@@ -310,10 +302,7 @@ dosyslog(type)
 #endif
 
 LOCAL int
-readpw(std, passwd, size)
-	FILE	*std[];
-	char	*passwd;
-	int	size;
+readpw(FILE *std[], char *passwd, int size)
 {
 	int	code;
 

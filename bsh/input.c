@@ -94,26 +94,26 @@ LOCAL int	xqlevel = 0;			/* At the begin of "" quoting */
 LOCAL int	begalias = 0;			/* Begin aliases allowed? */
 LOCAL int	nextbegin = 0;			/* Begin aliases on next word */
 
-LOCAL	int	_fsgetc		__PR((fstream *is));
-LOCAL	int	fillbuf		__PR((int c, char *wbuf, fstream *is));
-LOCAL	int	readchar	__PR((fstream *fsp));
-EXPORT	int	nextch		__PR((void));
-EXPORT	int	peekch		__PR((void));
-EXPORT	void	ungetch		__PR((int c));
-EXPORT	char	*nextline	__PR((void));
-EXPORT	FILE	*setinput	__PR((FILE * f));
-EXPORT	void	sclearerr	__PR((void));
-EXPORT	void	pushline	__PR((char *s));
-EXPORT	void	quote		__PR((void));
-EXPORT	void	unquote		__PR((void));
-EXPORT	int	quoting		__PR((void));
-EXPORT	void	dquote		__PR((void));
-EXPORT	void	undquote	__PR((void));
-EXPORT	int	dquoting	__PR((void));
-EXPORT	void	xquote		__PR((void));
-EXPORT	void	unxquote	__PR((void));
-EXPORT	int	begina		__PR((BOOL beg));
-LOCAL	int	input_expand	__PR((fstream * os, fstream * is));
+LOCAL	int	_fsgetc(fstream *is);
+LOCAL	int	fillbuf(int c, char *wbuf, fstream *is);
+LOCAL	int	readchar(fstream *fsp);
+EXPORT	int	nextch(void);
+EXPORT	int	peekch(void);
+EXPORT	void	ungetch(int c);
+EXPORT	char	*nextline(void);
+EXPORT	FILE	*setinput(FILE * f);
+EXPORT	void	sclearerr(void);
+EXPORT	void	pushline(char *s);
+EXPORT	void	quote(void);
+EXPORT	void	unquote(void);
+EXPORT	int	quoting(void);
+EXPORT	void	dquote(void);
+EXPORT	void	undquote(void);
+EXPORT	int	dquoting(void);
+EXPORT	void	xquote(void);
+EXPORT	void	unxquote(void);
+EXPORT	int	begina(BOOL beg);
+LOCAL	int	input_expand(fstream * os, fstream * is);
 
 /*
  * Wrapper for fsgetc() that calls fspop() is needed.
@@ -122,8 +122,7 @@ LOCAL	int	input_expand	__PR((fstream * os, fstream * is));
  * in order to keep track of the end of the related replacement text.
  */
 LOCAL int
-_fsgetc(is)
-	register fstream	*is;
+_fsgetc(register fstream *is)
 {
 	int	c;
 
@@ -149,10 +148,7 @@ again:
 #define fsgetc _fsgetc
 
 LOCAL int
-fillbuf(c, wbuf, is)
-	register int		c;
-	register char		*wbuf;
-	register fstream	*is;
+fillbuf(register int c, register char *wbuf, register fstream *is)
 {
 	register char	*s;
 
@@ -171,8 +167,7 @@ fillbuf(c, wbuf, is)
 }
 
 LOCAL int
-readchar(fsp)
-	register fstream	*fsp;
+readchar(register fstream *fsp)
 {
 #ifdef	INTERACTIVE
 extern int	prompt;
@@ -188,7 +183,7 @@ extern int	prompt;
  * Fetch next expanded character from input and put it into 'delim'
  */
 EXPORT int
-nextch()
+nextch(void)
 {
 	int	c;
 
@@ -216,7 +211,7 @@ nextch()
  * Peek next char but do not change 'delim'
  */
 EXPORT int
-peekch()
+peekch(void)
 {
 	int	odelim = delim;
 	int	this = nextch();
@@ -231,8 +226,7 @@ peekch()
  * Push back a single character
  */
 EXPORT void
-ungetch(c)
-	int	c;
+ungetch(int c)
 {
 	fspushcha(instrm, c);
 }
@@ -240,10 +234,10 @@ ungetch(c)
 /*
  * Return next line in allocated string
  */
-#define	f_nextch	((int (*)__PR((FILE *)))nextch)
+#define	f_nextch	((int (*)(FILE *))nextch)
 
 EXPORT char *
-nextline()
+nextline(void)
 {
 	return (make_line(f_nextch, (void *)0));
 }
@@ -255,8 +249,7 @@ nextline()
 #define	f_input_expand	((fstr_fun)input_expand)
 
 EXPORT FILE *
-setinput(f)
-	FILE	*f;
+setinput(FILE *f)
 {
 	/*
 	 * The raw fstream contains the unprocessed input.
@@ -280,7 +273,7 @@ setinput(f)
  * clear error in rawstream
  */
 EXPORT void
-sclearerr()
+sclearerr(void)
 {
 	clearerr(rawstrm->fstr_file);
 }
@@ -289,8 +282,7 @@ sclearerr()
  * Push back a complete line
  */
 EXPORT void
-pushline(s)
-	char	*s;
+pushline(char *s)
 {
 	if (s && rawstrm != (fstream *) NULL) {
 		fspushcha(rawstrm, delim);
@@ -303,7 +295,7 @@ pushline(s)
  * Increase quoting level by one
  */
 EXPORT void
-quote()
+quote(void)
 {
 #ifdef DEBUG
 	fprintf(stderr, "QUOTE\n");
@@ -316,7 +308,7 @@ quote()
  * Decrease quoting level by one
  */
 EXPORT void
-unquote()
+unquote(void)
 {
 #ifdef DEBUG
 	fprintf(stderr, "UNQUOTE\n");
@@ -326,7 +318,7 @@ unquote()
 }
 
 EXPORT int
-quoting()
+quoting(void)
 {
 	return (qlevel);
 }
@@ -335,7 +327,7 @@ quoting()
  * Increase double quoting level by one
  */
 EXPORT void
-dquote()
+dquote(void)
 {
 #ifdef DEBUG
 	fprintf(stderr, "DQUOTE\n");
@@ -348,7 +340,7 @@ dquote()
  * Decrease double quoting level by one
  */
 EXPORT void
-undquote()
+undquote(void)
 {
 #ifdef DEBUG
 	fprintf(stderr, "UNDQUOTE\n");
@@ -358,7 +350,7 @@ undquote()
 }
 
 EXPORT int
-dquoting()
+dquoting(void)
 {
 	return (dqlevel);
 }
@@ -367,7 +359,7 @@ dquoting()
  * Increase X-double quoting level by one
  */
 EXPORT void
-xquote()
+xquote(void)
 {
 	xqlevel++;
 }
@@ -376,7 +368,7 @@ xquote()
  * Decrease X-double quoting level by one
  */
 EXPORT void
-unxquote()
+unxquote(void)
 {
 	xqlevel--;
 }
@@ -386,8 +378,7 @@ unxquote()
  * Set Begin Alias expansion flag based on parameter
  */
 EXPORT int
-begina(beg)
-	BOOL	beg;
+begina(BOOL beg)
 {
 	int	obegalias = begalias;
 
@@ -404,7 +395,7 @@ begina(beg)
  * Get the current state for Begin Alias expansion
  */
 EXPORT int
-getbegina()
+getbegina(void)
 {
 	return (begalias != 0);
 }
@@ -414,7 +405,7 @@ getbegina()
  * layer previously detected an alias that ends in white space.
  */
 EXPORT int
-setbegina()
+setbegina(void)
 {
 	int	obegalias = begalias;
 
@@ -429,9 +420,7 @@ setbegina()
  * Apply macro expansion on Input while copying data from 'is' to 'os'
  */
 LOCAL int
-input_expand(os, is)
-	fstream	*os;
-	fstream	*is;
+input_expand(fstream *os, fstream *is)
 {
 	register int	c;
 	register char	*val;

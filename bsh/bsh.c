@@ -124,32 +124,31 @@ extern	abidx_t	deftab;			/* Default tab for Abbrev/Alias */
 extern	int	delim;
 extern	int	nerrors;
 
-EXPORT	sigret	intr		__PR((int sig));
-LOCAL	BOOL	clearferr	__PR((void));
-LOCAL	int	sigjmp		__PR((const char *signalstr, long j, long arg));
-LOCAL	void	printsig	__PR((const char *sig, const char *arg));
-LOCAL	sigret	proton_off	__PR((int sig));
-EXPORT	int	main		__PR((int ac, char **av, char **ev));
-EXPORT	BOOL	dofile		__PR((char *s, abidx_t tab, int flag, FILE ** std, BOOL jump));
-EXPORT	void	doopen		__PR((FILE * fd, char *s, abidx_t tab, int flag, FILE ** std, BOOL jump));
-EXPORT	void	process		__PR((FILE * f, int flag, FILE ** std, BOOL jump));
-EXPORT	int	berror		__PR((const char *s, ...));
-EXPORT	char	*errstr		__PR((int err));
-EXPORT	void	close_other_files	__PR((FILE ** std));
-LOCAL	char	*getgfile	__PR((void));
-EXPORT	char	*getuname	__PR((int uid));
-EXPORT	char	*getpwdir	__PR((char *name));
-EXPORT	char	*mypwhome	__PR((void));
-EXPORT	char	*myhome		__PR((void));
-LOCAL	int	get_oopt	__PR((const char *arg, void *valp, int *pac, char *const **pav, const char *opt));
-LOCAL	void	gargs		__PR((int ac, char *const* av, char *opts, int *no_i2flg, int *no_gaflg, int *no_laflg));
-EXPORT	void	exitbsh		__PR((int excode));
-LOCAL	void	bshusage	__PR((int flag, char *name, char *s));
+EXPORT	sigret	intr(int sig);
+LOCAL	BOOL	clearferr(void);
+LOCAL	int	sigjmp(const char *signalstr, long j, long arg);
+LOCAL	void	printsig(const char *sig, const char *arg);
+LOCAL	sigret	proton_off(int sig);
+EXPORT	int	main(int ac, char **av, char **ev);
+EXPORT	BOOL	dofile(char *s, abidx_t tab, int flag, FILE ** std, BOOL jump);
+EXPORT	void	doopen(FILE * fd, char *s, abidx_t tab, int flag, FILE ** std, BOOL jump);
+EXPORT	void	process(FILE * f, int flag, FILE ** std, BOOL jump);
+EXPORT	int	berror(const char *s, ...);
+EXPORT	char	*errstr(int err);
+EXPORT	void	close_other_files(FILE ** std);
+LOCAL	char	*getgfile(void);
+EXPORT	char	*getuname(int uid);
+EXPORT	char	*getpwdir(char *name);
+EXPORT	char	*mypwhome(void);
+EXPORT	char	*myhome(void);
+LOCAL	int	get_oopt(const char *arg, void *valp, int *pac, char *const **pav, const char *opt);
+LOCAL	void	gargs(int ac, char *const* av, char *opts, int *no_i2flg, int *no_gaflg, int *no_laflg);
+EXPORT	void	exitbsh(int excode);
+LOCAL	void	bshusage(int flag, char *name, char *s);
 
 /* ARGSUSED */
 EXPORT sigret
-intr(sig)
-	int	sig;
+intr(int sig)
 {
 	extern int sigcount[];
 
@@ -179,7 +178,7 @@ intr(sig)
 #		define	_MAXFILES	_NFILE
 #	endif
 LOCAL BOOL
-clearferr()
+clearferr(void)
 {
 	register int	i;
 
@@ -209,10 +208,7 @@ clearferr()
  * XXXY Argument hat.
  */
 LOCAL int
-sigjmp(signalstr, j, arg)
-	const char	*signalstr;
-	long	j;		/* (jmp_buf*)j: stack frame information */
-	long	arg;
+sigjmp(const char *signalstr, long j, long arg)
 {
 	jmp_buf	*jp = (jmp_buf *)j;
 
@@ -232,9 +228,7 @@ sigjmp(signalstr, j, arg)
 }
 
 LOCAL void
-printsig(sig, arg)
-	const char	*sig;
-	const char	*arg;
+printsig(const char *sig, const char *arg)
 {
 	char	str[80];
 
@@ -249,8 +243,7 @@ printsig(sig, arg)
 
 /* ARGSUSED */
 LOCAL sigret
-proton_off(sig)
-	int	sig;
+proton_off(int sig)
 {
 	char	protfname[25];
 
@@ -268,10 +261,7 @@ proton_off(sig)
 }
 
 EXPORT int
-main(ac, av, ev)
-	int ac;
-	char *av[];
-	char *ev[];
+main(int ac, char *av[], char *ev[])
 {
 	char	*gabbrevs;
 	char	*initfname;
@@ -361,7 +351,7 @@ error  No function to set uid available
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -513,12 +503,7 @@ error  No function to set uid available
 }
 
 EXPORT BOOL
-dofile(s, tab, flag, std, jump)
-	char	*s;
-	abidx_t	tab;
-	int	flag;
-	FILE	*std[];
-	BOOL	jump;
+dofile(char *s, abidx_t tab, int flag, FILE *std[], BOOL jump)
 {
 	FILE	*fd;
 
@@ -547,13 +532,7 @@ dofile(s, tab, flag, std, jump)
 }
 
 EXPORT void
-doopen(fd, s, tab, flag, std, jump)
-	FILE	*fd;
-	char	*s;
-	abidx_t	tab;
-	int	flag;
-	FILE	*std[];
-	BOOL	jump;
+doopen(FILE *fd, char *s, abidx_t tab, int flag, FILE *std[], BOOL jump)
 {
 	abidx_t	savetab;	/* abbrev tab */
 	int	prsave;		/* Promptflag */
@@ -583,12 +562,7 @@ doopen(fd, s, tab, flag, std, jump)
 }
 
 EXPORT void
-process(f, flag, std, jump)
-	FILE	*f;
-	int	flag;
-	FILE	*std[];
-	BOOL	jump;		/* Damit dofile und process auch von hoeherer*/
-				/* Ebene aufgerufen werden kann		    */
+process(FILE *f, int flag, FILE *std[], BOOL jump)
 {
 	FILE	*old;
 	int	save = delim;
@@ -675,25 +649,14 @@ process(f, flag, std, jump)
 	delim = save;
 }
 
-#ifdef	PROTOTYPES
-EXPORT int
-berror(const char *s, ...)
-#else
 /* VARARGS1 */
 EXPORT int
-berror(s, va_alist)
-	char	*s;
-	va_dcl
-#endif
+berror(const char *s, ...)
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, s);
-#else
-	va_start(args);
-#endif
 	ret = fprintf(stderr, "%r\n", s, args);
 	va_end(args);
 	fflush(stderr);
@@ -711,8 +674,7 @@ berror(s, va_alist)
 #endif
 
 EXPORT char *
-errstr(err)
-	int	err;
+errstr(int err)
 {
 	static	char	errbuf[12];
 	char	*estr;
@@ -730,8 +692,7 @@ errstr(err)
 }
 
 EXPORT void
-close_other_files(std)
-	FILE	*std[3];
+close_other_files(FILE *std[3])
 {
 #ifdef	HAVE_CLOSEFROM
 	closefrom(STDERR_FILENO+1);
@@ -762,7 +723,7 @@ close_other_files(std)
 }
 
 LOCAL char *
-getgfile()
+getgfile(void)
 {
 	char	*gname;
 	char	*hdir;
@@ -792,8 +753,7 @@ getgfile()
 }
 
 EXPORT char *
-getuname(uid)
-	int	uid;
+getuname(int uid)
 {
 	char	buf[12];
 	register struct passwd *pw;
@@ -807,8 +767,7 @@ getuname(uid)
 }
 
 EXPORT char *
-getpwdir(name)
-	char *name;
+getpwdir(char *name)
 {
 	register struct passwd *pw;
 /*	extern struct passwd *getpwnam();*/
@@ -822,7 +781,7 @@ getpwdir(name)
 }
 
 EXPORT char *
-mypwhome()
+mypwhome(void)
 {
 	static char *my_pwhome = 0;
 
@@ -839,7 +798,7 @@ mypwhome()
 }
 
 EXPORT char *
-myhome()
+myhome(void)
 {
 	char *my_home;
 
@@ -851,12 +810,8 @@ myhome()
 
 /* ARGSUSED */
 LOCAL int
-get_oopt(arg, valp, pac, pav, opt)
-	const char	*arg;
-	void		*valp;
-	int		*pac;
-	char	*const	**pav;
-	const char	 *opt;
+get_oopt(const char *arg, void *valp, int *pac, char *const **pav,
+		const char *opt)
 {
 	if (arg[0] == '-' || arg[0] == '+') {
 		/*
@@ -882,11 +837,8 @@ get_oopt(arg, valp, pac, pav, opt)
 }
 
 LOCAL void
-gargs(ac, av, opts, no_i2flg, no_gaflg, no_laflg)
-	int	ac;
-	char	*const *av;
-	char	*opts;
-	int 	*no_i2flg, *no_gaflg, *no_laflg;
+gargs(int ac, char *const *av, char *opts, int *no_i2flg, int *no_gaflg,
+		int *no_laflg)
 {
 	BOOL	hflg = FALSE;
 	BOOL	be_fast = FALSE;
@@ -960,8 +912,7 @@ gargs(ac, av, opts, no_i2flg, no_gaflg, no_laflg)
 }
 
 EXPORT void
-exitbsh(excode)
-	int	excode;
+exitbsh(int excode)
 {
 	if (sflg) {
 						/* see if its a top level */
@@ -984,10 +935,7 @@ exitbsh(excode)
 }
 
 LOCAL void
-bshusage(flag, name, s)
-	int	flag;
-	char	*name;
-	char	*s;
+bshusage(int flag, char *name, char *s)
 {
 	if (flag)
 		berror(ebadopt, name, s);

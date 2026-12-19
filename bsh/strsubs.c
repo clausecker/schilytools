@@ -32,21 +32,20 @@ static	UConst char sccsid[] =
 #include <schily/stdlib.h>
 #include "ctype.h"
 
-EXPORT	char	*makestr	__PR((char *s));
-EXPORT	char	*concat		__PR((char *, ...));
-EXPORT	char	*concatv	__PR((char **s));
-EXPORT	int	streql		__PR((const char *s1, const char *s2));
-EXPORT	int	streqln		__PR((char *s1, char *s2, int n));
-EXPORT	char	*strindex	__PR((char *x, char *y));
-EXPORT	int	strbeg		__PR((char *x, char *y));
-EXPORT	int	wordeql		__PR((char *s1, char *s2));
-EXPORT	char	*quote_string	__PR((char *s, char *spec));
-EXPORT	char	*pretty_string	__PR((unsigned char *s));
-EXPORT	char	*fbasename	__PR((char *n));
+EXPORT	char	*makestr(char *s);
+EXPORT	char	*concat(char *, ...);
+EXPORT	char	*concatv(char **s);
+EXPORT	int	streql(const char *s1, const char *s2);
+EXPORT	int	streqln(char *s1, char *s2, int n);
+EXPORT	char	*strindex(char *x, char *y);
+EXPORT	int	strbeg(char *x, char *y);
+EXPORT	int	wordeql(char *s1, char *s2);
+EXPORT	char	*quote_string(char *s, char *spec);
+EXPORT	char	*pretty_string(unsigned char *s);
+EXPORT	char	*fbasename(char *n);
 
 EXPORT char *
-makestr(s)
-	register	char *s;
+makestr(register char *s)
 {
 			char	*tmp;
 	register	char	*s1;
@@ -60,8 +59,7 @@ makestr(s)
 }
 
 EXPORT char *
-concatv(s)
-	char	**s;
+concatv(char **s)
 {
 	register	char	**argv;
 			char	*ret;
@@ -94,23 +92,14 @@ concatv(s)
 #ifdef	lint
 /* VARARGS1 */
 EXPORT char *
-concat(args)
-	char	*args;
+concat(char *args)
 {
 	return (args);
 }
 #else
-#ifdef	PROTOTYPES
 /* VARARGS1 */
 EXPORT char *
 concat(char *s, ...)
-#else
-/* VARARGS1 */
-EXPORT char *
-concat(s, va_alist)
-	char	*s;
-	va_dcl
-#endif
 {
 	va_list	args;
 	char	*ret;
@@ -121,11 +110,7 @@ concat(s, va_alist)
 	register char	*p;
 	register char	*rp;
 
-#ifdef	PROTOTYPES
 	va_start(args, s);
-#else
-	va_start(args);
-#endif
 	p = s;
 	for (argc = 0, len = 0; p != NULL; argc++, p = va_arg(args, char *)) {
 		len += strlen(p);
@@ -137,11 +122,7 @@ concat(s, va_alist)
 		return (NULL);
 	}
 
-#ifdef	PROTOTYPES
 	va_start(args, s);
-#else
-	va_start(args);
-#endif
 
 	p = s;
 	for (i = 0; i < argc; i++, p = va_arg(args, char *)) {
@@ -157,9 +138,7 @@ concat(s, va_alist)
 #ifdef	used
 /* not longer used */
 EXPORT char *
-find(c, s)
-	register char c;
-	register char *s;
+find(register char c, register char *s)
 {
 	do {
 		if (*s == c)
@@ -169,9 +148,7 @@ find(c, s)
 }
 
 EXPORT char *
-rfind(c, s)
-	register char	c;
-	register char	*s;
+rfind(register char c, register char *s)
 {
 	register char	*p = NULL;
 
@@ -184,14 +161,7 @@ rfind(c, s)
 #endif
 
 EXPORT BOOL
-streql(s1, s2)
-#ifdef	__STDC__
-	const char	*s1;
-	const char	*s2;
-#else
-		char	*s1;
-		char	*s2;
-#endif
+streql(const char *s1, const char *s2)
 {
 	for (; *s1 == *s2; s1++, s2++)
 		if (*s1 == '\0')
@@ -203,10 +173,7 @@ streql(s1, s2)
  * Check if two strings equal to n chars
  */
 EXPORT BOOL
-streqln(s1, s2, n)
-	register char	*s1;
-	register char	*s2;
-	register int	n;
+streqln(register char *s1, register char *s2, register int n)
 {
 	for (; n-- > 0; )
 		if (*s1++ != *s2++)
@@ -215,9 +182,7 @@ streqln(s1, s2, n)
 }
 
 EXPORT char *
-strindex(x, y)
-		char	*x;
-	register char	*y;
+strindex(char *x, register char *y)
 {
 	register char	*a;
 	register char	*b;
@@ -234,17 +199,13 @@ strindex(x, y)
 }
 
 EXPORT BOOL
-strbeg(x, y)
-	char	*x;
-	char	*y;
+strbeg(char *x, char *y)
 {
 	return (strindex(x, y) == y);
 }
 
 EXPORT BOOL
-wordeql(s1, s2)
-	register char	*s1;
-	register char	*s2;
+wordeql(register char *s1, register char *s2)
 {
 	register int len = strlen(s2);
 
@@ -258,9 +219,7 @@ wordeql(s1, s2)
 
 
 EXPORT char *
-quote_string(s, spec)
-	register char	*s;
-	register char	*spec;
+quote_string(register char *s, register char *spec)
 {
 	static	 char	buf[16];
 	static	 char	*str = 0;
@@ -289,8 +248,7 @@ quote_string(s, spec)
 }
 
 EXPORT char *
-pretty_string(s)
-	register Uchar	*s;
+pretty_string(register Uchar *s)
 {
 	static	 Uchar	buf[16];
 	static	 Uchar	*str = 0;
@@ -330,8 +288,7 @@ pretty_string(s)
 }
 
 EXPORT char *
-fbasename(n)
-	register char	*n;
+fbasename(register char *n)
 {
 	register char	*bn = n;
 

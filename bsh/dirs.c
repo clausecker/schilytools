@@ -47,30 +47,29 @@ LOCAL	char	*last_wd	= NULL;
 LOCAL	Tnode	*dirs		= 0;
 LOCAL	BOOL	pwd_done	= FALSE;
 
-LOCAL	int	lchdir		__PR((char *path));
-LOCAL	void	push_dir	__PR((char *name));
-LOCAL	char	*pop_dir	__PR((int offset));
-LOCAL	void	init_dirs	__PR((void));
-LOCAL	void	update_lwd	__PR((void));
-EXPORT	void	update_cwd	__PR((void));
-EXPORT	void	bpwd		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bdirs		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bcd		__PR((Argvec * vp, FILE ** std, int flag));
-LOCAL	int	cwd		__PR((FILE ** std, char *newdir, BOOL not_to_home, int flg));
-LOCAL	int	changedir	__PR((FILE ** std, char *dir, char *cdenv, BOOL locklist, int flg));
-LOCAL	int	changewd	__PR((FILE ** std, char *newdir, char *cdenv, BOOL locklist, int flg));
-LOCAL	void	pr_dirs		__PR((FILE * f));
-LOCAL	void	pr_dir		__PR((FILE * f, char *name, char *home));
-LOCAL	BOOL	higher_dir	__PR((char *dir, char *maxdir));
-LOCAL	char	*abs_path	__PR((char *rel));
-LOCAL	void	shorten		__PR((char *name));
+LOCAL	int	lchdir(char *path);
+LOCAL	void	push_dir(char *name);
+LOCAL	char	*pop_dir(int offset);
+LOCAL	void	init_dirs(void);
+LOCAL	void	update_lwd(void);
+EXPORT	void	update_cwd(void);
+EXPORT	void	bpwd(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bdirs(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bcd(Argvec * vp, FILE ** std, int flag);
+LOCAL	int	cwd(FILE ** std, char *newdir, BOOL not_to_home, int flg);
+LOCAL	int	changedir(FILE ** std, char *dir, char *cdenv, BOOL locklist, int flg);
+LOCAL	int	changewd(FILE ** std, char *newdir, char *cdenv, BOOL locklist, int flg);
+LOCAL	void	pr_dirs(FILE * f);
+LOCAL	void	pr_dir(FILE * f, char *name, char *home);
+LOCAL	BOOL	higher_dir(char *dir, char *maxdir);
+LOCAL	char	*abs_path(char *rel);
+LOCAL	void	shorten(char *name);
 
 /*
  * A chdir() implementation that is able to deal with ENAMETOOLONG.
  */
 LOCAL int
-lchdir(path)
-	char	*path;
+lchdir(char *path)
 {
 	int	ret = chdir(path);
 #if	defined(ENAMETOOLONG)
@@ -107,15 +106,13 @@ lchdir(path)
 }
 
 LOCAL void
-push_dir(name)
-	char	*name;
+push_dir(char *name)
 {
 	dirs = allocnode(STRING, (Tnode *)makestr(name), dirs);
 }
 
 LOCAL char *
-pop_dir(offset)
-	register int	offset;
+pop_dir(register int offset)
 {
 	register	int	i = 0;
 	register 	struct Tnode *d = dirs;
@@ -144,7 +141,7 @@ pop_dir(offset)
 #endif
 
 LOCAL void
-init_dirs()
+init_dirs(void)
 {
 	char	wd[MAXPN + 1];
 	char	*c_wd = wd;
@@ -163,7 +160,7 @@ init_dirs()
 }
 
 LOCAL void
-update_lwd()
+update_lwd(void)
 {
 	free(last_wd);
 	if (curr_wd)
@@ -171,7 +168,7 @@ update_lwd()
 }
 
 EXPORT void
-update_cwd()
+update_cwd(void)
 {
 	char	*dir;
 
@@ -200,10 +197,7 @@ update_cwd()
  */
 /* ARGSUSED */
 EXPORT void
-bpwd(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bpwd(Argvec *vp, FILE *std[], int flag)
 {
 	if (!pwd_done)
 		init_dirs();
@@ -215,10 +209,7 @@ bpwd(vp, std, flag)
  */
 /* ARGSUSED */
 EXPORT void
-bdirs(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bdirs(Argvec *vp, FILE *std[], int flag)
 {
 	if (!dirs)
 		init_dirs();
@@ -230,10 +221,7 @@ bdirs(vp, std, flag)
  */
 /* ARGSUSED */
 EXPORT void
-bcd(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bcd(Argvec *vp, FILE *std[], int flag)
 {
 	char	*name = vp->av_av[0];
 	char	*newdir = vp->av_av[1];
@@ -287,11 +275,7 @@ bcd(vp, std, flag)
 }
 
 LOCAL int
-cwd(std, newdir, not_to_home, flg)
-	FILE	*std[];
-	char	*newdir;
-	BOOL	not_to_home;
-	int	flg;
+cwd(FILE *std[], char *newdir, BOOL not_to_home, int flg)
 {
 	char	*cdenv;
 	int	err = 0;
@@ -307,12 +291,7 @@ cwd(std, newdir, not_to_home, flg)
 }
 
 LOCAL int
-changedir(std, dir, cdenv, locklist, flg)
-	FILE	*std[];
-	char	*dir;
-	char	*cdenv;
-	BOOL	locklist;
-	int	flg;
+changedir(FILE *std[], char *dir, char *cdenv, BOOL locklist, int flg)
 {
 			int	err;
 			char	*pathlist = getcurenv(cdpathname);
@@ -347,12 +326,7 @@ changedir(std, dir, cdenv, locklist, flg)
 }
 
 LOCAL int
-changewd(std, newdir, cdenv, locklist, flg)
-	FILE	*std[];
-	char	*newdir;
-	char	*cdenv;
-	BOOL	locklist;
-	int	flg;
+changewd(FILE *std[], char *newdir, char *cdenv, BOOL locklist, int flg)
 {
 	int	ret;
 	char	*full;
@@ -375,8 +349,7 @@ changewd(std, newdir, cdenv, locklist, flg)
 }
 
 LOCAL void
-pr_dirs(f)
-	register FILE	*f;
+pr_dirs(register FILE *f)
 {
 	register	struct Tnode *d = dirs;
 	register	char	*home;
@@ -392,10 +365,7 @@ pr_dirs(f)
 }
 
 LOCAL void
-pr_dir(f, name, home)
-	FILE	*f;
-	char	*name;
-	char	*home;
+pr_dir(FILE *f, char *name, char *home)
 {
 	register	char	*dir;
 	register	char	*d;
@@ -410,9 +380,7 @@ pr_dir(f, name, home)
 }
 
 LOCAL BOOL
-higher_dir(dir, maxdir)
-	char 	*dir;
-	char	*maxdir;
+higher_dir(char *dir, char *maxdir)
 {
 	char	*newdir;
 	BOOL	ok;
@@ -427,8 +395,7 @@ higher_dir(dir, maxdir)
  * Expandiert einen relativen Pfadnamen in eine vollen.
  */
 LOCAL char *
-abs_path(rel)
-	register	char	*rel;
+abs_path(register char *rel)
 {
 	register	char	*full;
 	register	char	*ofull;
@@ -500,8 +467,7 @@ abs_path(rel)
  * Beseitigt die letzte Komponente aus einem Pfadnamen.
  */
 LOCAL void
-shorten(name)
-	register	char	*name;
+shorten(register char *name)
 {
 	register	char	*p;
 

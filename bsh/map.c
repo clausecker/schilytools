@@ -112,40 +112,40 @@ LOCAL	char	*mapstr;
 LOCAL	smap_t	*first_map;
 LOCAL	maps_t	map_str;
 
-LOCAL	void	init_mapstream	__PR((void));
+LOCAL	void	init_mapstream(void);
 #ifdef	BSH
-EXPORT	int	mapgetc		__PR((void));
+EXPORT	int	mapgetc(void);
 #else
-EXPORT	int	mapgetc		__PR((ewin_t *wp));
+EXPORT	int	mapgetc(ewin_t *wp);
 #endif
-LOCAL	void	pushmap		__PR((char *sp, int n));
-EXPORT	void	map_init	__PR((void));
+LOCAL	void	pushmap(char *sp, int n);
+EXPORT	void	map_init(void);
 #ifdef	BSH
-EXPORT	int	rxmap		__PR((int c));
+EXPORT	int	rxmap(int c);
 #else
-EXPORT	int	rxmap		__PR((ewin_t *wp, int c));
+EXPORT	int	rxmap(ewin_t *wp, int c);
 #endif
-EXPORT	int	gmap		__PR((void));
-EXPORT	void	remap		__PR((void));
-EXPORT	BOOL	add_map		__PR((char *from, char *to, char *comment));
-EXPORT	BOOL	del_map		__PR((char *from));
-LOCAL	BOOL	_add_map	__PR((Uchar *mn, Uchar *ms, char *comment));
-LOCAL	BOOL	_del_map	__PR((char *mn));
+EXPORT	int	gmap(void);
+EXPORT	void	remap(void);
+EXPORT	BOOL	add_map(char *from, char *to, char *comment);
+EXPORT	BOOL	del_map(char *from);
+LOCAL	BOOL	_add_map(Uchar *mn, Uchar *ms, char *comment);
+LOCAL	BOOL	_del_map(char *mn);
 #ifdef	BSH
-EXPORT	void	list_map	__PR((FILE *f));
-LOCAL	char	*get_map	__PR((int c));
+EXPORT	void	list_map(FILE *f);
+LOCAL	char	*get_map(int c);
 #else
-EXPORT	void	list_map	__PR((ewin_t *wp));
-LOCAL	char	*get_map	__PR((ewin_t *wp, int c));
+EXPORT	void	list_map(ewin_t *wp);
+LOCAL	char	*get_map(ewin_t *wp, int c);
 #endif
-LOCAL	BOOL	_has_map	__PR((Uchar *mn));
-LOCAL	BOOL	fallback_map	__PR((char *from, char *to, char *comment));
-LOCAL	void	init_cursor_maps __PR((void));
+LOCAL	BOOL	_has_map(Uchar *mn);
+LOCAL	BOOL	fallback_map(char *from, char *to, char *comment);
+LOCAL	void	init_cursor_maps(void);
 #ifndef	BSH
-EXPORT	void	init_fk_maps	__PR((void));
-LOCAL	char	*pretty_string	__PR((Uchar *s));
+EXPORT	void	init_fk_maps(void);
+LOCAL	char	*pretty_string(Uchar *s);
 #endif
-LOCAL	void	init_fallback_maps __PR((void));
+LOCAL	void	init_fallback_maps(void);
 
 /*
  * Initialize the intermediate character stack.
@@ -155,7 +155,7 @@ LOCAL	void	init_fallback_maps __PR((void));
  * This character stack handles null bytes correctly.
  */
 LOCAL void
-init_mapstream()
+init_mapstream(void)
 {
 	map_str.st_cnt = 0;
 	*(map_str.st_bp = map_str.st_buf) = '\0';
@@ -167,10 +167,9 @@ init_mapstream()
  */
 EXPORT int
 #ifdef	BSH
-mapgetc()
+mapgetc(void)
 #else
-mapgetc(wp)
-	ewin_t	*wp;
+mapgetc(ewin_t *wp)
 #endif
 {
 	if (map_str.st_cnt > 0) {
@@ -190,9 +189,7 @@ mapgetc(wp)
  * These charcaters have been read while following a map start sequence.
  */
 LOCAL void
-pushmap(sp, n)
-	char	*sp;
-	int	n;
+pushmap(char *sp, int n)
 {
 	register int	i;
 	register char	*p1;
@@ -225,7 +222,7 @@ pushmap(sp, n)
  * Initialize the map package and load the map file.
  */
 EXPORT void
-map_init()
+map_init(void)
 {
 #define	BUF_SIZE	8192
 	register FILE	*f;
@@ -336,12 +333,10 @@ fallback:
  */
 EXPORT int
 #ifdef	BSH
-rxmap(c)
+rxmap(int c)
 #else
-rxmap(wp, c)
-	ewin_t	*wp;
+rxmap(ewin_t *wp, int c)
 #endif
-	int	c;
 {
 	if (mapflag) {
 #ifdef	BSH
@@ -370,7 +365,7 @@ rxmap(wp, c)
  * Get the next character from the map replacement string.
  */
 EXPORT int
-gmap()
+gmap(void)
 {
 	char	c;
 
@@ -383,7 +378,7 @@ gmap()
  * Set mp_init to force a call of map_init() to reload the map file.
  */
 EXPORT void
-remap()
+remap(void)
 {
 	mp_init = TRUE;
 }
@@ -392,10 +387,7 @@ remap()
  * Add a mapping. Use tdecode() to decode escape sequences.
  */
 EXPORT BOOL
-add_map(from, to, comment)
-	char	*from;
-	char	*to;
-	char	*comment;
+add_map(char *from, char *to, char *comment)
 {
 	char	froms[M_NAMELEN + 1];
 	char	tos[M_STRINGLEN + 1];
@@ -414,8 +406,7 @@ add_map(from, to, comment)
  * Delete a mapping. Use tdecode() to decode escape sequences.
  */
 EXPORT BOOL
-del_map(from)
-	char	*from;
+del_map(char *from)
 {
 	char	froms[M_NAMELEN + 1];
 	char	*pf;
@@ -431,10 +422,7 @@ del_map(from)
  * Add a new map to the list of known maps.
  */
 LOCAL BOOL
-_add_map(mn, ms, comment)
-	register	Uchar	*mn;
-			Uchar	*ms;
-			char	*comment;
+_add_map(register Uchar *mn, Uchar *ms, char *comment)
 {
 	register	smap_t	*np;
 	register	smap_t	*tn;
@@ -529,8 +517,7 @@ _add_map(mn, ms, comment)
  * Delete a map
  */
 LOCAL BOOL
-_del_map(mn)
-	register	char	*mn;
+_del_map(register char *mn)
 {
 	register	smap_t	*np = first_map;
 	register	smap_t	*tn;
@@ -577,11 +564,9 @@ _del_map(mn)
  */
 EXPORT void
 #ifdef	BSH
-list_map(f)
-	register	FILE	*f;
+list_map(register FILE *f)
 #else
-list_map(wp)
-	ewin_t	*wp;
+list_map(ewin_t *wp)
 #endif
 {
 	register	smap_t	*np;
@@ -618,12 +603,10 @@ list_map(wp)
  */
 LOCAL char *
 #ifdef	BSH
-get_map(c)
+get_map(int c)
 #else
-get_map(wp, c)
-	ewin_t	*wp;
+get_map(ewin_t *wp, int c)
 #endif
-	char	c;
 {
 			char	m_from[M_NAMELEN + 1];
 	register	smap_t	*tn;
@@ -675,8 +658,7 @@ writeerr("mapg %d", cp[-1]);
  * Check whether a mapping for "nm" already exists in out current map tables.
  */
 LOCAL BOOL
-_has_map(mn)
-	Uchar	*mn;
+_has_map(Uchar *mn)
 {
 	register	smap_t	*np;
 
@@ -698,10 +680,7 @@ _has_map(mn)
  * install own rc files with mappings in his $HOME.
  */
 LOCAL BOOL
-fallback_map(from, to, comment)
-	char	*from;
-	char	*to;
-	char	*comment;
+fallback_map(char *from, char *to, char *comment)
 {
 	char	froms[M_NAMELEN + 1];
 	char	tos[M_STRINGLEN + 1];
@@ -728,7 +707,7 @@ fallback_map(from, to, comment)
  * Initialize cursor mappings for ved. Tgetent has been called before.
  */
 LOCAL void
-init_cursor_maps()
+init_cursor_maps(void)
 {
 	extern char	*KU;
 	extern char	*KD;
@@ -825,11 +804,11 @@ LOCAL struct fk_maps {
  * Initialize function key mappings.
  */
 EXPORT void
-init_fk_maps()
+init_fk_maps(void)
 {
 	char	*p;
 	struct fk_maps *mp;
-	extern char	**tty_entry __PR((void));
+	extern char	**tty_entry(void);
 
 	for (mp = fk_maps; mp->fk_tc; mp++) {
 		if (mp->fk_map) {
@@ -861,8 +840,7 @@ error("tc: '%s' map: '%s' %X\r\n", mp->fk_tc, p, *tty_entry());
  * Make a string readable - it may contain comtrol characters.
  */
 LOCAL char *
-pretty_string(s)
-	register Uchar	*s;
+pretty_string(register Uchar *s)
 {
 	static	 Uchar	buf[16];
 	static	 Uchar	*str = 0;
@@ -907,7 +885,7 @@ pretty_string(s)
  * Initialize cursor mappings for bsh. Tgetent has not been called before.
  */
 LOCAL void
-init_cursor_maps()
+init_cursor_maps(void)
 {
 		char	stbuf[1024];
 		char	*sbp;
@@ -1017,7 +995,7 @@ init_cursor_maps()
 #endif
 
 LOCAL void
-init_fallback_maps()
+init_fallback_maps(void)
 {
 #ifdef	BSH
 	fallback_map("^[[3~", "^?", "Delete Char");

@@ -47,27 +47,27 @@ extern	BOOL	noslash;
 extern	char	*user;
 extern	char	*hostname;
 
-EXPORT	char	*getcurenv	__PR((char *name));
-LOCAL	char	*getval		__PR((char *name, char *ev));
-EXPORT	void	ev_init		__PR((char **evp));
-EXPORT	void	ev_insert	__PR((char *val));
-EXPORT	void	ev_ins		__PR((char *val));
-EXPORT	void	ev_delete	__PR((char *name));
-EXPORT	void	ev_inc		__PR((void));
-EXPORT	void	ev_list		__PR((FILE * fp));
-EXPORT	BOOL	ev_eql		__PR((char *name, char *tval));
-EXPORT	void	inituser	__PR((void));
-EXPORT	void	inithostname	__PR((void));
-EXPORT	void	initprompt	__PR((void));
-LOCAL	void	setprompt	__PR((char *p, int nr));
-LOCAL	void	set_noslash	__PR((char *s));
-EXPORT	BOOL	ev_set_locked	__PR((char *val));
-LOCAL	BOOL	ev_is_locked	__PR((char *s));
-LOCAL	void	ev_check	__PR((char *what));
+EXPORT	char	*getcurenv(char *name);
+LOCAL	char	*getval(char *name, char *ev);
+EXPORT	void	ev_init(char **evp);
+EXPORT	void	ev_insert(char *val);
+EXPORT	void	ev_ins(char *val);
+EXPORT	void	ev_delete(char *name);
+EXPORT	void	ev_inc(void);
+EXPORT	void	ev_list(FILE * fp);
+EXPORT	BOOL	ev_eql(char *name, char *tval);
+EXPORT	void	inituser(void);
+EXPORT	void	inithostname(void);
+EXPORT	void	initprompt(void);
+LOCAL	void	setprompt(char *p, int nr);
+LOCAL	void	set_noslash(char *s);
+EXPORT	BOOL	ev_set_locked(char *val);
+LOCAL	BOOL	ev_is_locked(char *s);
+LOCAL	void	ev_check(char *what);
 #ifdef	USE_LOCALE
-LOCAL	BOOL	ev_neql		__PR((char *name, char *ev));
+LOCAL	BOOL	ev_neql(char *name, char *ev);
 #endif
-LOCAL	void	ev_locale	__PR((char *name));
+LOCAL	void	ev_locale(char *name);
 
 /*
  * Get the value for a enrivonment variable name.
@@ -75,8 +75,7 @@ LOCAL	void	ev_locale	__PR((char *name));
  * the global default 'environ'.
  */
 EXPORT char *
-getcurenv(name)
-	char	*name;
+getcurenv(char *name)
 {
 	register char **p = evarray;
 	register char *p2;
@@ -94,9 +93,7 @@ getcurenv(name)
  * If name matches, return value, else return NULL.
  */
 LOCAL char *
-getval(name, ev)
-	register char *name;
-	register char *ev;
+getval(register char *name, register char *ev)
 {
 	for (;;) {
 		if (*name != *ev) {
@@ -115,8 +112,7 @@ getval(name, ev)
  * Initialize the current environment from the global 'environ'.
  */
 EXPORT void
-ev_init(evp)
-	register char *evp[];
+ev_init(register char *evp[])
 {
 	register int i;
 
@@ -136,8 +132,7 @@ ev_init(evp)
  * Check for permission before doing the actual insert.
  */
 EXPORT void
-ev_insert(val)
-	char *val;
+ev_insert(char *val)
 {
 #ifdef DEBUG
 	printf("ev_insert('%s')\n", val);
@@ -156,8 +151,7 @@ ev_insert(val)
  * Handle variables with special meaning.
  */
 EXPORT void
-ev_ins(val)
-	register char *val;
+ev_ins(register char *val)
 {
 	int	i;
 	char	*p;
@@ -221,8 +215,7 @@ ev_ins(val)
  * Handle variables with special meaning.
  */
 EXPORT void
-ev_delete(name)
-	register char *name;
+ev_delete(register char *name)
 {
 	register int i;
 
@@ -265,7 +258,7 @@ ev_delete(name)
  * Enhance the size of the current environment array.
  */
 EXPORT void
-ev_inc()
+ev_inc(void)
 {
 	char	**nevarray;
 
@@ -289,8 +282,7 @@ ev_inc()
  * on File Pointer 'fp' to allow stdout redirection.
  */
 EXPORT void
-ev_list(fp)
-	register FILE	*fp;
+ev_list(register FILE *fp)
 {
 	register int	i;
 
@@ -304,9 +296,7 @@ ev_list(fp)
  * Check the current environment array against name and tval.
  */
 EXPORT BOOL
-ev_eql(name, tval)
-	char	*name;
-	char	*tval;
+ev_eql(char *name, char *tval)
 {
 	char	*val;
 
@@ -316,7 +306,7 @@ ev_eql(name, tval)
 }
 
 EXPORT void
-inituser()
+inituser(void)
 {
 	char	*un;
 
@@ -335,7 +325,7 @@ inituser()
 }
 
 EXPORT void
-inithostname()
+inithostname(void)
 {
 #if defined(HAVE_SYS_SYSTEMINFO_H) && defined(SI_HOSTNAME)
 
@@ -376,7 +366,7 @@ inithostname()
  * Set prompt according to uid
  */
 EXPORT void
-initprompt()
+initprompt(void)
 {
 	ev_insert(concat(promptname, eql, hostname, hostname[0] ? " " : nullstr,
 				geteuid() ? user : "admin", "> ", (char *)NULL));
@@ -391,9 +381,7 @@ initprompt()
  * Set prompt to value of p
  */
 LOCAL void
-setprompt(p, nr)
-	char	*p;
-	int	nr;
+setprompt(char *p, int nr)
 {
 	if (prompts[nr])
 		free(prompts[nr]);
@@ -401,15 +389,13 @@ setprompt(p, nr)
 }
 
 LOCAL void
-set_noslash(s)
-	char	*s;
+set_noslash(char *s)
 {
 	noslash = streql(s, off);
 }
 
 EXPORT BOOL
-ev_set_locked(val)
-	char	*val;
+ev_set_locked(char *val)
 {
 	if (ev_is_locked(val)) {
 		berror("Can't set environment '%s'. Variable is locked.", val);
@@ -422,8 +408,7 @@ ev_set_locked(val)
  * Check if environment variable is in locklist.
  */
 LOCAL BOOL
-ev_is_locked(s)
-	register char	*s;
+ev_is_locked(register char *s)
 {
 	register char	*lockstr;
 	register char	*c;
@@ -449,8 +434,7 @@ ev_is_locked(s)
 }
 
 LOCAL void
-ev_check(what)
-	char	*what;
+ev_check(char *what)
 {
 	int	i;
 
@@ -466,9 +450,7 @@ ev_check(what)
 
 #ifdef	USE_LOCALE
 LOCAL BOOL
-ev_neql(name, ev)
-	register char *name;
-	register char *ev;
+ev_neql(register char *name, register char *ev)
 {
 	for (;;) {
 		if (*name != *ev) {
@@ -485,8 +467,7 @@ ev_neql(name, ev)
 #endif
 
 LOCAL void
-ev_locale(name)
-	char	*name;
+ev_locale(char *name)
 {
 #ifdef	USE_LOCALE
 

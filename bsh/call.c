@@ -56,28 +56,27 @@ sigtype		ofunc[NSIGNALS + 1] = {
     SIG_DEF, SIG_DEF, SIG_DEF, SIG_DEF, SIG_DEF, SIG_DEF, SIG_DEF, SIG_DEF
 };
 
-LOCAL	sigret	sig		__PR((int signo));
-EXPORT	void	bsignal		__PR((Argvec * vp, FILE ** std, int flag));
-LOCAL	void	print_sigs	__PR((FILE * f));
-LOCAL	void	set_some_sigs	__PR((Argvec * vp, FILE ** std));
-LOCAL	void	set_sig		__PR((FILE ** std, int signo, char *cmd));
-LOCAL	void	del_sig		__PR((FILE ** std, int signo));
-EXPORT	void	esigs		__PR((void));
-LOCAL	void	sig_cmd		__PR((int signo, char *cmdl));
-LOCAL	void	call_cmd	__PR((char *cmdl, FILE ** std));
-EXPORT	void	bfunc		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	breturn		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	BOOL	func_call	__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	char	*map_func	__PR((char *name));
-LOCAL	void	set_func	__PR((Argvec * vp));
-LOCAL	void	del_func	__PR((Argvec * vp, FILE ** std));
-LOCAL	void	unknown_func	__PR((FILE ** std, char *name));
-LOCAL	void	pr_funcs	__PR((FILE * f));
-LOCAL	void	pr_func		__PR((FILE * f, char *name, char *val));
+LOCAL	sigret	sig(int signo);
+EXPORT	void	bsignal(Argvec * vp, FILE ** std, int flag);
+LOCAL	void	print_sigs(FILE * f);
+LOCAL	void	set_some_sigs(Argvec * vp, FILE ** std);
+LOCAL	void	set_sig(FILE ** std, int signo, char *cmd);
+LOCAL	void	del_sig(FILE ** std, int signo);
+EXPORT	void	esigs(void);
+LOCAL	void	sig_cmd(int signo, char *cmdl);
+LOCAL	void	call_cmd(char *cmdl, FILE ** std);
+EXPORT	void	bfunc(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	breturn(Argvec * vp, FILE ** std, int flag);
+EXPORT	BOOL	func_call(Argvec * vp, FILE ** std, int flag);
+EXPORT	char	*map_func(char *name);
+LOCAL	void	set_func(Argvec * vp);
+LOCAL	void	del_func(Argvec * vp, FILE ** std);
+LOCAL	void	unknown_func(FILE ** std, char *name);
+LOCAL	void	pr_funcs(FILE * f);
+LOCAL	void	pr_func(FILE * f, char *name, char *val);
 
 LOCAL sigret
-sig(signo)
-	int signo;
+sig(int signo)
 {
 	signal(signo, sig);
 	sigcount[signo]++;
@@ -89,10 +88,7 @@ sig(signo)
 
 /* ARGSUSED */
 EXPORT void
-bsignal(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bsignal(Argvec *vp, FILE *std[], int flag)
 {
 	if (vp->av_ac == 1)
 		print_sigs(std[1]);
@@ -103,8 +99,7 @@ bsignal(vp, std, flag)
 }
 
 LOCAL void
-print_sigs(f)
-	FILE	*f;
+print_sigs(FILE *f)
 {
 	register	int	i;
 
@@ -115,9 +110,7 @@ print_sigs(f)
 }
 
 LOCAL void
-set_some_sigs(vp, std)
-	Argvec	*vp;
-	FILE	*std[];
+set_some_sigs(Argvec *vp, FILE *std[])
 {
 			int	signo;
 	register	char	**av = &(vp->av_av[2]);
@@ -138,10 +131,7 @@ set_some_sigs(vp, std)
 }
 
 LOCAL void
-set_sig(std, signo, cmd)
-		FILE	*std[];
-	register int	signo;
-		char	*cmd;
+set_sig(FILE *std[], register int signo, char *cmd)
 {
 	if (sigcmds[signo])
 		del_sig(std, signo);
@@ -157,9 +147,7 @@ set_sig(std, signo, cmd)
 }
 
 LOCAL void
-del_sig(std, signo)
-		FILE	*std[];
-	register int	signo;
+del_sig(FILE *std[], register int signo)
 {
 	if (sigcmds[signo]) {
 		free(sigcmds[signo]);
@@ -172,7 +160,7 @@ del_sig(std, signo)
 }
 
 EXPORT void
-esigs()
+esigs(void)
 {
 	register int	i;
 	register char	**rsigcmds = sigcmds;
@@ -192,9 +180,7 @@ esigs()
 }
 
 LOCAL void
-sig_cmd(signo, cmdl)
-	int	signo;
-	char	*cmdl;
+sig_cmd(int signo, char *cmdl)
 {
 	char	buf[11];
 	int	ctlcsave = ctlc;
@@ -208,9 +194,7 @@ sig_cmd(signo, cmdl)
 }
 
 LOCAL void
-call_cmd(cmdl, std)
-	char	*cmdl;
-	FILE	*std[];
+call_cmd(char *cmdl, FILE *std[])
 {
 	extern int 	delim;
 		int	s_delim = delim;
@@ -273,10 +257,7 @@ call_cmd(cmdl, std)
 
 /* ARGSUSED */
 EXPORT void
-bfunc(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bfunc(Argvec *vp, FILE *std[], int flag)
 {
 	register int 	ac = vp->av_ac;
 	register char	**av = vp->av_av;
@@ -302,10 +283,7 @@ bfunc(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-breturn(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+breturn(Argvec *vp, FILE *std[], int flag)
 {
 	if (!in_function) {
 		bnallo(vp, std, flag);
@@ -321,10 +299,7 @@ breturn(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT BOOL
-func_call(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+func_call(Argvec *vp, FILE *std[], int flag)
 {
 	char	*cmd;
 
@@ -338,8 +313,7 @@ func_call(vp, std, flag)
 }
 
 EXPORT char *
-map_func(name)
-	register char	*name;
+map_func(register char *name)
 {
 	register FUNCS	rf = funcs;
 	register int	cmp;
@@ -357,8 +331,7 @@ map_func(name)
 }
 
 LOCAL void
-set_func(vp)
-	Argvec	*vp;
+set_func(Argvec *vp)
 {
 	register char	*name = vp->av_av[1];
 	register FUNCS	rf = funcs;
@@ -395,9 +368,7 @@ set_func(vp)
 }
 
 LOCAL void
-del_func(vp, std)
-	Argvec	*vp;
-	FILE	*std[];
+del_func(Argvec *vp, FILE *std[])
 {
 	register char	*name = vp->av_av[1];
 	register FUNCS	rf = funcs;
@@ -424,17 +395,14 @@ del_func(vp, std)
 }
 
 LOCAL void
-unknown_func(std, name)
-	FILE	*std[];
-	char	*name;
+unknown_func(FILE *std[], char *name)
 {
 	fprintf(std[2], "Function '%s' unknown.\n", name);
 	ex_status = 1;
 }
 
 LOCAL void
-pr_funcs(f)
-	register FILE	*f;
+pr_funcs(register FILE *f)
 {
 	register FUNCS	rf = funcs;
 
@@ -445,10 +413,7 @@ pr_funcs(f)
 }
 
 LOCAL void
-pr_func(f, name, val)
-	FILE	*f;
-	char	*name;
-	char	*val;
+pr_func(FILE *f, char *name, char *val)
 {
 	fprintf(f, "function %s '%s'\n", name, quote_string(val, "\n'"));
 }

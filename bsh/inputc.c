@@ -183,94 +183,94 @@ typedef struct histptr {
  */
 #define	F_TMP	0x01		/* Claimed by a tmp pointer */
 
-EXPORT	MYFILE	*getinfile	__PR((void));
-EXPORT	int	get_histlen	__PR((void));
-EXPORT	void	chghistory	__PR((char *cp));
-LOCAL	void	changehistory	__PR((int n));
-EXPORT	void	init_input	__PR((void));
-EXPORT	int	getnextc	__PR((void));
-EXPORT	int	nextc		__PR((void));
-EXPORT	int	_nextwc		__PR((void));
-LOCAL	void	writec		__PR((int c));
-LOCAL	void	_writes		__PR((char *p));
-LOCAL	void	writes		__PR((char *p));
-LOCAL	void	_writews	__PR((wchar_t *p));
-LOCAL	void	writews		__PR((wchar_t *p));
-LOCAL	void	prettyp		__PR((int c, BUF * b));
-LOCAL	void	bflush		__PR((void));
-LOCAL	void	pch		__PR((int c, BUF * bp));
-LOCAL	void	putch		__PR((int c));
-LOCAL	void	beep		__PR((void));
-LOCAL	int	chlen		__PR((int c));
-LOCAL	int	linelen		__PR((wchar_t *s));
-LOCAL	int	linediff	__PR((wchar_t *a, wchar_t *e));
-LOCAL	void	backspace	__PR((int n));
-EXPORT	void	space		__PR((int n));
-LOCAL	void	delete		__PR((wchar_t *p));
-LOCAL	wchar_t	*clearword	__PR((wchar_t *lp, wchar_t *cp,
-						unsigned int *lenp));
-LOCAL	void	clearline	__PR((wchar_t *lp, wchar_t *cp));
-LOCAL	void	ins_char	__PR((wchar_t *cp, int c));
-LOCAL	wchar_t	*ins_word	__PR((wchar_t *cp, wchar_t *s));
-LOCAL	void	del_char	__PR((wchar_t *cp));
-LOCAL	void	free_line	__PR((HISTPTR p));
-LOCAL	HISTPTR	mktmp		__PR((void));
-LOCAL	HISTPTR	hold_line	__PR((HISTPTR p));
-LOCAL	void	unhold_line	__PR((HISTPTR p, HISTPTR op));
-LOCAL	HISTPTR	remove_line	__PR((HISTPTR p));
-EXPORT	void	append_line	__PR((char *linep, unsigned int len,
-						unsigned int pos));
-EXPORT	void	append_wline	__PR((wchar_t *linep, unsigned int len,
-						unsigned int pos));
-LOCAL	void	append_hline	__PR((wchar_t *linep, unsigned int len));
-LOCAL	void	move_to_end	__PR((HISTPTR p));
-LOCAL	void	stripout	__PR((void));
-LOCAL	HISTPTR match_input	__PR((HISTPTR cur_line, HISTPTR tmp_line,
-						BOOL up));
-EXPORT	char	*match_hist	__PR((char *pattern));
-LOCAL	HISTPTR match		__PR((HISTPTR cur_line, wchar_t *pattern,
-						BOOL up));
-LOCAL	int	edit_line	__PR((HISTPTR cur_line));
-LOCAL	void	_redisp		__PR((wchar_t *lp, wchar_t *cp));
-LOCAL	void	redisp		__PR((wchar_t *lp, wchar_t *cp));
-LOCAL	wchar_t	*insert		__PR((wchar_t *cp, wchar_t *s,
-						unsigned int *lenp));
-LOCAL	wchar_t	*undo_del	__PR((wchar_t *lp, wchar_t *cp,
-						unsigned int *lenp));
-LOCAL	char	*strwchr	__PR((char *s, wchar_t c));
-LOCAL	wchar_t	*xpwcs		__PR((wchar_t *cp, int qoff));
-LOCAL	wchar_t *xp_tilde	__PR((char *ns, int *delp));
-LOCAL	wchar_t	*xp_files	__PR((wchar_t *lp, wchar_t *cp, BOOL show,
-						int *multip, int *delp));
-LOCAL	wchar_t	*exp_files	__PR((wchar_t **lpp, wchar_t *cp,
+EXPORT	MYFILE	*getinfile(void);
+EXPORT	int	get_histlen(void);
+EXPORT	void	chghistory(char *cp);
+LOCAL	void	changehistory(int n);
+EXPORT	void	init_input(void);
+EXPORT	int	getnextc(void);
+EXPORT	int	nextc(void);
+EXPORT	int	_nextwc(void);
+LOCAL	void	writec(int c);
+LOCAL	void	_writes(char *p);
+LOCAL	void	writes(char *p);
+LOCAL	void	_writews(wchar_t *p);
+LOCAL	void	writews(wchar_t *p);
+LOCAL	void	prettyp(int c, BUF * b);
+LOCAL	void	bflush(void);
+LOCAL	void	pch(int c, BUF * bp);
+LOCAL	void	putch(int c);
+LOCAL	void	beep(void);
+LOCAL	int	chlen(int c);
+LOCAL	int	linelen(wchar_t *s);
+LOCAL	int	linediff(wchar_t *a, wchar_t *e);
+LOCAL	void	backspace(int n);
+EXPORT	void	space(int n);
+LOCAL	void	delete(wchar_t *p);
+LOCAL	wchar_t	*clearword(wchar_t *lp, wchar_t *cp,
+						unsigned int *lenp);
+LOCAL	void	clearline(wchar_t *lp, wchar_t *cp);
+LOCAL	void	ins_char(wchar_t *cp, int c);
+LOCAL	wchar_t	*ins_word(wchar_t *cp, wchar_t *s);
+LOCAL	void	del_char(wchar_t *cp);
+LOCAL	void	free_line(HISTPTR p);
+LOCAL	HISTPTR	mktmp(void);
+LOCAL	HISTPTR	hold_line(HISTPTR p);
+LOCAL	void	unhold_line(HISTPTR p, HISTPTR op);
+LOCAL	HISTPTR	remove_line(HISTPTR p);
+EXPORT	void	append_line(char *linep, unsigned int len,
+						unsigned int pos);
+EXPORT	void	append_wline(wchar_t *linep, unsigned int len,
+						unsigned int pos);
+LOCAL	void	append_hline(wchar_t *linep, unsigned int len);
+LOCAL	void	move_to_end(HISTPTR p);
+LOCAL	void	stripout(void);
+LOCAL	HISTPTR match_input(HISTPTR cur_line, HISTPTR tmp_line,
+						BOOL up);
+EXPORT	char	*match_hist(char *pattern);
+LOCAL	HISTPTR match(HISTPTR cur_line, wchar_t *pattern,
+						BOOL up);
+LOCAL	int	edit_line(HISTPTR cur_line);
+LOCAL	void	_redisp(wchar_t *lp, wchar_t *cp);
+LOCAL	void	redisp(wchar_t *lp, wchar_t *cp);
+LOCAL	wchar_t	*insert(wchar_t *cp, wchar_t *s,
+						unsigned int *lenp);
+LOCAL	wchar_t	*undo_del(wchar_t *lp, wchar_t *cp,
+						unsigned int *lenp);
+LOCAL	char	*strwchr(char *s, wchar_t c);
+LOCAL	wchar_t	*xpwcs(wchar_t *cp, int qoff);
+LOCAL	wchar_t *xp_tilde(char *ns, int *delp);
+LOCAL	wchar_t	*xp_files(wchar_t *lp, wchar_t *cp, BOOL show,
+						int *multip, int *delp);
+LOCAL	wchar_t	*exp_files(wchar_t **lpp, wchar_t *cp,
 						unsigned int *lenp,
 						unsigned int *maxlenp,
-						int *multip));
-LOCAL	void	show_files	__PR((wchar_t *lp, wchar_t *cp));
-LOCAL	int	get_request	__PR((void));
-LOCAL	wchar_t	*esc_process	__PR((int xc, wchar_t *lp, wchar_t *cp,
-						unsigned int *lenp));
-LOCAL	wchar_t	*sget_line	__PR((void));
-LOCAL	wchar_t	*iget_line	__PR((void));
-EXPORT	char	*make_line	__PR((int (*f)(MYFILE *), MYFILE *arg));
-LOCAL	char	*fread_line	__PR((MYFILE *f));
-EXPORT	char	*get_line	__PR((int n, MYFILE *f));
-EXPORT	int	put_history	__PR((MYFILE *f, int flg,
-					int first, int last, char *subst));
-EXPORT	HISTPTR	_search_history	__PR((int flg,
-					int first, char *pat));
-EXPORT	int	search_history	__PR((int flg,
-					int first, char *pat));
-LOCAL	char	*get_histfname	__PR((int flag));
-EXPORT	void	save_history	__PR((int flg));
-EXPORT	void	read_init_history	__PR((void));
-EXPORT	void	readhistory	__PR((MYFILE *f));
-LOCAL	void	term_init	__PR((void));
-LOCAL	void	tty_init	__PR((void));
-LOCAL	void	tty_term	__PR((void));
-LOCAL	void	tty_clear	__PR((void));
+						int *multip);
+LOCAL	void	show_files(wchar_t *lp, wchar_t *cp);
+LOCAL	int	get_request(void);
+LOCAL	wchar_t	*esc_process(int xc, wchar_t *lp, wchar_t *cp,
+						unsigned int *lenp);
+LOCAL	wchar_t	*sget_line(void);
+LOCAL	wchar_t	*iget_line(void);
+EXPORT	char	*make_line(int (*f)(MYFILE *), MYFILE *arg);
+LOCAL	char	*fread_line(MYFILE *f);
+EXPORT	char	*get_line(int n, MYFILE *f);
+EXPORT	int	put_history(MYFILE *f, int flg,
+					int first, int last, char *subst);
+EXPORT	HISTPTR	_search_history(int flg,
+					int first, char *pat);
+EXPORT	int	search_history(int flg,
+					int first, char *pat);
+LOCAL	char	*get_histfname(int flag);
+EXPORT	void	save_history(int flg);
+EXPORT	void	read_init_history(void);
+EXPORT	void	readhistory(MYFILE *f);
+LOCAL	void	term_init(void);
+LOCAL	void	tty_init(void);
+LOCAL	void	tty_term(void);
+LOCAL	void	tty_clear(void);
 #ifdef	DO_DEBUG
-LOCAL	void	cdbg		__PR((char *fmt, ...))	__printflike__(1, 2);
+LOCAL	void	cdbg(char *fmt, ...)	__printflike__(1, 2);
 #endif
 
 extern	pid_t	mypgrp;
@@ -300,15 +300,14 @@ LOCAL	unsigned hnumber	= 0;			/* For POSIX numbers */
 #ifdef	notneeded
 LOCAL	int	eof;
 #endif
-EXPORT	BOOL	(*__ign_eof)	__PR((void));
+EXPORT	BOOL	(*__ign_eof)(void);
 
 
 
 /* Begin wide string support routines -------> */
-EXPORT	wchar_t	*makewstr	__PR((wchar_t *s));
+EXPORT	wchar_t	*makewstr(wchar_t *s);
 EXPORT wchar_t *
-makewstr(s)
-	register	wchar_t *s;
+makewstr(register wchar_t *s)
 {
 			wchar_t	*tmp;
 	register	wchar_t	*s1;
@@ -322,14 +321,10 @@ makewstr(s)
 	return (tmp);
 }
 
-LOCAL wchar_t *towcs	__PR((wchar_t *wbuf, size_t bsize, char *s,
-							ssize_t len));
+LOCAL wchar_t *towcs(wchar_t *wbuf, size_t bsize, char *s,
+							ssize_t len);
 LOCAL wchar_t *
-towcs(wbuf, bsize, s, len)
-	wchar_t	*wbuf;
-	size_t	bsize;
-	char	*s;
-	ssize_t	len;
+towcs(wchar_t *wbuf, size_t bsize, char *s, ssize_t len)
 {
 	int	i;
 	int	mlen;
@@ -377,14 +372,10 @@ towcs(wbuf, bsize, s, len)
 	return (wbuf);
 }
 
-LOCAL char *tombs	__PR((char *cbuf, size_t bsize, wchar_t *ws,
-						ssize_t wlen));
+LOCAL char *tombs(char *cbuf, size_t bsize, wchar_t *ws,
+						ssize_t wlen);
 LOCAL char *
-tombs(cbuf, bsize, ws, wlen)
-	char	*cbuf;
-	size_t	bsize;
-	wchar_t	*ws;
-	ssize_t	wlen;
+tombs(char *cbuf, size_t bsize, wchar_t *ws, ssize_t wlen)
 {
 	int	len;
 	wchar_t	*wcp;
@@ -432,7 +423,7 @@ tombs(cbuf, bsize, ws, wlen)
  * Return actual input FILE *
  */
 EXPORT MYFILE *
-getinfile()
+getinfile(void)
 {
 	return (infile);
 }
@@ -442,7 +433,7 @@ getinfile()
  * Return the actual length of the history.
  */
 EXPORT int
-get_histlen()
+get_histlen(void)
 {
 	return (histlen);
 }
@@ -453,8 +444,7 @@ get_histlen()
  * chghistory() gets called when the environment is changed for HISTORY=
  */
 EXPORT void
-chghistory(cp)
-	char	*cp;	/* A string with the new value of the history length */
+chghistory(char *cp)
 {
 	int	n;
 
@@ -473,8 +463,7 @@ chghistory(cp)
  * Change the length of the current history.
  */
 LOCAL void
-changehistory(n)
-	register int	n;
+changehistory(register int n)
 {
 	while (n < no_lines)
 		remove_line(first_line);
@@ -482,10 +471,7 @@ changehistory(n)
 }
 
 EXPORT void
-histrange(firstp, lastp, nextp)
-	unsigned	*firstp;
-	unsigned	*lastp;
-	unsigned	*nextp;
+histrange(unsigned *firstp, unsigned *lastp, unsigned *nextp)
 {
 	/*
 	 * Make it safe against a state where the history is not yet initialized
@@ -503,7 +489,7 @@ histrange(firstp, lastp, nextp)
  * Init the history to the default size.
  */
 EXPORT void
-init_input()
+init_input(void)
 {
 	register char	*p;
 
@@ -533,7 +519,7 @@ init_input()
  * Non interruptable version of getc() from stdio lib.
  */
 EXPORT int
-getnextc()
+getnextc(void)
 {
 	int	c;
 	int	errs = 0;
@@ -578,7 +564,7 @@ again:
  * This allows us to implement cursor key mappings.
  */
 EXPORT int
-nextc()
+nextc(void)
 {
 	register int	c;
 
@@ -598,7 +584,7 @@ nextc()
  * Caution: The Bourne Shell has nextwc() in word.c
  */
 EXPORT int
-_nextwc()
+_nextwc(void)
 {
 	register int	cur_max = MB_CUR_MAX;
 	register int	i;
@@ -630,8 +616,7 @@ _nextwc()
  * Write a single (wide) character to our tty
  */
 LOCAL void
-writec(c)
-	int	c;
+writec(int c)
 {
 	prettyp(c, &buf);
 }
@@ -642,8 +627,7 @@ writec(c)
  * Needed for internal string output like "<EOF>"
  */
 LOCAL void
-_writes(p)
-	register char	*p;
+_writes(register char *p)
 {
 	register BUF	*rb = &buf;
 
@@ -652,8 +636,7 @@ _writes(p)
 }
 
 LOCAL void
-writes(p)
-	char	*p;
+writes(char *p)
 {
 	_writes(p);
 	bflush();
@@ -663,8 +646,7 @@ writes(p)
  * Write a wide character string
  */
 LOCAL void
-_writews(p)
-	register wchar_t	*p;
+_writews(register wchar_t *p)
 {
 	register BUF	*rb = &buf;
 
@@ -673,8 +655,7 @@ _writews(p)
 }
 
 LOCAL void
-writews(p)
-	wchar_t	*p;
+writews(wchar_t *p)
 {
 	_writews(p);
 	bflush();
@@ -688,9 +669,7 @@ writews(p)
  * control character.
  */
 LOCAL void
-prettyp(c, b)
-	register int	c;
-	register BUF	*b;
+prettyp(register int c, register BUF *b)
 {
 	if (iswprint(c) /* || c == '\n' */) {
 		pch(c, b);
@@ -717,7 +696,7 @@ prettyp(c, b)
  * Flush our internal line buffering module.
  */
 LOCAL void
-bflush()
+bflush(void)
 {
 	register BUF *bp = &buf;
 
@@ -733,9 +712,7 @@ bflush()
  * Put a (wide) character into out line buffering module.
  */
 LOCAL void
-pch(c, bp)
-		int	c;
-	register BUF	*bp;
+pch(int c, register BUF *bp)
 {
 		char	cstr[MB_LEN_MAX];
 		int	len;
@@ -765,8 +742,7 @@ pch(c, bp)
  * Simple (wide) putchar() replacement that uses our line buffering.
  */
 LOCAL void
-putch(c)
-	int	c;
+putch(int c)
 {
 	pch(c, &buf);
 }
@@ -776,7 +752,7 @@ putch(c)
  * Ring the bell.
  */
 LOCAL void
-beep()
+beep(void)
 {
 	char	*p = getcurenv("BEEP");
 
@@ -791,8 +767,7 @@ beep()
  * Compute the visible length of a (wide) character.
  */
 LOCAL int
-chlen(c)
-	register int	c;
+chlen(register int c)
 {
 	if (iswprint(c) /* || c == '\n' */) {
 #ifdef	HAVE_WCWIDTH
@@ -813,8 +788,7 @@ chlen(c)
  * Compute the visible length of a wide string.
  */
 LOCAL int
-linelen(s)
-	register wchar_t	*s;
+linelen(register wchar_t *s)
 {
 	register int	len = 0;
 	while (*s)
@@ -827,9 +801,7 @@ linelen(s)
  * Compute the visible difference of two characters in a string.
  */
 LOCAL int
-linediff(a, e)
-	register wchar_t	*a;
-	register wchar_t	*e;
+linediff(register wchar_t *a, register wchar_t *e)
 {
 	register int	diff = 0;
 
@@ -843,8 +815,7 @@ linediff(a, e)
  * Back space cursor by 'n'.
  */
 LOCAL void
-backspace(n)
-	register int	n;
+backspace(register int n)
 {
 	register BUF	*rb = &buf;
 
@@ -858,8 +829,7 @@ backspace(n)
  * Forward space cursor by 'n'. Do this by writing spaces.
  */
 EXPORT void
-space(n)
-	register int	n;
+space(register int n)
 {
 	register BUF	*rb = &buf;
 
@@ -873,8 +843,7 @@ space(n)
  * loescht bis Ende der Zeile
  */
 LOCAL void
-delete(p)
-	register wchar_t	*p;
+delete(register wchar_t *p)
 {
 	register int	len = 0;
 
@@ -888,10 +857,7 @@ delete(p)
  * loescht ein Wort rueckwaerts wie im Terminaltreiber mit ^W
  */
 LOCAL wchar_t *
-clearword(lp, cp, lenp)
-	register wchar_t	*lp;
-	register wchar_t	*cp;
-	unsigned		*lenp;
+clearword(register wchar_t *lp, register wchar_t *cp, unsigned *lenp)
 {
 	register int		dl	= 0;	/* Displayed len of word */
 	register int		wl;		/* Length of word in chars */
@@ -930,9 +896,7 @@ clearword(lp, cp, lenp)
  * loescht die ganze Zeile
  */
 LOCAL void
-clearline(lp, cp)
-	wchar_t	*lp;
-	wchar_t	*cp;
+clearline(wchar_t *lp, wchar_t *cp)
 {
 	backspace(linediff(lp, cp));
 	delete(lp);
@@ -942,9 +906,7 @@ clearline(lp, cp)
  * Fuegt char c bei cp ein.
  */
 LOCAL void
-ins_char(cp, c)
-	register wchar_t	*cp;
-		int		c;
+ins_char(register wchar_t *cp, int c)
 {
 	register wchar_t	*ep = cp;
 
@@ -963,9 +925,7 @@ ins_char(cp, c)
  * Fuegt String s bei cp ein.
  */
 LOCAL wchar_t *
-ins_word(cp, s)
-	register wchar_t	*cp;
-	register wchar_t	*s;
+ins_word(register wchar_t *cp, register wchar_t *s)
 {
 	register wchar_t	*ep = cp;
 	register int		len;
@@ -988,8 +948,7 @@ ins_word(cp, s)
  * loescht Zeichen *cp und stellt dar
  */
 LOCAL void
-del_char(cp)
-	register wchar_t	*cp;
+del_char(register wchar_t *cp)
 {
 	register wchar_t	*p;
 	register int		dl = 0;
@@ -1004,10 +963,7 @@ del_char(cp)
 
 #ifdef	OOO
 LOCAL char *
-new_line(lp, old, new)
-	char		*lp;
-	unsigned	old;
-	unsigned	new;
+new_line(char *lp, unsigned old, unsigned new)
 {
 	register char	*np;
 
@@ -1027,8 +983,7 @@ new_line(lp, old, new)
  * Free a history line Tnode.
  */
 LOCAL void
-free_line(p)
-	register HISTPTR	p;
+free_line(register HISTPTR p)
 {
 	p->h_flags = 0;
 	free(p->h_line);
@@ -1039,7 +994,7 @@ free_line(p)
  * Create a temporary history line template.
  */
 LOCAL HISTPTR
-mktmp()
+mktmp(void)
 {
 	register HISTPTR	tmp;
 
@@ -1064,8 +1019,7 @@ mktmp()
  * Create an editable copy of a history line.
  */
 LOCAL HISTPTR
-hold_line(p)
-	register HISTPTR	p;
+hold_line(register HISTPTR p)
 {
 	register HISTPTR	tmp;
 
@@ -1088,9 +1042,7 @@ hold_line(p)
 }
 
 LOCAL void
-unhold_line(p, op)
-	register HISTPTR	p;	/* copy of hold line */
-	register HISTPTR	op;	/* original hold line */
+unhold_line(register HISTPTR p, register HISTPTR op)
 {
 	if (p == (HISTPTR) NULL)
 		return;
@@ -1109,7 +1061,7 @@ unhold_line(p, op)
 
 #ifdef DEBUG
 LOCAL void
-trace_hist()
+trace_hist(void)
 {
 	register HISTPTR	p;
 
@@ -1125,8 +1077,7 @@ trace_hist()
  * Remove a line from the history list.
  */
 LOCAL HISTPTR
-remove_line(p)
-	register HISTPTR	p;
+remove_line(register HISTPTR p)
 {
 	register HISTPTR	lp;
 	register HISTPTR	np;
@@ -1168,10 +1119,7 @@ remove_line(p)
  * Append a multibyte line to the end of the history list.
  */
 EXPORT void
-append_line(linep, len, pos)
-	char		*linep;
-	unsigned	len;
-	unsigned	pos;
+append_line(char *linep, unsigned len, unsigned pos)
 {
 	wchar_t		wline[512];
 	wchar_t		*wp;
@@ -1191,10 +1139,7 @@ append_line(linep, len, pos)
  * Append a wide character line to the end of the history list.
  */
 EXPORT void
-append_wline(linep, len, pos)
-	wchar_t		*linep;
-	unsigned	len;
-	unsigned	pos;
+append_wline(wchar_t *linep, unsigned len, unsigned pos)
 {
 	register HISTPTR	p;
 	register wchar_t	*lp;
@@ -1242,9 +1187,7 @@ append_wline(linep, len, pos)
  *
  */
 LOCAL void
-append_hline(linep, len)
-	wchar_t	*linep;
-	unsigned len;
+append_hline(wchar_t *linep, unsigned len)
 {
 	register HISTPTR	p = last_line;
 	register wchar_t	*lp;
@@ -1274,8 +1217,7 @@ append_hline(linep, len)
  * Move line p to the end of the history.
  */
 LOCAL void
-move_to_end(p)
-	HISTPTR p;
+move_to_end(HISTPTR p)
 {
 	register HISTPTR lp;
 	register HISTPTR np;
@@ -1313,7 +1255,7 @@ move_to_end(p)
  * lezte Zeile geworden ist.
  */
 LOCAL void
-stripout()
+stripout(void)
 {
 	register HISTPTR	p;
 	register wchar_t	*linep;
@@ -1341,10 +1283,7 @@ stripout()
  * Implement the bsh history search function.
  */
 LOCAL HISTPTR
-match_input(cur_line, tmp_line, up)
-	HISTPTR	cur_line;
-	HISTPTR	tmp_line;
-	BOOL	up;
+match_input(HISTPTR cur_line, HISTPTR tmp_line, BOOL up)
 {
 	static	HISTPTR	match_line = (HISTPTR) NULL;
 		HISTPTR	hp;
@@ -1385,8 +1324,7 @@ fail:
  * match_hist() is called by the parser when !<pattern> is seen.
  */
 EXPORT char *
-match_hist(pattern)
-		char		*pattern;
+match_hist(char *pattern)
 {
 	register HISTPTR	hp;
 		wchar_t		wpattern[32];
@@ -1428,10 +1366,7 @@ match_hist(pattern)
  * Find a line that matches pattern in history.
  */
 LOCAL HISTPTR
-match(cur_line, pattern, up)
-		HISTPTR	cur_line;
-	register wchar_t	*pattern;
-	register BOOL		up;
+match(HISTPTR cur_line, register wchar_t *pattern, register BOOL up)
 {
 	register int		patlen;
 	register int		alt = 0;
@@ -1480,8 +1415,7 @@ match(cur_line, pattern, up)
  * Implementation of basic editing functions.
  */
 LOCAL int
-edit_line(cur_line)
-	HISTPTR cur_line;
+edit_line(HISTPTR cur_line)
 {
 	register int		c;
 	register wchar_t	*lp, *cp;
@@ -1702,9 +1636,7 @@ edit_line(cur_line)
  * Redisplay current line without a leading newline.
  */
 LOCAL void
-_redisp(lp, cp)
-	wchar_t	*lp;
-	wchar_t	*cp;
+_redisp(wchar_t *lp, wchar_t *cp)
 {
 	(void) fprintf(stderr, "%s", iprompt);
 	(void) fflush(stderr);
@@ -1716,9 +1648,7 @@ _redisp(lp, cp)
  * Redisplay current line.
  */
 LOCAL void
-redisp(lp, cp)
-	wchar_t	*lp;
-	wchar_t	*cp;
+redisp(wchar_t *lp, wchar_t *cp)
 {
 	(void) fprintf(stderr, "\r\n");
 	_redisp(lp, cp);
@@ -1729,10 +1659,7 @@ redisp(lp, cp)
  * Insert a string a current cursor position.
  */
 LOCAL wchar_t *
-insert(cp, s, lenp)
-	register wchar_t	*cp;
-	register wchar_t	*s;
-	unsigned		*lenp;
+insert(register wchar_t *cp, register wchar_t *s, unsigned *lenp)
 {
 	*lenp += wcslen(s);
 	writews(s);
@@ -1745,10 +1672,7 @@ insert(cp, s, lenp)
  * Undo last delete(s).
  */
 LOCAL wchar_t *
-undo_del(lp, cp, lenp)
-	register wchar_t	*lp;
-	register wchar_t	*cp;
-	unsigned		*lenp;
+undo_del(register wchar_t *lp, register wchar_t *cp, unsigned *lenp)
 {
 #ifdef	NEW
 	register int	fdellen;
@@ -1766,9 +1690,7 @@ undo_del(lp, cp, lenp)
  * Check whether a wide char code can be found in a narrow char string.
  */
 LOCAL char *
-strwchr(s, c)
-	char	*s;
-	wchar_t	c;
+strwchr(char *s, wchar_t c)
 {
 	while (*s) {
 		if ((*s++ & 0xFF) == c)
@@ -1791,9 +1713,7 @@ LOCAL char xchars[] = " \t\"'<>%|;()&-!#*?\\{}[]^$"; /* Chars that need quoting 
  * Any character that needs quoting is prepended with a '\\'.
  */
 LOCAL wchar_t *
-xpwcs(cp, qoff)
-	wchar_t	*cp;
-	int	qoff;
+xpwcs(wchar_t *cp, int qoff)
 {
 	wchar_t	*ret;
 	wchar_t	*p = &cp[qoff];
@@ -1834,9 +1754,7 @@ xpwcs(cp, qoff)
  * Returns the allocated replacement as wide string.
  */
 LOCAL wchar_t *
-xp_tilde(ns, delp)
-	char	*ns;
-	int	*delp;
+xp_tilde(char *ns, int *delp)
 {
 	struct passwd	*pw;
 	char		*ep = NULL;	/* Keep GCC happy ;-) */
@@ -1883,12 +1801,8 @@ LOCAL char wschars[] = " \t<>%|;()&"; /* Chars that are word separators */
  * Returns pointer with string to insert
  */
 LOCAL wchar_t *
-xp_files(lp, cp, show, multip, delp)
-	register wchar_t	*lp;	/* Begin of current line	*/
-	register wchar_t	*cp;	/* Current cursor position	*/
-		BOOL	show;	/* Show list of multi-results		*/
-		int	*multip; /* Found mult results in non show mode */
-		int	*delp;	/* Chars to delete before cursor	*/
+xp_files(register wchar_t *lp, register wchar_t *cp, BOOL show, int *multip,
+		int *delp)
 {
 	Tnode	*np;
 	Tnode	*l1;
@@ -2105,12 +2019,8 @@ out:
  * Insert expansion result into current line if applicable.
  */
 LOCAL wchar_t *
-exp_files(lpp, cp, lenp, maxlenp, multip)
-	register wchar_t	**lpp;
-	register wchar_t	*cp;
-	unsigned		*lenp;
-	unsigned		*maxlenp;
-		int		*multip;
+exp_files(register wchar_t **lpp, register wchar_t *cp, unsigned *lenp,
+		unsigned *maxlenp, int *multip)
 {
 	wchar_t	*p;
 	int	diff;
@@ -2147,9 +2057,7 @@ exp_files(lpp, cp, lenp, maxlenp, multip)
  * Show filename list (implement file name completion).
  */
 LOCAL void
-show_files(lp, cp)
-	register wchar_t	*lp;
-	register wchar_t	*cp;
+show_files(register wchar_t *lp, register wchar_t *cp)
 {
 		wchar_t		*p;
 
@@ -2164,7 +2072,7 @@ show_files(lp, cp)
  * Get an ESC request
  */
 LOCAL int
-get_request()
+get_request(void)
 {
 	register int c;
 
@@ -2182,11 +2090,8 @@ get_request()
  * Implementation of functions that follow an ESC in an ESC sequence.
  */
 LOCAL wchar_t *
-esc_process(xc, lp, cp, lenp)
-	register int		xc;
-	register wchar_t		*lp;
-	register wchar_t	*cp;
-		unsigned	*lenp;
+esc_process(register int xc, register wchar_t *lp, register wchar_t *cp,
+		unsigned *lenp)
 {
 	register wchar_t	*pp;
 	register int	dl = 0;
@@ -2264,7 +2169,7 @@ esc_process(xc, lp, cp, lenp)
  * Allows only a limited subset if the editing functions.
  */
 LOCAL wchar_t *
-sget_line()
+sget_line(void)
 {
 		wchar_t		*lp;
 		BOOL		edit = TRUE;
@@ -2305,7 +2210,7 @@ sget_line()
  * Allows all editing functions.
  */
 LOCAL wchar_t *
-iget_line()
+iget_line(void)
 {
 	register wchar_t	*lp;
 		wchar_t		*np;
@@ -2423,9 +2328,7 @@ iget_line()
  */
 /* VARARGS1 */
 EXPORT char *
-make_line(f, arg)
-	register int	(*f) __PR((MYFILE *));
-	register MYFILE	*arg;
+make_line(register int (*f)(MYFILE *), register MYFILE *arg)
 {
 	register unsigned	maxl;
 	register unsigned	llen;
@@ -2465,10 +2368,9 @@ make_line(f, arg)
  * Read a line from a file in a way compatible to [is]get_line().
  */
 LOCAL char *
-fread_line(f)
-	MYFILE	*f;
+fread_line(MYFILE *f)
 {
-	extern int	fgetc __PR((MYFILE *));
+	extern int	fgetc(MYFILE *);
 
 	return (make_line(fgetc, f));
 }
@@ -2481,9 +2383,7 @@ fread_line(f)
  * Use sget_line() if input is from tty and promt counter is > 0.
  */
 EXPORT char *
-get_line(n, f)
-	int	n;		/* Prompt index */
-	MYFILE	*f;		/* FILE * to read from */
+get_line(int n, MYFILE *f)
 {
 	if (line_pointer) {
 		free(line_pointer);
@@ -2533,12 +2433,8 @@ get_line(n, f)
  * add {} brackets if we are writing to stdout.
  */
 EXPORT int
-put_history(f, flg, first, last, subst)
-	register MYFILE	*f;
-	register int	flg;
-		int	first;
-		int	last;
-		char	*subst;
+put_history(register MYFILE *f, register int flg, int first, int last,
+		char *subst)
 {
 	register HISTPTR p;
 	register HISTPTR pe = last_line;
@@ -2656,10 +2552,7 @@ put_history(f, flg, first, last, subst)
 }
 
 EXPORT HISTPTR
-_search_history(flg, first, pat)
-	register int	flg;
-		int	first;
-		char	*pat;
+_search_history(register int flg, int first, char *pat)
 {
 	register HISTPTR p;
 	wchar_t		wline[512];
@@ -2707,10 +2600,7 @@ _search_history(flg, first, pat)
 }
 
 EXPORT int
-search_history(flg, first, pat)
-	register int	flg;
-		int	first;
-		char	*pat;
+search_history(register int flg, int first, char *pat)
 {
 	register HISTPTR p = _search_history(flg, first, pat);
 
@@ -2720,10 +2610,7 @@ search_history(flg, first, pat)
 }
 
 EXPORT int
-remove_history(flg, first, pat)
-	register int	flg;
-		int	first;
-		char	*pat;
+remove_history(register int flg, int first, char *pat)
 {
 	register HISTPTR p = _search_history(flg, first, pat);
 
@@ -2738,8 +2625,7 @@ remove_history(flg, first, pat)
 #define	HF_SAVE	1
 
 LOCAL char *
-get_histfname(flag)
-	int	flag;
+get_histfname(int flag)
 {
 	if (hfilename)
 		free(hfilename);
@@ -2764,8 +2650,7 @@ get_histfname(flag)
  * Save the history by writing to ~/.history
  */
 EXPORT void
-save_history(flg)
-	int flg;
+save_history(int flg)
 {
 	MYFILE	*f;
 	char	*hfname;
@@ -2787,7 +2672,7 @@ save_history(flg)
  * Init the history by reading from ~/.history
  */
 EXPORT void
-read_init_history()
+read_init_history(void)
 {
 	MYFILE	*f;
 	char	*hfname;
@@ -2807,8 +2692,7 @@ read_init_history()
  * Used to init history and for source -h
  */
 EXPORT void
-readhistory(f)
-	register MYFILE	*f;
+readhistory(register MYFILE *f)
 {
 #define	BUF_SIZE	8192		/* XXX Dymanic resize ???	*/
 		char	rbuf[BUF_SIZE+1]; /* + space for null byte	*/
@@ -2900,7 +2784,7 @@ LOCAL	char	**tstrs[] = {
 };
 
 LOCAL void
-term_init()
+term_init(void)
 {
 	register char	*np = "keksvevsclcdho";
 	register char	***sp = tstrs;
@@ -2914,17 +2798,17 @@ term_init()
 	LI = tgetnum("li");
 }
 
-#define	f_putch		((int (*)__PR((int)))putch)
+#define	f_putch		((int (*)(int))putch)
 
 LOCAL void
-tty_init()
+tty_init(void)
 {
 	tputs(VS, 0, f_putch);	/* make cursor visible */
 	tputs(KS, 0, f_putch);	/* start keypad transmit mode */
 }
 
 LOCAL void
-tty_term()
+tty_term(void)
 {
 	tputs(VE, 0, f_putch);
 	tputs(KE, 0, f_putch);
@@ -2936,7 +2820,7 @@ tty_term()
  * If this cannot be done, just go to the next line.
  */
 LOCAL void
-tty_clear()
+tty_clear(void)
 {
 	/* algorithm from libeditline */
 	if (CL)
@@ -2957,26 +2841,15 @@ tty_clear()
  * Do formatted debugging output to the console
  */
 /* PRINTFLIKE1 */
-#ifdef	PROTOTYPES
 LOCAL void
 cdbg(char *fmt, ...)
-#else
-LOCAL void
-cdbg(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	char	lbuf[1024];
 	va_list	args;
 	static	int	f;
 	int	len;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 #ifdef	HAVE_VSNPRINTF
 	len = vsnprintf(lbuf, sizeof (lbuf), fmt, args);
 #else

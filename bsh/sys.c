@@ -92,32 +92,29 @@ extern	int	ex_status;
 extern	int	do_status;
 extern	int	firstsh;
 
-EXPORT	void	start		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	pid_t	shfork		__PR((int flag));
-EXPORT	void	pset		__PR((pid_t child, int flag));
-EXPORT	void	block_sigs	__PR((void));
-EXPORT	void	unblock_sigs	__PR((void));
-LOCAL	void	psigsetup	__PR((int flag));
-LOCAL	void	csigsetup	__PR((int flag));
-LOCAL	void	ppgrpsetup	__PR((pid_t child, int flag));
-LOCAL	void	cpgrpsetup	__PR((pid_t child, int flag));
-EXPORT	int	ewait		__PR((pid_t child, int flag));
-EXPORT	int	fexec		__PR((char **path, char *name, FILE *in, FILE *out, FILE *err, char **av, char **env));
-LOCAL	void	fdmove		__PR((int fd1, int fd2));
-LOCAL	BOOL	is_binary	__PR((char *name));
-EXPORT	char	*_findinpath	__PR((char *name, int mode, BOOL plain_file));
+EXPORT	void	start(Argvec * vp, FILE ** std, int flag);
+EXPORT	pid_t	shfork(int flag);
+EXPORT	void	pset(pid_t child, int flag);
+EXPORT	void	block_sigs(void);
+EXPORT	void	unblock_sigs(void);
+LOCAL	void	psigsetup(int flag);
+LOCAL	void	csigsetup(int flag);
+LOCAL	void	ppgrpsetup(pid_t child, int flag);
+LOCAL	void	cpgrpsetup(pid_t child, int flag);
+EXPORT	int	ewait(pid_t child, int flag);
+EXPORT	int	fexec(char **path, char *name, FILE *in, FILE *out, FILE *err, char **av, char **env);
+LOCAL	void	fdmove(int fd1, int fd2);
+LOCAL	BOOL	is_binary(char *name);
+EXPORT	char	*_findinpath(char *name, int mode, BOOL plain_file);
 
 #ifdef	HAVE_WAITID
-LOCAL	void	ruget		__PR((struct rusage *rup));
-LOCAL	void	ruadd		__PR((struct rusage *ru, struct rusage *ru2));
-LOCAL	void	rusub		__PR((struct rusage *ru, struct rusage *ru2));
+LOCAL	void	ruget(struct rusage *rup);
+LOCAL	void	ruadd(struct rusage *ru, struct rusage *ru2);
+LOCAL	void	rusub(struct rusage *ru, struct rusage *ru2);
 #endif
 
 EXPORT void
-start(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+start(Argvec *vp, FILE *std[], int flag)
 {
 	register int	i = 0;
 		char	*path = NULL;
@@ -183,8 +180,7 @@ start(vp, std, flag)
 
 
 EXPORT pid_t
-shfork(flag)
-	int	flag;
+shfork(int flag)
 {
 	int	i = 0;
 	pid_t	child;
@@ -209,15 +205,8 @@ shfork(flag)
 /*
  * Set up Parent/Child process signals / process groups
  */
-#ifdef	PROTOTYPES
 EXPORT void
 pset(pid_t child, int flag)
-#else
-EXPORT void
-pset(child, flag)
-	pid_t	child;
-	int	flag;
-#endif
 {
 	if (child != 0) {			/* Papa */
 
@@ -236,7 +225,7 @@ pset(child, flag)
 }
 
 EXPORT void
-block_sigs()
+block_sigs(void)
 {
 #ifdef	SVR4
 	sighold(SIGINT);
@@ -244,7 +233,7 @@ block_sigs()
 }
 
 EXPORT void
-unblock_sigs()
+unblock_sigs(void)
 {
 #ifdef	SVR4
 	sigrelse(SIGINT);
@@ -255,8 +244,7 @@ unblock_sigs()
  * Parent signal setup
  */
 LOCAL void
-psigsetup(flag)
-	int	flag;
+psigsetup(int flag)
 {
 	extern	int	qflg;
 
@@ -288,8 +276,7 @@ psigsetup(flag)
  * Child signal setup
  */
 LOCAL void
-csigsetup(flag)
-	int	flag;
+csigsetup(int flag)
 {
 	sigtype	sig2;
 	sigtype	sig3;
@@ -316,15 +303,8 @@ csigsetup(flag)
 /*
  * Parent process group setup
  */
-#ifdef	PROTOTYPES
 LOCAL void
 ppgrpsetup(pid_t child, int flag)
-#else
-LOCAL void
-ppgrpsetup(child, flag)
-	pid_t	child;
-	int	flag;
-#endif
 {
 #ifdef	JOBCONTROL
 	if (flag & NOPGRP)
@@ -348,15 +328,8 @@ if (!(flag & BGRND))
 /*
  * Child process group setup
  */
-#ifdef	PROTOTYPES
 LOCAL void
 cpgrpsetup(pid_t child, int flag)
-#else
-LOCAL void
-cpgrpsetup(child, flag)
-	pid_t	child;
-	int	flag;
-#endif
 {
 	int	i;
 #ifdef	HAVE_USLEEP
@@ -420,15 +393,8 @@ cpgrpsetup(child, flag)
 #endif	/* JOBCONTROL */
 }
 
-#ifdef	PROTOTYPES
 EXPORT int
 ewait(pid_t child, int flag)
-#else
-EXPORT int
-ewait(child, flag)
-	pid_t	child;
-	int	flag;
-#endif
 {
 	pid_t died;
 #ifdef	HAVE_WAITID
@@ -654,14 +620,8 @@ printf("ewait: returning %x (%d)\n", status.type, status.type);
 #endif
 
 EXPORT int
-fexec(path, name, in, out, err, av, env)
-		char	**path;
-	register char	*name;
-		FILE	*in;
-		FILE	*out;
-		FILE	*err;
-		char	*av[];
-		char	*env[];
+fexec(char **path, register char *name, FILE *in, FILE *out, FILE *err,
+		char *av[], char *env[])
 {
 	register char	*pathlist;
 	register char	*tmp;
@@ -791,9 +751,7 @@ fexec(path, name, in, out, err, av, env)
 #ifndef	set_child_standard_fds
 
 LOCAL void
-fdmove(fd1, fd2)
-	int	fd1;
-	int	fd2;
+fdmove(int fd1, int fd2)
 {
 	close(fd2);
 #ifdef	F_DUPFD
@@ -819,8 +777,7 @@ fdmove(fd1, fd2)
 #ifndef	NMAGIC	/*XXX Elf & Coff ???*/
 
 LOCAL BOOL
-is_binary(name)
-	char	*name;
+is_binary(char *name)
 {
 	int		f = open(name, O_RDONLY);
 	unsigned char	c = ' ';
@@ -835,8 +792,7 @@ is_binary(name)
 #else
 
 LOCAL BOOL
-is_binary(name)
-	char	*name;
+is_binary(char *name)
 {
 	int	f = open(name, O_RDONLY);
 	struct	exec x;
@@ -861,10 +817,7 @@ is_binary(name)
  * instead of getenv().
  */
 EXPORT char *
-_findinpath(name, mode, plain_file)
-	char	*name;
-	int	mode;
-	BOOL	plain_file;
+_findinpath(char *name, int mode, BOOL plain_file)
 {
 	char	*pathlist;
 	char	*p1;
@@ -918,8 +871,7 @@ _findinpath(name, mode, plain_file)
 /*--------------------------------------------------------------------------*/
 #ifdef	HAVE_WAITID
 LOCAL void
-ruget(rup)
-	struct rusage	*rup;
+ruget(struct rusage *rup)
 {
 	struct rusage	ruc;
 
@@ -929,9 +881,7 @@ ruget(rup)
 }
 
 LOCAL void
-ruadd(ru, ru2)
-	struct rusage	*ru;
-	struct rusage	*ru2;
+ruadd(struct rusage *ru, struct rusage *ru2)
 {
 	timeradd(&ru->ru_utime, &ru2->ru_utime);
 	timeradd(&ru->ru_stime, &ru2->ru_stime);
@@ -960,9 +910,7 @@ ruadd(ru, ru2)
 }
 
 LOCAL void
-rusub(ru, ru2)
-	struct rusage	*ru;
-	struct rusage	*ru2;
+rusub(struct rusage *ru, struct rusage *ru2)
 {
 	timersub(&ru->ru_utime, &ru2->ru_utime);
 	timersub(&ru->ru_stime, &ru2->ru_stime);

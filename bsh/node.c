@@ -30,21 +30,18 @@ static	UConst char sccsid[] =
 #include "strsubs.h"
 #include <schily/stdlib.h>
 
-EXPORT	Tnode*	allocnode	__PR((long type, Tnode *lp, Tnode *rp));
-EXPORT	void	freetree	__PR((Tnode *np));
-EXPORT	Argvec*	allocvec	__PR((int len));
-EXPORT	void	freevec		__PR((Argvec *vp));
-EXPORT	int	listlen		__PR((Tnode *lp));
-EXPORT	void	printtree	__PR((FILE *f, Tnode *cmd));
-EXPORT	void	printio		__PR((FILE *f, Tnode *cmd));
-EXPORT	void	_printio	__PR((FILE *f, long type));
-EXPORT	void	printstring	__PR((FILE *f, Tnode *cmd));
+EXPORT	Tnode*	allocnode(long type, Tnode *lp, Tnode *rp);
+EXPORT	void	freetree(Tnode *np);
+EXPORT	Argvec*	allocvec(int len);
+EXPORT	void	freevec(Argvec *vp);
+EXPORT	int	listlen(Tnode *lp);
+EXPORT	void	printtree(FILE *f, Tnode *cmd);
+EXPORT	void	printio(FILE *f, Tnode *cmd);
+EXPORT	void	_printio(FILE *f, long type);
+EXPORT	void	printstring(FILE *f, Tnode *cmd);
 
 EXPORT Tnode *
-allocnode(type, lp, rp)
-	long	type;
-	Tnode	*lp;
-	Tnode	*rp;
+allocnode(long type, Tnode *lp, Tnode *rp)
 {
 	register Tnode *np;
 
@@ -80,8 +77,7 @@ allocnode(type, lp, rp)
 }
 
 EXPORT void
-freetree(np)
-	register Tnode *np;
+freetree(register Tnode *np)
 {
 	if (np) {
 		switch ((int)ntype(np)) {
@@ -121,8 +117,7 @@ freetree(np)
 }
 
 EXPORT Argvec *
-allocvec(len)
-	int	len;
+allocvec(int len)
 {
 	register Argvec	*vp;
 
@@ -147,8 +142,7 @@ allocvec(len)
 }
 
 EXPORT void
-freevec(vp)
-	register Argvec	*vp;
+freevec(register Argvec *vp)
 {
 	register char	**t;
 
@@ -158,8 +152,7 @@ freevec(vp)
 }
 
 EXPORT int
-listlen(lp)
-	register Tnode	*lp;
+listlen(register Tnode *lp)
 {
 	register int	i;
 
@@ -171,9 +164,7 @@ listlen(lp)
 #ifdef	INTERACTIVE
 
 EXPORT void
-printtree(f, cmd)
-	register FILE	*f;
-	register Tnode	*cmd;
+printtree(register FILE *f, register Tnode *cmd)
 {
 	while (cmd != (Tnode *) NULL) {
 		switch ((int)ntype(cmd)) {
@@ -227,9 +218,7 @@ printtree(f, cmd)
 
 
 EXPORT void
-printio(f, cmd)
-	FILE	*f;
-	Tnode	*cmd;
+printio(FILE *f, Tnode *cmd)
 {
 	_printio(f, cmd->tn_type);
 	if (ntype(cmd) != IDUP && ntype(cmd) != ODUP)
@@ -237,9 +226,7 @@ printio(f, cmd)
 }
 
 EXPORT void
-_printio(f, type)
-	FILE	*f;
-	long	type;
+_printio(FILE *f, long type)
 {
 	int	fd = (type >> 24) & 0xFF;
 	int	fd2 = (type >> 16) & 0xFF;
@@ -256,9 +243,7 @@ _printio(f, type)
 
 
 EXPORT void
-printstring(f, cmd)
-		FILE	*f;
-	register Tnode	*cmd;
+printstring(FILE *f, register Tnode *cmd)
 {
 #ifdef	NODE_DEBUG
 	error("qtype %lX '%s\n", quotetype(cmd), cmd->tn_left.tn_str);

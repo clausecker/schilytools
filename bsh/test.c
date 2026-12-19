@@ -64,36 +64,33 @@ LOCAL	Argvec	*tvp	= 0;
 
 #define	exp2	_exp2	/* Some compilers do not like exp2() */
 
-EXPORT	void	bcompute	__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	btest		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bexpr		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	BOOL	test		__PR((Argvec * vp, FILE ** std));
-LOCAL	char	*getarg		__PR((BOOL flg));
-LOCAL	int	getiarg		__PR((BOOL flg));
-LOCAL	void	ungetarg	__PR((void));
-LOCAL	int	expr		__PR((void));
-LOCAL	int	exp0		__PR((void));
-LOCAL	int	exp1		__PR((void));
-LOCAL	int	exp2		__PR((void));
-LOCAL	int	expn		__PR((void));
-LOCAL	int	ass_expr	__PR((char *name, char *op, int y));
-LOCAL	BOOL	access_ok	__PR((char *name, int mode));
-LOCAL	BOOL	fattr		__PR((char *name, int type));
-LOCAL	BOOL	ftype		__PR((char *name, int type));
-EXPORT	BOOL	is_dir		__PR((char *name));
-LOCAL	BOOL	fowner		__PR((char *name, int owner));
-LOCAL	BOOL	fgroup		__PR((char *name, int group));
-LOCAL	off_t	fsize		__PR((char *name));
-LOCAL	BOOL	isttyf		__PR((int i));
-LOCAL	int	lstatat		__PR((char *name, struct stat *buf, int flag));
-LOCAL	void	expr_syntax	__PR((char *fmt, ...));
+EXPORT	void	bcompute(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	btest(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bexpr(Argvec * vp, FILE ** std, int flag);
+EXPORT	BOOL	test(Argvec * vp, FILE ** std);
+LOCAL	char	*getarg(BOOL flg);
+LOCAL	int	getiarg(BOOL flg);
+LOCAL	void	ungetarg(void);
+LOCAL	int	expr(void);
+LOCAL	int	exp0(void);
+LOCAL	int	exp1(void);
+LOCAL	int	exp2(void);
+LOCAL	int	expn(void);
+LOCAL	int	ass_expr(char *name, char *op, int y);
+LOCAL	BOOL	access_ok(char *name, int mode);
+LOCAL	BOOL	fattr(char *name, int type);
+LOCAL	BOOL	ftype(char *name, int type);
+EXPORT	BOOL	is_dir(char *name);
+LOCAL	BOOL	fowner(char *name, int owner);
+LOCAL	BOOL	fgroup(char *name, int group);
+LOCAL	off_t	fsize(char *name);
+LOCAL	BOOL	isttyf(int i);
+LOCAL	int	lstatat(char *name, struct stat *buf, int flag);
+LOCAL	void	expr_syntax(char *fmt, ...);
 
 /* ARGSUSED */
 EXPORT void
-bcompute(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bcompute(Argvec *vp, FILE *std[], int flag)
 {
 	fprintf(std[2], "compute obsolete use 'test' or '@'.\n");
 	test(vp, std);
@@ -101,20 +98,14 @@ bcompute(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-btest(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+btest(Argvec *vp, FILE *std[], int flag)
 {
 	test(vp, std);
 }
 
 /* ARGSUSED */
 EXPORT void
-bexpr(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bexpr(Argvec *vp, FILE *std[], int flag)
 {
 		char	buf[12];
 		jmps_t	exprjmp;
@@ -136,9 +127,7 @@ bexpr(vp, std, flag)
 }
 
 EXPORT BOOL
-test(vp, std)
-	Argvec	*vp;
-	FILE	*std[];
+test(Argvec *vp, FILE *std[])
 {
 		jmps_t	testjmp;
 	register int	ac;
@@ -161,8 +150,7 @@ test(vp, std)
 }
 
 LOCAL char *
-getarg(flg)
-	BOOL	flg;
+getarg(BOOL flg)
 {
 	if (tac-- <= 0) {
 		if (flg) {
@@ -176,8 +164,7 @@ getarg(flg)
 
 /* ARGSUSED */
 LOCAL int
-getiarg(flg)
-	BOOL	flg;
+getiarg(BOOL flg)
 {
 	int	i;
 
@@ -188,13 +175,13 @@ getiarg(flg)
 
 
 LOCAL void
-ungetarg()
+ungetarg(void)
 {
 	tac++, tav--;
 }
 
 LOCAL int
-expr()
+expr(void)
 {
 	int	x;
 	char	*op;
@@ -206,7 +193,7 @@ expr()
 }
 
 LOCAL int
-exp0()
+exp0(void)
 {
 	int	x;
 	char	*op;
@@ -223,7 +210,7 @@ exp0()
 }
 
 LOCAL int
-exp1()
+exp1(void)
 {
 	int	x;
 	char	*op;
@@ -240,7 +227,7 @@ exp1()
 }
 
 LOCAL int
-exp2()
+exp2(void)
 {
 
 	if (streql(getarg(0), "!"))
@@ -250,7 +237,7 @@ exp2()
 }
 
 LOCAL int
-expn()
+expn(void)
 {
 	register char	*a;
 	register char	*op;
@@ -408,10 +395,7 @@ expn()
 }
 
 LOCAL int
-ass_expr(name, op, y)
-		char	*name;
-	register char	*op;
-		int	y;
+ass_expr(char *name, register char *op, int y)
 {
 		char	*val;
 		int	x;
@@ -444,17 +428,13 @@ ass_expr(name, op, y)
 }
 
 LOCAL BOOL
-access_ok(name, mode)
-	char	*name;
-	int	mode;
+access_ok(char *name, int mode)
 {
 	return (access(name, mode) == 0 ? TRUE : FALSE);
 }
 
 LOCAL BOOL
-fattr(name, type)
-	char	*name;
-	int	type;
+fattr(char *name, int type)
 {
 	struct	stat	buf;
 
@@ -464,9 +444,7 @@ fattr(name, type)
 }
 
 LOCAL BOOL
-ftype(name, type)
-	char	*name;
-	int	type;
+ftype(char *name, int type)
 {
 	struct	stat	buf;
 
@@ -476,8 +454,7 @@ ftype(name, type)
 }
 
 EXPORT BOOL
-is_dir(name)
-	char	*name;
+is_dir(char *name)
 {
 /*	return (ftype(name, S_IFDIR));*/
 
@@ -489,9 +466,7 @@ is_dir(name)
 }
 
 LOCAL BOOL
-fowner(name, owner)
-	char	*name;
-	int	owner;
+fowner(char *name, int owner)
 {
 	struct	stat	buf;
 
@@ -501,9 +476,7 @@ fowner(name, owner)
 }
 
 LOCAL BOOL
-fgroup(name, group)
-	char	*name;
-	int	group;
+fgroup(char *name, int group)
 {
 	struct	stat	buf;
 
@@ -513,8 +486,7 @@ fgroup(name, group)
 }
 
 LOCAL off_t
-fsize(name)
-	char	*name;
+fsize(char *name)
 {
 	struct	stat	buf;
 
@@ -524,17 +496,13 @@ fsize(name)
 }
 
 LOCAL BOOL
-isttyf(i)
-	int	i;
+isttyf(int i)
 {
 	return ((i < 0 || i > 2) ? FALSE : isatty(fdown(tstd[i])));
 }
 
 LOCAL int
-lstatat(name, buf, flag)
-	char		*name;
-	struct stat	*buf;
-	int		flag;
+lstatat(char *name, struct stat *buf, int flag)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;
@@ -562,23 +530,12 @@ lstatat(name, buf, flag)
 }
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 LOCAL void
 expr_syntax(char *fmt, ...)
-#else
-LOCAL void
-expr_syntax(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	fprintf(tstd[2], "%s: %r\n", tvp->av_av[0], fmt, args);
 	va_end(args);
 	busage(tvp, tstd);

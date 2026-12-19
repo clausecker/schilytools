@@ -16,20 +16,20 @@
  * file and include the License file CDDL.Schily.txt from this distribution.
  */
 
-extern	void	blimit		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	prtime		__PR((FILE **std, long sec, long usec));
-extern	void	getpruself	__PR((struct rusage *prusage));
-extern	void	getpruchld	__PR((struct rusage *prusage));
-extern	void	btime		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	inittime	__PR((void));
-extern	void	setstime	__PR((void));
-extern	void	prtimes		__PR((FILE **std, struct rusage *prusage));
-extern	void	rusagesub	__PR((struct rusage *pru1, struct rusage *pru2));
-extern	void	rusageadd	__PR((struct rusage *pru1, struct rusage *pru2));
+extern	void	blimit(Argvec *vp, FILE **std, int flag);
+extern	void	prtime(FILE **std, long sec, long usec);
+extern	void	getpruself(struct rusage *prusage);
+extern	void	getpruchld(struct rusage *prusage);
+extern	void	btime(Argvec *vp, FILE **std, int flag);
+extern	void	inittime(void);
+extern	void	setstime(void);
+extern	void	prtimes(FILE **std, struct rusage *prusage);
+extern	void	rusagesub(struct rusage *pru1, struct rusage *pru2);
+extern	void	rusageadd(struct rusage *pru1, struct rusage *pru2);
 
 /*
  * in getrusage.c
  */
 #ifndef	HAVE_GETRUSAGE
-extern	int	getrusage	__PR((int who, struct rusage *rusage));
+extern	int	getrusage(int who, struct rusage *rusage);
 #endif

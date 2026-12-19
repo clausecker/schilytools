@@ -36,18 +36,12 @@ struct proc {
 
 struct proc *procs;
 
-EXPORT	struct proc * newproc	__PR((pid_t pid));
-EXPORT	struct proc * findproc	__PR((pid_t pid));
-EXPORT	void		exitproc __PR((pid_t pid));
+EXPORT	struct proc * newproc(pid_t pid);
+EXPORT	struct proc * findproc(pid_t pid);
+EXPORT	void		exitproc(pid_t pid);
 
-#ifdef	PROTOTYPES
 EXPORT struct proc *
 newproc(pid_t pid)
-#else
-EXPORT struct proc *
-newproc(pid)
-	pid_t	pid;
-#endif
 {
 	struct proc *pp = findproc(pid);
 
@@ -63,14 +57,8 @@ newproc(pid)
 	return (pp);
 }
 
-#ifdef	PROTOTYPES
 EXPORT struct proc *
 findproc(pid_t pid)
-#else
-EXPORT struct proc *
-findproc(pid)
-	pid_t	pid;
-#endif
 {
 	struct proc *pp = procs;
 
@@ -82,14 +70,8 @@ findproc(pid)
 	return (pp);
 }
 
-#ifdef	PROTOTYPES
 EXPORT void
 exitproc(pid_t pid)
-#else
-EXPORT void
-exitproc(pid)
-	pid_t	pid;
-#endif
 {
 	struct proc *tp = findproc(pid);
 	struct proc *pp = procs;

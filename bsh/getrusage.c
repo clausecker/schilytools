@@ -43,7 +43,7 @@ static	UConst char sccsid[] =
 /*#undef	HAVE_GETRUSAGE*/
 
 #ifndef	HAVE_GETRUSAGE
-EXPORT	int	getrusage	__PR((int who, struct rusage *rusage));
+EXPORT	int	getrusage(int who, struct rusage *rusage);
 #endif
 
 #ifndef	HAVE_GETRUSAGE
@@ -51,9 +51,7 @@ EXPORT	int	getrusage	__PR((int who, struct rusage *rusage));
  * XXX who wird nicht untersteutzt!
  */
 EXPORT int
-getrusage(who,  rusage)
-	int		who;
-	struct rusage	*rusage;
+getrusage(int who, struct rusage *rusage)
 {
 #if	defined(PIOCUSAGE) || _STRUCTURED_PROC == 1
 	int		f;
@@ -138,7 +136,7 @@ getrusage(who,  rusage)
 #define	NEED_CLOCK2TV
 	{
 		struct tms	tms;
-	LOCAL	void clock2tv	__PR((clock_t t, struct timeval *tp));
+	LOCAL	void clock2tv(clock_t t, struct timeval *tp);
 
 		times(&tms);
 
@@ -160,9 +158,7 @@ getrusage(who,  rusage)
 #endif
 
 LOCAL void
-clock2tv(t, tp)
-	clock_t		t;
-	struct timeval	*tp;
+clock2tv(clock_t t, struct timeval *tp)
 {
 	int _hz = HZ;	/* HZ may be a macro to a sysconf() call */
 

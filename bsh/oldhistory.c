@@ -36,27 +36,27 @@ extern Tnode *lastcmd;
 extern Tnode **cur_base;
 extern int history;
 
-EXPORT	int	high_hist	__PR((void));
-EXPORT	BOOL	treeequal	__PR((Tnode *cmd, Tnode *ocmd));
-EXPORT	void	h_append	__PR((Tnode *cmd));
-EXPORT	void	lr_used		__PR((int nr));
-LOCAL	char	*treestring	__PR((Tnode *cmd, char *string));
-LOCAL	char	*sprintstring	__PR((char *string, Tnode *cmd));
-EXPORT	void	printtree	__PR((FILE *f, Tnode *cmd));
-LOCAL	Tnode	*stringtree	__PR((char *string));
-LOCAL	char	*nextwd		__PR((char *line, char *word));
-LOCAL	int	strmatch	__PR((char *pline, char *string));
-LOCAL	void	get_str		__PR((char *));
-LOCAL	char 	*getsub		__PR((int del, char *line, char *ret));
-EXPORT	void	phistory	__PR((BOOL));
-LOCAL	BOOL	ehist		__PR((Tnode **));
-EXPORT	void	hi_list		__PR((FILE *));
-EXPORT	BOOL	sethistory	__PR((char *));
-EXPORT	void	inithistory	__PR((void));
-LOCAL	void	clearhistory	__PR((void));
+EXPORT	int	high_hist(void);
+EXPORT	BOOL	treeequal(Tnode *cmd, Tnode *ocmd);
+EXPORT	void	h_append(Tnode *cmd);
+EXPORT	void	lr_used(int nr);
+LOCAL	char	*treestring(Tnode *cmd, char *string);
+LOCAL	char	*sprintstring(char *string, Tnode *cmd);
+EXPORT	void	printtree(FILE *f, Tnode *cmd);
+LOCAL	Tnode	*stringtree(char *string);
+LOCAL	char	*nextwd(char *line, char *word);
+LOCAL	int	strmatch(char *pline, char *string);
+LOCAL	void	get_str(char *);
+LOCAL	char 	*getsub(int del, char *line, char *ret);
+EXPORT	void	phistory(BOOL);
+LOCAL	BOOL	ehist(Tnode **);
+EXPORT	void	hi_list(FILE *);
+EXPORT	BOOL	sethistory(char *);
+EXPORT	void	inithistory(void);
+LOCAL	void	clearhistory(void);
 
 EXPORT int
-high_hist()
+high_hist(void)
 {
 	int i, ret;
 
@@ -68,9 +68,7 @@ high_hist()
 }
 
 EXPORT BOOL
-treeequal(cmd, ocmd)
-	Tnode	*cmd;
-	Tnode	*ocmd;
+treeequal(Tnode *cmd, Tnode *ocmd)
 {
 	char str1[512], str2[512];
 
@@ -80,8 +78,7 @@ treeequal(cmd, ocmd)
 }
 
 EXPORT void
-h_append(cmd)
-	Tnode	*cmd;
+h_append(Tnode *cmd)
 {
 	int i, max;
 
@@ -97,8 +94,7 @@ h_append(cmd)
 }
 
 EXPORT void
-lr_used(nr)
-	int	nr;
+lr_used(int nr)
 {
 	int i, max;
 	Tnode *cbase;
@@ -111,9 +107,7 @@ lr_used(nr)
 }
 
 LOCAL char *
-treestring(cmd, string)
-	Tnode	*cmd;
-	char	*string;
+treestring(Tnode *cmd, char *string)
 {
 	while (cmd != (Tnode *) NULL) {
 		switch ((int)ntype(cmd)) {
@@ -175,9 +169,7 @@ treestring(cmd, string)
 
 
 LOCAL char *
-sprintstring(string, cmd)
-	register char	*string;
-	register Tnode	*cmd;
+sprintstring(register char *string, register Tnode *cmd)
 {
 	register char	*s;
 
@@ -209,9 +201,7 @@ sprintstring(string, cmd)
 
 
 EXPORT void
-printtree(f, cmd)
-	FILE	*f;
-	Tnode	*cmd;
+printtree(FILE *f, Tnode *cmd)
 {
 	char str[512];
 
@@ -220,8 +210,7 @@ printtree(f, cmd)
 }
 
 LOCAL Tnode *
-stringtree(string)
-	char *string;
+stringtree(char *string)
 {
 	Tnode *ptr;
 
@@ -231,9 +220,7 @@ stringtree(string)
 }
 
 LOCAL char *
-nextwd(line, word)
-	char	*line;
-	char	*word;
+nextwd(char *line, char *word)
 {
 /*
  * gets next word from line, puts line into word, terminated by nullbyte
@@ -261,9 +248,7 @@ nextwd(line, word)
 }
 
 LOCAL int
-strmatch(pline, string)
-	char	*pline;
-	char	*string;
+strmatch(char *pline, char *string)
 {
 	char *blankp, *blankw, *flg, pattern[100], word[100];
 	BOOL found;
@@ -296,8 +281,7 @@ strmatch(pline, string)
 }
 
 LOCAL void
-get_str(str)
-	char	*str;
+get_str(char *str)
 {
 	register char	c;
 
@@ -307,10 +291,7 @@ get_str(str)
 }
 
 LOCAL char *
-getsub(del, line, ret)
-	char	del;
-	char	*line;
-	char	*ret;
+getsub(int del, char *line, char *ret)
 {
 	while (*line != del && *line != 0)
 		*ret++ = *line++;
@@ -321,8 +302,7 @@ getsub(del, line, ret)
 }
 
 EXPORT void
-phistory(edit)
-	BOOL	edit;
+phistory(BOOL edit)
 {
 	char	*name, string[512], exflg;
 	Tnode	*cbase;
@@ -370,8 +350,7 @@ phistory(edit)
 }
 
 LOCAL BOOL
-ehist(base)
-	Tnode	**base;
+ehist(Tnode **base)
 {
 	char *cmdlin, edline[80], pattern[80], rep[80];
 	char *ptr, *ptr3, *tmp, *edptr, del;
@@ -468,8 +447,7 @@ ehist(base)
 }
 
 EXPORT void
-hi_list(f)
-	FILE	*f;
+hi_list(FILE *f)
 {
 /* print history */
 
@@ -488,8 +466,7 @@ hi_list(f)
 }
 
 EXPORT BOOL
-sethistory(p)
-	char	*p;
+sethistory(char *p)
 {
 /* set history, if not already set (except for value zero) */
 
@@ -525,7 +502,7 @@ sethistory(p)
 }
 
 EXPORT void
-inithistory()
+inithistory(void)
 {
 	char	*p;
 	int	n;
@@ -544,7 +521,7 @@ inithistory()
 }
 
 LOCAL void
-clearhistory()
+clearhistory(void)
 {
 /* initialize history with 0 */
 
@@ -553,8 +530,7 @@ clearhistory()
 }
 
 EXPORT void
-readhistory(f)
-	FILE	*f;
+readhistory(FILE *f)
 {
 }
 
@@ -565,9 +541,7 @@ extern	int	delim;
 
 /* VARARGS1 */
 EXPORT char *
-make_line(f, arg)
-	register int	(*f) __PR((FILE *));
-	register FILE	*arg;
+make_line(register int (*f)(FILE *), register FILE *arg)
 {
 	register unsigned	maxl;
 	register unsigned	llen;

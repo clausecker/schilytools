@@ -63,25 +63,25 @@ extern	int	ttyflg;
 #endif
 extern	int	delim;
 
-EXPORT	void	push		__PR((int id));
-EXPORT	void	freestack	__PR((void));
-LOCAL	int	pop		__PR((void));
-LOCAL	void	dec_level	__PR((void));
-EXPORT	char	*cons_args	__PR((Argvec * vp, int n));
-LOCAL	char	*growline	__PR((char *s1, char *s2));
-LOCAL	char	*gnextline	__PR((void));
-LOCAL	int	readloop	__PR((Argvec * vp, int stopc));
-LOCAL	void	freeup		__PR((void));
-LOCAL	int	parseuntil	__PR((int task, int ilev, FILE ** std, char **vpp));
-LOCAL	BOOL	makevec		__PR((char **vec, va_list args));
-LOCAL	int	skipuntil	__PR((int ilev, ...));
-LOCAL	int	execuntil	__PR((FILE ** std, int ilev, ...));
-LOCAL	void	not_found	__PR((FILE * fp, char *name));
-EXPORT	void	bif		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bfor		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bloop		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bread		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bswitch		__PR((Argvec * vp, FILE ** std, int flag));
+EXPORT	void	push(int id);
+EXPORT	void	freestack(void);
+LOCAL	int	pop(void);
+LOCAL	void	dec_level(void);
+EXPORT	char	*cons_args(Argvec * vp, int n);
+LOCAL	char	*growline(char *s1, char *s2);
+LOCAL	char	*gnextline(void);
+LOCAL	int	readloop(Argvec * vp, int stopc);
+LOCAL	void	freeup(void);
+LOCAL	int	parseuntil(int task, int ilev, FILE ** std, char **vpp);
+LOCAL	BOOL	makevec(char **vec, va_list args);
+LOCAL	int	skipuntil(int ilev, ...);
+LOCAL	int	execuntil(FILE ** std, int ilev, ...);
+LOCAL	void	not_found(FILE * fp, char *name);
+EXPORT	void	bif(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bfor(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bloop(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bread(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bswitch(Argvec * vp, FILE ** std, int flag);
 
 int		level = 0,			/* Achtung !!!!		   */
 		idsp = 0,			/* alle statischen Variablen */
@@ -94,8 +94,7 @@ MSTK		firstp = (MSTK) NULL,		/* Wichtig, falls neue	   */
 
 #ifdef	OOO
 EXPORT void
-push(id)
-	int	id;
+push(int id)
 {
 	int	*np;
 	size_t	newidlen;
@@ -114,8 +113,7 @@ push(id)
 }
 #else
 EXPORT void
-push(id)
-	int	id;
+push(int id)
 {
 	if (idlen == idsp) {
 		idlen += QUANT;
@@ -129,7 +127,7 @@ push(id)
 #endif
 
 EXPORT void
-freestack()
+freestack(void)
 {
 	free((char *) idstack);
 	idstack = (int *) 0;
@@ -138,7 +136,7 @@ freestack()
 }
 
 LOCAL int
-pop()
+pop(void)
 {
 	int	id;
 
@@ -149,7 +147,7 @@ pop()
 }
 
 LOCAL void
-dec_level()
+dec_level(void)
 {
 	level--;
 	if (!level)
@@ -157,9 +155,7 @@ dec_level()
 }
 
 EXPORT char *
-cons_args(vp, n)
-	Argvec	*vp;
-	int	n;
+cons_args(Argvec *vp, int n)
 {
 		char	*cmdln;
 	register char	*end;
@@ -189,9 +185,7 @@ cons_args(vp, n)
 }
 
 LOCAL char *
-growline(s1, s2)
-	char	*s1;
-	char	*s2;
+growline(char *s1, char *s2)
 {
 	char	*s;
 
@@ -202,7 +196,7 @@ growline(s1, s2)
 }
 
 LOCAL char *
-gnextline()
+gnextline(void)
 {
 	register	char	*lp = NULL;
 
@@ -216,9 +210,7 @@ gnextline()
 }
 
 LOCAL int
-readloop(vp, stopc)
-	Argvec	*vp;
-	int	stopc;
+readloop(Argvec *vp, int stopc)
 {
 	register int	ilev = 0;
 	register MSTK	sp;
@@ -300,7 +292,7 @@ readloop(vp, stopc)
 }
 
 LOCAL void
-freeup()
+freeup(void)
 {
 	register MSTK	np;
 	register MSTK	cp = firstp;
@@ -324,11 +316,7 @@ freeup()
 }
 
 LOCAL int
-parseuntil(task, ilev, std, vpp)
-	int		task;
-	register int	ilev;
-	FILE		*std[];
-	register char	**vpp;
+parseuntil(int task, register int ilev, FILE *std[], register char **vpp)
 {
 	register int	i;
 	register MSTK	sp = stackp;
@@ -382,9 +370,7 @@ parseuntil(task, ilev, std, vpp)
 
 #define	VEC_SIZE	4
 LOCAL BOOL
-makevec(vec, args)
-	char	**vec;
-	va_list	args;
+makevec(char **vec, va_list args)
 {
 	char	*p;
 	int	n = 0;
@@ -403,15 +389,8 @@ makevec(vec, args)
 
 /* VARARGS1 */
 
-#ifdef	PROTOTYPES
 LOCAL int
 skipuntil(int ilev, ...)
-#else
-LOCAL int
-skipuntil(ilev, va_alist)
-	int	ilev;
-	va_dcl
-#endif
 {
 	va_list	args;
 	char	*vec[VEC_SIZE];
@@ -420,11 +399,7 @@ skipuntil(ilev, va_alist)
 #ifdef DEBUG
 	printf("        skipuntil: ");
 #endif
-#ifdef	PROTOTYPES
 	va_start(args, ilev);
-#else
-	va_start(args);
-#endif
 	if (!makevec(vec, args)) {
 		va_end(args);
 		return (ABORTED);
@@ -436,16 +411,8 @@ skipuntil(ilev, va_alist)
 
 /* VARARGS2 */
 
-#ifdef	PROTOTYPES
 LOCAL int
 execuntil(FILE *std[], int ilev, ...)
-#else
-LOCAL int
-execuntil(std, ilev, va_alist)
-	FILE	*std[];
-	int	ilev;
-	va_dcl
-#endif
 {
 	va_list	args;
 	char	*vec[VEC_SIZE];
@@ -454,11 +421,7 @@ execuntil(std, ilev, va_alist)
 #ifdef DEBUG
 	printf("        execuntil: ");
 #endif
-#ifdef	PROTOTYPES
 	va_start(args, ilev);
-#else
-	va_start(args);
-#endif
 	if (!makevec(vec, args)) {
 		va_end(args);
 		return (ABORTED);
@@ -469,9 +432,7 @@ execuntil(std, ilev, va_alist)
 }
 
 LOCAL void
-not_found(fp, name)
-	FILE	*fp;
-	char	*name;
+not_found(FILE *fp, char *name)
 {
 	fprintf(fp, "'%s' not found.\n", name);
 	ex_status = 1;
@@ -480,10 +441,7 @@ not_found(fp, name)
 /* if - command */
 /* ARGSUSED */
 EXPORT void
-bif(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bif(Argvec *vp, FILE *std[], int flag)
 {
 		char	*cmdl;
 	register int	ilev;
@@ -544,10 +502,7 @@ bif(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bfor(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bfor(Argvec *vp, FILE *std[], int flag)
 {
 	register int	i;
 	register int	brktype;
@@ -593,10 +548,7 @@ bfor(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bloop(vp, std, flag)
-		Argvec	*vp;
-	register FILE	*std[];
-		int	flag;
+bloop(Argvec *vp, register FILE *std[], int flag)
 {
 	register int	ilev;
 	register int	brktype;
@@ -618,10 +570,7 @@ bloop(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bread(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bread(Argvec *vp, FILE *std[], int flag)
 {
 	extern int	prflg;
 	extern int	ttyflg;
@@ -652,10 +601,7 @@ bread(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bswitch(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bswitch(Argvec *vp, FILE *std[], int flag)
 {
 		int	ilev;
 	register Uchar	*pattern;

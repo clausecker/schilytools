@@ -29,13 +29,13 @@ static	UConst char sccsid[] =
 #include "str.h"
 #include "strsubs.h"
 
-EXPORT	void	testmail	__PR((void));
+EXPORT	void	testmail(void);
 
 #ifdef	TESTMAIL
-LOCAL	time_t	testamail	__PR((char *mname, time_t mtime));
+LOCAL	time_t	testamail(char *mname, time_t mtime);
 
 EXPORT void
-testmail()
+testmail(void)
 {
 		char	*mp;
 		char	*mname = NULL;
@@ -86,9 +86,7 @@ testmail()
 }
 
 LOCAL time_t
-testamail(mname, mtime)
-	char	*mname;
-	time_t	mtime;
+testamail(char *mname, time_t mtime)
 {
 	struct	stat	stbuf;
 

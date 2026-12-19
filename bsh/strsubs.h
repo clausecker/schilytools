@@ -18,14 +18,14 @@
  * file and include the License file CDDL.Schily.txt from this distribution.
  */
 
-extern	char	*makestr	__PR((char *s));
-extern	char	*concat		__PR((char *, ...));
-extern	char	*concatv	__PR((char **s));
-extern	int	streql		__PR((const char *s1, const char *s2));
-extern	int	streqln		__PR((char *s1, char *s2, int n));
-extern	char	*strindex	__PR((char *x, char *y));
-extern	int	strbeg		__PR((char *x, char *y));
-extern	int	wordeql		__PR((char *s1, char *s2));
-extern	char	*quote_string	__PR((char *s, char *spec));
-extern	char	*pretty_string	__PR((unsigned char *s));
-extern	char	*fbasename	__PR((char *n));
+extern	char	*makestr(char *s);
+extern	char	*concat(char *, ...);
+extern	char	*concatv(char **s);
+extern	int	streql(const char *s1, const char *s2);
+extern	int	streqln(char *s1, char *s2, int n);
+extern	char	*strindex(char *x, char *y);
+extern	int	strbeg(char *x, char *y);
+extern	int	wordeql(char *s1, char *s2);
+extern	char	*quote_string(char *s, char *spec);
+extern	char	*pretty_string(unsigned char *s);
+extern	char	*fbasename(char *n);

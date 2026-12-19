@@ -74,21 +74,22 @@ static	UConst char sccsid[] =
 #endif
 
 #ifndef	HAVE_STRSIGNAL
-EXPORT	char	*strsignal	__PR((int sig));
+EXPORT	char	*strsignal(int sig);
 #endif
 #ifndef	HAVE_STR2SIG
-LOCAL	int	stol		__PR((const char *s, long *valp));
-EXPORT	int	str2sig		__PR((const char *s, int *sigp));
+LOCAL	int	stol(const char *s, long *valp);
+EXPORT	int	str2sig(const char *s, int *sigp);
 #endif
 #ifndef	HAVE_SIG2STR
-EXPORT	int	sig2str		__PR((int sig, char *s));
+EXPORT	int	sig2str(int sig, char *s);
 #endif
 #ifdef	_SIGRTMIN
-LOCAL	void	_rtsiginit	__PR((void));
+LOCAL	void	_rtsiginit(void);
 #endif
 
 #ifdef	MAIN
-main()
+int
+main(void)
 {
 	int i;
 	char	*t;
@@ -528,7 +529,7 @@ LOCAL int	rtmax;
  * _SIGRTMIN and _SIGRTMAX.
  */
 LOCAL void
-_rtsiginit()
+_rtsiginit(void)
 {
 	register	int	i;
 			int	nmed;
@@ -558,8 +559,7 @@ _rtsiginit()
  * Convert the signal number into the signal description text.
  */
 EXPORT char *
-strsignal(sig)
-	int	sig;
+strsignal(int sig)
 {
 	register int	i;
 		struct signames *sn = signames;
@@ -582,9 +582,7 @@ strsignal(sig)
 
 #ifndef	HAVE_STR2SIG
 LOCAL int
-stol(s, valp)
-	const char	*s;
-	long		*valp;
+stol(const char *s, long *valp)
 {
 	long	val;
 #ifdef	HAVE_STRTOL
@@ -605,9 +603,7 @@ stol(s, valp)
  * Convert "HUP" or 1 into SIGHUP and similar for other signals.
  */
 EXPORT int
-str2sig(s, sigp)
-	const char	*s;
-	int		*sigp;
+str2sig(const char *s, int *sigp)
 {
 	register	int	i;
 			long	val;
@@ -675,9 +671,7 @@ str2sig(s, sigp)
  * Convert signal numbers into the signal names (e.g. 1 -> "HUP").
  */
 EXPORT int
-sig2str(sig, s)
-	int	sig;
-	char	*s;
+sig2str(int sig, char *s)
 {
 	register	int	i;
 		struct signames *sn = signames;

@@ -46,22 +46,22 @@ typedef int abidx_t;
 #define	AB_PGLOBAL	512	/* Add "-g" with output from AB_PARSE	*/
 #define	AB_PLOCAL	1024	/* Add "-l" with output from AB_PARSE	*/
 
-extern	uid_t	ab_getaltowner	__PR((abidx_t tab));
-extern	char	*ab_getaltoname	__PR((abidx_t tab));
-extern	void	ab_setaltowner	__PR((abidx_t tab, char *uname));
-extern	void	ab_read		__PR((abidx_t tab, char *fname));
-extern	void	ab_sname	__PR((abidx_t tab, char *fname));
-extern	char	*ab_gname	__PR((abidx_t tab));
-extern	void	ab_use		__PR((abidx_t tab, char *fname));
-extern	void	ab_close	__PR((abidx_t tab));
-extern	BOOL	ab_insert	__PR((abidx_t tab, char *name, char *val,
-								int aflags));
-extern	BOOL	ab_push		__PR((abidx_t tab, char *name, char *val,
-								int aflags));
-extern	BOOL	ab_delete	__PR((abidx_t tab, char *name, int aflags));
-extern	void	ab_deleteall	__PR((abidx_t tab, int aflags));
-extern	char	*ab_value	__PR((abidx_t tab, char *name, void **seen,
-								int aflags));
-extern	void	ab_dump		__PR((abidx_t tab, FILE_p file, int aflags));
-extern	BOOL	ab_list		__PR((abidx_t tab, char *pattern, FILE_p file,
-								int aflags));
+extern	uid_t	ab_getaltowner(abidx_t tab);
+extern	char	*ab_getaltoname(abidx_t tab);
+extern	void	ab_setaltowner(abidx_t tab, char *uname);
+extern	void	ab_read(abidx_t tab, char *fname);
+extern	void	ab_sname(abidx_t tab, char *fname);
+extern	char	*ab_gname(abidx_t tab);
+extern	void	ab_use(abidx_t tab, char *fname);
+extern	void	ab_close(abidx_t tab);
+extern	BOOL	ab_insert(abidx_t tab, char *name, char *val,
+								int aflags);
+extern	BOOL	ab_push(abidx_t tab, char *name, char *val,
+								int aflags);
+extern	BOOL	ab_delete(abidx_t tab, char *name, int aflags);
+extern	void	ab_deleteall(abidx_t tab, int aflags);
+extern	char	*ab_value(abidx_t tab, char *name, void **seen,
+								int aflags);
+extern	void	ab_dump(abidx_t tab, FILE_p file, int aflags);
+extern	BOOL	ab_list(abidx_t tab, char *pattern, FILE_p file,
+								int aflags);

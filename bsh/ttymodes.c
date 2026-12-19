@@ -84,22 +84,22 @@ LOCAL	struct termios	old	= {0};
 LOCAL	pid_t	oldpgrp	= 0;
 #endif	/* JOBCONTROL */
 
-EXPORT	void	reset_line_disc		__PR((void));
-EXPORT	void	reset_tty_pgrp		__PR((void));
-EXPORT	void	reset_tty_modes		__PR((void));
-EXPORT	void	set_append_modes	__PR((FILE *f));
-EXPORT	void	set_insert_modes	__PR((FILE *f));
+EXPORT	void	reset_line_disc(void);
+EXPORT	void	reset_tty_pgrp(void);
+EXPORT	void	reset_tty_modes(void);
+EXPORT	void	set_append_modes(FILE *f);
+EXPORT	void	set_insert_modes(FILE *f);
 #ifdef	JOBCONTROL
-LOCAL	void	init_tty_pgrp		__PR((void));
+LOCAL	void	init_tty_pgrp(void);
 #endif
-EXPORT	void	get_tty_modes		__PR((FILE *f));
-LOCAL	void	init_tty_modes		__PR((void));
-LOCAL	void	set_tty_modes		__PR((FILE *f, int mode));
-EXPORT	pid_t	tty_getpgrp		__PR((int f));
-EXPORT	int	tty_setpgrp		__PR((int f, pid_t pgrp));
+EXPORT	void	get_tty_modes(FILE *f);
+LOCAL	void	init_tty_modes(void);
+LOCAL	void	set_tty_modes(FILE *f, int mode);
+EXPORT	pid_t	tty_getpgrp(int f);
+EXPORT	int	tty_setpgrp(int f, pid_t pgrp);
 
 EXPORT void
-reset_line_disc()
+reset_line_disc(void)
 {
 #if	defined(USE_V7_TTY) && defined(NTTYDISC)
 	FILE	*f;
@@ -111,7 +111,7 @@ reset_line_disc()
 }
 
 EXPORT void
-reset_tty_pgrp()
+reset_tty_pgrp(void)
 {
 #ifdef	JOBCONTROL
 	FILE	*f;
@@ -122,7 +122,7 @@ reset_tty_pgrp()
 }
 
 EXPORT void
-reset_tty_modes()
+reset_tty_modes(void)
 {
 #if	defined(USE_V7_TTY) && defined(NTTYDISC)
 
@@ -136,8 +136,7 @@ reset_tty_modes()
 }
 
 EXPORT void
-set_append_modes(f)
-	FILE	*f;
+set_append_modes(FILE *f)
 {
 	if (ins_mode) {
 		set_tty_modes(f, APP_MODE);
@@ -148,8 +147,7 @@ set_append_modes(f)
 }
 
 EXPORT void
-set_insert_modes(f)
-	FILE	*f;
+set_insert_modes(FILE *f)
 {
 	if (!ins_mode) {
 		set_tty_modes(f, INS_MODE);
@@ -170,7 +168,7 @@ set_insert_modes(f)
  */
 #if	defined(USE_V7_TTY) && defined(NTTYDISC)
 EXPORT void
-init_line_disc()
+init_line_disc(void)
 {
 	int	fno;
 	FILE	*f;
@@ -186,7 +184,7 @@ init_line_disc()
 
 #ifdef	JOBCONTROL
 LOCAL void
-init_tty_pgrp()
+init_tty_pgrp(void)
 {
 	int	fno;
 	FILE	*f;
@@ -200,8 +198,7 @@ init_tty_pgrp()
 #endif	/* JOBCONTROL */
 
 EXPORT void
-get_tty_modes(f)
-	FILE	*f;
+get_tty_modes(FILE *f)
 {
 	if (!cmdmodes) {
 #ifdef	USE_V7_TTY
@@ -260,7 +257,7 @@ get_tty_modes(f)
 
 
 LOCAL void
-init_tty_modes()
+init_tty_modes(void)
 {
 #ifdef	USE_V7_TTY
 	movebytes((char *)&old, (char *)&app, sizeof (old));
@@ -340,9 +337,7 @@ init_tty_modes()
 
 
 LOCAL void
-set_tty_modes(f, mode)
-	FILE	*f;
-	int	mode;
+set_tty_modes(FILE *f, int mode)
 {
 	int	fno;
 
@@ -409,8 +404,7 @@ set_tty_modes(f, mode)
 
 #ifdef	JOBCONTROL
 EXPORT pid_t
-tty_getpgrp(f)
-	int	f;
+tty_getpgrp(int f)
 {
 #ifdef	HAVE_TCGETPGRP
 	return (tcgetpgrp(f));
@@ -432,15 +426,8 @@ tty_getpgrp(f)
 #endif	/* HAVE_TCGETPGRP */
 }
 
-#ifdef	PROTOTYPES
 EXPORT int
 tty_setpgrp(int f, pid_t pgrp)
-#else
-EXPORT int
-tty_setpgrp(f, pgrp)
-	int	f;
-	pid_t	pgrp;
-#endif
 {
 #ifdef	HAVE_TCGETPGRP
 	return (tcsetpgrp(f, pgrp));
@@ -454,8 +441,7 @@ tty_setpgrp(f, pgrp)
 }
 #else
 EXPORT pid_t
-tty_getpgrp(f)
-	int	f;
+tty_getpgrp(int f)
 {
 #ifdef	ENOSYS
 	seterrno(ENOSYS);
@@ -466,9 +452,7 @@ tty_getpgrp(f)
 }
 
 EXPORT int
-tty_setpgrp(f, pgrp)
-	int	f;
-	pid_t	pgrp;
+tty_setpgrp(int f, pid_t pgrp)
 {
 	return (0);
 }

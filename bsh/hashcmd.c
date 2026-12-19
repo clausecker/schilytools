@@ -45,18 +45,17 @@ extern	char	*initav0;
 extern	char	*cmdfname;
 extern	Tnode	*lastcmd;	/* Used by ancient #e command */
 
-EXPORT	void	hashcmd		__PR((FILE ** std));
-LOCAL	void	shcmd		__PR((FILE ** std, char *name));
-LOCAL	void	abballusage	__PR((FILE ** std));
-LOCAL	void	abbusage	__PR((FILE ** std, int cmd));
-LOCAL	char	*nameok		__PR((char *n));
+EXPORT	void	hashcmd(FILE ** std);
+LOCAL	void	shcmd(FILE ** std, char *name);
+LOCAL	void	abballusage(FILE ** std);
+LOCAL	void	abbusage(FILE ** std, int cmd);
+LOCAL	char	*nameok(char *n);
 
 /*
  * Parse and execute a hashmark command
  */
 EXPORT void
-hashcmd(std)
-	FILE	*std[];
+hashcmd(FILE *std[])
 {
 	int	cmd;
 	char	*name;
@@ -260,9 +259,7 @@ hashcmd(std)
 }
 
 LOCAL void
-shcmd(std, name)
-	FILE	*std[];
-	char	*name;
+shcmd(FILE *std[], char *name)
 {
 	register int	i;
 	register Tnode	*lst;
@@ -293,8 +290,7 @@ shcmd(std, name)
 }
 
 LOCAL void
-abballusage(std)
-	register FILE	*std[];
+abballusage(register FILE *std[])
 {
 	register int	i;
 
@@ -304,9 +300,7 @@ abballusage(std)
 }
 
 LOCAL void
-abbusage(std, cmd)
-		FILE	*std[];
-	register int	cmd;
+abbusage(FILE *std[], register int cmd)
 {
 	register int i;
 
@@ -323,8 +317,7 @@ abbusage(std, cmd)
 }
 
 LOCAL char *
-nameok(n)
-	char	*n;
+nameok(char *n)
 {
 	if (n == NULL)
 		berror("%s", emissabbrev);

@@ -56,25 +56,25 @@ extern	int	ttyflg;
 extern	pid_t	mypid;
 extern	int	ex_status;
 
-EXPORT	int	execute		__PR((Tnode * cmd, int flag, FILE ** std));
-LOCAL	void	doverbose	__PR((Tnode * cmd));
-LOCAL	void	doprot		__PR((Tnode * cmd));
-LOCAL	int	econd		__PR((Tnode * cmd, int flag, FILE ** std));
-LOCAL	int	efilter		__PR((Tnode * cmd, int flag, FILE ** std));
-LOCAL	int	ecmd		__PR((Tnode * cmd, volatile int flag, FILE ** std, FILE * toclose));
-EXPORT	int	execcmd		__PR((Argvec *vp, FILE *std[], int flag));
-LOCAL	void	lower_my_pri	__PR((void));
-EXPORT	Argvec*	scan		__PR((Tnode * cmd));
-LOCAL	int	backeval	__PR((char *s, Tnode **npp));
-LOCAL	int	parseback	__PR((FILE *f, Tnode **npp));
-LOCAL	Tnode*	expand_string	__PR((Tnode *np));
-/*LOCAL	void	trim		__PR((char *s));*/
-/*LOCAL	void	trim1		__PR((char *s));*/
-LOCAL	int	newio		__PR((Tnode * list, FILE ** old, FILE ** new, int flag));
-LOCAL	void	closeio		__PR((FILE ** o, FILE ** n));
-LOCAL	FILE	*openio		__PR((Tnode *np, char *omode, int type));
+EXPORT	int	execute(Tnode * cmd, int flag, FILE ** std);
+LOCAL	void	doverbose(Tnode * cmd);
+LOCAL	void	doprot(Tnode * cmd);
+LOCAL	int	econd(Tnode * cmd, int flag, FILE ** std);
+LOCAL	int	efilter(Tnode * cmd, int flag, FILE ** std);
+LOCAL	int	ecmd(Tnode * cmd, volatile int flag, FILE ** std, FILE * toclose);
+EXPORT	int	execcmd(Argvec *vp, FILE *std[], int flag);
+LOCAL	void	lower_my_pri(void);
+EXPORT	Argvec*	scan(Tnode * cmd);
+LOCAL	int	backeval(char *s, Tnode **npp);
+LOCAL	int	parseback(FILE *f, Tnode **npp);
+LOCAL	Tnode*	expand_string(Tnode *np);
+/*LOCAL	void	trim(char *s);*/
+/*LOCAL	void	trim1(char *s);*/
+LOCAL	int	newio(Tnode * list, FILE ** old, FILE ** new, int flag);
+LOCAL	void	closeio(FILE ** o, FILE ** n);
+LOCAL	FILE	*openio(Tnode *np, char *omode, int type);
 #ifdef	DEBUG
-LOCAL	void	pfiles		__PR((void));
+LOCAL	void	pfiles(void);
 #endif
 
 /*
@@ -85,10 +85,7 @@ LOCAL	void	pfiles		__PR((void));
  *		!= 0	failed
  */
 EXPORT int
-execute(cmd, flag, std)
-	register Tnode	*cmd;		/* Parsed command tree */
-		int	flag;
-		FILE	*std[];
+execute(register Tnode *cmd, int flag, FILE *std[])
 {
 	int	newflag;
 
@@ -137,8 +134,7 @@ execute(cmd, flag, std)
 }
 
 LOCAL void
-doverbose(cmd)
-	Tnode	*cmd;
+doverbose(Tnode *cmd)
 {
 	if (cmd != (Tnode *)NULL) {
 		fprintf(stderr, "{ ");
@@ -149,8 +145,7 @@ doverbose(cmd)
 }
 
 LOCAL void
-doprot(cmd)
-	Tnode	*cmd;
+doprot(Tnode *cmd)
 {
 	if (cmd != (Tnode *)NULL) {
 		lseek(fdown(protfile), (off_t)0, SEEK_END);
@@ -172,10 +167,7 @@ doprot(cmd)
  *		!= 0	failed
  */
 LOCAL int
-econd(cmd, flag, std)
-	register Tnode	*cmd;
-		int	flag;
-		FILE	*std[];
+econd(register Tnode *cmd, int flag, FILE *std[])
 {
 	register int	i = 0;
 		int	didfork = 0;
@@ -231,10 +223,7 @@ econd(cmd, flag, std)
  *		!= 0	failed
  */
 LOCAL int
-efilter(cmd, flag, std)
-	register Tnode	*cmd;
-		int	flag;
-	register FILE	*std[];
+efilter(register Tnode *cmd, int flag, register FILE *std[])
 {
 		FILE	*newstd[3];
 	register FILE	**nstd = newstd;
@@ -302,11 +291,7 @@ efilter(cmd, flag, std)
  *		!= 0	failed
  */
 LOCAL int
-ecmd(cmd, flag, std, toclose)
-	register Tnode	*cmd;
-	volatile int	flag;
-		FILE	*std[];
-		FILE	*toclose;
+ecmd(register Tnode *cmd, volatile int flag, FILE *std[], FILE *toclose)
 {
 		FILE	*newstd[3];
 		pid_t	child = (pid_t)-1;
@@ -410,10 +395,7 @@ ecmd(cmd, flag, std, toclose)
 }
 
 EXPORT int
-execcmd(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+execcmd(Argvec *vp, FILE *std[], int flag)
 {
 		pid_t	child = (pid_t)-1;
 	volatile int	didfork = 0;
@@ -524,7 +506,7 @@ execcmd(vp, std, flag)
 
 #ifdef	HAVE_SETPRIORITY	/* BSD-4.x */
 LOCAL void
-lower_my_pri()
+lower_my_pri(void)
 {
 		pid_t	c_pid;
 		int	pri;
@@ -541,13 +523,13 @@ lower_my_pri()
 
 #ifdef	HAVE_NICE
 LOCAL void
-lower_my_pri()
+lower_my_pri(void)
 {
 	nice(5);
 }
 #else
 LOCAL void
-lower_my_pri()
+lower_my_pri(void)
 {
 	printf("Cannot set priority on this OS.\n");
 }
@@ -557,8 +539,7 @@ lower_my_pri()
 
 
 EXPORT Argvec *
-scan(cmd)
-	register Tnode	*cmd;
+scan(register Tnode *cmd)
 {
 	register Argvec	*vp;
 	register Tnode	*ep;
@@ -594,9 +575,7 @@ scan(cmd)
 }
 
 LOCAL int
-backeval(s, npp)
-	char	*s;
-	Tnode	**npp;
+backeval(char *s, Tnode **npp)
 {
 	FILE    *std[3];
 	FILE	*pipef[2];
@@ -637,9 +616,7 @@ backeval(s, npp)
 }
 
 LOCAL int
-parseback(f, npp)
-	FILE	*f;
-	Tnode	**npp;
+parseback(FILE *f, Tnode **npp)
 {
 		char	buf[1024];
 		char	line[1024];
@@ -692,8 +669,7 @@ parseback(f, npp)
 }
 
 LOCAL Tnode *
-expand_string(np)
-	register Tnode	*np;
+expand_string(register Tnode *np)
 {
 	register Tnode	*expa;
 	register char	*s = np->tn_left.tn_str;
@@ -706,8 +682,7 @@ expand_string(np)
 
 #ifdef	__nneeded__
 LOCAL void
-trim(s)
-	register char *s;
+trim(register char *s)
 {
 	register char	c;
 	register char	quotec = '\0';
@@ -731,8 +706,7 @@ trim(s)
 }
 
 LOCAL void
-trim1(s)
-	register char *s;
+trim1(register char *s)
 {
 	register char	c;
 	register char	quotec = '\0';
@@ -758,11 +732,8 @@ trim1(s)
 #endif	/* __nneeded__ */
 
 LOCAL int
-newio(list, old, new, flag)
-	register Tnode	*list;
-	register FILE	*old[];
-	register FILE	*new[];
-		int	flag;
+newio(register Tnode *list, register FILE *old[], register FILE *new[],
+		int flag)
 {
 	register int	i;
 	register FILE	*fp;
@@ -851,9 +822,7 @@ newio(list, old, new, flag)
 
 
 LOCAL void
-closeio(o, n)
-	register FILE	*o[];
-	register FILE	*n[];
+closeio(register FILE *o[], register FILE *n[])
 {
 	register int	i;
 
@@ -864,10 +833,7 @@ closeio(o, n)
 }
 
 LOCAL FILE *
-openio(np, omode, type)
-	Tnode	*np;
-	char	*omode;
-	int	type;
+openio(Tnode *np, char *omode, int type)
 {
 	extern	int	delim;
 	register FILE	*f;
@@ -910,7 +876,7 @@ openio(np, omode, type)
 #ifdef	DEBUG
 #include <schily/fcntl.h>
 LOCAL void
-pfiles()
+pfiles(void)
 {
 	int	i;
 

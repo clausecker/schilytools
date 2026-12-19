@@ -150,29 +150,26 @@ struct timeval	starttime;
 struct timeval	pt;
 long		pagesize;
 
-EXPORT	void	blimit		__PR((Argvec * vp, FILE ** std, int flag));
-LOCAL	LIMIT	*limwhich	__PR((FILE ** std, char *s));
-LOCAL	BOOL	getllval	__PR((FILE ** std, LIMIT * limit, char *s, Ullong *llp));
-LOCAL	BOOL	getlimit	__PR((FILE ** std, LIMIT * limit, struct rlimit *limp));
-LOCAL	BOOL	setlimit	__PR((FILE ** std, LIMIT * limit, struct rlimit *limp));
-LOCAL	void	printlimit	__PR((FILE ** std, LIMIT * limit, struct rlimit *limp));
-EXPORT	void	inittime	__PR((void));
-EXPORT	void	setstime	__PR((void));
-EXPORT	void	prtime		__PR((FILE ** std, long sec, long usec));
-EXPORT	void	getpruself	__PR((struct rusage *prusage));
-EXPORT	void	getpruchld	__PR((struct rusage *prusage));
-EXPORT	void	btime		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	prtimes		__PR((FILE ** std, struct rusage *prusage));
-LOCAL	void	prtm		__PR((FILE ** std, struct rusage *prusage, struct timeval *stt));
-EXPORT	void	rusagesub	__PR((struct rusage *pru1, struct rusage *pru2));
-EXPORT	void	rusageadd	__PR((struct rusage *pru1, struct rusage *pru2));
+EXPORT	void	blimit(Argvec * vp, FILE ** std, int flag);
+LOCAL	LIMIT	*limwhich(FILE ** std, char *s);
+LOCAL	BOOL	getllval(FILE ** std, LIMIT * limit, char *s, Ullong *llp);
+LOCAL	BOOL	getlimit(FILE ** std, LIMIT * limit, struct rlimit *limp);
+LOCAL	BOOL	setlimit(FILE ** std, LIMIT * limit, struct rlimit *limp);
+LOCAL	void	printlimit(FILE ** std, LIMIT * limit, struct rlimit *limp);
+EXPORT	void	inittime(void);
+EXPORT	void	setstime(void);
+EXPORT	void	prtime(FILE ** std, long sec, long usec);
+EXPORT	void	getpruself(struct rusage *prusage);
+EXPORT	void	getpruchld(struct rusage *prusage);
+EXPORT	void	btime(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	prtimes(FILE ** std, struct rusage *prusage);
+LOCAL	void	prtm(FILE ** std, struct rusage *prusage, struct timeval *stt);
+EXPORT	void	rusagesub(struct rusage *pru1, struct rusage *pru2);
+EXPORT	void	rusageadd(struct rusage *pru1, struct rusage *pru2);
 
 /* ARGSUSED */
 EXPORT void
-blimit(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+blimit(register Argvec *vp, FILE *std[], int flag)
 {
 	register int	i;
 	register LIMIT	*limit;
@@ -214,9 +211,7 @@ blimit(vp, std, flag)
 }
 
 LOCAL LIMIT *
-limwhich(std, s)
-	FILE	*std[];
-	char	*s;
+limwhich(FILE *std[], char *s)
 {
 	register int	i;
 	register LIMIT	*limit;
@@ -241,11 +236,7 @@ limwhich(std, s)
 }
 
 LOCAL BOOL
-getllval(std, limit, s, llp)
-	FILE	*std[];
-	LIMIT	*limit;
-	char	*s;
-	Ullong	*llp;
+getllval(FILE *std[], LIMIT *limit, char *s, Ullong *llp)
 {
 	Llong	ll;
 
@@ -260,10 +251,7 @@ getllval(std, limit, s, llp)
 }
 
 LOCAL BOOL
-getlimit(std, limit, limp)
-		FILE	*std[];
-		LIMIT	*limit;
-	struct rlimit	*limp;
+getlimit(FILE *std[], LIMIT *limit, struct rlimit *limp)
 {
 	if (getrlimit(limit->l_which, limp) < 0) {
 		ex_status = geterrno();
@@ -275,10 +263,7 @@ getlimit(std, limit, limp)
 }
 
 LOCAL BOOL
-setlimit(std, limit, limp)
-		FILE	*std[];
-		LIMIT	*limit;
-	struct rlimit	*limp;
+setlimit(FILE *std[], LIMIT *limit, struct rlimit *limp)
 {
 	if (setrlimit(limit->l_which, limp) < 0) {
 		ex_status = geterrno();
@@ -290,10 +275,7 @@ setlimit(std, limit, limp)
 }
 
 LOCAL void
-printlimit(std, limit, limp)
-		FILE	*std[];
-	register LIMIT	*limit;
-	register struct	rlimit	*limp;
+printlimit(FILE *std[], register LIMIT *limit, register struct rlimit *limp)
 {
 
 	fprintf(std[1], "%-14s", limit->l_name);
@@ -325,9 +307,8 @@ printlimit(std, limit, limp)
 }
 
 #ifndef	HAVE_GETRLIMIT
-getrlimit(which, limp)
-		int	which;
-	struct rlimit	*limp;
+int
+getrlimit(int which, struct rlimit *limp)
 {
 	int	val;
 
@@ -350,9 +331,8 @@ getrlimit(which, limp)
 #endif
 
 #ifndef	HAVE_SETRLIMIT
-setrlimit(which, limp)
-		int	which;
-	struct rlimit	*limp;
+int
+setrlimit(int which, struct rlimit *limp)
 {
 	switch (which) {
 
@@ -370,7 +350,7 @@ setrlimit(which, limp)
 
 
 EXPORT void
-inittime()
+inittime(void)
 {
 	gettimeofday(&starttime, (struct timezone *)0);
 
@@ -384,16 +364,13 @@ inittime()
 }
 
 EXPORT void
-setstime()
+setstime(void)
 {
 	gettimeofday(&pt, (struct timezone *)0);
 }
 
 EXPORT void
-prtime(std, sec, usec)
-	FILE	*std[];
-	long	sec;
-	long	usec;
+prtime(FILE *std[], long sec, long usec)
 {
 	long	hour;
 	long	min;
@@ -414,25 +391,20 @@ prtime(std, sec, usec)
 #if defined(HAVE_GETRUSAGE) || defined(PIOCUSAGE)
 
 EXPORT void
-getpruself(prusage)
-	struct rusage *prusage;
+getpruself(struct rusage *prusage)
 {
 	getrusage(RUSAGE_SELF, prusage);
 }
 
 EXPORT void
-getpruchld(prusage)
-	struct rusage *prusage;
+getpruchld(struct rusage *prusage)
 {
 	getrusage(RUSAGE_CHILDREN, prusage);
 }
 
 /* ARGSUSED */
 EXPORT void
-btime(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+btime(register Argvec *vp, FILE *std[], int flag)
 {
 /*	struct	timeval	stoptime;*/
 	struct	rusage	rusage;
@@ -450,43 +422,34 @@ btime(vp, std, flag)
 #else
 
 EXPORT void
-getpruself(prusage)
-	struct rusage *prusage;
+getpruself(struct rusage *prusage)
 {
 	fillbytes(&prusage, sizeof (*prusage), '\0');
 }
 
 EXPORT void
-getpruchld(prusage)
-	struct rusage *prusage;
+getpruchld(struct rusage *prusage)
 {
 	fillbytes(&prusage, sizeof (*prusage), '\0');
 }
 
 /* ARGSUSED */
 EXPORT void
-btime(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+btime(register Argvec *vp, FILE *std[], int flag)
 {
 	unimplemented(vp, std);
 }
 #endif	/* ! defined(HAVE_GETRUSAGE) || defined(PIOCUSAGE) */
 
 EXPORT void
-prtimes(std, prusage)
-		FILE	*std[];
-	struct rusage *prusage;
+prtimes(FILE *std[], struct rusage *prusage)
 {
 	prtm(std, prusage, &pt);
 }
 
 LOCAL void
-prtm(std, prusage, stt)
-	FILE	*std[];
-	register struct rusage *prusage;
-	register struct timeval *stt;
+prtm(FILE *std[], register struct rusage *prusage,
+		register struct timeval *stt)
 {
 	long	cpu;
 	long	sec;
@@ -545,9 +508,7 @@ prtm(std, prusage, stt)
 }
 
 EXPORT void
-rusagesub(pru1, pru2)
-	register struct rusage *pru1;
-	register struct rusage *pru2;
+rusagesub(register struct rusage *pru1, register struct rusage *pru2)
 {
 	pru2->ru_utime.tv_sec	-= pru1->ru_utime.tv_sec;
 	pru2->ru_utime.tv_usec	-= pru1->ru_utime.tv_usec;
@@ -577,9 +538,7 @@ rusagesub(pru1, pru2)
 }
 
 EXPORT void
-rusageadd(pru1, pru2)
-	register struct rusage *pru1;
-	register struct rusage *pru2;
+rusageadd(register struct rusage *pru1, register struct rusage *pru2)
 {
 	pru2->ru_utime.tv_sec	+= pru1->ru_utime.tv_sec;
 	pru2->ru_utime.tv_usec	+= pru1->ru_utime.tv_usec;

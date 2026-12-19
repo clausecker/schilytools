@@ -273,52 +273,51 @@ LOCAL	char	notinheap[]	= "blk_not_in_heap";
 
 #ifndef	HAVE_BRK
 #define	brk	__brk
-EXPORT	int	brk		__PR((void *endds));
+EXPORT	int	brk(void *endds);
 #endif
-LOCAL	SPACE	*_extcor	__PR((size_t size));
-LOCAL	SPACE	*init		__PR((void));
-EXPORT	void	free		__PR((void *t));
-LOCAL	BOOL	frext		__PR((size_t size));
+LOCAL	SPACE	*_extcor(size_t size);
+LOCAL	SPACE	*init(void);
+EXPORT	void	free(void *t);
+LOCAL	BOOL	frext(size_t size);
 #ifdef	XADEBUG
-LOCAL	void	dbg_stat	__PR((void));
-LOCAL	void	dbg_enter	__PR((int dtype, size_t size, char *file, int line));
-EXPORT	void	*dbg_malloc	__PR((size_t size, char *file, int line));
-EXPORT	void	*dbg_calloc	__PR((size_t nelem, size_t elsize, char *file, int line));
-EXPORT	void	*dbg_realloc	__PR((void *t, size_t size, char *file, int line));
-EXPORT	void	dbg_mark_alloc	__PR((void *t, char *file, int line));
+LOCAL	void	dbg_stat(void);
+LOCAL	void	dbg_enter(int dtype, size_t size, char *file, int line);
+EXPORT	void	*dbg_malloc(size_t size, char *file, int line);
+EXPORT	void	*dbg_calloc(size_t nelem, size_t elsize, char *file, int line);
+EXPORT	void	*dbg_realloc(void *t, size_t size, char *file, int line);
+EXPORT	void	dbg_mark_alloc(void *t, char *file, int line);
 #endif
-EXPORT	void	*malloc		__PR((size_t size));
-EXPORT	void	*calloc		__PR((size_t nelem, size_t elsize));
-EXPORT	void	cfree		__PR((void *t));
-EXPORT	void	*realloc	__PR((void *t, size_t size));
+EXPORT	void	*malloc(size_t size);
+EXPORT	void	*calloc(size_t nelem, size_t elsize);
+EXPORT	void	cfree(void *t);
+EXPORT	void	*realloc(void *t, size_t size);
 #ifndef	BSH
-EXPORT	size_t	apsize		__PR((char *t));
-EXPORT	void	freechecking	__PR((BOOL val));
-EXPORT	void	nomemraising	__PR((BOOL val));
+EXPORT	size_t	apsize(char *t);
+EXPORT	void	freechecking(BOOL val);
+EXPORT	void	nomemraising(BOOL val);
 #endif	/* BSH */
 #ifdef	ADEBUG
-EXPORT	void	aprintfree	__PR((FILE * f));
-LOCAL	int	afpchar		__PR((FILE * f, int c));
-LOCAL	void	aprints		__PR((FILE * f, SPACE *s, char *str));
+EXPORT	void	aprintfree(FILE * f);
+LOCAL	int	afpchar(FILE * f, int c);
+LOCAL	void	aprints(FILE * f, SPACE *s, char *str);
 #ifdef	XADEBUG
-LOCAL	void	adbgmark	__PR((SPACE * this, size_t xsize));
-LOCAL	BOOL	aisdamaged	__PR((SPACE * this));
-LOCAL	void	adbgdamaged	__PR((SPACE * this));
-LOCAL	void	aprdamaged	__PR((FILE * f, SPACE *this));
+LOCAL	void	adbgmark(SPACE * this, size_t xsize);
+LOCAL	BOOL	aisdamaged(SPACE * this);
+LOCAL	void	adbgdamaged(SPACE * this);
+LOCAL	void	aprdamaged(FILE * f, SPACE *this);
 #endif
-EXPORT	BOOL	acheckdamage	__PR((void));
-LOCAL	void	aprintx		__PR((FILE * f, SPACE *s, long l));
-EXPORT	void	aprintlist	__PR((FILE * f, long l));
-EXPORT	void	aprintchunk	__PR((FILE * f, long l));
+EXPORT	BOOL	acheckdamage(void);
+LOCAL	void	aprintx(FILE * f, SPACE *s, long l);
+EXPORT	void	aprintlist(FILE * f, long l);
+EXPORT	void	aprintchunk(FILE * f, long l);
 #endif	/* ADEBUG */
 
-EXPORT	void	*get_heapbeg	__PR((void));
-EXPORT	void	*get_heapend	__PR((void));
+EXPORT	void	*get_heapbeg(void);
+EXPORT	void	*get_heapend(void);
 
 #ifndef	HAVE_BRK
 EXPORT int
-brk(endds)
-	void	*endds;
+brk(void *endds)
 {
 	void		*curend = sbrk((Intptr_t)0);
 	Intptr_t	incr;
@@ -344,8 +343,7 @@ brk(endds)
 |
 +---------------------------------------------------------------------------*/
 LOCAL SPACE *
-_extcor(size)
-	register size_t	size;
+_extcor(register size_t size)
 {
 	register	SPACE	*oldend = heapend;
 	register	SPACE	*newend;
@@ -381,7 +379,7 @@ _extcor(size)
 |
 +---------------------------------------------------------------------------*/
 LOCAL SPACE *
-init()
+init(void)
 {
 	size_t	inc	= 0;
 	size_t	pgsize	= 0;
@@ -429,8 +427,7 @@ init()
 +---------------------------------------------------------------------------*/
 /* VARARGS1 */
 EXPORT void
-free(t)
-	void	*t;
+free(void *t)
 {
 	register	SPACE	*this = chunkaddr(t); /* zeigt auf Blockstart*/
 	register	SPACE	*prev;
@@ -461,7 +458,7 @@ free(t)
 	}
 #ifdef	XADEBUG
 	if (aisdamaged(this)) {
-		void	(*osigquit) __PR((int));
+		void	(*osigquit)(int);
 
 		adbgdamaged(this);
 
@@ -520,8 +517,7 @@ free(t)
 |
 +---------------------------------------------------------------------------*/
 LOCAL BOOL
-frext(size)
-			size_t	size;
+frext(size_t size)
 {
 	register	SPACE	*new;
 	register	SPACE	*prev;
@@ -567,7 +563,7 @@ typedef struct mstat {
 mstat_t mstat[DBG_NENT];
 
 LOCAL void
-dbg_stat()
+dbg_stat(void)
 {
 	int	i;
 
@@ -591,11 +587,7 @@ dbg_stat()
 }
 
 LOCAL void
-dbg_enter(dtype, size, file, line)
-	int	dtype;
-	size_t	size;
-	char	*file;
-	int	line;
+dbg_enter(int dtype, size_t size, char *file, int line)
 {
 	char	which[MS_WHICH_SIZE];
 	int	i;
@@ -625,10 +617,7 @@ static	int	einit;
 }
 
 EXPORT void *
-dbg_malloc(size, file, line)
-	register	size_t	size;
-			char	*file;
-			int	line;
+dbg_malloc(register size_t size, char *file, int line)
 {
 	void		*ret = malloc(size);
 	register	SPACE	*this;
@@ -645,11 +634,7 @@ dbg_malloc(size, file, line)
 }
 
 EXPORT void *
-dbg_calloc(nelem, elsize, file, line)
-			size_t	nelem;
-	register	size_t	elsize;
-			char	*file;
-			int	line;
+dbg_calloc(size_t nelem, register size_t elsize, char *file, int line)
 {
 	void		*ret = calloc(nelem, elsize);
 	register	SPACE	*this;
@@ -666,11 +651,7 @@ dbg_calloc(nelem, elsize, file, line)
 }
 
 EXPORT void *
-dbg_realloc(t, size, file, line)
-			void	*t;
-	register	size_t	size;
-			char	*file;
-			int	line;
+dbg_realloc(void *t, register size_t size, char *file, int line)
 {
 	void		*ret = realloc(t, size);
 	register	SPACE	*this;
@@ -687,10 +668,7 @@ dbg_realloc(t, size, file, line)
 }
 
 EXPORT void
-dbg_mark_alloc(t, file, line)
-			void	*t;
-			char	*file;
-			int	line;
+dbg_mark_alloc(void *t, char *file, int line)
 {
 	register	SPACE	*this;
 	register	SPACE	*new;
@@ -722,8 +700,7 @@ dbg_mark_alloc(t, file, line)
 |
 +---------------------------------------------------------------------------*/
 EXPORT void *
-malloc(size)
-	register	size_t	size;
+malloc(register size_t size)
 {
 	register	SPACE	*prev;
 	register	SPACE	*this;
@@ -813,9 +790,7 @@ malloc(size)
 }
 
 EXPORT	void *
-calloc(nelem, elsize)
-	size_t	nelem;
-	size_t	elsize;
+calloc(size_t nelem, size_t elsize)
 {
 	size_t	size = nelem * elsize;
 	char	*p;
@@ -828,8 +803,7 @@ calloc(nelem, elsize)
 
 #define	valign(x, a)	(((char *)(x)) + ((a) - 1 - ((((UIntptr_t)(x))-1)%(a))))
 EXPORT void *
-valloc(size)
-	register	size_t	size;
+valloc(register size_t size)
 {
 	void	*ret;
 	int	pagesize;
@@ -849,8 +823,7 @@ valloc(size)
 
 
 EXPORT	void
-cfree(t)
-	void	*t;
+cfree(void *t)
 {
 	free(t);
 }
@@ -863,9 +836,7 @@ cfree(t)
 |
 +---------------------------------------------------------------------------*/
 EXPORT void *
-realloc(t, size)
-	register void	*t;
-		size_t	size;
+realloc(register void *t, size_t size)
 {
 	register char	*n;
 		size_t	osize;
@@ -912,8 +883,7 @@ realloc(t, size)
 |
 +---------------------------------------------------------------------------*/
 EXPORT size_t
-apsize(t)
-	char	*t;
+apsize(char *t)
 {
 	return (storesize(chunkaddr(t)));
 }
@@ -924,8 +894,7 @@ apsize(t)
 |
 +---------------------------------------------------------------------------*/
 EXPORT void
-freechecking(val)
-	BOOL	val;
+freechecking(BOOL val)
 {
 	checkfree = val;
 }
@@ -936,8 +905,7 @@ freechecking(val)
 |
 +---------------------------------------------------------------------------*/
 EXPORT void
-nomemraising(val)
-	BOOL	val;
+nomemraising(BOOL val)
 {
 #ifdef	MEMRAISE
 	raisenomem = val;
@@ -951,14 +919,13 @@ LOCAL	BOOL	ctlc = FALSE;
 #include "bsh.h"
 #define	REDEFINE_CTYPE		/* Allow to use our local ctype.h */
 #include "ctype.h"
-EXPORT	void	balloc		__PR((Argvec* vp, FILE ** std, int flag));
+EXPORT	void	balloc(Argvec* vp, FILE ** std, int flag);
 #endif	/* BSH */
 
 #ifdef	ADEBUG
 
 EXPORT void
-aprintfree(f)
-	FILE	*f;
+aprintfree(FILE *f)
 {
 	register SPACE	*s;
 	register SPACE	*fr;
@@ -983,18 +950,13 @@ aprintfree(f)
 }
 
 LOCAL int
-afpchar(f, c)
-	FILE	*f;
-	char	c;
+afpchar(FILE *f, int c)
 {
 	return (putc(c, f));
 }
 
 LOCAL void
-aprints(f, s, str)
-		FILE	*f;
-	register SPACE	*s;
-		char	*str;
+aprints(FILE *f, register SPACE *s, char *str)
 {
 	fprintf(f, "%6p %7lld\t%6lld\t%s",
 			(void *)s, (Llong)(Intptr_t)s,
@@ -1003,9 +965,7 @@ aprints(f, s, str)
 
 #ifdef	XADEBUG
 LOCAL void
-adbgmark(this, xsize)
-	register	SPACE	*this;
-			size_t	xsize;
+adbgmark(register SPACE *this, size_t xsize)
 {
 	register	SPACE	*new;
 
@@ -1021,8 +981,7 @@ adbgmark(this, xsize)
 }
 
 LOCAL BOOL
-aisdamaged(this)
-	register SPACE	*this;
+aisdamaged(register SPACE *this)
 {
 	register SPACE	*next;
 
@@ -1039,8 +998,7 @@ aisdamaged(this)
 }
 
 LOCAL void
-adbgdamaged(this)
-	register SPACE	*this;
+adbgdamaged(register SPACE *this)
 {
 	register SPACE	*next;
 
@@ -1062,9 +1020,7 @@ adbgdamaged(this)
 }
 
 LOCAL void
-aprdamaged(f, this)
-	FILE	*f;
-	SPACE	*this;
+aprdamaged(FILE *f, SPACE *this)
 {
 	if (aisdamaged(this))
 		afpchar(f, '*');
@@ -1073,7 +1029,7 @@ aprdamaged(f, this)
 }
 
 EXPORT BOOL
-acheckdamage()
+acheckdamage(void)
 {
 	register SPACE	*s;
 	register SPACE	*fr;
@@ -1108,17 +1064,14 @@ return (TRUE);
 #else
 
 EXPORT BOOL
-acheckdamage()
+acheckdamage(void)
 {
 	return (FALSE);
 }
 #endif	/* XADEBUG */
 
 LOCAL void
-aprintx(f, s, l)
-		FILE	*f;
-	register SPACE	*s;
-		long	l;
+aprintx(FILE *f, register SPACE *s, long l)
 {
 	register Uchar	*p;
 	register size_t	i;
@@ -1155,9 +1108,7 @@ aprintx(f, s, l)
 }
 
 EXPORT void
-aprintlist(f, l)
-	FILE	*f;
-	long	l;
+aprintlist(FILE *f, long l)
 {
 	register SPACE	*s;
 	register SPACE	*fr;
@@ -1188,9 +1139,7 @@ aprintlist(f, l)
 }
 
 EXPORT void
-aprintchunk(f, l)
-	register FILE	*f;
-	register long	l;
+aprintchunk(register FILE *f, register long l)
 {
 	register SPACE	*s;
 	register char	*p;
@@ -1223,10 +1172,7 @@ aprintchunk(f, l)
 
 /* ARGSUSED */
 EXPORT void
-balloc(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+balloc(register Argvec *vp, FILE *std[], int flag)
 {
 		long	l;
 
@@ -1258,13 +1204,13 @@ balloc(vp, std, flag)
 #endif	/* BSH */
 
 EXPORT void *
-get_heapbeg()
+get_heapbeg(void)
 {
 	return (heapbeg);
 }
 
 EXPORT void *
-get_heapend()
+get_heapend(void)
 {
 	return (heapend);
 }
@@ -1273,22 +1219,19 @@ get_heapend()
 
 #include <schily/stdlib.h>
 
-EXPORT	BOOL	acheckdamage	__PR((void));
-EXPORT	void	*get_heapbeg	__PR((void));
-EXPORT	void	*get_heapend	__PR((void));
+EXPORT	BOOL	acheckdamage(void);
+EXPORT	void	*get_heapbeg(void);
+EXPORT	void	*get_heapend(void);
 
 #ifdef	BSH
 #include <schily/stdio.h>
 #include "bsh.h"
 
-EXPORT	void	balloc		__PR((Argvec* vp, FILE ** std, int flag));
+EXPORT	void	balloc(Argvec* vp, FILE ** std, int flag);
 
 /* VARARGS */
 EXPORT void
-balloc(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+balloc(Argvec *vp, FILE *std[], int flag)
 {
 	unimplemented(vp, std);
 }
@@ -1296,19 +1239,19 @@ balloc(vp, std, flag)
 
 
 EXPORT BOOL
-acheckdamage()
+acheckdamage(void)
 {
 	return (FALSE);
 }
 
 EXPORT void *
-get_heapbeg()
+get_heapbeg(void)
 {
 	return (NULL);
 }
 
 EXPORT void *
-get_heapend()
+get_heapend(void)
 {
 	return (NULL);
 }

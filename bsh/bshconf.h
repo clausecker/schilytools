@@ -18,7 +18,7 @@
 
 #ifdef	RETSIGTYPE	/* From schily/mconfig.h */
 
-typedef	RETSIGTYPE	(*sigtype) __PR((int));
+typedef	RETSIGTYPE	(*sigtype)(int);
 typedef	RETSIGTYPE	sigret;
 
 #else
@@ -26,10 +26,10 @@ typedef	RETSIGTYPE	sigret;
 #define	VOID_SIGS
 
 #ifdef VOID_SIGS
-typedef	void	(*sigtype) __PR((int));
+typedef	void	(*sigtype)(int);
 typedef	void	sigret;
 #else
-typedef	int	(*sigtype) __PR((int));
+typedef	int	(*sigtype)(int);
 typedef	int	sigret;
 #endif
 

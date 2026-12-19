@@ -37,16 +37,16 @@ static	UConst char sccsid[] =
 
 LOCAL	char	*uname;
 
-EXPORT	void	pfinit		__PR((void));
-EXPORT	void	pfend		__PR((void));
-LOCAL	int	pfrpath		__PR((char *pname, char *rpath));
-LOCAL	char **	pfnewargv	__PR((char *av[], char *rpath));
-EXPORT	int	pfexec		__PR((char **path, char *name, FILE *in, FILE *out, FILE *err, char **av, char **env));
+EXPORT	void	pfinit(void);
+EXPORT	void	pfend(void);
+LOCAL	int	pfrpath(char *pname, char *rpath);
+LOCAL	char **	pfnewargv(char *av[], char *rpath);
+EXPORT	int	pfexec(char **path, char *name, FILE *in, FILE *out, FILE *err, char **av, char **env);
 
 #define	NOATTRS	0	/* command in profile but w'out attributes */
 
 EXPORT void
-pfinit()
+pfinit(void)
 {
 	pfend();
 
@@ -70,7 +70,7 @@ pfinit()
 }
 
 EXPORT void
-pfend()
+pfend(void)
 {
 	if (uname != NULL) {
 		free(uname);
@@ -90,9 +90,7 @@ pfend()
 }
 
 LOCAL int
-pfrpath(pname, rpath)
-	char	*pname;
-	char	*rpath;
+pfrpath(char *pname, char *rpath)
 {
 	char	*name;
 
@@ -112,9 +110,7 @@ pfrpath(pname, rpath)
 }
 
 LOCAL char **
-pfnewargv(av, rpath)
-	char	*av[];
-	char	*rpath;
+pfnewargv(char *av[], char *rpath)
 {
 	int	i;
 	int	args = 0;
@@ -136,14 +132,8 @@ pfnewargv(av, rpath)
 }
 
 EXPORT int
-pfexec(path, name, in, out, err, av, env)
-		char	**path;
-	register char	*name;
-		FILE	*in;
-		FILE	*out;
-		FILE	*err;
-		char	*av[];
-		char	*env[];
+pfexec(char **path, register char *name, FILE *in, FILE *out, FILE *err,
+		char *av[], char *env[])
 {
 	int		ret;
 	char		*pname;
@@ -197,15 +187,15 @@ pfexec(path, name, in, out, err, av, env)
 
 #else	/* EXECATTR_FILENAME */
 
-EXPORT	void	pfinit		__PR((void));
+EXPORT	void	pfinit(void);
 
 EXPORT void
-pfinit()
+pfinit(void)
 {
 }
 
 EXPORT void
-pfend()
+pfend(void)
 {
 }
 #endif	/* EXECATTR_FILENAME */

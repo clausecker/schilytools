@@ -32,7 +32,7 @@
 #endif
 
 
-#define	F_NULL	(int (*) ()) 0
+#define	F_NULL	(int (*)(void)) 0
 
 #define	TEST			/* include test code */
 
@@ -144,192 +144,192 @@ extern	char	**Vav;		/* To free things allocated by vfork() child */
 /*
  * bsh.c
  */
-extern	sigret	intr		__PR((int sig));
-extern	int	main		__PR((int ac, char **av, char **ev));
-extern	BOOL	dofile		__PR((char *s, int tab, int flag,
-						FILE **std, BOOL  jump));
-extern	void	doopen		__PR((FILE *fd, char *s, int tab, int flag,
-						FILE **std, BOOL  jump));
-extern	void	process		__PR((FILE *f, int flag,
-						FILE **std, BOOL  jump));
-extern	int	berror		__PR((const char *s, ...)) __printflike__(1, 2);
-extern	char	*errstr		__PR((int err));
-extern	void	close_other_files	__PR((FILE **std));
-extern	char	*getuname	__PR((int uid));
-extern	char	*getpwdir	__PR((char *name));
-extern	char	*mypwhome		__PR((void));
-extern	char	*myhome		__PR((void));
-extern	void	exitbsh		__PR((int excode));
+extern	sigret	intr(int sig);
+extern	int	main(int ac, char **av, char **ev);
+extern	BOOL	dofile(char *s, int tab, int flag,
+						FILE **std, BOOL  jump);
+extern	void	doopen(FILE *fd, char *s, int tab, int flag,
+						FILE **std, BOOL  jump);
+extern	void	process(FILE *f, int flag,
+						FILE **std, BOOL  jump);
+extern	int	berror(const char *s, ...) __printflike__(1, 2);
+extern	char	*errstr(int err);
+extern	void	close_other_files(FILE **std);
+extern	char	*getuname(int uid);
+extern	char	*getpwdir(char *name);
+extern	char	*mypwhome(void);
+extern	char	*myhome(void);
+extern	void	exitbsh(int excode);
 
 /*
  * parse.c
  */
-extern	Tnode	*cmdline	__PR((int flag, FILE **std, int buildcmd));
-extern	Tnode	*pword		__PR((void));
-extern	char	*pstring	__PR((char *terms, int quotec));
-extern	BOOL	argend		__PR((char *term, int quotec));
-extern	int	skipwhite	__PR((void));
-extern	void	eatline		__PR((void));
-extern	void	syntax		__PR((char *s, ...)) __printflike__(1, 2);
+extern	Tnode	*cmdline(int flag, FILE **std, int buildcmd);
+extern	Tnode	*pword(void);
+extern	char	*pstring(char *terms, int quotec);
+extern	BOOL	argend(char *term, int quotec);
+extern	int	skipwhite(void);
+extern	void	eatline(void);
+extern	void	syntax(char *s, ...) __printflike__(1, 2);
 
 /*
  * signames.c
  */
 #ifndef	HAVE_STRSIGNAL
-extern	char	*strsignal	__PR((int sig));
+extern	char	*strsignal(int sig);
 #endif
 #ifndef	HAVE_STR2SIG
-extern	int	str2sig		__PR((const char *s, int *sigp));
+extern	int	str2sig(const char *s, int *sigp);
 #endif
 #ifndef	HAVE_SIG2STR
-EXPORT	int	sig2str		__PR((int sig, char *s));
+EXPORT	int	sig2str(int sig, char *s);
 #endif
 
 /*
  * hashcmd.c
  */
-extern	void	hashcmd		__PR((FILE **std));
+extern	void	hashcmd(FILE **std);
 
 /*
  * exec.c
  */
-extern	int	execute		__PR((Tnode *cmd, int flag, FILE **std));
-extern	int	execcmd		__PR((Argvec *vp, FILE **std, int flag));
-extern	Argvec*	scan		__PR((Tnode *cmd));
+extern	int	execute(Tnode *cmd, int flag, FILE **std);
+extern	int	execcmd(Argvec *vp, FILE **std, int flag);
+extern	Argvec*	scan(Tnode *cmd);
 
 /*
  * sys.c
  */
-extern	void	start		__PR((Argvec * vp, FILE ** std, int flag));
-extern	pid_t	shfork		__PR((int flag));
-extern	void	pset		__PR((pid_t child, int flag));
-extern	void	block_sigs	__PR((void));
-extern	void	unblock_sigs	__PR((void));
-extern	int	ewait		__PR((pid_t child, int flag));
-extern	int	fexec		__PR((char **path, char *name,
+extern	void	start(Argvec * vp, FILE ** std, int flag);
+extern	pid_t	shfork(int flag);
+extern	void	pset(pid_t child, int flag);
+extern	void	block_sigs(void);
+extern	void	unblock_sigs(void);
+extern	int	ewait(pid_t child, int flag);
+extern	int	fexec(char **path, char *name,
 						FILE *in, FILE *out, FILE *err,
-						char **av, char **env));
-extern	char	*_findinpath	__PR((char *name, int mode, BOOL plain_file));
+						char **av, char **env);
+extern	char	*_findinpath(char *name, int mode, BOOL plain_file);
 
 /*
  * builtin.c
  */
-extern	void	wrong_args	__PR((Argvec *vp, FILE **std));
-extern	void	unimplemented	__PR((Argvec *vp, FILE **std));
-extern	BOOL	busage		__PR((Argvec *vp, FILE **std));
-extern	BOOL	toint		__PR((FILE **std, char *s, int *i));
-extern	BOOL	tolong		__PR((FILE **std, char *s, long *l));
+extern	void	wrong_args(Argvec *vp, FILE **std);
+extern	void	unimplemented(Argvec *vp, FILE **std);
+extern	BOOL	busage(Argvec *vp, FILE **std);
+extern	BOOL	toint(FILE **std, char *s, int *i);
+extern	BOOL	tolong(FILE **std, char *s, long *l);
 #ifdef	_SCHILY_UTYPES_H
-extern	BOOL	tollong		__PR((FILE **std, char *s, Llong *ll));
+extern	BOOL	tollong(FILE **std, char *s, Llong *ll);
 #endif
-extern	BOOL	builtin		__PR((Argvec *vp, FILE **std, int flag));
+extern	BOOL	builtin(Argvec *vp, FILE **std, int flag);
 
 /*
  * call.c
  */
-extern	void	bsignal		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	esigs		__PR((void));
-extern	void	bfunc		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	breturn		__PR((Argvec *vp, FILE **std, int flag));
-extern	BOOL	func_call	__PR((Argvec *vp, FILE **std, int flag));
-extern	char	*map_func	__PR((char *name));
+extern	void	bsignal(Argvec *vp, FILE **std, int flag);
+extern	void	esigs(void);
+extern	void	bfunc(Argvec *vp, FILE **std, int flag);
+extern	void	breturn(Argvec *vp, FILE **std, int flag);
+extern	BOOL	func_call(Argvec *vp, FILE **std, int flag);
+extern	char	*map_func(char *name);
 
 /*
  * call.c
  */
-extern	void	push		__PR((int id));
-extern	void	freestack	__PR((void));
-extern	char	*cons_args	__PR((Argvec *vp, int n));
-extern	void	bif		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	bfor		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	bloop		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	bread		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	bswitch		__PR((Argvec *vp, FILE **std, int flag));
+extern	void	push(int id);
+extern	void	freestack(void);
+extern	char	*cons_args(Argvec *vp, int n);
+extern	void	bif(Argvec *vp, FILE **std, int flag);
+extern	void	bfor(Argvec *vp, FILE **std, int flag);
+extern	void	bloop(Argvec *vp, FILE **std, int flag);
+extern	void	bread(Argvec *vp, FILE **std, int flag);
+extern	void	bswitch(Argvec *vp, FILE **std, int flag);
 
 /*
  * dirs.c
  */
-extern	void	update_cwd	__PR((void));
-extern	void	bpwd		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	bdirs		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	bcd		__PR((Argvec *vp, FILE **std, int flag));
+extern	void	update_cwd(void);
+extern	void	bpwd(Argvec *vp, FILE **std, int flag);
+extern	void	bdirs(Argvec *vp, FILE **std, int flag);
+extern	void	bcd(Argvec *vp, FILE **std, int flag);
 
 /*
  * test.c
  */
-extern	void	bcompute	__PR((Argvec *vp, FILE **std, int flag));
-extern	void	btest		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	bexpr		__PR((Argvec *vp, FILE **std, int flag));
-extern	BOOL	test		__PR((Argvec *vp, FILE **std));
-extern	BOOL	is_dir		__PR((char *name));
+extern	void	bcompute(Argvec *vp, FILE **std, int flag);
+extern	void	btest(Argvec *vp, FILE **std, int flag);
+extern	void	bexpr(Argvec *vp, FILE **std, int flag);
+extern	BOOL	test(Argvec *vp, FILE **std);
+extern	BOOL	is_dir(char *name);
 
 /*
  * input.c
  */
-extern	int	nextch		__PR((void));
-extern	int	peekch		__PR((void));
-extern	void	ungetch		__PR((int c));
-extern	char	*nextline	__PR((void));
-extern	FILE	*setinput	__PR((FILE *f));
-extern	void	sclearerr	__PR((void));
-extern	void	pushline	__PR((char *s));
-extern	void	quote		__PR((void));
-extern	void	unquote		__PR((void));
-extern	int	quoting		__PR((void));
-extern	void	dquote		__PR((void));
-extern	void	undquote	__PR((void));
-extern	int	dquoting	__PR((void));
-extern	void	xquote		__PR((void));
-extern	void	unxquote	__PR((void));
-extern	int	begina		__PR((int flg));
-extern	int	getbegina	__PR((void));
-extern	int	setbegina	__PR((void));
+extern	int	nextch(void);
+extern	int	peekch(void);
+extern	void	ungetch(int c);
+extern	char	*nextline(void);
+extern	FILE	*setinput(FILE *f);
+extern	void	sclearerr(void);
+extern	void	pushline(char *s);
+extern	void	quote(void);
+extern	void	unquote(void);
+extern	int	quoting(void);
+extern	void	dquote(void);
+extern	void	undquote(void);
+extern	int	dquoting(void);
+extern	void	xquote(void);
+extern	void	unxquote(void);
+extern	int	begina(int flg);
+extern	int	getbegina(void);
+extern	int	setbegina(void);
 
 /*
  * limit.c
  */
-extern	void	blimit		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	prtime		__PR((FILE **std, long sec, long usec));
-extern	void	btime		__PR((Argvec *vp, FILE **std, int flag));
-extern	void	inittime	__PR((void));
-extern	void	setstime	__PR((void));
+extern	void	blimit(Argvec *vp, FILE **std, int flag);
+extern	void	prtime(FILE **std, long sec, long usec);
+extern	void	btime(Argvec *vp, FILE **std, int flag);
+extern	void	inittime(void);
+extern	void	setstime(void);
 #ifdef	RUSAGE_SELF
-extern	void	getpruself	__PR((struct rusage *prusage));
-extern	void	getpruchld	__PR((struct rusage *prusage));
-extern	void	prtimes		__PR((FILE **std,
-					struct rusage *prusage));
-extern	void	rusagesub	__PR((struct rusage *pru1,
-					struct rusage *pru2));
-extern	void	rusageadd	__PR((struct rusage *pru1,
-					struct rusage *pru2));
+extern	void	getpruself(struct rusage *prusage);
+extern	void	getpruchld(struct rusage *prusage);
+extern	void	prtimes(FILE **std,
+					struct rusage *prusage);
+extern	void	rusagesub(struct rusage *pru1,
+					struct rusage *pru2);
+extern	void	rusageadd(struct rusage *pru1,
+					struct rusage *pru2);
 #endif
 
 /*
  * expand.c
  */
-extern	BOOL	any_match	__PR((char *s));
-extern	Tnode	*expand		__PR((char *s));
-extern	Tnode	*bexpand	__PR((char *s));
-extern	int	bsh_hop_dirs	__PR((char *name, char **np));
+extern	BOOL	any_match(char *s);
+extern	Tnode	*expand(char *s);
+extern	Tnode	*bexpand(char *s);
+extern	int	bsh_hop_dirs(char *name, char **np);
 
 /*
  * inputc.c
  */
-extern	FILE	*getinfile	__PR((void));
-extern	int	get_histlen	__PR((void));
-extern	void	chghistory	__PR((char *cp));
-extern	void	histrange	__PR((unsigned *firstp,
+extern	FILE	*getinfile(void);
+extern	int	get_histlen(void);
+extern	void	chghistory(char *cp);
+extern	void	histrange(unsigned *firstp,
 					unsigned *lastp,
-					unsigned *nextp));
-extern	void	init_input	__PR((void));
-extern	int	getnextc	__PR((void));
-extern	int	nextc		__PR((void));
-extern	void	space		__PR((int n));
-extern	void	append_line	__PR((char *linep, unsigned int len,
-							unsigned int pos));
-extern	char	*match_hist	__PR((char *pattern));
-extern	char	*make_line	__PR((int (*f)(FILE *), FILE *arg));
-extern	char	*get_line	__PR((int n, FILE *f));
+					unsigned *nextp);
+extern	void	init_input(void);
+extern	int	getnextc(void);
+extern	int	nextc(void);
+extern	void	space(int n);
+extern	void	append_line(char *linep, unsigned int len,
+							unsigned int pos);
+extern	char	*match_hist(char *pattern);
+extern	char	*make_line(int (*f)(FILE *), FILE *arg);
+extern	char	*get_line(int n, FILE *f);
 
 /*
  * Keep #defines in sync with include/schily/shedit.h
@@ -341,92 +341,92 @@ extern	char	*get_line	__PR((int n, FILE *f));
 #define	HI_REVERSE	8	/* Print in reverse order		*/
 #define	HI_PRETTYP	16	/* Pretty Type non-printable chars	*/
 #define	HI_ANSI_NL	32	/* Convert ASCII newlines to ANSI nl	*/
-extern	int	put_history	__PR((FILE *f, int flg,
-					int _first, int _last, char *_subst));
-extern	int	search_history	__PR((int flg,
-					int _first, char *_pat));
-extern	int	remove_history	__PR((int flg,
-					int _first, char *_pat));
-extern	void	save_history	__PR((int flg));
-extern	void	read_init_history	__PR((void));
-extern	void	readhistory	__PR((FILE *f));
+extern	int	put_history(FILE *f, int flg,
+					int _first, int _last, char *_subst);
+extern	int	search_history(int flg,
+					int _first, char *_pat);
+extern	int	remove_history(int flg,
+					int _first, char *_pat);
+extern	void	save_history(int flg);
+extern	void	read_init_history(void);
+extern	void	readhistory(FILE *f);
 
 /*
  * ttymodes.c
  */
-extern	void	reset_line_disc	__PR((void));
-extern	void	reset_tty_pgrp	__PR((void));
-extern	void	reset_tty_modes	__PR((void));
-extern	void	set_append_modes	__PR((FILE *f));
-extern	void	set_insert_modes	__PR((FILE *f));
-extern	void	get_tty_modes	__PR((FILE *f));
-extern	pid_t	tty_getpgrp	__PR((int f));
-extern	int	tty_setpgrp	__PR((int f, pid_t pgrp));
+extern	void	reset_line_disc(void);
+extern	void	reset_tty_pgrp(void);
+extern	void	reset_tty_modes(void);
+extern	void	set_append_modes(FILE *f);
+extern	void	set_insert_modes(FILE *f);
+extern	void	get_tty_modes(FILE *f);
+extern	pid_t	tty_getpgrp(int f);
+extern	int	tty_setpgrp(int f, pid_t pgrp);
 
 /*
  * testmail.c
  */
-extern	void	testmail	__PR((void));
+extern	void	testmail(void);
 
 /*
  * oldhistory.c
  */
 #ifndef	INTERACTIVE
-extern	int	high_hist	__PR((void));
-extern	BOOL	treeequal	__PR((Tnode *cmd, Tnode *ocmd));
-extern	void	h_append	__PR((Tnode *cmd));
-extern	void	lr_used		__PR((int nr));
-extern	void	printtree	__PR((FILE *f, Tnode *cmd));
-extern	void	phistory	__PR((BOOL));
-extern	void	hi_list		__PR((FILE *));
-extern	BOOL	sethistory	__PR((char *));
-extern	void	inithistory	__PR((void));
+extern	int	high_hist(void);
+extern	BOOL	treeequal(Tnode *cmd, Tnode *ocmd);
+extern	void	h_append(Tnode *cmd);
+extern	void	lr_used(int nr);
+extern	void	printtree(FILE *f, Tnode *cmd);
+extern	void	phistory(BOOL);
+extern	void	hi_list(FILE *);
+extern	BOOL	sethistory(char *);
+extern	void	inithistory(void);
 #endif
 
 /*
  * evops.c
  */
-extern	char	*getcurenv	__PR((char *name));
-extern	void	ev_init		__PR((char **evp));
-extern	void	ev_insert	__PR((char *val));
-extern	void	ev_ins		__PR((char *val));
-extern	void	ev_delete	__PR((char *name));
-extern	void	ev_inc		__PR((void));
-extern	void	ev_list		__PR((FILE *fp));
-extern	BOOL	ev_eql		__PR((char *name, char *tval));
-extern	void	inituser	__PR((void));
-extern	void	inithostname	__PR((void));
-extern	void	initprompt	__PR((void));
-extern	BOOL	ev_set_locked	__PR((char *val));
+extern	char	*getcurenv(char *name);
+extern	void	ev_init(char **evp);
+extern	void	ev_insert(char *val);
+extern	void	ev_ins(char *val);
+extern	void	ev_delete(char *name);
+extern	void	ev_inc(void);
+extern	void	ev_list(FILE *fp);
+extern	BOOL	ev_eql(char *name, char *tval);
+extern	void	inituser(void);
+extern	void	inithostname(void);
+extern	void	initprompt(void);
+extern	BOOL	ev_set_locked(char *val);
 
 /*
  * alloc.c
  */
-extern	void	*Jfree		__PR((void *t, void *chain));
+extern	void	*Jfree(void *t, void *chain);
 #ifndef	_SCHILY_DBGMALLOC_H
 #ifdef	D_MALLOC
-extern	void	*dbg_malloc		__PR((size_t size,
-							char *file, int line));
-extern	void	*dbg_calloc		__PR((size_t nelem, size_t elsize,
-							char *file, int line));
-extern	void	*dbg_realloc		__PR((void *t, size_t size,
-							char *file, int line));
+extern	void	*dbg_malloc(size_t size,
+							char *file, int line);
+extern	void	*dbg_calloc(size_t nelem, size_t elsize,
+							char *file, int line);
+extern	void	*dbg_realloc(void *t, size_t size,
+							char *file, int line);
 #define	malloc(s)			dbg_malloc(s, __FILE__, __LINE__)
 #define	calloc(n, s)			dbg_calloc(n, s, __FILE__, __LINE__)
 #define	realloc(t, s)			dbg_realloc(t, s, __FILE__, __LINE__)
 #endif
-extern	size_t	apsize		__PR((char *t));
-extern	void	freechecking	__PR((BOOL val));
-extern	void	nomemraising	__PR((BOOL val));
-extern	void	aprintfree	__PR((FILE *f));
-extern	void	aprintlist	__PR((FILE *f, long l));
-extern	void	aprintchunk	__PR((FILE *f, long l));
+extern	size_t	apsize(char *t);
+extern	void	freechecking(BOOL val);
+extern	void	nomemraising(BOOL val);
+extern	void	aprintfree(FILE *f);
+extern	void	aprintlist(FILE *f, long l);
+extern	void	aprintchunk(FILE *f, long l);
 #endif	/* _SCHILY_DBGMALLOC_H */
 
-extern	void	balloc		__PR((Argvec *vp, FILE **std, int flag));
+extern	void	balloc(Argvec *vp, FILE **std, int flag);
 
-extern	void	*get_heapbeg	__PR((void));
-extern	void	*get_heapend	__PR((void));
+extern	void	*get_heapbeg(void);
+extern	void	*get_heapend(void);
 
 /*
  * wait3.c
@@ -441,8 +441,8 @@ extern	void	*get_heapend	__PR((void));
  * XXX if this no longer compiles on UnixWare, change back pid_t to int
  * XXX here and in wait3.c
  */
-extern	pid_t	wait3	__PR((WAIT_T *status, int options,
-						struct rusage *rusage));
+extern	pid_t	wait3(WAIT_T *status, int options,
+						struct rusage *rusage);
 #endif
 #endif
 #endif
@@ -452,8 +452,8 @@ extern	pid_t	wait3	__PR((WAIT_T *status, int options,
 /*
  * pfexec.c
  */
-extern	void	pfinit		__PR((void));
-extern	void	pfend		__PR((void));
-extern	int	pfexec		__PR((char **path, char *name,
+extern	void	pfinit(void);
+extern	void	pfend(void);
+extern	int	pfexec(char **path, char *name,
 						FILE *in, FILE *out, FILE *err,
-						char **av, char **env));
+						char **av, char **env);

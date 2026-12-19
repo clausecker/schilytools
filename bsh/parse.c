@@ -40,32 +40,30 @@ int	nerrors = 0;
 extern int	ctlc;
 extern int	delim;
 
-LOCAL	void	Printtree	__PR((FILE * f, Tnode * cmd));
-LOCAL	void	Printtype	__PR((FILE * f, Tnode * cmd));
-EXPORT	Tnode	*cmdline	__PR((int flag, FILE ** std, int buildcmd));
+LOCAL	void	Printtree(FILE * f, Tnode * cmd);
+LOCAL	void	Printtype(FILE * f, Tnode * cmd);
+EXPORT	Tnode	*cmdline(int flag, FILE ** std, int buildcmd);
 #ifdef	INTERACTIVE
-LOCAL	BOOL	phist		__PR((int flag, FILE ** std));
+LOCAL	BOOL	phist(int flag, FILE ** std);
 #endif
-LOCAL	Tnode	*pcmdlist	__PR((void));
-LOCAL	Tnode	*pcond		__PR((void));
-LOCAL	Tnode	*pfilter	__PR((void));
-LOCAL	Tnode	*pcmd		__PR((void));
-EXPORT	Tnode	*pword		__PR((void));
-EXPORT	char	*pstring	__PR((char *terms, int quotec));
-EXPORT	BOOL	argend		__PR((char *term, int quotec));
-LOCAL	Tnode	*piolist	__PR((Tnode *list));
-LOCAL	Tnode	*pio		__PR((void));
-LOCAL	int	iotype		__PR((long m));
-LOCAL	int	iocheck		__PR((int ty, Tnode *np));
-LOCAL	void	need		__PR((int c));
-EXPORT	int	skipwhite	__PR((void));
-EXPORT	void	eatline		__PR((void));
-EXPORT	void	syntax		__PR((char *s, ...));
+LOCAL	Tnode	*pcmdlist(void);
+LOCAL	Tnode	*pcond(void);
+LOCAL	Tnode	*pfilter(void);
+LOCAL	Tnode	*pcmd(void);
+EXPORT	Tnode	*pword(void);
+EXPORT	char	*pstring(char *terms, int quotec);
+EXPORT	BOOL	argend(char *term, int quotec);
+LOCAL	Tnode	*piolist(Tnode *list);
+LOCAL	Tnode	*pio(void);
+LOCAL	int	iotype(long m);
+LOCAL	int	iocheck(int ty, Tnode *np);
+LOCAL	void	need(int c);
+EXPORT	int	skipwhite(void);
+EXPORT	void	eatline(void);
+EXPORT	void	syntax(char *s, ...);
 
 LOCAL void
-Printtree(f, cmd)
-	register FILE	*f;
-	register Tnode	*cmd;
+Printtree(register FILE *f, register Tnode *cmd)
 {
 	static	int	par	= 0;
 
@@ -127,9 +125,7 @@ Printtree(f, cmd)
 }
 
 LOCAL void
-Printtype(f, cmd)
-	register FILE	*f;
-	register Tnode	*cmd;
+Printtype(register FILE *f, register Tnode *cmd)
 {
 	if (cmd == (Tnode *)NULL)
 		fprintf(f, "#NULL ");
@@ -184,10 +180,7 @@ Printtype(f, cmd)
  * to have the right value for the following word.
  */
 Tnode *
-cmdline(flag, std, buildcmd)
-	int	flag;
-	FILE	*std[];
-	char	buildcmd;
+cmdline(int flag, FILE *std[], int buildcmd)
 {
 	Tnode	*cmd;
 
@@ -234,9 +227,7 @@ cmdline(flag, std, buildcmd)
  * Parse a history command
  */
 LOCAL BOOL
-phist(flag, std)
-	int	flag;
-	FILE	*std[];
+phist(int flag, FILE *std[])
 {
 	char	*pattern;
 	char	*line;
@@ -267,7 +258,7 @@ phist(flag, std)
  * Example: sleep 10; ls
  */
 LOCAL Tnode *
-pcmdlist()
+pcmdlist(void)
 {
 	register Tnode	*np;
 	register long	type;
@@ -289,7 +280,7 @@ pcmdlist()
  * Example: cd somedir && ls
  */
 LOCAL Tnode *
-pcond()
+pcond(void)
 {
 	register Tnode	*lp;
 	register Tnode	*rp;
@@ -320,7 +311,7 @@ pcond()
  * Example: ls | more
  */
 LOCAL Tnode *
-pfilter()
+pfilter(void)
 {
 	register Tnode	*lp;
 	register Tnode	*rp;
@@ -355,7 +346,7 @@ pfilter()
  * Parse a simple command including I/O redirection via '<' / '>'
  */
 LOCAL Tnode *
-pcmd()
+pcmd(void)
 {
 	register Tnode	*ap;
 	register Tnode	*np;
@@ -430,7 +421,7 @@ pcmd()
  * Parse one word
  */
 EXPORT Tnode *
-pword()
+pword(void)
 {
 	register long	type = STRING;
 	register int	q = 0;
@@ -494,9 +485,7 @@ again:
  * Stop at special chars and whitespace
  */
 EXPORT char *
-pstring(terms, quotec)
-		char	*terms;
-		int	quotec;
+pstring(char *terms, int quotec)
 {
 		char	buf[MAXARG];
 	register char	*t;
@@ -539,7 +528,7 @@ pstring(terms, quotec)
  * Parse one word
  */
 EXPORT Tnode *
-pword()
+pword(void)
 {
 	register long	type = STRING;
 	register char	*s;
@@ -553,9 +542,7 @@ pword()
 }
 
 char *
-xpstring(terms, quotec)
-		char	*terms;
-		int	quotec;
+xpstring(char *terms, int quotec)
 {
 		char	buf[MAXARG];
 	register char	*t;
@@ -609,9 +596,7 @@ xpstring(terms, quotec)
  * Stop at special chars and whitespace
  */
 EXPORT char *
-pstring(terms, quotec)
-		char	*terms;
-		int	quotec;
+pstring(char *terms, int quotec)
 {
 		char	buf[MAXARG];
 	register char	*t;
@@ -678,9 +663,7 @@ pstring(terms, quotec)
  * Parse a string
  */
 EXPORT char *
-opstring(terms, quotec)
-		char	*terms;
-		int	quotec;
+opstring(char *terms, int quotec)
 {
 		char	buf[MAXARG];
 	register char	*t;
@@ -727,8 +710,8 @@ opstring(terms, quotec)
 	return (makestr(buf));
 }
 
-nextchar(quote)
-		int	quote;
+LOCAL int
+nextchar(int quote)
 {
 	static	int	peekc;
 
@@ -749,9 +732,7 @@ nextchar(quote)
 #endif /* OLD_PWORD */
 
 EXPORT BOOL
-argend(term, quotec)
-	char	*term;
-	int	quotec;
+argend(char *term, int quotec)
 {
 	if (delim == '\n' || delim == '\205' || delim == EOF)
 		return (TRUE);
@@ -766,8 +747,7 @@ argend(term, quotec)
  * Parse a list of I/O redirection commands
  */
 LOCAL Tnode *
-piolist(list)
-	register Tnode	*list;
+piolist(register Tnode *list)
 {
 	register Tnode	*ip;
 	register Tnode	*lp = list;
@@ -799,7 +779,7 @@ piolist(list)
  * Parse a single I/O redirection command
  */
 LOCAL Tnode *
-pio()
+pio(void)
 {
 		int obegin = getbegina();	/* Remember alias state */
 	register long	mode = (long) skipwhite();
@@ -859,8 +839,7 @@ pio()
 
 
 LOCAL int
-iotype(m)
-	long	m;
+iotype(long m)
 {
 	switch ((int)xntype(m)) {
 
@@ -885,9 +864,7 @@ iotype(m)
 
 
 LOCAL int
-iocheck(ty, np)
-	register int	ty;
-	register Tnode	*np;
+iocheck(register int ty, register Tnode *np)
 {
 	register long	t;
 
@@ -926,8 +903,7 @@ iocheck(ty, np)
 }
 
 LOCAL void
-need(c)
-	int c;
+need(int c)
 {
 	if (delim != c)
 		syntax("%s %c", emissing, c);
@@ -936,7 +912,7 @@ need(c)
 }
 
 EXPORT int
-skipwhite()
+skipwhite(void)
 {
 	while (iswhite(delim))
 		nextch();
@@ -944,7 +920,7 @@ skipwhite()
 }
 
 EXPORT void
-eatline()
+eatline(void)
 {
 	while (!argend(nullstr, 0))
 		nextch();	/* eat rest of line */
@@ -953,23 +929,12 @@ eatline()
 }
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT void
 syntax(char *s, ...)
-#else
-EXPORT void
-syntax(s, va_alist)
-	char	*s;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, s);
-#else
-	va_start(args);
-#endif
 	fprintf(stderr, "%r\n", s, args);
 	va_end(args);
 	fflush(stderr);

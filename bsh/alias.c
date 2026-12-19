@@ -30,19 +30,15 @@ static	UConst char sccsid[] =
 
 extern	abidx_t	deftab;
 
-LOCAL	int	parselocal	__PR((const char *arg, void *valp, int *pac, char *const **pav, const char *opt));
-EXPORT	void	balias		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bunalias	__PR((Argvec * vp, FILE ** std, int flag));
+LOCAL	int	parselocal(const char *arg, void *valp, int *pac, char *const **pav, const char *opt);
+EXPORT	void	balias(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bunalias(Argvec * vp, FILE ** std, int flag);
 
 
 /* ARGSUSED */
 LOCAL int
-parselocal(arg, valp, pac, pav, opt)
-	const char	*arg;
-	void		*valp;
-	int		*pac;
-	char	*const	**pav;
-	const char	*opt;
+parselocal(const char *arg, void *valp, int *pac, char *const **pav,
+		const char *opt)
 {
 	char	*op = *pav[0];
 	char	c;
@@ -76,10 +72,7 @@ parselocal(arg, valp, pac, pav, opt)
  */
 /* ARGSUSED */
 EXPORT void
-balias(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+balias(Argvec *vp, FILE *std[], int flag)
 {
 	int	ac;
 	char	* const *av;
@@ -176,10 +169,7 @@ balias(vp, std, flag)
  */
 /* ARGSUSED */
 EXPORT void
-bunalias(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bunalias(Argvec *vp, FILE *std[], int flag)
 {
 	int	ac;
 	char	* const *av;

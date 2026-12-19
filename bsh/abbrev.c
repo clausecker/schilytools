@@ -191,74 +191,65 @@ LOCAL	abtab_t	ab_tabs[ABTABS]	= {	{0, 0, 0, 0, 0, (uid_t)-1},
 
 EXPORT	abidx_t	deftab		= GLOBAL_AB;	/* Use .globals by default */
 
-LOCAL	abtab_t	*_ab_down	__PR((abidx_t tab));
-LOCAL	abent_t	*_ab_lookup	__PR((abtab_t *ap, char *name, BOOL new));
-LOCAL	abent_t	*_ab_newnode	__PR((void));
-LOCAL	void	_ab_output	__PR((abtab_t *ap));
-LOCAL	BOOL	_ab_print	__PR((abidx_t tab, char *name, FILE_p f,
-								int aflags));
-LOCAL	void	_ab_dump	__PR((abent_t *np, FILE_p f, int aflags));
-LOCAL	void	_ab_list	__PR((abent_t *np, FILE_p f, int aflags));
-LOCAL	BOOL	_ab_match	__PR((abent_t *np, FILE_p f, int aflags,
-				char *pattern, int *aux, int alt, int *state));
-LOCAL	void	_ab_close	__PR((abent_t *np, abidx_t tab));
-LOCAL	char	*ab_beginword	__PR((char *p, abtab_t *ap));
-LOCAL	char	*ab_endword	__PR((char *p, abtab_t *ap));
-LOCAL	char	*ab_endline	__PR((char *p, abtab_t *ap));
-LOCAL	BOOL	ab_inblock	__PR((abidx_t tab, char *p));
-LOCAL	time_t	ab_statmtime	__PR((struct stat *sp));
-LOCAL	time_t	ab_filemtime	__PR((char *fname));
-EXPORT	void	ab_read		__PR((abidx_t tab, char *fname));
-EXPORT	void	ab_sname	__PR((abidx_t tab, char *fname));
-EXPORT	char	*ab_gname	__PR((abidx_t tab));
-EXPORT	void	ab_use		__PR((abidx_t tab, char *fname));
-EXPORT	void	ab_close	__PR((abidx_t tab));
-EXPORT	BOOL	ab_insert	__PR((abidx_t tab, char *name, char *val,
-								int aflags));
-EXPORT	BOOL	ab_push		__PR((abidx_t tab, char *name, char *val,
-								int aflags));
-LOCAL	void	_ab_delete	__PR((abent_t *np, abidx_t tab, int aflags));
-EXPORT	BOOL	ab_delete	__PR((abidx_t tab, char *name, int aflags));
-LOCAL	void	_ab_deleteall	__PR((abent_t *np, abidx_t tab, int aflags));
-EXPORT	void	ab_deleteall	__PR((abidx_t tab, int aflags));
-EXPORT	char	*ab_value	__PR((abidx_t tab, char *name, void **seen,
-								int aflags));
-EXPORT	void	ab_dump		__PR((abidx_t tab, FILE_p f, int aflags));
-EXPORT	BOOL	ab_list		__PR((abidx_t tab, char *pattern, FILE_p f,
-								int aflags));
-LOCAL	void	ab_eupdated	__PR((abtab_t *ap));
-LOCAL	void	_ab_pr		__PR((abent_t *np, FILE_p f, int aflags));
-LOCAL	void	_ab_prposix	__PR((abent_t *np, FILE_p f, int aflags));
+LOCAL	abtab_t	*_ab_down(abidx_t tab);
+LOCAL	abent_t	*_ab_lookup(abtab_t *ap, char *name, BOOL new);
+LOCAL	abent_t	*_ab_newnode(void);
+LOCAL	void	_ab_output(abtab_t *ap);
+LOCAL	BOOL	_ab_print(abidx_t tab, char *name, FILE_p f,
+								int aflags);
+LOCAL	void	_ab_dump(abent_t *np, FILE_p f, int aflags);
+LOCAL	void	_ab_list(abent_t *np, FILE_p f, int aflags);
+LOCAL	BOOL	_ab_match(abent_t *np, FILE_p f, int aflags,
+				char *pattern, int *aux, int alt, int *state);
+LOCAL	void	_ab_close(abent_t *np, abidx_t tab);
+LOCAL	char	*ab_beginword(char *p, abtab_t *ap);
+LOCAL	char	*ab_endword(char *p, abtab_t *ap);
+LOCAL	char	*ab_endline(char *p, abtab_t *ap);
+LOCAL	BOOL	ab_inblock(abidx_t tab, char *p);
+LOCAL	time_t	ab_statmtime(struct stat *sp);
+LOCAL	time_t	ab_filemtime(char *fname);
+EXPORT	void	ab_read(abidx_t tab, char *fname);
+EXPORT	void	ab_sname(abidx_t tab, char *fname);
+EXPORT	char	*ab_gname(abidx_t tab);
+EXPORT	void	ab_use(abidx_t tab, char *fname);
+EXPORT	void	ab_close(abidx_t tab);
+EXPORT	BOOL	ab_insert(abidx_t tab, char *name, char *val,
+								int aflags);
+EXPORT	BOOL	ab_push(abidx_t tab, char *name, char *val,
+								int aflags);
+LOCAL	void	_ab_delete(abent_t *np, abidx_t tab, int aflags);
+EXPORT	BOOL	ab_delete(abidx_t tab, char *name, int aflags);
+LOCAL	void	_ab_deleteall(abent_t *np, abidx_t tab, int aflags);
+EXPORT	void	ab_deleteall(abidx_t tab, int aflags);
+EXPORT	char	*ab_value(abidx_t tab, char *name, void **seen,
+								int aflags);
+EXPORT	void	ab_dump(abidx_t tab, FILE_p f, int aflags);
+EXPORT	BOOL	ab_list(abidx_t tab, char *pattern, FILE_p f,
+								int aflags);
+LOCAL	void	ab_eupdated(abtab_t *ap);
+LOCAL	void	_ab_pr(abent_t *np, FILE_p f, int aflags);
+LOCAL	void	_ab_prposix(abent_t *np, FILE_p f, int aflags);
 #ifdef	INTERACTIVE
-LOCAL	void	_ab_phist	__PR((abent_t *np, FILE_p f, int aflags));
+LOCAL	void	_ab_phist(abent_t *np, FILE_p f, int aflags);
 #endif
 #ifdef	BOURNE_SHELL
-LOCAL	off_t	filesize	__PR((int f));
-LOCAL	BOOL	any_match	__PR((char *s));
+LOCAL	off_t	filesize(int f);
+LOCAL	BOOL	any_match(char *s);
 #endif
 
 /*
  * Do range check for 'tab' and return abtab_t structure for 'tab'.
  */
 LOCAL abtab_t *
-_ab_down(tab)
-	abidx_t	tab;
+_ab_down(abidx_t tab)
 {
 	if (tab < 0 || tab >= ABTABS)
 		raisecond(sn_badtab, 0L);
 	return (&ab_tabs[tab]);
 }
 
-#ifdef	PROTOTYPES
 LOCAL abent_t *
 _ab_lookup(abtab_t *ap, char *name, BOOL new)
-#else
-LOCAL abent_t *
-_ab_lookup(ap, name, new)
-	abtab_t	*ap;
-	char	*name;
-	BOOL	new;
-#endif
 {
 	register abent_t	*np;	/* Current node pointer	*/
 	register abent_t	*lp;	/* Last node pinter	*/
@@ -304,7 +295,7 @@ _ab_lookup(ap, name, new)
 
 
 LOCAL abent_t *
-_ab_newnode()
+_ab_newnode(void)
 {
 	register abent_t	*new;
 
@@ -325,8 +316,7 @@ _ab_newnode()
  * This funktioon is used to update $HOME/.globals and .locals
  */
 LOCAL void
-_ab_output(ap)
-	register abtab_t *ap;
+_ab_output(register abtab_t *ap)
 {
 	register FILE_p f;
 		time_t	mtime;
@@ -375,11 +365,7 @@ _ab_output(ap)
  * Print a single name/value replacement entry to an open file.
  */
 LOCAL BOOL
-_ab_print(tab, name, f, aflags)
-	abidx_t	tab;
-	char	*name;
-	FILE_p	f;
-	int	aflags;		/* should push into History? */
+_ab_print(abidx_t tab, char *name, FILE_p f, int aflags)
 {
 	register abent_t *np;
 
@@ -398,10 +384,7 @@ _ab_print(tab, name, f, aflags)
  * interruptable and whether a copy is pushed into the command history.
  */
 LOCAL void
-_ab_dump(np, f, aflags)
-	register abent_t *np;
-		FILE_p	f;
-		int	aflags;
+_ab_dump(register abent_t *np, FILE_p f, int aflags)
 {
 	register abent_t *tp;
 
@@ -425,10 +408,7 @@ _ab_dump(np, f, aflags)
  */
 /* ARGSUSED */
 LOCAL void
-_ab_list(np, f, aflags)
-	register abent_t *np;
-		FILE_p	f;
-		int	aflags;	/* should push into History? */
+_ab_list(register abent_t *np, FILE_p f, int aflags)
 {
 	/*
 	 * With AB_PERSIST skip pushed values and only list the
@@ -455,14 +435,8 @@ _ab_list(np, f, aflags)
 
 
 LOCAL BOOL
-_ab_match(np, f, aflags, pattern, aux, alt, state)
-	register abent_t *np;
-		FILE_p	f;
-		int	aflags;		/* should push into History? */
-		char	*pattern;
-		int	*aux;
-		int	alt;
-		int	*state;
+_ab_match(register abent_t *np, FILE_p f, int aflags, char *pattern, int *aux,
+		int alt, int *state)
 {
 	register abent_t *tp;
 #ifndef	BOURNE_SHELL
@@ -499,9 +473,7 @@ _ab_match(np, f, aflags, pattern, aux, alt, state)
  * Free all symbols associated with this table.
  */
 LOCAL void
-_ab_close(np, tab)
-	register abent_t *np;
-	abidx_t	tab;
+_ab_close(register abent_t *np, abidx_t tab)
 {
 	register abent_t *tp;
 	register abent_t *sp;
@@ -529,9 +501,7 @@ _ab_close(np, tab)
  * Find the next begin of word inside the allocated monolitic block.
  */
 LOCAL char *
-ab_beginword(p, ap)
-	register char	*p;
-		abtab_t	*ap;
+ab_beginword(register char *p, abtab_t *ap)
 {
 	register char	*rend = ap->at_blkend;
 
@@ -545,9 +515,7 @@ ab_beginword(p, ap)
  * Find the next end of word inside the allocated monolitic block.
  */
 LOCAL char *
-ab_endword(p, ap)
-	register char	*p;
-		abtab_t	*ap;
+ab_endword(register char *p, abtab_t *ap)
 {
 	register char	*rend = ap->at_blkend;
 
@@ -560,9 +528,7 @@ ab_endword(p, ap)
  * Find the next end of line inside the allocated monolitic block.
  */
 LOCAL char *
-ab_endline(p, ap)
-	register char	*p;
-		abtab_t	*ap;
+ab_endline(register char *p, abtab_t *ap)
 {
 	register char	*rend = ap->at_blkend;
 
@@ -576,9 +542,7 @@ ab_endline(p, ap)
  * that is allocated when the file is read by ab_read().
  */
 LOCAL BOOL
-ab_inblock(tab, p)
-	abidx_t	tab;
-	char	*p;
+ab_inblock(abidx_t tab, char *p)
 {
 	register abtab_t *ap = _ab_down(tab);
 
@@ -586,8 +550,7 @@ ab_inblock(tab, p)
 }
 
 LOCAL time_t
-ab_statmtime(sp)
-	struct stat	*sp;
+ab_statmtime(struct stat *sp)
 {
 	if (sp->st_mtime == (time_t)0)
 		sp->st_mtime++;
@@ -595,8 +558,7 @@ ab_statmtime(sp)
 }
 
 LOCAL time_t
-ab_filemtime(fname)
-	char	*fname;
+ab_filemtime(char *fname)
 {
 	struct stat	sb;
 
@@ -611,8 +573,7 @@ ab_filemtime(fname)
  * shell user.
  */
 EXPORT uid_t
-ab_getaltowner(tab)
-	abidx_t	tab;
+ab_getaltowner(abidx_t tab)
 {
 	register abtab_t *ap = _ab_down(tab);
 
@@ -620,8 +581,7 @@ ab_getaltowner(tab)
 }
 
 EXPORT char *
-ab_getaltoname(tab)
-	abidx_t	tab;
+ab_getaltoname(abidx_t tab)
 {
 	register abtab_t *ap = _ab_down(tab);
 	register struct passwd *pw;
@@ -652,9 +612,7 @@ static	char oname[12];
  * shell user.
  */
 EXPORT void
-ab_setaltowner(tab, usrname)
-	abidx_t	tab;
-	char	*usrname;
+ab_setaltowner(abidx_t tab, char *usrname)
 {
 	register abtab_t *ap = _ab_down(tab);
 	register struct passwd *pw;
@@ -684,9 +642,7 @@ ab_setaltowner(tab, usrname)
  * Read file 'fname' and build a new abbreviation/alias replacement table
  */
 EXPORT void
-ab_read(tab, fname)
-	abidx_t	tab;
-	char	*fname;
+ab_read(abidx_t tab, char *fname)
 {
 	register char	*line;
 	register char	*name;
@@ -779,9 +735,7 @@ ab_read(tab, fname)
  * Set filename to use for _ab_output()
  */
 EXPORT void
-ab_sname(tab, fname)
-	abidx_t	tab;
-	char	*fname;
+ab_sname(abidx_t tab, char *fname)
 {
 	abtab_t *ap = _ab_down(tab);
 #ifdef	BOURNE_SHELL
@@ -794,8 +748,7 @@ ab_sname(tab, fname)
  * Get filename from tab
  */
 EXPORT char *
-ab_gname(tab)
-	abidx_t	tab;
+ab_gname(abidx_t tab)
 {
 	abtab_t *ap = _ab_down(tab);
 
@@ -806,9 +759,7 @@ ab_gname(tab)
  * Use new abbrev file
  */
 EXPORT void
-ab_use(tab, fname)
-	abidx_t	tab;
-	char	*fname;
+ab_use(abidx_t tab, char *fname)
 {
 	ab_read(tab, fname);
 	ab_sname(tab, fname);
@@ -818,8 +769,7 @@ ab_use(tab, fname)
  * Shut down a table, remove all name/value translations from this tab before.
  */
 EXPORT void
-ab_close(tab)
-	abidx_t	tab;
+ab_close(abidx_t tab)
 {
 	register abtab_t *ap = _ab_down(tab);
 
@@ -838,11 +788,7 @@ ab_close(tab)
  * Insert a new name/value pair into an abbreviation/alias table.
  */
 EXPORT BOOL
-ab_insert(tab, name, val, aflags)
-	abidx_t	tab;
-	char	*name;
-	char	*val;
-	int	aflags;
+ab_insert(abidx_t tab, char *name, char *val, int aflags)
 {
 		abtab_t	*ap = _ab_down(tab);
 	register abent_t *np;
@@ -871,11 +817,7 @@ ab_insert(tab, name, val, aflags)
  * Push a new name/value pair on top of an abbreviation/alias table entry.
  */
 EXPORT BOOL
-ab_push(tab, name, val, aflags)
-	abidx_t	tab;
-	char	*name;
-	char	*val;
-	int	aflags;
+ab_push(abidx_t tab, char *name, char *val, int aflags)
 {
 		abtab_t		*ap = _ab_down(tab);
 	register abent_t	*np;
@@ -910,10 +852,7 @@ ab_push(tab, name, val, aflags)
  * Deletion is done by setting ab_value to NULL.
  */
 LOCAL void
-_ab_delete(np, tab, aflags)
-	register abent_t	*np;
-	abidx_t	tab;
-	int	aflags;
+_ab_delete(register abent_t *np, abidx_t tab, int aflags)
 {
 	register abent_t	*op;
 
@@ -945,10 +884,7 @@ _ab_delete(np, tab, aflags)
 }
 
 EXPORT BOOL
-ab_delete(tab, name, aflags)
-	abidx_t	tab;
-	char	*name;
-	int	aflags;
+ab_delete(abidx_t tab, char *name, int aflags)
 {
 	abtab_t	*ap = _ab_down(tab);
 	abent_t	*np;
@@ -961,10 +897,7 @@ ab_delete(tab, name, aflags)
 }
 
 LOCAL void
-_ab_deleteall(np, tab, aflags)
-	register abent_t *np;
-		abidx_t	tab;
-		int	aflags;
+_ab_deleteall(register abent_t *np, abidx_t tab, int aflags)
 {
 	if (np == AB_NULL)
 		return;
@@ -974,9 +907,7 @@ _ab_deleteall(np, tab, aflags)
 }
 
 EXPORT void
-ab_deleteall(tab, aflags)
-	abidx_t	tab;
-	int	aflags;
+ab_deleteall(abidx_t tab, int aflags)
 {
 	_ab_deleteall(_ab_down(tab)->at_ent, tab, aflags);
 }
@@ -987,11 +918,7 @@ ab_deleteall(tab, aflags)
  * to avoid endless loops in alias expansion in a POSIX compliant way.
  */
 EXPORT char *
-ab_value(tab, name, seen, aflags)
-	abidx_t	tab;
-	char	*name;
-	void	**seen;
-	int	aflags;			/* lookup begin abbreviations also? */
+ab_value(abidx_t tab, char *name, void **seen, int aflags)
 {
 	register abent_t	*np;
 
@@ -1022,10 +949,7 @@ ab_value(tab, name, seen, aflags)
  * Print all name/value replacement entries to an open file.
  */
 EXPORT void
-ab_dump(tab, f, aflags)
-	abidx_t	tab;
-	FILE_p	f;
-	int	aflags;		/* should push into History? */
+ab_dump(abidx_t tab, FILE_p f, int aflags)
 {
 	/*
 	 *	Don't use AB_PERSIST -> output pushed entries
@@ -1040,11 +964,7 @@ ab_dump(tab, f, aflags)
  * Print all name/value replacements with matched entries to an open file.
  */
 EXPORT BOOL
-ab_list(tab, pattern, f, aflags)
-		abidx_t	tab;
-	register char	*pattern;
-		FILE_p	f;
-		int	aflags;		/* should push into History? */
+ab_list(abidx_t tab, register char *pattern, FILE_p f, int aflags)
 {
 	register int	*aux = NULL;	/* auxiliary array */
 	register int	*state = NULL;	/* state array */
@@ -1092,8 +1012,7 @@ ab_list(tab, pattern, f, aflags)
 }
 
 LOCAL void
-ab_eupdated(ap)
-	abtab_t *ap;
+ab_eupdated(abtab_t *ap)
 {
 #ifdef	BOURNE_SHELL
 	gfailure(UC ap->at_fname,
@@ -1109,10 +1028,7 @@ ab_eupdated(ap)
  */
 /* ARGSUSED */
 LOCAL void
-_ab_pr(np, f, aflags)
-	register abent_t	*np;
-		FILE_p		f;
-		int		aflags;
+_ab_pr(register abent_t *np, FILE_p f, int aflags)
 {
 #ifdef	BOURNE_SHELL
 	int	len;
@@ -1155,10 +1071,7 @@ _ab_pr(np, f, aflags)
  */
 /* ARGSUSED */
 LOCAL void
-_ab_prposix(np, f, aflags)
-	register abent_t	*np;
-		FILE_p		f;
-		int		aflags;
+_ab_prposix(register abent_t *np, FILE_p f, int aflags)
 {
 	if (np->ab_value == NULL)
 		return;
@@ -1219,10 +1132,7 @@ _ab_prposix(np, f, aflags)
  */
 /* ARGSUSED */
 LOCAL void
-_ab_phist(np, f, aflags)
-	register abent_t	*np;
-		FILE_p		f;
-		int		aflags;
+_ab_phist(register abent_t *np, FILE_p f, int aflags)
 {
 #ifdef	BOURNE_SHELL
 #define	append_line	shedit_append_line
@@ -1250,8 +1160,7 @@ _ab_phist(np, f, aflags)
 
 #ifdef	BOURNE_SHELL
 LOCAL off_t
-filesize(f)
-	int	f;
+filesize(int f)
 {
 	struct stat	sb;
 
@@ -1262,8 +1171,7 @@ filesize(f)
 }
 
 LOCAL BOOL
-any_match(s)
-	register char	*s;
+any_match(register char *s)
 {
 	register unsigned char	*rm = UC "[]?*";
 

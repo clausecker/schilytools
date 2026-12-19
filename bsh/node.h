@@ -13,12 +13,12 @@
  * file and include the License file CDDL.Schily.txt from this distribution.
  */
 
-extern	Tnode*	allocnode	__PR((long type, Tnode *lp, Tnode *rp));
-extern	void	freetree	__PR((Tnode *np));
-extern	Argvec*	allocvec	__PR((int len));
-extern	void	freevec		__PR((Argvec *vp));
-extern	int	listlen		__PR((Tnode *lp));
-extern	void	printtree	__PR((FILE *f, Tnode *cmd));
-extern	void	printio		__PR((FILE *f, Tnode *cmd));
-extern	void	_printio	__PR((FILE *f, long type));
-extern	void	printstring	__PR((FILE *f, Tnode *cmd));
+extern	Tnode*	allocnode(long type, Tnode *lp, Tnode *rp);
+extern	void	freetree(Tnode *np);
+extern	Argvec*	allocvec(int len);
+extern	void	freevec(Argvec *vp);
+extern	int	listlen(Tnode *lp);
+extern	void	printtree(FILE *f, Tnode *cmd);
+extern	void	printio(FILE *f, Tnode *cmd);
+extern	void	_printio(FILE *f, long type);
+extern	void	printstring(FILE *f, Tnode *cmd);

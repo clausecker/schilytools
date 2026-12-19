@@ -44,22 +44,20 @@ static char mchars[] = "!#%*{}[]?\\";
 
 #define	exp	_exp	/* Some compilers do not like exp() */
 
-LOCAL	int	dncmp		__PR((char *s1, char *s2));
-LOCAL	char	*save_base	__PR((char *s, char *endptr));
-EXPORT	BOOL	any_match	__PR((char *s));
-LOCAL	Tnode	*mklist		__PR((Tnode *l));
-LOCAL	int	xcmp		__PR((char *s1, char *s2));
-LOCAL	void	xsort		__PR((char **from, char **to));
-LOCAL	Tnode	*exp		__PR((char *n, int i, Tnode * l, BOOL patm));
-EXPORT	Tnode	*expand		__PR((char *s));
-EXPORT	Tnode	*bexpand	__PR((char *s));
-EXPORT	int	bsh_hop_dirs	__PR((char *name, char **np));
-LOCAL	DIR	*lopendir	__PR((char *name));
+LOCAL	int	dncmp(char *s1, char *s2);
+LOCAL	char	*save_base(char *s, char *endptr);
+EXPORT	BOOL	any_match(char *s);
+LOCAL	Tnode	*mklist(Tnode *l);
+LOCAL	int	xcmp(char *s1, char *s2);
+LOCAL	void	xsort(char **from, char **to);
+LOCAL	Tnode	*exp(char *n, int i, Tnode * l, BOOL patm);
+EXPORT	Tnode	*expand(char *s);
+EXPORT	Tnode	*bexpand(char *s);
+EXPORT	int	bsh_hop_dirs(char *name, char **np);
+LOCAL	DIR	*lopendir(char *name);
 
 LOCAL int
-dncmp(s1, s2)
-	register char	*s1;
-	register char	*s2;
+dncmp(register char *s1, register char *s2)
 {
 	for (; *s1 == *s2; s1++, s2++) {
 		if (*s1 == '\0')
@@ -71,9 +69,7 @@ dncmp(s1, s2)
 }
 
 LOCAL char *
-save_base(s, endptr)
-	register char	*s;
-	register char	*endptr;
+save_base(register char *s, register char *endptr)
 {
 	register char	*tmp;
 	register char	*r;
@@ -88,8 +84,7 @@ save_base(s, endptr)
 }
 
 EXPORT BOOL
-any_match(s)
-	register char	*s;
+any_match(register char *s)
 {
 	register char	*rm = mchars;
 
@@ -99,8 +94,7 @@ any_match(s)
 }
 
 LOCAL Tnode *
-mklist(l)
-		Tnode	*l;
+mklist(Tnode *l)
 {
 	register int	ac;
 	register char	**p;
@@ -135,9 +129,7 @@ mklist(l)
 }
 
 LOCAL int
-xcmp(s1, s2)
-	register char	*s1;
-	register char	*s2;
+xcmp(register char *s1, register char *s2)
 {
 	while (*s1++ == *s2)
 		if (*s2++ == 0)
@@ -154,9 +146,7 @@ xcmp(s1, s2)
 #define	exchange(a, b)	{ register char *p = *(a); *(a) = *(b); *(b) = p; }
 
 LOCAL void
-xsort(lowp, hip)
-	register char	*lowp[];
-	register char	*hip[];
+xsort(register char *lowp[], register char *hip[])
 {
 	register char **olp;
 	register char **ohp;
@@ -221,9 +211,7 @@ xsort(lowp, hip)
  *	on array of elsize elements from lowp to hip-1
  */
 LOCAL void
-xsort(from, to)
-	char	*from[];
-	char	*to[];
+xsort(char *from[], char *to[])
 {
 	register int	i;
 	register int	j;
@@ -279,11 +267,7 @@ xsort(from, to)
 #endif
 
 LOCAL Tnode *
-exp(n, i, l, patm)
-		char	*n;		/* name to rescan */
-		int	i;		/* index in name to start rescan */
-		Tnode	*l;		/* list of Tnodes already found */
-		BOOL	patm;		/* use pattern matching not strbeg */
+exp(char *n, int i, Tnode *l, BOOL patm)
 {
 	register char	*cp;
 	register char	*dp;		/* pointer past end of current dir */
@@ -464,8 +448,7 @@ cannot:
  * The expand function used for globbing
  */
 EXPORT Tnode *
-expand(s)
-	char	*s;
+expand(char *s)
 {
 	if (!any_match(s))
 		return ((Tnode *)NULL);
@@ -477,17 +460,14 @@ expand(s)
  * Begin expand, used for file name completion
  */
 EXPORT Tnode *
-bexpand(s)
-	char	*s;
+bexpand(char *s)
 {
 	return (mklist(exp(s, 0, (Tnode *)NULL, FALSE)));
 }
 
 #ifdef	HAVE_FCHDIR
 EXPORT int
-bsh_hop_dirs(name, np)
-	char	*name;
-	char	**np;
+bsh_hop_dirs(char *name, char **np)
 {
 	char	*p;
 	char	*p2;
@@ -534,8 +514,7 @@ bsh_hop_dirs(name, np)
 #endif
 
 LOCAL DIR *
-lopendir(name)
-	char	*name;
+lopendir(char *name)
 {
 #ifdef	HAVE_FCHDIR
 	char	*p;

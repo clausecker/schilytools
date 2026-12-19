@@ -129,10 +129,7 @@ static	void	wait_times(siginfo_t *, struct rusage *);
 	pid_t	wait3(int *status, int options, struct rusage *rusage);
 
 pid_t
-wait3(status, options, rusage)
-		int	*status;
-		int	options;
-	struct	rusage	*rusage;
+wait3(int *status, int options, struct rusage *rusage)
 {
 	siginfo_t	info;
 	struct tms	tms_start;
@@ -167,11 +164,8 @@ wait3(status, options, rusage)
 }
 
 static int
-wait_prusage(info, options, tms_startp, rusage)
-	siginfo_t	*info;
-	int		options;
-	struct rusage	*rusage;
-	struct tms	*tms_startp;
+wait_prusage(siginfo_t *info, int options, struct tms *tms_startp,
+		struct rusage *rusage)
 {
 #ifdef	PIOCUSAGE
 	int		f;
@@ -246,9 +240,7 @@ norusage:
  * Convert the status code to old style wait status
  */
 static int
-wait_status(code, status)
-	int	code;
-	int	status;
+wait_status(int code, int status)
 {
 	register int	stat = (status & 0377);
 
@@ -282,9 +274,7 @@ wait_status(code, status)
  * Convert the siginfo times to rusage timeval
  */
 static void
-wait_times(info, rusage)
-	siginfo_t	*info;
-	struct rusage	*rusage;
+wait_times(siginfo_t *info, struct rusage *rusage)
 {
 	int	hz = HZ;	/* HZ is mapped into sysconf(_SC_CLK_TCK) */
 

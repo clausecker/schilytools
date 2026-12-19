@@ -20,11 +20,11 @@
 
 extern	unsigned char	maptab[];
 
-extern	int	mapgetc		__PR((void));
-extern	void	map_init	__PR((void));
-extern	int	rxmap		__PR((int c));
-extern	int	gmap		__PR((void));
-extern	void	remap		__PR((void));
-extern	BOOL	add_map		__PR((char *from, char *to, char *comment));
-extern	BOOL	del_map		__PR((char *from));
-extern	void	list_map	__PR((FILE *f));
+extern	int	mapgetc(void);
+extern	void	map_init(void);
+extern	int	rxmap(int c);
+extern	int	gmap(void);
+extern	void	remap(void);
+extern	BOOL	add_map(char *from, char *to, char *comment);
+extern	BOOL	del_map(char *from);
+extern	void	list_map(FILE *f);

@@ -55,78 +55,75 @@ extern	pid_t	mypid;
 
 LOCAL jmp_buf	waitjmp;
 
-LOCAL	btab	*blook		__PR((char	*name, btab *bt, int n));
-EXPORT	void	wrong_args	__PR((Argvec * vp, FILE ** std));
-EXPORT	void	unimplemented	__PR((Argvec * vp, FILE ** std));
-LOCAL	BOOL	not_loginsh	__PR((FILE ** std));
-LOCAL	BOOL	helpwanted	__PR((Argvec * vp, FILE ** std));
-EXPORT	BOOL	busage		__PR((Argvec * vp, FILE ** std));
-EXPORT	BOOL	toint		__PR((FILE ** std, char *s, int *i));
-EXPORT	BOOL	tolong		__PR((FILE ** std, char *s, long *l));
-EXPORT	BOOL	tollong		__PR((FILE ** std, char *s, Llong *ll));
-LOCAL	BOOL	isbadlpid	__PR((FILE ** std, long	lpid));
-EXPORT	void	bnallo		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bdummy		__PR((Argvec * vp, FILE ** std, int flag));
-LOCAL	int	do_oset		__PR((const char *arg, void *valp, int *pac, char *const **pav, const char *opt));
-LOCAL	int	do_ounset	__PR((const char *arg, void *valp, int *pac, char *const **pav, const char *opt));
-EXPORT	void	bsetcmd		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bunset		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bsetenv		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bunsetenv	__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bconcat		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bmap		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bunmap		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bexit		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	beval		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bdo		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	benv		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bwait		__PR((Argvec * vp, FILE ** std, int flag));
-LOCAL	sigret	waitint		__PR((int sig));
-LOCAL	int	gsig		__PR((char *s, int *sigp));
-EXPORT	void	bkill		__PR((Argvec * vp, FILE ** std, int flag));
-LOCAL	void	killp		__PR((FILE ** std, BOOL grpflg, pid_t p, int sig));
-EXPORT	void	bsuspend	__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bresume		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bfg		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bpgrp		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bsync		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bumask		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bsetmask	__PR((Argvec * vp, FILE ** std, int flag));
-LOCAL	char	*cvmode		__PR((int c, char *cp, char *ep, char *mode));
-LOCAL	int	mval		__PR((mode_t m));
-LOCAL	void	pmask		__PR((FILE ** std, BOOL do_posix));
-EXPORT	void	blogout		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	becho		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bshift		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bremap		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bsavehist	__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bhistory	__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bsource		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	brepeat		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bexec		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	blogin		__PR((Argvec * vp, FILE ** std, int flag));
-LOCAL	void	my_exec		__PR((char *name, int first_ac, Argvec *vp, FILE **std));
-EXPORT	void	berrstr		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	btype		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	btrue		__PR((Argvec * vp, FILE ** std, int flag));
-EXPORT	void	bfalse		__PR((Argvec * vp, FILE ** std, int flag));
+LOCAL	btab	*blook(char	*name, btab *bt, int n);
+EXPORT	void	wrong_args(Argvec * vp, FILE ** std);
+EXPORT	void	unimplemented(Argvec * vp, FILE ** std);
+LOCAL	BOOL	not_loginsh(FILE ** std);
+LOCAL	BOOL	helpwanted(Argvec * vp, FILE ** std);
+EXPORT	BOOL	busage(Argvec * vp, FILE ** std);
+EXPORT	BOOL	toint(FILE ** std, char *s, int *i);
+EXPORT	BOOL	tolong(FILE ** std, char *s, long *l);
+EXPORT	BOOL	tollong(FILE ** std, char *s, Llong *ll);
+LOCAL	BOOL	isbadlpid(FILE ** std, long	lpid);
+EXPORT	void	bnallo(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bdummy(Argvec * vp, FILE ** std, int flag);
+LOCAL	int	do_oset(const char *arg, void *valp, int *pac, char *const **pav, const char *opt);
+LOCAL	int	do_ounset(const char *arg, void *valp, int *pac, char *const **pav, const char *opt);
+EXPORT	void	bsetcmd(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bunset(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bsetenv(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bunsetenv(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bconcat(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bmap(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bunmap(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bexit(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	beval(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bdo(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	benv(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bwait(Argvec * vp, FILE ** std, int flag);
+LOCAL	sigret	waitint(int sig);
+LOCAL	int	gsig(char *s, int *sigp);
+EXPORT	void	bkill(Argvec * vp, FILE ** std, int flag);
+LOCAL	void	killp(FILE ** std, BOOL grpflg, pid_t p, int sig);
+EXPORT	void	bsuspend(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bresume(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bfg(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bpgrp(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bsync(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bumask(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bsetmask(Argvec * vp, FILE ** std, int flag);
+LOCAL	char	*cvmode(int c, char *cp, char *ep, char *mode);
+LOCAL	int	mval(mode_t m);
+LOCAL	void	pmask(FILE ** std, BOOL do_posix);
+EXPORT	void	blogout(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	becho(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bshift(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bremap(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bsavehist(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bhistory(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bsource(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	brepeat(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bexec(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	blogin(Argvec * vp, FILE ** std, int flag);
+LOCAL	void	my_exec(char *name, int first_ac, Argvec *vp, FILE **std);
+EXPORT	void	berrstr(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	btype(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	btrue(Argvec * vp, FILE ** std, int flag);
+EXPORT	void	bfalse(Argvec * vp, FILE ** std, int flag);
 #ifdef	DO_FIND
-LOCAL	int	quitfun		__PR((void *arg));
+LOCAL	int	quitfun(void *arg);
 #endif
-EXPORT	BOOL	builtin		__PR((Argvec * vp, FILE ** std, int flag));
-LOCAL	int	suspend		__PR((pid_t p));
-LOCAL	int	presume		__PR((pid_t p));
-LOCAL	mode_t	setcmask	__PR((mode_t newmask));
-LOCAL	mode_t	getcmask	__PR((void));
+EXPORT	BOOL	builtin(Argvec * vp, FILE ** std, int flag);
+LOCAL	int	suspend(pid_t p);
+LOCAL	int	presume(pid_t p);
+LOCAL	mode_t	setcmask(mode_t newmask);
+LOCAL	mode_t	getcmask(void);
 
 /*
  * Lookup the builtin command table for a specific function
  */
 LOCAL btab *
-blook(name, bt, n)
-	register char	*name;
-	register btab	*bt;
-		int	n;
+blook(register char *name, register btab *bt, int n)
 {
 	register char	*s1;
 	register char	*s2;
@@ -156,9 +153,7 @@ blook(name, bt, n)
  * Generic function used when a builtin is called with a wrong number of args
  */
 EXPORT void
-wrong_args(vp, std)
-	Argvec	*vp;
-	FILE	*std[];
+wrong_args(Argvec *vp, FILE *std[])
 {
 	fprintf(std[2], "%s: Wrong number of args.\n", vp->av_av[0]);
 	busage(vp, std);
@@ -169,9 +164,7 @@ wrong_args(vp, std)
  * Generic funtcion used to replace unimplemented funtions
  */
 EXPORT void
-unimplemented(vp, std)
-	Argvec	*vp;
-	FILE	*std[];
+unimplemented(Argvec *vp, FILE *std[])
 {
 	fprintf(std[2], "%s: unimplemented.\n", vp->av_av[0]);
 	ex_status = 1;
@@ -182,8 +175,7 @@ unimplemented(vp, std)
  * is used from a non-login shell
  */
 LOCAL BOOL
-not_loginsh(std)
-	FILE	*std[];
+not_loginsh(FILE *std[])
 {
 	if (!firstsh) {
 		fprintf(std[2], "Not login shell.\n");
@@ -198,9 +190,7 @@ not_loginsh(std)
  * with the -help option
  */
 LOCAL BOOL
-helpwanted(vp, std)
-	Argvec	*vp;
-	FILE	*std[];
+helpwanted(Argvec *vp, FILE *std[])
 {
 	if (vp->av_ac > 1 &&
 	    (streql(vp->av_av[1], helpname) ||
@@ -215,9 +205,7 @@ helpwanted(vp, std)
  * The generic function to print the usage for a builtin function.
  */
 EXPORT BOOL
-busage(vp, std)
-	Argvec	*vp;
-	FILE	*std[];
+busage(Argvec *vp, FILE *std[])
 {
 	register btab	*bp;
 	register char	*name = vp->av_av[0];
@@ -232,10 +220,7 @@ busage(vp, std)
 }
 
 EXPORT BOOL
-toint(std, s, i)
-	FILE	*std[];
-	char	*s;
-	int	*i;
+toint(FILE *std[], char *s, int *i)
 {
 	if (*s == '\0' || *astoi(s, i)) {
 		fprintf(std[2], "Not a number: %s.\n", s);
@@ -246,10 +231,7 @@ toint(std, s, i)
 }
 
 EXPORT BOOL
-tolong(std, s, l)
-	FILE	*std[];
-	char	*s;
-	long	*l;
+tolong(FILE *std[], char *s, long *l)
 {
 	if (*s == '\0' || *astol(s, l)) {
 		fprintf(std[2], "Not a number: %s.\n", s);
@@ -260,10 +242,7 @@ tolong(std, s, l)
 }
 
 EXPORT BOOL
-tollong(std, s, ll)
-	FILE	*std[];
-	char	*s;
-	Llong	*ll;
+tollong(FILE *std[], char *s, Llong *ll)
 {
 	if (*s == '\0' || *astoll(s, ll)) {
 		fprintf(std[2], "Not a number: %s.\n", s);
@@ -274,9 +253,7 @@ tollong(std, s, ll)
 }
 
 LOCAL BOOL
-isbadlpid(std, lpid)
-	FILE	*std[];
-	long	lpid;
+isbadlpid(FILE *std[], long lpid)
 {
 	pid_t	p = lpid;
 
@@ -290,20 +267,14 @@ isbadlpid(std, lpid)
 
 /* ARGSUSED */
 EXPORT void
-bnallo(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bnallo(Argvec *vp, FILE *std[], int flag)
 {
 	fprintf(std[2], "'%s' not allowed here.\n", vp->av_av[0]);
 }
 
 /* ARGSUSED */
 EXPORT void
-bdummy(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bdummy(Argvec *vp, FILE *std[], int flag)
 {
 	/* this procedure does nothing */
 }
@@ -316,12 +287,8 @@ struct seta {
 
 /* ARGSUSED */
 LOCAL int
-do_oset(arg, valp, pac, pav, opt)
-	const char	*arg;
-	void		*valp;
-	int		*pac;
-	char	*const	**pav;
-	const char	 *opt;
+do_oset(const char *arg, void *valp, int *pac, char *const **pav,
+		const char *opt)
 {
 	if (arg[0] == '-' || arg[0] == '+') {
 		/*
@@ -352,12 +319,8 @@ do_oset(arg, valp, pac, pav, opt)
 
 /* ARGSUSED */
 LOCAL int
-do_ounset(arg, valp, pac, pav, opt)
-	const char	*arg;
-	void		*valp;
-	int		*pac;
-	char	*const	**pav;
-	const char	 *opt;
+do_ounset(const char *arg, void *valp, int *pac, char *const **pav,
+		const char *opt)
 {
 	if (arg[0] == '-' || arg[0] == '+') {
 		/*
@@ -384,10 +347,7 @@ do_ounset(arg, valp, pac, pav, opt)
 
 /* ARGSUSED */
 EXPORT void
-bsetcmd(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+bsetcmd(register Argvec *vp, FILE *std[], int flag)
 {
 	int	ac;
 	char	* const *av;
@@ -458,20 +418,14 @@ bsetcmd(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bunset(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bunset(Argvec *vp, FILE *std[], int flag)
 {
 	ev_delete(vp->av_av[1]);
 }
 
 /* ARGSUSED */
 EXPORT void
-bsetenv(vp, std, flag)
-	register Argvec	*vp;
-		FILE	*std[];
-		int	flag;
+bsetenv(register Argvec *vp, FILE *std[], int flag)
 {
 	if (vp->av_ac == 1)
 		ev_list(std[1]);
@@ -483,20 +437,14 @@ bsetenv(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bunsetenv(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bunsetenv(Argvec *vp, FILE *std[], int flag)
 {
 	ev_delete(vp->av_av[1]);
 }
 
 /* ARGSUSED */
 EXPORT void
-bconcat(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+bconcat(register Argvec *vp, FILE *std[], int flag)
 {
 	register	char	*args;
 
@@ -511,10 +459,7 @@ bconcat(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bmap(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+bmap(register Argvec *vp, FILE *std[], int flag)
 {
 #ifdef	INTERACTIVE
 	if (vp->av_ac == 1)
@@ -536,10 +481,7 @@ bmap(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bunmap(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bunmap(Argvec *vp, FILE *std[], int flag)
 {
 #ifdef	INTERACTIVE
 	del_map(vp->av_av[1]);
@@ -550,10 +492,7 @@ bunmap(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bexit(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+bexit(register Argvec *vp, FILE *std[], int flag)
 {
 	if (vp->av_ac > 2) {
 		wrong_args(vp, std);
@@ -566,10 +505,7 @@ bexit(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-beval(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+beval(register Argvec *vp, FILE *std[], int flag)
 {
 	register int i;
 
@@ -586,10 +522,7 @@ beval(vp, std, flag)
  */
 /* ARGSUSED */
 EXPORT void
-bdo(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+bdo(register Argvec *vp, FILE *std[], int flag)
 {
 	int	sac = vac;			/* save old args */
 	char	**sav = vav;
@@ -628,10 +561,7 @@ bdo(vp, std, flag)
  */
 /* ARGSUSED */
 EXPORT void
-benv(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+benv(register Argvec *vp, FILE *std[], int flag)
 {
 extern	unsigned evasize;
 extern	int	evaent;
@@ -734,10 +664,7 @@ volatile int	cstat;
  */
 /* ARGSUSED */
 EXPORT void
-bwait(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+bwait(register Argvec *vp, FILE *std[], int flag)
 {
 	pid_t	p;
 	long	lp;
@@ -769,8 +696,7 @@ bwait(vp, std, flag)
 
 /* ARGSUSED */
 LOCAL sigret
-waitint(sig)
-	int	sig;
+waitint(int sig)
 {
 	extern int sigcount[];
 
@@ -780,9 +706,7 @@ waitint(sig)
 }
 
 LOCAL int
-gsig(s, sigp)
-	char	*s;
-	int	*sigp;
+gsig(char *s, int *sigp)
 {
 	int	sig;
 
@@ -803,10 +727,7 @@ gsig(s, sigp)
 
 /* ARGSUSED */
 EXPORT void
-bkill(vp, std, flag)
-	register	Argvec	*vp;
-		FILE	*std[];
-		int	flag;
+bkill(register Argvec *vp, FILE *std[], int flag)
 {
 	int	ac;
 	char	* const *av;
@@ -889,17 +810,8 @@ bkill(vp, std, flag)
 #		define	killpg(p, s)	kill(-(p), s)
 #	endif
 
-#ifdef	PROTOTYPES
 LOCAL void
 killp(FILE ** std, BOOL grpflg, pid_t p, int sig)
-#else
-LOCAL void
-killp(std, grpflg, p, sig)
-	FILE	*std[];
-	BOOL	grpflg;
-	pid_t	p;
-	int	sig;
-#endif
 {
 	if ((grpflg ? killpg(p, sig) : kill(p, sig)) < 0) {
 		char	sname[32];
@@ -922,10 +834,7 @@ killp(std, grpflg, p, sig)
 
 /* ARGSUSED */
 EXPORT void
-bsuspend(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+bsuspend(register Argvec *vp, FILE *std[], int flag)
 {
 	pid_t	p = (pid_t)-1;
 	long	lp;
@@ -979,10 +888,7 @@ bsuspend(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bresume(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+bresume(register Argvec *vp, FILE *std[], int flag)
 {
 	pid_t	p;
 	long	lp;
@@ -1017,10 +923,7 @@ bresume(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bfg(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+bfg(register Argvec *vp, FILE *std[], int flag)
 {
 	int	fg;
 	pid_t	p;
@@ -1082,10 +985,7 @@ bfg(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bpgrp(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+bpgrp(register Argvec *vp, FILE *std[], int flag)
 {
 	pid_t	p;
 	long	lp;
@@ -1154,10 +1054,7 @@ bpgrp(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bsync(vp, std, flag)
-	Argvec *vp;
-	FILE	*std[];
-	int	flag;
+bsync(Argvec *vp, FILE *std[], int flag)
 {
 #ifdef	HAVE_SYNC
 	sync();
@@ -1168,10 +1065,7 @@ bsync(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bumask(vp, std, flag)
-	register	Argvec *vp;
-	register	FILE	*std[];
-			int	flag;
+bumask(register Argvec *vp, register FILE *std[], int flag)
 {
 		int	ac;
 		char	* const *av;
@@ -1222,10 +1116,7 @@ ok:
 
 /* ARGSUSED */
 EXPORT void
-bsetmask(vp, std, flag)
-	register	Argvec *vp;
-	register	FILE	*std[];
-			int	flag;
+bsetmask(register Argvec *vp, register FILE *std[], int flag)
 {
 			char	mstr[64];
 			char	*mp;
@@ -1259,11 +1150,7 @@ bsetmask(vp, std, flag)
 }
 
 LOCAL char *
-cvmode(c, cp, ep, mode)
-	int	c;
-	char	*cp;
-	char	*ep;
-	char	*mode;
+cvmode(int c, char *cp, char *ep, char *mode)
 {
 	char	*p = cp;
 	char	*mp;
@@ -1304,14 +1191,8 @@ static char *umodtab[] =
 {"", "x", "w", "wx", "r", "rx", "rw", "rwx"};
 
 
-#ifdef	PROTOTYPES
 LOCAL int
 mval(mode_t m)
-#else
-LOCAL int
-mval(m)
-	mode_t	m;
-#endif
 {
 	int	ret = 0;
 
@@ -1326,9 +1207,7 @@ mval(m)
 }
 
 LOCAL void
-pmask(std, do_posix)
-	FILE	*std[];
-	BOOL	do_posix;
+pmask(FILE *std[], BOOL do_posix)
 {
 	mode_t	m;
 
@@ -1349,10 +1228,7 @@ pmask(std, do_posix)
 
 /* ARGSUSED */
 EXPORT void
-blogout(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+blogout(Argvec *vp, FILE *std[], int flag)
 {
 	if (not_loginsh(std)) {
 		fprintf(std[2], "use exit to exit.\n");
@@ -1364,10 +1240,7 @@ blogout(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-becho(vp, std, flag)
-	register Argvec	*vp;
-	register FILE	*std[];
-		int	flag;
+becho(register Argvec *vp, register FILE *std[], int flag)
 {
 	register int	i = 1;
 	register int	first = 1;
@@ -1407,10 +1280,7 @@ becho(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bshift(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+bshift(register Argvec *vp, FILE *std[], int flag)
 {
 	register int 	i,
 			k;
@@ -1439,10 +1309,7 @@ bshift(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bremap(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bremap(Argvec *vp, FILE *std[], int flag)
 {
 #ifdef	INTERACTIVE
 	remap();
@@ -1454,10 +1321,7 @@ bremap(vp, std, flag)
 #ifdef	INTERACTIVE
 /* ARGSUSED */
 EXPORT void
-bsavehist(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bsavehist(Argvec *vp, FILE *std[], int flag)
 {
 	save_history(HI_INTR);
 }
@@ -1465,10 +1329,7 @@ bsavehist(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bhistory(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bhistory(Argvec *vp, FILE *std[], int flag)
 {
 	int	ac;
 	char	* const *av;
@@ -1498,10 +1359,7 @@ bhistory(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bsource(vp, std, flag)
-	register	Argvec	*vp;
-			FILE	*std[];
-			int	flag;
+bsource(register Argvec *vp, FILE *std[], int flag)
 {
 	extern	int	do_status;
 		int	ac = vp->av_ac;
@@ -1569,10 +1427,7 @@ bsource(vp, std, flag)
 /* repeat command - execute command several times */
 /* ARGSUSED */
 EXPORT void
-brepeat(vp, std, flag)
-	register	Argvec	*vp;
-	register	FILE	*std[];
-			int	flag;
+brepeat(register Argvec *vp, register FILE *std[], int flag)
 {
 		int	ac;
 		char	* const *av;
@@ -1647,20 +1502,14 @@ brepeat(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-bexec(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bexec(Argvec *vp, FILE *std[], int flag)
 {
 	my_exec(vp->av_av[1], 1, vp, std);
 }
 
 /* ARGSUSED */
 EXPORT void
-blogin(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+blogin(Argvec *vp, FILE *std[], int flag)
 {
 	if (!not_loginsh(std)) {
 #ifdef	INTERACTIVE
@@ -1672,11 +1521,7 @@ blogin(vp, std, flag)
 }
 
 LOCAL void
-my_exec(name, first_ac, vp, std)
-			char	*name;
-			int	first_ac;
-	register	Argvec	*vp;
-			FILE	*std[];
+my_exec(char *name, int first_ac, register Argvec *vp, FILE *std[])
 {
 	char	**av = &vp->av_av[first_ac];
 	int	ac   = vp->av_ac - first_ac;
@@ -1718,10 +1563,7 @@ my_exec(name, first_ac, vp, std)
 
 /* ARGSUSED */
 EXPORT void
-berrstr(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+berrstr(Argvec *vp, FILE *std[], int flag)
 {
 	int	err;
 
@@ -1732,10 +1574,7 @@ berrstr(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-btype(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+btype(Argvec *vp, FILE *std[], int flag)
 {
 	register int	ac = vp->av_ac;
 	register char **av = vp->av_av;
@@ -1771,20 +1610,14 @@ btype(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT void
-btrue(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+btrue(Argvec *vp, FILE *std[], int flag)
 {
 	ex_status = 0;
 }
 
 /* ARGSUSED */
 EXPORT void
-bfalse(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bfalse(Argvec *vp, FILE *std[], int flag)
 {
 	ex_status = 1;
 }
@@ -1794,18 +1627,14 @@ bfalse(vp, std, flag)
 #include <schily/find.h>
 
 LOCAL int
-quitfun(arg)
-	void	*arg;
+quitfun(void *arg)
 {
 	return (*((int *)arg) != 0);
 }
 
 /* ARGSUSED */
 EXPORT void
-bfind(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+bfind(Argvec *vp, FILE *std[], int flag)
 {
 	squit_t	quit;
 
@@ -1819,10 +1648,7 @@ bfind(vp, std, flag)
 
 /* ARGSUSED */
 EXPORT BOOL
-builtin(vp, std, flag)
-	Argvec	*vp;
-	FILE	*std[];
-	int	flag;
+builtin(Argvec *vp, FILE *std[], int flag)
 {
 	register btab	*bp;
 	register char	*name = vp->av_av[0];
@@ -1858,14 +1684,8 @@ builtin(vp, std, flag)
 	return (TRUE);
 }
 
-#ifdef	PROTOTYPES
 LOCAL int
 suspend(pid_t p)
-#else
-LOCAL int
-suspend(p)
-	pid_t	p;
-#endif
 {
 #ifdef	SIGSTOP
 	return (kill(p, SIGSTOP));
@@ -1874,14 +1694,8 @@ suspend(p)
 #endif
 }
 
-#ifdef	PROTOTYPES
 LOCAL int
 presume(pid_t p)
-#else
-LOCAL int
-presume(p)
-	pid_t	p;
-#endif
 {
 #ifdef	SIGCONT
 	if (p == getpid()) {
@@ -1894,20 +1708,14 @@ presume(p)
 #endif
 }
 
-#ifdef	PROTOTYPES
 LOCAL mode_t
 setcmask(mode_t newmask)
-#else
-LOCAL mode_t
-setcmask(newmask)
-	mode_t	newmask;
-#endif
 {
 	return (umask(newmask));
 }
 
 LOCAL mode_t
-getcmask()
+getcmask(void)
 {
 	mode_t	ret =  umask(0);
 
