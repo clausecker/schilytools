@@ -13,6 +13,7 @@ all-tests tests:	test-artype \
 			test-pax \
 			test-port \
 			test-incr \
+			test-security \
 		
 	echo Tests passed.
 
@@ -28,3 +29,5 @@ test-port:
 	cd port && for i in *.sh; do echo Running test port/$$i; $(SHELL) $$i; done
 test-incr:
 	cd incremental && for i in *.sh; do echo Running test incremental/$$i; $(SHELL) $$i; done
+test-security:
+	cd security && for i in *.sh; do echo Running test security/$$i; $(SHELL) $$i; done
