@@ -92,14 +92,13 @@ unsigned char csize[256];
 #endif
 
 
-LOCAL	unsigned char	*makestr	__PR((unsigned char *s));
-EXPORT	void		init_charset	__PR((void));
-LOCAL	void		init_csize	__PR((void));
-LOCAL	void		init_ctab	__PR((void));
+LOCAL	unsigned char	*makestr(unsigned char *s);
+EXPORT	void		init_charset(void);
+LOCAL	void		init_csize(void);
+LOCAL	void		init_ctab(void);
 
 LOCAL unsigned char *
-makestr(s)
-	register unsigned char *s;
+makestr(register unsigned char *s)
 {
 		unsigned char *tmp;
 	register unsigned char *s1;
@@ -114,7 +113,7 @@ makestr(s)
 extern	int	raw8;
 
 EXPORT void
-init_charset()
+init_charset(void)
 {
 #ifdef	STATIC_TABLE
 	if (getenv("CTAB") || raw8) {
@@ -133,7 +132,7 @@ init_charset()
 #define	DEL8	0xFF
 
 LOCAL void
-init_csize()
+init_csize(void)
 {
 	register unsigned c;
 	register unsigned char *rcsize = csize;
@@ -151,7 +150,7 @@ init_csize()
 }
 
 LOCAL void
-init_ctab()
+init_ctab(void)
 {
 	register unsigned c;
 	register unsigned char *p;

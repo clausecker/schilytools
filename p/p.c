@@ -175,66 +175,65 @@ BOOL nameprint = FALSE;
 extern	unsigned char	csize[];
 extern	unsigned char	*ctab[];
 
-extern	void	init_charset	__PR((void));
+extern	void	init_charset(void);
 
-LOCAL	void	tstp		__PR((int sig));
-LOCAL	void	usage		__PR((int exitcode));
-EXPORT	int	main		__PR((int ac, char **av));
-LOCAL	void	page		__PR((void));
-LOCAL	int	outchar		__PR((int c));
-LOCAL	void	moreprompt	__PR((void));
-LOCAL	BOOL	more		__PR((void));
-LOCAL	int	get_action	__PR((void));
-LOCAL	void	onlinehelp	__PR((void));
-LOCAL	void	redraw		__PR((void));
-LOCAL	int	inchar		__PR((void));
+LOCAL	void	tstp(int sig);
+LOCAL	void	usage(int exitcode);
+EXPORT	int	main(int ac, char **av);
+LOCAL	void	page(void);
+LOCAL	int	outchar(int c);
+LOCAL	void	moreprompt(void);
+LOCAL	BOOL	more(void);
+LOCAL	int	get_action(void);
+LOCAL	void	onlinehelp(void);
+LOCAL	void	redraw(void);
+LOCAL	int	inchar(void);
 #if	MB_LEN_MAX > 1
-LOCAL	int	inwchar		__PR((void));
+LOCAL	int	inwchar(void);
 #else
 #define	inwchar	inchar
 #endif
 #ifndef	nextc
-LOCAL	int	nextc		__PR((void));
+LOCAL	int	nextc(void);
 #endif
 #if	MB_LEN_MAX > 1
-LOCAL	int	nextwc		__PR((void));
-LOCAL	int	peekwc		__PR((void));
+LOCAL	int	nextwc(void);
+LOCAL	int	peekwc(void);
 #endif
 #ifndef	ungetch
-LOCAL	int	ungetch		__PR((int c));
+LOCAL	int	ungetch(int c);
 #endif
 #if	MB_LEN_MAX > 1
-LOCAL	int	ungetwch	__PR((int c));
-LOCAL	void	getnextwch	__PR((void));
+LOCAL	int	ungetwch(int c);
+LOCAL	void	getnextwch(void);
 #endif
-LOCAL	int	fill_buf	__PR((void));
-LOCAL	BOOL	read_pattern	__PR((void));
-LOCAL	int	do_search	__PR((void));
-LOCAL	int	unul		__PR((Uchar *ob, Uchar *ib, int amt));
-LOCAL	void	init_termcap	__PR((void));
-LOCAL	int	oc		__PR((int c));
-LOCAL	void	start_standout	__PR((void));
-LOCAL	void	end_standout	__PR((void));
+LOCAL	int	fill_buf(void);
+LOCAL	BOOL	read_pattern(void);
+LOCAL	int	do_search(void);
+LOCAL	int	unul(Uchar *ob, Uchar *ib, int amt);
+LOCAL	void	init_termcap(void);
+LOCAL	int	oc(int c);
+LOCAL	void	start_standout(void);
+LOCAL	void	end_standout(void);
 #ifdef	__needed__
-LOCAL	void	start_bold	__PR((void));
+LOCAL	void	start_bold(void);
 #endif
-LOCAL	void	end_attr	__PR((void));
-LOCAL	void	start_xstandout	__PR((void));
-LOCAL	void	end_xstandout	__PR((void));
-LOCAL	void	start_ul	__PR((void));
-LOCAL	void	end_ul		__PR((void));
-LOCAL	void	clearline	__PR((void));
-LOCAL	void	clearscreen	__PR((void));
-LOCAL	void	init_tty_size	__PR((void));
-LOCAL	int	get_modes	__PR((void));
-LOCAL	void	set_modes	__PR((void));
-LOCAL	void	reset_modes	__PR((void));
-LOCAL	void	fixtty		__PR((int sig));
+LOCAL	void	end_attr(void);
+LOCAL	void	start_xstandout(void);
+LOCAL	void	end_xstandout(void);
+LOCAL	void	start_ul(void);
+LOCAL	void	end_ul(void);
+LOCAL	void	clearline(void);
+LOCAL	void	clearscreen(void);
+LOCAL	void	init_tty_size(void);
+LOCAL	int	get_modes(void);
+LOCAL	void	set_modes(void);
+LOCAL	void	reset_modes(void);
+LOCAL	void	fixtty(int sig);
 
 #ifdef	SIGTSTP
 LOCAL void
-tstp(sig)
-	int	sig;
+tstp(int sig)
 {
 	/* ignore SIGTTOU so we don't get stopped if the shell modifies pgrp */
 	signal(SIGTTOU, SIG_IGN);
@@ -266,8 +265,7 @@ tstp(sig)
 
 
 LOCAL void
-usage(exitcode)
-	int	exitcode;
+usage(int exitcode)
 {
 	error("Usage:	p [options] [file1...filen]\n");
 	error("Options:\n");
@@ -298,9 +296,7 @@ usage(exitcode)
 
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	i;
 	int	cac;
@@ -322,7 +318,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -493,7 +489,7 @@ main(ac, av)
 }
 
 LOCAL void
-page()
+page(void)
 {
 	register int	c;
 	register int	cnt;
@@ -591,8 +587,7 @@ page()
 }
 
 LOCAL int
-outchar(c)
-	int	c;
+outchar(int c)
 {
 #if	MB_LEN_MAX > 1
 	unsigned char	b[MB_LEN_MAX];
@@ -678,7 +673,7 @@ outchar(c)
 }
 
 LOCAL void
-moreprompt()
+moreprompt(void)
 {
 	float	percent;
 	off_t	size	= -1;
@@ -708,7 +703,7 @@ moreprompt()
 }
 
 LOCAL BOOL
-more()
+more(void)
 {
 	if (silent)
 		return (TRUE);
@@ -738,7 +733,7 @@ more()
  *		 on demand
  */
 LOCAL int
-get_action()
+get_action(void)
 {
 	int	c;
 	char	buf[128];
@@ -842,7 +837,7 @@ get_action()
 }
 
 LOCAL void
-onlinehelp()
+onlinehelp(void)
 {
 	/* BEGIN CSTYLED */
 	gtprintf("\n---------------------------------------------------------------\n");
@@ -865,7 +860,7 @@ onlinehelp()
 }
 
 LOCAL void
-redraw()
+redraw(void)
 {
 	if (f && fileseek(f, ofpos) < 0) {
 		if (!nobeep)
@@ -878,7 +873,7 @@ redraw()
 }
 
 LOCAL int
-inchar()
+inchar(void)
 {
 	char	c;
 	int	ret = 0;
@@ -901,7 +896,7 @@ inchar()
  * Get next wide character from tty
  */
 LOCAL int
-inwchar()
+inwchar(void)
 {
 	register int	cur_max = MB_CUR_MAX;
 	register int	i;
@@ -932,7 +927,7 @@ inwchar()
 
 #ifndef	nextc
 LOCAL int
-nextc()
+nextc(void)
 {
 	if (--len >= 0) {
 		return ((int) *bp++);
@@ -953,7 +948,7 @@ nextc()
  * byte is removed from the buffer in hope to be able to resync.
  */
 LOCAL int
-nextwc()
+nextwc(void)
 {
 	BOOL	eof = FALSE;
 	int	mlen;
@@ -1001,7 +996,7 @@ again:
  * The same as nextwc(), but the buffer is untouched.
  */
 LOCAL int
-peekwc()
+peekwc(void)
 {
 	BOOL	eof = FALSE;
 	int	mlen;
@@ -1044,8 +1039,7 @@ again:
 
 #ifndef	ungetch
 LOCAL int
-ungetch(c)
-	int	c;
+ungetch(int c)
 {
 	if (c == EOF)
 		return (c);
@@ -1063,8 +1057,7 @@ ungetch(c)
  * Return the character back to the buffer.
  */
 LOCAL int
-ungetwch(c)
-	int	c;
+ungetwch(int c)
 {
 	unsigned char	b[MB_LEN_MAX];
 	unsigned char	*p;
@@ -1090,7 +1083,7 @@ ungetwch(c)
  * Consume the last character fetched by peekwc()
  */
 LOCAL void
-getnextwch()
+getnextwch(void)
 {
 	len -= pclen;
 	bp += pclen;
@@ -1100,7 +1093,7 @@ getnextwch()
 #endif
 
 LOCAL int
-fill_buf()
+fill_buf(void)
 {
 	int		i;
 
@@ -1135,7 +1128,7 @@ fill_buf()
 }
 
 LOCAL BOOL
-read_pattern()
+read_pattern(void)
 {
 		int	patlen;
 	register int	c;
@@ -1221,7 +1214,7 @@ read_pattern()
 }
 
 LOCAL int
-do_search()
+do_search(void)
 {
 	register unsigned char *lp;
 	register unsigned char *rbp;
@@ -1343,10 +1336,7 @@ do_search()
  * Put the result into "ob".
  */
 LOCAL int
-unul(ob, ib, amt)
-	register Uchar	*ob;
-	register Uchar	*ib;
-	register int	amt;
+unul(register Uchar *ob, register Uchar *ib, register int amt)
 {
 	register Uchar	*oob = ob;
 		wchar_t	c;
@@ -1419,7 +1409,7 @@ unul(ob, ib, amt)
 char	stbuf[1024];	/* Bufer for termcap array (i.e. so and se) */
 
 LOCAL void
-init_termcap()
+init_termcap(void)
 {
 	char	*tname;
 	char	*sbp;
@@ -1474,66 +1464,65 @@ init_termcap()
 }
 
 LOCAL int
-oc(c)
-	int	c;
+oc(int c)
 {
 	return (putchar(c));
 }
 
 LOCAL void
-start_standout()
+start_standout(void)
 {
 	tputs(so, 1, oc);
 }
 
 LOCAL void
-end_standout()
+end_standout(void)
 {
 	tputs(se, 1, oc);
 }
 
 #ifdef	__needed__
 LOCAL void
-start_bold()
+start_bold(void)
 {
 	tputs(md, 1, oc);
 }
 #endif
 
 LOCAL void
-end_attr()
+end_attr(void)
 {
 	tputs(me, 1, oc);
 }
 
 LOCAL void
-start_xstandout()
+start_xstandout(void)
 {
 	tputs(xso, 1, oc);
 }
 
 LOCAL void
-end_xstandout()
+end_xstandout(void)
 {
 	tputs(xse, 1, oc);
 }
 
 LOCAL void
-start_ul()
+start_ul(void)
 {
 	if (has_ul)
 		tputs(us, 1, oc);
 }
 
 LOCAL void
-end_ul()
+end_ul(void)
 {
 	if (has_ul)
 		tputs(ue, 1, oc);
 }
 
 LOCAL void
-clearline()
+clearline(void)
 {
 	int	i;
 
@@ -1553,14 +1542,14 @@ clearline()
 }
 
 LOCAL void
-clearscreen()
+clearscreen(void)
 {
 	if (cl)
 		tputs(cl, 1, oc);
 }
 
 LOCAL void
-init_tty_size()
+init_tty_size(void)
 {
 #ifdef no_TIOCGSIZE
 #if	defined(TIOCGSIZE) || defined(TIOCGWINSZ)
@@ -1603,7 +1592,7 @@ init_tty_size()
 }
 
 LOCAL int
-get_modes()
+get_modes(void)
 {
 #	ifdef	USE_V7_TTY
 	return (ioctl(STDOUT_FILENO, TIOCGETP, &old));
@@ -1623,7 +1612,7 @@ get_modes()
 }
 
 LOCAL void
-set_modes()
+set_modes(void)
 {
 #ifdef	HAVE__DEV_TTY
 	if (tty < 0 && (tty = open("/dev/tty", O_RDONLY)) < 0)
@@ -1700,7 +1689,7 @@ set_modes()
  * Reset to previous tty modes.
  */
 LOCAL void
-reset_modes()
+reset_modes(void)
 {
 	if (!silent) {
 #	ifdef	USE_V7_TTY
@@ -1726,8 +1715,7 @@ reset_modes()
  * Fix tty and exit.
  */
 LOCAL void
-fixtty(sig)
-	int	sig;
+fixtty(int sig)
 {
 	end_standout();
 	end_attr();
