@@ -72,21 +72,24 @@ LOCAL	FILE	*tty;
 LOCAL	STATBUF ostat;	/* Old stat buf */
 LOCAL	STATBUF cstat;	/* Changed file stat buf */
 
-LOCAL	void	usage	__PR((int excode));
-LOCAL	RETSIGTYPE intr	__PR((int signo));
-EXPORT	int	main	__PR((int ac, char **av));
-LOCAL	int	match	__PR((char *pat, int *auxp, char *linep, int off, int len, int alt));
-LOCAL	int	change	__PR((char *name, FILE *ifile, FILE *ofile, char *pat, char *subst, int *auxp, int alt));
-LOCAL	int	catsubst __PR((char *linep, char **newpp, int start, int end, char *subst, int idx, size_t *maxp));
-LOCAL	int	appchar	__PR((int c, char **bufp, int off, size_t *maxp));
-LOCAL	void	showchange __PR((char *name, char *linep, int start, int end, char *subst, int out, size_t max));
-LOCAL	BOOL	yes	__PR((char *form, ...));
-LOCAL	void	mktmp	__PR((char *name));
-LOCAL	BOOL	mkbak	__PR((char *name));
+LOCAL	void	usage(int excode);
+LOCAL	RETSIGTYPE intr(int signo);
+EXPORT	int	main(int ac, char **av);
+LOCAL	int	match(char *pat, int *auxp, char *linep, int off, int len,
+			int alt);
+LOCAL	int	change(char *name, FILE *ifile, FILE *ofile, char *pat,
+			char *subst, int *auxp, int alt);
+LOCAL	int	catsubst(char *linep, char **newpp, int start, int end,
+			char *subst, int idx, size_t *maxp);
+LOCAL	int	appchar(int c, char **bufp, int off, size_t *maxp);
+LOCAL	void	showchange(char *name, char *linep, int start, int end,
+			char *subst, int out, size_t max);
+LOCAL	BOOL	yes(char *form, ...);
+LOCAL	void	mktmp(char *name);
+LOCAL	BOOL	mkbak(char *name);
 
 LOCAL void
-usage(excode)
-	int	excode;
+usage(int excode)
 {
 	error("Usage:	change [options] pattern substitution [file1...filen]\n");
 	error("Options:\n");
@@ -103,8 +106,7 @@ usage(excode)
 }
 
 LOCAL RETSIGTYPE
-intr(signo)
-	int	signo;
+intr(int signo)
 {
 	if (tmpname[0] != '\0')
 		unlink(tmpname);
@@ -117,9 +119,7 @@ intr(signo)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	**av;
+main(int ac, char **av)
 {
 	FILE	*file;
 	FILE	*tfile;
@@ -149,7 +149,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -300,13 +300,7 @@ main(ac, av)
  * Start from position off in linep.
  */
 LOCAL int
-match(pat, auxp, linep, off, len, alt)
-	char	*pat;
-	int	*auxp;
-	char	*linep;
-	int	off;
-	int	len;
-	int	alt;
+match(char *pat, int *auxp, char *linep, int off, int len, int alt)
 {
 	char	*p;
 
@@ -322,14 +316,8 @@ match(pat, auxp, linep, off, len, alt)
  * Copy ifile to ofile, replace pattern with substitution.
  */
 LOCAL int
-change(name, ifile, ofile, pat, subst, auxp, alt)
-	char	*name;
-	FILE	*ifile;
-	FILE	*ofile;
-	char	*pat;
-	char	*subst;
-	int	*auxp;
-	int	alt;
+change(char *name, FILE *ifile, FILE *ofile, char *pat, char *subst,
+		int *auxp, int alt)
 {
 	register char	*linep;
 	int	idx;
@@ -405,14 +393,8 @@ change(name, ifile, ofile, pat, subst, auxp, alt)
  * Concatenate substitution to current version of new line.
  */
 LOCAL int
-catsubst(linep, newpp, start, end, subst, idx, maxp)
-	char	*linep;
-	char	**newpp;
-	int	start;
-	int	end;
-	char	*subst;
-	int	idx;
-	size_t	*maxp;
+catsubst(char *linep, char **newpp, int start, int end, char *subst,
+		int idx, size_t *maxp)
 {
 	int	i;
 
@@ -434,11 +416,7 @@ catsubst(linep, newpp, start, end, subst, idx, maxp)
  * Append a character to the buffer, use position off.
  */
 LOCAL int
-appchar(c, bufp, off, maxp)
-	char	c;
-	char	**bufp;
-	int	off;
-	size_t	*maxp;
+appchar(int c, char **bufp, int off, size_t *maxp)
 {
 	size_t	bufsize = *maxp;
 
@@ -462,14 +440,8 @@ appchar(c, bufp, off, maxp)
 }
 
 LOCAL void
-showchange(name, linep, start, end, subst, out, max)
-	char	*name;
-	char	*linep;
-	int	start;
-	int	end;
-	char	*subst;
-	int	out;
-	size_t	max;
+showchange(char *name, char *linep, int start, int end, char *subst,
+		int out, size_t max)
 {
 static	char	*tmp = NULL;
 static	size_t	tmpsize = 0;
@@ -493,24 +465,13 @@ static	size_t	tmpsize = 0;
 }
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 LOCAL BOOL
 yes(char *form, ...)
-#else
-LOCAL BOOL
-yes(form, va_alist)
-	char	*form;
-	va_dcl
-#endif
 {
 	va_list	args;
 	char	okbuf[10];
 
-#ifdef	PROTOTYPES
 	va_start(args, form);
-#else
-	va_start(args);
-#endif
 	fprintf(stderr, "%r", form, args);
 	va_end(args);
 	flush();
@@ -522,8 +483,7 @@ yes(form, va_alist)
 }
 
 LOCAL void
-mktmp(name)
-	char	*name;
+mktmp(char *name)
 {
 	char	*p  = NULL;
 	char	*p2 = name;
@@ -552,8 +512,7 @@ mktmp(name)
 }
 
 LOCAL BOOL
-mkbak(name)
-	char	*name;
+mkbak(char *name)
 {
 	char	bakname[MAXNAME];
 
