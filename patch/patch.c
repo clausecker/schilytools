@@ -39,23 +39,23 @@ static	UConst char sccsid[] =
 
 /* procedures */
 
-	int	main __PR((int argc, char **argv));
+	int	main(int argc, char **argv);
 
-static	void	reinitialize_almost_everything __PR((void));
-static	void	init_defaults __PR((void));
-static	char	*nextarg __PR((void));
-static	void	get_some_switches __PR((void));
-static	LINENUM	locate_hunk __PR((LINENUM fuzz));
-static	void	abort_hunk __PR((void));
-static	void	apply_hunk __PR((LINENUM where));
-static	void	init_output __PR((char *name));
-static	void	init_reject __PR((char *name));
-static	void	copy_till __PR((LINENUM lastline));
-static	void	spew_output __PR((void));
-static	void	dump_line __PR((LINENUM line));
-static	bool	patch_match __PR((LINENUM base, LINENUM offset, LINENUM fuzz));
-static	bool	similar __PR((char *a, char *b, int len));
-	void	my_exit __PR((int status));
+static	void	reinitialize_almost_everything(void);
+static	void	init_defaults(void);
+static	char	*nextarg(void);
+static	void	get_some_switches(void);
+static	LINENUM	locate_hunk(LINENUM fuzz);
+static	void	abort_hunk(void);
+static	void	apply_hunk(LINENUM where);
+static	void	init_output(char *name);
+static	void	init_reject(char *name);
+static	void	copy_till(LINENUM lastline);
+static	void	spew_output(void);
+static	void	dump_line(LINENUM line);
+static	bool	patch_match(LINENUM base, LINENUM offset, LINENUM fuzz);
+static	bool	similar(char *a, char *b, int len);
+	void	my_exit(int status);
 
 /* Nonzero if -R was specified on command line.  */
 static int reverse_flag_specified = FALSE;
@@ -75,9 +75,7 @@ static LINENUM maxfuzz = 2;		/* -F maxfuzz	*/
 /* Apply a set of diffs as appropriate. */
 
 int
-main(argc, argv)
-	int	argc;
-	char	**argv;
+main(int argc, char **argv)
 {
 	LINENUM where;
 	LINENUM newwhere;
@@ -106,11 +104,7 @@ main(argc, argv)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#ifdef	PROTOTYPES
-	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
-#else
-	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
-#endif
+		(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #endif	/* INS_BASE */
 	(void) textdomain(TEXT_DOMAIN);
 #endif
@@ -421,7 +415,7 @@ _("%d out of %d hunks failed--saving rejects to %s\n"),
 /* Prepare to find the next patch to do in the patch file. */
 
 static void
-reinitialize_almost_everything()
+reinitialize_almost_everything(void)
 {
 	re_patch();
 	re_input();
@@ -464,7 +458,7 @@ reinitialize_almost_everything()
  * If called "opatch" we implement "Larry Wall" + extensions.
  */
 static void
-init_defaults()
+init_defaults(void)
 {
 	if (Argv[0] == Nullch) {
 		do_posix = TRUE; /* Default to POSIX behavior	*/
@@ -498,7 +492,7 @@ init_defaults()
 }
 
 static char *
-nextarg()
+nextarg(void)
 {
 	if (!--Argc)
 		fatal(_("patch: missing argument after `%s'\n"), *Argv);
@@ -508,7 +502,7 @@ nextarg()
 /* Process switches and filenames up to next '+' or end of list. */
 
 static void
-get_some_switches()
+get_some_switches(void)
 {
 	bool endopts = FALSE;
 	char *s;
@@ -765,8 +759,7 @@ Usage: patch [-bEflNRsSTvZ] [-c|-e|-n|-u]\n\
 /* Attempt to find the right place to apply this hunk of patch. */
 
 static LINENUM
-locate_hunk(fuzz)
-	LINENUM fuzz;
+locate_hunk(LINENUM fuzz)
 {
 	LINENUM first_guess = pch_first() + last_offset;
 	LINENUM offset;
@@ -813,7 +806,7 @@ locate_hunk(fuzz)
 /* We did not find the pattern, dump out the hunk so they can handle it. */
 
 static void
-abort_hunk()
+abort_hunk(void)
 {
 	LINENUM i;
 	LINENUM pat_end = pch_end();
@@ -870,8 +863,7 @@ abort_hunk()
 /* We found where to apply it (we hope), so do it. */
 
 static void
-apply_hunk(where)
-	LINENUM where;
+apply_hunk(LINENUM where)
 {
 	LINENUM old = 1;
 	LINENUM lastline = pch_ptrn_lines();
@@ -983,8 +975,7 @@ _("Out-of-sync patch, lines %lld,%lld--mangled text or line numbers, maybe?\n"),
 /* Open the new file. */
 
 static void
-init_output(name)
-	char *name;
+init_output(char *name)
 {
 	ofp = fopen(name, "w");
 	if (ofp == Nullfp)
@@ -994,8 +985,7 @@ init_output(name)
 /* Open a file to put hunks we can't locate. */
 
 static void
-init_reject(name)
-	char *name;
+init_reject(char *name)
 {
 	rejfp = fopen(name, "w");
 	if (rejfp == Nullfp)
@@ -1005,8 +995,7 @@ init_reject(name)
 /* Copy input file to output, up to wherever hunk is to be applied. */
 
 static void
-copy_till(lastline)
-	LINENUM lastline;
+copy_till(LINENUM lastline)
 {
 	LINENUM R_last_frozen_line = last_frozen_line;
 
@@ -1021,7 +1010,7 @@ copy_till(lastline)
 /* Finish copying the input file to the output file. */
 
 static void
-spew_output()
+spew_output(void)
 {
 #ifdef DEBUGGING
 	if (debug & 256)
@@ -1040,8 +1029,7 @@ spew_output()
 /* Copy one line from input to output. */
 
 static void
-dump_line(line)
-	LINENUM line;
+dump_line(LINENUM line)
 {
 	char *s;
 	char R_newline = '\n';
@@ -1056,10 +1044,7 @@ dump_line(line)
 /* Does the patch pattern match at line base+offset? */
 
 static bool
-patch_match(base, offset, fuzz)
-	LINENUM base;
-	LINENUM offset;
-	LINENUM fuzz;
+patch_match(LINENUM base, LINENUM offset, LINENUM fuzz)
 {
 	LINENUM pline = 1 + fuzz;
 	LINENUM iline;
@@ -1090,10 +1075,7 @@ patch_match(base, offset, fuzz)
 /* Do two lines match with canonicalized white space? */
 
 static bool
-similar(a, b, len)
-	char *a;
-	char *b;
-	int len;
+similar(char *a, char *b, int len)
 {
 	while (len) {
 		if (isspace(UCH *b)) {		/* whitespace or \n to match? */
@@ -1118,8 +1100,7 @@ similar(a, b, len)
 /* Exit with cleanup. */
 
 void
-my_exit(status)
-	int status;
+my_exit(int status)
 {
 	Unlink(TMPINNAME);
 	if (!toutkeep) {

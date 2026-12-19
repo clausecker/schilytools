@@ -189,7 +189,7 @@ EXT int diff_type;			/*   -c/-e/-n/-u	*/
 
 EXT char *revision;			/* prerequisite revision, if any */
 
-extern	void	my_exit __PR((int status));
+extern	void	my_exit(int status);
 
 #ifdef	HAVE_GETDELIM
 #define	fgetaline(f, bufp, lenp)	getdelim(bufp, lenp, '\n', f)

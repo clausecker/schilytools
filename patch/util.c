@@ -42,19 +42,17 @@ static	UConst char sccsid[] =
 #define	strerror	errmsgstr
 #endif
 
-static	int	fetchtime	__PR((char *t, dtime_t *));
-static	void	sig_exit	__PR((int signo));
-static	int	wday		__PR((char *d));
-static	int	month		__PR((char *m));
-static	int	fetchtz		__PR((char *t));
-static	int	fetchctime	__PR((char *t, dtime_t *));
+static	int	fetchtime(char *t, dtime_t *);
+static	void	sig_exit(int signo);
+static	int	wday(char *d);
+static	int	month(char *m);
+static	int	fetchtz(char *t);
+static	int	fetchctime(char *t, dtime_t *);
 
 /* Rename a file, copying it if necessary. */
 
 int
-move_file(from, to)
-	char	*from;
-	char	*to;
+move_file(char *from, char *to)
 {
 	char bakname[512];
 	char *s;
@@ -177,8 +175,7 @@ backup_done:
 }
 
 void
-removedirs(path)
-	char	*path;
+removedirs(char *path)
 {
 	char	*p = strrchr(path, '/');
 
@@ -200,9 +197,7 @@ removedirs(path)
 /* Copy a file. */
 
 void
-copy_file(from, to)
-	char	*from;
-	char	*to;
+copy_file(char *from, char *to)
 {
 	int tofd;
 	int fromfd;
@@ -228,8 +223,7 @@ copy_file(from, to)
 /* Allocate a unique area for a string. */
 
 char *
-savestr(s)
-	char *s;
+savestr(char *s)
 {
 	char *rv;
 
@@ -250,23 +244,12 @@ savestr(s)
 /* Vanilla terminal output (buffered). */
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT void
 say(const char *fmt, ...)
-#else
-EXPORT void
-say(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 #ifdef	USE_VPRINTF
 	(void) vfprintf(stderr, fmt, args);
 #else
@@ -279,23 +262,12 @@ say(fmt, va_alist)
 /* Terminal output, pun intended. */
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT void
 fatal(const char *fmt, ...)
-#else
-EXPORT void
-fatal(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 #ifdef	USE_VPRINTF
 	(void) vfprintf(stderr, fmt, args);
 #else
@@ -307,15 +279,8 @@ fatal(fmt, va_alist)
 
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT void
 pfatal(const char *fmt, ...)
-#else
-EXPORT void
-pfatal(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	errsav = errno;
@@ -327,11 +292,7 @@ pfatal(fmt, va_alist)
 		sprintf(errbuf, "Error %d", errsav);
 		err = errbuf;
 	}
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 #ifdef	USE_VPRINTF
 	(void) fprintf(stderr, "patch: %s. ", err);
 	(void) vfprintf(stderr, fmt, args);
@@ -346,26 +307,15 @@ pfatal(fmt, va_alist)
 /* Get a response from the user, somehow or other. */
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT void
 ask(const char *fmt, ...)
-#else
-EXPORT void
-ask(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ttyfd;
 	int	r;
 	bool	tty2 = isatty(STDERR_FILENO);
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 #ifdef	USE_VPRINTF
 	(void) vsprintf(buf, fmt, args);
 #else
@@ -406,20 +356,19 @@ ask(fmt, va_alist)
 /* How to handle certain events when not in a critical region. */
 
 void
-set_signals(reset)
-	int	reset;
+set_signals(int reset)
 {
-	static RETSIGTYPE (*hupval) __PR((int)), (*intval) __PR((int));
+	static RETSIGTYPE (*hupval)(int), (*intval)(int);
 
 	if (!reset) {
 #ifdef	SIGHUP
 		hupval = signal(SIGHUP, SIG_IGN);
 		if (hupval != SIG_IGN)
-			hupval = (RETSIGTYPE(*) __PR((int)))sig_exit;
+			hupval = (RETSIGTYPE(*)(int))sig_exit;
 #endif
 		intval = signal(SIGINT, SIG_IGN);
 		if (intval != SIG_IGN)
-			intval = (RETSIGTYPE(*) __PR((int)))sig_exit;
+			intval = (RETSIGTYPE(*)(int))sig_exit;
 	}
 #ifdef	SIGHUP
 	Signal(SIGHUP, hupval);
@@ -428,8 +377,7 @@ set_signals(reset)
 }
 
 static void
-sig_exit(signo)
-	int	signo;
+sig_exit(int signo)
 {
 	my_exit(EXIT_SIGNAL);
 }
@@ -437,7 +385,7 @@ sig_exit(signo)
 /* How to handle certain events when in a critical region. */
 
 void
-ignore_signals()
+ignore_signals(void)
 {
 #ifdef	SIGHUP
 	Signal(SIGHUP, SIG_IGN);
@@ -448,16 +396,8 @@ ignore_signals()
 /* Make sure we'll have the directories to create a file. */
 
 #ifndef	_SCHILY_SCHILY_H
-#ifdef	PROTOTYPES
 int
 makedirs(char *filename, mode_t mode, bool striplast)
-#else
-int
-makedirs(filename, mode, striplast)
-	char *filename;
-	mode_t mode;
-	bool striplast;
-#endif
 {
 	char tmpbuf[256];
 	char *s = tmpbuf;
@@ -508,11 +448,7 @@ makedirs(filename, mode, striplast)
 /* Make filenames more reasonable. */
 
 char *
-fetchname(at, strip_leading, assume_exists, dtp)
-	char *at;
-	int strip_leading;
-	int assume_exists;
-	dtime_t	*dtp;
+fetchname(char *at, int strip_leading, int assume_exists, dtime_t *dtp)
 {
 	char *s;
 	char *sn;
@@ -584,8 +520,7 @@ fetchname(at, strip_leading, assume_exists, dtp)
 }
 
 static int
-wday(d)
-	char	*d;
+wday(char *d)
 {
 	char	*days = "SunMonTueWedThuFriSat";
 	char	day[4];
@@ -599,8 +534,7 @@ wday(d)
 }
 
 static int
-month(m)
-	char	*m;
+month(char *m)
 {
 	char	*months = "JanFebMarAprMayJunJulAugSepOctNovDec";
 	char	mon[4];
@@ -614,8 +548,7 @@ month(m)
 }
 
 static int
-fetchtz(t)
-	char	*t;
+fetchtz(char *t)
 {
 	int	n;
 	int	h;
@@ -646,9 +579,7 @@ fetchtz(t)
  * This is a format like: LC_ALL=C date "+%a %b %e %T %Y"
  */
 static int
-fetchctime(t, dtp)
-	char	*t;
-	dtime_t	*dtp;
+fetchctime(char *t, dtime_t *dtp)
 {
 	char	y[10];
 	Llong	d = -1;
@@ -729,9 +660,7 @@ static int mul[10] = {	0, 100000000, 10000000,
 };
 
 static int
-fetchtime(t, dtp)
-	char	*t;
-	dtime_t	*dtp;
+fetchtime(char *t, dtime_t *dtp)
 {
 	Llong	d = -1;
 	struct tm tm;
@@ -796,10 +725,7 @@ fetchtime(t, dtp)
 }
 
 int
-settime(name, idx, failed)
-	char	*name;
-	int	idx;
-	int	failed;
+settime(char *name, int idx, int failed)
 {
 	int		ret;
 	time_t		t;
@@ -840,11 +766,10 @@ settime(name, idx, failed)
 	return (ret);
 }
 
-typedef	RETSIGTYPE	(*sigtype) __PR((int));
+typedef	RETSIGTYPE	(*sigtype)(int);
 
 int
-pspawn(av)
-	char	*av[];
+pspawn(char *av[])
 {
 	pid_t	pid;
 	pid_t	p;

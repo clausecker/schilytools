@@ -26,7 +26,7 @@ EXT LINENUM input_lines;		/* how long is input file in lines */
 EXT LINENUM last_frozen_line;		/* how many input lines have been */
 					/* irretractibly output */
 
-extern	void	re_input __PR((void));
-extern	void	scan_input __PR((char *filename));
-extern	bool	plan_a __PR((char *filename));	/* returns false if no memory */
-extern	char	*ifetch __PR((register LINENUM line, int whichbuf));
+extern	void	re_input(void);
+extern	void	scan_input(char *filename);
+extern	bool	plan_a(char *filename);		/* returns false if no memory */
+extern	char	*ifetch(LINENUM line, int whichbuf);

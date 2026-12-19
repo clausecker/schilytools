@@ -37,26 +37,24 @@ typedef struct dtime {
 
 EXT dtime_t	file_times[2];
 
-extern	int	move_file __PR((char *from, char *to));
-extern	void	removedirs __PR((char *path));
-extern	void	copy_file __PR((char *from, char *to));
-extern	char	*savestr __PR((register char *s));
+extern	int	move_file(char *from, char *to);
+extern	void	removedirs(char *path);
+extern	void	copy_file(char *from, char *to);
+extern	char	*savestr(char *s);
 /*PRINTFLIKE1*/
-extern	void	say	__PR((const char *fmt, ...)) __printflike__(1, 2);
+extern	void	say(const char *fmt, ...) __printflike__(1, 2);
 /*PRINTFLIKE1*/
-extern	void	fatal	__PR((const char *fmt, ...)) __printflike__(1, 2);
+extern	void	fatal(const char *fmt, ...) __printflike__(1, 2);
 /*PRINTFLIKE1*/
-extern	void	pfatal	__PR((const char *fmt, ...)) __printflike__(1, 2);
+extern	void	pfatal(const char *fmt, ...) __printflike__(1, 2);
 /*PRINTFLIKE1*/
-extern	void	ask	__PR((const char *fmt, ...)) __printflike__(1, 2);
-extern	void	set_signals __PR((int reset));
-extern	void	ignore_signals __PR((void));
+extern	void	ask(const char *fmt, ...) __printflike__(1, 2);
+extern	void	set_signals(int reset);
+extern	void	ignore_signals(void);
 #ifndef	_SCHILY_SCHILY_H
-extern	int	makedirs __PR((register char *filename, mode_t mode,
-						bool striplast));
+extern	int	makedirs(char *filename, mode_t mode, bool striplast);
 #endif
-extern	char	*fetchname __PR((char *at, int strip_leading,
-						int assume_exists,
-						dtime_t *dtp));
-extern	int	settime	__PR((char *name, int idx, int failed));
-extern	int	pspawn	__PR((char *av[]));
+extern	char	*fetchname(char *at, int strip_leading, int assume_exists,
+				dtime_t *dtp);
+extern	int	settime(char *name, int idx, int failed);
+extern	int	pspawn(char *av[]);

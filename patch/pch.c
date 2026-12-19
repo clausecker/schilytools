@@ -60,17 +60,17 @@ static LINENUM p_hunk_beg;		/* line number of current hunk */
 static LINENUM p_efake = -1;		/* end of faked up lines--don't free */
 static LINENUM p_bfake = -1;		/* beg of faked up lines */
 
-static	void	grow_hunkmax __PR((void));
-static	int	intuit_diff_type __PR((void));
-static	void	next_intuit_at __PR((LINENUM file_pos, LINENUM file_line));
-static	void	skip_to __PR((off_t file_pos, off_t file_line));
-static	void	malformed __PR((void));
-static	ssize_t	pgets __PR((char **bfp, size_t *szp, FILE *fp));
+static	void	grow_hunkmax(void);
+static	int	intuit_diff_type(void);
+static	void	next_intuit_at(LINENUM file_pos, LINENUM file_line);
+static	void	skip_to(off_t file_pos, off_t file_line);
+static	void	malformed(void);
+static	ssize_t	pgets(char **bfp, size_t *szp, FILE *fp);
 
 /* Prepare to look for the next patch in the patch file. */
 
 void
-re_patch()
+re_patch(void)
 {
 	p_first = Nulline;
 	p_newfirst = Nulline;
@@ -84,8 +84,7 @@ re_patch()
 /* Open the patch file at the beginning of time. */
 
 void
-open_patch_file(filename)
-	char *filename;
+open_patch_file(char *filename)
 {
 	if (filename == Nullch || !*filename || strEQ(filename, "-")) {
 		pfp = fopen(TMPPATNAME, "w");
@@ -108,7 +107,7 @@ open_patch_file(filename)
 /* Make sure our dynamically realloced tables are malloced to begin with. */
 
 void
-set_hunkmax()
+set_hunkmax(void)
 {
 	if (p_line == Null(char **))
 		p_line = (char **) malloc(hunkmax * sizeof (char *));
@@ -121,7 +120,7 @@ set_hunkmax()
 /* Enlarge the arrays containing the current hunk of patch. */
 
 static void
-grow_hunkmax()
+grow_hunkmax(void)
 {
 	char	**op_line = p_line;
 	size_t	*op_len = p_len;
@@ -163,7 +162,7 @@ grow_hunkmax()
 /* True if the remainder of the patch file contains a diff of some sort. */
 
 bool
-there_is_another_patch()
+there_is_another_patch(void)
 {
 	if (p_base != 0L && p_base >= p_filesize) {
 		if (verbose)
@@ -230,7 +229,7 @@ there_is_another_patch()
 /* Determine what kind of diff is in the remaining part of the patch file. */
 
 static int
-intuit_diff_type()
+intuit_diff_type(void)
 {
 	off_t this_line = 0;
 	off_t previous_line;
@@ -476,9 +475,7 @@ intuit_diff_type()
 /* Remember where this patch ends so we know where to start up again. */
 
 static void
-next_intuit_at(file_pos, file_line)
-	LINENUM	file_pos;
-	LINENUM	file_line;
+next_intuit_at(LINENUM file_pos, LINENUM file_line)
 {
 	p_base = file_pos;
 	p_bline = file_line;
@@ -487,9 +484,7 @@ next_intuit_at(file_pos, file_line)
 /* Basically a verbose fseek() to the actual diff listing. */
 
 static void
-skip_to(file_pos, file_line)
-	off_t file_pos;
-	off_t file_line;
+skip_to(off_t file_pos, off_t file_line)
 {
 	ssize_t	ret;
 
@@ -512,7 +507,7 @@ _("The text leading up to this was:\n--------------------------\n"));
 
 /* Make this a function for better debugging.  */
 static void
-malformed()
+malformed(void)
 {
 	fatal(_("Malformed patch at line %lld: %s"), (Llong)p_input_line, buf);
 		/* about as informative as "Syntax error" in C */
@@ -521,7 +516,7 @@ malformed()
 /* True if there is more of the current diff listing to process. */
 
 bool
-another_hunk()
+another_hunk(void)
 {
 	char	*s;
 	ssize_t	ret;
@@ -1181,10 +1176,7 @@ _("Unexpected end of file in patch at line %lld.\n"),
 /* Input a line from the patch file, worrying about indentation. */
 
 static ssize_t
-pgets(bfp, szp, fp)
-	char	**bfp;
-	size_t	*szp;
-	FILE	*fp;
+pgets(char **bfp, size_t *szp, FILE *fp)
 {
 	ssize_t	ret = fgetaline(fp, bfp, szp);
 	char *s;
@@ -1208,7 +1200,7 @@ pgets(bfp, szp, fp)
 /* Reverse the old and new portions of the current hunk. */
 
 bool
-pch_swap()
+pch_swap(void)
 {
 	char **tp_line;		/* the text of the hunk */
 	size_t *tp_len;		/* length of each line */
@@ -1311,7 +1303,7 @@ pch_swap()
 /* Return the specified line position in the old file of the old context. */
 
 LINENUM
-pch_first()
+pch_first(void)
 {
 	return (p_first);
 }
@@ -1319,7 +1311,7 @@ pch_first()
 /* Return the number of lines of old context. */
 
 LINENUM
-pch_ptrn_lines()
+pch_ptrn_lines(void)
 {
 	return (p_ptrn_lines);
 }
@@ -1327,7 +1319,7 @@ pch_ptrn_lines()
 /* Return the probable line position in the new file of the first line. */
 
 LINENUM
-pch_newfirst()
+pch_newfirst(void)
 {
 	return (p_newfirst);
 }
@@ -1335,7 +1327,7 @@ pch_newfirst()
 /* Return the number of lines in the replacement text including context. */
 
 LINENUM
-pch_repl_lines()
+pch_repl_lines(void)
 {
 	return (p_repl_lines);
 }
@@ -1343,7 +1335,7 @@ pch_repl_lines()
 /* Return the number of lines in the whole hunk. */
 
 LINENUM
-pch_end()
+pch_end(void)
 {
 	return (p_end);
 }
@@ -1351,7 +1343,7 @@ pch_end()
 /* Return the number of context lines before the first changed line. */
 
 LINENUM
-pch_context()
+pch_context(void)
 {
 	return (p_context);
 }
@@ -1359,8 +1351,7 @@ pch_context()
 /* Return the length of a particular patch line. */
 
 size_t
-pch_line_len(line)
-LINENUM line;
+pch_line_len(LINENUM line)
 {
 	return (p_len[line]);
 }
@@ -1368,8 +1359,7 @@ LINENUM line;
 /* Return the control character (+, -, *, !, etc) for a patch line. */
 
 char
-pch_char(line)
-LINENUM line;
+pch_char(LINENUM line)
 {
 	return (p_char[line]);
 }
@@ -1377,8 +1367,7 @@ LINENUM line;
 /* Return a pointer to a particular patch line. */
 
 char *
-pfetch(line)
-LINENUM line;
+pfetch(LINENUM line)
 {
 	return (p_line[line]);
 }
@@ -1386,7 +1375,7 @@ LINENUM line;
 /* Return where in the patch file this hunk began, for error messages. */
 
 LINENUM
-pch_hunk_beg()
+pch_hunk_beg(void)
 {
 	return (p_hunk_beg);
 }
@@ -1394,7 +1383,7 @@ pch_hunk_beg()
 /* Apply an ed script by feeding ed itself. */
 
 void
-do_ed_script()
+do_ed_script(void)
 {
 	char	*t;
 	off_t	beginning_of_this_line;
@@ -1497,8 +1486,7 @@ do_ed_script()
 }
 
 LINENUM
-atolnum(s)
-	char	*s;
+atolnum(char *s)
 {
 	char	*os;
 	LINENUM	l = 0;
@@ -1546,8 +1534,7 @@ atolnum(s)
 }
 
 int
-atoinum(s)
-	char	*s;
+atoinum(char *s)
 {
 	LINENUM	l = atolnum(s);
 	int	ret;

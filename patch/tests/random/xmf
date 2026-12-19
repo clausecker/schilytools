@@ -1,0 +1,453 @@
+1c1
+< Modified, was: This is original line 1
+---
+> This is original line 1
+5c5
+< Modified, was: This is original line 5
+---
+> This is original line 5
+35d34
+< New line, inserted after: This is original line 34
+45c44
+< Modified, was: This is original line 44
+---
+> This is original line 44
+68a68
+> This is original line 68
+69a70
+> This is original line 70
+87a89
+> This is original line 89
+92a95
+> This is original line 95
+104d106
+< New line, inserted after: This is original line 106
+107d108
+< New line, inserted after: This is original line 108
+112c113
+< Modified, was: This is original line 113
+---
+> This is original line 113
+116a118
+> This is original line 118
+127d128
+< New line, inserted after: This is original line 128
+129d129
+< New line, inserted after: This is original line 129
+132d131
+< New line, inserted after: This is original line 131
+136d134
+< New line, inserted after: This is original line 134
+140d137
+< New line, inserted after: This is original line 137
+141a139
+> This is original line 139
+149c147
+< Modified, was: This is original line 147
+---
+> This is original line 147
+183c181
+< Modified, was: This is original line 181
+---
+> This is original line 181
+198c196
+< Modified, was: This is original line 196
+---
+> This is original line 196
+212d209
+< New line, inserted after: This is original line 209
+218c215
+< Modified, was: This is original line 215
+---
+> This is original line 215
+222d218
+< New line, inserted after: This is original line 218
+232a229
+> This is original line 229
+237a235
+> This is original line 235
+251a250
+> This is original line 250
+253c252
+< Modified, was: This is original line 252
+---
+> This is original line 252
+270c269
+< Modified, was: This is original line 269
+---
+> This is original line 269
+273a273
+> This is original line 273
+283d282
+< New line, inserted after: This is original line 282
+299d297
+< New line, inserted after: This is original line 297
+303c301
+< Modified, was: This is original line 301
+---
+> This is original line 301
+304a303
+> This is original line 303
+308d306
+< New line, inserted after: This is original line 306
+310c308
+< Modified, was: This is original line 308
+---
+> This is original line 308
+318a317
+> This is original line 317
+323d321
+< New line, inserted after: This is original line 321
+329a328
+> This is original line 328
+339c338
+< Modified, was: This is original line 338
+---
+> This is original line 338
+341c340
+< Modified, was: This is original line 340
+---
+> This is original line 340
+355c354
+< Modified, was: This is original line 354
+---
+> This is original line 354
+360a360,361
+> This is original line 360
+> This is original line 361
+369d369
+< New line, inserted after: This is original line 369
+376,377c376
+< New line, inserted after: This is original line 375
+< Modified, was: This is original line 376
+---
+> This is original line 376
+378a378
+> This is original line 378
+380,381c380
+< New line, inserted after: This is original line 379
+< Modified, was: This is original line 380
+---
+> This is original line 380
+390a390
+> This is original line 390
+400d399
+< New line, inserted after: This is original line 399
+401a401
+> This is original line 401
+410c410
+< Modified, was: This is original line 410
+---
+> This is original line 410
+416c416
+< Modified, was: This is original line 416
+---
+> This is original line 416
+429a430
+> This is original line 430
+432c433
+< Modified, was: This is original line 433
+---
+> This is original line 433
+433a435
+> This is original line 435
+434a437
+> This is original line 437
+440c443
+< Modified, was: This is original line 443
+---
+> This is original line 443
+443c446,447
+< Modified, was: This is original line 447
+---
+> This is original line 446
+> This is original line 447
+453c457,458
+< Modified, was: This is original line 458
+---
+> This is original line 457
+> This is original line 458
+458c463
+< Modified, was: This is original line 463
+---
+> This is original line 463
+465c470
+< Modified, was: This is original line 470
+---
+> This is original line 470
+475c480
+< Modified, was: This is original line 480
+---
+> This is original line 480
+482a488
+> This is original line 488
+495c501,502
+< Modified, was: This is original line 502
+---
+> This is original line 501
+> This is original line 502
+498a506
+> This is original line 506
+507a516
+> This is original line 516
+513c522
+< Modified, was: This is original line 522
+---
+> This is original line 522
+522d530
+< New line, inserted after: This is original line 530
+532a541
+> This is original line 541
+534a544
+> This is original line 544
+536c546
+< Modified, was: This is original line 546
+---
+> This is original line 546
+540a551
+> This is original line 551
+546d556
+< New line, inserted after: This is original line 556
+548d557
+< New line, inserted after: This is original line 557
+551c560
+< Modified, was: This is original line 560
+---
+> This is original line 560
+557d565
+< New line, inserted after: This is original line 565
+565c573
+< Modified, was: This is original line 573
+---
+> This is original line 573
+570c578
+< Modified, was: This is original line 578
+---
+> This is original line 578
+575a584
+> This is original line 584
+596c605
+< Modified, was: This is original line 605
+---
+> This is original line 605
+602a612
+> This is original line 612
+606a617
+> This is original line 617
+612c623,624
+< Modified, was: This is original line 623
+---
+> This is original line 623
+> This is original line 624
+619c631
+< Modified, was: This is original line 631
+---
+> This is original line 631
+624c636
+< Modified, was: This is original line 636
+---
+> This is original line 636
+627a640
+> This is original line 640
+633a647
+> This is original line 647
+637c651,652
+< Modified, was: This is original line 651
+---
+> This is original line 651
+> This is original line 652
+640c655
+< Modified, was: This is original line 655
+---
+> This is original line 655
+642d656
+< New line, inserted after: This is original line 656
+643a658
+> This is original line 658
+660c675
+< Modified, was: This is original line 675
+---
+> This is original line 675
+671d685
+< New line, inserted after: This is original line 685
+702d715
+< New line, inserted after: This is original line 715
+717a731
+> This is original line 731
+725a740
+> This is original line 740
+737c752
+< Modified, was: This is original line 752
+---
+> This is original line 752
+744d758
+< New line, inserted after: This is original line 758
+747d760
+< New line, inserted after: This is original line 760
+752c765
+< Modified, was: This is original line 765
+---
+> This is original line 765
+758,759c771
+< New line, inserted after: This is original line 770
+< Modified, was: This is original line 771
+---
+> This is original line 771
+765d776
+< New line, inserted after: This is original line 776
+776d786
+< New line, inserted after: This is original line 786
+782a793
+> This is original line 793
+789a801,802
+> This is original line 801
+> This is original line 802
+795d807
+< New line, inserted after: This is original line 807
+830a843
+> This is original line 843
+836d848
+< New line, inserted after: This is original line 848
+838d849
+< New line, inserted after: This is original line 849
+845a857
+> This is original line 857
+849c861
+< Modified, was: This is original line 861
+---
+> This is original line 861
+852a865
+> This is original line 865
+860,861c873,874
+< Modified, was: This is original line 873
+< Modified, was: This is original line 874
+---
+> This is original line 873
+> This is original line 874
+865a879
+> This is original line 879
+867c881
+< Modified, was: This is original line 881
+---
+> This is original line 881
+869c883
+< Modified, was: This is original line 883
+---
+> This is original line 883
+888a903
+> This is original line 903
+889a905
+> This is original line 905
+897a914
+> This is original line 914
+915a933
+> This is original line 933
+918c936
+< Modified, was: This is original line 936
+---
+> This is original line 936
+928c946
+< Modified, was: This is original line 946
+---
+> This is original line 946
+932a951
+> This is original line 951
+934a954
+> This is original line 954
+944d963
+< New line, inserted after: This is original line 963
+949d967
+< New line, inserted after: This is original line 967
+957d974
+< New line, inserted after: This is original line 974
+966d982
+< New line, inserted after: This is original line 982
+968c984
+< Modified, was: This is original line 984
+---
+> This is original line 984
+971a988
+> This is original line 988
+981c998
+< Modified, was: This is original line 998
+---
+> This is original line 998
+990a1008
+> This is original line 1008
+993c1011
+< New line, inserted after: This is original line 1010
+---
+> This is original line 1011
+995d1012
+< New line, inserted after: This is original line 1012
+1008c1025
+< Modified, was: This is original line 1025
+---
+> This is original line 1025
+1012,1013c1029
+< New line, inserted after: This is original line 1028
+< Modified, was: This is original line 1029
+---
+> This is original line 1029
+1025d1040
+< New line, inserted after: This is original line 1040
+1034d1048
+< New line, inserted after: This is original line 1048
+1037d1050
+< New line, inserted after: This is original line 1050
+1043c1056
+< Modified, was: This is original line 1056
+---
+> This is original line 1056
+1049a1063
+> This is original line 1063
+1056c1070
+< New line, inserted after: This is original line 1069
+---
+> This is original line 1070
+1057a1072
+> This is original line 1072
+1068a1084
+> This is original line 1084
+1075a1092
+> This is original line 1092
+1089a1107
+> This is original line 1107
+1094d1111
+< New line, inserted after: This is original line 1111
+1104a1122
+> This is original line 1122
+1119a1138
+> This is original line 1138
+1121a1141
+> This is original line 1141
+1125a1146
+> This is original line 1146
+1127a1149
+> This is original line 1149
+1130c1152
+< Modified, was: This is original line 1152
+---
+> This is original line 1152
+1134d1155
+< New line, inserted after: This is original line 1155
+1146d1166
+< New line, inserted after: This is original line 1166
+1148d1167
+< New line, inserted after: This is original line 1167
+1150d1168
+< New line, inserted after: This is original line 1168
+1179c1197
+< Modified, was: This is original line 1197
+---
+> This is original line 1197
+1205a1224
+> This is original line 1224
+1211d1229
+< New line, inserted after: This is original line 1229
+1253d1270
+< New line, inserted after: This is original line 1270
+1267d1283
+< New line, inserted after: This is original line 1283
+1271a1288
+> This is original line 1288

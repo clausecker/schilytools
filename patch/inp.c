@@ -48,13 +48,13 @@ static LINENUM tiline[2] = {-1, -1};	/* 1st line in each buffer */
 static LINENUM lines_per_buf;		/* how many lines per buffer */
 static size_t	tireclen;		/* length of records in tmp file */
 
-static	void	plan_b __PR((char *filename));
-static	bool	rev_in_string __PR((char *string));
+static	void	plan_b(char *filename);
+static	bool	rev_in_string(char *string);
 
 /* New patch--prepare to edit another file. */
 
 void
-re_input()
+re_input(void)
 {
 	if (using_plan_a) {
 		i_size = 0;
@@ -79,8 +79,7 @@ re_input()
 /* Constuct the line index, somehow or other. */
 
 void
-scan_input(filename)
-	char *filename;			/* File to patch */
+scan_input(char *filename)		/* File to patch */
 {
 	if (!plan_a(filename))
 		plan_b(filename);
@@ -93,8 +92,7 @@ scan_input(filename)
 /* Try keeping everything in memory. */
 
 bool
-plan_a(filename)
-	char *filename;
+plan_a(char *filename)
 {
 	int ifd;
 	char *s;
@@ -228,8 +226,7 @@ _("Good.  This file appears to be the %s version.\n"),
 /* Keep (virtually) nothing in memory. */
 
 static void
-plan_b(filename)
-	char *filename;			/* File to patch */
+plan_b(char *filename)			/* File to patch */
 {
 	FILE *ifp;
 	ssize_t	i = 0;
@@ -305,9 +302,7 @@ _("Good.  This file appears to be the %s version.\n"),
 /* Fetch a line from the input file, \n terminated, not necessarily \0. */
 
 char *
-ifetch(line, whichbuf)
-	LINENUM line;
-	int whichbuf;			/* ignored when file in memory */
+ifetch(LINENUM line, int whichbuf)	/* whichbuf ignored when file in memory */
 {
 	if (line < 1 || line > input_lines)
 		return ("");
@@ -336,8 +331,7 @@ ifetch(line, whichbuf)
 /* True if the string argument contains the revision number we want. */
 
 static bool
-rev_in_string(string)
-	char *string;
+rev_in_string(char *string)
 {
 	char *s;
 	int patlen;

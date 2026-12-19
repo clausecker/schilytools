@@ -24,22 +24,22 @@
 
 EXT LINENUM p_repl_lines;		/* From pch.c # of replacement lines */
 
-extern	void	re_patch __PR((void));
-extern	void	open_patch_file __PR((char *filename));
-extern	void	set_hunkmax __PR((void));
-extern	bool	there_is_another_patch __PR((void));
-extern	bool	another_hunk __PR((void));
-extern	bool	pch_swap __PR((void));
-extern	LINENUM	pch_first __PR((void));
-extern	LINENUM	pch_ptrn_lines __PR((void));
-extern	LINENUM	pch_newfirst __PR((void));
-extern	LINENUM	pch_repl_lines __PR((void));
-extern	LINENUM	pch_end __PR((void));
-extern	LINENUM	pch_context __PR((void));
-extern	size_t	pch_line_len __PR((LINENUM line));
-extern	char	pch_char __PR((LINENUM line));
-extern	char	*pfetch __PR((LINENUM line));
-extern	LINENUM	pch_hunk_beg __PR((void));
-extern	void	do_ed_script __PR((void));
-extern	LINENUM	atolnum __PR((char *s));
-extern	int	atoinum __PR((char *s));
+extern	void	re_patch(void);
+extern	void	open_patch_file(char *filename);
+extern	void	set_hunkmax(void);
+extern	bool	there_is_another_patch(void);
+extern	bool	another_hunk(void);
+extern	bool	pch_swap(void);
+extern	LINENUM	pch_first(void);
+extern	LINENUM	pch_ptrn_lines(void);
+extern	LINENUM	pch_newfirst(void);
+extern	LINENUM	pch_repl_lines(void);
+extern	LINENUM	pch_end(void);
+extern	LINENUM	pch_context(void);
+extern	size_t	pch_line_len(LINENUM line);
+extern	char	pch_char(LINENUM line);
+extern	char	*pfetch(LINENUM line);
+extern	LINENUM	pch_hunk_beg(void);
+extern	void	do_ed_script(void);
+extern	LINENUM	atolnum(char *s);
+extern	int	atoinum(char *s);
