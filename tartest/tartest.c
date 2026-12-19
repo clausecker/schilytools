@@ -36,26 +36,25 @@ static	UConst char sccsid[] =
 #include <schily/io.h>				/* for setmode() prototype */
 #include <schily/nlsdefs.h>
 
-LOCAL	void	usage		__PR((int ret));
-EXPORT	int	main		__PR((int ac, char *av[]));
-LOCAL	BOOL	doit		__PR((FILE *f));
-LOCAL	BOOL	checkhdr	__PR((TCB *ptb));
-LOCAL	BOOL	checkoctal	__PR((char *ptr, int len, char *text));
-LOCAL	BOOL	checktype	__PR((TCB *ptb));
-LOCAL	BOOL	checkid		__PR((char *ptr, char *text));
-LOCAL	BOOL	checkmagic	__PR((char *ptr));
-LOCAL	BOOL	checkvers	__PR((char *ptr));
-EXPORT	void	stolli		__PR((char *s, Ullong *ull, int len));
-LOCAL	Ulong	checksum	__PR((TCB *ptb));
-LOCAL	void	pretty_char	__PR((char *p, unsigned c));
+LOCAL	void	usage(int ret);
+EXPORT	int	main(int ac, char *av[]);
+LOCAL	BOOL	doit(FILE *f);
+LOCAL	BOOL	checkhdr(TCB *ptb);
+LOCAL	BOOL	checkoctal(char *ptr, int len, char *text);
+LOCAL	BOOL	checktype(TCB *ptb);
+LOCAL	BOOL	checkid(char *ptr, char *text);
+LOCAL	BOOL	checkmagic(char *ptr);
+LOCAL	BOOL	checkvers(char *ptr);
+EXPORT	void	stolli(char *s, Ullong *ull, int len);
+LOCAL	Ulong	checksum(TCB *ptb);
+LOCAL	void	pretty_char(char *p, unsigned c);
 
 LOCAL	BOOL	verbose;
 LOCAL	BOOL	signedcksum;
 LOCAL	BOOL	is_posix_2001;
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 	error("Usage:\t%s [options] < file\n", get_progname());
 	error("Options:\n");
@@ -68,9 +67,7 @@ usage(ret)
 }
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int		cac = ac;
 	char	*const *cav = av;
@@ -91,7 +88,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -130,8 +127,7 @@ main(ac, av)
 }
 
 LOCAL BOOL
-doit(f)
-	FILE	*f;
+doit(FILE *f)
 {
 	BOOL	ret = TRUE;
 	BOOL	r;
@@ -274,8 +270,7 @@ doit(f)
 }
 
 LOCAL BOOL
-checkhdr(ptb)
-	TCB	*ptb;
+checkhdr(TCB *ptb)
 {
 	BOOL	ret = TRUE;
 	int	errs = 0;
@@ -367,10 +362,7 @@ checkhdr(ptb)
  * Check whether octal numeric fields are according to POSIX.1-1990.
  */
 LOCAL BOOL
-checkoctal(ptr, len, text)
-	char	*ptr;
-	int	len;
-	char	*text;
+checkoctal(char *ptr, int len, char *text)
 {
 	BOOL	ret = TRUE;
 	BOOL	foundoctal = FALSE;
@@ -438,8 +430,7 @@ checkoctal(ptr, len, text)
  * Check whether the POSIX.1-1990 'typeflag' field contains a valid character.
  */
 LOCAL BOOL
-checktype(ptb)
-	TCB	*ptb;
+checktype(TCB *ptb)
 {
 	BOOL	ret = TRUE;
 	char	cs[4];
@@ -496,9 +487,7 @@ checktype(ptb)
  * reasonable things.
  */
 LOCAL BOOL
-checkid(ptr, text)
-	char	*ptr;
-	char	*text;
+checkid(char *ptr, char *text)
 {
 	BOOL	ret = TRUE;
 	char	cs[4];
@@ -537,8 +526,7 @@ checkid(ptr, text)
  * two string "ustar" (5 characters and a null byte).
  */
 LOCAL BOOL
-checkmagic(ptr)
-	char	*ptr;
+checkmagic(char *ptr)
 {
 	BOOL	ret = TRUE;
 	char	*mag = "ustar";
@@ -563,8 +551,7 @@ checkmagic(ptr)
  * two characters "00".
  */
 LOCAL BOOL
-checkvers(ptr)
-	char	*ptr;
+checkvers(char *ptr)
 {
 	BOOL	ret = TRUE;
 	char	*vers = "00";
@@ -591,10 +578,7 @@ checkvers(ptr)
  * field overflow.
  */
 EXPORT void
-stolli(s, ull, len)
-	register char	*s;
-		Ullong	*ull;
-		int	len;
+stolli(register char *s, Ullong *ull, int len)
 {
 	register Ullong	ret = (Ullong)0;
 	register char	c;
@@ -640,8 +624,7 @@ stolli(s, ull, len)
 #define	DO8(a)	a; a; a; a; a; a; a; a;
 
 LOCAL Ulong
-checksum(ptb)
-	register	TCB	*ptb;
+checksum(register TCB *ptb)
 {
 	register	int	i;
 	register	Ulong	sum = 0;
@@ -685,9 +668,7 @@ checksum(ptb)
 #define	DEL8	(DEL | 0x80)
 
 LOCAL void
-pretty_char(p, c)
-	char		*p;
-	unsigned	c;
+pretty_char(char *p, unsigned c)
 {
 	c &= 0xFF;
 
