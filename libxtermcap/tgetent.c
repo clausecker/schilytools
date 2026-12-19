@@ -65,7 +65,7 @@ static	UConst char sccsid[] =
 LOCAL	char	_Eterm[]	= "TERM";
 LOCAL	char	_Etermcap[]	= "TERMCAP";
 LOCAL	char	_Etermpath[]	= "TERMPATH";
-#if	defined(INS_BASE) && defined(PROTOTYPES)
+#if	defined(INS_BASE)
 LOCAL	char	_termpath[]	= ".termcap /etc/termcap" " " INS_BASE "/etc/termcap";
 #else
 LOCAL	char	_termpath[]	= ".termcap /etc/termcap";
@@ -75,11 +75,7 @@ LOCAL	char	_tc[]		= "tc";
 				 * Additional terminfo quotes
 				 * "e^[" "::" ",," "s " "l\n"
 				 */
-#ifdef	PROTOTYPES
 LOCAL	char	_quotetab[]	= "E^^\\\\e::,,s l\nn\nr\rt\ta\ab\bf\fv\v";
-#else
-LOCAL	char	_quotetab[]	= "E^^\\\\e::,,s l\nn\nr\rt\ta\07b\bf\fv\v";
-#endif
 
 LOCAL	char	_etoolong[]	= "Termcap entry too long\n";
 LOCAL	char	_ebad[]		= "Bad termcap entry\n";
@@ -92,30 +88,30 @@ LOCAL	BOOL	tbufmalloc = FALSE;
 LOCAL	int	tflags = 0;
 LOCAL	int	loopcount = 0;
 
-EXPORT	int	tgetent		__PR((char *bp, char *name));
-EXPORT	int	tcsetflags	__PR((int flags));
-EXPORT	char	*tcgetbuf	__PR((void));
-LOCAL	int	tchktc		__PR((char *name));
-LOCAL	BOOL	tmatch		__PR((char *name));
-LOCAL	char	*tskip		__PR((char *ep));
-LOCAL	char	*tfind		__PR((char *ep, char *ent));
-EXPORT	int	tgetnum		__PR((char *ent));
-EXPORT	BOOL	tgetflag	__PR((char *ent));
-EXPORT	char	*tgetstr	__PR((char *ent, char **array));
-EXPORT	char	*tdecode	__PR((char *ep, char **array));
+EXPORT	int	tgetent(char *bp, char *name);
+EXPORT	int	tcsetflags(int flags);
+EXPORT	char	*tcgetbuf(void);
+LOCAL	int	tchktc(char *name);
+LOCAL	BOOL	tmatch(char *name);
+LOCAL	char	*tskip(char *ep);
+LOCAL	char	*tfind(char *ep, char *ent);
+EXPORT	int	tgetnum(char *ent);
+EXPORT	BOOL	tgetflag(char *ent);
+EXPORT	char	*tgetstr(char *ent, char **array);
+EXPORT	char	*tdecode(char *ep, char **array);
 #if	defined(TIOCGSIZE) || defined(TIOCGWINSZ)
-LOCAL	void	tgetsize	__PR((void));
-LOCAL	void	tdeldup		__PR((char *ent));
-LOCAL	char	*tinsint	__PR((char *ep, int i));
+LOCAL	void	tgetsize(void);
+LOCAL	void	tdeldup(char *ent);
+LOCAL	char	*tinsint(char *ep, int i);
 #endif
-LOCAL	void	tstrip		__PR((void));
-LOCAL	char	*tmalloc	__PR((int size));
-LOCAL	char	*trealloc	__PR((char *p, int size));
+LOCAL	void	tstrip(void);
+LOCAL	char	*tmalloc(int size);
+LOCAL	char	*trealloc(char *p, int size);
 #ifdef	NO_LIBSCHILY
 #define	ovstrcpy	_ovstrcpy
-LOCAL	char	*ovstrcpy	__PR((char *p2, const char *p1));
+LOCAL	char	*ovstrcpy(char *p2, const char *p1);
 #endif
-LOCAL	void	e_tcname	__PR((char *name));
+LOCAL	void	e_tcname(char *name);
 
 /*
  * Returns:
@@ -125,9 +121,7 @@ LOCAL	void	e_tcname	__PR((char *name));
  *	-1	Could not open database file
  */
 EXPORT int
-tgetent(bp, name)
-	char	*bp;
-	char	*name;
+tgetent(char *bp, char *name)
 {
 			char	rdbuf[TRDBUF];
 			char	*term;
@@ -347,8 +341,7 @@ out:
  * This is a libxtermcap extension.
  */
 EXPORT int
-tcsetflags(flags)
-	int	flags;
+tcsetflags(int flags)
 {
 	int	oflags = tflags;
 
@@ -363,14 +356,13 @@ tcsetflags(flags)
  * This is a libxtermcap extension.
  */
 EXPORT char *
-tcgetbuf()
+tcgetbuf(void)
 {
 	return (tbuf);
 }
 
 LOCAL int
-tchktc(name)
-	char	*name;
+tchktc(char *name)
 {
 	register	char	*ep;
 	register	char	*np;
@@ -492,8 +484,7 @@ out:
  * that matches 'name'.
  */
 LOCAL BOOL
-tmatch(name)
-	char	*name;
+tmatch(char *name)
 {
 	register	char	*np;
 	register	char	*ep;
@@ -524,8 +515,7 @@ tmatch(name)
  * If the are two consecutive ':', the returned pointer may point to ':'.
  */
 LOCAL char *
-tskip(ep)
-	register	char	*ep;
+tskip(register char *ep)
 {
 	while (*ep) {
 		if (*ep++ == ':')
@@ -540,9 +530,7 @@ tskip(ep)
  * or NULL if the entry could not be found.
  */
 LOCAL char *
-tfind(ep, ent)
-	register	char	*ep;
-			char	*ent;
+tfind(register char *ep, char *ent)
 {
 	register	char	e0 = ent[0];
 	register	char	e1 = ent[1];
@@ -570,8 +558,7 @@ tfind(ep, ent)
  * Return numeric value or -1 if found 'en@'.
  */
 EXPORT int
-tgetnum(ent)
-	char	*ent;
+tgetnum(char *ent)
 {
 	register	Uchar	*ep = (Uchar *)tbuf;
 	register	int	val;
@@ -604,8 +591,7 @@ tgetnum(ent)
  * found later from a tc= entry.
  */
 EXPORT BOOL
-tgetflag(ent)
-	char	*ent;
+tgetflag(char *ent)
 {
 	register	char	*ep = tbuf;
 
@@ -626,9 +612,7 @@ tgetflag(ent)
  * Return string parameter or NULL if found 'en@'.
  */
 EXPORT char *
-tgetstr(ent, array)
-	char	*ent;
-	char	*array[];
+tgetstr(char *ent, char *array[])
 {
 	register	char	*ep = tbuf;
 			char	*np = NULL;
@@ -677,9 +661,7 @@ tgetstr(ent, array)
  * all decoded strings to 256 bytes.
  */
 EXPORT char *
-tdecode(pp, array)
-			char	*pp;
-			char	*array[];
+tdecode(char *pp, char *array[])
 {
 			int	i;
 	register	Uchar	c;
@@ -742,7 +724,7 @@ tdecode(pp, array)
  * capabilities.
  */
 LOCAL void
-tgetsize()
+tgetsize(void)
 {
 #ifdef	TIOCGWINSZ
 	struct		winsize ws;
@@ -810,8 +792,7 @@ tgetsize()
  * Delete duplicate named numeric entries.
  */
 LOCAL void
-tdeldup(ent)
-			char	*ent;
+tdeldup(char *ent)
 {
 	register	char	*ep;
 	register	char	*p;
@@ -835,9 +816,7 @@ tdeldup(ent)
  * Insert a number into a terminal capability buffer.
  */
 LOCAL char *
-tinsint(ep, i)
-	register	char	*ep;
-	register	int	i;
+tinsint(register char *ep, register int i)
 {
 	register	char	c;
 
@@ -861,7 +840,7 @@ tinsint(ep, i)
  * and then removing succesive ':' chars and spaces between ':'.
  */
 LOCAL void
-tstrip()
+tstrip(void)
 {
 	register	char	*bp = tbuf;
 	register	char	*p;
@@ -907,8 +886,7 @@ tstrip()
 }
 
 LOCAL char *
-tmalloc(size)
-	int	size;
+tmalloc(int size)
 {
 	char	*ret;
 
@@ -919,9 +897,7 @@ tmalloc(size)
 }
 
 LOCAL char *
-trealloc(p, size)
-	char	*p;
-	int	size;
+trealloc(char *p, int size)
 {
 	char	*ret;
 
@@ -936,9 +912,7 @@ trealloc(p, size)
  * A strcpy() that works with overlapping buffers
  */
 LOCAL char *
-ovstrcpy(p2, p1)
-	register char		*p2;
-	register const char	*p1;
+ovstrcpy(register char *p2, register const char *p1)
 {
 	char	*ret = p2;
 
@@ -950,8 +924,7 @@ ovstrcpy(p2, p1)
 #endif
 
 LOCAL void
-e_tcname(name)
-	char	*name;
+e_tcname(char *name)
 {
 	write(STDERR_FILENO, name, strlen(name));
 	write(STDERR_FILENO, ": ", 2);

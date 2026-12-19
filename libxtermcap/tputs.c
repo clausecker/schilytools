@@ -26,7 +26,7 @@ static	UConst char sccsid[] =
 #include <schily/ctype.h>
 #include <schily/utypes.h>
 
-EXPORT	int	tputs	__PR((char *sp, int affcnt, int (*outc)(int c)));
+EXPORT	int	tputs(char *sp, int affcnt, int (*outc)(int c));
 
 /*
  * Define exported variables.
@@ -62,10 +62,7 @@ tmspch[] = {
  * 'outc' is a pointer to a function to really output the char.
  */
 EXPORT int
-tputs(sp, affcnt, outc)
-		char	*sp;
-		int	affcnt;
-		int	(*outc) __PR((int c));
+tputs(char *sp, int affcnt, int (*outc)(int c))
 {
 	register Uchar	*cp = (Uchar *)sp;
 	register int	cdelay;		/* Delay value in # of chars */

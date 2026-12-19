@@ -25,7 +25,7 @@ static	UConst char sccsid[] =
 #include <schily/string.h>
 #include <schily/termcap.h>
 
-EXPORT	char	*tgoto	__PR((char *CM, int col, int line));
+EXPORT	char	*tgoto(char *CM, int col, int line);
 
 /*
  * Define exported variables.
@@ -49,10 +49,7 @@ EXPORT	char	*BC;	/* Back Cursor movement (Cursor left)	*/
  * The string cm contains a format string.
  */
 EXPORT char *
-tgoto(cm, col, line)
-	char	*cm;
-	int	col;
-	int	line;
+tgoto(char *cm, int col, int line)
 {
 	static	char	outbuf[OBUF_SIZE];	/* Where the output goes to */
 		char	xbuf[10];		/* for %. corrections	    */
