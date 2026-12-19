@@ -270,7 +270,7 @@ static void vms_init(void) {
 #pragma extern_model save
 
 #pragma extern_model strict_refdef "LIB$INITIALIZE" 2, nopic, nowrt
-void (*const x_vms_init)() = vms_init;
+void (*const x_vms_init)(void) = vms_init;
 
 #pragma extern_model strict_refdef "LIB$INITIALIZ" 2, nopic, nowrt
 const int spare[ 8] = { 0 };

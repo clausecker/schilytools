@@ -62,7 +62,9 @@ extern decc_feat_t decc_feat_array[];
 
 /* Function prototypes. */
 
-extern int acc_cb();
+struct FAB;
+struct RAB;
+extern int acc_cb(int *id_arg, struct FAB *fab, struct RAB *rab);
 
 extern int vms_init_diag(void);
 
