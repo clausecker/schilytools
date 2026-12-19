@@ -86,12 +86,12 @@ extern int optflg;
 extern char *optarg;
 #endif
 
-static char *parseshort __PR((const char *optstring, const int c));
+static char *parseshort(const char *optstring, const int c);
 #ifdef	DO_GETOPT_LONGONLY
-static int  parseshortval __PR((const char *optstring, const char *cp));
+static int  parseshortval(const char *optstring, const char *cp);
 #endif
-static char *parselong  __PR((const char *optstring, const char *opt,
-				char **longoptarg));
+static char *parselong(const char *optstring, const char *opt,
+				char **longoptarg);
 
 /*
  * Generalized error processing macro. The parameter i is a pointer to
@@ -139,9 +139,7 @@ int _sp = 1;
  * otherwise return null. The characters ':' and '(' are not allowed.
  */
 static char *
-parseshort(optstring, c)
-	const char *optstring;
-	const char c;
+parseshort(const char *optstring, const int c)
 {
 	char *cp = (char *)optstring;
 
@@ -177,9 +175,7 @@ parseshort(optstring, c)
  * rightmost '?'.
  */
 static int
-parseshortval(optstring, cp)
-	const char *optstring;
-	const char *cp;
+parseshortval(const char *optstring, const char *cp)
 {
 	const char *p = cp;
 
@@ -232,10 +228,7 @@ parseshortval(optstring, cp)
  *
  */
 static char *
-parselong(optstring, opt, longoptarg)
-	const char *optstring;
-	const char *opt;
-	char **longoptarg;
+parselong(const char *optstring, const char *opt, char **longoptarg)
 {
 	char	*cp;	/* ptr into optstring, beginning of one option spec. */
 	char	*ip;	/* ptr into optstring, traverses every char */
@@ -287,10 +280,7 @@ parselong(optstring, opt, longoptarg)
  * External function entry point.
  */
 int
-getopt(argc, argv, optstring)
-	int 		argc;
-	char *const	*argv;
-	const char	*optstring;
+getopt(int argc, char *const *argv, const char *optstring)
 {
 	int	c;
 	char	*cp;
