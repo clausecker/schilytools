@@ -19,17 +19,17 @@
 /*
  * scgcheck.c
  */
-extern	void	flushit		__PR((void));
-extern	int	countopen	__PR((void));
-extern	int	chkprint	__PR((const char *, ...)) __printflike__(1, 2);
-extern	int	chkgetline	__PR((char *, int));
+extern	void	flushit(void);
+extern	int	countopen(void);
+extern	int	chkprint(const char *, ...) __printflike__(1, 2);
+extern	int	chkgetline(char *, int);
 
 /*
  * sense.c
  */
-extern	void	sensetest	__PR((SCSI *scgp));
+extern	void	sensetest(SCSI *scgp);
 
 /*
  * dmaresid.c
  */
-extern	void	dmaresid	__PR((SCSI *scgp));
+extern	void	dmaresid(SCSI *scgp);

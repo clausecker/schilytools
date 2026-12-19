@@ -46,17 +46,17 @@ static	UConst char sccsid[] =
 #include "scgcheck.h"
 #include "version.h"
 
-LOCAL	void	usage		__PR((int ret));
-EXPORT	int	main		__PR((int ac, char *av[]));
-LOCAL	SCSI	*doopen		__PR((char *dev));
-LOCAL	void	checkversion	__PR((SCSI *scgp));
-LOCAL	void	getbuf		__PR((SCSI *scgp));
-LOCAL	void	scg_openerr	__PR((char *errstr));
-LOCAL	int	find_drive	__PR((SCSI *scgp, char *sdevname, int flags));
-EXPORT	void	flushit		__PR((void));
-EXPORT	int	countopen	__PR((void));
-EXPORT	int	chkprint	__PR((const char *, ...)) __printflike__(1, 2);
-EXPORT	int	chkgetline	__PR((char *, int));
+LOCAL	void	usage(int ret);
+EXPORT	int	main(int ac, char *av[]);
+LOCAL	SCSI	*doopen(char *dev);
+LOCAL	void	checkversion(SCSI *scgp);
+LOCAL	void	getbuf(SCSI *scgp);
+LOCAL	void	scg_openerr(char *errstr);
+LOCAL	int	find_drive(SCSI *scgp, char *sdevname, int flags);
+EXPORT	void	flushit(void);
+EXPORT	int	countopen(void);
+EXPORT	int	chkprint(const char *, ...) __printflike__(1, 2);
+EXPORT	int	chkgetline(char *, int);
 
 
 	char	*dev;
@@ -82,8 +82,7 @@ int	basefds;
 #define	MAX_BUF_SIZE	(16*1024*1024)
 
 LOCAL void
-usage(ret)
-	int	ret;
+usage(int ret)
 {
 	error(_("Usage:\tscgcheck [options]\n"));
 	error(_("Options:\n"));
@@ -105,9 +104,7 @@ usage(ret)
 char	opts[]   = "debug#,d+,kdebug#,kd#,timeout#,verbose+,v+,Verbose+,V+,silent,s,x+,xd#,help,h,version,dev*,scgopts*,f*,auto";
 
 EXPORT int
-main(ac, av)
-	int	ac;
-	char	*av[];
+main(int ac, char *av[])
 {
 	int	cac;
 	char	* const *cav;
@@ -135,7 +132,7 @@ main(ac, av)
 	if (dir)
 		(void) bindtextdomain(TEXT_DOMAIN, dir);
 	else
-#if defined(PROTOTYPES) && defined(INS_BASE)
+#ifdef	INS_BASE
 	(void) bindtextdomain(TEXT_DOMAIN, INS_BASE "/share/locale");
 #else
 	(void) bindtextdomain(TEXT_DOMAIN, "/usr/share/locale");
@@ -414,8 +411,7 @@ Copyright (C) 1998-2016 %s\n"),
 }
 
 LOCAL SCSI *
-doopen(sdevname)
-	char	*sdevname;
+doopen(char *sdevname)
 {
 	SCSI	*scgp;
 	char	errstr[128];
@@ -443,8 +439,7 @@ doopen(sdevname)
 }
 
 LOCAL void
-checkversion(scgp)
-	SCSI	*scgp;
+checkversion(SCSI *scgp)
 {
 	char	*vers;
 	char	*auth;
@@ -495,8 +490,7 @@ checkversion(scgp)
 }
 
 LOCAL void
-getbuf(scgp)
-	SCSI	*scgp;
+getbuf(SCSI *scgp)
 {
 	bufsize = scg_bufsize(scgp, MAX_BUF_SIZE);
 	chkprint(_("Max DMA buffer size: %ld\n"), bufsize);
@@ -517,8 +511,7 @@ getbuf(scgp)
 }
 
 LOCAL void
-scg_openerr(errstr)
-	char	*errstr;
+scg_openerr(char *errstr)
 {
 	errmsg(_("%s%sCannot open or use SCSI driver.\n"), errstr, errstr[0]?". ":"");
 	errmsgno(EX_BAD, _("For possible targets try 'cdrecord -scanbus'.%s\n"),
@@ -528,10 +521,7 @@ scg_openerr(errstr)
 }
 
 LOCAL int
-find_drive(scgp, sdevname, flags)
-	SCSI	*scgp;
-	char	*sdevname;
-	int	flags;
+find_drive(SCSI *scgp, char *sdevname, int flags)
 {
 	int	ntarget;
 	int	type = INQ_ROMD;
@@ -579,7 +569,7 @@ find_drive(scgp, sdevname, flags)
 
 
 EXPORT void
-flushit()
+flushit(void)
 {
 	flush();
 	fflush(logfile);
@@ -589,7 +579,7 @@ flushit()
 #include <schily/fcntl.h>
 
 int
-countopen()
+countopen(void)
 {
 	int	nopen = 0;
 	int	i;
@@ -606,42 +596,25 @@ countopen()
 #include <schily/varargs.h>
 
 /* VARARGS1 */
-#ifdef	PROTOTYPES
 EXPORT int
 chkprint(const char *fmt, ...)
-#else
-EXPORT int
-chkprint(fmt, va_alist)
-	char	*fmt;
-	va_dcl
-#endif
 {
 	va_list	args;
 	int	ret;
 
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	ret = js_fprintf(stdout, "%r", fmt, args);
 	va_end(args);
 	if (ret < 0)
 		return (ret);
-#ifdef	PROTOTYPES
 	va_start(args, fmt);
-#else
-	va_start(args);
-#endif
 	ret = js_fprintf(logfile, "%r", fmt, args);
 	va_end(args);
 	return (ret);
 }
 
 EXPORT int
-chkgetline(lbuf, len)
-	char	*lbuf;
-	int	len;
+chkgetline(char *lbuf, int len)
 {
 	flushit();
 	if (autotest) {
