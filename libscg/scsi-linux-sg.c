@@ -40,6 +40,7 @@ static	char __sccsid[] =
  *	string is related to a modified source.
  *
  *	Copyright (c) 1997-2016 J. Schilling
+ *	Copyright (c) 2026 the schilytools team
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -1458,6 +1459,26 @@ again:
 		sp->ux_errno = EIO;
 
 	sp->resid = sg_io.resid;
+	/*
+	 * Some USB-SATA bridges (e.g. JMicron 152d:0578) erroneously report
+	 * resid == dxfer_len on successful data-out commands
+	 * (SG_DXFER_TO_DEV).
+	 */
+	if (ret >= 0 && sg_io.dxfer_direction == SG_DXFER_TO_DEV &&
+	    sp->error == SCG_NO_ERROR && sg_io.status == 0 &&
+	    sg_io.host_status == DID_OK && sg_io.driver_status == 0 &&
+	    sp->size > 0 && sg_io.resid == sp->size) {
+		static BOOL	resid_warned = FALSE;
+
+		if (!resid_warned && scgp->errfile != NULL) {
+			resid_warned = TRUE;
+			js_fprintf((FILE *)scgp->errfile,
+			    "WARNING: SCSI transport reported resid == size (%d) "
+			    "on successful write; ignoring bogus resid.\n",
+			    sg_io.resid);
+		}
+		sp->resid = 0;
+	}
 	return (0);
 }
 #else
