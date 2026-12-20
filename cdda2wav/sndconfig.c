@@ -790,7 +790,7 @@ open_snd_device(void)
 #endif
 
 	global.soundcard_fd = open(snd_device,
-#ifdef	linux
+#if defined(linux) || defined(__linux) || defined(__linux__)
 		/*
 		 * Linux BUG: the sound driver open() blocks,
 		 * if the device is in use.

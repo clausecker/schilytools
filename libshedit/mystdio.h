@@ -42,7 +42,7 @@
 
 #undef	FILE
 #define	FILE	int
-#ifdef	linux
+#if defined(linux) || defined(__linux) || defined(__linux__)
 #undef	__FILE
 #define	__FILE	int	/* Needed for Linux */
 #endif

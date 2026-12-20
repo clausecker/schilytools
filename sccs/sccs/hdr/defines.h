@@ -984,7 +984,8 @@ extern	int	usrerr(const char *f, ...);
 			return ((char *)(p != -1?p:0)); }
 
 
-#if defined(linux) && !defined(NO_LINUX_SETVBUF_HACK) && \
+#if (defined(linux) || defined(__linux) || defined(__linux__)) && \
+    !defined(NO_LINUX_SETVBUF_HACK) && \
     defined(HAVE_FILE__FLAGS) && defined(HAVE_FILE__IO_BUF_BASE) && \
     defined(_IO_USER_BUF)
 /*

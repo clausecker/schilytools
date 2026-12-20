@@ -745,7 +745,7 @@ OpenCdRom(char *pdev_name)
 	} else {
 		needgroup(0);
 		retval = open(pdev_name,
-#ifdef	linux
+#if defined(linux) || defined(__linux) || defined(__linux__)
 					O_NONBLOCK |
 #endif
 					O_RDONLY);

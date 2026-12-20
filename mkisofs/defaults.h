@@ -129,7 +129,7 @@
 #define	SYSTEM_ID_DEFAULT	"SCO-UNIXWARE"
 #endif
 
-#ifdef linux
+#if defined(linux) || defined(__linux) || defined(__linux__)
 #define	SYSTEM_ID_DEFAULT	"LINUX"
 #endif
 

@@ -115,7 +115,7 @@ EXPORT scg_ops_t scg_std_ops = {
 #endif	/* Sun */
 
 
-#ifdef	linux
+#if defined(linux) || defined(__linux) || defined(__linux__)
 #define	SCSI_IMPL		/* We have a SCSI implementation for Linux */
 
 #ifdef	not_needed		/* We now have a local vrersion of pg.h  */
