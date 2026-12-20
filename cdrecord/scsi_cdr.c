@@ -9,6 +9,7 @@ static	UConst char sccsid[] =
  *	covering pre-MMC standard functions up to MMC-2
  *
  *	Copyright (c) 1995-2012 J. Schilling
+ *	Copyright (c) 2026 the schilytools team
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -1565,15 +1566,47 @@ read_cdtext(SCSI *scgp)
 	}
 	len = a_to_u_2_byte(tp->len) + sizeof (struct tocheader)-2;
 	printf(_("CD-Text len: %d\n"), len);
+	if (len <= (int)sizeof (struct tocheader)) {
+		if (scgp->silent == 0 || scgp->verbose > 0)
+			errmsgno(EX_BAD, _("CD-Text too short (%d bytes).\n"), len);
+		return (-1);
+	}
+	if (len > (int)sizeof (xxb)) {
+		if (scgp->silent == 0 || scgp->verbose > 0)
+			errmsgno(EX_BAD,
+				_("CD-Text too large (%d bytes, max %d).\n"),
+				len, (int)sizeof (xxb));
+		return (-1);
+	}
 
+	fillbytes((caddr_t)xxb, len, '\0');
 	if (read_toc(scgp, xxb, 0, len, 0, FMT_CDTEXT) < 0) {
 		if (scgp->silent == 0)
 			errmsgno(EX_BAD, _("Cannot read CD-Text\n"));
 		return (-1);
 	}
+	if (((len - (int)sizeof (struct tocheader)) % 18) != 0) {
+		errmsgno(EX_BAD,
+			_("WARNING: CD-Text length %d is not a valid pack multiple.\n"),
+			len);
+	} else {
+		unsigned char	pack_type = (unsigned char)xxb[sizeof (struct tocheader)];
+
+		if (pack_type < 0x80 || pack_type > 0x8F) {
+			errmsgno(EX_BAD,
+				_("WARNING: Illegal CD-Text pack type 0x%02X at pack #0 (broken drive firmware?).\n"),
+				pack_type);
+		}
+	}
 	{
 		FILE	*f = fileopen("cdtext.dat", "wctb");
+
+		if (f == NULL) {
+			errmsg(_("Cannot open 'cdtext.dat'.\n"));
+			return (-1);
+		}
 		filewrite(f, xxb, len);
+		fclose(f);
 	}
 	return (0);
 }
