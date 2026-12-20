@@ -7,6 +7,8 @@ static	UConst char sccsid[] =
 
 /*
  * os dependent functions
+ *
+ * Copyright (c) 2026 the schilytools team
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -256,8 +258,14 @@ init_soundcard(double rate, int bits)
 {
 #ifdef	ECHO_TO_SOUNDCARD
 	if (global.echo) {
+#if	defined(HAVE_SNDIO_H)
+		struct	sio_par par;
+#endif
 #if	defined HAVE_PULSE_PULSEAUDIO_H
 		int ret = 1;
+#ifndef	PULSEAUDIO_SIMPLE_API
+		int state = 0;
+#endif
 		if (bits != 16 && bits != 8) {
 			error("Cannot use pulseaudio sound device with %d bits per sample\n",
 				bits);
@@ -314,14 +322,13 @@ init_soundcard(double rate, int bits)
 		    ptr_pa_context,
 		    NULL,		/* default server */
 		    0,			/* flags */
-		    NULL) < 0 {		/* spawn API */
+		    NULL) < 0) {		/* spawn API */
 #ifdef	SND_DEBUG
 			error("Cannot open pulseaudio sound device (no context connect). Trying native sound device...\n");
 #endif
 			goto pa_out2;
 		}
 
-		int state = 0;
 		do {
 			if (pa_mainloop_iterate(ptr_pa_mainloop, 1, NULL) < 0) {
 				error(
@@ -403,7 +410,6 @@ pa_outsimple:
 		;
 #endif
 # if	defined(HAVE_SNDIO_H)
-		struct	sio_par par;
 		hdl = sio_open(snd_device, SIO_PLAY, 0);
 		if (hdl == NULL) {
 			errmsg("Cannot open sndio sound device '%s'.\n", snd_device);
