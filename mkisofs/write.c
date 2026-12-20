@@ -1876,13 +1876,14 @@ LOCAL int
 file_write(FILE *outfile)
 {
 	Uint	should_write;
+#ifdef APPLE_HYB
+	char	buffer[SECTOR_SIZE];
+#endif	/* APPLE_HYB */
 
 	if (!gui && isatty(fileno(stderr)))
 		nlchar = '\r';
 
 #ifdef APPLE_HYB
-	char	buffer[SECTOR_SIZE];
-
 	memset(buffer, 0, sizeof (buffer));
 
 	if (apple_hyb && !donotwrite_macpart) {
