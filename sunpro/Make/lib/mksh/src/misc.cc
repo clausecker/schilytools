@@ -32,7 +32,7 @@
 
 /*
  * Copyright 2017-2021 J. Schilling
- * Copyright 2022, 2023 the schilytools team
+ * Copyright 2022, 2023, 2026 the schilytools team
  *
  * @(#)misc.cc	1.16 21/08/15 2017-2021 J. Schilling
  */
@@ -140,12 +140,12 @@ static void	expand_string(String string, int length);
  *	Global variables used:
  */
 char *
-getmem(int size)
+getmem(size_t size)
 {
-	char 	         *result = (char *) malloc((unsigned) size);
+	char 	         *result = (char *) malloc(size);
 	if (result == NULL) {
 		char buf[FATAL_ERROR_MSG_SIZE];
-		sprintf(buf, NOCATGETS("*** Error: malloc(%d) failed: %s\n"), size, strerror(errno));
+		sprintf(buf, NOCATGETS("*** Error: malloc(%lu) failed: %s\n"), (unsigned long) size, strerror(errno));
 		strcat(buf, gettext("mksh: Fatal error: Out of memory\n"));
 		fputs(buf, stderr);
 		exit_status = 1;

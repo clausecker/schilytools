@@ -34,7 +34,7 @@
 
 /*
  * Copyright 2017 J. Schilling
- * Copyright 2023 the schilytools team
+ * Copyright 2023, 2026 the schilytools team
  *
  * @(#)misc.h	1.3 21/08/16 2017 J. Schilling
  */
@@ -50,7 +50,7 @@ extern void	fatal_mksh(const char * message, ...);
 extern void	fatal_reader_mksh(const char *pattern, ...);
 extern char	*get_current_path_mksh(void);
 extern Property	get_prop(Property start, Property_id type);
-extern char	*getmem(int size);
+extern char	*getmem(size_t size);
 extern Name	getname_fn(wchar_t *name, int len, Boolean dont_enter, Boolean * foundp = NULL);
 extern void	store_name(Name name);
 extern void	free_name(Name name);

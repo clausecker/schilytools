@@ -32,7 +32,7 @@
 
 /*
  * Copyright 2017-2021 J. Schilling
- * Copyright 2022, 2023 the schilytools team
+ * Copyright 2022, 2023, 2026 the schilytools team
  *
  * @(#)read2.cc	1.26 21/09/06 2017-2021 J. Schilling
  */
@@ -726,7 +726,7 @@ enter_dependencies(Name target, Chain target_group, Name_vector depes, Cmd_line 
 			 * Build a synthetic target "<number>%target"
 			 * for "target".
 			 */
-			mb_namep = getmem((int) (strlen(target->string_mb) + 10));
+			mb_namep = getmem(strlen(target->string_mb) + 10);
 			namep = ALLOC_WC((int) (target->hash.length + 10));
 			slash = strrchr(target->string_mb, (int) slash_char);
 			if (slash == NULL) {

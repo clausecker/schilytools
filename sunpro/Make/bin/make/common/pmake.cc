@@ -34,7 +34,7 @@
 
 /*
  * Copyright 2017-2020 J. Schilling
- * Copyright 2022 the schilytools team
+ * Copyright 2022, 2026 the schilytools team
  *
  * @(#)pmake.cc	1.12 20/09/06 2017-2020 J. Schilling
  */
@@ -192,9 +192,9 @@ read_make_machines(Name make_machines_name)
 	} else {
 		/* Allocate memory for "MAKE_MACHINES=<contents of .m.m>" */
 		make_machines_list_mb =
-		  (char *) getmem((int) (strlen(MAKE_MACHINES->string_mb) +
-		                         2 +
-		                         make_machines_buf.st_size));
+		  (char *) getmem(strlen(MAKE_MACHINES->string_mb) +
+		                   2 +
+		                   make_machines_buf.st_size);
 		sprintf(make_machines_list_mb,
 			"%s=",
 			MAKE_MACHINES->string_mb);
