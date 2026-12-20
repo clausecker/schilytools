@@ -540,6 +540,7 @@
 #undef HAVE_ATEXIT		/* atexit() is present in libc */
 #undef HAVE_ON_EXIT		/* on_exit() (SunOS-4.x) is present in libc */
 #undef HAVE_GETEXECNAME		/* getexecname() is present in libc */
+#undef HAVE_GETEXECPATH		/* getexecpath() is present in libc */
 #undef HAVE_GETPROGNAME		/* getprogname() is present in libc */
 #undef HAVE_SETPROGNAME		/* setprogname() is present in libc */
 #undef HAVE_PROC_PIDPATH	/* proc_pidpath() is present in libc */

@@ -491,7 +491,9 @@ extern	int	seterrno(int);
 extern	void	set_progname(const char *);
 extern	char	*get_progname(void);
 extern	char	*get_progpath(void);
-extern	char	*getexecpath(void);
+#if !defined(HAVE_GETEXECPATH) && defined(FOUND_SIZE_T)
+extern	int	getexecpath(char *__buf, size_t __bufsize);
+#endif
 
 extern	void	setfp(void * const *);
 extern	int	wait_chld(int);		/* for fspawnv_nowait() */

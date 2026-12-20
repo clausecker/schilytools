@@ -255,7 +255,11 @@ shvar(unsigned char *v)
 #ifdef	HAVE_GETEXECNAME
 		const char	*exname = getexecname();
 #else
-			char	*exname = getexecpath();
+		char		exbuf[MAXPATHLEN + 1];
+		char		*exname = NULL;
+
+		if (getexecpath(exbuf, sizeof (exbuf)) == 0)
+			exname = exbuf;
 #endif
 		if (shpath)
 			return (shpath);
@@ -283,9 +287,6 @@ shvar(unsigned char *v)
 				return (numbuf);
 			}
 		}
-#ifndef	HAVE_GETEXECNAME
-		libc_free(exname);
-#endif
 		v = UC pname;
 	} else {
 		return (NULL);

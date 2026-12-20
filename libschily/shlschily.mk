@@ -6,7 +6,7 @@ include		$(SRCROOT)/$(RULESDIR)/rules.top
 ###########################################################################
 
 SUBARCHDIR=	/pic
-SHL_MAJOR=	2
+SHL_MAJOR=	3
 SHL_MINOR=	0
 .SEARCHLIST:	. $(ARCHDIR) stdio $(ARCHDIR)
 VPATH=		.:stdio:$(ARCHDIR)

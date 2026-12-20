@@ -4282,26 +4282,28 @@ find_run_dir()
 	}
 	return (strdup(dirname(xpath)));
 #else
-	char		*exname = getexecpath();
+	char		exbuf[MAXPATHLEN];
+	char		*exname;
 	char		*ret;
 
-	if (exname == NULL) {
-		if (strchr(g_argv[0], (int) slash_char) == NULL) {
-			/*
-			 * Do pathname search only if we have been
-			 * called via PATH.
-			 */
-			exname = findinpath(g_argv[0], X_OK, TRUE, NULL);
-		} else {
-			/*
-			 * If arvg[0] starts with a slash, use it,
-			 * else use its concatenation with `pwd`.
-			 */
-			if (*g_argv[0] == slash_char)
-				exname = strdup(g_argv[0]);
-			else
-				exname = strdup(argv_zero_string);
-		}
+	if (getexecpath(exbuf, sizeof (exbuf)) == 0)
+		return (strdup(dirname(exbuf)));
+
+	if (strchr(g_argv[0], (int) slash_char) == NULL) {
+		/*
+		 * Do pathname search only if we have been
+		 * called via PATH.
+		 */
+		exname = findinpath(g_argv[0], X_OK, TRUE, NULL);
+	} else {
+		/*
+		 * If arvg[0] starts with a slash, use it,
+		 * else use its concatenation with `pwd`.
+		 */
+		if (*g_argv[0] == slash_char)
+			exname = strdup(g_argv[0]);
+		else
+			exname = strdup(argv_zero_string);
 	}
 	if (exname == NULL)
 		return (NULL);

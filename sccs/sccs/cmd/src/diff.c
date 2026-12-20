@@ -2312,6 +2312,9 @@ static int
 calldiff(char *wantpr)
 {
 	const char	*exname;
+#ifndef	HAVE_GETEXECNAME
+	char		exbuf[PATH_MAX];
+#endif
 	pid_t pid;
 	int diffstatus, pv[2];
 
@@ -2350,7 +2353,7 @@ calldiff(char *wantpr)
 #ifdef	HAVE_GETEXECNAME
 	exname = getexecname();
 #else
-	exname = getexecpath();
+	exname = getexecpath(exbuf, sizeof (exbuf)) == 0 ? exbuf : NULL;
 #endif
 	pid = vfork();
 	if (pid == (pid_t)-1)

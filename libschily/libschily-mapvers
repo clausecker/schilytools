@@ -1,6 +1,12 @@
 # /* @(#)libschily-mapvers	1.66 19/10/29 Copyright 2005-2019 J. Schilling */
 #include <schily/mconfig.h>
 
+SCHILY_3.0 {
+#ifndef	HAVE_GETEXECPATH
+	getexecpath;	# Signature changed to int getexecpath(char *, size_t)
+#endif
+} SCHILY_2.0;
+
 SCHILY_2.0 {
 	wcastoi;
 	wcastol;
@@ -252,7 +258,9 @@ global:
 	getpwuid;
 #endif
 	get_progpath;
+#ifdef	__old_compat__
 	getexecpath;
+#endif
 
 	diropen;
 	dirrdopen;

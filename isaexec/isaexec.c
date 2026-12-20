@@ -46,8 +46,8 @@
 #include <schily/systeminfo.h>
 
 int	main(int argc, char **argv, char **envp);
-#ifndef	HAVE_GETEXECNAME
-static char	*getexecpath(void);
+#if !defined(HAVE_GETEXECNAME) && !defined(HAVE_GETEXECPATH)
+static char	*isa_getexecpath(void);
 #endif
 
 /*ARGSUSED*/
@@ -55,6 +55,9 @@ int
 main(int argc, char **argv, char **envp)
 {
 	const char *execname;
+#if !defined(HAVE_GETEXECNAME) && defined(HAVE_GETEXECPATH)
+	char exbuf[1024];
+#endif
 	const char *fname;
 	char *isalist;
 	ssize_t isalen;
@@ -83,8 +86,13 @@ main(int argc, char **argv, char **envp)
 		    argv[0]);
 		return (1);
 	}
+#elif defined(HAVE_GETEXECPATH)
+	if (getexecpath(exbuf, sizeof (exbuf)) == 0)
+		execname = exbuf;
+	else
+		execname = argv[0];
 #else
-	if ((execname = getexecpath()) == NULL)
+	if ((execname = isa_getexecpath()) == NULL)
 		execname = argv[0];
 #endif
 
@@ -162,7 +170,7 @@ cannotfind:
 	return (1);
 }
 
-#ifndef	HAVE_GETEXECNAME
+#if !defined(HAVE_GETEXECNAME) && !defined(HAVE_GETEXECPATH)
 
 #if defined(HAVE_SYS_AUXV_H)
 /*
@@ -187,7 +195,7 @@ cannotfind:
 #endif	/* HAVE_SYS_AUXV_H */
 
 static char *
-getexecpath(void)
+isa_getexecpath(void)
 {
 #ifdef	METHOD_GETAUXVAL			/* Linux */
 	return ((char *)getauxval(AT_EXECFN));
@@ -205,4 +213,4 @@ getexecpath(void)
 	return (NULL);
 #endif
 }
-#endif	/* !HAVE_GETEXECNAME */
+#endif	/* !HAVE_GETEXECNAME && !HAVE_GETEXECPATH */

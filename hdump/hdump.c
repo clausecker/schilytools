@@ -49,6 +49,7 @@ static	UConst char sccsid[] =
 #include <schily/nlsdefs.h>
 #include <schily/io.h>		/* for setmode() prototype */
 #include <schily/limits.h>	/* for  MB_LEN_MAX	*/
+#include <schily/maxpath.h>	/* for  PATH_MAX	*/
 #include <schily/ctype.h>	/* For isprint()	*/
 #include <schily/wchar.h>	/* wchar_t		*/
 #include <schily/wctype.h>	/* For iswprint()	*/
@@ -363,13 +364,17 @@ main(int ac, char *av[])
 	 */
 	if (streql(filename(av[0]), "od")) {		/* "od" interface? */
 		const char	*exname;
+#ifndef	HAVE_GETEXECNAME
+		char		exbuf[PATH_MAX];
+#endif
 
 		is_od = TRUE;				/* "od" behavior   */
 		lradix = 8;				/* "od" def is octal */
 #ifdef	HAVE_GETEXECNAME
 		exname = getexecname();
 #else
-		exname = getexecpath();
+		exname = getexecpath(exbuf, sizeof (exbuf)) == 0 ?
+		    exbuf : NULL;
 #endif
 		if (exname &&
 		    strstr(exname, "/xpg4")) {		/* X-Open interface? */

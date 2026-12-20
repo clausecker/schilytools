@@ -273,7 +273,11 @@ main(int c, char *v[], char *e[])
 #ifdef	HAVE_GETEXECNAME
 		const char	*exname = getexecname();
 #else
-			char	*exname = getexecpath();
+		char		exbuf[MAXPATHLEN + 1];
+		char		*exname = NULL;
+
+		if (getexecpath(exbuf, sizeof (exbuf)) == 0)
+			exname = exbuf;
 #endif
 		if (exname) {
 			if (strstr(exname, "/xpg4"))	/* X-Open interface? */
@@ -304,9 +308,6 @@ main(int c, char *v[], char *e[])
 					libc_free(p);
 			}
 #endif	/* POSIX_BOSH_PATH */
-#ifndef	HAVE_GETEXECNAME
-			libc_free(exname);
-#endif
 		}
 	}
 #endif	/* DO_POSIX_PATH */

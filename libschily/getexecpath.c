@@ -22,7 +22,13 @@
 #include <schily/stdlib.h>
 #include <schily/string.h>
 #include <schily/standard.h>
+#include <schily/limits.h>
+#include <schily/inttypes.h>
+#include <schily/maxpath.h>
+#include <schily/errno.h>
 #include <schily/schily.h>
+
+#ifndef	HAVE_GETEXECPATH
 
 #if (defined(sun) || defined(__sun) || defined(__sun__)) && defined(__SVR4)
 #define	PATH_IMPL
@@ -90,53 +96,87 @@
  */
 
 
-EXPORT char *
-getexecpath(void)
+EXPORT int
+getexecpath(char *buf, size_t bufsize)
 {
+	if (bufsize == 0) {
+		seterrno(ERANGE);
+		return (-1);
+	}
 #ifdef	PATH_IMPL
 #ifdef	METHOD_GETEXECNAME			/* Solaris */
 	const char	*en = getexecname();
 
 	if (en == NULL)
-		return (NULL);
-	return (strdup(en));
+		return (-1);
+	if (strlcpy(buf, en, bufsize) >= bufsize) {
+		seterrno(ERANGE);
+		return (-1);
+	}
+	return (0);
 #endif
 #ifdef	METHOD_GETAUXVAL			/* Linux */
-	char	*en = (char *)getauxval(AT_EXECFN);
+	const char	*en = (const char *)getauxval(AT_EXECFN);
 
-	if (en == NULL)
-		return (NULL);
-	return (strdup(en));
+	if (en == NULL) {
+		seterrno(ENOENT);
+		return (-1);
+	}
+	if (strlcpy(buf, en, bufsize) >= bufsize) {
+		seterrno(ERANGE);
+		return (-1);
+	}
+	return (0);
 #endif
 #ifdef	METHOD_ELF_AUX_INFO			/* FreeBSD */
-	char	buf[1024];
 	int	ret;
 
-	ret = elf_aux_info(AT_EXECPATH, buf, sizeof (buf));
-	if (ret != 0)
-		return (NULL);
-	return (strdup(buf));
+	ret = elf_aux_info(AT_EXECPATH, buf,
+	    bufsize > INT_MAX ? INT_MAX : (int)bufsize);
+	if (ret != 0) {
+		seterrno(ret == EINVAL && buf != NULL ? ERANGE : ret);
+		return (-1);
+	}
+	return (0);
 #endif
 #ifdef	METHOD_SYMLINK
-	char	buf[1024];
 	ssize_t	len;
 
-	len = readlink(SYMLINK_PATH, buf, sizeof (buf)-1);
+	len = readlink(SYMLINK_PATH, buf, bufsize);
 	if (len == -1)
-		return (NULL);
+		return (-1);
+	if ((size_t)len >= bufsize) {
+		seterrno(ERANGE);
+		return (-1);
+	}
 	buf[len] = '\0';
-	return (strdup(buf));
+	return (0);
 #endif
 #ifdef	METHOD_PROC_PIDPATH			/* Mac OS X */
-	char	buf[1024];
+#ifndef	PROC_PIDPATHINFO_MAXSIZE
+#define	PROC_PIDPATHINFO_MAXSIZE	(4 * PATH_MAX)
+#endif
+	char	pbuf[PROC_PIDPATHINFO_MAXSIZE];
 	int	len;
 
-	len = proc_pidpath(getpid(), buf, sizeof (buf));
-	if (len == -1)
-		return (NULL);
-	return (strdup(buf));
+	if (bufsize >= sizeof (pbuf)) {
+		len = proc_pidpath(getpid(), buf,
+		    bufsize > UINT32_MAX ? UINT32_MAX : (uint32_t)bufsize);
+		return (len <= 0 ? -1 : 0);
+	}
+	len = proc_pidpath(getpid(), pbuf, sizeof (pbuf));
+	if (len <= 0)
+		return (-1);
+	if (strlcpy(buf, pbuf, bufsize) >= bufsize) {
+		seterrno(ERANGE);
+		return (-1);
+	}
+	return (0);
 #endif
 #else
-	return (NULL);
+	seterrno(ENOSYS);
+	return (-1);
 #endif
 }
+
+#endif	/* HAVE_GETEXECPATH */

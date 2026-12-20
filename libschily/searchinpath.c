@@ -88,14 +88,11 @@ searchfileinpath(char *name,		/* Find <execname>/../name in PATH */
 #ifdef	HAVE_GETEXECNAME
 	char	*pn = (char *)getexecname();	/* pn is on the stack */
 #else
-	char	*pn = getexecpath();		/* pn is from strdup() */
 	char	ebuf[NAMEMAX];
+	char	*pn = NULL;
 
-	if (pn) {
-		strlcpy(ebuf, pn, sizeof (ebuf));
-		free(pn);
+	if (getexecpath(ebuf, sizeof (ebuf)) == 0)
 		pn = ebuf;
-	}
 #endif
 
 	if (pn == NULL)
