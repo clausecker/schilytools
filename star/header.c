@@ -9,7 +9,7 @@ static	UConst char sccsid[] =
  *	archive headers
  *
  *	Copyright (c) 1985, 1994-2020 J. Schilling
- *	Copyright (c) 2022 the schilytools team
+ *	Copyright (c) 2022, 2026 the schilytools team
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -1307,8 +1307,13 @@ info->f_namelen, ptb->dbuf.t_prefix, info->f_lnamelen);
 
 	if (props.pr_flags & PR_XHDR) {
 		if (!(info->f_xflags & XF_PATH)) {
-			if (info->f_name && !nameascii(info->f_name))
+			if (info->f_name && !nameascii(info->f_name)) {
 				info->f_xflags |= XF_PATH;
+				if (is_dir(info) &&
+				    info->f_namelen > 0 &&
+				    info->f_name[info->f_namelen - 1] != '/')
+					info->f_flags |= F_ADDSLASH;
+			}
 		}
 		if (!(info->f_xflags & XF_LINKPATH) && info->f_lnamelen) {
 			if (info->f_lname && !nameascii(info->f_lname))
@@ -2194,6 +2199,34 @@ static	BOOL	modewarn = FALSE;
 		info->f_mode &= ~TSUID;
 	if (info->f_flags & F_BAD_GID)
 		info->f_mode &= ~TSGID;
+
+	/*
+	 * Older star versions omitted the trailing '/' in POSIX 'path'
+	 * headers for short non-ASCII directory names.  Append it in
+	 * info->f_pname so directory stack handling works on extraction.
+	 */
+	if ((info->f_xflags & XF_PATH) != 0 && is_dir(info)) {
+		if (info->f_namelen == 0)
+			info->f_namelen = strlen(info->f_name);
+		if (info->f_namelen > 0 &&
+		    info->f_name[info->f_namelen - 1] != '/') {
+			if (info->f_name == info->f_pname.ps_path) {
+				if (grow_pspace(PS_STDERR, &info->f_pname,
+						info->f_namelen + 2) >= 0) {
+					info->f_name = info->f_pname.ps_path;
+					info->f_name[info->f_namelen++] = '/';
+					info->f_name[info->f_namelen] = '\0';
+				}
+			} else if (grow_pspace(PS_STDERR, &info->f_pname,
+					info->f_namelen + 2) >= 0) {
+				movebytes(info->f_name, info->f_pname.ps_path,
+					info->f_namelen);
+				info->f_name = info->f_pname.ps_path;
+				info->f_name[info->f_namelen++] = '/';
+				info->f_name[info->f_namelen] = '\0';
+			}
+		}
+	}
 
 	return (ret);
 }
