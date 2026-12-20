@@ -8,7 +8,7 @@ static	UConst char sccsid[] =
  *	Record data on a CD/CVD-Recorder
  *
  *	Copyright (c) 1995-2019 J. Schilling
- *	Copyright (c) 2022 the schilytools team
+ *	Copyright (c) 2022, 2026 the schilytools team
  */
 /*
  * The contents of this file are subject to the terms of the
@@ -2354,6 +2354,12 @@ again:
 			}
 			goto again;
 		}
+		return (-1);
+	}
+	if (amount == 0 && bytespt > 0) {
+		errmsgno(EX_BAD,
+			_("write_secs: zero bytes written at sector %ld\n"),
+			startsec);
 		return (-1);
 	}
 	return (amount);
