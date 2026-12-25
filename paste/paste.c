@@ -139,7 +139,7 @@ main(int ac, char *av[])
 				MAX_FILES);
 		if (streql(*cav, "-"))
 			filep[i++] = stdin;
-		else if ((filep[i++] = fileopen(*cav, "r")) == (FILE *)NULL)
+		else if ((filep[i++] = fileopen(*cav, "r")) == NULL)
 			comerr("Cannot open '%s'.\n", *cav);
 		if (ser)
 			spaste(filep[i-1]);
