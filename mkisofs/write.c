@@ -363,19 +363,7 @@ LOCAL void
 write_one_file(char *filename, off_t size, FILE *outfile)
 #endif	/* APPLE_HYB || USE_LARGEFILES */
 {
-	/*
-	 * It seems that there are still stone age C-compilers
-	 * around.
-	 * The Metrowerks C found on BeOS/PPC does not allow
-	 * more than 32kB of local vars.
-	 * As we do not need to call write_one_file() recursively
-	 * we make buffer static.
-	 */
-#ifdef	__BEOS__
-static	char		buffer[SECTOR_SIZE * NSECT];
-#else
 	char		buffer[SECTOR_SIZE * NSECT];
-#endif
 	FILE		*infile;
 	off_t		remain;
 	int	use;
