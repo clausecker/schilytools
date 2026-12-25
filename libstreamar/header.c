@@ -752,7 +752,7 @@ lookup(register char *cmd, register int clen, register xtab_t *cp)
 			return (cp);
 		}
 	}
-	return ((xtab_t *)NULL);
+	return (NULL);
 }
 
 EXPORT BOOL
