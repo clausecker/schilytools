@@ -327,7 +327,7 @@ info_file_open(char *fname_baseval, unsigned int track, BOOL doappend,
 	 * write info file
 	 */
 	if (strcmp(fname_baseval, "-") == 0)
-		return ((FILE *)0);
+		return (NULL);
 
 	strncpy(fname, fname_baseval, sizeof (fname) -1);
 	fname[sizeof (fname) -1] = 0;
@@ -348,7 +348,7 @@ cue_file_open(char *fname_baseval)
 	 * write info file
 	 */
 	if (strcmp(fname_baseval, "-") == 0)
-		return ((FILE *)0);
+		return (NULL);
 
 	strncpy(fname, fname_baseval, sizeof (fname) -1);
 	fname[sizeof (fname) -1] = 0;

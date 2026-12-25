@@ -1013,7 +1013,7 @@ process_cddb_titles(int sock_fd, char *inbuff, int readbytes)
 			/*
 			 * do we have a complete line in the buffer?
 			 */
-			p = (char *)memchr(inbuff+ind, '\n', readbytes);
+			p = memchr(inbuff+ind, '\n', readbytes);
 			if (p == NULL)
 				break;
 
@@ -1121,7 +1121,7 @@ process_cddb_titles(int sock_fd, char *inbuff, int readbytes)
 					}
 				}
 			} else if (strncmp(inbuff+ind, "TTITLE", 6) == 0) {
-				char		*q = (char *)memchr(inbuff+ind, '=', readbytes);
+				char		*q = memchr(inbuff+ind, '=', readbytes);
 				unsigned	tno;
 
 				if (q != NULL) {
@@ -1145,12 +1145,12 @@ process_cddb_titles(int sock_fd, char *inbuff, int readbytes)
 					}
 				}
 			} else if (strncmp(inbuff+ind, "DYEAR", 5) == 0) {
-				char	*q = (char *)memchr(inbuff+ind, '=', readbytes);
+				char	*q = memchr(inbuff+ind, '=', readbytes);
 				if (q++ != NULL) {
 					sscanf(q, "%d", &global.cddb_year);
 				}
 			} else if (strncmp(inbuff+ind, "DGENRE", 6) == 0) {
-				char	*q = (char *)memchr(inbuff+ind, '=', readbytes);
+				char	*q = memchr(inbuff+ind, '=', readbytes);
 				if (q++ != NULL) {
 					/*
 					 * patch from Joe Nuzman, thanks
@@ -1198,7 +1198,7 @@ handle_userchoice(char *p, unsigned size)
 	 * count lines.
 	 */
 	q = p;
-	while ((q = (char *)memchr(q, '\n', size - (q-p))) != NULL) {
+	while ((q = memchr(q, '\n', size - (q-p))) != NULL) {
 		nr++;
 		q++;
 	}
@@ -1234,12 +1234,12 @@ handle_userchoice(char *p, unsigned size)
 	 */
 	q = p;
 	fprintf(outfp, _("%u entries found:\n"), nr);
-	for (q = (char *)memchr(q, '\n', size - (q-p)), o = p, i = 0;
+	for (q = memchr(q, '\n', size - (q-p)), o = p, i = 0;
 								i < nr; i++) {
 		*q = '\0';
 		fprintf(outfp, "%02u: %s\n", i, o);
 		o = q+1;
-		q = (char *)memchr(q, '\n', size - (q-p));
+		q = memchr(q, '\n', size - (q-p));
 	}
 	fprintf(outfp, _("%02u: ignore\n"), i);
 
@@ -1263,7 +1263,7 @@ handle_userchoice(char *p, unsigned size)
 	 */
 	q = p;
 	for (i = 0; i <= (int)user_choice - 1; i++) {
-		q = (char *)memchr(q, '\0', size - (q-p)) + 1;
+		q = memchr(q, '\0', size - (q-p)) + 1;
 	}
 	return (q-p);
 }
@@ -1590,7 +1590,7 @@ request_titles(void)
 		/*
 		 * Check if there are really multiple entries.
 		 */
-		char *p = (char *)memchr(inbuff, '\n', readbytes-1);
+		char *p = memchr(inbuff, '\n', readbytes-1);
 
 		if (p != NULL)
 			cat_offset = p+1 - inbuff;
@@ -1598,17 +1598,17 @@ request_titles(void)
 		 * first entry
 		 */
 		if (p)
-			p = (char *)memchr(p+1, '\n', inbuff+readbytes - p);
+			p = memchr(p+1, '\n', inbuff+readbytes - p);
 		/*
 		 * second entry
 		 */
 		if (p)
-			p = (char *)memchr(p+1, '\n', inbuff+readbytes - p);
+			p = memchr(p+1, '\n', inbuff+readbytes - p);
 		/*
 		 * .
 		 */
 		if (p)
-			p = (char *)memchr(p+1, '\n', inbuff+readbytes - p);
+			p = memchr(p+1, '\n', inbuff+readbytes - p);
 		if (p) {
 			/* multiple entries */
 			switch (global.cddbp) {
@@ -2022,7 +2022,7 @@ dump_cdtext_info(void)
 		 */
 		memcpy(lastline+inlinecount, c->textdatafield, 12);
 		inlinecount += 12;
-		zeroposition = (unsigned char *)memchr(lastline+outlinecount, '\0', inlinecount-outlinecount);
+		zeroposition = memchr(lastline+outlinecount, '\0', inlinecount-outlinecount);
 		while (zeroposition != NULL) {
 			process_header(c, tracknr, dbcc, lastline+outlinecount);
 			outlinecount += zeroposition - (lastline+outlinecount) + 1;
@@ -2055,7 +2055,7 @@ dump_cdtext_info(void)
 				break;
 			}
 			tracknr++;
-			zeroposition = (unsigned char *)memchr(lastline+outlinecount, '\0', inlinecount-outlinecount);
+			zeroposition = memchr(lastline+outlinecount, '\0', inlinecount-outlinecount);
 		}
 	}
 	if (!global.no_textfile && text_ok && fulllength > 4) {
@@ -3528,7 +3528,7 @@ register_index_position(int IndexOffset, index_list **last_index_entry)
 	 * register higher index entries
 	 */
 	if (*last_index_entry != NULL) {
-		indexentry = (index_list *) malloc(sizeof (index_list));
+		indexentry = malloc(sizeof (index_list));
 	} else {
 		indexentry = NULL;
 	}
@@ -3593,7 +3593,7 @@ ScanIndices(unsigned track, unsigned cd_index, int bulk)
 	starttrack = track;
 	endtrack = global.endtrack;
 
-	baseindex_pool = (index_list *) malloc(sizeof (index_list) * (endtrack - starttrack + 1));
+	baseindex_pool = malloc(sizeof (index_list) * (endtrack - starttrack + 1));
 #ifdef DEBUG_INDLIST
 	fprintf(outfp, "index0-mem-pool %p\n", baseindex_pool);
 #endif

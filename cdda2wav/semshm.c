@@ -376,7 +376,7 @@ shm_request_nommap(int size, unsigned char **memptr)
 		return (-1);
 	}
 
-	*memptr = (unsigned char *) shmat(SHMEM_ID, NULL, 0);
+	*memptr = shmat(SHMEM_ID, NULL, 0);
 	if (*memptr == (unsigned char *) -1) {
 		*memptr = NULL;
 		errmsg(_("Shmat failed for %d bytes.\n"), size);

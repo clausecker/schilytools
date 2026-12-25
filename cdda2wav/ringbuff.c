@@ -250,12 +250,12 @@ get_oldest_buffer(void)
 	seterrno(0);
 	if (semrequest(sem_id, DEF_SEM) != 0) {
 		if (geterrno() == 0)
-			return ((myringbuff *)NULL);
+			return (NULL);
 		/*
 		 * semaphore operation failed.
 		 */
 		errmsg(_("Parent writer sem request failed.\n"));
-		return ((myringbuff *)NULL);
+		return (NULL);
 	}
 
 	retval = *last_buffer;
