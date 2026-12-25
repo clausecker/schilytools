@@ -87,7 +87,7 @@ static	int	proc_type;
 					 */
 					proc_type = -1;
 					seterrno(0);
-					return ((char *)0);
+					return (NULL);
 				}
 			}
 		}
@@ -96,7 +96,7 @@ static	int	proc_type;
 		 * No /proc fs found
 		 */
 		seterrno(0);
-		return ((char *)0);
+		return (NULL);
 	}
 	if (proc_type == PT_PID_FD) {
 		if (js_snprintf(buf, PATH_MAX,

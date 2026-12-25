@@ -103,7 +103,7 @@ static	char	*result;
 		 * we need to allocate buffer to hold 'ndigit' zeroes.
 		 */
 		if (bufsize < ndigit + 1) {
-			if (buf != (char *)0)
+			if (buf != NULL)
 				free(buf);
 			bufsize = ndigit + 1;
 			buf = malloc(bufsize);
@@ -157,7 +157,7 @@ static	char	*result;
 		 * we need to allocate buffer to hold 'ndigit' zeroes.
 		 */
 		if (bufsize < ndigit + 1) {
-			if (buf != (char *)0)
+			if (buf != NULL)
 				free(buf);
 			bufsize = ndigit + 1;
 			buf = malloc(bufsize);

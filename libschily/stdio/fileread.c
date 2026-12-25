@@ -50,7 +50,7 @@ fileread(register FILE *f, void *buf, size_t len)
 			f->_ptr--;
 		}
 		n = f->_cnt >= len ? len : f->_cnt;
-		buf = (void *)movebytes(f->_ptr, buf, n);
+		buf = movebytes(f->_ptr, buf, n);
 		f->_ptr += n;
 		f->_cnt -= n;
 		cnt += n;

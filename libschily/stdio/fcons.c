@@ -56,11 +56,11 @@ _fcons(register FILE *fd, int f, int flag)
 {
 	int	my_gflag = _io_glflag;
 
-	if (fd == (FILE *)NULL)
+	if (fd == NULL)
 		fd = fdopen(f,
 			fmtab[flag&(FI_READ|FI_WRITE|FI_BINARY | FI_APPEND)]);
 
-	if (fd != (FILE *)NULL) {
+	if (fd != NULL) {
 		if (flag & FI_APPEND) {
 			(void) fseek(fd, (off_t)0, SEEK_END);
 		}
@@ -74,5 +74,5 @@ _fcons(register FILE *fd, int f, int flag)
 	if (flag & FI_CLOSE)
 		close(f);
 
-	return ((FILE *)NULL);
+	return (NULL);
 }

@@ -42,13 +42,13 @@ getpwent(void)
 {
 	char	*arr[7];
 
-	if (pwdf == (FILE *)NULL) {
+	if (pwdf == NULL) {
 		pwdf = fileopen("/etc/passwd", "r");
-		if (pwdf == (FILE *)NULL)
-			return ((struct passwd *)0);
+		if (pwdf == NULL)
+			return (NULL);
 	}
 	if (fgetline(pwdf, pwdbuf, sizeof (pwdbuf)) == EOF)
-		return ((struct passwd *)0);
+		return (NULL);
 	breakline(pwdbuf, ':', arr, 7);
 	return (mkpwd(arr));
 }
@@ -56,9 +56,9 @@ getpwent(void)
 EXPORT void
 setpwent(void)
 {
-	if (pwdf == (FILE *)NULL) {
+	if (pwdf == NULL) {
 		pwdf = fileopen("/etc/passwd", "r");
-		if (pwdf == (FILE *)NULL)
+		if (pwdf == NULL)
 			return;
 	}
 	fileseek(pwdf, (off_t)0);
@@ -67,9 +67,9 @@ setpwent(void)
 EXPORT void
 endpwent(void)
 {
-	if (pwdf != (FILE *)NULL) {
+	if (pwdf != NULL) {
 		fclose(pwdf);
-		pwdf = (FILE *)NULL;
+		pwdf = NULL;
 	}
 }
 
@@ -77,10 +77,10 @@ EXPORT struct passwd *
 getpwnam(const char *name)
 {
 	setpwent();
-	if (pwdf == (FILE *)NULL) {
+	if (pwdf == NULL) {
 		if (streql(rootpwd.pw_name, name))
 			return (&rootpwd);
-		return ((struct passwd *)0);
+		return (NULL);
 	}
 	return (findpwent(name, 0));
 }
@@ -91,10 +91,10 @@ getpwuid(uid_t uid)
 	char	suid[32];
 
 	setpwent();
-	if (pwdf == (FILE *)NULL) {
+	if (pwdf == NULL) {
 		if (uid == 0)
 			return (&rootpwd);
-		return ((struct passwd *)0);
+		return (NULL);
 	}
 	js_snprintf(suid, sizeof (suid), "%lld", (Llong)uid);
 	return (findpwent(suid, 2));
@@ -125,7 +125,7 @@ findpwent(const char *string, int field)
 
 	for (;;) {
 		if (fgetline(pwdf, pwdbuf, sizeof (pwdbuf)) == EOF)
-			return ((struct passwd *)0);
+			return (NULL);
 		breakline(pwdbuf, ':', arr, 7);
 		if (streql(string, arr[field]))
 			return (mkpwd(arr));

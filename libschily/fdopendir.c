@@ -61,7 +61,7 @@ fdopendir(int fd)
 		 * The next opendir() frequently results in ENAMETOOLONG
 		 */
 		ret = opendir(proc_name);
-		if (ret != (DIR *)NULL) {
+		if (ret != NULL) {
 			close(fd);
 			return (ret);
 		}
@@ -82,7 +82,7 @@ fdopendir(int fd)
 		 */
 		savewd_abort(geterrno());
 		/* NOTREACHED */
-		return ((DIR *)NULL);
+		return (NULL);
 	}
 	if (fd >= 0 && save_wd.fd == fd) {
 		/*
@@ -91,7 +91,7 @@ fdopendir(int fd)
 		 */
 		closewd(&save_wd);
 		seterrno(EBADF);
-		return ((DIR *)NULL);
+		return (NULL);
 	}
 	if ((n = fchdir(fd)) < 0) {
 		int	err = geterrno();
@@ -107,11 +107,11 @@ fdopendir(int fd)
 		}
 		closewd(&save_wd);
 		seterrno(err);
-		return ((DIR *)NULL);
+		return (NULL);
 	}
 
 	ret = opendir(".");		/* The actual call() */
-	if (ret != (DIR *)NULL)
+	if (ret != NULL)
 		close(fd);
 
 	if (restorewd(&save_wd) < 0) {
@@ -122,7 +122,7 @@ fdopendir(int fd)
 		restorewd_abort(err);
 		/* NOTREACHED */
 		seterrno(err);
-		return ((DIR *)NULL);
+		return (NULL);
 	}
 	closewd(&save_wd);
 

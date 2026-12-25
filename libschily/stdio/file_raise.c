@@ -24,7 +24,7 @@ file_raise(register FILE *f, int flg)
 	int	oflag;
 extern	int	_io_glflag;
 
-	if (f == (FILE *)NULL) {
+	if (f == NULL) {
 		if (flg)
 			_io_glflag &= ~_JS_IONORAISE;
 		else

@@ -54,7 +54,7 @@ fgetaline(register FILE *f, char **bufp, register size_t *lenp)
 		if (line_size == 0)
 			line_size = DEF_LINE_SIZE;
 		if (line == NULL)
-			line = (char *) malloc(line_size);
+			line = malloc(line_size);
 		if (line == NULL)
 			return (-1);
 	}
@@ -74,7 +74,7 @@ fgetaline(register FILE *f, char **bufp, register size_t *lenp)
 			used = line_size - 1;
 
 			line_size += DEF_LINE_SIZE;
-			line = (char *) realloc(line, line_size);
+			line = realloc(line, line_size);
 			if (line == NULL)
 				return (-1);
 		}

@@ -5,7 +5,7 @@
  *	concatenates all past first parameter until a NULL pointer is reached
  *
  *	WARNING: a NULL constant is not a NULL pointer, so a caller must
- *		cast a NULL constant to a pointer: (char *)NULL
+ *		cast a NULL constant to a pointer: NULL
  *
  *	returns number of bytes needed to fit all
  *

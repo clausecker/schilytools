@@ -61,11 +61,11 @@ LOCAL	void raiseabort(const char *);
 #include <schily/stkframe.h>
 #define	next_frame(vp)	do {						    \
 				if (((struct frame *)(vp))->fr_savfp == 0) { \
-					vp = (void *)0;			    \
+					vp = NULL;			    \
 					break;				    \
 				}					    \
 				if (((struct frame *)(vp))->fr_savpc == 0) { \
-					vp = (void *)0;			    \
+					vp = NULL;			    \
 					break;				    \
 				}					    \
 				vp =					    \

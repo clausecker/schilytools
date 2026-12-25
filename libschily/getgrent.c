@@ -43,13 +43,13 @@ getgrent(void)
 {
 	char	*arr[7];
 
-	if (grpf == (FILE *)NULL) {
+	if (grpf == NULL) {
 		grpf = fileopen("/etc/group", "r");
-		if (grpf == (FILE *)NULL)
-			return ((struct group *)0);
+		if (grpf == NULL)
+			return (NULL);
 	}
 	if (fgetline(grpf, grpbuf, sizeof (grpbuf)) == EOF)
-		return ((struct group *)0);
+		return (NULL);
 	breakline(grpbuf, ':', arr, 7);
 	return (mkgrp(arr));
 }
@@ -57,9 +57,9 @@ getgrent(void)
 EXPORT void
 setgrent(void)
 {
-	if (grpf == (FILE *)NULL) {
+	if (grpf == NULL) {
 		grpf = fileopen("/etc/group", "r");
-		if (grpf == (FILE *)NULL)
+		if (grpf == NULL)
 			return;
 	}
 	fileseek(grpf, (off_t)0);
@@ -68,9 +68,9 @@ setgrent(void)
 EXPORT void
 endgrent(void)
 {
-	if (grpf != (FILE *)NULL) {
+	if (grpf != NULL) {
 		fclose(grpf);
-		grpf = (FILE *)NULL;
+		grpf = NULL;
 	}
 }
 
@@ -78,11 +78,11 @@ EXPORT struct group *
 getgrnam(const char *name)
 {
 	setgrent();
-	if (grpf == (FILE *)NULL) {
+	if (grpf == NULL) {
 		list[0] = NULL;
 		if (streql(rootgrp.gr_name, name))
 			return (&rootgrp);
-		return ((struct group *)0);
+		return (NULL);
 	}
 	return (findgrent(name, 0));
 }
@@ -93,11 +93,11 @@ getgrgid(gid_t gid)
 	char	sgid[32];
 
 	setgrent();
-	if (grpf == (FILE *)NULL) {
+	if (grpf == NULL) {
 		list[0] = NULL;
 		if (gid == 0)
 			return (&rootgrp);
-		return ((struct group *)0);
+		return (NULL);
 	}
 	js_snprintf(sgid, sizeof (sgid), "%lld", (Llong)gid);
 	return (findgrent(sgid, 2));
@@ -127,7 +127,7 @@ findgrent(const char *string, int field)
 
 	for (;;) {
 		if (fgetline(grpf, grpbuf, sizeof (grpbuf)) == EOF)
-			return ((struct group *)0);
+			return (NULL);
 		breakline(grpbuf, ':', arr, 7);
 		if (streql(string, arr[field]))
 			return (mkgrp(arr));

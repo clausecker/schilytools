@@ -144,5 +144,5 @@ findbytes(const void *vp, ssize_t cnt, char val)
 		if (*cp++ == uval)
 			return ((char *)--cp);
 	}
-	return ((char *)NULL);
+	return (NULL);
 }

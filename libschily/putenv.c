@@ -53,7 +53,7 @@ putenv(char *new)
 			/*
 			 * environ is allocated, expand with realloc
 			 */
-			newenv = (char **)realloc(environ, idx*sizeof (char *));
+			newenv = realloc(environ, idx*sizeof (char *));
 			if (newenv == NULL)
 				return (-1);
 		} else {
@@ -61,10 +61,10 @@ putenv(char *new)
 			 * environ is orig space, copy to malloc'ed space
 			 */
 			ealloc = TRUE;
-			newenv = (char **)malloc(idx*sizeof (char *));
+			newenv = malloc(idx*sizeof (char *));
 			if (newenv == NULL)
 				return (-1);
-			(void) movebytes((char *)environ, (char *)newenv,
+			(void) movebytes(environ, newenv,
 						(int)(idx*sizeof (char *)));
 		}
 		environ = newenv;

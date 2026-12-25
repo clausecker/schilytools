@@ -80,9 +80,9 @@ handlecond(const char *signame, register SIGBLK *sp,
 		int (*func)(const char *, long, long), long arg1)
 {
 	register SIGBLK	*this;
-	register SIGBLK	*last = (SIGBLK *)NULL;
+	register SIGBLK	*last = NULL;
 #ifdef	HAVE_SCANSTACK
-	struct frame	*fp   = (struct frame *)NULL;
+	struct frame	*fp   = NULL;
 #endif
 		int	slen;
 
@@ -100,7 +100,7 @@ handlecond(const char *signame, register SIGBLK *sp,
 		 * save real framepointer in sp->sb_savfp
 		 */
 		sp->sb_savfp   = (long **)fp->fr_savfp;
-		this = (SIGBLK *)NULL;
+		this = NULL;
 	} else {
 		this = (SIGBLK *)even(fp->fr_savfp);
 	}
@@ -124,11 +124,11 @@ handlecond(const char *signame, register SIGBLK *sp,
 		}
 		if (this->sb_signame != NULL &&
 		    streql(this->sb_signame, signame)) {
-			if (last == (SIGBLK *)NULL) {
+			if (last == NULL) {
 				/*
 				 * 'this' is the first entry in chain
 				 */
-				if (this->sb_signext == (SIGBLK *)NULL) {
+				if (this->sb_signext == NULL) {
 					/*
 					 * only 'this' entry is in chain, copy
 					 * saved real frame pointer into new sp
@@ -158,7 +158,7 @@ handlecond(const char *signame, register SIGBLK *sp,
 		}
 		last = this;
 	}
-	sp->sb_signext = (SIGBLK *)NULL;
+	sp->sb_signext = NULL;
 	sp->sb_signame = signame;
 	sp->sb_siglen  = slen;
 	sp->sb_sigfun  = func;
@@ -196,7 +196,7 @@ starthandlecond(register SIGBLK *sp)
 	(void) getfp();
 #endif
 
-	sp->sb_signext = (SIGBLK *)NULL;
+	sp->sb_signext = NULL;
 	sp->sb_signame = NULL;
 	sp->sb_siglen  = 0;
 	sp->sb_sigfun  = (handlefunc_t)NULL;

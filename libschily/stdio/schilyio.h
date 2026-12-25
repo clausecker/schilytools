@@ -228,19 +228,19 @@ extern	int	_filbuf(FILE *);
  *	If _iob[] gets expanded by malloc() we cannot check upper bound.
  */
 #define	down(f)		((f) == 0 || (__js_fp f)->_flag == 0 ? \
-				(raisecond(_badfile, 0L), (FILE *)0) : (f))
+				(raisecond(_badfile, 0L), NULL) : (f))
 
 #define	down1(f, fl1)	((f) == 0 || (__js_fp f)->_flag == 0 ? \
-					(raisecond(_badfile, 0L), (FILE *)0) : \
+					(raisecond(_badfile, 0L), NULL) : \
 				(((__js_fp f)->_flag & fl1) != fl1 ? \
-					(raisecond(_badop, 0L), (FILE *)0) : \
+					(raisecond(_badop, 0L), NULL) : \
 					(f)))
 
 #define	down2(f, fl1, fl2)	((f) == 0 || (__js_fp f)->_flag == 0 ? \
-				(raisecond(_badfile, 0L), (FILE *)0) : \
+				(raisecond(_badfile, 0L), NULL) : \
 				    (((__js_fp f)->_flag & fl1) != fl1 && \
 				    ((__js_fp f)->_flag & fl2)  != fl2 ? \
-				(raisecond(_badop, 0L), (FILE *)0) : \
+				(raisecond(_badop, 0L), NULL) : \
 				(f)))
 #endif	/* DO_DOWN */
 

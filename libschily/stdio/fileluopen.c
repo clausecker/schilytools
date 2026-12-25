@@ -46,11 +46,11 @@ fileluopen(int f, const char *mode)
 	int	flag = 0;
 
 	if (!_cvmod(mode, &omode, &flag))
-		return ((FILE *)NULL);
+		return (NULL);
 
 	if (omode & (O_NDELAY|O_CREAT|O_TRUNC|O_EXCL)) {
 		raisecond(_badmode, 0L);
-		return ((FILE *)NULL);
+		return (NULL);
 	}
 
 #ifdef	F_GETFD
@@ -65,5 +65,5 @@ fileluopen(int f, const char *mode)
 		lseek(f, (off_t)0, SEEK_END);
 #endif
 
-	return (_fcons((FILE *)0, f, flag));
+	return (_fcons(NULL, f, flag));
 }

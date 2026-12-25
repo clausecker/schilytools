@@ -92,7 +92,7 @@ EXPORT void **
 getfp(void)
 {
 	raisecond("getfp", 0);
-	return ((void **)0);
+	return (NULL);
 }
 
 #endif	/* HAVE_SCANSTACK */

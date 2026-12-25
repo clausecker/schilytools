@@ -30,8 +30,8 @@ fdup(register FILE *f)
 
 	down(f);
 	if ((newfd = dup(fileno(f))) < 0)
-		return ((FILE *)NULL);
+		return (NULL);
 
 	lseek(newfd, ftell(f), SEEK_SET);
-	return (_fcons((FILE *)0, newfd, (FI_READ | FI_WRITE | FI_CLOSE)));
+	return (_fcons(NULL, newfd, (FI_READ | FI_WRITE | FI_CLOSE)));
 }

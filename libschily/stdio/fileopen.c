@@ -26,10 +26,10 @@ fileopen(const char *name, const char *mode)
 	int	flag = 0;
 
 	if (!_cvmod(mode, &omode, &flag))
-		return ((FILE *)NULL);
+		return (NULL);
 
 	if ((ret = _openfd(name, omode)) < 0)
-		return ((FILE *)NULL);
+		return (NULL);
 
-	return (_fcons((FILE *)0, ret, flag | FI_CLOSE));
+	return (_fcons(NULL, ret, flag | FI_CLOSE));
 }

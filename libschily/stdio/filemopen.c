@@ -26,7 +26,7 @@ filemopen(const char *name, const char *mode, mode_t cmode)
 	int	flag = 0;
 
 	if (!_cvmod(mode, &omode, &flag))
-		return ((FILE *)NULL);
+		return (NULL);
 
 	if ((ret = open(name, omode, cmode)) < 0)
 		return ((FILE *)NULL);

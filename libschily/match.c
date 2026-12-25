@@ -234,7 +234,7 @@ patmatch(const PCHAR *pat, const int *aux, const CHAR *str,
 #else
 	int		c;
 #endif
-	const CHAR	*lastp = (CHAR *)NULL;
+	const CHAR	*lastp = NULL;
 
 #ifdef	__LINE_MATCH
 for (; soff <= slen; soff++) {

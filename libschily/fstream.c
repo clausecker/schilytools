@@ -64,16 +64,16 @@ mkfstream(FILE *f,		/* The "file" parameter may be a fstream * */
 {
 	register fstream *fsp;
 
-	if ((fsp = (fstream *)malloc(sizeof (fstream))) == (fstream *)NULL) {
+	if ((fsp = malloc(sizeof (fstream))) == (fstream *)NULL) {
 		if (efun)
 			efun("no memory for new fstream");
-		return ((fstream *)NULL);
+		return (NULL);
 	}
 	fsp->fstr_bp = fsp->fstr_buf = fsp->fstr_sbuf;
 	*fsp->fstr_bp  = '\0';
 	fsp->fstr_file = f;
 	fsp->fstr_flags = 0;
-	fsp->fstr_pushed = (fstream *)0;
+	fsp->fstr_pushed = NULL;
 	fsp->fstr_func = sfun;
 	fsp->fstr_rfunc = rfun;
 	fsp->fstr_auxp = 0;
@@ -86,9 +86,9 @@ mkfstream(FILE *f,		/* The "file" parameter may be a fstream * */
 EXPORT fstream *
 fspush(fstream *fsp, fstr_efun efun) /* efun: error function used by this func */
 {
-	fstream	*new = mkfstream((FILE *)0, (fstr_fun)0, (fstr_rfun)0, efun);
+	fstream	*new = mkfstream(NULL, (fstr_fun)0, (fstr_rfun)0, efun);
 
-	if (new == (fstream *)NULL)
+	if (new == NULL)
 		return (new);
 
 	new->fstr_pushed = fsp->fstr_pushed;
@@ -104,7 +104,7 @@ fspop(fstream *fsp)
 {
 	fstream	*prev = fsp->fstr_pushed;
 
-	if (prev == (fstream *)NULL)
+	if (prev == NULL)
 		return (prev);
 
 	fsp->fstr_pushed = prev->fstr_pushed;
@@ -131,7 +131,7 @@ fsclose(fstream *fsp)
 {
 	if (fsp->fstr_buf != fsp->fstr_sbuf)
 		free(fsp->fstr_buf);
-	free((char *)fsp);
+	free(fsp);
 }
 
 /*
@@ -172,7 +172,7 @@ fsgetc(register fstream *fsp)
 #endif
 			if ((ret = (*fsp->fstr_func)(fsp, fsp->fstr_file)) < 0)
 				return (ret);
-		} else if (fsp->fstr_file == (FILE *)NULL) { /* no file	    */
+		} else if (fsp->fstr_file == NULL) { /* no file	    */
 			/*
 			 * If we have no input, return EOF.
 			 */
@@ -232,7 +232,7 @@ fspushstr(register fstream *fsp, register char *ss)
 	for (tp = fsp->fstr_bp; *tp; tp++);	/* Wide char strlen() */
 	len = tp - fsp->fstr_bp + strlen(ss);
 	if (len > STR_SBUF_SIZE) {			/* realloc !!! */
-		if ((ts = (CHAR *)malloc(sizeof (*ts)*(len+1))) == NULL) {
+		if ((ts = malloc(sizeof (*ts)*(len+1))) == NULL) {
 			raisecond("fspushstr", (long)NULL);
 			/* NOTREACHED */
 		}

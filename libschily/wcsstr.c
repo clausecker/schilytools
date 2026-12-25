@@ -42,7 +42,7 @@ wcsstr(register const wchar_t *s1, const wchar_t *s2)
 		if (*a == '\0')
 			return ((wchar_t *)s1);
 	}
-	return ((wchar_t *)NULL);
+	return (NULL);
 }
 
 #endif

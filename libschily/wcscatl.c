@@ -5,7 +5,7 @@
  *	concatenates all past first parameter until a NULL pointer is reached
  *
  *	WARNING: a NULL constant is not a NULL pointer, so a caller must
- *		cast a NULL constant to a pointer: (wchar_t *)NULL
+ *		cast a NULL constant to a pointer: NULL
  *
  *	returns pointer past last character (to '\0' "char")
  *

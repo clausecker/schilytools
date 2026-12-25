@@ -81,7 +81,7 @@ setnstimeofday(struct timespec *tp)
 
 	tv.tv_sec = tp->tv_sec;
 	tv.tv_usec = tp->tv_nsec / 1000;
-	return (settimeofday(&tv, (void *)0));
+	return (settimeofday(&tv, NULL));
 }
 
 #endif	/* (defined(_MSC_VER) || defined(__MINGW32__)) */

@@ -26,10 +26,10 @@ fpipe(FILE *pipef[])
 	if (pipe(filedes) < 0)
 		return (0);
 
-	if ((pipef[0] = _fcons((FILE *)0,
-				filedes[0], FI_READ|FI_CLOSE)) != (FILE *)0) {
-		if ((pipef[1] = _fcons((FILE *)0,
-				filedes[1], FI_WRITE|FI_CLOSE)) != (FILE *)0) {
+	if ((pipef[0] = _fcons(NULL,
+				filedes[0], FI_READ|FI_CLOSE)) != NULL) {
+		if ((pipef[1] = _fcons(NULL,
+				filedes[1], FI_WRITE|FI_CLOSE)) != NULL) {
 			return (1);
 		}
 		fclose(pipef[0]);

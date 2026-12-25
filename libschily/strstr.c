@@ -41,7 +41,7 @@ strstr(register const char *s1, const char *s2)
 		if (*a == '\0')
 			return ((char *)s1);
 	}
-	return ((char *)NULL);
+	return (NULL);
 }
 
 #endif

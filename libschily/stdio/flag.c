@@ -50,11 +50,11 @@ _more_flags(FILE *fp)
 		n += _fl_inc;
 
 	if (_io_myfl == _io_smyfl) {
-		np = (_io_fl *) malloc(n * sizeof (*np));
+		np = malloc(n * sizeof (*np));
 		fillbytes(np, n * sizeof (*np), '\0');
 		movebytes(_io_smyfl, np, sizeof (_io_smyfl)/sizeof (*np));
 	} else {
-		np = (_io_fl *) realloc(_io_myfl, n * sizeof (*np));
+		np = realloc(_io_myfl, n * sizeof (*np));
 		if (np)
 			fillbytes(&np[_fl_max], (n-_fl_max)*sizeof (*np), '\0');
 	}
@@ -102,13 +102,13 @@ _io_set_my_flag(FILE *fp, int flag)
 
 	fl = &_io_myfl[f];
 
-	if (fl->fl_io != (FILE *)0) {
+	if (fl->fl_io != NULL) {
 		fl2 = fl;
 
 		while (fl && fl->fl_io != fp)
 			fl = fl->fl_next;
 		if (fl == 0) {
-			if ((fl = (_io_fl *) malloc(sizeof (*fl))) == 0)
+			if ((fl = malloc(sizeof (*fl))) == 0)
 				return;
 			fl->fl_next = fl2->fl_next;
 			fl2->fl_next = fl;

@@ -48,36 +48,36 @@ opendir(const char *dname)
 
 	if (dname == NULL) {
 		seterrno(EFAULT);
-		return ((DIR *)0);
+		return (NULL);
 	}
 	len = strlen(dname);
 	if (len > PATH_MAX) {
 		seterrno(ENAMETOOLONG);
-		return ((DIR *)0);
+		return (NULL);
 	}
 	if (len == 0) {
 		seterrno(ENOENT);
-		return ((DIR *)0);
+		return (NULL);
 	}
 
 	attr = GetFileAttributes(dname);
 	if (attr == INVALID_FILE_ATTRIBUTES ||
 	    (attr & FILE_ATTRIBUTE_DIRECTORY) == 0) {
 		seterrno(ENOTDIR);
-		return ((DIR *)0);
+		return (NULL);
 	}
 	path[0] = '\0';
 	_fullpath(path, dname, PATH_MAX);
 	len = strlen(path);
 	if (len == 0) {
 		seterrno(ENOENT);
-		return ((DIR *)0);
+		return (NULL);
 	}
 
 	dp = malloc(sizeof (*dp) + len + 2);	/* Add 2 for "/ *" */
 	if (dp == NULL) {
 		seterrno(ENOMEM);
-		return ((DIR *)0);
+		return (NULL);
 	}
 	strcpy(dp->dd_dirname, path);
 	if (dp->dd_dirname[len-1] != '/' &&
@@ -120,10 +120,10 @@ readdir(DIR *dp)
 {
 	if (dp == NULL) {
 		seterrno(EFAULT);
-		return ((struct dirent *)0);
+		return (NULL);
 	}
 	if (dp->dd_state == (char)-1) {
-		return ((struct dirent *)0);
+		return (NULL);
 	} else if (dp->dd_state == (char)0) {
 		dp->dd_handle = _findfirst(dp->dd_dirname, &(dp->dd_data));
 		if (dp->dd_handle != -1)
@@ -149,7 +149,7 @@ readdir(DIR *dp)
 
 		return (&dp->dd_dir);
 	}
-	return ((struct dirent *)0);
+	return (NULL);
 }
 
 #endif	/* defined(__MINGW32__) || defined(_MSC_VER) */

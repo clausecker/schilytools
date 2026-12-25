@@ -24,7 +24,7 @@ file_getraise(register FILE *f)
 	int	oflag;
 extern	int	_io_glflag;
 
-	if (f == (FILE *)NULL)
+	if (f == NULL)
 		return ((_io_glflag & _JS_IONORAISE) != 0);
 
 	down(f);

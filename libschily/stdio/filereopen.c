@@ -61,21 +61,21 @@ filereopen(const char *name, const char *mode, FILE *fp)
 	int	flag = 0;
 
 	if (!_cvmod(mode, &omode, &flag))
-		return ((FILE *)NULL);
+		return (NULL);
 
 	/*
 	 * create/truncate file if necessary
 	 */
 	if ((flag & (FI_CREATE | FI_TRUNC)) != 0) {
 		if ((ret = _openfd(name, omode)) < 0)
-			return ((FILE *)NULL);
+			return (NULL);
 		close(ret);
 	}
 
 	fp = freopen(name,
 		fmtab[flag & (FI_READ | FI_WRITE | FI_BINARY | FI_APPEND)], fp);
 
-	if (fp != (FILE *)NULL) {
+	if (fp != NULL) {
 		set_my_flag(fp, 0); /* must clear it if fp is reused */
 
 		if (flag & FI_APPEND) {

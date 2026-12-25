@@ -141,14 +141,14 @@ EXPORT char **
 getmainfp(void)
 {
 	raisecond("getmainfp", 0);
-	return ((char **)0);
+	return (NULL);
 }
 
 EXPORT char **
 getavp(void)
 {
 	raisecond("getavp", 0);
-	return ((char **)0);
+	return (NULL);
 }
 
 EXPORT char *

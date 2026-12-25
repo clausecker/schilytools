@@ -123,7 +123,7 @@ const	char	**pav;
 	if (ac <= MAX_F_ARGS) {
 		av = xav;
 	} else {
-		av = (char **)malloc((ac+1)*sizeof (char *));
+		av = malloc((ac+1)*sizeof (char *));
 		if (av == 0)
 			return (-1);
 	}

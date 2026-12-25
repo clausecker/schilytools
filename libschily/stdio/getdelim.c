@@ -50,7 +50,7 @@ getdelim(char **bufp, size_t *lenp, register int delim, register FILE *f)
 	if (line == NULL || line_size == 0) {
 		if (line_size == 0)
 			line_size = DEF_LINE_SIZE;
-		line = (char *) malloc(line_size);
+		line = malloc(line_size);
 		if (line == NULL)
 			return (-1);
 		*bufp = line;
@@ -89,7 +89,7 @@ getdelim(char **bufp, size_t *lenp, register int delim, register FILE *f)
 		if (lp >= ep) {
 			ep = line;
 			line_size += DEF_LINE_SIZE;
-			line = (char *) realloc(line, line_size);
+			line = realloc(line, line_size);
 			if (line == NULL) {
 				*lp = '\0';
 				return (-1);

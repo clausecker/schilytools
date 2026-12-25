@@ -440,7 +440,7 @@ doflag(int *pac, char *const **pav, register const char *argp, void *vfmt,
 	va_list	args;
 	char	*const	*spav	= *pav;
 	int		spac	= *pac;
-	void		*curarg	= (void *)0;
+	void		*curarg	= NULL;
 
 	sfmt = fmt;
 	/*
@@ -977,7 +977,7 @@ dosflags(register const char *argp, void *vfmt, int *pac, char *const **pav,
 	register int	nsf	= 0;
 	register const char *p	= argp;
 	register int	i;
-	register void	*curarg = (void *)0;
+	register void	*curarg = NULL;
 	getpargfun	curfun = 0;
 		char	type;
 
@@ -1028,8 +1028,8 @@ dosflags(register const char *argp, void *vfmt, int *pac, char *const **pav,
 			return (BADFLAG);
 		}
 		if (i == nsf) {
-			rsf[i].curarg = (void *)0;
-			rsf[i].curfun = (void *)0;
+			rsf[i].curarg = NULL;
+			rsf[i].curfun = NULL;
 			rsf[i].c = *p;
 			rsf[i].type = (char)-1;
 			rsf[i].fmt = '\0';
