@@ -831,7 +831,7 @@ parsefile(FILE *fp, char *filename)
 	char	name[LEXBSIZE];
 	char	fname[LEXBSIZE];
 	int	ft;
-	sym_t	*dsym = (sym_t *)0;	/* defined function */
+	sym_t	*dsym = NULL;	/* defined function */
 	sym_t	*csym;			/* called function */
 	sym_t	*usym;			/* this function from uses list */
 
@@ -873,7 +873,7 @@ parsefile(FILE *fp, char *filename)
 				continue;
 			if (debug)
 				error("call func '%s'\n", name);
-			if (dsym == (sym_t *)0) {	/* Not in Function */
+			if (dsym == NULL) {	/* Not in Function */
 				if (debug)
 					error("Bad call: '%s'\n", name);
 				continue;

@@ -38,7 +38,7 @@ LOCAL sym_t *
 newsym(char *name, sym_t *gtab)
 {
 	sym_t *tmp;
-	sym_t *t = (sym_t *)0;
+	sym_t *t = NULL;
 
 	tmp = (sym_t *) xmalloc(sizeof (sym_t), "allocsym");
 	tmp->s_left		= (sym_t *) NULL;
@@ -76,5 +76,5 @@ lookup(char *name, register sym_t **table, sym_t *gtab)
 	} else if (gtab != L_LOOK) {
 		return (*table = newsym(name, gtab));
 	}
-	return ((sym_t *)0);
+	return (NULL);
 }

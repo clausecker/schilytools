@@ -64,7 +64,7 @@ struct symbol {
  * The third parameter of lookup() ... if not L_LOOK/L_CREATE, this is a
  * symbol tree where we could find already allocated strings in s_name.
  */
-#define	L_LOOK		((sym_t *)0)	/* Only lookup a symbol		    */
+#define	L_LOOK		NULL	/* Only lookup a symbol		    */
 #define	L_CREATE	((sym_t *)1)	/* Create the symbol if not yet def'd */
 
 extern	sym_t	*lookup(char *name, sym_t **table, sym_t *gtab);

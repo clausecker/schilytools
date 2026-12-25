@@ -41,7 +41,7 @@ xmalloc(unsigned int amt, char *txt)
 {
 	char	*ret;
 
-	if ((ret = (char *) malloc(amt)) == 0)
+	if ((ret = malloc(amt)) == 0)
 		comerr("Can't alloc %d bytes for %s.\n", amt, txt);
 	return (ret);
 }
