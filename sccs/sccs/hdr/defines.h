@@ -525,10 +525,6 @@ struct	idel {
 #else
 #define	VBUF_SIZE	BUFSIZ
 #endif
-#ifdef	pdp11
-#undef	VBUF_SIZE
-#define	VBUF_SIZE	512
-#endif
 #ifdef	VMS
 #define	RECORD_IO
 #endif

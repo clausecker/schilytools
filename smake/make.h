@@ -51,10 +51,6 @@
 #endif
 #endif
 
-#ifdef	pdp11
-#undef	USE_NSECS
-#endif
-
 /*
  * If sizeof(date_t) is < sizeof(time_t) there may be problems.
  * We thus need to be careful with our typedef.
@@ -125,11 +121,7 @@ typedef	time_t		date_t;
 #define	SOBJ		2		/* Search in obj directories */
 #define	SALL		(SSRC | SOBJ)	/* Search in source/obj directories */
 
-#ifdef	pdp11
-#define	NAMEMAX		512		/* Max size of a name	*/
-#else
 #define	NAMEMAX		4096		/* Max size of a name POSIX linelen */
-#endif
 #define	TYPICAL_NAMEMAX	128		/* Namelen that avoids malloc() */
 
 /*

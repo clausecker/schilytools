@@ -588,7 +588,7 @@ __growstak(int incr)
 	TPRN(stakend - oldbsy);
 	TPRS(" bytes; ");
 
-#if	!defined(HAVE_REALLOC_NULL) || defined(pdp11)
+#ifndef	HAVE_REALLOC_NULL
 	if (incr < 0) {
 		/*
 		 * V7 realloc wastes the memory given back when

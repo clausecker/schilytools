@@ -52,11 +52,7 @@ static	UConst char sccsid[] =
 #define	getenv		getcurenv
 #endif
 
-#ifdef	pdp11
-#define	TRDBUF		512	/* Size for read(2) buffer		*/
-#else
 #define	TRDBUF		8192	/* Size for read(2) buffer		*/
-#endif
 #define	TMAX		1024	/* Historical termcap buffer size	*/
 #define	MAXLOOP		64	/* Max loop count for tc= directive	*/
 				/* A tc= nesting of 63 has been seen.	*/

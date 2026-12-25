@@ -267,11 +267,7 @@
 #define	PATH_MAX	1024
 #endif
 
-#ifdef	pdp11
-#define	D_BUFSIZ	BUFSIZ
-#else
 #define	D_BUFSIZ	(32*1024)
-#endif
 
 /*
  * In case this is missing in /usr/include/ (e.g. SunOS-4.x)

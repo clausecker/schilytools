@@ -52,11 +52,7 @@
 
 #include "bosh.h"
 
-#ifdef pdp11
-typedef char BOOL;
-#else
 typedef short BOOL;
-#endif
 
 #define	BYTESPERWORD	(sizeof (char *))
 #define	ALIGNSIZ	(sizeof (double))

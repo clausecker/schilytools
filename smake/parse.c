@@ -34,11 +34,7 @@ static	UConst char sccsid[] =
 #include <schily/ccomdefs.h>
 #include "make.h"
 
-#ifdef	pdp11
-#define	MAXOBJS		64	/* Max # of targets in target list. */
-#else
 #define	MAXOBJS		512	/* Max # of targets in target list. */
-#endif
 
 
 EXPORT	void	parsefile(void);

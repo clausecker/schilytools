@@ -105,10 +105,6 @@ static BOOL login_shell = FALSE;
 char **execargs = (char **)(0x7ffffffc);
 #endif
 
-#if pdp11
-char **execargs = (char **)(-2);
-#endif
-
 	int	main(int c, char *v[], char *e[]);
 static void	exfile(int prof);
 	void	chkpr(void);
@@ -603,10 +599,6 @@ main(int c, char *v[], char *e[])
 			comdiv = UC -1;		/* disable "set -c cmd" */
 		}
 	}
-#ifdef pdp11
-	else
-		*execargs = (char *)dolv;	/* for `ps' cmd */
-#endif
 
 
 	exfile(0);

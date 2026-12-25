@@ -80,7 +80,7 @@ static	UConst char sccsid[] =
 #define isid(a)  ((fastab+COFF)[(int)a]&IB)
 #define IB 1
 /*	#if '\377' < 0		it would be nice if this worked properly!!!!! */
-#if pdp11 | vax | '\377' < 0
+#if vax | '\377' < 0
 #define COFF 128
 #else
 #define COFF 0

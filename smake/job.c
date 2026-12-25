@@ -662,7 +662,7 @@ LOCAL void
 doexec(const char *shpath, const char *shell, const char *shellflag,
 		const char *cmd, BOOL force_shell)
 {
-#define	MAXCMD	NAMEMAX		/* Currently 512 for pdp11, 4096 for others */
+#define	MAXCMD	NAMEMAX		/* Currently 4096 */
 
 	if (!force_shell &&
 	    strlen(cmd) <= MAXCMD && !has_meta(cmd)) {	/* Simple, no shell */

@@ -47,19 +47,6 @@
 
 #include <defines.h>
 
-#ifdef	pdp11
-
-char *
-zero(register char *p, register int n)
-{
-	char *op = p;
-	while (--n >= 0)
-		*p++ = 0;
-	return(op);
-}
-
-#else	/* !pdp11 */
-
 #include <schily/align.h>
 
 #define	DO8(a)	a; a; a; a; a; a; a; a;
@@ -128,4 +115,3 @@ zero(register char *to, int cnt)
 	return (oto);
 }
 
-#endif	/* !pdp11 */
