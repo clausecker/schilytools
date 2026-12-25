@@ -469,7 +469,7 @@ main(int ac, char *av[])
 	cav = av;
 	dst.excode = 0;
 	dst.inname = NULL;
-	dst.f = (FILE *)NULL;
+	dst.f = NULL;
 	if (getlfiles(&cac, &cav, &ga_props, options) <= 0) {	/* Skip opts */
 		dst.argc = -2;
 		dst.argv = cav;
@@ -481,7 +481,7 @@ main(int ac, char *av[])
 		dst.argv = cav;
 	}
 	open_next(&dst);				/* Open first file */
-	if (dst.f == (FILE *)NULL)
+	if (dst.f == NULL)
 		return (dst.excode);
 
 	/*
@@ -633,7 +633,7 @@ add_dout(pr_t *this)
 		comerr(_("No memory.\n"));
 
 	*new = *this;
-	new->pr_next = (pr_t *)0;
+	new->pr_next = NULL;
 	*pr_tail = new;
 	pr_tail = &new->pr_next;
 }
@@ -1085,7 +1085,7 @@ last:
 		}
 	}
 	if ((i = (cnt % sizeof (long))) != 0) {
-		fillbytes(&((char *)obuf)[cnt], sizeof (long)-i, '\0');
+		fillbytes(&(obuf)[cnt], sizeof (long)-i, '\0');
 		cnt -= i;
 		i = cnt / sizeof (long);
 		goto last;
@@ -1120,7 +1120,7 @@ last:
 		}
 	}
 	if ((i = (cnt % sizeof (short))) != 0) {
-		fillbytes(&((char *)obuf)[cnt], sizeof (short)-i, '\0');
+		fillbytes(&(obuf)[cnt], sizeof (short)-i, '\0');
 		cnt -= i;
 		i = cnt / sizeof (short);
 		goto last;
@@ -1252,14 +1252,14 @@ open_next(dst_t *dstp)
 		}
 #ifndef	HAVE__DEV_STDIN
 		if (stdinflag) {
-			if (dstp->f != (FILE *)NULL) {
+			if (dstp->f != NULL) {
 				fclose(dstp->f);
-				dstp->f = (FILE *)NULL;
+				dstp->f = NULL;
 			}
 			f = fileluopen(dup(STDIN_FILENO), "rb");
 		} else
 #endif
-		if (dstp->f == (FILE *)NULL) {
+		if (dstp->f == NULL) {
 			f = fileopen(inname, "rb");
 		} else {
 			f = filereopen(inname, "rb", dstp->f);
