@@ -770,7 +770,7 @@ xfileopen(int idx, char *name, char *mode)
 	if (sb.st_size == 0)
 		mmbase[idx] = "";
 	else
-		mmbase[idx] = mmap((void *)0, mmsize[idx],
+		mmbase[idx] = mmap(NULL, mmsize[idx],
 			PROT_READ, MAP_PRIVATE, fileno(f), (off_t)0);
 
 	if (mmbase[idx] == MAP_FAILED) {
