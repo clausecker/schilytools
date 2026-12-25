@@ -630,14 +630,14 @@ check_path_tables(int typel_extent, int typem_extent, int path_table_size)
 
 	/* Now read in the path tables */
 
-	typel = (char *) malloc(ISO_ROUND_UP(path_table_size));
+	typel = malloc(ISO_ROUND_UP(path_table_size));
 #ifdef	USE_SCG
 	readsecs(typel_extent * blocksize / 2048, typel, ISO_BLOCKS(path_table_size));
 #else
 	lseek(fileno(infile), (off_t)((off_t)typel_extent) * blocksize, SEEK_SET);
 	read(fileno(infile), typel, path_table_size);
 #endif
-	typem = (char *) malloc(path_table_size);
+	typem = malloc(path_table_size);
 	lseek(fileno(infile), (off_t)((off_t)typem_extent) * blocksize, SEEK_SET);
 	read(fileno(infile), typem, path_table_size);
 
@@ -858,7 +858,7 @@ main(int argc, char *argv[])
 	}
 	file_addr = file_addr * blocksize;
 
-	check_tree((struct diraddr *)NULL, file_addr, file_size, file_addr);
+	check_tree(NULL, file_addr, file_size, file_addr);
 
 	typel_extent = isonum_731((char *)ipd.type_l_path_table);
 	typem_extent = isonum_732((char *)ipd.type_m_path_table);

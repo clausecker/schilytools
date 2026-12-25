@@ -62,7 +62,7 @@ ifoReadVTSI(int file, ifo_handle_t *ifofile)
 	ifofile->vmgi_mat = NULL;
 	ifofile->tt_srpt = NULL;
 
-	vtsi_mat = (vtsi_mat_t *)e_malloc(sizeof (vtsi_mat_t));
+	vtsi_mat = e_malloc(sizeof (vtsi_mat_t));
 	if (!vtsi_mat) {
 /*		fprintf(stderr, "Memmory allocation error\n");*/
 		free(ifofile);
@@ -173,7 +173,7 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 	/* Make the VTS part null */
 	ifofile->vtsi_mat = NULL;
 
-	vmgi_mat = (vmgi_mat_t *)e_malloc(sizeof (vmgi_mat_t));
+	vmgi_mat = e_malloc(sizeof (vmgi_mat_t));
 	if (!vmgi_mat) {
 /*		fprintf(stderr, "Memmory allocation error\n");*/
 		free(ifofile);
@@ -289,7 +289,7 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 
 	vmgi_mat->tt_srpt = sector;
 
-	tt_srpt = (tt_srpt_t *)e_malloc(sizeof (tt_srpt_t));
+	tt_srpt = e_malloc(sizeof (tt_srpt_t));
 	if (!tt_srpt) {
 /*		fprintf(stderr, "Memmory allocation error\n");*/
 		ifoClose(ifofile);
@@ -317,7 +317,7 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 
 	tt_srpt->nr_of_srpts = titles;
 
-	tt_srpt->title = (title_info_t *)e_malloc(sizeof (title_info_t) * tt_srpt->nr_of_srpts);
+	tt_srpt->title = e_malloc(sizeof (title_info_t) * tt_srpt->nr_of_srpts);
 	if (!tt_srpt->title) {
 /*		fprintf(stderr, "Memmory allocation error\n");*/
 		ifoClose(ifofile);
@@ -363,7 +363,7 @@ ifoOpen(dvd_reader_t *dvd, int title)
 
 	identifier[0] = '\0';
 
-	ifofile = (ifo_handle_t *)e_malloc(sizeof (ifo_handle_t));
+	ifofile = e_malloc(sizeof (ifo_handle_t));
 
 	memset(ifofile, 0, sizeof (ifo_handle_t));
 

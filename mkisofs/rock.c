@@ -855,7 +855,7 @@ generate_xa_rr_attributes(char *whole_name, char *name,
 		set_733((char *)Rock + recstart - 8, ipnt - recstart);
 
 xa_only:
-	s_entry->rr_attributes = (Uchar *) e_malloc(ipnt);
+	s_entry->rr_attributes = e_malloc(ipnt);
 	s_entry->total_rr_attr_size = ipnt;
 	s_entry->rr_attr_size = (mainrec ? mainrec : ipnt);
 	memcpy(s_entry->rr_attributes, Rock, ipnt);
@@ -898,7 +898,7 @@ generate_rr_extension_record(char *id, char *descriptor, char *source, int *size
 	if (lipnt > SECTOR_SIZE) {
 		comerrno(EX_BAD, _("Extension record too long\n"));
 	}
-	pnt = (char *)e_malloc(SECTOR_SIZE);
+	pnt = e_malloc(SECTOR_SIZE);
 	memset(pnt, 0, SECTOR_SIZE);
 	memcpy(pnt, Rock, lipnt);
 	*size = lipnt;

@@ -367,7 +367,7 @@ dump_pathtab(int block, int size)
 
 	printf(_("Path table starts at block %d, size %d\n"), block, size);
 
-	buf = (unsigned char *) malloc(ISO_ROUND_UP(size));
+	buf = malloc(ISO_ROUND_UP(size));
 
 #ifdef	USE_SCG
 	readsecs(block - sector_offset, buf, ISO_BLOCKS(size));
@@ -1212,14 +1212,14 @@ static	int	nlen = 0;
 					tp = tp->prev;
 				}
 				if (dir_loop == 0) {
-					td = (struct todo *) malloc(sizeof (*td));
+					td = malloc(sizeof (*td));
 					if (td == NULL)
 						comerr(_("No memory.\n"));
 					td->next = NULL;
 					td->prev = dp;
 					td->extent = isonum_733((unsigned char *)idr->extent);
 					td->length = isonum_733((unsigned char *)idr->size);
-					td->name = (char *) malloc(strlen(rootname)
+					td->name = malloc(strlen(rootname)
 								+ strlen(name_buf) + 2);
 					if (td->name == NULL)
 						comerr(_("No memory.\n"));

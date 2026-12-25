@@ -173,7 +173,7 @@ add_hash(struct directory_entry *spnt)
 	if (verbose > 1)
 		fprintf(stderr, "%s ", spnt->name);
 #endif
-	s_hash = (struct file_hash *)e_malloc(sizeof (struct file_hash));
+	s_hash = e_malloc(sizeof (struct file_hash));
 	s_hash->next = hash_table[hash_number];
 	s_hash->inode = spnt->inode;
 	s_hash->dev = spnt->dev;
@@ -345,7 +345,7 @@ add_directory_hash(dev_t dev, ino_t inode)
 
 	hash_number = HASH_FN((unsigned int) dev, (unsigned int) inode);
 
-	s_hash = (struct file_hash *)e_malloc(sizeof (struct file_hash));
+	s_hash = e_malloc(sizeof (struct file_hash));
 	s_hash->next = directory_hash_table[hash_number];
 	s_hash->inode = inode;
 	s_hash->dev = dev;
@@ -418,7 +418,7 @@ add_file_hash(struct directory_entry *de)
 	Uchar			*p;
 	int			sum = 0;
 
-	new = (struct name_hash *)e_malloc(sizeof (struct name_hash));
+	new = e_malloc(sizeof (struct name_hash));
 	new->de = de;
 	new->next = NULL;
 	for (p = (Uchar *)de->isorec.name; *p; p++) {

@@ -1481,7 +1481,7 @@ LOCAL	void	checkarch(char *name);
 LOCAL void
 read_rcfile(char *appname)
 {
-	FILE		*rcfile = (FILE *)NULL;
+	FILE		*rcfile = NULL;
 	struct rcopts	*rco;
 	char		*pnt,
 			*pnt1;
@@ -1965,7 +1965,7 @@ get_pnames(int argc, char * const *argv, int opt, char *pname, int pnsize,
 #endif
 
 	if (fp == NULL)
-		return ((char *)0);
+		return (NULL);
 
 	if (fgets(pname, pnsize, fp)) {
 		/* Discard newline */
@@ -1975,7 +1975,7 @@ get_pnames(int argc, char * const *argv, int opt, char *pname, int pnsize,
 		}
 		return (pname);
 	}
-	return ((char *)0);
+	return (NULL);
 }
 
 EXPORT int

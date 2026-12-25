@@ -299,12 +299,12 @@ gen_mac_label(defer *mac_boot)
 		mac_part = (MacPart *)(buffer + (i + 2) * block_size);
 		if (mpm[i].ntype == PM2) {
 			/* get driver label and patch it */
-			memcpy((char *)mac_label, tmp, HFS_BLOCKSZ);
+			memcpy(mac_label, tmp, HFS_BLOCKSZ);
 			set_732((char *)mac_label->sbBlkCount,
 				last_extent * (SECTOR_SIZE / block_size));
 			set_732((char *)mac_label->ddBlock,
 				(mpm[i].start) * (SECTOR_SIZE / block_size));
-			memcpy((char *)mac_part, tmp + HFS_BLOCKSZ,
+			memcpy(mac_part, tmp + HFS_BLOCKSZ,
 								HFS_BLOCKSZ);
 			set_732((char *)mac_part->pmMapBlkCnt, mpc + 1);
 			set_732((char *)mac_part->pmPyPartStart,
@@ -353,7 +353,7 @@ gen_mac_label(defer *mac_boot)
 				mac_part++;	/* jump over 2048 partition */
 						/* entry */
 			if (mpm[i].ntype == PM2) {
-				memcpy((char *)mac_part, tmp + HFS_BLOCKSZ * 2,
+				memcpy(mac_part, tmp + HFS_BLOCKSZ * 2,
 							HFS_BLOCKSZ);
 				if (!IS_MAC_PART(mac_part)) {
 					mac_part--;

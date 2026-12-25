@@ -1237,7 +1237,7 @@ static	a_entry		*entries;
 			return (TYPE_NONE);
 
 		/* save the TOC */
-		entries = (a_entry *) e_malloc(nentries * A_ENTRY_SIZE);
+		entries = e_malloc(nentries * A_ENTRY_SIZE);
 
 		memcpy(entries, (p_buf + A_HDR_SIZE), nentries * A_ENTRY_SIZE);
 	} else {
@@ -1394,8 +1394,7 @@ get_hfs_fe_info(struct hfs_info *hfs_info, char *name)
 		/* the Mac name may be NULL - so ignore this entry */
 		if (info.nlen != 0) {
 
-			hfs_info1 =
-			(struct hfs_info *)e_malloc(sizeof (struct hfs_info));
+			hfs_info1 = e_malloc(sizeof (struct hfs_info));
 			/* add this entry to the list */
 			hfs_info1->next = hfs_info;
 			hfs_info = hfs_info1;
@@ -1472,7 +1471,7 @@ get_hfs_sgi_info(struct hfs_info *hfs_info, char *name)
 
 	while (fread(&info, 1, SGI_SIZE, fp) != 0) {
 
-		hfs_info1 = (struct hfs_info *)e_malloc(sizeof (struct hfs_info));
+		hfs_info1 = e_malloc(sizeof (struct hfs_info));
 		/* add this entry to the list */
 		hfs_info1->next = hfs_info;
 		hfs_info = hfs_info1;
@@ -1733,8 +1732,8 @@ get_sfm_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 
 	/* check finder info is OK */
 	if (num == sizeof (info) &&
-		!memcmp((char *)info.afpi_Signature, (char *)sfm_magic, 4) &&
-		!memcmp((char *)info.afpi_Version, (char *)sfm_version, 4)) {
+		!memcmp(info.afpi_Signature, sfm_magic, 4) &&
+		!memcmp(info.afpi_Version, sfm_version, 4)) {
 		/* use Unix name */
 		hstrncpy((unsigned char *)(hfs_ent->name), dname, HFS_MAX_FLEN);
 
@@ -1996,7 +1995,7 @@ set_root_info(char *name)
 
 	s_entry = root->self;
 
-	hfs_ent = (hfsdirent *) e_malloc(sizeof (hfsdirent));
+	hfs_ent = e_malloc(sizeof (hfsdirent));
 	memset(hfs_ent, 0, sizeof (hfsdirent));
 
 	/* make sure root has a valid hfs_ent */
@@ -2616,7 +2615,7 @@ hfs_init(char *name, Ushort fdflags, Uint hfs_select)
 	map_num = last_ent = 0;
 
 	/* allocate memory for the default entry */
-	defmap = (afpmap *) e_malloc(sizeof (afpmap));
+	defmap = e_malloc(sizeof (afpmap));
 
 	/* set default values */
 	defmap->extn = DEFMATCH;
@@ -2651,7 +2650,7 @@ hfs_init(char *name, Ushort fdflags, Uint hfs_select)
 	if ((fp = fopen(name, "r")) == NULL)
 		comerr("Unable to open mapping file '%s'.\n", name);
 
-	map = (afpmap **) e_malloc(NUMMAP * sizeof (afpmap *));
+	map = e_malloc(NUMMAP * sizeof (afpmap *));
 
 	/* read afpfile line by line */
 	while (fgets(buf, PATH_MAX, fp) != NULL) {
@@ -2664,12 +2663,12 @@ hfs_init(char *name, Ushort fdflags, Uint hfs_select)
 		/* increase list size if needed */
 		if (map_num == count) {
 			count += NUMMAP;
-			map = (afpmap **)realloc(map, count * sizeof (afpmap *));
+			map = realloc(map, count * sizeof (afpmap *));
 			if (map == NULL)
 				perr("not enough memory for mapping file");
 		}
 		/* allocate memory for this entry */
-		amap = (afpmap *) e_malloc(sizeof (afpmap));
+		amap = e_malloc(sizeof (afpmap));
 
 		t = amap->type;
 		c = amap->creator;
@@ -2714,7 +2713,7 @@ hfs_init(char *name, Ushort fdflags, Uint hfs_select)
 
 	/* free up some memory */
 	if (map_num != count) {
-		map = (afpmap **) realloc(map, map_num * sizeof (afpmap *));
+		map = realloc(map, map_num * sizeof (afpmap *));
 		if (map == NULL)
 			perr("not enough memory for mapping file");
 	}

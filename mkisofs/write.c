@@ -830,8 +830,7 @@ sort_directory(struct directory_entry **sort_dir, int rr)
 		return (0);
 	}
 	/* OK, now we know how many there are.  Build a vector for sorting. */
-	sortlist = (struct directory_entry **)
-		e_malloc(sizeof (struct directory_entry *) * dcount);
+	sortlist = e_malloc(sizeof (struct directory_entry *) * dcount);
 
 	j = dcount - xcount;
 	dcount = 0;
@@ -986,8 +985,7 @@ sort_file_addresses(void)
 	start_extent = dw_head->extent;
 
 	/* set up vector to store entries */
-	sortlist = (struct deferred_write **)
-		e_malloc(sizeof (struct deferred_write *) * num);
+	sortlist = e_malloc(sizeof (struct deferred_write *) * num);
 
 	for (i = 0, dwpnt = dw_head; i < num; i++, dwpnt = dwpnt->next)
 		sortlist[i] = dwpnt;
@@ -1256,8 +1254,7 @@ assign_file_addresses(struct directory *dpnt, BOOL isnest)
 			 * these files
 			 */
 			if (s_entry->size) {
-				dwpnt = (struct deferred_write *)
-					e_malloc(sizeof (struct deferred_write));
+				dwpnt = e_malloc(sizeof (struct deferred_write));
 				/* save this directory entry for later use */
 				dwpnt->s_entry = s_entry;
 				/* set the initial padding to zero */
@@ -1528,7 +1525,7 @@ generate_one_directory(struct directory *dpnt, FILE *outfile)
 	unsigned int	total_size;
 
 	total_size = ISO_ROUND_UP(dpnt->size);
-	directory_buffer = (char *)e_malloc(total_size);
+	directory_buffer = e_malloc(total_size);
 	memset(directory_buffer, 0, total_size);
 	dir_index = 0;
 
@@ -1536,7 +1533,7 @@ generate_one_directory(struct directory *dpnt, FILE *outfile)
 	ce_buffer = NULL;
 
 	if (ce_size > 0) {
-		ce_buffer = (char *)e_malloc(ce_size);
+		ce_buffer = e_malloc(ce_size);
 		memset(ce_buffer, 0, ce_size);
 
 		ce_index = 0;
@@ -1735,8 +1732,8 @@ generate_path_tables(void)
 
 	/* First allocate memory for the tables and initialize the memory */
 	tablesize = path_blocks << 11;
-	path_table_m = (char *)e_malloc(tablesize);
-	path_table_l = (char *)e_malloc(tablesize);
+	path_table_m = e_malloc(tablesize);
+	path_table_l = e_malloc(tablesize);
 	memset(path_table_l, 0, tablesize);
 	memset(path_table_m, 0, tablesize);
 
@@ -1745,8 +1742,7 @@ generate_path_tables(void)
 	 */
 
 	path_table_index = 0;
-	pathlist = (struct directory **)e_malloc(sizeof (struct directory *)
-		*next_path_index);
+	pathlist = e_malloc(sizeof (struct directory *) * next_path_index);
 	memset(pathlist, 0, sizeof (struct directory *) * next_path_index);
 	build_pathlist(root);
 
@@ -2595,9 +2591,9 @@ hfs_file_gen(UInt32_t start_extent)
 	char	*p;
 
 	/* allocate memory for the libhfs/mkisofs extra info */
-	hce = (hce_mem *) e_malloc(sizeof (hce_mem));
+	hce = e_malloc(sizeof (hce_mem));
 
-	hce->error = (char *)e_malloc(1024);
+	hce->error = e_malloc(1024);
 
 	/* mark as unallocated for use later */
 	hce->hfs_ce = hce->hfs_hdr = hce->hfs_map = 0;
@@ -2741,7 +2737,7 @@ gen_prepboot(void)
 	 * we need to allocate the hce struct since hce->hfs_map is used to
 	 * generate the fdisk partition map required for PReP booting
 	 */
-	hce = (hce_mem *) e_malloc(sizeof (hce_mem));
+	hce = e_malloc(sizeof (hce_mem));
 
 	/* mark as unallocated for use later */
 	hce->hfs_ce = hce->hfs_hdr = hce->hfs_map = 0;
@@ -2749,7 +2745,7 @@ gen_prepboot(void)
 	/* reserve space for the label partition - if it is needed */
 	hce->hfs_map_size = HFS_MAP_SIZE;
 
-	hce->hfs_map = (unsigned char *) e_malloc(hce->hfs_map_size * HFS_BLOCKSZ);
+	hce->hfs_map = e_malloc(hce->hfs_map_size * HFS_BLOCKSZ);
 	gen_prepboot_label(hce->hfs_map);
 }
 
@@ -2933,8 +2929,7 @@ insert_padding_file(int size)
 	/* get the size in bytes */
 	size *= HFS_BLOCKSZ;
 
-	dwpnt = (struct deferred_write *)
-		e_malloc(sizeof (struct deferred_write));
+	dwpnt = e_malloc(sizeof (struct deferred_write));
 	dwpnt->s_entry = 0;
 	/* set the padding to zero */
 	dwpnt->pad = 0;

@@ -116,7 +116,7 @@ getopt(int argc, char *argv[], char *flags)
 	optarg = 0;
 
 	c = *(argv[optind] + 1);
-	pnt = (char *) strchr(flags, c);
+	pnt = strchr(flags, c);
 	if (!pnt)
 		return (c);	/* Not found */
 	if (pnt[1] == ':') {
@@ -137,7 +137,7 @@ vms_path_fixup(char *name)
 	if (strcmp(pnt1, ".DIR;1") == 0)
 		*pnt1 = 0;
 
-	pnt1 = (char *) strrchr(name, ']');
+	pnt1 = strrchr(name, ']');
 	if (pnt1) {
 		if (pnt1[1] == 0)
 			return;
@@ -145,7 +145,7 @@ vms_path_fixup(char *name)
 		strcat(name, "]");
 		return;
 	};
-	pnt1 = (char *) strrchr(name, '>');
+	pnt1 = strrchr(name, '>');
 	if (pnt1) {
 		if (pnt1[1] == 0)
 			return;
@@ -163,7 +163,7 @@ opendir(char *path)
 	for (i = 1; i < 32; i++) {
 		if (dircontext[i] == 0) {
 			dircontext[i] = -1;
-			searchpath[i] = (char *) e_malloc(strlen(path) + 6);
+			searchpath[i] = e_malloc(strlen(path) + 6);
 			strcpy(searchpath[i], path);
 			vms_path_fixup(searchpath[i]);
 			strcat(searchpath[i], "*.*.*");
@@ -214,7 +214,7 @@ readdir(int context)
 
 	/* Now locate the actual portion of the file we want */
 
-	pnt = (char *) strrchr(cresult, ']');
+	pnt = strrchr(cresult, ']');
 	if (pnt)
 		pnt++;
 	else
@@ -229,7 +229,7 @@ closedir(int context)
 {
 	lib$find_file_end(&dircontext[context]);
 	free(searchpath[context]);
-	searchpath[context] = (char *) 0;
+	searchpath[context] = NULL;
 	dircontext[context] = 0;
 }
 
@@ -242,8 +242,8 @@ open_file(char *fn)
 	 */
 	struct FAB	*fab;
 
-	rab = (struct RAB *) e_malloc(sizeof (struct RAB));
-	fab = (struct FAB *) e_malloc(sizeof (struct FAB));
+	rab = e_malloc(sizeof (struct RAB));
+	fab = e_malloc(sizeof (struct FAB));
 
 	*rab = cc$rms_rab;	/* initialize RAB */
 	rab->rab$l_fab = fab;

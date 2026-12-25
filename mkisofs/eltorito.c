@@ -76,7 +76,7 @@ init_boot_catalog(const char *path)
 
 		if (cbe->boot_image == NULL)
 			comerrno(EX_BAD, _("Missing boot image name, use -eltorito-boot option.\n"));
-		p = (char *)e_malloc(strlen(cbe->boot_image) + strlen(path) + 2);
+		p = e_malloc(strlen(cbe->boot_image) + strlen(path) + 2);
 		strcpy(p, path);
 		if (p[strlen(p) - 1] != '/') {
 			strcat(p, "/");
@@ -86,7 +86,7 @@ init_boot_catalog(const char *path)
 		free(p);
 	}
 #endif
-	bootcat_path = (char *)e_malloc(strlen(boot_catalog) + strlen(path) + 2);
+	bootcat_path = e_malloc(strlen(boot_catalog) + strlen(path) + 2);
 	strcpy(bootcat_path, path);
 	if (bootcat_path[strlen(bootcat_path) - 1] != '/') {
 		strcat(bootcat_path, "/");
@@ -133,7 +133,7 @@ insert_boot_cat(void)
 
 	init_fstatbuf();
 
-	buffer = (char *)e_malloc(SECTOR_SIZE);
+	buffer = e_malloc(SECTOR_SIZE);
 	memset(buffer, 0, SECTOR_SIZE);
 
 	/*
@@ -180,8 +180,7 @@ insert_boot_cat(void)
 	 * make a directory entry in memory (using the same set up as for table
 	 * entries
 	 */
-	s_entry = (struct directory_entry *)
-		e_malloc(sizeof (struct directory_entry));
+	s_entry = e_malloc(sizeof (struct directory_entry));
 	memset(s_entry, 0, sizeof (struct directory_entry));
 	s_entry->next = this_dir->contents;
 	this_dir->contents = s_entry;
@@ -626,8 +625,7 @@ get_boot_entry(void)
 	if (current_boot_entry)
 		return;
 
-	current_boot_entry = (struct eltorito_boot_entry_info *)
-			e_malloc(sizeof (struct eltorito_boot_entry_info));
+	current_boot_entry = e_malloc(sizeof (struct eltorito_boot_entry_info));
 	memset(current_boot_entry, 0, sizeof (*current_boot_entry));
 
 	if (!first_boot_entry) {

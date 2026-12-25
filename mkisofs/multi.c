@@ -663,7 +663,7 @@ read_merging_directory(struct iso_directory_record *mrootp, int *nentp)
 	 * First, allocate a buffer large enough to read in the entire
 	 * directory.
 	 */
-	dirbuff = (char *)e_malloc(nbytes);
+	dirbuff = e_malloc(nbytes);
 
 	readsecs(get_733(mrootp->extent), dirbuff, nbytes / SECTOR_SIZE);
 
@@ -700,7 +700,7 @@ read_merging_directory(struct iso_directory_record *mrootp, int *nentp)
 	 * return. We need one entry per real directory entry and in addition
 	 * one multi-extent root entry per multi-extent file.
 	 */
-	rtn = (struct directory_entry **)e_malloc((nent+nmult) * sizeof (*rtn));
+	rtn = e_malloc((nent+nmult) * sizeof (*rtn));
 
 	/*
 	 * Finally, scan the directory one last time, and pick out the relevant
@@ -723,7 +723,7 @@ read_merging_directory(struct iso_directory_record *mrootp, int *nentp)
 			i = ISO_ROUND_UP(i);
 			continue;
 		}
-		*pnt = (struct directory_entry *)e_malloc(sizeof (**rtn));
+		*pnt = e_malloc(sizeof (**rtn));
 		(*pnt)->next = NULL;
 #ifdef	DEBUG
 		error("IDR name: '%s' ist: %d soll: %d\n",
@@ -966,7 +966,7 @@ read_merging_directory(struct iso_directory_record *mrootp, int *nentp)
 	 */
 	if (tt_extent != 0 && tt_size != 0) {
 		nbytes = roundup(tt_size, SECTOR_SIZE);
-		tt_buf = (unsigned char *) e_malloc(nbytes);
+		tt_buf = e_malloc(nbytes);
 		readsecs(tt_extent, tt_buf, nbytes / SECTOR_SIZE);
 
 		/*
@@ -1407,8 +1407,7 @@ merge_isofs(char *path)
 		return (NULL);
 	}
 	/* Get the location and size of the root directory. */
-	rootp = (struct iso_directory_record *)
-		e_malloc(sizeof (struct iso_directory_record));
+	rootp = e_malloc(sizeof (struct iso_directory_record));
 
 	memcpy(rootp, pri->root_directory_record,
 				sizeof (pri->root_directory_record));
@@ -1581,7 +1580,7 @@ merge_old_directory_into_tree(struct directory_entry *dpnt,
 			*next_brother;
 	char		whole_path[PATH_MAX];
 
-	this_dir = (struct directory *)e_malloc(sizeof (struct directory));
+	this_dir = e_malloc(sizeof (struct directory));
 	memset(this_dir, 0, sizeof (struct directory));
 	this_dir->next = NULL;
 	this_dir->subdir = NULL;

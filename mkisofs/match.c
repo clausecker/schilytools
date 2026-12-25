@@ -63,7 +63,7 @@ add_sort_match(char *fn, int val)
 {
 	sort_match *s_mat;
 
-	s_mat = (sort_match *)malloc(sizeof (sort_match));
+	s_mat = malloc(sizeof (sort_match));
 	if (s_mat == NULL) {
 		errmsg(_("Can't allocate memory for sort filename\n"));
 		return (0);
@@ -182,7 +182,7 @@ gen_add_match(char *fn, int n)
 		return (0);
 	}
 
-	mat = (match *)malloc(sizeof (match));
+	mat = malloc(sizeof (match));
 	if (mat == NULL) {
 		errmsg(_("Can't allocate memory for %s filename\n"), mesg[n]);
 		return (0);

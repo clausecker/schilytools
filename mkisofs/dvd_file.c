@@ -207,8 +207,8 @@ DVDGetFileSet(char *dvd)
 	title = e_malloc(titles * sizeof (int));
 	title_sets_array = e_malloc(title_sets * sizeof (int));
 	sector_sets_array = e_malloc(title_sets * sizeof (int));
-	title_set_info = (title_set_info_t *)e_malloc(sizeof (title_set_info_t));
-	title_set_info->title_set = (title_set_t *)e_malloc((title_sets + 1) *
+	title_set_info = e_malloc(sizeof (title_set_info_t));
+	title_set_info->title_set = e_malloc((title_sets + 1) *
 							sizeof (title_set_t));
 
 	title_set_info->num_titles = title_sets;

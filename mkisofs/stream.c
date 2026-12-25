@@ -120,8 +120,8 @@ gen_str_path(void)
 	/*
 	 * Basically add the root directory entry
 	 */
-	l_path = (char *)e_malloc(SECTOR_SIZE);
-	m_path = (char *)e_malloc(SECTOR_SIZE);
+	l_path = e_malloc(SECTOR_SIZE);
+	m_path = e_malloc(SECTOR_SIZE);
 	memset(l_path, 0, SECTOR_SIZE);
 	memset(m_path, 0, SECTOR_SIZE);
 	l_path[0] = 1;

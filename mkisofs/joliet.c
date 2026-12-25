@@ -251,7 +251,7 @@ convert_to_unicode(unsigned char *buffer, int size, char *source, siconvt_t *inl
 	 * inplace copy, and we need to make a temporary working copy first.
 	 */
 	if (source == NULL) {
-		tmpbuf = (Uchar *) e_malloc(size);
+		tmpbuf = e_malloc(size);
 		memcpy(tmpbuf, buffer, size);
 	} else {
 		tmpbuf = (Uchar *) source;
@@ -640,15 +640,14 @@ generate_joliet_path_tables(void)
 
 	/* First allocate memory for the tables and initialize the memory */
 	tablesize = jpath_blocks << 11;
-	jpath_table_m = (char *)e_malloc(tablesize);
-	jpath_table_l = (char *)e_malloc(tablesize);
+	jpath_table_m = e_malloc(tablesize);
+	jpath_table_l = e_malloc(tablesize);
 	memset(jpath_table_l, 0, tablesize);
 	memset(jpath_table_m, 0, tablesize);
 
 	/* Now start filling in the path tables.  Start with root directory */
 	jpath_table_index = 0;
-	jpathlist = (struct directory **)e_malloc(sizeof (struct directory *)
-		* next_jpath_index);
+	jpathlist = e_malloc(sizeof (struct directory *) * next_jpath_index);
 	memset(jpathlist, 0, sizeof (struct directory *) * next_jpath_index);
 	build_jpathlist(root);
 
@@ -800,7 +799,7 @@ generate_one_joliet_directory(struct directory *dpnt, FILE *outfile)
 	struct directory	*finddir;
 
 	total_size = ISO_ROUND_UP(dpnt->jsize);
-	directory_buffer = (char *)e_malloc(total_size);
+	directory_buffer = e_malloc(total_size);
 	memset(directory_buffer, 0, total_size);
 	dir_index = 0;
 
@@ -1250,8 +1249,7 @@ joliet_sort_directory(struct directory_entry **sort_dir)
 	}
 
 	/* OK, now we know how many there are.  Build a vector for sorting. */
-	sortlist = (struct directory_entry **)
-		e_malloc(sizeof (struct directory_entry *) * dcount);
+	sortlist = e_malloc(sizeof (struct directory_entry *) * dcount);
 
 	dcount = 0;
 	s_entry = *sort_dir;

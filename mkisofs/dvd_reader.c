@@ -93,7 +93,7 @@ DVDOpenFilePath(dvd_reader_t *dvd, char *filename)
 				"%s/%s", dvd->path_root, filename);
 
 
-	dvd_file = (dvd_file_t *)e_malloc(sizeof (dvd_file_t));
+	dvd_file = e_malloc(sizeof (dvd_file_t));
 	if (!dvd_file)
 		return (0);
 	dvd_file->dvd = dvd;
@@ -121,7 +121,7 @@ DVDOpenVOBPath(dvd_reader_t *dvd, int title, int menu)
 	dvd_file_t	*dvd_file;
 	int		i;
 
-	dvd_file = (dvd_file_t *)e_malloc(sizeof (dvd_file_t));
+	dvd_file = e_malloc(sizeof (dvd_file_t));
 	if (!dvd_file)
 		return (0);
 	dvd_file->dvd = dvd;
@@ -211,7 +211,7 @@ DVDOpenPath(const char *path_root)
 {
 	dvd_reader_t	*dvd;
 
-	dvd = (dvd_reader_t *)e_malloc(sizeof (dvd_reader_t));
+	dvd = e_malloc(sizeof (dvd_reader_t));
 	if (!dvd)
 		return (0);
 	dvd->path_root = e_strdup(path_root);

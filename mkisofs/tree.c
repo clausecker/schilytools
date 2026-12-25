@@ -169,11 +169,11 @@ rstr(char *s1, char *s2)
 	l1 = strlen(s1);
 	l2 = strlen(s2);
 	if (l2 > l1)
-		return ((char *)NULL);
+		return (NULL);
 
 	if (strcmp(&s1[l1 - l2], s2) == 0)
 		return (&s1[l1 - l2]);
-	return ((char *)NULL);
+	return (NULL);
 }
 
 LOCAL void
@@ -600,8 +600,7 @@ got_valid_name:
 		}
 	}
 	if (tablesize > 0) {
-		table = (struct directory_entry *)
-			e_malloc(sizeof (struct directory_entry));
+		table = e_malloc(sizeof (struct directory_entry));
 		memset(table, 0, sizeof (struct directory_entry));
 		table->table = NULL;
 		table->next = this_dir->contents;
@@ -631,7 +630,7 @@ got_valid_name:
 		 * we need to add one byte for the null character at the
 		 * end of the string even though we don't use it.
 		 */
-		table->table = (char *)e_malloc(ISO_ROUND_UP(tablesize)+1);
+		table->table = e_malloc(ISO_ROUND_UP(tablesize)+1);
 		memset(table->table, 0, ISO_ROUND_UP(tablesize)+1);
 		iso9660_file_length(trans_tbl, table, 0);
 
@@ -844,8 +843,7 @@ extern	time_t		begun;
 	 * Create an  entry for our internal tree
 	 */
 	current_time = begun;
-	reloc_dir = (struct directory *)
-		e_malloc(sizeof (struct directory));
+	reloc_dir = e_malloc(sizeof (struct directory));
 	memset(reloc_dir, 0, sizeof (struct directory));
 	reloc_dir->parent = root;
 	reloc_dir->next = root->subdir;
@@ -865,8 +863,7 @@ extern	time_t		begun;
 	/*
 	 * Now create an actual directory entry
 	 */
-	s_entry = (struct directory_entry *)
-		e_malloc(sizeof (struct directory_entry));
+	s_entry = e_malloc(sizeof (struct directory_entry));
 	memset(s_entry, 0, sizeof (struct directory_entry));
 	s_entry->next = root->contents;
 	reloc_dir->self = s_entry;
@@ -942,14 +939,12 @@ attach_dot_entries(struct directory *dirnode, struct stat *this_stat,
 		    dirnode->parent == reloc_dir) {
 			deep_flag = NEED_PL;
 		}
-		s_entry = (struct directory_entry *)
-			e_malloc(sizeof (struct directory_entry));
+		s_entry = e_malloc(sizeof (struct directory_entry));
 		memcpy(s_entry, dirnode->self,
 			sizeof (struct directory_entry));
 #ifdef	APPLE_HYB
 		if (dirnode->self->hfs_ent) {
-			s_entry->hfs_ent = (hfsdirent *)
-				e_malloc(sizeof (hfsdirent));
+			s_entry->hfs_ent = e_malloc(sizeof (hfsdirent));
 			memcpy(s_entry->hfs_ent, dirnode->self->hfs_ent,
 				sizeof (hfsdirent));
 		}
@@ -980,14 +975,12 @@ attach_dot_entries(struct directory *dirnode, struct stat *this_stat,
 	}
 	deep_flag = 0;
 	if ((dirnode->dir_flags & DIR_HAS_DOT) == 0) {
-		s_entry = (struct directory_entry *)
-			e_malloc(sizeof (struct directory_entry));
+		s_entry = e_malloc(sizeof (struct directory_entry));
 		memcpy(s_entry, dirnode->self,
 			sizeof (struct directory_entry));
 #ifdef	APPLE_HYB
 		if (dirnode->self->hfs_ent) {
-			s_entry->hfs_ent = (hfsdirent *)
-				e_malloc(sizeof (hfsdirent));
+			s_entry->hfs_ent = e_malloc(sizeof (hfsdirent));
 			memcpy(s_entry->hfs_ent, dirnode->self->hfs_ent,
 				sizeof (hfsdirent));
 		}
@@ -1396,8 +1389,7 @@ dup_relocated_dir(struct directory *this_dir, struct directory_entry *s_entry,
 	 * longer looks like a directory. The new one will look like
 	 * a directory, and it will be put in the reloc_dir.
 	 */
-	s_entry1 = (struct directory_entry *)
-		e_malloc(sizeof (struct directory_entry));
+	s_entry1 = e_malloc(sizeof (struct directory_entry));
 	memcpy(s_entry1, s_entry, sizeof (struct directory_entry));
 	s_entry1->table = NULL;
 	s_entry1->name = e_strdup(short_name);
@@ -1816,8 +1808,7 @@ insert_file_entry(struct directory *this_dir, char *whole_path,
 	}
 #endif	/* APPLE_HYB */
 
-	s_entry = (struct directory_entry *)
-		e_malloc(sizeof (struct directory_entry));
+	s_entry = e_malloc(sizeof (struct directory_entry));
 	/* memset the whole struct, not just the isorec.extent part JCP */
 	memset(s_entry, 0, sizeof (struct directory_entry));
 	s_entry->next = this_dir->contents;
@@ -1979,8 +1970,7 @@ insert_file_entry(struct directory *this_dir, char *whole_path,
 			if (!s_entry->hfs_ent) {
 				hfsdirent	*hfs_ent;
 
-				hfs_ent =
-				(hfsdirent *) e_malloc(sizeof (hfsdirent));
+				hfs_ent = e_malloc(sizeof (hfsdirent));
 
 				/*
 				 * Sill in the defaults
@@ -2439,8 +2429,7 @@ dup_directory_entry(struct directory_entry *s_entry)
 {
 	struct directory_entry	*s_entry1;
 
-	s_entry1 = (struct directory_entry *)
-		e_malloc(sizeof (struct directory_entry));
+	s_entry1 = e_malloc(sizeof (struct directory_entry));
 	memcpy(s_entry1, s_entry, sizeof (struct directory_entry));
 
 	if (s_entry->rr_attributes) {
@@ -2588,8 +2577,7 @@ find_or_create_directory(struct directory *parent, char *path,
 	 * If not, we need to create one.
 	 */
 	if (de == NULL) {
-		de = (struct directory_entry *)
-			e_malloc(sizeof (struct directory_entry));
+		de = e_malloc(sizeof (struct directory_entry));
 		memset(de, 0, sizeof (struct directory_entry));
 		de->next = parent->contents;
 		parent->contents = de;
@@ -2612,7 +2600,7 @@ find_or_create_directory(struct directory *parent, char *path,
 			 */
 			hfsdirent	*hfs_ent;
 
-			hfs_ent = (hfsdirent *) e_malloc(sizeof (hfsdirent));
+			hfs_ent = e_malloc(sizeof (hfsdirent));
 
 			/*
 			 * Fill in the defaults
@@ -2634,7 +2622,7 @@ find_or_create_directory(struct directory *parent, char *path,
 	 * If we don't have a directory for this one yet, then allocate it now,
 	 * and patch it into the tree in the appropriate place.
 	 */
-	dpnt = (struct directory *)e_malloc(sizeof (struct directory));
+	dpnt = e_malloc(sizeof (struct directory));
 	memset(dpnt, 0, sizeof (struct directory));
 	dpnt->next = NULL;
 	dpnt->subdir = NULL;
