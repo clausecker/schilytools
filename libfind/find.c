@@ -1315,10 +1315,16 @@ find_firstprim(int *pac, char *const **pav)
 {
 	register int	cac  = *pac;
 	register char *const *cav = *pav;
-	register char	c;
+	register char	*arg;
 
-	while (cac > 0 &&
-		(c = **cav) != '-' && c != '(' && c != ')' && c != '!') {
+	while (cac > 0) {
+		arg = *cav;
+		if (arg[0] == '-' && arg[1] != '\0') {
+			break;
+		}
+		if (streql(arg, "(") || streql(arg, "!")) {
+			break;
+		}
 		cav++;
 		cac--;
 	}
