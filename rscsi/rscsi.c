@@ -169,7 +169,7 @@ main(int argc, char **argv)
 			rscsirespond(-1, geterrno());
 			exit(EX_BAD);
 		}
-		(void) setbuf(debug_file, (char *)0);
+		(void) setbuf(debug_file, NULL);
 	}
 	checkuser();		/* Check if we are called by a bad guy	*/
 	peername = getpeer();	/* Get host name of caller		*/
