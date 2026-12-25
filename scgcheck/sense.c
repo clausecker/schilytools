@@ -120,7 +120,7 @@ scmd->cdb.cmd_cdb[9] = 0xFF;
 			flushit();
 			(void) getline(abuf, sizeof (abuf));
 			if (abuf[0] != 'n') {
-				scsi_unload(scgp, (cdr_t *)0);
+				scsi_unload(scgp, NULL);
 				needload = TRUE;
 				ret = test_unit_ready(scgp);
 				scg_vsetup(scgp);
