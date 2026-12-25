@@ -325,11 +325,11 @@ pfnote(char *name, int ln,
 	register NODE *np;
 	char nbuf[BUFSIZ];
 
-	if ((np = (NODE *) malloc(sizeof (NODE))) == NULL) {
+	if ((np = malloc(sizeof (NODE))) == NULL) {
 		(void) fprintf(stderr, "ctags: too many entries to sort\n");
 		put_entries(head);
 		free_tree(head);
-		head = np = (NODE *) malloc(sizeof (NODE));
+		head = np = malloc(sizeof (NODE));
 	}
 	if (xflag == 0 && !strcmp(name, "main")) {
 		fp = rindex(curfile, '/');
@@ -974,7 +974,7 @@ savestr(char *cp)
 	register char *dp;
 
 	len = strlen(cp);
-	dp = (char *)malloc(len+1);
+	dp = malloc(len+1);
 	(void) strcpy(dp, cp);
 	return (dp);
 }
