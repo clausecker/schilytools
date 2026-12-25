@@ -45,6 +45,13 @@
 #endif
 
 
+#ifdef	HAVE_WCHAR_H
+#ifndef	_INCL_WCHAR_H
+#include <wchar.h>
+#define	_INCL_WCHAR_H
+#endif
+#endif	/* !HAVE_WCHAR_H */
+
 #if	!defined(HAVE_MBTOWC) || !defined(HAVE_WCTOMB)
 #if	defined(HAVE_MBRTOWC) && defined(HAVE_WCRTOMB)
 #	define	mbtowc(wp, cp, len)	mbrtowc(wp, cp, len, (mbstate_t *)0)
@@ -63,13 +70,6 @@
 #ifndef	HAVE_WCRTOMB
 #define	wcrtomb(cp, wc, sp)		wctomb(cp, wc)
 #endif
-
-#ifdef	HAVE_WCHAR_H
-#ifndef	_INCL_WCHAR_H
-#include <wchar.h>
-#define	_INCL_WCHAR_H
-#endif
-#endif	/* !HAVE_WCHAR_H */
 
 #ifndef	WEOF
 #define	WEOF	((wint_t)(-1))
