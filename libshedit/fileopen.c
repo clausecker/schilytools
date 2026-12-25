@@ -27,14 +27,14 @@ fileopen(const char *name, const char *mode)
 	FILE	*f;
 
 	if (!_cvmod(mode, &omode, &flag))
-		return ((FILE *)NULL);
+		return (NULL);
 
 	if ((ret = _openfd(name, omode)) < 0)
-		return ((FILE *)NULL);
+		return (NULL);
 
 	if ((f = malloc(sizeof (FILE))) == NULL) {
 		close(ret);
-		return ((FILE *)NULL);
+		return (NULL);
 	}
 	*f = ret;
 	return (f);

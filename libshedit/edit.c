@@ -32,8 +32,8 @@ static	UConst char sccsid[] =
 #include <schily/shedit.h>
 #define	toint		shell_toint
 
-LOCAL fstream	*instrm = (fstream *) NULL;	/* Aliasexpanded input stream */
-LOCAL fstream	*rawstrm = (fstream *) NULL;	/* Unexpanded input stream */
+LOCAL fstream	*instrm = NULL;	/* Aliasexpanded input stream */
+LOCAL fstream	*rawstrm = NULL;	/* Unexpanded input stream */
 
 LOCAL	void	einit(void);
 LOCAL	int	readchar(fstream *fsp);
@@ -51,13 +51,13 @@ LOCAL	int	lstatat(char *name, struct stat *buf, int flag);
 EXPORT FILE *
 setinput(FILE *f)
 {
-	if (rawstrm == (fstream *) NULL)
+	if (rawstrm == NULL)
 		rawstrm = mkfstream(f,
 				(fstr_fun)0, readchar, (fstr_efun)berror);
 	else
 		f = fssetfile(rawstrm, f);
 
-	if (instrm == (fstream *) NULL)			/* Pfusch in sgetc */
+	if (instrm == NULL)			/* Pfusch in sgetc */
 		instrm = mkfstream((FILE *)rawstrm,
 				NULL, (fstr_rfun)0, (fstr_efun)berror);
 	return (f);
@@ -224,7 +224,7 @@ errstr(int err)
 EXPORT void
 pushline(char *s)
 {
-	if (s && rawstrm != (fstream *) NULL) {
+	if (s && rawstrm != NULL) {
 		fspushcha(rawstrm, delim);
 		fspushstr(rawstrm, s);
 	}
@@ -347,7 +347,7 @@ shell_getenv(char *name)
 	extern	char	*(*__get_env)(char *__name);
 
 	if (name == NULL)
-		return ((char *)NULL);
+		return (NULL);
 	if (__get_env != NULL)
 		return (__get_env(name));
 	return (getenv(name));
