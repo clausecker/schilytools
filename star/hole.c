@@ -1198,8 +1198,8 @@ put_sp_list(FINFO *info, sp_t *sparse, int nsparse)
 	EDEBUG(("2nsparse: %d rsize: %lld added: %d\n", nsparse, (Llong)info->f_rsize,
 				(((nsparse-sparse_in_hdr)+SPARSE_EXT_HDR-1)/
 				SPARSE_EXT_HDR)*TBLOCK));
-	EDEBUG(("addr sp: %zd\n", (size_t)&((TCB *)0)->xstar_in_dbuf.t_sp));
-	EDEBUG(("addr rs: %zd\n", (size_t)&((TCB *)0)->xstar_in_dbuf.t_realsize));
+	EDEBUG(("addr sp: %zd\n", offsetof(TCB, xstar_in_dbuf.t_sp)));
+	EDEBUG(("addr rs: %zd\n", offsetof(TCB, xstar_in_dbuf.t_realsize)));
 	EDEBUG(("flags: 0x%lX\n", info->f_flags));
 
 	info->f_rxftype = info->f_xftype = XT_SPARSE;

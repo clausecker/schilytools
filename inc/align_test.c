@@ -124,8 +124,6 @@ LOCAL	void	speed_ptr(char *, int);
 
 #ifdef	OFF_ALIGN
 
-#define	sm_off(s, m)	((size_t)&((s)0)->m)
-
 LOCAL	void	used(int i);
 LOCAL	int	off_short(void);
 LOCAL	int	off_int(void);
@@ -682,7 +680,7 @@ off_short(void)
 	ss.c = 0;		/* fool C-compiler */
 	used(ss.c);
 
-	return (sm_off(struct ss *, s));
+	return (offsetof(struct ss, s));
 }
 
 LOCAL int
@@ -695,7 +693,7 @@ off_int(void)
 	si.c = 0;		/* fool C-compiler */
 	used(si.c);
 
-	return (sm_off(struct si *, i));
+	return (offsetof(struct si, i));
 }
 
 LOCAL int
@@ -708,7 +706,7 @@ off_long(void)
 	sl.c = 0;		/* fool C-compiler */
 	used(sl.c);
 
-	return (sm_off(struct sl *, l));
+	return (offsetof(struct sl, l));
 }
 
 #ifdef	HAVE_LONGLONG
@@ -722,7 +720,7 @@ off_longlong(void)
 	sll.c = 0;		/* fool C-compiler */
 	used(sll.c);
 
-	return (sm_off(struct sll *, ll));
+	return (offsetof(struct sll, ll));
 }
 #endif
 
@@ -736,7 +734,7 @@ off_float(void)
 	sf.c = 0;		/* fool C-compiler */
 	used(sf.c);
 
-	return (sm_off(struct sf *, f));
+	return (offsetof(struct sf, f));
 }
 
 LOCAL int
@@ -749,7 +747,7 @@ off_double(void)
 	sd.c = 0;		/* fool C-compiler */
 	used(sd.c);
 
-	return (sm_off(struct sd *, d));
+	return (offsetof(struct sd, d));
 }
 
 #ifdef	HAVE_LONGDOUBLE
@@ -763,7 +761,7 @@ off_ldouble(void)
 	sd.c = 0;		/* fool C-compiler */
 	used(sd.c);
 
-	return (sm_off(struct sd *, ld));
+	return (offsetof(struct sd, ld));
 }
 #endif
 
@@ -777,7 +775,7 @@ off_ptr(void)
 	sp.c = 0;		/* fool C-compiler */
 	used(sp.c);
 
-	return (sm_off(struct sp *, p));
+	return (offsetof(struct sp, p));
 }
 
 #endif	/* OFF_ALIGN */

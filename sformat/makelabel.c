@@ -811,7 +811,7 @@ label_null(register struct dk_label *lp)
 	lp->dkl_ppart	= -1;	/* used to by physical partition */
 }
 
-#define	loff(a)		((size_t)&((struct dk_label *)0)->a)
+#define	loff(a)		offsetof(struct dk_label, a)
 
 EXPORT int
 label_cmp(register struct dk_label *lp1, register struct dk_label *lp2)

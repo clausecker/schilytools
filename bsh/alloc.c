@@ -232,7 +232,7 @@ typedef struct space {
 #define	max(a, b)	((a) > (b) ? (a) : (b))
 #undef	roundup
 #define	roundup(x, y)	((((x)+((y)-1))/(y))*(y))
-#define	chunkaddr(t)	((SPACE *)(((char *)(t))-((char *)&((SPACE *)0)->store)))
+#define	chunkaddr(t)	((SPACE *)(((char *)(t)) - offsetof(SPACE, store)))
 #define	chunksize(this)	(((char *)(this)->snext) - ((char *)(this)))
 #define	storesize(this)	(((char *)(this)->snext) - ((char *)&(this)->store))
 
