@@ -2816,24 +2816,32 @@ find_vers(void)
 LOCAL int
 getflg(char *optstr, int *argp)
 {
-	if (optstr[1] != '\0')
+	int	flags = *argp;
+
+	if (*optstr == '\0')
 		return (-1);
 
-	switch (*optstr) {
+	for (; *optstr != '\0'; optstr++) {
+		switch (*optstr) {
 
-	case 'H':
-		*argp |= WALK_ARGFOLLOW;
-		return (TRUE);
-	case 'L':
-		*argp |= WALK_ALLFOLLOW;
-		return (TRUE);
-	case 'P':
-		*argp &= ~(WALK_ARGFOLLOW | WALK_ALLFOLLOW);
-		return (TRUE);
+		case 'H':
+			flags &= ~(WALK_ARGFOLLOW | WALK_ALLFOLLOW);
+			flags |= WALK_ARGFOLLOW;
+			break;
+		case 'L':
+			flags &= ~(WALK_ARGFOLLOW | WALK_ALLFOLLOW);
+			flags |= WALK_ALLFOLLOW;
+			break;
+		case 'P':
+			flags &= ~(WALK_ARGFOLLOW | WALK_ALLFOLLOW);
+			break;
 
-	default:
-		return (-1);
+		default:
+			return (-1);
+		}
 	}
+	*argp = flags;
+	return (TRUE);
 }
 
 EXPORT int
