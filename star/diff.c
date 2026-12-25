@@ -135,7 +135,7 @@ extern	struct WALK walkstate;
 		TCB	tb;
 	register TCB 	*ptb = &tb;
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 
 	if (init_pspace(PS_STDERR, &finfo.f_pname) < 0)
 		return;
@@ -213,7 +213,7 @@ diff_tcb(register FINFO *info)
 
 	f = tarf == stdout ? stderr : stdout; /* XXX FILE *vpr is the same */
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 
 	finfo.f_lname = lname;
 	finfo.f_lnamelen = 0;
@@ -845,14 +845,14 @@ cmp_file(FINFO *info)
 		 */
 		diffbuf = ___malloc((size_t)bigsize, "diff buffer");
 #ifdef	__notneeded
-		if (diffbuf == (char *)0) {
+		if (diffbuf == NULL) {
 			void_file(info);
 			return (FALSE);
 		}
 #endif
 	}
 
-	if ((f = lfilemopen(info->f_name, "rub", S_IRWALL)) == (FILE *)NULL) {
+	if ((f = lfilemopen(info->f_name, "rub", S_IRWALL)) == NULL) {
 		if (!errhidden(E_OPEN, info->f_name)) {
 			if (!errwarnonly(E_OPEN, info->f_name))
 				xstats.s_openerrs++;

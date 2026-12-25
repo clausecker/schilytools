@@ -381,9 +381,9 @@ put_longname(FINFO *info, char *name, int namelen, char *tname, Ulong xftype)
 	TCB	*ptb;
 	move_t	move;
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 
-	if ((ptb = (TCB *)get_block(TBLOCK)) == NULL)
+	if ((ptb = get_block(TBLOCK)) == NULL)
 		ptb = &tb;
 	else
 		finfo.f_flags |= F_TCB_BUF;

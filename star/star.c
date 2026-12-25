@@ -444,7 +444,7 @@ main(int ac, char **av)
 		set_signal(SIGINFO, sigquit);
 #endif
 
-	file_raise((FILE *)NULL, FALSE);
+	file_raise(NULL, FALSE);
 
 	initbuf(nblocks);		/* Calls initfifo() if needed	*/
 
@@ -551,15 +551,15 @@ main(int ac, char **av)
 	 * These functions are called in the inverse set up oder, so checkerrs()
 	 * called last.
 	 */
-	on_comerr((void(*)(int, void *))checkerrs, (void *)0);
-	on_comerr((void(*)(int, void *))prstats, (void *)0);
+	on_comerr((void(*)(int, void *))checkerrs, NULL);
+	on_comerr((void(*)(int, void *))prstats, NULL);
 	if (xflag)
-		on_comerr((void(*)(int, void *))flushdirtimes, (void *)0);
+		on_comerr((void(*)(int, void *))flushdirtimes, NULL);
 #ifdef	FIFO
 	if (use_fifo) {
 		runfifo(oac, oav);	/* Run FIFO, fork() is called here  */
 		on_comerr(fifo_onexit,	/* For foreground FIFO process only */
-			(void *)0);
+			NULL);
 	}
 #endif
 
@@ -1057,7 +1057,7 @@ openlist(void)
 		check_stdin("list=");
 		listf = stdin;
 		listfile = "stdin";
-	} else if ((listf = lfilemopen(listfile, "r", S_IRWALL)) == (FILE *)NULL)
+	} else if ((listf = lfilemopen(listfile, "r", S_IRWALL)) == NULL)
 		comerr("Cannot open '%s'.\n", listfile);
 }
 
@@ -2106,7 +2106,7 @@ star_checkopts(BOOL oldtar, BOOL dodesc, BOOL usetape, int archive,
 		tty = stderr;
 #else
 #ifdef	HAVE__DEV_TTY
-		if ((tty = lfilemopen("/dev/tty", "r", S_IRWALL)) == (FILE *)NULL)
+		if ((tty = lfilemopen("/dev/tty", "r", S_IRWALL)) == NULL)
 			comerr("Cannot open '/dev/tty'.\n");
 #else
 		tty = stderr;
@@ -2537,7 +2537,7 @@ getexclude(char *arg, long *valp, int *pac, char *const **pav)
 	if (streql(arg, "-")) {
 		check_stdin("-X");
 		xf = stdin;
-	} else if ((xf = lfilemopen(arg, "r", S_IRWALL)) == (FILE *)NULL)
+	} else if ((xf = lfilemopen(arg, "r", S_IRWALL)) == NULL)
 		comerr("Cannot open '%s'.\n", arg);
 	hash_xbuild(xf);
 	fclose(xf);
@@ -2591,7 +2591,7 @@ set_signal(int sig, RETSIGTYPE (*handler)(int))
 	sigemptyset(&sa.sa_mask);
 	sa.sa_handler = handler;
 	sa.sa_flags = SA_RESTART;
-	(void) sigaction(sig, &sa, (struct sigaction *)0);
+	(void) sigaction(sig, &sa, NULL);
 #else
 #ifdef	HAVE_SIGSETMASK
 	struct sigvec	sv;
@@ -2599,7 +2599,7 @@ set_signal(int sig, RETSIGTYPE (*handler)(int))
 	sv.sv_mask = 0;
 	sv.sv_handler = handler;
 	sv.sv_flags = 0;
-	(void) sigvec(sig, &sv, (struct sigvec *)0);
+	(void) sigvec(sig, &sv, NULL);
 #else
 	(void) signal(sig, handler);
 #endif

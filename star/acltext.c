@@ -124,7 +124,7 @@ acltotext(aclent_t *aclp, int aclcnt)
 			else
 				where = strappend(where, "defaultuser:");
 			passwdp = getpwuid(aclp->a_id);
-			if (passwdp == (struct passwd *)NULL) {
+			if (passwdp == NULL) {
 				/* put in uid instead */
 				/* XXX better use %j and intmax_t */
 				(void) sprintf(where, "%lld",
@@ -161,7 +161,7 @@ acltotext(aclent_t *aclp, int aclcnt)
 			else
 				where = strappend(where, "defaultgroup:");
 			groupp = getgrgid(aclp->a_id);
-			if (groupp == (struct group *)NULL) {
+			if (groupp == NULL) {
 				/* put in gid instead */
 				/* XXX better use %j and intmax_t */
 				(void) sprintf(where, "%lld",
@@ -273,10 +273,10 @@ aclfromtext(char *aclstr, int *aclcnt)
 		 * each time.
 		 */
 		if (*aclcnt > 1)
-			tmpaclp = (aclent_t *)realloc(aclp,
+			tmpaclp = realloc(aclp,
 			    sizeof (aclent_t) * (*aclcnt));
 		else
-			tmpaclp = (aclent_t *)malloc(sizeof (aclent_t));
+			tmpaclp = malloc(sizeof (aclent_t));
 		if (tmpaclp == NULL) {
 			free(allocp);
 			if (aclp)

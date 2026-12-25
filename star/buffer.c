@@ -294,7 +294,7 @@ opentape(void)
 
 	if (copyflag || (nullout && !(uflag || rflag))) {
 		tarfiles[tarfindex] = "null";
-		tarf = (FILE *)NULL;
+		tarf = NULL;
 	} else if (streql(tarfiles[tarfindex], "-")) {
 		if (cflag) {
 			tarf = stdout;
@@ -302,7 +302,7 @@ opentape(void)
 			tarf = stdin;
 			multblk = TRUE;
 		}
-		setbuf(tarf, (char *)NULL);
+		setbuf(tarf, NULL);
 		setmode(fileno(tarf), O_BINARY);
 	} else if (isremote) {
 #ifdef	USE_REMOTE
@@ -363,7 +363,7 @@ opentape(void)
 		while ((tarf = lfilemopen(tarfiles[tarfindex],
 						cflag?"rwcub":"rub",
 						S_IRWALL)) ==
-								(FILE *)NULL) {
+								NULL) {
 			if (!wready || n++ > 12 ||
 			    (geterrno() != EIO && geterrno() != EBUSY)) {
 				comerr("Cannot open '%s'.\n",
@@ -373,7 +373,7 @@ opentape(void)
 			}
 		}
 	}
-	if (tarf != (FILE *)NULL && isatty(fdown(tarf)))
+	if (tarf != NULL && isatty(fdown(tarf)))
 		comerrno(EX_BAD, "Archive cannot be a tty.\n");
 	if (!isremote && (!nullout || (uflag || rflag)) &&
 	    tarf != (FILE *)NULL) {
@@ -1246,7 +1246,7 @@ EXPORT void *
 get_block(long amount)
 {
 	if (buf_wait(amount) < amount)
-		return ((void *)NULL);
+		return (NULL);
 	return ((void *)bigptr);
 }
 
@@ -2168,7 +2168,7 @@ compressclose(void)
 
 			pclose(zipf);
 			fclose(compress_tmpf);
-			compress_tmpf = (FILE *)NULL;
+			compress_tmpf = NULL;
 		}
 
 	} else {

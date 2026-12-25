@@ -420,7 +420,7 @@ grow_sp_list(sp_t *sparse, int *nspp)
 		*nspp *= 2;
 	else
 		*nspp += 512;
-	new = (sp_t *)realloc(sparse, *nspp*sizeof (sp_t));
+	new = realloc(sparse, *nspp*sizeof (sp_t));
 	if (new == 0) {
 		errmsg("Cannot grow sparse buf.\n");
 		free(sparse);
@@ -444,7 +444,7 @@ get_sp_list(FINFO *info, int *nsparsep)
 
 	EDEBUG(("rsize: %lld\n", (Llong)info->f_rsize));
 
-	sparse = (sp_t *)malloc(nsparse*sizeof (sp_t));
+	sparse = malloc(nsparse*sizeof (sp_t));
 	if (sparse == 0) {
 		errmsg("Cannot alloc sparse buf.\n");
 		*nsparsep = 0;
@@ -528,7 +528,7 @@ get_sp_list(FINFO *info, int *nsparsep)
 		if ((ind+SPARSE_EXT_HDR) > nsparse) {
 			if ((sparse = grow_sp_list(sparse, &nsparse)) == 0) {
 				*nsparsep = 0;
-				return ((sp_t *)0);
+				return (NULL);
 			}
 		}
 		p = (char *)ptb;
@@ -597,7 +597,7 @@ smk_sp_list(int f, FINFO *info, sp_t **spp, register off_t hpos)
 		int	nsparse = NSPARSE_INIT;
 	register int	i = 0;
 
-	*spp = (sp_t *)0;
+	*spp = NULL;
 	if (hpos != 0) {			/* Starts with data */
 		if ((hpos % 512) != 0)		/* Unaligned hole ? */
 			hpos = (hpos + 511) / 512 * 512;
@@ -722,9 +722,9 @@ mk_sp_list(int *fp, FINFO *info, sp_t **spp)
 #endif	/* _FIOAI */
 #endif	/* SEEK_HOLE */
 
-	*spp = (sp_t *)0;
+	*spp = NULL;
 	info->f_rsize = 0;
-	sparse = (sp_t *)malloc(nsparse*sizeof (sp_t));
+	sparse = malloc(nsparse*sizeof (sp_t));
 	if (sparse == 0) {
 		errmsg("Cannot alloc sparse buf.\n");
 		return (i);

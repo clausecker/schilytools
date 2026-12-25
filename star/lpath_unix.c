@@ -719,7 +719,7 @@ lopendir(char *name)
 	DIR	*ret = NULL;
 
 	if ((ret = opendir(name)) == NULL && geterrno() != ENAMETOOLONG)
-		return ((DIR *)NULL);
+		return (NULL);
 
 #ifdef	HAVE_FCHDIR
 	if (ret)

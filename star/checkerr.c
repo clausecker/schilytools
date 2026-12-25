@@ -257,7 +257,7 @@ _errptr(int etype, const char *fname)
 		}
 		ep = ep->ec_next;
 	}
-	return ((ec_t *)NULL);
+	return (NULL);
 }
 
 /*

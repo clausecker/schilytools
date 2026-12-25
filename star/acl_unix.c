@@ -975,7 +975,7 @@ get_ufs_acl(register FINFO *info, aclent_t **aclpp, int *aclcountp)
 		 */
 		return (TRUE);
 	}
-	if ((aclp = (aclent_t *)malloc(sizeof (aclent_t) * aclcount)) == NULL) {
+	if ((aclp = malloc(sizeof (aclent_t) * aclcount)) == NULL) {
 		if (!errhidden(E_GETACL, info->f_name)) {
 			if (!errwarnonly(E_GETACL, info->f_name))
 				xstats.s_getaclerrs++;

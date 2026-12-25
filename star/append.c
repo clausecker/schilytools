@@ -74,7 +74,7 @@ skipall(void)
 	if (uflag)
 		hash_new(100);
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 
 	if (init_pspace(PS_STDERR, &finfo.f_pname) < 0)
 		return;
@@ -110,7 +110,7 @@ hash_new(size_t size)
 	register	int	i;
 
 	h_size = size;
-	h_tab = (struct h_elem **)___malloc(size * sizeof (struct h_elem *), "new hash");
+	h_tab = ___malloc(size * sizeof (struct h_elem *), "new hash");
 	for (i = 0; i < size; i++) h_tab[i] = 0;
 
 	cachesize += size * sizeof (struct h_elem *);

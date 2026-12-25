@@ -1337,7 +1337,7 @@ info->f_namelen, ptb->dbuf.t_prefix, info->f_lnamelen);
 				info->f_flags &= ~F_TCB_BUF;
 			}
 			nextotape();
-			newvolhdr((char *)NULL, 0, use_fifo);
+			newvolhdr(NULL, 0, use_fifo);
 		}
 	}
 

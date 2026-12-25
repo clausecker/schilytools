@@ -350,9 +350,9 @@ write_xhdr(int type)
 	TCB	*xptb;
 	move_t	move;
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 
-	if ((xptb = (TCB *)get_block(TBLOCK)) == NULL)
+	if ((xptb = get_block(TBLOCK)) == NULL)
 		xptb = &tb;
 	else
 		finfo.f_flags |= F_TCB_BUF;
@@ -1097,7 +1097,7 @@ lookup(register char *cmd, register int clen, register xtab_t *cp)
 			return (cp);
 		}
 	}
-	return ((xtab_t *)NULL);
+	return (NULL);
 }
 
 /*

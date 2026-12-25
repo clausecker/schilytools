@@ -90,8 +90,8 @@ extern	struct WALK walkstate;
 		TCB	newtb;
 	register TCB 	*ptb = &tb;
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
-	fillbytes((char *)&newinfo, sizeof (newinfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
+	fillbytes(&newinfo, sizeof (newinfo), '\0');
 
 	if (init_pspace(PS_STDERR, &finfo.f_pname) < 0)
 		return;

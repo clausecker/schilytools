@@ -230,7 +230,7 @@ extern	struct WALK walkstate;
 	if (dorestore)		/* With incremental restore, we need to open */
 		sym_open(NULL);	/* the 'star-symtable' first.		    */
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 
 	if (init_pspace(PS_STDERR, &finfo.f_pname) < 0)
 		return;
@@ -1862,10 +1862,10 @@ get_file(FINFO *info)
 		}
 		name = path.ps_path;
 	}
-	if ((f = file_open(info, name)) == (FILE *)NULL) {
+	if ((f = file_open(info, name)) == NULL) {
 		err = geterrno();
 		if (err == EMISSDIR && create_dirs(info->f_name)) {
-			if ((f = file_open(info, name)) != (FILE *)NULL) {
+			if ((f = file_open(info, name)) != NULL) {
 				goto ofile;
 			}
 			err = geterrno();
@@ -1873,7 +1873,7 @@ get_file(FINFO *info)
 		if ((err == EACCES || is_eexist(err) || err == EISDIR ||
 		    is_eloop(err)) &&
 		    remove_file(name, FALSE)) {
-			if ((f = file_open(info, name)) != (FILE *)NULL) {
+			if ((f = file_open(info, name)) != NULL) {
 				goto ofile;
 			}
 		}

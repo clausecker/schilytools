@@ -220,13 +220,13 @@ checklinks(void)
 	register int	nldirs	= 0;
 
 	for (i = 0; i < L_HSIZE; i++) {
-		if (links[i] == (LINKS *)NULL)
+		if (links[i] == NULL)
 			continue;
 
 		curlen = 0;
 		used++;
 
-		for (lp = links[i]; lp != (LINKS *)NULL; lp = lp->l_next) {
+		for (lp = links[i]; lp != NULL; lp = lp->l_next) {
 			curlen++;
 			nlinks++;
 			if ((lp->l_flags & L_ISDIR) != 0) {
@@ -478,7 +478,7 @@ create(register char *name, BOOL Hflag, BOOL forceadd)
 		info->f_flags |= F_FORCE_ADD;
 	paxfollow = opaxfollow;
 	createi(name, name, strlen(name), info,
-		(pathstore_t *)0, (struct pdirs *)0);
+		NULL, NULL);
 }
 
 LOCAL void
@@ -555,7 +555,7 @@ createi(char *sname, register char *name, int namlen, register FINFO *info,
 		 * overwrite username/groupname that is later needed for
 		 * vprint(), so we cannot allocate TCB from the buffer here.
 		 */
-		if ((ptb = (TCB *)get_block(props.pr_hdrsize)) == NULL)
+		if ((ptb = get_block(props.pr_hdrsize)) == NULL)
 			ptb = &tb;
 		else
 			info->f_flags |= F_TCB_BUF;
@@ -900,11 +900,11 @@ find_link(register FINFO *info)
 
 	lp = links[l_hash(info)];
 
-	for (; lp != (LINKS *)NULL; lp = lp->l_next) {
+	for (; lp != NULL; lp = lp->l_next) {
 		if (lp->l_ino == info->f_ino && lp->l_dev == info->f_dev)
 			return (lp);
 	}
-	return ((LINKS *)NULL);
+	return (NULL);
 }
 
 /*
@@ -1022,7 +1022,7 @@ acpio_link(register FINFO *info)
 			info->f_namelen = strlen(ln->l_lname);
 			info->f_name = ln->l_lname;
 			info->f_flags &= ~F_TCB_BUF;
-			if ((ptb = (TCB *)get_block(props.pr_hdrsize)) == NULL)
+			if ((ptb = get_block(props.pr_hdrsize)) == NULL)
 				ptb = &tb;
 			else
 				info->f_flags |= F_TCB_BUF;
@@ -1044,7 +1044,7 @@ acpio_link(register FINFO *info)
 	info->f_xftype = info->f_rxftype;
 
 	info->f_flags &= ~F_TCB_BUF;
-	if ((ptb = (TCB *)get_block(props.pr_hdrsize)) == NULL)
+	if ((ptb = get_block(props.pr_hdrsize)) == NULL)
 		ptb = &tb;
 	else
 		info->f_flags |= F_TCB_BUF;
@@ -1068,10 +1068,10 @@ flushlinks(void)
 		return;
 
 	for (i = 0; i < L_HSIZE; i++) {
-		if (links[i] == (LINKS *)NULL)
+		if (links[i] == NULL)
 			continue;
 
-		for (lp = links[i]; lp != (LINKS *)NULL; lp = lp->l_next) {
+		for (lp = links[i]; lp != NULL; lp = lp->l_next) {
 			if ((lp->l_flags & (L_ISDIR|L_DATA)) == 0 &&
 			    (lp->l_nlink > 0))
 				flush_link(lp);
@@ -1095,7 +1095,7 @@ flush_link(register LINKS *lp)
 
 	finfo.f_flags = 0;
 	finfo.f_flags &= ~F_TCB_BUF;
-	if ((ptb = (TCB *)get_block(props.pr_hdrsize)) == NULL)
+	if ((ptb = get_block(props.pr_hdrsize)) == NULL)
 		ptb = &tb;
 	else
 		finfo.f_flags |= F_TCB_BUF;
@@ -1239,7 +1239,7 @@ read_link(char *name, int namlen, register FINFO *info, TCB *ptb)
 		if ((props.pr_flags & PR_SV_CPIO_LINKS) != 0) {
 			register LNAME	*ln;
 
-			ln = (LNAME *)malloc(sizeof (*ln)+namlen);
+			ln = malloc(sizeof (*ln)+namlen);
 			if (ln == NULL) {
 				errmsg(
 				"Cannot alloc new link name for '%s'.\n",
@@ -1252,7 +1252,7 @@ read_link(char *name, int namlen, register FINFO *info, TCB *ptb)
 		}
 		return (TRUE);
 	}
-	if ((lp = (LINKS *)malloc(sizeof (*lp)+namlen)) == (LINKS *)NULL) {
+	if ((lp = malloc(sizeof (*lp)+namlen)) == (LINKS *)NULL) {
 		errmsg("Cannot alloc new link for '%s'.\n", name);
 	} else {
 		register LINKS	**lpp = &links[l_hash(info)];
@@ -1830,14 +1830,14 @@ checkdirexclude(char *sname, char *name, int namlen, FINFO *info)
 			nodesc++;
 			if (!dirmode) {
 				createi(sname, name, namlen, info,
-					(pathstore_t *)0,
-					(struct pdirs *)0);
+					NULL,
+					NULL);
 			}
 			create(pnamep, FALSE, FALSE);	/* Needed to strip off "./" */
 			if (dirmode) {
 				createi(sname, name, namlen, info,
-					(pathstore_t *)0,
-					(struct pdirs *)0);
+					NULL,
+					NULL);
 			}
 			nodesc--;
 		}
@@ -1939,7 +1939,7 @@ walkfunc(char *nm, struct stat *fs, int type, struct WALK *state)
 		if (listfile)		/* We did not do a chdir() */
 			state->base = 0;
 		createi(nm + state->base, nm, strlen(nm), &finfo,
-			(pathstore_t *)0, (struct pdirs *)0);
+			NULL, NULL);
 	}
 	return (0);
 }

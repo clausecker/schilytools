@@ -412,7 +412,7 @@ vrfy_gvolhdr(char *buf, int amt, int volno, int *skipp)
 	Llong	blockoff;
 	BOOL	ret = FALSE;
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 	finfo.f_tcb = ptb;
 
 	if (init_pspace(PS_STDERR, &finfo.f_pname) < 0)
@@ -677,7 +677,7 @@ put_svolhdr(char *name)
 	if (name == 0 || *name == '\0')
 		name = "<none>";
 
-	fillbytes((char *)&finfo, sizeof (FINFO), '\0');
+	fillbytes(&finfo, sizeof (FINFO), '\0');
 	filltcb(&tb);
 	finfo.f_name = name;
 	finfo.f_namelen = strlen(name);
@@ -707,9 +707,9 @@ extern	BOOL dodump;
 	TCB	*mptb;
 	BOOL	ododump = dodump;
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 
-	if ((mptb = (TCB *)get_block(TBLOCK)) == NULL)
+	if ((mptb = get_block(TBLOCK)) == NULL)
 		mptb = &tb;
 	else
 		finfo.f_flags |= F_TCB_BUF;

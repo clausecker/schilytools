@@ -86,7 +86,7 @@ put_cpioh(TCB *ptb, register FINFO *info)
 			buf_wake(i);
 			rest = props.pr_hdrsize - i;
 			buf_wait(rest);
-			movebytes(((char *)ptb)+i, bigptr, rest);
+			movebytes((ptb)+i, bigptr, rest);
 			buf_wake(rest);
 		} else {
 			movebytes(ptb, bigptr, props.pr_hdrsize);
@@ -125,7 +125,7 @@ cpio_weof(void)
 
 	fillbytes(&ninfo, sizeof (ninfo), '\0');
 
-	if ((ptb = (TCB *)get_block(props.pr_hdrsize)) == NULL)
+	if ((ptb = get_block(props.pr_hdrsize)) == NULL)
 		ptb = &tb;
 	else
 		ninfo.f_flags |= F_TCB_BUF;

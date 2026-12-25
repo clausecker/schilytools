@@ -1511,7 +1511,7 @@ mkshm(long size)
 			"shared memory segment allocated: %d\n", id);
 	}
 
-	if ((addr = shmat(id, (char *)0, 0600)) == (char *)-1)
+	if ((addr = shmat(id, NULL, 0600)) == (char *)-1)
 		comerr("shmat failed\n");
 
 	if (debug) {

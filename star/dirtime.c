@@ -335,7 +335,7 @@ dirtimes(char *name, struct timespec tp[NT], mode_t mode)
 EXPORT void
 flushdirtimes(void)
 {
-	dirtimes("", (struct timespec *)0, (mode_t)0);
+	dirtimes("", NULL, (mode_t)0);
 }
 
 LOCAL void

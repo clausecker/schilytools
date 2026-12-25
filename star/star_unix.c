@@ -855,7 +855,7 @@ snulltimes(char *name, FINFO *info)
 {
 	struct	timespec tp[3];
 
-	fillbytes((char *)tp, sizeof (tp), '\0');
+	fillbytes(tp, sizeof (tp), '\0');
 	return (xutimes(name, tp, is_symlink(info)));
 }
 

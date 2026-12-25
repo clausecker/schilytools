@@ -581,7 +581,7 @@ sym_addstat(FINFO *info, imap_t *imp)
 		hoimaps[hv] = imp;
 	}
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 	_getinfo(info->f_name, &finfo);
 	if (imp->i_nino != 0 && imp->i_nino != finfo.f_ino) {
 		errmsgno(EX_BAD, "sym_addstat(): %s nino change from %lld to %lld flags %X\n",
@@ -684,7 +684,7 @@ sym_dirprepare(FINFO *info, imap_t *idir)
 	 * As we did already check the directory content of the higher direcory
 	 * it should never happen that the on disk node is not a directory.
 	 */
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 	seterrno(0);
 	(void) _getinfo(info->f_name, &finfo);
 
@@ -771,7 +771,7 @@ sym_dirprepare(FINFO *info, imap_t *idir)
 	}
 	for (i = 0; i < ents2; i++) {
 		imap_t	*imp;
-		imp = nifind_node((imap_t *)0, ino2[i]);
+		imp = nifind_node(NULL, ino2[i]);
 		if (imp == NULL) {
 			if (ino2[i] != lock_ino) {
 				errmsgno(EX_BAD,
@@ -1154,7 +1154,7 @@ extern	BOOL	nowarn;
 		slashp = &info->f_name[info->f_namelen-1];
 		*slashp = '\0';
 	}
-	fillbytes((char *)cinfo, sizeof (*cinfo), '\0');
+	fillbytes(cinfo, sizeof (*cinfo), '\0');
 	if (!_getinfo(info->f_name, cinfo)) {
 		cinfo->f_rxftype = XT_NONE;
 #ifdef	RES2_DEBUG
@@ -1341,7 +1341,7 @@ static	char	td[] = "star-tmpdir/.";
 	else
 		f = lfilemopen(sym_symtable, "r", S_IRUSR|S_IWUSR);
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 	if (_getinfo(sym_symtable, &finfo) && !is_file(&finfo)) {
 		errmsgno(EX_BAD, "'%s' is not a file.\n", sym_symtable);
 		comerrno(EX_BAD, "Remove '%s' and try again.\n", sym_symtable);
@@ -1490,7 +1490,7 @@ sym_initsym(void)
 	size_t	ents;
 	DIR	*dirp;
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 	if (!_getinfo(sym_tmpdir, &finfo)) {
 		lunlinkat(sym_lock, 0);
 		comerr("Cannot stat '%s'\n", sym_tmpdir);
@@ -1531,7 +1531,7 @@ sym_initsym(void)
 	ents = 0;
 	dirp = lopendir(sym_tmpdir);
 	if (dirp) {
-		dp = dfetchdir(dirp, sym_tmpdir, &ents, 0, (ino_t **)0);
+		dp = dfetchdir(dirp, sym_tmpdir, &ents, 0, NULL);
 		closedir(dirp);
 	} else {
 		dp = NULL;
@@ -1541,7 +1541,7 @@ sym_initsym(void)
 	if (ents > 0)
 		tmpnotempty();
 
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 	if (_getinfo(sym_symtable, &finfo)) {
 		if ((imp = pfind_node(sym_symtable)) == NULL) {
 #ifdef	PADD_NODE_DEBUG
@@ -1608,7 +1608,7 @@ sym_init(GINFO *gp)
 		/* NOTREACHED */
 	}
 	fclose(f);
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 	_getinfo(sym_lock, &finfo);
 	lock_ino = finfo.f_ino;
 
@@ -1686,7 +1686,7 @@ sym_close(void)
 		errmsg("Cannot create '%s'.\n", sym_symtable);
 		return;
 	}
-	fillbytes((char *)&finfo, sizeof (finfo), '\0');
+	fillbytes(&finfo, sizeof (finfo), '\0');
 	if (!_getinfo(sym_symtable, &finfo))
 		comerr("Cannot stat '%s'\n", sym_symtable);
 	if ((imp = pfind_node(sym_symtable)) == NULL) {
@@ -1712,7 +1712,7 @@ sym_close(void)
 
 		js_snprintf(tpath, sizeof (tpath), "%s/%s",
 						sym_tmpdir, imp->i_name);
-		fillbytes((char *)&finfo, sizeof (finfo), '\0');
+		fillbytes(&finfo, sizeof (finfo), '\0');
 		if (_getinfo(tpath, &finfo)) {
 			if (is_dir(&finfo)) {
 				/* rmdir */
@@ -2185,7 +2185,7 @@ dirdiskonly(FINFO *info, size_t *odep, char ***odp)
 	ep1 = sortdir(info->f_dir, &ents1);	/* from archive */
 	dirp = lopendir(info->f_name);
 	if (dirp) {
-		dp2 = dfetchdir(dirp, info->f_name, &ents2, 0, (ino_t **)0);
+		dp2 = dfetchdir(dirp, info->f_name, &ents2, 0, NULL);
 		closedir(dirp);
 	} else {
 		dp2 = NULL;
