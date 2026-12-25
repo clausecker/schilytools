@@ -148,7 +148,7 @@ LOCAL	int	xpclose(FILE *f);
 LOCAL char *
 scgo_version(SCSI *scgp, int what)
 {
-	if (scgp != (SCSI *)0) {
+	if (scgp != NULL) {
 		switch (what) {
 
 		case SCG_VERSION:
@@ -163,7 +163,7 @@ scgo_version(SCSI *scgp, int what)
 			return (__sccsid);
 		}
 	}
-	return ((char *)0);
+	return (NULL);
 }
 
 
@@ -572,7 +572,7 @@ scgo_getbuf(SCSI *scgp, long amt)
 		js_fprintf((FILE *)scgp->errfile,
 			"scgo_getbuf: %ld bytes\n", amt);
 	}
-	scgp->bufbase = (void *) valloc((size_t)(amt));
+	scgp->bufbase = valloc((size_t)(amt));
 
 	return (scgp->bufbase);
 }
@@ -885,13 +885,13 @@ xpopen(char *cmd, char *type)
 	FILE	*pp[2];
 
 	if (po_pid != 0)
-		return ((FILE *)NULL);
+		return (NULL);
 
 	if (*type != 'r')
-		return ((FILE *)NULL);
+		return (NULL);
 
 	if (fpipe(pp) == 0)
-		return ((FILE *)NULL);
+		return (NULL);
 
 
 	if ((po_pid = fork()) == 0) {
@@ -906,7 +906,7 @@ xpopen(char *cmd, char *type)
 
 	if (po_pid == (pid_t)-1) {
 		fclose(pp[0]);
-		return ((FILE *)NULL);
+		return (NULL);
 	}
 	return (pp[0]);
 }

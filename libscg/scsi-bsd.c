@@ -110,7 +110,7 @@ LOCAL	BOOL	scg_setup(SCSI *scgp, int f, int busno, int tgt, int tlun);
 LOCAL char *
 scgo_version(SCSI *scgp, int what)
 {
-	if (scgp != (SCSI *)0) {
+	if (scgp != NULL) {
 		switch (what) {
 
 		case SCG_VERSION:
@@ -125,7 +125,7 @@ scgo_version(SCSI *scgp, int what)
 			return (__sccsid);
 		}
 	}
-	return ((char *)0);
+	return (NULL);
 }
 
 LOCAL int
@@ -692,7 +692,7 @@ struct scg_local {
 LOCAL char *
 scgo_version(SCSI *scgp, int what)
 {
-	if (scgp != (SCSI *)0) {
+	if (scgp != NULL) {
 		switch (what) {
 
 		case SCG_VERSION:
@@ -707,7 +707,7 @@ scgo_version(SCSI *scgp, int what)
 			return (__sccsid);
 		}
 	}
-	return ((char *)0);
+	return (NULL);
 }
 
 LOCAL int
@@ -793,7 +793,7 @@ scgo_open(SCSI *scgp, char *device)
 	 */
 	bufsize = sizeof (struct dev_match_result) * CAM_MAXDEVS;
 	ccb.cdm.match_buf_len = bufsize;
-	ccb.cdm.matches = (struct dev_match_result *)malloc(bufsize);
+	ccb.cdm.matches = malloc(bufsize);
 	if (ccb.cdm.matches == NULL) {
 		if (scgp->errstr)
 			js_snprintf(scgp->errstr, SCSI_ERRSTR_SIZE,
@@ -809,7 +809,7 @@ scgo_open(SCSI *scgp, char *device)
 	 */
 	ccb.cdm.num_patterns = 1;
 	ccb.cdm.pattern_buf_len = sizeof (struct dev_match_pattern);
-	ccb.cdm.patterns = (struct dev_match_pattern *)malloc(
+	ccb.cdm.patterns = malloc(
 		sizeof (struct dev_match_pattern));
 	if (ccb.cdm.patterns == NULL) {
 		if (scgp->errstr)

@@ -152,7 +152,7 @@ LOCAL	int	scan_internal(SCSI * scgp, int *fatal);
 LOCAL char *
 scgo_aversion(SCSI *scgp, int what)
 {
-	if (scgp != (SCSI *)0) {
+	if (scgp != NULL) {
 		switch (what) {
 
 		case SCG_VERSION:
@@ -167,7 +167,7 @@ scgo_aversion(SCSI *scgp, int what)
 			return (ata_sccsid);
 		}
 	}
-	return ((char *)0);
+	return (NULL);
 }
 
 LOCAL int
@@ -478,13 +478,13 @@ scgo_amerge(char *path, char *readedlink, char *buffer, int buflen)
 		return (-EINVAL);
 
 	if ('/' == readedlink[0]) {
-		aa = (char *) malloc(strlen(readedlink) + 1);
+		aa = malloc(strlen(readedlink) + 1);
 		if (!aa)
 			return (-ENOMEM);
 
 		strcpy(aa, readedlink);
 	} else {
-		aa = (char *) malloc(strlen(path) + strlen(readedlink) + 1);
+		aa = malloc(strlen(path) + strlen(readedlink) + 1);
 		if (!aa)
 			return (-ENOMEM);
 

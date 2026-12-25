@@ -86,7 +86,7 @@ LOCAL	void	SCSIMgrCallBack(_go32_dpmi_registers *regs);
 LOCAL char *
 scgo_version(SCSI *scgp, int what)
 {
-	if (scgp != (SCSI *)0) {
+	if (scgp != NULL) {
 		switch (what) {
 
 		case SCG_VERSION:
@@ -97,7 +97,7 @@ scgo_version(SCSI *scgp, int what)
 			return (__sccsid);
 		}
 	}
-	return ((char *)0);
+	return (NULL);
 }
 
 LOCAL int

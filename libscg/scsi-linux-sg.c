@@ -272,7 +272,7 @@ LOCAL	void	sg_settimeout(int f, int timeout);
 LOCAL char *
 scgo_version(SCSI *scgp, int what)
 {
-	if (scgp != (SCSI *)0) {
+	if (scgp != NULL) {
 #ifdef	USE_PG
 		/*
 		 * If we only have a Parallel port or only opened a handle
@@ -311,7 +311,7 @@ scgo_version(SCSI *scgp, int what)
 			}
 		}
 	}
-	return ((char *)0);
+	return (NULL);
 }
 
 LOCAL int

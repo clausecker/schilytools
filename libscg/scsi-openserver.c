@@ -210,7 +210,7 @@ LOCAL	void	cp_sco2scg(struct scsicmd2 *sco, struct scg_cmd *scg);
 LOCAL char *
 scgo_version(SCSI *scgp, int what)
 {
-	if (scgp != (SCSI *)0) {
+	if (scgp != NULL) {
 		switch (what) {
 
 		case SCG_VERSION:
@@ -225,7 +225,7 @@ scgo_version(SCSI *scgp, int what)
 			return (__sccsid);
 		}
 	}
-	return ((char *)0);
+	return (NULL);
 }
 
 LOCAL int
@@ -497,7 +497,7 @@ extern	char		**environ;
 
 	/* ok, now let's sort this array of scsi devices	*/
 
-	qsort((void *) cmtbl, nlm, sizeof (amscsi_t), sort_mscsi);
+	qsort(cmtbl, nlm, sizeof (amscsi_t), sort_mscsi);
 
 	if (scgp->debug > 0) {
 		for (l = 0; l < nlm; l++)

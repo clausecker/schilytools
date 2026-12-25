@@ -83,7 +83,7 @@ LOCAL	BOOL	scsi_checktgt(SCSI *scgp, int f, int busno, int tgt, int tlun);
 LOCAL char *
 scgo_version(SCSI *scgp, int what)
 {
-	if (scgp != (SCSI *)0) {
+	if (scgp != NULL) {
 		switch (what) {
 
 		case SCG_VERSION:
@@ -98,7 +98,7 @@ scgo_version(SCSI *scgp, int what)
 			return (__sccsid);
 		}
 	}
-	return ((char *)0);
+	return (NULL);
 }
 
 LOCAL int
@@ -357,7 +357,7 @@ scgo_send(SCSI *scgp)
 	ccb.cam_ch.cam_flags = 0;	/* CAM_DIS_CALLBACK; */
 
 	if (sp->size == 0) {
-		ccb.cam_data_ptr = ua.uagt_buffer = (Uchar *) NULL;
+		ccb.cam_data_ptr = ua.uagt_buffer = NULL;
 		ccb.cam_ch.cam_flags |= CAM_DIR_NONE;
 	} else {
 		if (sp->flags & SCG_RECV_DATA) {

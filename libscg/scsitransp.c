@@ -132,7 +132,7 @@ EXPORT	int	scg_errfflush(SCSI *scgp, FILE *f);
 EXPORT char *
 scg_version(SCSI *scgp, int what)
 {
-	if (scgp == (SCSI *)0) {
+	if (scgp == NULL) {
 		switch (what) {
 
 		case SCG_VERSION:
@@ -146,7 +146,7 @@ scg_version(SCSI *scgp, int what)
 		case SCG_SCCS_ID:
 			return (sccsid);
 		default:
-			return ((char *)0);
+			return (NULL);
 		}
 	}
 	return (SCGO_VERSION(scgp, what));
@@ -237,7 +237,7 @@ scg_getbuf(SCSI *scgp, long amt)
 	void	*buf;
 
 	if (amt <= 0 || amt > scg_bufsize(scgp, amt))
-		return ((void *)0);
+		return (NULL);
 
 	buf = SCGO_GETBUF(scgp, amt);
 	scgp->bufptr = buf;
@@ -388,7 +388,7 @@ scg_cmd(SCSI *scgp)
 		raisecond("SCSI ALREADY RUNNING !!", 0L);
 	}
 	scgp->cb_fun = NULL;
-	gettimeofday(scgp->cmdstart, (struct timezone *)0);
+	gettimeofday(scgp->cmdstart, NULL);
 	scgp->curcmdname = scgp->cmdname;
 	scgp->running = TRUE;
 	ret = SCGO_SEND(scgp);

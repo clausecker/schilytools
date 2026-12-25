@@ -369,7 +369,7 @@ LOCAL	char	_scg_trans_dversion[] = "scsihack.c-1.60";	/* The version for this tr
 LOCAL char *
 scgo_dversion(SCSI *scgp, int what)
 {
-	if (scgp != (SCSI *)0) {
+	if (scgp != NULL) {
 		switch (what) {
 
 		case SCG_VERSION:
@@ -384,7 +384,7 @@ scgo_dversion(SCSI *scgp, int what)
 			return (_sccsid);
 		}
 	}
-	return ((char *)0);
+	return (NULL);
 }
 
 LOCAL int
@@ -441,7 +441,7 @@ LOCAL void *
 scgo_dgetbuf(SCSI *scgp, long amt)
 {
 	errno = EINVAL;
-	return ((void *)0);
+	return (NULL);
 }
 
 LOCAL void

@@ -703,7 +703,7 @@ scg_sensemsg(register int ctype, register int code, register int qual,
 	/*
 	 * Ignore controller type if error vec is supplied.
 	 */
-	if (vec == (const char **)NULL) switch (ctype) {
+	if (vec == NULL) switch (ctype) {
 	case DEV_MD21:
 		vec = sd_ccs_error_str;
 		break;
@@ -725,11 +725,11 @@ scg_sensemsg(register int ctype, register int code, register int qual,
 	default:
 		vec = sd_ccs_error_str;
 	}
-	if (vec == (const char **)NULL)
+	if (vec == NULL)
 		return ("");
 
 	for (i = 0; i < 2; i++) {
-		while (*vec != (char *) NULL) {
+		while (*vec != NULL) {
 			if (code == (Uchar)(*vec)[0] &&
 					qual == (Uchar)(*vec)[1]) {
 				return (&(*vec)[2]);
@@ -737,7 +737,7 @@ scg_sensemsg(register int ctype, register int code, register int qual,
 				vec++;		/* Next entry */
 			}
 		}
-		if (*vec == (char *) NULL)	/* End of List: switch over */
+		if (*vec == NULL)	/* End of List: switch over */
 			vec = sd_ccs_error_str;
 	}
 	if (code == 0x40) {
@@ -758,7 +758,7 @@ scg_sensemsg(register int ctype, register int code, register int qual,
 		return (sbuf);
 	}
 	if (qual != 0)
-		return ((char *)NULL);
+		return (NULL);
 
 	if (code < 0x80) {
 		js_snprintf(sbuf, maxcnt, "invalid sense code 0x%X", code);
@@ -944,7 +944,7 @@ void
 print_err(int code, int ctype)
 {
 	register int i;
-	register char **vec  = (char **)NULL;
+	register char **vec  = NULL;
 
 	switch (ctype) {
 	case CTYPE_MD21:
@@ -969,18 +969,18 @@ print_err(int code, int ctype)
 #endif
 	}
 	js_printf("error code: 0x%x", code);
-	if (vec == (char **)NULL)
+	if (vec == NULL)
 		return;
 
 	for (i = 0; i < 2; i++) {
-		while (*vec != (char *) NULL) {
+		while (*vec != NULL) {
 			if (code == (Uchar)*vec[0]) {
 				js_printf(" (%s)", (char *)((int)(*vec)+1));
 				return;
 			} else
 				vec++;
 		}
-		if (*vec == (char *) NULL)
+		if (*vec == NULL)
 			vec = sd_ccs_error_str;
 	}
 }

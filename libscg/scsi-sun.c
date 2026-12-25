@@ -156,7 +156,7 @@ struct scg_local {
 LOCAL char *
 scgo_version(SCSI *scgp, int what)
 {
-	if (scgp != (SCSI *)0) {
+	if (scgp != NULL) {
 		switch (what) {
 
 		case SCG_VERSION:
@@ -175,7 +175,7 @@ scgo_version(SCSI *scgp, int what)
 			return (__sccsid);
 		}
 	}
-	return ((char *)0);
+	return (NULL);
 }
 
 LOCAL int
@@ -389,7 +389,7 @@ scgo_reset(SCSI *scgp, int what)
 LOCAL void *
 scgo_getbuf(SCSI *scgp, long amt)
 {
-	scgp->bufbase = (void *)valloc((size_t)amt);
+	scgp->bufbase = valloc((size_t)amt);
 	return (scgp->bufbase);
 }
 

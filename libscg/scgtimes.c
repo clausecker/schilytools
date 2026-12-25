@@ -49,7 +49,7 @@ __scg_times(SCSI *scgp)
 {
 	struct timeval	*stp = scgp->cmdstop;
 
-	gettimeofday(stp, (struct timezone *)0);
+	gettimeofday(stp, NULL);
 	stp->tv_sec -= scgp->cmdstart->tv_sec;
 	stp->tv_usec -= scgp->cmdstart->tv_usec;
 	while (stp->tv_usec < 0) {

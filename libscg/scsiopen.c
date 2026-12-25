@@ -127,7 +127,7 @@ scg_open(char *scsidev, char *errs, int slen, int debug, int be_verbose)
 		if ((strncmp(scsidev, "HELP", 4) == 0) ||
 		    (strncmp(scsidev, "help", 4) == 0)) {
 
-			return ((SCSI *)0);
+			return (NULL);
 		}
 		if (strncmp(scsidev, "REMOTE", 6) == 0) {
 			/*
@@ -243,7 +243,7 @@ nulldevice:
 		n = scg_scandev(devp, errs, slen, &bus, &tgt, &lun);
 		if (n < 0) {
 			errno = EINVAL;
-			return ((SCSI *)0);
+			return (NULL);
 		}
 	}
 	if (n >= 1 && n <= 3) {	/* Got bus,target,lun or target,lun or tgt*/
@@ -392,9 +392,9 @@ scg_smalloc(void)
 	SCSI	*scgp;
 extern	scg_ops_t scg_dummy_ops;
 
-	scgp = (SCSI *)malloc(sizeof (*scgp));
+	scgp = malloc(sizeof (*scgp));
 	if (scgp == NULL)
-		return ((SCSI *)0);
+		return (NULL);
 
 	fillbytes(scgp, sizeof (*scgp), 0);
 	scgp->ops	= &scg_dummy_ops;
@@ -403,13 +403,13 @@ extern	scg_ops_t scg_dummy_ops;
 	scgp->deftimeout = 20;
 	scgp->running	= FALSE;
 
-	scgp->cmdstart = (struct timeval *)malloc(sizeof (struct timeval));
+	scgp->cmdstart = malloc(sizeof (struct timeval));
 	if (scgp->cmdstart == NULL)
 		goto err;
-	scgp->cmdstop = (struct timeval *)malloc(sizeof (struct timeval));
+	scgp->cmdstop = malloc(sizeof (struct timeval));
 	if (scgp->cmdstop == NULL)
 		goto err;
-	scgp->scmd = (struct scg_cmd *)malloc(sizeof (struct scg_cmd));
+	scgp->scmd = malloc(sizeof (struct scg_cmd));
 	if (scgp->scmd == NULL)
 		goto err;
 	scgp->errstr = malloc(SCSI_ERRSTR_SIZE);
@@ -418,17 +418,17 @@ extern	scg_ops_t scg_dummy_ops;
 	scgp->errptr = scgp->errbeg = scgp->errstr;
 	scgp->errstr[0] = '\0';
 	scgp->errfile = (void *)stderr;
-	scgp->inq = (struct scsi_inquiry *)malloc(sizeof (struct scsi_inquiry));
+	scgp->inq = malloc(sizeof (struct scsi_inquiry));
 	if (scgp->inq == NULL)
 		goto err;
-	scgp->cap = (struct scsi_capacity *)malloc(sizeof (struct scsi_capacity));
+	scgp->cap = malloc(sizeof (struct scsi_capacity));
 	if (scgp->cap == NULL)
 		goto err;
 
 	return (scgp);
 err:
 	scg_sfree(scgp);
-	return ((SCSI *)0);
+	return (NULL);
 }
 
 EXPORT void
