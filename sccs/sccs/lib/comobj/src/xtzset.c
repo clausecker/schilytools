@@ -72,7 +72,7 @@ xtzset(void)
 	}
 #endif
 
-	t = time((time_t *)0);	/* Current time in GMT since Jan 1 1970 */
+	t = time(NULL);	/* Current time in GMT since Jan 1 1970 */
 
 	errno = 0;
 #if	defined(HAVE_GMTIME) && defined(HAVE_LOCALTIME) && defined(HAVE_MKTIME)

@@ -394,7 +394,7 @@ main(int argc, char *argv[])
 						CMFAPPL = p; /* CMFNET MODS */
 					else /* CMFNET MODS */
 						fatal (gettext("No application with application flag."));
-					if (gf (CMFAPPL) == (char*) NULL)
+					if (gf (CMFAPPL) == NULL)
 						fatal (gettext("No .FRED file exists for this application."));
 					break; /* END CMFNET MODS */
 
@@ -496,7 +496,7 @@ main(int argc, char *argv[])
                                         nsedelim = p;
 				  }
                                 } else {
-                                        nsedelim = (char *) 0;
+                                        nsedelim = NULL;
                                 }
                                 break;
 
@@ -1184,7 +1184,7 @@ admin(char *afile)
 							/* from arg list */
 
 				if (*cp != '\n') {	/* get flag value */
-					q = (signed char *) fmalloc(size(gpkt.p_line) - (unsigned)5);
+					q = fmalloc(size(gpkt.p_line) - (unsigned)5);
 					copy(cp, (char *)q);
 					flag_p[k] = (char*) q;
 					while (*q)	/* find and */
@@ -1234,7 +1234,7 @@ admin(char *afile)
 					else if (lval && flag_p[k]) {
 						nline[0] = '\0';
 						i = strlcatl(nline, sizeof (nline),
-							lval, " ", flag_p[k], (char *)0);
+							lval, " ", flag_p[k], NULL);
 						if (i >= sizeof (nline))
 							fatal(gettext("line too long (co31)"));
 						locks = nline;
@@ -1361,7 +1361,7 @@ admin(char *afile)
 		 * This includes possible future extensions.
 		 */
 		if (gpkt.p_line[0] == CTLCHAR && gpkt.p_line[1] == BUSERTXT)
-			putline(&gpkt,(char *) 0);
+			putline(&gpkt,NULL);
 		else
 			flushto(&gpkt, BUSERTXT, FLUSH_COPY);
 	}

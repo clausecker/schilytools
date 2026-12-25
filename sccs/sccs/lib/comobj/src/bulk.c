@@ -206,12 +206,12 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 				is_dir = TRUE;
 				if ((N->n_pflags & NP_DIR) == 0) {
 					N->n_error = BULK_EISDIR;
-					return ((char *)NULL);
+					return (NULL);
 				}
 			} else {
 				if ((N->n_pflags & NP_DIR) != 0) {
 					N->n_error = BULK_ENOTDIR;
-					return ((char *)NULL);
+					return (NULL);
 				}
 			}
 		} else {
@@ -220,7 +220,7 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 			if (N->n_flags & N_IDOT) {
 				N->n_error = BULK_ENOIENT;
 				xmsg(afile, NOGETTEXT("bulkprepare"));
-				return ((char *)NULL);
+				return (NULL);
 			}
 		}
 		if (!is_dir && sn == afile) {	/* No dir for short names */
@@ -250,11 +250,11 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 				    resolvenpath(tmp, Dir, sizeof (Dir)))) == -1) {
 				N->n_error = BULK_EPATHCONV;
 				efatal(gettext(bulkerror(N)));
-				return ((char *)NULL);		/* With FTLRET	*/
+				return (NULL);		/* With FTLRET	*/
 			} else if (len >= sizeof (Dir)) {
 				N->n_error = BULK_ETOOLONG;
 				fatal(gettext(bulkerror(N)));
-				return ((char *)NULL);		/* With FTLRET	*/
+				return (NULL);		/* With FTLRET	*/
 			} else {
 				Dir[len] = '\0'; /* Solaris syscall needs it */
 			}
@@ -276,11 +276,11 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 					cwdprefixlen?cwdprefix:"",
 					cwdprefixlen?"/":"",
 					Dir, *Dir?"/":"",
-					pfx, sn, (char *)0);
+					pfx, sn, NULL);
 			} else {
 				strlcatl(Nhold, sizeof (Nhold),
 					Dir, *Dir?"/":"",
-					pfx, sn, (char *)0);
+					pfx, sn, NULL);
 			}
 			N->n_ifile = afile;
 			N->n_dir_name = NULL;
@@ -292,10 +292,10 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 					setrhome, "/.sccs/data/",
 					cwdprefixlen?cwdprefix:"",
 					cwdprefixlen?"/":"",
-					pfx, sn, (char *)0);
+					pfx, sn, NULL);
 			} else {				/* use short name */
 				strlcatl(Nhold, sizeof (Nhold),
-					pfx, sn, (char *)0);
+					pfx, sn, NULL);
 			}
 			N->n_dir_name = Dir;
 			if (N->n_dir_name[0] == '.' && N->n_dir_name[1] == '/')
@@ -312,11 +312,11 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 		if ((len = resolvenpath(tmp, Nhold, sizeof (Nhold))) == -1) {
 			N->n_error = BULK_EPATHCONV;
 			efatal(gettext(bulkerror(N)));
-			return ((char *)NULL);		/* With FTLRET	*/
+			return (NULL);		/* With FTLRET	*/
 		} else if (len >= sizeof (Nhold)) {
 			N->n_error = BULK_ETOOLONG;
 			fatal(gettext(bulkerror(N)));
-			return ((char *)NULL);		/* With FTLRET	*/
+			return (NULL);		/* With FTLRET	*/
 		} else {
 			Nhold[len] = '\0';	/* Solaris syscall needs it */
 		}
@@ -331,7 +331,7 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 		if (!sccsfile(afile)) {
 			N->n_error = BULK_NOTSCCS;
 			fatal(gettext(bulkerror(N)));
-			return ((char *)NULL);	/* With FTLRET	*/
+			return (NULL);	/* With FTLRET	*/
 		}
 
 		np = sname(afile);		/* simple-name/base-name */
@@ -341,7 +341,7 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 		    strncmp(np, N->n_prefix, plen) != 0) {
 			N->n_error = BULK_NOTINSUBDIR;
 			fatal(gettext(bulkerror(N)));
-			return ((char *)NULL);	/* With FTLRET	*/
+			return (NULL);	/* With FTLRET	*/
 		}
 
 		if (np > afile) {
@@ -373,11 +373,11 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 					    resolvenpath(tmp, Dir, sizeof (Dir)))) == -1) {
 					N->n_error = BULK_EPATHCONV;
 					efatal(gettext(bulkerror(N)));
-					return ((char *)NULL);	/* With FTLRET	*/
+					return (NULL);	/* With FTLRET	*/
 				} else if (len >= sizeof (Dir)) {
 					N->n_error = BULK_ETOOLONG;
 					fatal(gettext(bulkerror(N)));
-					return ((char *)NULL);	/* With FTLRET	*/
+					return (NULL);	/* With FTLRET	*/
 				} else {
 					Dir[len] = '\0'; /* Solaris syscall needs it */
 				}
@@ -396,7 +396,7 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 				N->n_dir_name = NULL;
 				Nhold[0] = '\0';
 				strlcatl(Nhold, sizeof (Nhold),
-					afile, "/", auxf(np, 'g'), (char *)0);
+					afile, "/", auxf(np, 'g'), NULL);
 			}
 			np[-1] = '/';
 		} else {
@@ -412,12 +412,12 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 			if ((Statbuf.st_mode & S_IFMT) == S_IFDIR) {
 				if ((N->n_pflags & NP_DIR) == 0) {
 					N->n_error = BULK_EISDIR;
-					return ((char *)NULL);
+					return (NULL);
 				}
 			} else {
 				if ((N->n_pflags & NP_DIR) != 0) {
 					N->n_error = BULK_ENOTDIR;
-					return ((char *)NULL);
+					return (NULL);
 				}
 			}
 		} else {
@@ -426,7 +426,7 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 			if (N->n_flags & N_IDOT) {
 				N->n_error = BULK_ENOIENT;
 				xmsg(N->n_ifile, NOGETTEXT("bulkprepare"));
-				return ((char *)NULL);
+				return (NULL);
 			}
 		}
 	}
@@ -444,7 +444,7 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 			if (mkdirs(dbuf, 0777) < 0) {
 				N->n_error = BULK_EMKDIR;
 				xmsg(dbuf, NOGETTEXT("mkdirs"));
-				return ((char *)NULL);
+				return (NULL);
 			}
 		}
 	}
@@ -461,7 +461,7 @@ static char	Nhold[FILESIZE];	/* The space to hold the s. path    */
 			if (mkdirs(dbuf, 0777) < 0) {
 				N->n_error = BULK_EMKDIR;
 				xmsg(dbuf, NOGETTEXT("mkdirs"));
-				return ((char *)NULL);
+				return (NULL);
 			}
 		}
 	}

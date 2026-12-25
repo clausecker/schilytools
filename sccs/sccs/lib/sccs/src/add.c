@@ -300,7 +300,7 @@ addcmd(int nfiles, int argc, char **argv)
 		FILE	*nfp;
 		int	i;
 
-		qsort((void *)anames, anum, sizeof (char *), addcmp);
+		qsort(anames, anum, sizeof (char *), addcmp);
 
 		strlcpy(nbuf, setrhome, sizeof (nbuf));
 		strlcat(nbuf, "/.sccs/ncache", sizeof (nbuf));

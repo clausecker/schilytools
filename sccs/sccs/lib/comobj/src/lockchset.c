@@ -184,7 +184,7 @@ timerchsetlock(void)
 	sigemptyset(&sa.sa_mask);
 	sa.sa_handler = siglock;
 	sa.sa_flags = SA_RESTART;
-	(void) sigaction(SIGALRM, &sa, (struct sigaction *)0);
+	(void) sigaction(SIGALRM, &sa, NULL);
 	alarm(30);
 #else
 #ifdef	HAVE_SIGSETMASK
@@ -193,7 +193,7 @@ timerchsetlock(void)
 	sv.sv_mask = 0;
 	sv.sv_handler = siglock;
 	sv.sv_flags = 0;
-	(void) sigvec(SIGALRM, &sv, (struct sigvec *)0);
+	(void) sigvec(SIGALRM, &sv, NULL);
 	alarm(30);
 #endif
 #endif

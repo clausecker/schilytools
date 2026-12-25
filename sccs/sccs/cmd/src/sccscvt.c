@@ -454,7 +454,7 @@ convert(char *file)
 	gpkt.p_chkeof = 1;		/* set EOF is ok */
 	while (getline(&gpkt))
 		;
-	putline(&gpkt, (char *)0);	/* flush final line */
+	putline(&gpkt, NULL);	/* flush final line */
 
 	/*
 	 * Write checksum.
@@ -728,7 +728,7 @@ cvtdelt2v6(register struct packet *pkt)
 			 * comment from us, write it back unmodified.
 			 */
 			if (needthis)
-				putline(pkt, (char *)0);
+				putline(pkt, NULL);
 			pkt->p_wrttn = 1;
 			continue;
 
@@ -793,7 +793,7 @@ get_setup(char *file)
 	if ((pk2.p_flags & PF_V6) == 0) 
 		pk2.p_flags |= PF_GMT; 
 
-	if (dodelt(&pk2, &stats, (struct sid *) 0, 0) == 0)
+	if (dodelt(&pk2, &stats, NULL, 0) == 0)
 		fmterr(&pk2);
 	flushto(&pk2, EUSERTXT, FLUSH_NOCOPY);
 	get_off = stell(&pk2);

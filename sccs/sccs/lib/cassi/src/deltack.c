@@ -133,7 +133,7 @@ promdelt(char *cmrs, char *statp, char *type, char *fred,
 	(void) strtok(hold, ",");
 	cmrlist[0] = hold;
 	for (i = 1; i < MAXLIST; i++) {
-		if ((cmrlist[i] = strtok(0, ",\0")) == (char *)NULL) {
+		if ((cmrlist[i] = strtok(0, ",\0")) == NULL) {
 			break;
 		}
 	}
@@ -206,7 +206,7 @@ promdelt(char *cmrs, char *statp, char *type, char *fred,
 					continue;
 				}
 			}
-			h = (char *) malloc((unsigned)(strlen(answ) + 6));
+			h = malloc((unsigned)(strlen(answ) + 6));
 			strcpy(h, answ);
 			/* check for duplicate */
 			for (i = 0; i < numcmrs; i++) {

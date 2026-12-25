@@ -3684,7 +3684,7 @@ walkfunc(char *nm, struct stat *fs, int type, struct WALK *state)
 				nb[0] = '\0';
 				if ((strlen(nm+state->base) + 11) < sizeof (nb))
 					cat(nb, nm + state->base, "/",
-						".sccsignore", (char *)0);
+						".sccsignore", NULL);
 
 				/*
 				 * Check whether this directory contains a file
@@ -3980,7 +3980,7 @@ fgetchk(char *file, int dov6, int silent)
 	char	lastchar;
 
 	inptr = fopen(file, "rb");
-	if (inptr == (FILE *)NULL) {
+	if (inptr == NULL) {
 		if (!silent)
 			fprintf(stderr,
 			gettext(

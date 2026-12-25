@@ -69,7 +69,7 @@ getline(register struct packet *pkt)
 #endif
 
 	if (pkt->p_wrttn == 0)
-		putlline(pkt, (char *) 0, 0);
+		putlline(pkt, NULL, 0);
 
 #ifdef	HAVE_MMAP
 	if (pkt->p_mmbase) {
@@ -111,7 +111,7 @@ getline(register struct packet *pkt)
 	line_size = pkt->p_line_size;
 	if (line_size == 0) {
 		line_size = DEF_LINE_SIZE;
-		pkt->p_line = (char *) malloc(line_size);
+		pkt->p_line = malloc(line_size);
 		if (pkt->p_line == NULL)
 			fatal(gettext("OUT OF SPACE (ut9)"));
 	}
@@ -150,7 +150,7 @@ getline(register struct packet *pkt)
 			used = line_size - 1;
 
 			line_size += DEF_LINE_SIZE;
-			line = (char *) realloc(line, line_size);
+			line = realloc(line, line_size);
 			if (line == NULL) {
 				fatal(gettext("OUT OF SPACE (ut9)"));
 			}

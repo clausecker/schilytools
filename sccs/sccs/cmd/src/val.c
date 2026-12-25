@@ -910,7 +910,7 @@ get_line(register struct packet *pkt)
 
 			if ((used + nread) >=  pkt->p_line_size) {
 				pkt->p_line_size += sizeof (buf);
-				pkt->p_line = (char *) realloc(pkt->p_line, pkt->p_line_size);
+				pkt->p_line = realloc(pkt->p_line, pkt->p_line_size);
 				if (pkt->p_line == NULL) {
 					efatal(gettext("OUT OF SPACE (ut9)"));
 				}
@@ -1043,7 +1043,7 @@ add_q(struct packet *pkt, int ser, int keep, int iord, int user)
 				cur->q_sernum, pkt->p_slnno);
 		infile_err |= CORRUPT_ERR;
 	}
-	prev->q_next = q = (struct queue *) fmalloc(sizeof (*q));
+	prev->q_next = q = fmalloc(sizeof (*q));
 	q->q_next = cur;
 	q->q_sernum = ser;
 	q->q_keep = keep;
@@ -1299,7 +1299,7 @@ get_setup(char *file)
 	if ((pk2.p_flags & PF_V6) == 0)
 		pk2.p_flags |= PF_GMT;
 
-	if (dodelt(&pk2, &stats, (struct sid *) 0, 0) == 0)
+	if (dodelt(&pk2, &stats, NULL, 0) == 0)
 		fmterr(&pk2);
 	flushto(&pk2, EUSERTXT, FLUSH_NOCOPY);
 	get_off = stell(&pk2);

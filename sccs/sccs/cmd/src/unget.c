@@ -191,7 +191,7 @@ main(int argc, char *argv[])
 						nsedelim = p;
 					}
 				} else {
-					nsedelim = (char *) 0;
+					nsedelim = NULL;
 				}
 				break;
 
@@ -473,7 +473,7 @@ edpfile(struct packet *pkt, struct sid *sp)
 	}
 	fflush(out);
 	fflush(stderr);
-	fstat((int) fileno(out), &Statbuf);
+	fstat(fileno(out), &Statbuf);
 	Szqfile = Statbuf.st_size;
 	copy(auxf(pkt->p_file, 'p'), Pfilename);
 	fclose(out);

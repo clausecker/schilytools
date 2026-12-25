@@ -666,7 +666,7 @@ gettext("-h doesn't support -e, -f, -n, -c, -q, -u, or -D"));
 
 	if ((stb1.st_mode & S_IFMT) == S_IFDIR &&
 	    (stb2.st_mode & S_IFMT) == S_IFDIR) {
-		diffdir(argv, (struct pdirs *)NULL);
+		diffdir(argv, NULL);
 		done();
 	    }
 
@@ -784,27 +784,27 @@ diffreg(void)
 
 	member = (int *)file[1];
 	equiv(sfile[0], slen[0], sfile[1], slen[1], member);
-	member = (int *)ralloc((void *)member, (slen[1] + 2) * sizeof (int));
+	member = ralloc((void *)member, (slen[1] + 2) * sizeof (int));
 
 	class = (int *)file[0];
 	unsort(sfile[0], slen[0], class);
-	class = (int *)ralloc((void *)class, (slen[0] + 2) * sizeof (int));
+	class = ralloc((void *)class, (slen[0] + 2) * sizeof (int));
 
-	klist = (int *)talloc((slen[0] + 2) * sizeof (int));
-	clist = (struct cand *)talloc(sizeof (cand));
+	klist = talloc((slen[0] + 2) * sizeof (int));
+	clist = talloc(sizeof (cand));
 	clen = 0;
 	camt = 0;
 	k = stone(class, slen[0], member, klist);
-	free((void *)member);
-	free((void *)class);
+	free(member);
+	free(class);
 
-	J = (int *)ralloc(J, (len[0] + 2) * sizeof (int));
+	J = ralloc(J, (len[0] + 2) * sizeof (int));
 	unravel(klist[k]);
-	free((char *)clist);
-	free((char *)klist);
+	free(clist);
+	free(klist);
 
-	ixold = (off_t *)ralloc(ixold, (len[0] + 2) * sizeof (off_t));
-	ixnew = (off_t *)ralloc(ixnew, (len[1] + 2) * sizeof (off_t));
+	ixold = ralloc(ixold, (len[0] + 2) * sizeof (off_t));
+	ixnew = ralloc(ixnew, (len[1] + 2) * sizeof (off_t));
 	check();
 	output();
 
@@ -916,7 +916,7 @@ newcand(int x, int y, int pred)
 
 	if (clen >= camt) {
 		camt += 64;
-		clist = (struct cand *)ralloc((void *)clist,
+		clist = ralloc((void *)clist,
 		    camt * sizeof (cand));
 	}
 	q = clist + clen;
@@ -1271,8 +1271,7 @@ show:
 				    time_buf);
 
 			if (context_vec_start == NULL) {
-				context_vec_start = (struct context_vec *)
-					    malloc(MAX_CONTEXT *
+				context_vec_start = malloc(MAX_CONTEXT *
 					    sizeof (struct context_vec));
 			}
 			if (context_vec_start == NULL)
@@ -1937,7 +1936,7 @@ setfile(char **fpp, char **epp, char *filen)
 {
 	char *cp;
 
-	*fpp = (char *)malloc(BUFSIZ);
+	*fpp = malloc(BUFSIZ);
 	if (*fpp == 0) {
 		(void) fprintf(stderr, "diff: ");
 		(void) fprintf(stderr, gettext("out of memory\n"));
@@ -1998,7 +1997,7 @@ setupdir(char *cp)
 
 	dirp = opendir(cp);
 	if (Nflag && dirp == NULL) {
-		dp = (struct dir *)malloc(sizeof (struct dir));
+		dp = malloc(sizeof (struct dir));
 		if (dp == 0)
 			error(gettext(NO_MEM_ERR));
 		dp[0].d_entry = 0;		/* delimiter */
@@ -2012,7 +2011,7 @@ setupdir(char *cp)
 	}
 	nitems = 0;
 	dplen = 0;
-	dp = (struct dir *)malloc(sizeof (struct dir));
+	dp = malloc(sizeof (struct dir));
 	if (dp == 0)
 		error(gettext(NO_MEM_ERR));
 
@@ -2026,7 +2025,7 @@ setupdir(char *cp)
 		ep->d_ino2 = 0;
 		size = strlen(rp->d_name);
 		if (size > 0) {
-			ep->d_entry = (char *)malloc(size + 1);
+			ep->d_entry = malloc(size + 1);
 			if (ep->d_entry == 0)
 				error(gettext(NO_MEM_ERR));
 
@@ -2034,7 +2033,7 @@ setupdir(char *cp)
 		}
 		if (nitems >= dplen) {
 			dplen += 64;
-			dp = (struct dir *)realloc((char *)dp,
+			dp = realloc(dp,
 				(dplen + 1) * sizeof (struct dir));
 		}
 		if (dp == 0)
@@ -2294,7 +2293,7 @@ notsame:
 		else
 			(void) printf("%s%s %s\n", title, file1, file2);
 #ifdef	DO_SPAWN_DIFF
-		result = calldiff((char *)0);
+		result = calldiff(NULL);
 #else
 		stb1 = statb1;
 		stb2 = statb2;
@@ -2381,7 +2380,7 @@ calldiff(char *wantpr)
 	}
 	while (wait(&diffstatus) != pid)
 		continue;
-	while (wait((int *)0) != (pid_t)-1)
+	while (wait(NULL) != (pid_t)-1)
 		continue;
 #ifndef	HAVE_GETEXECNAME
 	if (exname)
@@ -2557,7 +2556,7 @@ unsort(struct line *f, int l, int *b)
 		a[f[i].serial] = f[i].value;
 	for (i = 1; i <= l; i++)
 		b[i] = a[i];
-	free((char *)a);
+	free(a);
 }
 
 static void
@@ -2576,7 +2575,7 @@ filename(char **pa1, char **pa2, struct stat *st, char **ifile)
 	else
 		*ifile = strdup(*pa1);
 
-	if (*ifile == (char *)NULL) {
+	if (*ifile == NULL) {
 		(void) fprintf(stderr, gettext(
 			"no more memory - try again later\n"));
 		status = 2;
@@ -2584,8 +2583,8 @@ filename(char **pa1, char **pa2, struct stat *st, char **ifile)
 	}
 
 	if ((st->st_mode & S_IFMT) == S_IFDIR) {
-		b1 = *pa1 = (char *)malloc(PATH_MAX);
-		if (b1 == (char *)NULL) {
+		b1 = *pa1 = malloc(PATH_MAX);
+		if (b1 == NULL) {
 			(void) fprintf(stderr, gettext(
 				"no more memory - try again later\n"));
 			status = 2;
@@ -2601,7 +2600,7 @@ filename(char **pa1, char **pa2, struct stat *st, char **ifile)
 		free(*ifile);
 		*ifile = strdup(*pa1);
 
-		if (*ifile == (char *)NULL) {
+		if (*ifile == NULL) {
 			(void) fprintf(stderr, gettext(
 				"no more memory - try again later\n"));
 			status = 2;
@@ -2710,7 +2709,7 @@ prepare(int i, char *arg)
 	for (j = 0; (h = readhash(input[i], i, arg)) != 0; ) {
 		if (j >= isize) {
 			isize += 64;
-			p = (struct line *)ralloc((void *)p,
+			p = ralloc(p,
 					(isize + 3) * sizeof (line));
 		}
 		p[++j].value = h;

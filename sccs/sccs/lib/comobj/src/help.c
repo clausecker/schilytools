@@ -158,7 +158,7 @@ sccshelp(FILE *f, char *msg)
 	/*
 	 * Get the locale value for the LC_MESSAGES category.
 	 */
-	locale = setlocale(LC_MESSAGES, (char *)0);
+	locale = setlocale(LC_MESSAGES, NULL);
 #endif
 	/*
 	 * This will be used to set the path to retrieve the appropriate
@@ -241,7 +241,7 @@ findprt(FILE *f, char *p, char *locale)
 			    NOGETTEXT("/"), key);
 		else
 			cat(hfile, hfile, NOGETTEXT("/"), locale,
-			    NOGETTEXT("/"), key, (char *)0);
+			    NOGETTEXT("/"), key, NULL);
 		strlcpy(key, q, sizeof (key));
 
 		if (!exists(hfile) && q2) {	/* "rcs2sccs" found?	*/
@@ -321,10 +321,10 @@ lochelp(char *ky, char *fi, size_t fisize)
 		return (0);
 	}
 	while (fgets(locfile, sizeof (locfile)-1, fp) != NULL) {
-		hold = (char *)strtok(locfile, "\t ");
+		hold = strtok(locfile, "\t ");
 		if (!(strcmp(ky, hold)))
 		{
-			hold = (char *)strtok(0, "\n");
+			hold = strtok(0, "\n");
 			strlcpy(fi, hold, fisize); /* copy file name to fi */
 			fclose(fp);
 			return (1); /* entry found */

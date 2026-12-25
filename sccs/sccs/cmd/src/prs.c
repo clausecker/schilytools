@@ -281,7 +281,7 @@ main(int argc, char *argv[])
 						nsedelim = p;
 					}
 				} else {
-					nsedelim = (char *) 0;
+					nsedelim = NULL;
 				}
 				break;
 

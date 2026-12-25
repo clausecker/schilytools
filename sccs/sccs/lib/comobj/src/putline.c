@@ -97,7 +97,7 @@ putlline(register struct packet *pkt, char *newline, ssize_t llen)
 #ifndef	USE_SETVBUF
 	static char obf[BUFSIZ];
 #endif
-	char *xf = (char *) NULL;
+	char *xf = NULL;
 	register signed char *p;
 	register unsigned char *u_p;
 
@@ -206,13 +206,13 @@ flushline(register struct packet *pkt, register struct stats *stats)
 {
 	register signed char *p;
 	register unsigned char *u_p;
-	char *xf = (char *) NULL;
+	char *xf = NULL;
 	char ins[6], del[6], unc[6], hash[6];
 
 
 	if (pkt->p_upd == 0)
 		return;
-	putlline(pkt, (char *) 0, 0);
+	putlline(pkt, NULL, 0);
 	rewind(pkt->p_xiop);
 	if (stats) {
 		if (stats->s_ins > MAX_LINES) {

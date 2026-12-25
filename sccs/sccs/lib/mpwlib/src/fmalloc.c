@@ -73,13 +73,13 @@ dbg_fmalloc(unsigned asize, char *file, int line)
 	if (listsize == 0) {
 		listsize = LCHUNK;
 		snprintf(dfile, sizeof (dfile), "%s/%s", __FILE__, file);
-		if ((ptrlist = (void **)dbg_malloc(sizeof(void *)*listsize, dfile, line)) == NULL)
+		if ((ptrlist = dbg_malloc(sizeof(void *)*listsize, dfile, line)) == NULL)
 			fatal(gettext("OUT OF SPACE (ut9)"));
 	}
 	if (ptrcnt >= listsize) {
 		listsize += LCHUNK;
 		snprintf(dfile, sizeof (dfile), "%s/%s", __FILE__, file);
-		if ((ptrlist = (void **)dbg_realloc((void *) ptrlist,
+		if ((ptrlist = dbg_realloc((void *) ptrlist,
 					sizeof(void *)*listsize, dfile, line)) == NULL)
 			fatal(gettext("OUT OF SPACE (ut9)"));
 	}
@@ -100,12 +100,12 @@ fmalloc(unsigned asize)
 
 	if (listsize == 0) {
 		listsize = LCHUNK;
-		if ((ptrlist = (void **)malloc(sizeof(void *)*listsize)) == NULL)
+		if ((ptrlist = malloc(sizeof(void *)*listsize)) == NULL)
 			fatal(gettext("OUT OF SPACE (ut9)"));
 	}
 	if (ptrcnt >= listsize) {
 		listsize += LCHUNK;
-		if ((ptrlist = (void **)realloc((void *) ptrlist,
+		if ((ptrlist = realloc(ptrlist,
 					sizeof(void *)*listsize)) == NULL)
 			fatal(gettext("OUT OF SPACE (ut9)"));
 	}
@@ -142,7 +142,7 @@ ffreeall(void)
 		if (ptrlist[--ptrcnt] != NULL)
 			free(ptrlist[ptrcnt]);
 	if (ptrlist != NULL)
-		free((void *)ptrlist);
+		free(ptrlist);
 	ptrlist = NULL;
 	listsize = 0;
 }

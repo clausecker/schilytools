@@ -153,7 +153,7 @@ copyrest(FILE *fp1, FILE *fp2, char *place, int bsize)
 	if (place == EMPTY) {
 		if (bsize <= 0)
 			bsize = BUFSIZE;
-		if ((space = (char *) malloc ((unsigned) bsize)) == EMPTY) {
+		if ((space = malloc ((unsigned) bsize)) == EMPTY) {
 			TR("Copyrest: no space\n", EMPTY, EMPTY, EMPTY);
 			return (NOSPACE);
 			}
@@ -391,17 +391,17 @@ sweep(int opcode, char *file1, char *file2, int recsep, int fldsep,
 
 	if (usrbuf == EMPTY) {				/* We must allocate a buffer. */
 		TR("Sweep: no usrbuf\n", EMPTY, EMPTY, EMPTY);
-		if ((realrec = (char *) malloc ((unsigned) maxlen)) == EMPTY)
+		if ((realrec = malloc ((unsigned) maxlen)) == EMPTY)
 			goto bye;
 		action += ALLOC1;				/* A buffer was allocated. */
 		TR("Sweep: allocated (1) realrec=%d\n", realrec, EMPTY, EMPTY);
-		if ((hackrec = (char *) malloc ((unsigned) maxlen)) == EMPTY)
+		if ((hackrec = malloc ((unsigned) maxlen)) == EMPTY)
 			goto bye;
 		action += ALLOC2;
 		TR("Sweep: allocated (2) hackrec=%d\n", hackrec, EMPTY, EMPTY);
-		if (usrmatch == (char**) NULL) { /* User provided no field pointers. */
+		if (usrmatch == NULL) { /* User provided no field pointers. */
 			j = (maxlen / 2 + 1) * sizeof (char*);
-			if ((arg = (char**) malloc ((unsigned) j)) == (char**) NULL)
+			if ((arg = malloc ((unsigned) j)) == NULL)
 				goto bye;
 			action += ALLOC3;			/* Pointer space was allocated. */
 			TR("Sweep: allocated (3) arg=%d\n", arg, EMPTY, EMPTY);
@@ -412,30 +412,30 @@ sweep(int opcode, char *file1, char *file2, int recsep, int fldsep,
 	
 	else {								/* A usrbuf area was specified */
 		TR("Sweep: usrbuf given\n", EMPTY, EMPTY, EMPTY);
-		if (usrmatch == (char**) NULL) {
+		if (usrmatch == NULL) {
 			TR("Sweep: no usrmatch\n", EMPTY, EMPTY, EMPTY);
 			if ((opcode & REPLACE) > 0 || (opcode & INSERT) > 0) {
 				/* Alas, we cannot use the area. */
-				if ((realrec = (char *) malloc ((unsigned) maxlen)) == EMPTY)
+				if ((realrec = malloc ((unsigned) maxlen)) == EMPTY)
 					goto bye;
 				action += ALLOC1;
 				TR("Sweep: allocated (4) realrec=%d\n", realrec, EMPTY, EMPTY);
 				}
 			else
 				realrec = usrbuf;
-			if ((hackrec = (char *) malloc ((unsigned) maxlen)) == EMPTY)
+			if ((hackrec = malloc ((unsigned) maxlen)) == EMPTY)
 				goto bye;
 			action += ALLOC2;
 			TR("Sweep: allocated (5) hackrec=%d\n", hackrec, EMPTY, EMPTY);
 			j = (maxlen / 2 + 1) * sizeof (char*);
-			if ((arg = (char**) malloc ((unsigned) j)) == (char**) NULL)
+			if ((arg = malloc ((unsigned) j)) == NULL)
 				goto bye;
 			action += ALLOC3;
 			TR("Sweep: allocated (6) arg=%d\n", arg, EMPTY, EMPTY);
 			}
 		else {							/* We have usrbuf and usrmatch. */
 			if ((opcode & REPLACE) > 0 || (opcode & INSERT) > 0) {
-				if ((hackrec = (char *) malloc ((unsigned) maxlen)) == EMPTY)
+				if ((hackrec = malloc ((unsigned) maxlen)) == EMPTY)
 					goto bye;
 				action += ALLOC2;
 				TR("Sweep: allocated (7) hackrec=%d\n", hackrec, EMPTY, EMPTY);
@@ -443,7 +443,7 @@ sweep(int opcode, char *file1, char *file2, int recsep, int fldsep,
 			else
 				hackrec = usrbuf;
 			arg = usrmatch;
-			if ((realrec = (char *) malloc ((unsigned) maxlen)) == EMPTY)
+			if ((realrec = malloc ((unsigned) maxlen)) == EMPTY)
 				goto bye;
 			action += ALLOC1;
 			TR("Sweep: allocated (8) realrec=%d\n", realrec, EMPTY, EMPTY);
@@ -603,7 +603,7 @@ bye:
 		}
 	if ((action & ALLOC3) > 0) {
 		TR("Sweep: free arg\n", EMPTY, EMPTY, EMPTY);
-		free ((char*) arg);
+		free (arg);
 		}
 	return (retcode);
 }

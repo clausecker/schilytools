@@ -289,7 +289,7 @@ main(int argc, register char *argv[])
                                       nsedelim = p;
 				   }
                                 } else {
-                                   nsedelim = (char *) 0;
+                                   nsedelim = NULL;
                                 }
                                 break;
 			case 'C':
@@ -516,13 +516,13 @@ get(struct packet *pkt, char *file)
 			Cwd,
 			ifile ? ifile :
 				auxf(pkt->p_file, 'g'),
-				(char *)0);
+				NULL);
 		Gfile[0] = '\0';
 		strlcatl(Gfile, sizeof (Gfile),
 			Cwd,
 			ifile ? auxf(ifile, 'G') :
 				auxf(pkt->p_file, 'A'),
-			(char *)0);
+			NULL);
 	}
 	strlcpy(buf1, dname(Gfile), sizeof (buf1));
 	strlcat(buf1, template, sizeof (buf1));
@@ -531,7 +531,7 @@ get(struct packet *pkt, char *file)
 
 	if (pkt->p_verbose && (num_files > 1 || had_dir || had_standinp))
 		fprintf(pkt->p_stdout, "\n%s:\n", pkt->p_file);
-	if (dodelt(pkt, &stats, (struct sid *) 0, 0) == 0)
+	if (dodelt(pkt, &stats, NULL, 0) == 0)
 		fmterr(pkt);
 	finduser(pkt);
 	doflags(pkt);
@@ -551,7 +551,7 @@ get(struct packet *pkt, char *file)
 			pkt->p_reqsid = pkt->p_gotsid;
 		}
 	}
-	doie(pkt, ilist, elist, (char *) 0);
+	doie(pkt, ilist, elist, NULL);
 	setup(pkt, (int) ser);
 	if (!(HADP || HADG)) {
 		if (exists(gfile) && (S_IWRITE & Statbuf.st_mode)) {

@@ -39,7 +39,7 @@ doget(char *afile, char *gname, int ser)
 	pk2.p_stdout = stderr;
 	pk2.p_cutoff = MAX_TIME;
 
-	if (dodelt(&pk2, &stats, (struct sid *) 0, 0) == 0)
+	if (dodelt(&pk2, &stats, NULL, 0) == 0)
 		fmterr(&pk2);
 	finduser(&pk2);
 	doflags(&pk2);

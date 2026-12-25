@@ -218,9 +218,9 @@ main(int argc, char *argv[])
 	nbufsiz = BUFSIZ;
 	dbufsiz = BUFSIZ;
 
-	if ((oline = (char *)malloc(obufsiz)) == NULL ||
-	    (nline = (char *)malloc(nbufsiz)) == NULL ||
-	    (diffline = (char *)malloc(dbufsiz)) == NULL) {
+	if ((oline = malloc(obufsiz)) == NULL ||
+	    (nline = malloc(nbufsiz)) == NULL ||
+	    (diffline = malloc(dbufsiz)) == NULL) {
 		fatal("Out of memory");
 		/* NOTREACHED */
 	}
@@ -362,7 +362,7 @@ main(int argc, char *argv[])
 			/* Execute 'diff' on the segment files. */
 #if	defined(INS_BASE)
 			(void) execlp(diffp, diffp,
-					"-a", otmp, ntmp, (char *)0);
+					"-a", otmp, ntmp, NULL);
 #endif
 #ifndef	diffp
 			/*

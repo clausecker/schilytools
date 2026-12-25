@@ -1145,7 +1145,7 @@ commit_changeset(int i, struct xtime *xtp)
 			dy,	/* -Xdate=%s		    */
 			cm,	/* -ycomment		    */
 			".sccs/SCCS/s.changeset",
-			(char *)NULL);
+			NULL);
 		_exit(1);
 	} else if (pid < 0) {
 		comerr("Cannot fork().\n");

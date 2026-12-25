@@ -98,7 +98,7 @@ char	*Ffile;
 int	Fvalue = -1;
 int	(*Ffunc)(char *);
 jmp_buf	Fjmp;
-char    *nsedelim = (char *) 0;
+char    *nsedelim = NULL;
 
 	void	set_clean_up(void (*f)(void));
 static	void	dummy_clean_up(void);
@@ -239,7 +239,7 @@ nse_file_trim(char *f, int vcshist)
                                 /* build the trimmed name.
                                  * <small storage leak here> */
                                 q[1] = '\0';
-                                r = (char *) malloc((unsigned) (strlen(p) +
+                                r = malloc((unsigned) (strlen(p) +
                                                 strlen(q+3) + 1));
                                 (void) strcpy(r, p);
                                 q[1] = 's';

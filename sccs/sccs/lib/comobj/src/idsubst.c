@@ -394,7 +394,7 @@ idsubst(register struct packet *pkt, char line[])
 						if (hold)
 							free(hold);
 						hold_size = new_hold_size;
-						hold = (char *)malloc(hold_size);
+						hold = malloc(hold_size);
 						if (hold == NULL) {
 							efatal(gettext("OUT OF SPACE (ut9)"));
 						}
@@ -484,7 +484,7 @@ _trans(register char *tp, register char *str, register char *rest)
 
 	if (new_size > tline_size) {
 		tline_size = new_size + strlen(rest) + DEF_LINE_SIZE;
-		tline = (char *) realloc(tline, tline_size);
+		tline = realloc(tline, tline_size);
 		if (tline == NULL) {
 			efatal(gettext("OUT OF SPACE (ut9)"));
 		}
@@ -550,7 +550,7 @@ readcopy(register char *name, register char *tp)
 
 	if (new_size > tline_size) {
 		tline_size = new_size + DEF_LINE_SIZE;
-		tline = (char *) realloc(tline, tline_size);
+		tline = realloc(tline, tline_size);
 		if (tline == NULL) {
 			efatal(gettext("OUT OF SPACE (ut9)"));
 		}

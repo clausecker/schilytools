@@ -263,7 +263,7 @@ main(int argc, register char *argv[])
                                         nsedelim = p;
 				  }
                                 } else {
-                                        nsedelim = (char *) 0;
+                                        nsedelim = NULL;
                                 }
                                 break;
 			case 'z':
@@ -506,7 +506,7 @@ delta(char *file)
 		Cwd,
 		ifile ? ifile :
 			auxf(gpkt.p_file, 'g'),
-		(char *)0);
+		NULL);
 	Gin = xfopen(gfilename, O_RDONLY|O_BINARY);
 #ifdef	USE_SETVBUF
 	setvbuf(Gin, NULL, _IOFBF, VBUF_SIZE);
@@ -519,7 +519,7 @@ delta(char *file)
 	if (pp != NULL && pp->pf_cmrlist != NULL)
 		strlcpy(Cmrs, pp->pf_cmrlist, sizeof (Cmrs));
 
-	if (dodelt(&gpkt,&stats,(struct sid *) 0,0) == 0)
+	if (dodelt(&gpkt,&stats,NULL,0) == 0)
 		fmterr(&gpkt);
 
         if ((HADF) && !exists(auxf(gpkt.p_file,'p'))) {
@@ -1478,7 +1478,7 @@ after(struct packet *pkt, int n)
 				getline(pkt);
 			}
 			else {
-				putline(pkt, (char *)0);
+				putline(pkt, NULL);
 				break;
 			}
 		}
@@ -1857,7 +1857,7 @@ fixghash(struct packet *pkt, int ser)
 	struct packet	pk2;
 	struct stats	stats;
 
-	putline(pkt,(char *) 0);	/* Flush last unwritten line	*/
+	putline(pkt,NULL);	/* Flush last unwritten line	*/
 	fflush(pkt->p_xiop);		/* Flush stdio buffers		*/
 
 	sinit(&pk2, auxf(pkt->p_file,'x'), SI_OPEN|SI_FORCE);
@@ -1866,7 +1866,7 @@ fixghash(struct packet *pkt, int ser)
 	pk2.p_stdout = stderr;
 	pk2.p_cutoff = MAX_TIME;
 
-	if (dodelt(&pk2, &stats, (struct sid *) 0, 0) == 0)
+	if (dodelt(&pk2, &stats, NULL, 0) == 0)
 		fmterr(&pk2);
 	flushto(&pk2, EUSERTXT, FLUSH_NOCOPY);
 
@@ -1936,7 +1936,7 @@ setintr(void)
 	sigemptyset(&sa.sa_mask);
 	sa.sa_handler = intr;
 	sa.sa_flags = SA_RESTART;
-	(void) sigaction(SIGINT, &sa, (struct sigaction *)0);
+	(void) sigaction(SIGINT, &sa, NULL);
 #else
 #ifdef	HAVE_SIGSETMASK
 	struct sigvec	sv;
@@ -1944,7 +1944,7 @@ setintr(void)
 	sv.sv_mask = 0;
 	sv.sv_handler = intr;
 	sv.sv_flags = 0;
-	(void) sigvec(SIGINT, &sv, (struct sigvec *)0);
+	(void) sigvec(SIGINT, &sv, NULL);
 #else
 #ifdef	HAVE_SIGSET
 	sigset(SIGINT, intr);

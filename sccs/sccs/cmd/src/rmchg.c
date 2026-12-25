@@ -222,7 +222,7 @@ main(int argc, char *argv[])
                                         nsedelim = p;
                                    }
                                 } else {
-                                        nsedelim = (char *) 0;
+                                        nsedelim = NULL;
                                 }
                                 break;
 			case 'z':
@@ -614,7 +614,7 @@ rmchg(char *file)
 			;
 	}
 
-	flushline(&gpkt,(struct stats *) 0);
+	flushline(&gpkt,NULL);
 	
 	/* if z flag on and -fz exists on the sccs s.file 
 		verify the deleted cmrs and send message
@@ -809,7 +809,7 @@ esccmfdelt(struct packet *pkt)
 					else
 				 		{
 						 /* store the cmrnumber in a test table*/
-						 testcmr[n]=(char *)malloc((unsigned)strlen(holdptr[j]) +1);
+						 testcmr[n]=malloc((unsigned)strlen(holdptr[j]) +1);
 						 strcpy(testcmr[n++],holdptr[j]);
 						 numcmrs--;
 						 changed=1;
@@ -855,7 +855,7 @@ fredck(struct packet *pkt)
 		;
 	for(j=0;j<i;j++)
 	{
-		testcmr[j]=(char *)malloc((unsigned)strlen(mrhold[j]) + 1);
+		testcmr[j]=malloc((unsigned)strlen(mrhold[j]) + 1);
 		strcpy(testcmr[j],mrhold[j]);
 	}
 }
@@ -868,7 +868,7 @@ verif(char *test[], struct packet *pkt)
 	char *fred;
 	int i;
 	/* get the fred file name*/
-	if (!(fred=(char *)gf(pkt->p_sflags[CMFFLAG - 'a'])))
+	if (!(fred=gf(pkt->p_sflags[CMFFLAG - 'a'])))
 		fatal(gettext("No fred file found- see sccs administrator"));
 	/* check validity of values in test */
 	for(i=0;test[i];i++)
@@ -916,7 +916,7 @@ msg(char *app, char *name, char *cmrs, char *stats, char *sids, char *fred,
 		strlcpy(pname, name, sizeof (pname));
 	}
 	strlcpy(holdfred, fred, sizeof (holdfred));
-	ptr=(char *)strchr(holdfred,'.');
+	ptr=strchr(holdfred,'.');
 	*ptr = '\0';
 	 strlcat(holdfred, NOGETTEXT("source"), sizeof (holdfred));
 	 strlcpy(dir, holdfred, sizeof (dir));
@@ -949,8 +949,8 @@ testfred(char *cmr, char *fredfile)
 	{
 		char dcmr[50];
 		char *cmrh[2],*dcmrh[2];
-		cmrh[1] = (char *) NULL;
-		dcmrh[1] = (char *) NULL;
+		cmrh[1] = NULL;
+		dcmrh[1] = NULL;
 		cat(dcmr,NOGETTEXT("D"),cmr, (char *)0);
 		cmrh[0]=cmr;
 		dcmrh[0]=dcmr;

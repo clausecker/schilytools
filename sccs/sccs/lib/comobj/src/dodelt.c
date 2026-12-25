@@ -88,17 +88,14 @@ dodelt(register struct packet *pkt, struct stats *statp, struct sid *sidp,
 				    gettext(
 			"Time stamp later than current clock time (co10)\n"));
 			}
-			pkt->p_idel = (struct idel *)
-					fmalloc((unsigned) (n=((dt.d_serial+1)*
+			pkt->p_idel = fmalloc((unsigned) (n=((dt.d_serial+1)*
 					sizeof (*pkt->p_idel))));
 			zero((char *) pkt->p_idel,n);
-			pkt->p_apply = (struct apply *)
-					fmalloc((unsigned) (n=((dt.d_serial+1)*
+			pkt->p_apply = fmalloc((unsigned) (n=((dt.d_serial+1)*
 					sizeof (*pkt->p_apply))));
 			zero((char *) pkt->p_apply,n);
 			if (pkt->p_pgmrs != NULL) {
-				pkt->p_pgmrs = (char **)
-					fmalloc((unsigned) (n=((dt.d_serial+1)*
+				pkt->p_pgmrs = fmalloc((unsigned) (n=((dt.d_serial+1)*
 					sizeof (char *))));
 				zero((char *) pkt->p_pgmrs, n);
 			}
@@ -254,7 +251,7 @@ doixg(char *p, struct ixg **ixgp)
 	cnt = ip - v;
 	for (prevp = curp = (*ixgp); curp; curp = (prevp = curp)->i_next)
 		;
-	curp = (struct ixg *) fmalloc((unsigned)
+	curp = fmalloc((unsigned)
 		(sizeof (struct ixg) + (cnt-1)*sizeof (curp->i_ser[0])));
 	if (*ixgp == 0)
 		*ixgp = curp;

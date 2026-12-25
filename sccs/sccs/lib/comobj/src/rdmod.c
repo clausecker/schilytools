@@ -130,7 +130,7 @@ addq(struct packet *pkt, int ser, int keep, int iord, int user)
 	}
 	if ((cur != NULL) && (cur->q_sernum == ser))
 		fmterr(pkt);
-	q = (struct queue *)fmalloc(sizeof(*q));
+	q = fmalloc(sizeof(*q));
 	if (pkt->p_q == cur) {
 		pkt->p_q = q;
 	} else {

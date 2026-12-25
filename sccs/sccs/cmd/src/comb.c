@@ -312,11 +312,10 @@ static	int	idx;
 	if (exists(auxf(gpkt.p_file, 'p')))
 		fatal(gettext("p-file exists (cb1)"));
 
-	if (dodelt(&gpkt, &stats, (struct sid *) 0, 0) == 0)
+	if (dodelt(&gpkt, &stats, NULL, 0) == 0)
 		fmterr(&gpkt);
 
-	Cvec = (int *)
-		fmalloc((unsigned) (n = ((maxser(&gpkt)+1) * sizeof (*Cvec))));
+	Cvec = fmalloc((unsigned) (n = ((maxser(&gpkt)+1) * sizeof (*Cvec))));
 	zero((char *) Cvec, n);
 	Cnt = 0;
 

@@ -78,7 +78,7 @@ cmrcheck(char *cmr, char *appl)
 	while ((p[0] = strrchr (lcmr, ',')) != EMPTY) {
 		p[0]++;		/* Skip the ','. */
 		if (strlen (p[0]) != MAXLENCMR || sweep (SEQVERIFY, gf (appl), EMPTY,
-		  '\n', WHITE, 40, p, EMPTY, (char**) NULL, (int (*)(char *, int, char **)) NULL,
+		  '\n', WHITE, 40, p, EMPTY, NULL, (int (*)(char *, int, char **)) NULL,
 		  (int (*)(char **, char **, int)) NULL) != FOUND) {
 			fprintf (stdout, formatp, p[0]);
 			TR("Cmrcheck: return=1\n", NULL, NULL, NULL);
@@ -90,7 +90,7 @@ cmrcheck(char *cmr, char *appl)
 	TR("Cmrcheck: last entry\n", NULL, NULL, NULL);
 	p[0] = lcmr;						/* Last entry on the list. */
 	if (strlen (p[0]) != MAXLENCMR || sweep (SEQVERIFY, gf (appl), EMPTY, '\n',
-	  WHITE, 40, p, EMPTY, (char**) NULL, (int (*)(char *, int, char **)) NULL,
+	  WHITE, 40, p, EMPTY, NULL, (int (*)(char *, int, char **)) NULL,
 		(int (*)(char **, char **, int)) NULL)
 	  != FOUND) {
 		fprintf (stdout, formatp, p[0]);

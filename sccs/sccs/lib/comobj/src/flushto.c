@@ -72,5 +72,5 @@ flushto(register struct packet *pkt, register int ch, int put)
 		return;
 	}
 
-	putlline(pkt, (char *)0, 0);
+	putlline(pkt, NULL, 0);
 }

@@ -94,9 +94,9 @@ lockit(char *lockfile, int count, pid_t pid, char *uuname)
 	copy(lockfile, tempfile);
 	snprintf(uniqfilename, sizeof (uniqfilename),
 	    "%s/%ju.%s%jd", dname(tempfile),
-	    (UIntmax_t)pid, uuname, (Intmax_t)time((time_t *)0));
+	    (UIntmax_t)pid, uuname, (Intmax_t)time(NULL));
 	if (length(uniqfilename) >= PATH_MAX) {
-		uniq_nmbr = (int)pid + (int)time((time_t *)0);
+		uniq_nmbr = (int)pid + (int)time(NULL);
 		copy(lockfile, tempfile);
 		sprintf(uniqfilename, "%s/%X", dname(tempfile),
 		    uniq_nmbr&0xffffffff);
@@ -160,7 +160,7 @@ lockit(char *lockfile, int count, pid_t pid, char *uuname)
 		 * existing process on this host.
 		 * Wait in case that file is younger than 60 seconds.
 		 */
-		if ((ltime = time((time_t *)0) - Statbuf.st_mtime) < 60L) {
+		if ((ltime = time(NULL) - Statbuf.st_mtime) < 60L) {
 			if (ltime >= 0 && ltime < 60) {
 				(void) sleep((unsigned) (60 - ltime));
 			} else {
@@ -249,7 +249,7 @@ onelock(pid_t pid, char *uuname, char *lockfile)
 	 * makes the process ID in the lock file void, it seems that the in
 	 * core view of the file is sufficient for the integrity of the lock.
 	 */
-	otime = time((time_t *)0);
+	otime = time(NULL);
 	if ((fd = open(lockfile,
 		    O_WRONLY|O_CREAT|O_EXCL|O_BINARY, 0444)) >= 0) {
 		/*
@@ -267,7 +267,7 @@ onelock(pid_t pid, char *uuname, char *lockfile)
 		 * If the current lock file is not from us, allow to try again
 		 * to create the lock.
 		 */
-		if ((time((time_t *)0) - otime) > 2)
+		if ((time(NULL) - otime) > 2)
 			if (!mylock(lockfile, pid, uuname))
 				return (-1);
 		return (0);

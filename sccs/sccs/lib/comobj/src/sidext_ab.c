@@ -30,8 +30,7 @@ sidext_ab(register struct packet *pkt, struct deltab *dt, register char *asx)
 	NONBLANK(asx);
 	if (asx[0] == 's' && asx[1] == ' ') {
 		if (pkt->p_hash == 0) {
-			pkt->p_hash = (UInt16_t *)
-				fmalloc((unsigned) (n=((dt->d_serial+1)*
+			pkt->p_hash = fmalloc((unsigned) (n=((dt->d_serial+1)*
 				sizeof(UInt16_t))));
 			zero((char *) pkt->p_hash, n);
 		}

@@ -694,7 +694,7 @@ lineread(register int eof)
 
 		if ((used + nread) >= line_size) {
 			line_size += sizeof (buf);
-			line = (char *) realloc(line, line_size);
+			line = realloc(line, line_size);
 			if (line == NULL) {
 				efatal(gettext("OUT OF SPACE (ut9)"));
 			}

@@ -758,7 +758,7 @@ fgetl(char **linep, size_t *sizep, FILE *f)
 	line = *linep;
 	if (line_size == 0) {
 		line_size = DEF_LINE_SIZE;
-		line = (char *) malloc(line_size);
+		line = malloc(line_size);
 		if (line == NULL)
 			fatal(gettext("line too long (vc21)"));
 	}
@@ -778,7 +778,7 @@ fgetl(char **linep, size_t *sizep, FILE *f)
 			used = line_size - 1;
 
 			line_size += DEF_LINE_SIZE;
-			line = (char *) realloc(line, line_size);
+			line = realloc(line, line_size);
 			if (line == NULL)
 				fatal(gettext("line too long (vc21)"));
 		}

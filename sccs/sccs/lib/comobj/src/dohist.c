@@ -176,7 +176,7 @@ getcomments(void)
 	*/
 	FRSTR();
 
-	buffer = (char *)malloc(bufsiz);
+	buffer = malloc(bufsiz);
 	while ((c = getchar()) != EOF) {
 		if (c == '\n') {
 			if (buffer[cnt-1] == '\\') {
@@ -195,7 +195,7 @@ getcomments(void)
 		buffer[cnt++] = c;
 		if (cnt == bufsiz-1) {
 			bufsiz += BUFSIZ;
-			temp = (char *)malloc(bufsiz);
+			temp = malloc(bufsiz);
 			strncpy(temp,buffer,cnt);
 			free(buffer);
 			buffer = temp;
