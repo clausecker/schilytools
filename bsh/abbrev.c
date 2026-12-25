@@ -299,7 +299,7 @@ _ab_newnode(void)
 {
 	register abent_t	*new;
 
-	if ((new = (abent_t *)malloc(sizeof (abent_t))) == AB_NULL)
+	if ((new = malloc(sizeof (abent_t))) == AB_NULL)
 		raisecond(sn_no_mem, (long)"_ab_newnode");
 	new->ab_next = AB_NULL;
 	new->ab_push = AB_NULL;
@@ -491,7 +491,7 @@ _ab_close(register abent_t *np, abidx_t tab)
 			    !ab_inblock(tab, tp->ab_value))
 				free(tp->ab_value);
 			sp = tp->ab_push;	/* Save push ptr */
-			free((char *)tp);
+			free(tp);
 		} while ((tp = sp) != AB_NULL);	/* Use remembered push ptr */
 	}
 }
@@ -865,7 +865,7 @@ _ab_delete(register abent_t *np, abidx_t tab, int aflags)
 				np->ab_value = op->ab_value; /* Pop top entry */
 				np->ab_flags = op->ab_flags;
 				np->ab_push = op->ab_push;
-				free((char *)op);
+				free(op);
 			} while (np->ab_push && (aflags & AB_POPALL));
 		}
 
@@ -987,8 +987,8 @@ ab_list(abidx_t tab, register char *pattern, FILE_p f, int aflags)
 
 #ifndef	BOURNE_SHELL
 		patlen = strlen(pattern);
-		aux = (int *)malloc((size_t)patlen * sizeof (int));
-		state = (int *)malloc((size_t)(patlen+1) * sizeof (int));
+		aux = malloc((size_t)patlen * sizeof (int));
+		state = malloc((size_t)(patlen+1) * sizeof (int));
 		alt = patcompile((unsigned char *)pattern, patlen, aux);
 		if (alt) {
 			ok = _ab_match(_ab_down(tab)->at_ent,
@@ -996,12 +996,12 @@ ab_list(abidx_t tab, register char *pattern, FILE_p f, int aflags)
 			fflush(f);
 		} else {
 			berror("%s", ebadpattern);
-			free((char *)aux);
-			free((char *)state);
+			free(aux);
+			free(state);
 			return (FALSE);
 		}
-		free((char *)aux);
-		free((char *)state);
+		free(aux);
+		free(state);
 #else
 		ok = _ab_match(_ab_down(tab)->at_ent,
 				f, aflags, pattern, aux, alt, state);

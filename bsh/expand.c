@@ -75,7 +75,7 @@ save_base(register char *s, register char *endptr)
 	register char	*r;
 
 	tmp = malloc((size_t)(endptr-s+1));
-	if (tmp == (char *)NULL)
+	if (tmp == NULL)
 		return (tmp);
 	for (r = tmp; s < endptr; )
 		*r++ = *s++;
@@ -101,14 +101,14 @@ mklist(Tnode *l)
 	register Tnode	*l1;
 	register Argvec	*vp;
 
-	if (l == (Tnode *)NULL)
-		return ((Tnode *)NULL);
+	if (l == NULL)
+		return (NULL);
 
 	ac = listlen(l);
 	vp = allocvec(ac);
-	if (vp == (Argvec *)NULL) {
+	if (vp == NULL) {
 		freetree(l);
-		return ((Tnode *)NULL);
+		return (NULL);
 	}
 	vp->av_ac = ac;
 	for (l1 = l, p = &vp->av_av[0]; --ac >= 0; ) {
@@ -124,7 +124,7 @@ mklist(Tnode *l)
 		l1->tn_left.tn_str = *p++;
 		l1 = l1->tn_right.tn_node;
 	}
-	free((char *)vp);
+	free(vp);
 	return (l);
 }
 
@@ -305,13 +305,13 @@ exp(char *n, int i, Tnode *l, BOOL patm)
 
 		aux = malloc((size_t)patlen*(sizeof (int)));
 		state = malloc((size_t)(patlen+1)*(sizeof (int)));
-		if (aux == (int *)NULL || state == (int *)NULL)
+		if (aux == NULL || state == NULL)
 			goto cannot;
 		if ((alt = patcompile((unsigned char *)dp, patlen, aux)) == 0 &&
 		    patlen != 0) {
 			EDEBUG(("Bad pattern\n"));
-			free((char *)aux);
-			free((char *)state);
+			free(aux);
+			free(state);
 			return (l1);
 		}
 	} else {			/* Non-pattern matching variant */
@@ -329,8 +329,8 @@ exp(char *n, int i, Tnode *l, BOOL patm)
 	}
 
 	dir = save_base(n, dp);		/* get dirname part */
-	if (dir == (char *)NULL ||
-	    (dirp = lopendir(dp == n ? "." : dir)) == (DIR *)NULL)
+	if (dir == NULL ||
+	    (dirp = lopendir(dp == n ? "." : dir)) == NULL)
 		goto cannot;
 
 	EDEBUG(("dir: '%s' match: '%.*s'\n", dp == n?".":dir, patlen, dp));
@@ -424,11 +424,11 @@ cannot:
 	if (dir)
 		free(dir);
 	if (aux)
-		free((char *)aux);
+		free(aux);
 	if (state)
-		free((char *)state);
+		free(state);
 
-	if (rescan > 0 && l1 != (Tnode *)NULL) {
+	if (rescan > 0 && l1 != NULL) {
 		for (alt = rescan; --alt >= 0; ) {
 			register Tnode	*l2;
 
@@ -451,9 +451,9 @@ EXPORT Tnode *
 expand(char *s)
 {
 	if (!any_match(s))
-		return ((Tnode *)NULL);
+		return (NULL);
 	else
-		return (mklist(exp(s, 0, (Tnode *)NULL, TRUE)));
+		return (mklist(exp(s, 0, NULL, TRUE)));
 }
 
 /*
@@ -462,7 +462,7 @@ expand(char *s)
 EXPORT Tnode *
 bexpand(char *s)
 {
-	return (mklist(exp(s, 0, (Tnode *)NULL, FALSE)));
+	return (mklist(exp(s, 0, NULL, FALSE)));
 }
 
 #ifdef	HAVE_FCHDIR
@@ -524,7 +524,7 @@ lopendir(char *name)
 	DIR	*ret = NULL;
 
 	if ((ret = opendir(name)) == NULL && geterrno() != ENAMETOOLONG)
-		return ((DIR *)NULL);
+		return (NULL);
 
 #ifdef	HAVE_FCHDIR
 	if (ret)
@@ -533,7 +533,7 @@ lopendir(char *name)
 	fd = bsh_hop_dirs(name, &p);
 	if ((dfd = openat(fd, p, O_RDONLY|O_DIRECTORY|O_NDELAY)) < 0) {
 		close(fd);
-		return ((DIR *)NULL);
+		return (NULL);
 	}
 	close(fd);
 	ret = fdopendir(dfd);

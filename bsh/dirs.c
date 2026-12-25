@@ -130,7 +130,7 @@ pop_dir(register int offset)
 		dirs = d->tn_right.tn_node;
 	else
 		prev->tn_right.tn_node = d->tn_right.tn_node;
-	free((char *) d);
+	free(d);
 	return (name);
 }
 

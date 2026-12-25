@@ -135,8 +135,8 @@ wait3(int *status, int options, struct rusage *rusage)
 	struct tms	tms_start;
 
 	if (rusage)
-		memset((void *)rusage, 0, sizeof (struct rusage));
-	memset((void *)&info, 0, sizeof (siginfo_t));
+		memset(rusage, 0, sizeof (struct rusage));
+	memset(&info, 0, sizeof (siginfo_t));
 
 #ifndef	HAVE_SI_UTIME
 	times(&tms_start);

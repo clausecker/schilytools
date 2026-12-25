@@ -260,7 +260,7 @@ pretty_string(register Uchar *s)
 
 	len = 3 *(unsigned)strlen((char *)s) + 1;
 	if (len > sizeof (buf))
-		s1 = str = (Uchar *)malloc(len);
+		s1 = str = malloc(len);
 
 	if (s1 == 0) {
 		len = sizeof (buf);

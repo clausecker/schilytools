@@ -262,13 +262,13 @@ ev_inc(void)
 {
 	char	**nevarray;
 
-	if (evarray == (char **)NULL) {
-		nevarray = (char **)malloc(EVAINC*sizeof (char *));
+	if (evarray == NULL) {
+		nevarray = malloc(EVAINC*sizeof (char *));
 	} else {
-		nevarray = (char **)realloc(evarray,
+		nevarray = realloc(evarray,
 					(evasize+EVAINC)*sizeof (char *));
 	}
-	if (nevarray == (char **)NULL) {
+	if (nevarray == NULL) {
 		berror("%s", sn_no_mem);
 		return;
 	}
@@ -369,7 +369,7 @@ EXPORT void
 initprompt(void)
 {
 	ev_insert(concat(promptname, eql, hostname, hostname[0] ? " " : nullstr,
-				geteuid() ? user : "admin", "> ", (char *)NULL));
+				geteuid() ? user : "admin", "> ", NULL));
 #ifdef	INTERACTIVE
 	ev_insert(concat(prompt2name, eql, MOREPROMPT, (char *)NULL));
 #else	/* INTERACTIVE */

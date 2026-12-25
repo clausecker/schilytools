@@ -86,8 +86,8 @@ extern BOOL	noslash;
 extern char	*inithome;
 extern pid_t	lastbackgrnd;
 
-LOCAL fstream	*instrm = (fstream *) NULL;	/* Alias expanded input fstream */
-LOCAL fstream	*rawstrm = (fstream *) NULL;	/* Unexpanded input fstream */
+LOCAL fstream	*instrm = NULL;	/* Alias expanded input fstream */
+LOCAL fstream	*rawstrm = NULL;	/* Unexpanded input fstream */
 LOCAL int	qlevel = 0;			/* Current quoting level */
 LOCAL int	dqlevel = 0;			/* Current double quoting level */
 LOCAL int	xqlevel = 0;			/* At the begin of "" quoting */
@@ -239,7 +239,7 @@ ungetch(int c)
 EXPORT char *
 nextline(void)
 {
-	return (make_line(f_nextch, (void *)0));
+	return (make_line(f_nextch, NULL));
 }
 
 /*
@@ -254,7 +254,7 @@ setinput(FILE *f)
 	/*
 	 * The raw fstream contains the unprocessed input.
 	 */
-	if (rawstrm == (fstream *) NULL)
+	if (rawstrm == NULL)
 		rawstrm = mkfstream(f, (fstr_fun)0, readchar, (fstr_efun)berror);
 	else
 		f = fssetfile(rawstrm, f);
@@ -262,7 +262,7 @@ setinput(FILE *f)
 	/*
 	 * The secondary fstream is a store for the processed input.
 	 */
-	if (instrm == (fstream *) NULL)			/* Pfusch in fsgetc */
+	if (instrm == NULL)			/* Pfusch in fsgetc */
 		instrm = mkfstream((FILE *) rawstrm, f_input_expand, (fstr_rfun)0,
 							(fstr_efun)berror);
 	qlevel = 0;
@@ -284,7 +284,7 @@ sclearerr(void)
 EXPORT void
 pushline(char *s)
 {
-	if (s && rawstrm != (fstream *) NULL) {
+	if (s && rawstrm != NULL) {
 		fspushcha(rawstrm, delim);
 		fspushstr(rawstrm, s);
 	}

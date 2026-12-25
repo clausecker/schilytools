@@ -86,7 +86,7 @@ int	do_status	= 0;		/* for recognition of readaccess error */
 pid_t	mypid		= 0;
 pid_t	opgrp		= 0;
 pid_t	mypgrp		= 0;
-Tnode	*lastcmd	= (Tnode *)NULL; /* Used by ancient #e command */
+Tnode	*lastcmd	= NULL; /* Used by ancient #e command */
 BOOL	noslash		= FALSE;	/* Used for restrictions */
 char	*user		= NULL;		/* Used for ~ Expansion  */
 char	*hostname	= NULL;
@@ -101,18 +101,18 @@ int	history		= 0;
 #endif
 
 int	vac		= 0;
-/*char	* const *vav	= (char * const *)NULL;*/
-char	**vav		= (char **)NULL;
-FILE	*cmdfp		= (FILE *) NULL;
+/*char	* const *vav	= NULL;*/
+char	**vav		= NULL;
+FILE	*cmdfp		= NULL;
 FILE	*gstd[3];
-char	**evarray	= (char **) NULL;
+char	**evarray	= NULL;
 unsigned evasize	= 0;
 int	evaent		= 0;
 char	*initav0	= NULL;
 
 BOOL	firstsh = FALSE;
 char	*inithome = NULL;
-FILE	*protfile = (FILE *)NULL;	/* output file for consprot */
+FILE	*protfile = NULL;	/* output file for consprot */
 
 LOCAL	int	prompterrs	= 0;	/* no errors on stderr jet */
 
@@ -250,7 +250,7 @@ proton_off(int sig)
 	signal(PROTSIG, proton_off);
 	if (protfile) {
 		fclose(protfile);
-		protfile = (FILE *) NULL;
+		protfile = NULL;
 	} else {
 		sprintf(protfname, "%s.%ld", tmpname, (long)mypid);
 		protfile = fileopen(protfname, for_wca);
@@ -431,7 +431,7 @@ error  No function to set uid available
 	if (!no_closeflg)
 		close_other_files(gstd);
 
-	setinput((FILE *) NULL);		/* Create input stream */
+	setinput(NULL);		/* Create input stream */
 	gabbrevs = getgfile();			/* Get .globals file name */
 	inithome = concat(getcurenv(homename), (char *)NULL);
 
@@ -510,7 +510,7 @@ dofile(char *s, abidx_t tab, int flag, FILE *std[], BOOL jump)
 #ifdef DEBUG
 	fprintf(stderr, "dofile(%s,%d,..%sjump) ", s, tab, jump?nullstr:"no");
 #endif
-	if ((fd = fileopen(s, for_read)) != (FILE *) NULL) {
+	if ((fd = fileopen(s, for_read)) != NULL) {
 #ifdef DEBUG
 		fprintf(stderr, "(ok)\n");
 		fflush(stderr);
@@ -553,7 +553,7 @@ doopen(FILE *fd, char *s, abidx_t tab, int flag, FILE *std[], BOOL jump)
 	ssave = sflg;
 	sflg = FALSE;
 	process(fd, flag, std, jump);
-	cmdfp = (FILE *)NULL;
+	cmdfp = NULL;
 	cmdfname = NULL;
 	deftab = savetab;
 	prflg = prsave;		/* process setzt prflg  um */
@@ -884,7 +884,7 @@ gargs(int ac, char *const *av, char *opts, int *no_i2flg, int *no_gaflg,
 		be_fast, be_xfast, no_closeflg, qflg, hflg, prversion);
 #endif
 	if (hflg)
-		bshusage(FALSE, fbasename(initav0), (char *) NULL);
+		bshusage(FALSE, fbasename(initav0), NULL);
 	if (prversion) {
 		extern	int	MVERSION;
 		extern	int	mVERSION;

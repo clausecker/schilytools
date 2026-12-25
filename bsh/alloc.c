@@ -240,12 +240,12 @@ typedef struct space {
 #define	MAXINC		8192
 
 
-LOCAL	SPACE	*heapbeg	= (SPACE *)NULL;
-LOCAL	SPACE	*heapend	= (SPACE *)NULL;
-LOCAL	SPACE	*high		= (SPACE *)NULL;
+LOCAL	SPACE	*heapbeg	= NULL;
+LOCAL	SPACE	*heapend	= NULL;
+LOCAL	SPACE	*high		= NULL;
 
-LOCAL	SPACE	avail		= { (SPACE *)NULL, (SPACE *)NULL};
-LOCAL	SPACE	last		= { (SPACE *)NULL, (SPACE *)NULL};
+LOCAL	SPACE	avail		= { NULL, NULL};
+LOCAL	SPACE	last		= { NULL, NULL};
 
 LOCAL	size_t	meminc		= FIRSTINC;
 #ifdef	CHECKFREE
@@ -359,11 +359,11 @@ _extcor(register size_t size)
 		meminc = FIRSTINC;
 		newend = (SPACE *)((char *)oldend + meminc);
 		if (brk((char *)newend) == -1)
-			return ((SPACE *)NULL);
+			return (NULL);
 		else
 			heapend = newend;
 #else
-		return ((SPACE *)NULL);
+		return (NULL);
 #endif
 	} else {
 		heapend = newend;
@@ -384,7 +384,7 @@ init(void)
 	size_t	inc	= 0;
 	size_t	pgsize	= 0;
 
-	if (heapbeg != (SPACE *)NULL)
+	if (heapbeg != NULL)
 		return (high);
 
 #ifdef	_SC_PAGESIZE
@@ -392,11 +392,11 @@ init(void)
 #else
 	pgsize = getpagesize();
 #endif
-	heapbeg = heapend = (SPACE *)sbrk((Intptr_t)0);
+	heapbeg = heapend = sbrk((Intptr_t)0);
 	if (!maligned(heapbeg)) {	/* Should never happen		*/
 		heapbeg = heapend = (SPACE *)malign(heapbeg);
 		if (brk((char *)heapbeg) == -1)
-			return ((SPACE *)NULL);
+			return (NULL);
 	}
 	if (pgsize > 0) {
 		inc = pgsize - ((UIntptr_t)heapbeg) % pgsize;
@@ -404,7 +404,7 @@ init(void)
 			inc += pgsize;
 		meminc = 1;		/* damit _extcor() nicht aufrundet */
 	}
-	if ((high = avail.sfree = last.sfree = _extcor(inc)) != (SPACE *)NULL)
+	if ((high = avail.sfree = last.sfree = _extcor(inc)) != NULL)
 		high->snext = high->sfree = heapend;
 	if (pgsize > 0)
 		meminc = pgsize;
@@ -522,7 +522,7 @@ frext(size_t size)
 	register	SPACE	*new;
 	register	SPACE	*prev;
 
-	if ((new = _extcor(size)) == (SPACE *)NULL)
+	if ((new = _extcor(size)) == NULL)
 		return (FALSE);
 
 	new->snext = heapend;
@@ -532,10 +532,10 @@ frext(size_t size)
 	last.sfree = prev;
 #ifdef	XADEBUG
 	prev = (struct space *)((char *)new->snext-2*sizeof (struct space *));
-	prev->snext = (struct space *)0x12345678;
+	prev->snext = NULLx12345678;
 	prev->sfree = (struct space *)chunksize(new);
 #endif
-	(void) free((char *)&new->store);
+	(void) free(&new->store);
 	return (TRUE);
 }
 
@@ -711,8 +711,8 @@ malloc(register size_t size)
 			size_t	xsize = size;
 #endif
 
-	if (heapbeg == (SPACE *)NULL) {
-		if (init() == (SPACE *)NULL) {
+	if (heapbeg == NULL) {
+		if (init() == NULL) {
 #ifdef			MEMRAISE
 			if (raisenomem)
 				raisecond(nomem, 0L);
@@ -729,7 +729,7 @@ malloc(register size_t size)
 	 * die von auszen gewuenschte Speichermenge + der Anteil in
 	 * struct space der vor space->store liegt.
 	 */
-	size = max(size, sizeof (new->store)) + (UIntptr_t)&((SPACE *)0)->store;
+	size = max(size, sizeof (new->store)) + (UIntptr_t)&(NULL)->store;
 #ifdef	XADEBUG
 #ifdef	ALWAYS_55
 	/*
@@ -970,10 +970,10 @@ adbgmark(register SPACE *this, size_t xsize)
 	register	SPACE	*new;
 
 	new = (struct space *)((char *)this->snext-2*sizeof (struct space *));
-	new->snext = (struct space *)0x12345678;
+	new->snext = NULLx12345678;
 	new->sfree = (struct space *)xsize;
 	if (chunksize(this) >
-		(xsize + (size_t)&((SPACE *)0)->store
+		(xsize + (size_t)&(NULL)->store
 		+ 2*sizeof (struct space *)))
 		((char *)&this->store)[xsize] = 0x55;
 	this->file = "<unknown-file>";
@@ -990,9 +990,9 @@ aisdamaged(register SPACE *this)
 	if (next < heapbeg || next > heapend)
 		return (TRUE);
 
-	return ((next->snext != (struct space *)0x12345678) ||
+	return ((next->snext != NULLx12345678) ||
 			(chunksize(this) >
-			((size_t)next->sfree + (size_t)&((SPACE *)0)->store
+			((size_t)next->sfree + (size_t)&(NULL)->store
 			+ 2*sizeof (struct space *)) &&
 			((char *)&this->store)[(long)next->sfree] != 0x55));
 }

@@ -987,7 +987,7 @@ free_line(register HISTPTR p)
 {
 	p->h_flags = 0;
 	free(p->h_line);
-	free((char *)p);
+	free(p);
 }
 
 /*
@@ -998,7 +998,7 @@ mktmp(void)
 {
 	register HISTPTR	tmp;
 
-	tmp = (HISTPTR)malloc(sizeof (_HISTPTR));
+	tmp = malloc(sizeof (_HISTPTR));
 	if (tmp == NULL)
 		return (tmp);
 	tmp->h_prev = tmp->h_next = NULL;
@@ -1023,7 +1023,7 @@ hold_line(register HISTPTR p)
 {
 	register HISTPTR	tmp;
 
-	tmp = (HISTPTR)malloc(sizeof (_HISTPTR));
+	tmp = malloc(sizeof (_HISTPTR));
 	if (tmp == NULL)
 		return (tmp);
 	tmp->h_prev = p->h_prev;
@@ -1094,7 +1094,7 @@ remove_line(register HISTPTR p)
 		 * Only free it if not claimed by a temporary pointer.
 		 */
 		free(p->h_line);
-		free((char *)p);
+		free(p);
 	}
 	if (lp)
 		lp->h_next = np;
@@ -1151,7 +1151,7 @@ append_wline(wchar_t *linep, unsigned len, unsigned pos)
 		return;
 	if (no_lines == histlen)
 		remove_line(first_line);
-	p = (HISTPTR)malloc(sizeof (_HISTPTR));
+	p = malloc(sizeof (_HISTPTR));
 	if (p == NULL)
 		return;
 	lp = malloc(len * sizeof (*lp));
@@ -1377,10 +1377,10 @@ match(HISTPTR cur_line, register wchar_t *pattern, register BOOL up)
 
 	if (pattern) {
 		patlen = wcslen(pattern);
-		aux = (int *)malloc((size_t)patlen * sizeof (int));
+		aux = malloc((size_t)patlen * sizeof (int));
 		if (aux == NULL)
 			return ((HISTPTR) NULL);
-		state = (int *)malloc((size_t)(patlen+1) * sizeof (int));
+		state = malloc((size_t)(patlen+1) * sizeof (int));
 		if (state == NULL) {
 			free(aux);
 			return ((HISTPTR) NULL);
@@ -1397,8 +1397,8 @@ match(HISTPTR cur_line, register wchar_t *pattern, register BOOL up)
 					hp = hp->h_next;
 			}
 		}
-		free((char *)aux);
-		free((char *)state);
+		free(aux);
+		free(state);
 	}
 	if (!hp) {
 		if (!alt)
@@ -1775,7 +1775,7 @@ xp_tilde(char *ns, int *delp)
 			return (0);
 		if (delp)
 			*delp = dels;
-		return (towcs((wchar_t *)NULL, 0, ep, -1));
+		return (towcs(NULL, 0, ep, -1));
 	}
 	dels = strlen(ns) + 1;
 
@@ -1785,7 +1785,7 @@ xp_tilde(char *ns, int *delp)
 		return (0);
 	if (delp)
 		*delp = dels;
-	return (towcs((wchar_t *)NULL, 0, pw->pw_dir, -1));
+	return (towcs(NULL, 0, pw->pw_dir, -1));
 }
 
 /*
@@ -1907,7 +1907,7 @@ again:
 	if (np->tn_right.tn_node)
 		multi++;
 					/* wp = first from list	 */
-	wp = towcs((wchar_t *)NULL, 0, np->tn_left.tn_str, -1);
+	wp = towcs(NULL, 0, np->tn_left.tn_str, -1);
 	if (wp == NULL)
 		goto out;
 	p2 = wp;
@@ -1921,17 +1921,17 @@ again:
 	if (p2)				/* If we found a slash		    */
 		xlen = p2 - wp + 1;	/* start right to slash		    */
 	p2 = NULL;
-	for (l1 = np; l1 != (Tnode *)NULL; l1 = l1->tn_right.tn_node) {
+	for (l1 = np; l1 != NULL; l1 = l1->tn_right.tn_node) {
 		if (l1->tn_right.tn_node == NULL) {
 			/*
 			 * Last in list for max. differences to
 			 * compare with first one.
 			 */
-			p2 = towcs((wchar_t *)NULL, 0, l1->tn_left.tn_str, -1);
+			p2 = towcs(NULL, 0, l1->tn_left.tn_str, -1);
 		}
 		if (show) {
 			wchar_t	*p;
-			p = towcs((wchar_t *)NULL, 0, l1->tn_left.tn_str, -1);
+			p = towcs(NULL, 0, l1->tn_left.tn_str, -1);
 			if (p) {
 				writews(&p[xlen]);
 				writes(" ");
@@ -2036,7 +2036,7 @@ exp_files(register wchar_t **lpp, register wchar_t *cp, unsigned *lenp,
 			*lpp = new_line(*lpp, *lenp, *maxlenp);
 			if (*lpp == NULL) {
 				free(p);
-				return ((wchar_t *)NULL);
+				return (NULL);
 			}
 			cp = *lpp + diff;
 		}
@@ -2200,7 +2200,7 @@ sget_line(void)
 	}
 	lp = tmp_line->h_line;
 	append_hline(lp, tmp_line->h_len);
-	free((char *)tmp_line);
+	free(tmp_line);
 	return (lp);
 }
 

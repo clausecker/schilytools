@@ -255,7 +255,7 @@ map_init(void)
 	mp_init = FALSE;
 	init_mapstream();
 	init_cursor_maps();
-	if ((f = fileopen(mapfname, for_read)) == (FILE *)NULL) {
+	if ((f = fileopen(mapfname, for_read)) == NULL) {
 		if (geterrno() == ENOENT)
 			goto fallback;
 #ifdef	BSH
@@ -434,12 +434,12 @@ _add_map(register Uchar *mn, Uchar *ms, char *comment)
 	/*
 	 * First create and init new map node.
 	 */
-	tn = (smap_t *)malloc(sizeof (*tn));
-	if (tn == (smap_t *)NULL)
+	tn = malloc(sizeof (*tn));
+	if (tn == NULL)
 		return (FALSE);
 #ifdef	__support_null__
-	*movebytes((char *)mn, (char *)tn->m_from, M_NAMELEN) = '\0';
-	*movebytes((char *)ms, (char *)tn->m_to, M_STRINGLEN) = '\0';
+	*movebytes(mn, tn->m_from, M_NAMELEN) = '\0';
+	*movebytes(ms, tn->m_to, M_STRINGLEN) = '\0';
 #else
 	strlcpy((char *)tn->m_from, (char *)mn, sizeof (tn->m_from));
 	strlcpy((char *)tn->m_to,   (char *)ms, sizeof (tn->m_to));
@@ -451,17 +451,17 @@ _add_map(register Uchar *mn, Uchar *ms, char *comment)
 	} else {
 		tn->m_comment = NULL;
 	}
-	tn->m_next = (smap_t *)NULL;
+	tn->m_next = NULL;
 
 	if (++maptab[*mn] > 254) {		/* Too many Entrys */
 		if (tn->m_comment)
 			free(tn->m_comment);
-		free((char *)tn);
+		free(tn);
 		maptab[*mn]--;
 		return (FALSE);
 	}
 
-	if (first_map == (smap_t *)NULL) {
+	if (first_map == NULL) {
 		first_map = tn;
 		return (TRUE);
 	}
@@ -471,7 +471,7 @@ _add_map(register Uchar *mn, Uchar *ms, char *comment)
 	 */
 	np = last = first_map;
 	for (; ; np = np->m_next) {
-		if (np == (smap_t *)NULL) {
+		if (np == NULL) {
 			/*
 			 * Append to end of list
 			 */
@@ -487,7 +487,7 @@ _add_map(register Uchar *mn, Uchar *ms, char *comment)
 			 */
 			if (tn->m_comment)
 				free(tn->m_comment);
-			free((char *)tn);
+			free(tn);
 			maptab[*mn]--;
 			return (FALSE);
 		}
@@ -528,12 +528,12 @@ _del_map(register char *mn)
 		first_map = np->m_next;
 		if (np->m_comment)
 			free(np->m_comment);
-		free((char *)np);
+		free(np);
 		maptab[(Uchar) *mn]--;
 		return (TRUE);
 	}
 	for (; ; np = np->m_next) {
-		if (np->m_next == (smap_t *)NULL) {
+		if (np->m_next == NULL) {
 #ifdef	BSH
 			berror("'%s' not found", mn);
 			ex_status = 1;
@@ -551,7 +551,7 @@ _del_map(register char *mn)
 			np->m_next = np->m_next->m_next;
 			if (tn->m_comment)
 				free(tn->m_comment);
-			free((char *)tn);
+			free(tn);
 			maptab[(Uchar) *mn]--;
 			return (TRUE);
 		}
@@ -625,7 +625,7 @@ writeerr("getm %d", c);
 	for (i = 0; i < M_NAMELEN; i++) {
 		*cp = '\0';
 		for (; ; tn = tn->m_next) {
-			if (tn == (smap_t *)NULL) {
+			if (tn == NULL) {
 				pushmap(&name[1], cp - &name[1]);
 				return (NULL);
 			}
@@ -852,7 +852,7 @@ pretty_string(register Uchar *s)
 
 	len = 3 *(unsigned)strlen((char *)s) + 1;
 	if (len > sizeof (buf))
-		s1 = str = (Uchar *)malloc(len);
+		s1 = str = malloc(len);
 
 	if (s1 == 0) {
 		len = sizeof (buf);

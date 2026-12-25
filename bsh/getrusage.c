@@ -63,7 +63,7 @@ getrusage(int who, struct rusage *rusage)
 #endif
 
 	if (rusage)
-		fillbytes((void *)rusage, sizeof (struct rusage), 0);
+		fillbytes(rusage, sizeof (struct rusage), 0);
 
 #if	defined(PIOCUSAGE) || _STRUCTURED_PROC == 1
 #define	DID_RUSAGE

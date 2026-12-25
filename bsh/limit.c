@@ -187,7 +187,7 @@ blimit(register Argvec *vp, FILE *std[], int flag)
 				printlimit(std, limit, &lim);
 		}
 	} else if (vp->av_ac >= 2) {
-		if ((limit = limwhich(std, vp->av_av[1])) == (LIMIT *)NULL)
+		if ((limit = limwhich(std, vp->av_av[1])) == NULL)
 			return;
 		if (!getlimit(std, limit, &lim))
 			return;
@@ -215,14 +215,14 @@ limwhich(FILE *std[], char *s)
 {
 	register int	i;
 	register LIMIT	*limit;
-	register LIMIT	*flimit	= (LIMIT *)NULL;
+	register LIMIT	*flimit	= NULL;
 	register BOOL	found	= FALSE;
 
 	for (i = 0, limit = limits; i < nlimits; i++, limit++) {
 		if (strbeg(s, limit->l_name)) {
 			if (found) {
 				fprintf(std[2], "%s\n", eambiguous);
-				return ((LIMIT *)NULL);
+				return (NULL);
 			}
 			flimit = limit;
 			found = TRUE;
@@ -232,7 +232,7 @@ limwhich(FILE *std[], char *s)
 		return (flimit);
 	fprintf(std[2], "No such limit.\n");
 	ex_status = 1;
-	return ((LIMIT *) NULL);
+	return (NULL);
 }
 
 LOCAL BOOL
@@ -352,7 +352,7 @@ setrlimit(int which, struct rlimit *limp)
 EXPORT void
 inittime(void)
 {
-	gettimeofday(&starttime, (struct timezone *)0);
+	gettimeofday(&starttime, NULL);
 
 #ifdef	_SC_PAGESIZE
 	pagesize = sysconf(_SC_PAGESIZE)/1024;
@@ -366,7 +366,7 @@ inittime(void)
 EXPORT void
 setstime(void)
 {
-	gettimeofday(&pt, (struct timezone *)0);
+	gettimeofday(&pt, NULL);
 }
 
 EXPORT void
@@ -411,7 +411,7 @@ btime(register Argvec *vp, FILE *std[], int flag)
 
 	if (vp->av_ac == 1) {
 		getrusage(RUSAGE_SELF, &rusage);
-/*		gettimeofday(&stoptime, (struct timezone *)0);*/
+/*		gettimeofday(&stoptime, NULL);*/
 		prtm(std, &rusage, &starttime);
 
 		getrusage(RUSAGE_CHILDREN, &rusage);
@@ -458,7 +458,7 @@ prtm(FILE *std[], register struct rusage *prusage,
 	long	tics;
 	struct	timeval	stoptime;
 
-	gettimeofday(&stoptime, (struct timezone *)0);
+	gettimeofday(&stoptime, NULL);
 	sec = stoptime.tv_sec - stt->tv_sec;
 	usec = stoptime.tv_usec - stt->tv_usec;
 	tmsec = sec * 1000 + usec/1000;

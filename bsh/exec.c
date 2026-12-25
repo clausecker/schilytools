@@ -93,7 +93,7 @@ execute(register Tnode *cmd, int flag, FILE *std[])
 	if (nflg)			/* Parse only */
 		return (0);
 
-	while (cmd != (Tnode *) NULL && (ntype(cmd) == '&' || ntype(cmd) == ';')) {
+	while (cmd != NULL && (ntype(cmd) == '&' || ntype(cmd) == ';')) {
 		newflag = flag;
 		/*
 		 * Wird das SUBSH flag gebraucht???
@@ -136,7 +136,7 @@ execute(register Tnode *cmd, int flag, FILE *std[])
 LOCAL void
 doverbose(Tnode *cmd)
 {
-	if (cmd != (Tnode *)NULL) {
+	if (cmd != NULL) {
 		fprintf(stderr, "{ ");
 		printtree(stderr, cmd);
 		fprintf(stderr, "}\n");
@@ -147,7 +147,7 @@ doverbose(Tnode *cmd)
 LOCAL void
 doprot(Tnode *cmd)
 {
-	if (cmd != (Tnode *)NULL) {
+	if (cmd != NULL) {
 		lseek(fdown(protfile), (off_t)0, SEEK_END);
 		printtree(protfile, cmd);
 		fprintf(protfile, "%s", nl);
@@ -175,7 +175,7 @@ econd(register Tnode *cmd, int flag, FILE *std[])
 		pid_t	child;
 
 	DBG("econd", cmd);
-	if (cmd != (Tnode *) NULL &&
+	if (cmd != NULL &&
 		    (ntype(cmd) == ANDP || ntype(cmd) == ORP) && (flag & ASYNC)) {
 		if ((child = shfork(flag)) != 0) {
 			if (child < 0) {
@@ -191,7 +191,7 @@ econd(register Tnode *cmd, int flag, FILE *std[])
 		}
 	}
 
-	while (!stop && cmd != (Tnode *) NULL &&
+	while (!stop && cmd != NULL &&
 		    (ntype(cmd) == ANDP || ntype(cmd) == ORP)) {
 		i = efilter(cmd->tn_left.tn_node, flag, std);
 		if (i) {
@@ -232,7 +232,7 @@ efilter(register Tnode *cmd, int flag, register FILE *std[])
 	register int	i;
 
 	DBG("efilter", cmd);
-	if (cmd == (Tnode *) NULL)
+	if (cmd == NULL)
 		return (0);
 #ifdef	JOBCONTROL
 /*	pgrp = mypid;*/
@@ -251,11 +251,11 @@ efilter(register Tnode *cmd, int flag, register FILE *std[])
 #endif	/* JOBCONTROL */
 	for (i = 0; i < 3; i++)
 		nstd[i] = std[i];			/* Copy stdin/stdout/stderr */
-	pf = (FILE *) NULL;				/* No input from pipe input */
+	pf = NULL;				/* No input from pipe input */
 	while (ntype(cmd) == '|' || ntype(cmd) == ERRPIPE) {
 		if (fpipe(pipef) == 0) {
 			berror(ecantcreate, pipename, errstr(geterrno()));
-			if (pf != (FILE *) NULL)
+			if (pf != NULL)
 				fclose(pf);
 			return (1);			/* No pipe, abort */
 		} else {
@@ -266,7 +266,7 @@ efilter(register Tnode *cmd, int flag, register FILE *std[])
 			}
 /*			i = ecmd(cmd->tn_left.tn_node, flag | ASYNC, nstd, pipef[0]);*/
 			i = ecmd(cmd->tn_left.tn_node, flag | ASYNC|PGRP, nstd, pipef[0]);
-			if (pf != (FILE *) NULL)
+			if (pf != NULL)
 				fclose(pf);
 			fclose(pipef[1]);
 			pf = nstd[0] = pipef[0];	/* Redirect stdin of next cmd */
@@ -278,8 +278,8 @@ efilter(register Tnode *cmd, int flag, register FILE *std[])
 	}
 	nstd[1] = std[1];				/* set back old stdout*/
 	nstd[2] = std[2];				/* set back old stderr*/
-	i = ecmd(cmd, flag, nstd, (FILE *) NULL);
-	if (pf != (FILE *) NULL)
+	i = ecmd(cmd, flag, nstd, NULL);
+	if (pf != NULL)
 		fclose(pf);
 	return (i);
 }
@@ -300,9 +300,9 @@ ecmd(register Tnode *cmd, volatile int flag, FILE *std[], FILE *toclose)
 	volatile int	cstat = 0;
 
 	DBG("ecmd", cmd);
-	if (cmd == (Tnode *) NULL)
+	if (cmd == NULL)
 		raisecond("!ecmd", (long)NULL);
-	if (cmd->tn_left.tn_node == (Tnode *) NULL) {
+	if (cmd->tn_left.tn_node == NULL) {
 		/*
 		 * Null command, should never happen.....
 		 */
@@ -339,9 +339,9 @@ ecmd(register Tnode *cmd, volatile int flag, FILE *std[], FILE *toclose)
 			"CLOSING: toclose: %d\n", toclose?fdown(toclose):-1);
 		fflush(stderr);
 #endif
-		if (toclose != (FILE *) NULL) {
+		if (toclose != NULL) {
 			fclose(toclose);
-			toclose = (FILE *) NULL;
+			toclose = NULL;
 		}
 		if (flag & LOPRI)
 			lower_my_pri();
@@ -547,8 +547,8 @@ scan(register Tnode *cmd)
 	register int	i;
 	register unsigned len;
 
-	ep = epl = allocnode(STRING, (Tnode *) NULL, (Tnode *) NULL);
-	while (cmd != (Tnode *) NULL) {
+	ep = epl = allocnode(STRING, NULL, NULL);
+	while (cmd != NULL) {
 		if (quotetype(cmd) == BQUOTE) {		/* Insert `cmd` outp. */
 			Tnode	*np = cmd;
 
@@ -556,19 +556,19 @@ scan(register Tnode *cmd)
 			cmd = np;
 		}
 		epl->tn_right.tn_node = expand_string(cmd);
-		while (epl->tn_right.tn_node != (Tnode *) NULL)
+		while (epl->tn_right.tn_node != NULL)
 			epl = epl->tn_right.tn_node;
 		cmd = cmd->tn_right.tn_node;
 	}
 	epl = ep->tn_right.tn_node;
-	free((char *) ep);				/* koennte *ep zerstoeren */
+	free(ep);				/* koennte *ep zerstoeren */
 	ep = epl;
 	len = listlen(ep);
 	vp = allocvec(len);
 	for (i = 0; i < len; i++) {
 		vp->av_av[i] = ep->tn_left.tn_str;
 		epl = ep->tn_right.tn_node;
-		free((char *) ep);			/* koennte *ep zerstoeren */
+		free(ep);			/* koennte *ep zerstoeren */
 		ep = epl;
 	}
 	return (vp);
@@ -625,7 +625,7 @@ parseback(FILE *f, Tnode **npp)
 	register int	c;
 	register int	len = -1;
 	register int	cnt;
-		Tnode	*np = (Tnode *)NULL;
+		Tnode	*np = NULL;
 		Tnode	*this;
 		Tnode	**ep = &np;
 
@@ -654,7 +654,7 @@ parseback(FILE *f, Tnode **npp)
 		if (cnt++ >= sizeof (line)) {
 			berror("Word too long");
 			freetree(np);
-			np = (Tnode *)NULL;
+			np = NULL;
 			return (-1);
 		}
 		*p2++ = c;
@@ -674,8 +674,8 @@ expand_string(register Tnode *np)
 	register Tnode	*expa;
 	register char	*s = np->tn_left.tn_str;
 
-	if (quotetype(np) != NOQUOTE || (expa = expand(s)) == (Tnode *) NULL)
-		expa = allocnode(STRING, (Tnode *) makestr(s), (Tnode *) NULL);
+	if (quotetype(np) != NOQUOTE || (expa = expand(s)) == NULL)
+		expa = allocnode(STRING, (Tnode *) makestr(s), NULL);
 /*	trim(expa->tn_left.tn_str);*/
 	return (expa);
 }
@@ -758,14 +758,14 @@ newio(register Tnode *list, register FILE *old[], register FILE *new[],
 		new[i] = old[i];
 	if (flag & NULIN) {
 		fp = fileopen(nulldev, for_read);
-		if (fp == (FILE *) NULL) {
+		if (fp == NULL) {
 			ret = 0;
 			berror(ecantopen, nulldev, errstr(geterrno()));
 		} else {
 			new[0] = fp;
 		}
 	}
-	for (; list != (Tnode *) NULL; list = list->tn_right.tn_node) {
+	for (; list != NULL; list = list->tn_right.tn_node) {
 #ifdef	IODEBUG
 		printio(stderr, list);
 		error("\n");
@@ -801,11 +801,11 @@ newio(register Tnode *list, register FILE *old[], register FILE *new[],
 		fprintf(stderr, "%s", nl);
 		fflush(stderr);
 #endif
-		if (ep->tn_right.tn_node != (Tnode *) NULL) {
+		if (ep->tn_right.tn_node != NULL) {
 			ret = 0;
 			printio(stderr, list);
 			berror(": %s", eambiguous);
-		} else if ((fp = openio(ep, mp->omode, mp->type)) == (FILE *) NULL) {
+		} else if ((fp = openio(ep, mp->omode, mp->type)) == NULL) {
 			ret = 0;
 			berror(mp->fd == 0 && mp->type != DOCIN ?
 				ecantopen : ecantcreate,

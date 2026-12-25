@@ -45,7 +45,7 @@ allocnode(long type, Tnode *lp, Tnode *rp)
 {
 	register Tnode *np;
 
-	if ((np = (Tnode *)malloc(sizeof (Tnode))) != NULL) {
+	if ((np = malloc(sizeof (Tnode))) != NULL) {
 		np->tn_type = type;
 		np->tn_left.tn_node = lp;
 		np->tn_right.tn_node = rp;
@@ -112,7 +112,7 @@ freetree(register Tnode *np)
 						ntype(np), np->tn_left.tn_str);
 		}
 		freetree(np->tn_right.tn_node);
-		free((char *)np);
+		free(np);
 	}
 }
 
@@ -125,9 +125,9 @@ allocvec(int len)
 	 * The struct Argvec contains av_av[1] which is used as the last NULL
 	 * pointer for size computations.
 	 */
-	vp = (Argvec *)malloc(sizeof (Argvec)+ len*sizeof (vp->av_av[0]));
-	if (vp == (Argvec *)NULL)
-		return ((Argvec *)NULL);
+	vp = malloc(sizeof (Argvec)+ len*sizeof (vp->av_av[0]));
+	if (vp == NULL)
+		return (NULL);
 
 	vp->av_ac = len;
 	vp->av_av[len] = NULL;
@@ -148,7 +148,7 @@ freevec(register Argvec *vp)
 
 	for (t = vp->av_av; *t != NULL; t++)
 		free(*t);
-	free((char *)vp);
+	free(vp);
 }
 
 EXPORT int
@@ -156,7 +156,7 @@ listlen(register Tnode *lp)
 {
 	register int	i;
 
-	for (i = 0; lp != (Tnode *) NULL; lp = lp->tn_right.tn_node)
+	for (i = 0; lp != NULL; lp = lp->tn_right.tn_node)
 		i++;
 	return (i);
 }
@@ -166,7 +166,7 @@ listlen(register Tnode *lp)
 EXPORT void
 printtree(register FILE *f, register Tnode *cmd)
 {
-	while (cmd != (Tnode *) NULL) {
+	while (cmd != NULL) {
 		switch ((int)ntype(cmd)) {
 
 		case '&':

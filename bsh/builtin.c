@@ -146,7 +146,7 @@ blook(register char *name, register btab *bt, int n)
 		}
 		low = mid + 1;
 	}
-	return ((btab *) NULL);
+	return (NULL);
 }
 
 /*
@@ -622,7 +622,7 @@ volatile int	cstat;
 	if (child == 0) {
 
 		if (iflag) {
-			evarray = (char **)NULL;
+			evarray = NULL;
 			evasize = 0;
 			evaent = 0;
 			ev_inc();
@@ -1394,7 +1394,7 @@ bsource(register Argvec *vp, FILE *std[], int flag)
 			 * the history with junk.
 			 */
 			name = vp->av_av[2];
-			if ((f = fileopen(name, for_read)) == (FILE *) NULL)
+			if ((f = fileopen(name, for_read)) == NULL)
 				ex_status = geterrno();
 		} else {
 			name = "stdin";
@@ -1435,7 +1435,7 @@ brepeat(register Argvec *vp, register FILE *std[], int flag)
 		long	dtime	= 0;
 	volatile long	sttime	= 0;
 		long	d;
-	Tnode	* volatile cmd	= (Tnode *) NULL;
+	Tnode	* volatile cmd	= NULL;
 		char	*opt	= "delay#L,d#L,count#L,c#L,#L";
 		char	*cmdln;
 	volatile sigtype intsav = SIG_DFL;
@@ -1551,7 +1551,7 @@ my_exec(char *name, int first_ac, register Argvec *vp, FILE *std[])
 #ifdef	JOBCONTROL
 	tty_setpgrp(fdown(std[0]), opgrp);
 #endif	/* JOBCONTROL */
-	ex_status = fexec((char **)NULL, name, std[0], std[1], std[2],
+	ex_status = fexec(NULL, name, std[0], std[1], std[2],
 								av, evarray);
 	setpgid(0, mypgrp);
 #ifdef	JOBCONTROL
@@ -1593,7 +1593,7 @@ btype(Argvec *vp, FILE *std[], int flag)
 			fprintf(output, "is a local alias to '%s'\n", val);
 		} else if ((val = ab_value(GLOBAL_AB, av[i], NULL, AB_BEGIN)) != NULL) {
 			fprintf(output, "is a global alias to '%s'\n", val);
-		} else if (blook(av[i], bitab, n_builtin) != (btab *) NULL) {
+		} else if (blook(av[i], bitab, n_builtin) != NULL) {
 			fprintf(output, "is a shell builtin\n");
 		} else if ((val = map_func(av[i])) != NULL) {
 			fprintf(output, "is a function '%s'\n", val);
@@ -1659,7 +1659,7 @@ builtin(Argvec *vp, FILE *std[], int flag)
 
 	if (ctlc)
 		return (TRUE);
-	if ((bp = blook(name, bitab, n_builtin)) == (btab *) NULL)
+	if ((bp = blook(name, bitab, n_builtin)) == NULL)
 		return (FALSE);
 	setstime();
 	getpruself(&ru1);

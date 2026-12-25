@@ -260,8 +260,8 @@ LOCAL void
 init_tty_modes(void)
 {
 #ifdef	USE_V7_TTY
-	movebytes((char *)&old, (char *)&app, sizeof (old));
-	movebytes((char *)&old, (char *)&ins, sizeof (old));
+	movebytes(&old, &app, sizeof (old));
+	movebytes(&old, &ins, sizeof (old));
 	ins.sg_erase	= -1;
 	ins.sg_kill	= -1;
 	app.sg_erase	= -1;
@@ -270,7 +270,7 @@ init_tty_modes(void)
 	ins.sg_flags &= ~(ECHO|RAW);
 	app.sg_flags |= (CBREAK|CRMOD);
 	app.sg_flags &= ~(ECHO|RAW);
-	movebytes((char *)&oldt, (char *)&inst, sizeof (inst));
+	movebytes(&oldt, &inst, sizeof (inst));
 	inst.t_intrc	= -1;
 	inst.t_quitc	= -1;
 #ifdef	__never__
@@ -287,13 +287,13 @@ init_tty_modes(void)
 	insl.t_flushc	= -1;
 	insl.t_werasc	= -1;
 	insl.t_lnextc	= -1;
-	movebytes((char *)&insl, (char *)&appl, sizeof (insl));
+	movebytes(&insl, &appl, sizeof (insl));
 #endif
-	movebytes((char *)&inst, (char *)&appt, sizeof (inst));
+	movebytes(&inst, &appt, sizeof (inst));
 #else
 #ifdef	USE_TERMIOS
-	movebytes((char *)&old, (char *)&app, sizeof (old));
-	movebytes((char *)&old, (char *)&ins, sizeof (old));
+	movebytes(&old, &app, sizeof (old));
+	movebytes(&old, &ins, sizeof (old));
 
 	ins.c_iflag |= (IGNBRK);
 	ins.c_iflag &= ~(BRKINT|INLCR|ICRNL);

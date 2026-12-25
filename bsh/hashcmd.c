@@ -266,13 +266,13 @@ shcmd(FILE *std[], char *name)
 	register Tnode	*lp;
 		Argvec	*vp;
 
-	lst = lp = allocnode(STRING, (Tnode *) name, (Tnode *) NULL);
+	lst = lp = allocnode(STRING, (Tnode *) name, NULL);
 	while ((lp->tn_right.tn_node = pword()) != NULL)
 		lp = lp->tn_right.tn_node;
 	vav[0] = cmdfname;
 	for (i = 0; i < vac; i++) {
 		lp->tn_right.tn_node = allocnode(STRING, (Tnode *) vav[i],
-							(Tnode *) NULL);
+							NULL);
 		lp = lp->tn_right.tn_node;
 	}
 
@@ -282,7 +282,7 @@ shcmd(FILE *std[], char *name)
 	 * to close the files manually.
 	 */
 	fclose(cmdfp);
-	if (protfile != (FILE *)NULL)
+	if (protfile != NULL)
 		fclose(protfile);
 #endif
 	vp = scan(lst);

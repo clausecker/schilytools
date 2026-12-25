@@ -67,10 +67,10 @@ Printtree(register FILE *f, register Tnode *cmd)
 {
 	static	int	par	= 0;
 
-	if (cmd == (Tnode *)NULL)
+	if (cmd == NULL)
 		Printtype(f, cmd);
 
-	while (cmd != (Tnode *) NULL) {
+	while (cmd != NULL) {
 
 		Printtype(f, cmd);
 		fprintf(f, "#%d[ ", ++par);
@@ -127,7 +127,7 @@ Printtree(register FILE *f, register Tnode *cmd)
 LOCAL void
 Printtype(register FILE *f, register Tnode *cmd)
 {
-	if (cmd == (Tnode *)NULL)
+	if (cmd == NULL)
 		fprintf(f, "#NULL ");
 	else
 		switch ((int)ntype(cmd)) {
@@ -192,7 +192,7 @@ cmdline(int flag, FILE *std[], int buildcmd)
 	begina(TRUE);		/* Set logical start of new cmd */
 	nextch();
 	skipwhite();		/* Skip all initial whitespace */
-	cmd = (Tnode *) NULL;
+	cmd = NULL;
 #ifdef INTERACTIVE		/* Using command line history editor */
 	if (delim == '#')
 		hashcmd(std);
@@ -210,7 +210,7 @@ cmdline(int flag, FILE *std[], int buildcmd)
 	if (nerrors)
 		eatline();	/* XXX quote() ?? Don't want rest of line */
 	parseflg = FALSE;	/* parsing done */
-	if (!ctlc && nerrors == 0 && cmd != (Tnode *) NULL) {
+	if (!ctlc && nerrors == 0 && cmd != NULL) {
 /*		Printtree(std[1], cmd);*/
 /*		fprintf(std[1], nl);*/
 		if (!buildcmd)
@@ -218,7 +218,7 @@ cmdline(int flag, FILE *std[], int buildcmd)
 		return (cmd);
 	}
 	freetree(cmd);
-	return ((Tnode *) NULL);
+	return (NULL);
 }
 
 
@@ -297,7 +297,7 @@ pcond(void)
 			begina(TRUE);
 			nextch();
 			rp = pcond();
-			if (lp == (Tnode *) NULL || rp == (Tnode *) NULL)
+			if (lp == NULL || rp == NULL)
 				syntax("%s", emisscondcmd);
 			lp = allocnode(type, lp, rp);
 		}
@@ -331,7 +331,7 @@ pfilter(void)
 				nextch();
 			}
 			rp = pfilter();
-			if (lp == (Tnode *) NULL|| rp == (Tnode *) NULL)
+			if (lp == NULL|| rp == NULL)
 				syntax("%s", emisspipecmd);
 			if (iocheck(type == ERRPIPE ? 2 : 1, lp) || iocheck(0, rp))
 				syntax("%s", epiperedefio);
@@ -356,9 +356,9 @@ pcmd(void)
 	skipwhite();
 	if (argend(ops, 0)) {		/* Found an empty command */
 		begina(TRUE);
-		return ((Tnode *) NULL);
+		return (NULL);
 	}
-	ip = piolist((Tnode *) NULL);	/* Parse leading I/O directives */
+	ip = piolist(NULL);	/* Parse leading I/O directives */
 	if (ip == NULL) {
 		/*
 		 * If no leading I/O directives have been found, alias
@@ -383,10 +383,10 @@ pcmd(void)
 		ap = &atmp;
 		while ((ap->tn_right.tn_node = pword()) != NULL ||
 			delim == '(' || (delim == ')' && !need_par)) {
-			if (ap->tn_right.tn_node == (Tnode *) NULL) {
+			if (ap->tn_right.tn_node == NULL) {
 				ap->tn_right.tn_node = allocnode(STRING,
 				    (Tnode *) makestr(delim == '(' ? "(" :")"),
-				    (Tnode *) NULL);
+				    NULL);
 				nextch();
 			}
 			/*
@@ -399,7 +399,7 @@ pcmd(void)
 
 				ap->tn_right.tn_node = allocnode(STRING | NENV,
 						    (Tnode *) makestr("env"),
-						    (Tnode *) NULL);
+						    NULL);
 				ap = ap->tn_right.tn_node;
 				ap->tn_right.tn_node = ep;
 			}
@@ -463,7 +463,7 @@ again:
 	}
 	s = pstring(special, q);
 	if (s == NULL)
-		return ((Tnode *) NULL);
+		return (NULL);
 	if (q) {
 		if (q == '\'') {
 			unquote();
@@ -477,7 +477,7 @@ again:
 		need(q);
 	}
 	begina(FALSE);
-	return (allocnode(type, (Tnode *) s, (Tnode *) NULL));
+	return (allocnode(type, (Tnode *) s, NULL));
 }
 
 /*
@@ -536,9 +536,9 @@ pword(void)
 	skipwhite();
 	s = pstring(special, 0);
 	if (s == NULL)
-		return ((Tnode *) NULL);
+		return (NULL);
 	begina(FALSE);
-	return (allocnode(type, (Tnode *) s, (Tnode *) NULL));
+	return (allocnode(type, (Tnode *) s, NULL));
 }
 
 char *
@@ -783,7 +783,7 @@ pio(void)
 {
 		int obegin = getbegina();	/* Remember alias state */
 	register long	mode = (long) skipwhite();
-	register Tnode	*ip  = (Tnode *) NULL;
+	register Tnode	*ip  = NULL;
 		int	fd = -1;
 		int	fd2 = -1;
 
@@ -797,16 +797,16 @@ pio(void)
 			mode = nextch();
 			if (!isdigit(mode)) {
 				syntax("unsupported source fd %c", (char)mode);
-				return ((Tnode *)NULL);
+				return (NULL);
 			}
 			fd2 = mode - '0';
 			if (fd2 != 1 && fd2 != 2) {
 				syntax("unsupported source fd %d", fd2);
-				return ((Tnode *)NULL);
+				return (NULL);
 			}
 			nextch();
 			mode = ((fd << 8) | fd2) << 16;
-			ip = allocnode(ODUP|mode, (Tnode *)NULL, (Tnode *)NULL);
+			ip = allocnode(ODUP|mode, NULL, NULL);
 			return (ip);
 		}
 	}
@@ -824,7 +824,7 @@ pio(void)
 		begina(FALSE);		/* No begin aliases for file names */
 		ip = pword();
 		begina(obegin);		/* Restore old alias expansion state */
-		if (ip == (Tnode *) NULL) {
+		if (ip == NULL) {
 			if (mode == DOCIN) {	/* << */
 				syntax("%s", emissiodelim);
 			} else {
@@ -868,7 +868,7 @@ iocheck(register int ty, register Tnode *np)
 {
 	register long	t;
 
-	if (np == (Tnode *) NULL)
+	if (np == NULL)
 		return (0);
 	t = ntype(np);
 	switch ((int)t) {

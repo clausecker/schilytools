@@ -97,14 +97,14 @@ bsuid(Argvec *vp, FILE *std[], int flag)
 	name = (vp->av_ac == 2) ? vp->av_av[1] : SUNAME;
 #if	defined(HAVE_GETSPNAM) || defined(HAVE_GETSPWNAM)
 	seteuid(0);
-	if ((pw = getpwnam(name)) == (struct passwd *)0 ||
+	if ((pw = getpwnam(name)) == NULL ||
 #ifdef	HAVE_GETSPNAM
-			(sp = getspnam(name)) == (struct spwd *)0) {
+			(sp = getspnam(name)) == NULL) {
 #else
 			/*
 			 * Note: getspwnam() (HP-UX) is in libsec.a
 			 */
-			(sp = getspwnam(name)) == (struct s_passwd *)0) {
+			(sp = getspwnam(name)) == NULL) {
 #endif
 		seteuid(getuid());
 		fprintf(std[2], "Unknown login: %s\n", name);
@@ -113,7 +113,7 @@ bsuid(Argvec *vp, FILE *std[], int flag)
 	}
 	seteuid(getuid());
 #else
-	if ((pw = getpwnam(name)) == (struct passwd *)0) {
+	if ((pw = getpwnam(name)) == NULL) {
 		fprintf(std[2], "Unknown login: %s\n", name);
 		ex_status = 1;
 		return;
@@ -223,7 +223,7 @@ bsuid(Argvec *vp, FILE *std[], int flag)
 	dofile(init2, GLOBAL_AB, NOTMS, std, FALSE);
 	free(init2);
 	ev_insert(concat(vp->av_ac == 2?"PROMPT=++":"PROMPT=",
-						name, "> ", (char *)NULL));
+						name, "> ", NULL));
 #if	defined(HAVE_SETEUID)
 	seteuid(0);
 #else
@@ -282,12 +282,12 @@ dosyslog(char *type)
 	char	**oeva = evarray;
 	unsigned oevs = evasize;
 
-	evarray = (char **)NULL;
+	evarray = NULL;
 	evasize = 0;
 	evaent = 0;
 	ev_inc();
 	s = concat("syslog -i bsh -CRIT ",
-		type, "SU: ", uname, " ", ttyname(fdown(gstd[0])), (char *)NULL);
+		type, "SU: ", uname, " ", ttyname(fdown(gstd[0])), NULL);
 	pushline(s);
 	freetree(cmdline(0, gstd, FALSE));
 	free(s);

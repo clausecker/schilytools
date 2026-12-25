@@ -87,7 +87,7 @@ int		level = 0,			/* Achtung !!!!		   */
 		idsp = 0,			/* alle statischen Variablen */
 		idlen = 0,			/* aus cond.c mueszen in   */
 		read_delim = 0,			/* call_cmd (in call.c)	   */
-		*idstack = (int *) NULL;	/* gerettet werden.	   */
+		*idstack = NULL;	/* gerettet werden.	   */
 MSTK		firstp = (MSTK) NULL,		/* Wichtig, falls neue	   */
 		stackp = (MSTK) NULL,		/* Variablen dazu kommen.  */
 		foundline = (MSTK) NULL;
@@ -101,10 +101,10 @@ push(int id)
 
 	if (idlen == idsp) {	/* realloc !!! */
 		newidlen = idlen + QUANT;
-		np = (int *)malloc(newidlen * sizeof (int));
+		np = malloc(newidlen * sizeof (int));
 		if (idstack) {
-			movebytes((char *) idstack, (char *) np, idlen * sizeof (int));
-			free((char *) idstack);
+			movebytes(idstack, np, idlen * sizeof (int));
+			free(idstack);
 		}
 		idlen = newidlen;
 		idstack = np;
@@ -118,9 +118,9 @@ push(int id)
 	if (idlen == idsp) {
 		idlen += QUANT;
 		if (idstack)
-			idstack = (int *)realloc(idstack, idlen * sizeof (int));
+			idstack = realloc(idstack, idlen * sizeof (int));
 		else
-			idstack = (int *)malloc(idlen * sizeof (int));
+			idstack = malloc(idlen * sizeof (int));
 	}
 	idstack[idsp++] = id;
 }
@@ -129,8 +129,8 @@ push(int id)
 EXPORT void
 freestack(void)
 {
-	free((char *) idstack);
-	idstack = (int *) 0;
+	free(idstack);
+	idstack = NULL;
 	idlen = 0;
 	idsp = 0;
 }
@@ -176,8 +176,8 @@ cons_args(Argvec *vp, int n)
 	printf("        cons_args: len = %d\n", len);
 #endif
 	for (i = n; i < ac - 1; i++)
-		end = strcatl(end, av[i], " ", (char *)NULL);
-	strcatl(end, av[i], (char *)NULL);
+		end = strcatl(end, av[i], " ", NULL);
+	strcatl(end, av[i], NULL);
 #ifdef DEBUG
 	printf("        cons_args = '%s'\n", cmdln);
 #endif
@@ -250,7 +250,7 @@ readloop(Argvec *vp, int stopc)
 			push(STOPEND);
 			ilev++;
 		}
-		sp = (MSTK)malloc(sizeof (_MSTK));
+		sp = malloc(sizeof (_MSTK));
 		if (lp)
 			lp->s_next = sp;
 		else
@@ -309,7 +309,7 @@ freeup(void)
 #ifdef DEBUG
 		printf("struct at %x\n", cp);
 #endif
-		free((char *) cp);
+		free(cp);
 		cp = np;
 	}
 	stackp = firstp = (MSTK) NULL;
@@ -483,16 +483,16 @@ bif(Argvec *vp, FILE *std[], int flag)
 	printf("        bif: retval = %d\n", ex_status);
 #endif
 	if (ex_status) {
-		if (skipuntil(ilev, "else", "fi", (char *)NULL) == 0) {
-			if (execuntil(std, ilev, "fi", (char *)NULL))
+		if (skipuntil(ilev, "else", "fi", NULL) == 0) {
+			if (execuntil(std, ilev, "fi", NULL))
 				not_found(std[2], "fi");
 		}
 	} else {
-		if (skipuntil(ilev, "then", "fi", (char *)NULL) != 0) {
+		if (skipuntil(ilev, "then", "fi", NULL) != 0) {
 			not_found(std[2], "then");
 		} else {
-			if (execuntil(std, ilev, "else", "fi", (char *)NULL) == 0) {
-				if (skipuntil(ilev, "fi", (char *)NULL))
+			if (execuntil(std, ilev, "else", "fi", NULL) == 0) {
+				if (skipuntil(ilev, "fi", NULL))
 					not_found(std[2], "fi");
 			}
 		}
@@ -538,10 +538,10 @@ bfor(Argvec *vp, FILE *std[], int flag)
 #ifdef DEBUG
 		printf("        executing loop with '%s'\n", vp->av_av[i]);
 #endif
-		brktype = execuntil(std, ilev, "end", (char *)NULL);
+		brktype = execuntil(std, ilev, "end", NULL);
 		stackp = sp;
 	}
-	if (skipuntil(ilev, "end", (char *)NULL))
+	if (skipuntil(ilev, "end", NULL))
 		not_found(std[2], "end");
 	dec_level();
 }
@@ -560,10 +560,10 @@ bloop(Argvec *vp, register FILE *std[], int flag)
 	ilev = stackp->s_level;
 	sp = stackp = stackp->s_next;
 	do {
-		brktype = execuntil(std, ilev, "end", (char *)NULL);
+		brktype = execuntil(std, ilev, "end", NULL);
 		stackp = sp;
 	} while (brktype != ABORTED);
-	if (skipuntil(ilev, "end", (char *)NULL))
+	if (skipuntil(ilev, "end", NULL))
 		not_found(std[2], "end");
 	dec_level();
 }
@@ -622,7 +622,7 @@ bswitch(Argvec *vp, FILE *std[], int flag)
 	name = vp->av_av[1];
 	found = FALSE;
 	for (;;) {
-		if (skipuntil(ilev, "case", "end", (char *)NULL) == 1)
+		if (skipuntil(ilev, "case", "end", NULL) == 1)
 			break;
 		pattern = (Uchar *)foundline->s_lp + strlen("case");
 		while (iswhite(*pattern))
@@ -631,14 +631,14 @@ bswitch(Argvec *vp, FILE *std[], int flag)
 #ifdef DEBUG
 		printf("matching with '%s'\n", pattern);
 #endif
-		aux = (int *)malloc((size_t) plen * sizeof (int));
+		aux = malloc((size_t) plen * sizeof (int));
 		if ((alt = patcompile((unsigned char *)pattern, plen, aux)) == 0) {
 			fprintf(std[2], "'%s': %s\n", pattern, ebadpattern);
 			ex_status = 1;
-			free((char *) aux);
+			free(aux);
 			break;
 		}
-		state = (int *)malloc((size_t) (plen+1) * sizeof (int));
+		state = malloc((size_t) (plen+1) * sizeof (int));
 		p = (char *)patmatch((unsigned char *)pattern, aux,
 				(unsigned char *)name, 0, strlen(name), alt, state);
 		if (p && *p == '\0') {
@@ -646,18 +646,18 @@ bswitch(Argvec *vp, FILE *std[], int flag)
 			printf("found.\n");
 #endif
 			found = TRUE;
-			free((char *) aux);
-			free((char *) state);
+			free(aux);
+			free(state);
 			break;
 		}
-		free((char *) aux);
-		free((char *) state);
+		free(aux);
+		free(state);
 	}
 	if (found) {
-		if (execuntil(std, ilev, "end", (char *)NULL) == ABORTED)
-			skipuntil(ilev, "end", (char *)NULL);
+		if (execuntil(std, ilev, "end", NULL) == ABORTED)
+			skipuntil(ilev, "end", NULL);
 	} else if (ex_status == 1) {
-		skipuntil(ilev, "end", (char *)NULL);
+		skipuntil(ilev, "end", NULL);
 	}
 	dec_level();
 }

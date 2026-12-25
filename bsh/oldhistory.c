@@ -62,7 +62,7 @@ high_hist(void)
 
 	ret = -1;
 	for (i = history-1; i >= 0 && ret == -1; i--)
-		if (cur_base[i] != (Tnode *) NULL)
+		if (cur_base[i] != NULL)
 			ret = i;
 	return (ret);
 }
@@ -109,7 +109,7 @@ lr_used(int nr)
 LOCAL char *
 treestring(Tnode *cmd, char *string)
 {
-	while (cmd != (Tnode *) NULL) {
+	while (cmd != NULL) {
 		switch ((int)ntype(cmd)) {
 
 		case '&':
@@ -457,7 +457,7 @@ hi_list(FILE *f)
 		fprintf(f, "history not set.\n");
 	else
 		for (i = 0; i < history; i++) {
-			if (cur_base[i] != (Tnode *) NULL) {
+			if (cur_base[i] != NULL) {
 				fprintf(f, "{ ");
 				printtree(f, cur_base[i]);
 				fprintf(f, "}\n");
@@ -482,11 +482,11 @@ sethistory(char *p)
 		if (nval == 0)
 			return (1);
 		if ((cur_base =
-		    (Tnode **) malloc(nval*sizeof (Tnode *))) == (Tnode **) NULL)
+		    malloc(nval*sizeof (Tnode *))) == NULL)
 			error(sn_no_mem);
 
 		for (i = 0; i < nval; i++)
-			cur_base[i] = (Tnode *) NULL;
+			cur_base[i] = NULL;
 		history = nval;
 		return (1);
 	} else {

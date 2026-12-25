@@ -223,7 +223,7 @@ call_cmd(char *cmdl, FILE *std[])
 	idsp = 0;
 	idlen = 0;
 	read_delim = 0;
-	idstack = (int *) NULL;
+	idstack = NULL;
 	firstp = NULL,
 	stackp = NULL,
 	foundline = NULL;
@@ -339,7 +339,7 @@ set_func(Argvec *vp)
 	register FUNCS	new;
 	register int	cmp;
 
-	new = (FUNCS)malloc(sizeof (_FUNCS));
+	new = malloc(sizeof (_FUNCS));
 	new->f_name = makestr(name);
 	new->f_val = makestr(vp->av_av[2]);
 
@@ -351,7 +351,7 @@ set_func(Argvec *vp)
 			free(rf->f_val);
 			rf->f_name = new->f_name;
 			rf->f_val = new->f_val;
-			free((char *) new);
+			free(new);
 			return;
 		}
 		rf1 = rf;
@@ -391,7 +391,7 @@ del_func(Argvec *vp, FILE *std[])
 
 	free(rf->f_name);
 	free(rf->f_val);
-	free((char *) rf);
+	free(rf);
 }
 
 LOCAL void

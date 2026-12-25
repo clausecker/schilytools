@@ -50,7 +50,7 @@ newproc(pid_t pid)
 
 	pp = malloc(sizeof (*pp));
 	if (pp == NULL)
-		return ((struct proc *)0);
+		return (NULL);
 	pp->pid = pid;
 	pp->next = procs;
 	procs = pp;
