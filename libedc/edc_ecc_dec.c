@@ -41,8 +41,7 @@ static	UConst char sccsid[] =
 
 #ifndef	HAVE_MEMMOVE
 #include <schily/libport.h>	/* Define missing prototypes */
-/*#define	memmove(dst, src, size)		movebytes((src), (dst), (size))*/
-#define	memmove(d, s, n)	bcopy((s), (d), (n))
+#define	memmove(dst, src, size)		movebytes((src), (dst), (size))
 #endif
 
 #include "edc_code_tables"
