@@ -403,7 +403,7 @@ doscan(int ac, char **av)
 		Tree = find_printnode();
 	} else if (!fa.found_action) {
 		Tree = find_addprint(Tree, &fa);
-		if (Tree == (findn_t *)NULL) {
+		if (Tree == NULL) {
 			ret = geterrno();
 			goto out;
 		}
