@@ -53,7 +53,7 @@ encspeed(void)
 		sect[i++] = 'S';
 	}
 
-	gettimeofday(&tv, (struct timezone *)0);
+	gettimeofday(&tv, NULL);
 	for (i = 0; i < end; i++) {
 #ifdef	OLD_LIBEDC
 		do_encode_L2(sect, 1, 1);
@@ -65,7 +65,7 @@ encspeed(void)
 #endif
 /*		if ((i & 31) == 0) {*/
 		if (1) {
-			gettimeofday(&tv2, (struct timezone *)0);
+			gettimeofday(&tv2, NULL);
 			if (tv2.tv_sec >= (tv.tv_sec+secs) &&
 			    tv2.tv_usec >= tv.tv_usec)
 				break;
