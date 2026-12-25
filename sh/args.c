@@ -815,13 +815,13 @@ freeargs(struct dolnod *blk)
 static struct dolnod *
 copyargs(unsigned char *from[], int n)
 {
-	struct dolnod *np = (struct dolnod *)alloc(sizeof (struct dolnod));
+	struct dolnod *np = alloc(sizeof (struct dolnod));
 	unsigned char **fp = from;
 	unsigned char **pp;
 
 	np -> dolnxt = 0;
 	np->doluse = 1;	/* use count */
-	pp = np->dolarg = (unsigned char **)alloc((n+1)*sizeof (char *));
+	pp = np->dolarg = alloc((n+1)*sizeof (char *));
 	dolv = pp;
 
 	while (n--)

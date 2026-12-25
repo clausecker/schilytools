@@ -75,7 +75,7 @@ static unsigned char *
 getstor(int asize)
 {
 	if (fndef)
-		return ((unsigned char *)alloc(asize));
+		return (alloc(asize));
 	else
 		return (getstak((Intptr_t)asize));
 }
@@ -375,7 +375,7 @@ item(BOOL flag)
 	struct ionod *io;
 
 	if (flag & DOIOFLG)
-		io = inout((struct ionod *)0);
+		io = inout(NULL);
 	else
 		io = 0;
 	abegin--;
@@ -638,7 +638,7 @@ item(BOOL flag)
 						argset = argp;
 #else
 						argp->argnxt =
-							(struct argnod *)0;
+							NULL;
 						*argstail = argp;
 						argstail = &argp->argnxt;
 #endif
@@ -661,10 +661,10 @@ item(BOOL flag)
 							while (io->ionxt)
 								io = io->ionxt;
 							io->ionxt = inout(
-							    (struct ionod *)0);
+							    NULL);
 						} else {
 							t->comio = io = inout(
-							    (struct ionod *)0);
+							    NULL);
 						}
 					}
 				}

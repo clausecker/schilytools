@@ -404,7 +404,7 @@ hash_cmd(unsigned char *name)
 		zapentry(h);
 	}
 
-	return (pathlook(name, 0, (struct argnod *)0));
+	return (pathlook(name, 0, NULL));
 }
 
 
@@ -479,7 +479,7 @@ what_is_path(unsigned char *name, int verbose)
 			short	hash;
 
 			if ((h->data & DOT_COMMAND) == DOT_COMMAND) {
-				hash = pathlook(name, 0, (struct argnod *)0);
+				hash = pathlook(name, 0, NULL);
 				if (hashtype(hash) == NOTFOUND) {
 					if (!verbose) {
 						unprs_buff(amt);

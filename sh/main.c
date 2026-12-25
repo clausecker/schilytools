@@ -944,7 +944,7 @@ setmail(unsigned char *mailpath)
 			s++;
 		}
 
-		ptr = mod_time = (long *)alloc(sizeof (long) * cnt);
+		ptr = mod_time = alloc(sizeof (long) * cnt);
 
 		while (cnt) {
 			*ptr = 0;

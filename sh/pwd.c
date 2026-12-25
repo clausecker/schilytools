@@ -763,7 +763,7 @@ push_dir(unsigned char *name)
 {
 	struct argnod	*ret;
 
-	ret = (struct argnod *)alloc(length(name) + BYTESPERWORD);
+	ret = alloc(length(name) + BYTESPERWORD);
 	movstr(name, ret->argval);
 	ret->argnxt = dirs;
 	dirs = ret;

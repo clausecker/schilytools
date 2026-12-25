@@ -328,7 +328,7 @@ str2job(char *cmdp, char *job, int mustbejob)
 					if (jp != 0) {
 						Failure((unsigned char *)cmdp,
 						    ambiguous);
-						return ((struct job *)0);
+						return (NULL);
 					}
 					jp = njp;
 					break;
@@ -345,7 +345,7 @@ str2job(char *cmdp, char *job, int mustbejob)
 				if (jp != 0) {
 					Failure((unsigned char *)cmdp,
 							ambiguous);
-					return ((struct job *)0);
+					return (NULL);
 				}
 				jp = njp;
 			}
@@ -354,7 +354,7 @@ str2job(char *cmdp, char *job, int mustbejob)
 
 	if (mustbejob && (jp == 0 || jp->j_jid == 0)) {
 		Failure((unsigned char *)cmdp, nosuchjob);
-		return ((struct job *)0);
+		return (NULL);
 	}
 	return (jp);
 }
@@ -1152,7 +1152,7 @@ allocjob(char *cmdp, unsigned char *cwdp, int monitor)
 		cmdlen -= 2;
 	}
 	cwdlen = strlen((char *)cwdp) + 1;
-	jp = (struct job *) alloc(sizeof (struct job) + cmdlen + cwdlen);
+	jp = alloc(sizeof (struct job) + cmdlen + cwdlen);
 	if (jp == 0)
 		error(nostack);
 	jobcnt++;

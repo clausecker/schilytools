@@ -785,7 +785,7 @@ sh_sleep(unsigned int ticks)
 static void
 sigsegv(int sig, siginfo_t *sip, ucontext_t *uap)
 {
-	if (sip == (siginfo_t *)NULL) {
+	if (sip == NULL) {
 		/*
 		 * This should never happen, but if it does this is all we
 		 * can do. It can only happen if sigaction(2) for SIGSEGV

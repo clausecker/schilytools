@@ -1403,7 +1403,7 @@ syscommand(int argc, unsigned char **argv, struct trenod *t, int xflags)
 		 * We therefore do not search for functions.
 		 */
 		flags |= nofuncs;
-		cmdhash = pathlook(argv[0], 0, (struct argnod *)0);
+		cmdhash = pathlook(argv[0], 0, NULL);
 		flags = oflags;
 
 		if (hashtype(cmdhash) == BUILTIN) {

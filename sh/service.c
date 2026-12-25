@@ -829,7 +829,7 @@ void
 preacct(unsigned char *cmdadrp)
 {
 	if (acctnod.namval && *acctnod.namval) {
-		sabuf.ac_btime = time((time_t *)0);
+		sabuf.ac_btime = time(NULL);
 		before = times(&buffer);
 		sabuf.ac_uid = getuid();
 		sabuf.ac_gid = getgid();

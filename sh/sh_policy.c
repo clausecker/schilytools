@@ -142,7 +142,7 @@ secpolicy_set_argv(char **arg_v)
 {
 	register int	i;
 	register int	pfarg_c = 0;
-	char		**pfarg_v = (char **)NULL;
+	char		**pfarg_v = NULL;
 
 	if (*arg_v == NULL) {
 		return (pfarg_v);
@@ -217,7 +217,7 @@ int
 secpolicy_pfexec(const char *command, char **arg_v, const char **xecenv)
 {
 	register int	status = NOATTRS;
-	char		**pfarg_v = (char **)NULL;
+	char		**pfarg_v = NULL;
 	char		cmd_realpath[MAXPATHLEN + 1];
 	execattr_t	*exec;
 

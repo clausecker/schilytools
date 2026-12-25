@@ -355,7 +355,7 @@ lopendir(char *name)
 	DIR	*ret = NULL;
 
 	if ((ret = opendir(name)) == NULL && errno != ENAMETOOLONG)
-		return ((DIR *)NULL);
+		return (NULL);
 
 #if	defined(HAVE_FCHDIR) && defined(DO_EXPAND_LONG)
 	if (ret)
@@ -363,10 +363,10 @@ lopendir(char *name)
 
 	fd = sh_hop_dirs(name, &p);
 	if (fd < 0)
-		return ((DIR *)NULL);
+		return (NULL);
 	if ((dfd = openat(fd, p, O_RDONLY|O_DIRECTORY|O_NDELAY)) < 0) {
 		close(fd);
-		return ((DIR *)NULL);
+		return (NULL);
 	}
 	close(fd);
 	ret = fdopendir(dfd);

@@ -88,7 +88,7 @@ hcreate(void)
 	unsigned char c = (unsigned char)~0;	/* A byte full of 1's */
 	int j;
 
-	table = (struct node **)alloc(TABLENGTH * sizeof (struct node *));
+	table = alloc(TABLENGTH * sizeof (struct node *));
 
 	for (j = 0; j < TABLENGTH; ++j) {
 		table[j] = 0;
@@ -164,7 +164,7 @@ hfind(unsigned char *str)
 ENTRY *
 henter(ENTRY item)
 {
-	struct node	*p = (struct node *)alloc(sizeof (struct node));
+	struct node	*p = alloc(sizeof (struct node));
 
 	p->item = item;
 	*last = p;

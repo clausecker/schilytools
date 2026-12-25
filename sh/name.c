@@ -725,7 +725,7 @@ make(unsigned char *v)
 	unsigned char	*p;
 
 	if (v) {
-		movstr(v, p = (unsigned char *)alloc(length(v)));
+		movstr(v, p = alloc(length(v)));
 		return (p);
 	} else
 		return (0);
@@ -771,7 +771,7 @@ lookup(register unsigned char *nam)
 	/*
 	 * add name node
 	 */
-	nscan = (struct namnod *)alloc(sizeof (*nscan));
+	nscan = alloc(sizeof (*nscan));
 	nscan->namlft = nscan->namrgt = nscan->nampush = (struct namnod *)NIL;
 	nscan->namid = make(nam);
 	nscan->namval = 0;
@@ -993,7 +993,7 @@ deexportenv(struct namnod *n)
 void
 pushval(struct namnod *n, void *t)
 {
-	struct namnod *nscan = (struct namnod *)alloc(sizeof (*nscan));
+	struct namnod *nscan = alloc(sizeof (*nscan));
 
 	*nscan = *n;
 	n->namval = make(n->namval);
@@ -1401,7 +1401,7 @@ dolocale(char *nm)
 			*p++ = '\0';
 		}
 	}
-	fake_env[fe] = (char *)0;
+	fake_env[fe] = NULL;
 
 	/*
 	 * Switch fake env for real and call setlocale().
@@ -1418,7 +1418,7 @@ dolocale(char *nm)
 	environ = (char **)real_env;
 	for (i = 0; i < fe; i++) {
 		free(fake_env[i]);
-		fake_env[i] = (char *)0;
+		fake_env[i] = NULL;
 	}
 }
 
