@@ -549,7 +549,7 @@ tfind(register char *ep, char *ent)
 			continue;
 		return (ep);
 	}
-	return ((char *)NULL);
+	return (NULL);
 }
 
 /*
@@ -620,7 +620,7 @@ tgetstr(char *ent, char *array[])
 			char	buf[TMAX];
 
 	if (tbuf == NULL)
-		return ((char *)0);
+		return (NULL);
 
 	if (array == NULL) {
 		np = buf;
@@ -629,7 +629,7 @@ tgetstr(char *ent, char *array[])
 	for (;;) {
 		ep = tfind(ep, ent);
 		if (!ep || *ep == '@')
-			return ((char *)NULL);
+			return (NULL);
 		if (*ep == '=') {
 			if (np && strlen(ep) >= sizeof (buf)) {
 				ap = np = tmalloc(strlen(ep));
@@ -893,7 +893,7 @@ tmalloc(int size)
 	if ((ret = malloc(size)) != NULL)
 		return (ret);
 	write(STDERR_FILENO, _enomem, sizeof (_enomem) - 1);
-	return ((char *)NULL);
+	return (NULL);
 }
 
 LOCAL char *
@@ -904,7 +904,7 @@ trealloc(char *p, int size)
 	if ((ret = realloc(p, size)) != NULL)
 		return (ret);
 	write(STDERR_FILENO, _enomem, sizeof (_enomem) - 1);
-	return ((char *)NULL);
+	return (NULL);
 }
 
 #ifdef	NO_LIBSCHILY
