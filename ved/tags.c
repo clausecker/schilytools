@@ -203,8 +203,8 @@ gettag(Uchar **name)
 	cp = C *name;
 	c = *cp;
 
-/*	if ((f = fileopen(tags, "r")) == (FILE *)0)*/
-	if ((f = tagfopen()) == (FILE *)0)
+/*	if ((f = fileopen(tags, "r")) == NULL)*/
+	if ((f = tagfopen()) == NULL)
 		return (0);
 	file_raise(f, FALSE);
 
@@ -265,7 +265,7 @@ gettag(Uchar **name)
 	bp = array[2];
 	tagline = (Llong)-1;
 	if (*bp != '/' && *bp != '?') {
-		tagstring = (char *)0;
+		tagstring = NULL;
 		if (*astoll(bp, &tagline) != '\0')
 			return (-1);
 		return (1);
@@ -365,9 +365,9 @@ ts_push(ewin_t *wp)
 {
 	register tstack	*tsp;
 
-	if ((tsp = (tstack *)malloc(sizeof (tstack))) == 0)
+	if ((tsp = malloc(sizeof (tstack))) == 0)
 		return;
-	if ((tsp->ts_name = (char *)malloc(strlen(C wp->curfile)+1)) == 0) {
+	if ((tsp->ts_name = malloc(strlen(C wp->curfile)+1)) == 0) {
 		free(tsp);
 		return;
 	}

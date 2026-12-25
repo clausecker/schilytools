@@ -62,7 +62,7 @@ openerrmsg(Uchar *name, char *mode)
 {
 	FILE	*f;
 
-	if ((f = fileopen(C name, mode)) == (FILE *) NULL)
+	if ((f = fileopen(C name, mode)) == NULL)
 		errmsg("Can not open '%s'.\r\n", name);
 	return (f);
 }
@@ -76,7 +76,7 @@ opencomerr(ewin_t *wp, Uchar *name, char *mode)
 {
 	FILE	*f;
 
-	if ((f = fileopen(C name, mode)) == (FILE *) NULL)
+	if ((f = fileopen(C name, mode)) == NULL)
 		exitcomerr(wp, "Can not open '%s'.\r\n", name);
 	return (f);
 }
@@ -90,7 +90,7 @@ opensyserr(ewin_t *wp, Uchar *name, char *mode)
 {
 	FILE	*f;
 
-	if ((f = fileopen(C name, mode)) == (FILE *) NULL)
+	if ((f = fileopen(C name, mode)) == NULL)
 		write_errno(wp, "CAN'T OPEN %s", name);
 	return (f);
 }

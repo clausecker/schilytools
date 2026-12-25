@@ -40,7 +40,7 @@ cmakestr(ewin_t *wp, register Uchar *s)
 		Uchar	*tmp;
 	register Uchar	*s1;
 
-	if ((tmp = (Uchar *) malloc(strlen(C s)+1)) == NULL) {
+	if ((tmp = malloc(strlen(C s)+1)) == NULL) {
 		rsttmodes(wp);
 		raisecond("makstr", 0L);
 	}

@@ -426,7 +426,7 @@ tty_fkey(int n)
 {
 	if (n >= 0 && n < (sizeof (tfkeys)/sizeof (tfkeys[0])))
 		return (*tfkeys[n]);
-	return ((char *)0);
+	return (NULL);
 }
 
 /*

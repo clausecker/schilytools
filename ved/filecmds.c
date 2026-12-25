@@ -75,7 +75,7 @@ vwrite(ewin_t *wp)
 	if (!issimple(name, len) || shellspecial(name, len))
 		if (!glob(wp, name))
 			return;
-	if ((f = opensyserr(wp, name, "ctwub")) == (FILE *) NULL)
+	if ((f = opensyserr(wp, name, "ctwub")) == NULL)
 		return;
 	lockfd(fdown(f));
 	if (savefile(wp, (epos_t)0, wp->eof, f, "FILE")) {
@@ -293,7 +293,7 @@ vswrite(ewin_t *wp)
 	if (!issimple(name, len) || shellspecial(name, len))
 		if (!glob(wp, name))
 			return;
-	if ((f = opensyserr(wp, name, "ctwub")) == (FILE *) NULL)
+	if ((f = opensyserr(wp, name, "ctwub")) == NULL)
 		return;
 	lockfd(fdown(f));
 	savefile(wp, begin, end, f, "FILE");

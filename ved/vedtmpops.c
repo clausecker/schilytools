@@ -267,7 +267,7 @@ read_vedtmp(ewin_t *wp, char *buf, int len, int *idxp, time_t *ctimep,
 		f = openerrmsg(tmpname, "rb");
 	else
 		f = opencomerr(wp, tmpname, "rb");
-	if (f == (FILE *)NULL)
+	if (f == NULL)
 		return (-1);
 
 	fsize = filesize(f);
@@ -425,7 +425,7 @@ get_vedtmp(ewin_t *wp, epos_t *posp, int *colp)
 	int	amt;
 
 	if ((amt = read_vedtmp(wp, C curfname, sizeof (curfname),
-						(int *)0, (time_t *)0,
+						NULL, NULL,
 								FALSE)) > 0) {
 		cvt_vedtmp(curfname, amt, posp, colp, 0);
 		return (TRUE);

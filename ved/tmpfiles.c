@@ -108,7 +108,7 @@ tmpfopen(ewin_t *wp, Uchar *name, char *mode)
 	FILE	*f;
 
 	f = opencomerr(wp, name, mode);
-	if (f != (FILE *)NULL)
+	if (f != NULL)
 		stmpfmodes(name);
 	return (f);
 }
@@ -162,21 +162,21 @@ tmpdelete(void)
 	if (execname[0] != '\0')
 		unlink(C execname);
 
-	if (delfile != (FILE *)0)
+	if (delfile != NULL)
 		fclose(delfile);
 
 	if (delname[0] != '\0')
 		unlink(C delname);
 
 
-	if (rubfile != (FILE *)0)
+	if (rubfile != NULL)
 		fclose(rubfile);
 
 	if (rubname[0] != '\0')
 		unlink(C rubname);
 
 
-	if (takefile != (FILE *)0)
+	if (takefile != NULL)
 		fclose(takefile);
 
 	if (takename[0] != '\0')

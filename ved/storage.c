@@ -282,7 +282,7 @@ loadfile(ewin_t *wp, Uchar *filename, BOOL newdefault)
 		if (!ReadOnly && writable(filename))
 			lockfile(wp, C filename);
 	}
-	if ((infile = fileopen(C filename, "rub")) == (FILE *) NULL) {
+	if ((infile = fileopen(C filename, "rub")) == NULL) {
 		if (geterrno() == ENOENT) {
 			if (newdefault && ReadOnly == 0) {
 				defaulterr(wp, UC "NEW FILE");
@@ -377,7 +377,7 @@ savefile(ewin_t *wp, epos_t begin, epos_t end, FILE *f, char *name)
 		end = wp->eof;
 	if (begin >= end)
 		return (FALSE);
-	if (f == (FILE *) NULL)
+	if (f == NULL)
 		return (FALSE);
 
 	findpos(wp, begin, &passlinkp, &pos);
@@ -428,7 +428,7 @@ backsavefile(ewin_t *wp, epos_t begin, epos_t end, FILE *f, char *name)
 		return (FALSE);
 	if (begin >= end)
 		return (FALSE);
-	if (f == (FILE *) NULL)
+	if (f == NULL)
 		return (FALSE);
 
 	findpos(wp, end-1, &passlinkp, &pos);
@@ -733,7 +733,7 @@ movegap(ewin_t *wp, epos_t pos)
 #ifdef	DEBUG
 	cdbg("movegap(%lld) gaplink: %p", (Llong)pos, (void *)wp_gaplink(wp));
 #endif
-	if (pos == wp->gap && wp_gaplink(wp) != (headr_t *)0)
+	if (pos == wp->gap && wp_gaplink(wp) != NULL)
 		return;
 	if (wp_gaplink(wp))
 		compressbuffer(wp, wp_gaplink(wp));

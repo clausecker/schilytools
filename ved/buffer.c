@@ -109,7 +109,7 @@ initbuffers(ewin_t *wp, int nbuf)
 	/*
 	 * Open the swp file for backup memory.
 	 */
-	if (swapfile == (FILE *)NULL)
+	if (swapfile == NULL)
 		swapfile = tmpfopen(wp, swapname, "ctwrub");
 
 	addbuffer(wp, wp->bhead);
@@ -168,7 +168,7 @@ getheader(ewin_t *wp)
 	if (amt < 256)
 		amt *= 2;
 
-	if ((delhead = (headr_t *) malloc(i*sizeof (headr_t))) == NULL) {
+	if ((delhead = malloc(i*sizeof (headr_t))) == NULL) {
 		rsttmodes(wp);
 		raisecond("Out of memory", 0);
 	}
@@ -185,7 +185,7 @@ getheader(ewin_t *wp)
 		hp->next = &hp[1];
 		swapfend += BUFFERSIZE;
 	}
-	hp->next = (headr_t *)0;
+	hp->next = NULL;
 }
 
 /*
@@ -204,7 +204,7 @@ getbuffer(ewin_t *wp)
 	cdbg("getbuffer()");
 #endif
 	if (numbuffers >= maxbuffers) {
-		if (linkp == (headr_t *)0) {
+		if (linkp == NULL) {
 			rsttmodes(wp);
 			raisecond("Incore buffer lost", 0);
 		}
@@ -219,7 +219,7 @@ getbuffer(ewin_t *wp)
 			return (buf);
 		}
 	}
-	if ((buf = (echar_t *) malloc(BUFFERSIZE * sizeof (echar_t))) == 0) {
+	if ((buf = malloc(BUFFERSIZE * sizeof (echar_t))) == 0) {
 		rsttmodes(wp);
 		raisecond("Out of memory", 0);
 	}
@@ -365,7 +365,7 @@ addbuffer(ewin_t *wp, headr_t *prev)
 		next = wp->bhead;
 	}
 
-	if (delhead == (headr_t *)0)
+	if (delhead == NULL)
 		getheader(wp);
 
 	newlinkp = delhead;
@@ -380,7 +380,7 @@ if (newlinkp->fpos == (off_t)-1) {
 		newlinkp->flags = INVALID;
 		newlinkp->next = delhead;
 		delhead = newlinkp;
-		return ((headr_t *)0);
+		return (NULL);
 	}
 	newlinkp->flags = (INMEMORY|MODIFIED);	/* make shure to swap out */
 						/* at the first time	  */
@@ -388,7 +388,7 @@ if (newlinkp->fpos == (off_t)-1) {
 	cdbg("New Link: %p", (void *)newlinkp);
 #endif
 	newlinkp->size = 0;
-	newlinkp->nextr = newlinkp->prevr = (headr_t *)0;
+	newlinkp->nextr = newlinkp->prevr = NULL;
 	newlinkp->next = next;
 	if (next)
 		next->prev = newlinkp;
@@ -516,7 +516,7 @@ again:
 #ifdef	DEBUG
 	cdbg("compressbuffer(%p)", (void *)linkp);
 #endif
-	if (linkp == (headr_t *)0)
+	if (linkp == NULL)
 		return;
 	readybuffer(wp, linkp);
 
@@ -592,8 +592,8 @@ buf_mruhead(register headr_t *linkp)
 	 * Actually make it the most recently used one.
 	 */
 	linkp->prevr = mru;
-	linkp->nextr = (headr_t *)0;
-	if (mru != (headr_t *)0)
+	linkp->nextr = NULL;
+	if (mru != NULL)
 		mru->nextr = linkp;
 	mru = linkp;
 
@@ -601,7 +601,7 @@ buf_mruhead(register headr_t *linkp)
 	 * If the list was empty before,
 	 * it is the least recently used header too.
 	 */
-	if (lru == (headr_t *)0)
+	if (lru == NULL)
 		lru = linkp;
 }
 
@@ -624,11 +624,11 @@ buf_remruhead(register headr_t *linkp)
 	 */
 	if (nextr) {
 		nextr->prevr = prevr;
-		linkp->nextr = (headr_t *)0;
+		linkp->nextr = NULL;
 	}
 	if (prevr) {
 		prevr->nextr = nextr;
-		linkp->prevr = (headr_t *)0;
+		linkp->prevr = NULL;
 	}
 }
 

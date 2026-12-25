@@ -217,7 +217,7 @@ main(int ac, char *av[])
 	cav = av, cac = ac;
 	++cav, --cac;
 
-	file_raise((FILE *)0, FALSE);
+	file_raise(NULL, FALSE);
 	signal(SIGINT, exintr);
 	get_modes(wp);			/* Get old ttymodes from tty driver  */
 #ifdef	SIGHUP

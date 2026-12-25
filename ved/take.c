@@ -118,7 +118,7 @@ settpath(Uchar *name, int idx)
 	Uchar	tpath[FNAMESIZE];
 	Uchar	*p;
 
-	p = (Uchar *)malloc(strlen(C name)+1);
+	p = malloc(strlen(C name)+1);
 	if (p == NULL)
 		return (FALSE);
 
@@ -126,7 +126,7 @@ settpath(Uchar *name, int idx)
 	takebufs[idx].name = p;
 
 	takepath(tpath, sizeof (tpath), name);
-	p = (Uchar *)malloc(strlen(C tpath)+1);
+	p = malloc(strlen(C tpath)+1);
 	if (p == NULL)
 		return (FALSE);
 
@@ -171,7 +171,7 @@ findtake(ewin_t *wp, Uchar *name)
 		 * We will not allow to open another take buffer.
 		 */
 		toomany_tbufs(wp);
-		return ((Uchar *)0);
+		return (NULL);
 	}
 	settpath(name, maxbuf);
 	return (takebufs[maxbuf++].pathname);

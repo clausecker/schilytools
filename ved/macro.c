@@ -332,8 +332,8 @@ add_node(char *mn, char *ms)
 	/*
 	 * First create and init new macro node.
 	 */
-	tn = (mac_t *) malloc(sizeof (*tn));
-	if (tn == (mac_t *)NULL)
+	tn = malloc(sizeof (*tn));
+	if (tn == NULL)
 		return;
 	ln = strlen(mn);
 	ls = strlen(ms);

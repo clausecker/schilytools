@@ -140,7 +140,7 @@ set_modes(void)
 {
 #ifndef	tos
 #ifdef	JOS
-	movebytes((char *) &old, (char *) &tty, sizeof (TTYMODE));
+	movebytes(&old, &tty, sizeof (TTYMODE));
 	CLEAR_ECHO_MODES(tty);
 	tty.t_wakealpha = TRUE;		tty.t_wakectl = TRUE;
 	tty.t_escape = FALSE;		tty.t_irawedit = TRUE;
@@ -150,8 +150,8 @@ set_modes(void)
 	tty.t_oxtab = FALSE;
 #else
 #	ifdef	USE_V7_TTY
-	movebytes((char *) &old, (char *) &tty, sizeof (struct sgttyb));
-	movebytes((char *) &oldt, (char *) &ttyt, sizeof (struct tchars));
+	movebytes(&old, &tty, sizeof (struct sgttyb));
+	movebytes(&oldt, &ttyt, sizeof (struct tchars));
 	tty.sg_flags &= ~(ECHO|CRMOD);
 	tty.sg_flags |= CBREAK;
 /*	ttyt.t_intrc = -1;*/
@@ -172,7 +172,7 @@ set_modes(void)
 #	else	/* USE_V7_TTY */
 
 #	ifdef	USE_TERMIOS
-	movebytes((char *) &old, (char *) &tty, sizeof (struct termios));
+	movebytes(&old, &tty, sizeof (struct termios));
 	tty.c_iflag |= (IXON|IGNBRK);
 	tty.c_iflag &= ~(BRKINT|INLCR|ICRNL);
 /*	tty.c_oflag |= 0;*/
