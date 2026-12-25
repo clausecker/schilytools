@@ -172,7 +172,7 @@ cdr_t	cdr_mmc = {
 	"mmc_cdr",
 	"generic SCSI-3/mmc   CD-R/CD-RW driver",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_mmc,
 	attach_mmc,
 	init_mmc,
@@ -219,7 +219,7 @@ cdr_t	cdr_mmc_sony = {
 	"mmc_cdr_sony",
 	"generic SCSI-3/mmc   CD-R/CD-RW driver (Sony 928 variant)",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_mmc,
 	attach_mmc,
 	init_mmc,
@@ -266,7 +266,7 @@ cdr_t	cdr_cd = {
 	"mmc_cd",
 	"generic SCSI-3/mmc   CD-ROM driver",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_mmc,
 	attach_mmc,
 	cmd_dummy,
@@ -313,7 +313,7 @@ cdr_t	cdr_oldcd = {
 	"scsi2_cd",
 	"generic SCSI-2       CD-ROM driver",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_mmc,
 	drive_attach,
 	cmd_dummy,
@@ -361,7 +361,7 @@ cdr_t	cdr_cd_dvd = {
 	"mmc_cd_dvd",
 	"generic SCSI-3/mmc   CD/DVD/BD driver (checks media)",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_mmc,
 	attach_mmc,
 	cmd_dummy,
@@ -542,7 +542,7 @@ identify_mmc(SCSI *scgp, cdr_t *dp, struct scsi_inquiry *ip)
 	int	profile;
 
 	if (ip->type != INQ_WORM && ip->type != INQ_ROMD)
-		return ((cdr_t *)0);
+		return (NULL);
 
 	allow_atapi(scgp, TRUE); /* Try to switch to 10 byte mode cmds */
 
@@ -638,11 +638,11 @@ identify_mmc(SCSI *scgp, cdr_t *dp, struct scsi_inquiry *ip)
 				"Found unsupported HD-DVD 0x%X profile.\n", profile);
 				errmsgno(EX_BAD,
 				"If you need HD-DVD support, sponsor a sample drive.\n");
-				return ((cdr_t *)0);
+				return (NULL);
 			} else {
 				errmsgno(EX_BAD,
 				"Found unsupported 0x%X profile.\n", profile);
-				return ((cdr_t *)0);
+				return (NULL);
 			}
 		} else if (profile >= 0x10 && profile <= 0x19) {
 			extern	cdr_t	cdr_dvd;
@@ -973,7 +973,7 @@ check_writemodes_mmc(SCSI *scgp, cdr_t *dp)
 
 	scgp->silent++;
 	if (!get_mode_params(scgp, 0x05, "CD write parameter",
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len)) {
+			mode, NULL, NULL, NULL, &len)) {
 		scgp->silent--;
 		return (-1);
 	}
@@ -1123,7 +1123,7 @@ deflt_writemodes_mmc(SCSI *scgp, BOOL reset_dummy)
 
 	scgp->silent++;
 	if (!get_mode_params(scgp, 0x05, "CD write parameter",
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len)) {
+			mode, NULL, NULL, NULL, &len)) {
 		scgp->silent--;
 		return (-1);
 	}
@@ -1641,7 +1641,7 @@ speed_select_mmc(SCSI *scgp, cdr_t *dp, int *speedp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, "CD write parameter",
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);
@@ -1950,7 +1950,7 @@ open_track_mmc(SCSI *scgp, cdr_t *dp, track_t *trackp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, "CD write parameter",
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);
@@ -2042,7 +2042,7 @@ open_session_mmc(SCSI *scgp, cdr_t *dp, track_t *trackp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, "CD write parameter",
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);
@@ -2138,7 +2138,7 @@ fixate_mmc(SCSI *scgp, cdr_t *dp, track_t *trackp)
 	starttime.tv_sec = 0;
 	starttime.tv_usec = 0;
 	stoptime = starttime;
-	gettimeofday(&starttime, (struct timezone *)0);
+	gettimeofday(&starttime, NULL);
 
 	if (dummy && lverbose)
 		printf("WARNING: Some drives don't like fixation in dummy mode.\n");
@@ -2206,7 +2206,7 @@ fixate_mmc(SCSI *scgp, cdr_t *dp, track_t *trackp)
 		 * way to properly check for the real end of the
 		 * fixating process we wait for the expected time.
 		 */
-		gettimeofday(&stoptime, (struct timezone *)0);
+		gettimeofday(&stoptime, NULL);
 		timevaldiff(&starttime, &stoptime);
 		if (stoptime.tv_sec < (220 / curspeed)) {
 			unsigned secs;
@@ -2416,7 +2416,7 @@ opt2_mmc(SCSI *scgp, cdr_t *dp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, "CD write parameter",
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);
@@ -3485,7 +3485,7 @@ set_audiomaster_yamaha(SCSI *scgp, cdr_t *dp, BOOL keep_mode)
 
 	scgp->silent++;
 	if (!get_mode_params(scgp, 0x05, "CD write parameter",
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len)) {
+			mode, NULL, NULL, NULL, &len)) {
 		scgp->silent--;
 		return (-1);
 	}
@@ -3534,7 +3534,7 @@ get_justlink_ricoh(SCSI *scgp, Uchar *mode)
 	scgp->silent++;
 	if (!get_mode_params(scgp, 0x30, "Ricoh Vendor Page", mode, modec, NULL, NULL, &len)) {
 		scgp->silent--;
-		return ((struct ricoh_mode_page_30 *)0);
+		return (NULL);
 	}
 	scgp->silent--;
 
@@ -3543,7 +3543,7 @@ get_justlink_ricoh(SCSI *scgp, Uchar *mode)
 	 * This is including the Burn-Free counter.
 	 */
 	if (len < 10)
-		return ((struct ricoh_mode_page_30 *)0);
+		return (NULL);
 
 	if (xdebug) {
 		error("Mode len: %d\n", len);
@@ -3560,7 +3560,7 @@ get_justlink_ricoh(SCSI *scgp, Uchar *mode)
 	 * This is including the Burn-Free counter.
 	 */
 	if ((len - ((Uchar *)mp - mode) -1) < 5)
-		return ((struct ricoh_mode_page_30 *)0);
+		return (NULL);
 
 	if (xdebug) {
 		error("Burnfree counter: %d\n", a_to_u_2_byte(mp->link_counter));

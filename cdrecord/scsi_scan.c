@@ -71,7 +71,7 @@ select_target(SCSI *scgp, FILE *f)
 EXPORT int
 find_target(SCSI *scgp, int type, int idx)
 {
-	return (_select_target(scgp, (FILE *)NULL, type, idx));
+	return (_select_target(scgp, NULL, type, idx));
 }
 
 LOCAL int

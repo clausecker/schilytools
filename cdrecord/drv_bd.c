@@ -145,7 +145,7 @@ cdr_t	cdr_bd = {
 	"mmc_bd",
 	"generic SCSI-3/mmc-3 BD-R/BD-RE driver (checks media)",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_bd,
 	attach_bd,
 	(int(*)(SCSI *scgp, cdr_t *))cmd_ill,		/* init */
@@ -192,7 +192,7 @@ cdr_t	cdr_bdrom = {
 	"mmc_bdrom",
 	"generic SCSI-3/mmc-3 BD-ROM driver",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_bd,
 	attach_bd,
 	init_bd,
@@ -239,7 +239,7 @@ cdr_t	cdr_bdr = {
 	"mmc_bdr",
 	"generic SCSI-3/mmc-3 BD-R driver",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_bd,
 	attach_bd,
 	init_bd,
@@ -286,7 +286,7 @@ cdr_t	cdr_bdre = {
 	"mmc_bdre",
 	"generic SCSI-3/mmc-3 BD-RE driver",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_bd,
 	attach_bd,
 	init_bd,
@@ -328,7 +328,7 @@ identify_bd(SCSI *scgp, cdr_t *dp, struct scsi_inquiry *ip)
 	int	profile;
 
 	if (ip->type != INQ_WORM && ip->type != INQ_ROMD)
-		return ((cdr_t *)0);
+		return (NULL);
 
 	allow_atapi(scgp, TRUE); /* Try to switch to 10 byte mode cmds */
 
@@ -362,7 +362,7 @@ identify_bd(SCSI *scgp, cdr_t *dp, struct scsi_inquiry *ip)
 		dp = &cdr_bdrom;
 	} else {
 		errmsgno(EX_BAD, _("Found unsupported 0x%X profile.\n"), profile);
-		return ((cdr_t *)0);
+		return (NULL);
 	}
 
 	return (dp);
@@ -664,7 +664,7 @@ dip->disk_type);
 {
 	long nwa = -1;
 
-	next_wr_addr_bdr(scgp, (track_t *)NULL, &nwa);
+	next_wr_addr_bdr(scgp, NULL, &nwa);
 	error("NWA: %ld\n", nwa);
 }
 #endif
@@ -796,7 +796,7 @@ error("MAXBLO %d from phys end - phys start\n", (int)(a_to_u_3_byte(sp->phys_end
 	 * does not report maxblocks correctly with any BD media.
 	 */
 	end_lba = 0L;
-	scsi_get_perf_maxspeed(scgp, (Ulong *)NULL, (Ulong *)NULL, &end_lba);
+	scsi_get_perf_maxspeed(scgp, NULL, NULL, &end_lba);
 #ifdef	BD_DEBUG
 error("end_lba; %lu\n", end_lba);
 #endif
@@ -839,7 +839,7 @@ speed_select_bd(SCSI *scgp, cdr_t *dp, int *speedp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, _("CD write parameter"),
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);
@@ -1032,7 +1032,7 @@ open_track_bd(SCSI *scgp, cdr_t *dp, track_t *trackp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, _("CD write parameter"),
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);
@@ -1178,7 +1178,7 @@ open_session_dvd(SCSI *scgp, cdr_t *dp, track_t *trackp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, _("CD write parameter"),
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);
@@ -1545,7 +1545,7 @@ format_bd(SCSI *scgp, cdr_t *dp, int fmtflags)
 	starttime.tv_sec = 0;
 	starttime.tv_usec = 0;
 	stoptime = starttime;
-	gettimeofday(&starttime, (struct timezone *)0);
+	gettimeofday(&starttime, NULL);
 
 	if (format_unit(scgp, fhp, /*fhp->length*/ 8 + sizeof (struct scsi_format_header),
 				1, 0, 0, 0,
@@ -1557,14 +1557,14 @@ format_bd(SCSI *scgp, cdr_t *dp, int fmtflags)
 #ifdef	BD_DEBUG
 /*	if (ret >= 0 && lverbose) {*/
 	if (1) {
-		gettimeofday(&stoptime, (struct timezone *)0);
+		gettimeofday(&stoptime, NULL);
 		prtimediff(_("Format time: "), &starttime, &stoptime);
 	}
 #endif
 	waitformat(scgp, 300);
 
 #ifdef	BD_DEBUG
-	gettimeofday(&stoptime2, (struct timezone *)0);
+	gettimeofday(&stoptime2, NULL);
 	prtimediff(_("Format WAIT time: "), &stoptime, &stoptime2);
 	prtimediff(_("Format time TOTAL: "), &starttime, &stoptime2);
 #endif

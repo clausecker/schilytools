@@ -247,7 +247,7 @@ cdr_t	cdr_sony_cdu924 = {
 	"sony_cdu924",
 	"driver for Sony CDU-924 / CDU-948",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	sony_attach,
 	init_sony,
@@ -737,7 +737,7 @@ next_writable_address_sony(SCSI *scgp, long *ap, int track, int sectype,
 
 	inc_verbose();
 	if (!get_mode_params(scgp, page, _("CD track information"),
-			(Uchar *)mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len)) {
+			(Uchar *)mode, NULL, NULL, NULL, &len)) {
 		dec_verbose();
 		return (-1);
 	}
@@ -778,7 +778,7 @@ new_track_sony(SCSI *scgp, int track, int sectype, int tracktype)
 
 	inc_verbose();
 	if (!get_mode_params(scgp, page, _("CD track information"),
-			(Uchar *)mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len)) {
+			(Uchar *)mode, NULL, NULL, NULL, &len)) {
 		dec_verbose();
 		return (-1);
 	}
@@ -951,7 +951,7 @@ get_page22_sony(SCSI *scgp, char *mode)
 
 	inc_verbose();
 	if (!get_mode_params(scgp, page, _("CD disk information"),
-			(Uchar *)mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len)) {
+			(Uchar *)mode, NULL, NULL, NULL, &len)) {
 		dec_verbose();
 		return (-1);
 	}
@@ -1143,7 +1143,7 @@ send_cue_sony(SCSI *scgp, cdr_t *dp, track_t *trackp)
 	starttime.tv_sec = 0;
 	starttime.tv_usec = 0;
 	stoptime = starttime;
-	gettimeofday(&starttime, (struct timezone *)0);
+	gettimeofday(&starttime, NULL);
 
 	scgp->silent++;
 	ret  = write_start_sony(scgp, (caddr_t)cp, ncue*8);
@@ -1156,7 +1156,7 @@ send_cue_sony(SCSI *scgp, cdr_t *dp, track_t *trackp)
 		free(cp);
 	}
 	if (ret >= 0 && lverbose) {
-		gettimeofday(&stoptime, (struct timezone *)0);
+		gettimeofday(&stoptime, NULL);
 		prtimediff(_("Write Lead-in time: "), &starttime, &stoptime);
 	}
 	return (ret);

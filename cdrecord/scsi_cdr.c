@@ -2549,7 +2549,7 @@ retry:
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x2A, _("CD capabilities"),
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len)) {
+			mode, NULL, NULL, NULL, &len)) {
 
 		if (scg_sense_key(scgp) == SC_NOT_READY) {
 			if (wait_unit_ready(scgp, 60))

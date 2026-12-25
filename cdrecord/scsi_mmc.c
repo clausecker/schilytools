@@ -980,10 +980,10 @@ speed_select_mdvd(SCSI *scgp, int readspeed, int writespeed)
 	Ulong	end_lba = 0x7FFFFFFF;
 	Ulong	wspeed = writespeed;
 
-	if (scsi_get_perf_maxspeed(scgp, (Ulong *)NULL, (Ulong *)NULL, &end_lba) < 0)
+	if (scsi_get_perf_maxspeed(scgp, NULL, NULL, &end_lba) < 0)
 		return (-1);
 
-	if (scsi_set_streaming(scgp, (Ulong *)NULL, &wspeed, &end_lba) < 0)
+	if (scsi_set_streaming(scgp, NULL, &wspeed, &end_lba) < 0)
 		return (-1);
 
 	return (0);

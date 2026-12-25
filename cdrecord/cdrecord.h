@@ -674,7 +674,7 @@ struct disk_status {
  *	cdr_open_session()
  *	cdr_fixate()
  *
- * Called with (track_t *) 0 or pointer to current track:
+ * Called with NULL or pointer to current track:
  *	cdr_next_wr_address()
  *
  * Called with pointer to current track:

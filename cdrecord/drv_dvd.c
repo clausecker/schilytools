@@ -135,7 +135,7 @@ cdr_t	cdr_dvd = {
 	"mmc_dvd",
 	"generic SCSI-3/mmc-2 DVD-R/DVD-RW/DVD-RAM driver",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_dvd,
 	attach_dvd,
 	init_dvd,
@@ -179,7 +179,7 @@ identify_dvd(SCSI *scgp, cdr_t *dp, struct scsi_inquiry *ip)
 	int	profile;
 
 	if (ip->type != INQ_WORM && ip->type != INQ_ROMD)
-		return ((cdr_t *)0);
+		return (NULL);
 
 	allow_atapi(scgp, TRUE); /* Try to switch to 10 byte mode cmds */
 
@@ -662,7 +662,7 @@ speed_select_dvd(SCSI *scgp, cdr_t *dp, int *speedp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, _("CD write parameter"),
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);
@@ -786,7 +786,7 @@ speed_select_dvd(SCSI *scgp, cdr_t *dp, int *speedp)
 LOCAL int
 session_offset_dvd(SCSI *scgp, long *offp)
 {
-	return (sessstatus(scgp, FALSE, offp, (long *)NULL));
+	return (sessstatus(scgp, FALSE, offp, NULL));
 }
 
 LOCAL long	dvd_next_addr;
@@ -864,7 +864,7 @@ open_track_dvd(SCSI *scgp, cdr_t *dp, track_t *trackp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, _("CD write parameter"),
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);
@@ -999,7 +999,7 @@ open_session_dvd(SCSI *scgp, cdr_t *dp, track_t *trackp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, _("CD write parameter"),
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);

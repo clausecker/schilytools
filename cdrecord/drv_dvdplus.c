@@ -148,7 +148,7 @@ cdr_t	cdr_dvdplus = {
 	"mmc_dvdplus",
 	"generic SCSI-3/mmc-3 DVD+R/DVD+RW driver (checks media)",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_dvdplus,
 	attach_dvdplus,
 	(int(*)(SCSI *scgp, cdr_t *))cmd_ill,		/* init */
@@ -195,7 +195,7 @@ cdr_t	cdr_dvdplusr = {
 	"mmc_dvdplusr",
 	"generic SCSI-3/mmc-3 DVD+R driver",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_dvdplus,
 	attach_dvdplus,
 	init_dvdplus,
@@ -242,7 +242,7 @@ cdr_t	cdr_dvdplusrw = {
 	"mmc_dvdplusrw",
 	"generic SCSI-3/mmc-3 DVD+RW driver",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_dvdplus,
 	attach_dvdplus,
 	init_dvdplus,
@@ -284,7 +284,7 @@ identify_dvdplus(SCSI *scgp, cdr_t *dp, struct scsi_inquiry *ip)
 	int	profile;
 
 	if (ip->type != INQ_WORM && ip->type != INQ_ROMD)
-		return ((cdr_t *)0);
+		return (NULL);
 
 	allow_atapi(scgp, TRUE); /* Try to switch to 10 byte mode cmds */
 
@@ -673,7 +673,7 @@ dip->disk_type);
 {
 	long nwa = -1;
 
-	next_wr_addr_dvdplusr(scgp, (track_t *)NULL, &nwa);
+	next_wr_addr_dvdplusr(scgp, NULL, &nwa);
 	error("NWA: %ld\n", nwa);
 }
 #endif
@@ -823,7 +823,7 @@ error("MAXBLO %d from phys end - phys start\n", (int)(a_to_u_3_byte(sp->phys_end
 #endif
 
 	end_lba = 0L;
-	scsi_get_perf_maxspeed(scgp, (Ulong *)NULL, (Ulong *)NULL, &end_lba);
+	scsi_get_perf_maxspeed(scgp, NULL, NULL, &end_lba);
 #ifdef	DVDPLUS_DEBUG
 error("end_lba: %lu\n", end_lba);
 #endif
@@ -866,7 +866,7 @@ speed_select_dvdplus(SCSI *scgp, cdr_t *dp, int *speedp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, _("CD write parameter"),
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);
@@ -1062,7 +1062,7 @@ open_track_dvdplus(SCSI *scgp, cdr_t *dp, track_t *trackp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, _("CD write parameter"),
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);
@@ -1215,7 +1215,7 @@ open_session_dvd(SCSI *scgp, cdr_t *dp, track_t *trackp)
 	fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 	if (!get_mode_params(scgp, 0x05, _("CD write parameter"),
-			mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		return (-1);
 	if (len == 0)
 		return (-1);
@@ -1660,7 +1660,7 @@ format_dvdplus(SCSI *scgp, cdr_t *dp, int fmtflags)
 	starttime.tv_sec = 0;
 	starttime.tv_usec = 0;
 	stoptime = starttime;
-	gettimeofday(&starttime, (struct timezone *)0);
+	gettimeofday(&starttime, NULL);
 
 	if (format_unit(scgp, fhp, /*fhp->length*/ 8 + sizeof (struct scsi_format_header),
 				1, 0, 0, 0, 3800) < 0) {
@@ -1671,14 +1671,14 @@ format_dvdplus(SCSI *scgp, cdr_t *dp, int fmtflags)
 #ifdef	DVDPLUS_DEBUG
 /*	if (ret >= 0 && lverbose) {*/
 	if (1) {
-		gettimeofday(&stoptime, (struct timezone *)0);
+		gettimeofday(&stoptime, NULL);
 		prtimediff("Format time: ", &starttime, &stoptime);
 	}
 #endif
 	waitformat(scgp, 300);
 
 #ifdef	DVDPLUS_DEBUG
-	gettimeofday(&stoptime2, (struct timezone *)0);
+	gettimeofday(&stoptime2, NULL);
 	prtimediff("Format WAIT time: ", &stoptime, &stoptime2);
 	prtimediff("Format time TOTAL: ", &starttime, &stoptime2);
 #endif
@@ -1691,7 +1691,7 @@ error("------------> STOP DE-ICE\n");
 	waitformat(scgp, 300);
 
 #ifdef	DVDPLUS_DEBUG
-	gettimeofday(&stoptime2, (struct timezone *)0);
+	gettimeofday(&stoptime2, NULL);
 	prtimediff("Format time TOTAL 2 : ", &starttime, &stoptime2);
 #endif
 
@@ -1702,7 +1702,7 @@ error("------------> CLOSE SESSION\n");
 	waitformat(scgp, 300);
 
 #ifdef	DVDPLUS_DEBUG
-	gettimeofday(&stoptime2, (struct timezone *)0);
+	gettimeofday(&stoptime2, NULL);
 	prtimediff("Format time TOTAL 3: ", &starttime, &stoptime2);
 #endif
 	return (0);

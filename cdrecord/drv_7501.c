@@ -251,7 +251,7 @@ cdr_t	cdr_cw7501 = {
 	"cw_7501",
 	"driver for Matsushita/Panasonic CW-7501",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	cw7501_attach,
 	cw7501_init,
@@ -415,7 +415,7 @@ cw7501_speed_select(SCSI *scgp, cdr_t *dp, int *speedp)
 		fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 		if (!get_mode_params(scgp, page, _("Speed information"),
-			(Uchar *)mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len)) {
+			(Uchar *)mode, NULL, NULL, NULL, &len)) {
 			return (-1);
 		}
 		if (len == 0)
@@ -600,7 +600,7 @@ cw7501_open_track(SCSI *scgp, cdr_t *dp, track_t *trackp)
 		return (-1);
 
 	if (!get_mode_params(scgp, page, _("Dummy/autopg information"),
-			(Uchar *)mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len)) {
+			(Uchar *)mode, NULL, NULL, NULL, &len)) {
 		return (-1);
 	}
 	if (len == 0)
@@ -658,7 +658,7 @@ cw7501_open_session(SCSI *scgp, cdr_t *dp, track_t *trackp)
 		struct cw7501_mode_page_23	*xp23;
 
 		if (!get_mode_params(scgp, page, _("Dummy/autopg information"),
-				(Uchar *)mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len)) {
+				(Uchar *)mode, NULL, NULL, NULL, &len)) {
 			return (-1);
 		}
 		if (len == 0)
@@ -854,7 +854,7 @@ cw7501_send_cue(SCSI *scgp, cdr_t *dp, track_t *trackp)
 	starttime.tv_sec = 0;
 	starttime.tv_usec = 0;
 	stoptime = starttime;
-	gettimeofday(&starttime, (struct timezone *)0);
+	gettimeofday(&starttime, NULL);
 
 	scgp->silent++;
 	ret = cw7501_write_dao(scgp, (Uchar *)cp, ncue*8, disktype);
@@ -867,7 +867,7 @@ cw7501_send_cue(SCSI *scgp, cdr_t *dp, track_t *trackp)
 		free(cp);
 	}
 	if (ret >= 0 && lverbose) {
-		gettimeofday(&stoptime, (struct timezone *)0);
+		gettimeofday(&stoptime, NULL);
 		prtimediff(_("Write Lead-in time: "), &starttime, &stoptime);
 	}
 	return (ret);

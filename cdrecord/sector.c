@@ -115,10 +115,10 @@ encspeed(BOOL be_verbose)
 		sect[i++] = 'J';
 		sect[i++] = 'S';
 	}
-	gettimeofday(&tv, (struct timezone *)0);
+	gettimeofday(&tv, NULL);
 	for (i = 0; i < 75000; i++) {		/* Goes up to 1000x */
 		encsectors(t, sect, 12345, 1);
-		gettimeofday(&tv2, (struct timezone *)0);
+		gettimeofday(&tv2, NULL);
 		if (tv2.tv_sec >= (tv.tv_sec+1) &&
 		    tv2.tv_usec >= tv.tv_usec)
 			break;

@@ -293,7 +293,7 @@ main(int ac, char *av[])
 	int	trackno;
 	long	tsize;
 	track_t	track[MAX_TRACK+2];	/* Max tracks + track 0 + track AA */
-	cdr_t	*dp = (cdr_t *)0;
+	cdr_t	*dp = NULL;
 	long	startsec = 0L;
 	int	errs = 0;
 	SCSI	*scgp = NULL;
@@ -429,7 +429,7 @@ main(int ac, char *av[])
 	 * Ugly, but Linux incude files violate POSIX and #define printf,
 	 * so we cannot include the #ifdef inside the printf() arg list.
 	 */
-	i = set_cdrcmds("mmc_dvd", (cdr_t **)NULL);
+	i = set_cdrcmds("mmc_dvd", NULL);
 
 #	define	PRODVD_TITLE	i?"-ProDVD":""
 #	define	PROBD_TITLE	"-ProBD"
@@ -577,7 +577,7 @@ main(int ac, char *av[])
 	 * XXX scg_open() needs root privilleges.
 	 */
 	if ((scgp = scg_open(dev, errstr, sizeof (errstr),
-				debug, (flags & F_MSINFO) == 0 || lverbose)) == (SCSI *)0) {
+				debug, (flags & F_MSINFO) == 0 || lverbose)) == NULL) {
 			scg_openerr(errstr);
 			/* NOTREACHED */
 	}
@@ -751,7 +751,7 @@ main(int ac, char *av[])
 	 * anymore. We first get the drive specific driver via get_cdrcmds().
 	 */
 
-	if (dp == (cdr_t *)NULL) {	/* No driver= option specified	*/
+	if (dp == NULL) {	/* No driver= option specified	*/
 		dp = get_cdrcmds(scgp);	/* Calls dp->cdr_identify()	*/
 	} else if (!is_unknown_dev(scgp) && dp != get_cdrcmds(scgp)) {
 		errmsgno(EX_BAD, _("WARNING: Trying to use other driver on known device.\n"));
@@ -759,7 +759,7 @@ main(int ac, char *av[])
 
 	if (!is_cddrive(scgp))
 		comerrno(EX_BAD, _("Sorry, no CD/DVD/BD-Drive found on this target.\n"));
-	if (dp == (cdr_t *)0)
+	if (dp == NULL)
 		comerrno(EX_BAD, _("Sorry, no supported CD/DVD/BD-Recorder found on this target.\n"));
 	/*
 	 * The driver is known, set up data structures...
@@ -1157,7 +1157,7 @@ main(int ac, char *av[])
 		}
 
 		wait_unit_ready(scgp, 120);
-		if (gettimeofday(&starttime, (struct timezone *)0) < 0)
+		if (gettimeofday(&starttime, NULL) < 0)
 			errmsg(_("Cannot get start time.\n"));
 
 		if ((*dp->cdr_format)(scgp, dp, 0) < 0) {
@@ -1165,7 +1165,7 @@ main(int ac, char *av[])
 			comexit(EX_BAD);
 		}
 
-		if (gettimeofday(&fixtime, (struct timezone *)0) < 0)
+		if (gettimeofday(&fixtime, NULL) < 0)
 			errmsg(_("Cannot get format time.\n"));
 		if (lverbose)
 			prtimediff(_("Formatting time: "), &starttime, &fixtime);
@@ -1452,7 +1452,7 @@ main(int ac, char *av[])
 	wstarttime.tv_sec = 0;
 	stoptime.tv_sec = 0;
 	fixtime.tv_sec = 0;
-	if (gettimeofday(&starttime, (struct timezone *)0) < 0)
+	if (gettimeofday(&starttime, NULL) < 0)
 		errmsg(_("Cannot get start time.\n"));
 
 	/*
@@ -1471,7 +1471,7 @@ main(int ac, char *av[])
 		do_opc(scgp, dp, flags);
 		scgp->silent--;
 		wait_unit_ready(scgp, 120);
-		if (gettimeofday(&starttime, (struct timezone *)0) < 0)
+		if (gettimeofday(&starttime, NULL) < 0)
 			errmsg(_("Cannot get start time.\n"));
 
 		if ((*dp->cdr_blank)(scgp, dp, 0L, blanktype) < 0) {
@@ -1482,7 +1482,7 @@ main(int ac, char *av[])
 			}
 			comexit(EX_BAD);
 		}
-		if (gettimeofday(&fixtime, (struct timezone *)0) < 0)
+		if (gettimeofday(&fixtime, NULL) < 0)
 			errmsg(_("Cannot get blank time.\n"));
 		if (lverbose)
 			prtimediff(_("Blanking time: "), &starttime, &fixtime);
@@ -1512,7 +1512,7 @@ main(int ac, char *av[])
 		 * Reset start time so we will not see blanking time and
 		 * writing time counted together.
 		 */
-		if (gettimeofday(&starttime, (struct timezone *)0) < 0)
+		if (gettimeofday(&starttime, NULL) < 0)
 			errmsg(_("Cannot get start time.\n"));
 	}
 	if (tracks == 0 && (flags & F_FIX) == 0)
@@ -1580,12 +1580,12 @@ main(int ac, char *av[])
 
 	if (lverbose && (dp->cdr_dstat->ds_cdrflags & RF_LEADIN) != 0) {
 
-		if (gettimeofday(&fixtime, (struct timezone *)0) < 0)
+		if (gettimeofday(&fixtime, NULL) < 0)
 			errmsg(_("Cannot get lead-in write time.\n"));
 		prtimediff(_("Lead-in write time: "), &starttime, &fixtime);
 	}
 
-	if (gettimeofday(&wstarttime, (struct timezone *)0) < 0)
+	if (gettimeofday(&wstarttime, NULL) < 0)
 		errmsg(_("Cannot get start time.\n"));
 	for (i = 1; i <= tracks; i++) {
 		startsec = 0L;
@@ -1664,7 +1664,7 @@ main(int ac, char *av[])
 		}
 	}
 fix_it:
-	if (gettimeofday(&stoptime, (struct timezone *)0) < 0)
+	if (gettimeofday(&stoptime, NULL) < 0)
 		errmsg(_("Cannot get stop time.\n"));
 	cdrstats(dp);
 
@@ -1689,7 +1689,7 @@ fix_it:
 				errs++;
 			}
 		}
-		if (gettimeofday(&fixtime, (struct timezone *)0) < 0)
+		if (gettimeofday(&fixtime, NULL) < 0)
 			errmsg(_("Cannot get fix time.\n"));
 		if (lverbose)
 			prtimediff(_("Fixating time: "), &stoptime, &fixtime);
@@ -1879,7 +1879,7 @@ cdrstats(cdr_t *dp)
 		return;
 
 	if (stoptime.tv_sec == 0) {
-		gettimeofday(&stoptime, (struct timezone *)0);
+		gettimeofday(&stoptime, NULL);
 		nostop = TRUE;
 	}
 
@@ -2437,7 +2437,7 @@ int oper = -1;
 		neednl = TRUE;
 	}
 
-	gettimeofday(&tlast, (struct timezone *)0);
+	gettimeofday(&tlast, NULL);
 	do {
 		bytes_to_read = bytespt;
 		if (tracksize > 0) {
@@ -2505,7 +2505,7 @@ int oper = -1;
 			int	nsecs = (bytes - savbytes) / secsize;
 			float	fspeed;
 
-			gettimeofday(&tcur, (struct timezone *)0);
+			gettimeofday(&tcur, NULL);
 			printf(_("\rTrack %02d: %4lld"), track, bytes >> 20);
 			if (tracksize > 0)
 				printf(_(" of %4lld MB"), tracksize >> 20);
@@ -2701,7 +2701,7 @@ int oper = -1;
 						track, amt >> 20);
 		flush();
 	}
-	gettimeofday(&tlast, (struct timezone *)0);
+	gettimeofday(&tlast, NULL);
 	do {
 		if (amt < bytespt) {
 			bytespt = roundup(amt, secsize);
@@ -2732,7 +2732,7 @@ int oper = -1;
 			int	nsecs = (bytes - savbytes) / secsize;
 			float	fspeed;
 
-			gettimeofday(&tcur, (struct timezone *)0);
+			gettimeofday(&tcur, NULL);
 			printf(_("\rTrack %02d: %4lld"), track, bytes >> 20);
 			if (padsize > 0)
 				printf(_(" of %4lld MB"), padsize >> 20);
@@ -4676,7 +4676,7 @@ get_dmaspeed(SCSI *scgp, cdr_t *dp)
 	}
 	scgp->silent--;
 
-	if (gettimeofday(&starttime, (struct timezone *)0) < 0) {
+	if (gettimeofday(&starttime, NULL) < 0) {
 		errmsg(_("Cannot get DMA start time.\n"));
 		return (-1);
 	}
@@ -4685,7 +4685,7 @@ get_dmaspeed(SCSI *scgp, cdr_t *dp)
 		if (_read_buffer(scgp, bs) < 0)
 			return (-1);
 	}
-	if (gettimeofday(&fixtime, (struct timezone *)0) < 0) {
+	if (gettimeofday(&fixtime, NULL) < 0) {
 		errmsg(_("Cannot get DMA stop time.\n"));
 		return (-1);
 	}

@@ -66,13 +66,13 @@ xnewnode(char *name)
 	xio_t	*xp;
 
 	if ((xp = malloc(sizeof (xio_t))) == NULL)
-		return ((xio_t *) NULL);
+		return (NULL);
 
 	xp->x_next = (xio_t *) NULL;
 	xp->x_name = strdup(name);
 	if (xp->x_name == NULL) {
 		free(xp);
-		return ((xio_t *) NULL);
+		return (NULL);
 	}
 	xp->x_off = 0;
 	xp->x_startoff = (off_t)0;
@@ -135,7 +135,7 @@ xmarkpos(void *vp)
 	xio_t	*xp = vp;
 	off_t	off = (off_t)0;
 
-	if (xp == (xio_t *)NULL)
+	if (xp == NULL)
 		return ((off_t)-1);
 
 	xp->x_startoff = off = lseek(xp->x_file, (off_t)0, SEEK_CUR);

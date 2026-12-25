@@ -119,7 +119,7 @@ cdr_t	*drivers[] = {
 	&cdr_cdr_simul,
 	&cdr_dvd_simul,
 	&cdr_bd_simul,
-	(cdr_t *)NULL,
+	NULL,
 };
 
 EXPORT cdr_t *
@@ -240,7 +240,7 @@ set_cdrcmds(char *name, cdr_t **dpp)
 	cdr_t	**d;
 	int	n;
 
-	for (d = drivers; *d != (cdr_t *)NULL; d++) {
+	for (d = drivers; *d != NULL; d++) {
 		if (streql((*d)->cdr_drname, name)) {
 			if (dpp != NULL)
 				*dpp = *d;
@@ -254,7 +254,7 @@ set_cdrcmds(char *name, cdr_t **dpp)
 		error(_("Illegal driver type '%s'.\n"), name);
 
 	error(_("Driver types:\n"));
-	for (d = drivers; *d != (cdr_t *)NULL; d++) {
+	for (d = drivers; *d != NULL; d++) {
 		error("%s%n",
 			(*d)->cdr_drname, &n);
 		error("%*s%s\n",
@@ -270,8 +270,8 @@ set_cdrcmds(char *name, cdr_t **dpp)
 EXPORT cdr_t *
 get_cdrcmds(SCSI *scgp)
 {
-	cdr_t	*dp = (cdr_t *)0;
-	cdr_t	*odp = (cdr_t *)0;
+	cdr_t	*dp = NULL;
+	cdr_t	*odp = NULL;
 	BOOL	is_wr = FALSE;
 	BOOL	is_cd = FALSE;
 	BOOL	is_dvd = FALSE;
@@ -365,7 +365,7 @@ get_cdrcmds(SCSI *scgp)
 			_("<no driver>"));
 	}
 
-	if (dp != (cdr_t *)0)
+	if (dp != NULL)
 		dp = dp->cdr_identify(scgp, dp, scgp->inq);
 
 	if (xdebug && dp != odp) {

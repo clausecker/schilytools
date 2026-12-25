@@ -137,7 +137,7 @@ cdr_t	cdr_philips_cdd521O = {
 	"philips_cdd521_old",
 	"driver for Philips old CDD-521",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	philips_attach,
 	philips_init,
@@ -181,7 +181,7 @@ cdr_t	cdr_philips_dumb = {
 	"philips_dumb",
 	"driver for Philips CDD-521 with pessimistic assumptions",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	philips_attach,
 	philips_init,
@@ -225,7 +225,7 @@ cdr_t	cdr_philips_cdd521 = {
 	"philips_cdd521",
 	"driver for Philips CDD-521",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	philips_attach,
 	philips_init,
@@ -270,7 +270,7 @@ cdr_t	cdr_philips_cdd522 = {
 	"philips_cdd522",
 	"driver for Philips CDD-522",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	philips_attach,
 	philips_init,
@@ -314,7 +314,7 @@ cdr_t	cdr_tyuden_ew50 = {
 	"tyuden_ew50",
 	"driver for Taiyo Yuden EW-50",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	philips_attach,
 	philips_init,
@@ -358,7 +358,7 @@ cdr_t	cdr_kodak_pcd600 = {
 	"kodak_pcd_600",
 	"driver for Kodak PCD-600",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	philips_attach,
 	philips_init,
@@ -402,7 +402,7 @@ cdr_t	cdr_plasmon_rf4100 = {
 	"plasmon_rf4100",
 	"driver for Plasmon RF 4100",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	plasmon_attach,
 	philips_init,
@@ -446,7 +446,7 @@ cdr_t	cdr_pioneer_dw_s114x = {
 	"pioneer_dws114x",
 	"driver for Pioneer DW-S114X",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	philips_attach,
 	philips_init,
@@ -492,7 +492,7 @@ cdr_t	cdr_yamaha_cdr100 = {
 	"yamaha_cdr100",
 	"driver for Yamaha CDR-100 / CDR-102",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	philips_attach,
 	philips_init,
@@ -537,7 +537,7 @@ cdr_t	cdr_ricoh_ro1060 = {
 	"ricoh_ro1060c",
 	"driver for Ricoh RO-1060C",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	ricoh_attach,
 	philips_init,
@@ -582,7 +582,7 @@ cdr_t	cdr_ricoh_ro1420 = {
 	"ricoh_ro1420c",
 	"driver for Ricoh RO-1420C",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	ricoh_attach,
 	philips_init,
@@ -734,7 +734,7 @@ speed_select_yamaha(SCSI *scgp, cdr_t *dp, int *speedp)
 		fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 		if (!get_mode_params(scgp, page, _("Speed/Dummy information"),
-			(Uchar *)mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len)) {
+			(Uchar *)mode, NULL, NULL, NULL, &len)) {
 			return (-1);
 		}
 		if (len == 0)
@@ -781,7 +781,7 @@ speed_select_philips(SCSI *scgp, cdr_t *dp, int *speedp)
 		fillbytes((caddr_t)mode, sizeof (mode), '\0');
 
 		if (!get_mode_params(scgp, page, _("Speed/Dummy information"),
-			(Uchar *)mode, (Uchar *)0, (Uchar *)0, (Uchar *)0, &len)) {
+			(Uchar *)mode, NULL, NULL, NULL, &len)) {
 			return (-1);
 		}
 		if (len == 0)

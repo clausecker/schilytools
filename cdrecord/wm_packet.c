@@ -124,7 +124,7 @@ int oper = -1;
 		neednl = TRUE;
 	}
 
-	gettimeofday(&tlast, (struct timezone *)0);
+	gettimeofday(&tlast, NULL);
 	do {
 		bytes_to_read = bytespt;
 		if (tracksize > 0) {
@@ -216,7 +216,7 @@ int oper = -1;
 			int	nsecs = (bytes - savbytes) / secsize;
 			float	fspeed;
 
-			gettimeofday(&tcur, (struct timezone *)0);
+			gettimeofday(&tcur, NULL);
 			printf(_("\rTrack %02d: %4lld"), track, bytes >> 20);
 			if (tracksize > 0)
 				printf(_(" of %4lld MB"), tracksize >> 20);

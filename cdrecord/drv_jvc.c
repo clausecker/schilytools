@@ -258,7 +258,7 @@ cdr_t	cdr_teac_cdr50 = {
 	"teac_cdr50",
 	"driver for Teac CD-R50S, Teac CD-R55S, JVC XR-W2010, Pinnacle RCD-5020",
 	0,
-	(dstat_t *)0,
+	NULL,
 	drive_identify,
 	teac_attach,
 	teac_init,
@@ -515,7 +515,7 @@ if (trackp->pregapsize != 0) {
 	 */
 	if (pad_track(scgp, dp, trackp,
 			lba_addr, (Llong)pregapsize*trackp->secsize,
-			FALSE, (Llong *)0) < 0)
+			FALSE, NULL) < 0)
 		return (-1);
 }
 

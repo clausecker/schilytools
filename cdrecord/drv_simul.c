@@ -89,7 +89,7 @@ cdr_t	cdr_cdr_simul = {
 	"cdr_simul",
 	"simulation CD-R driver for timing/speed tests",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_simul,
 	drive_attach,
 	init_simul,
@@ -133,7 +133,7 @@ cdr_t	cdr_dvd_simul = {
 	"dvd_simul",
 	"simulation DVD-R driver for timing/speed tests",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_simul,
 	drive_attach,
 	init_simul,
@@ -177,7 +177,7 @@ cdr_t	cdr_bd_simul = {
 	"bd_simul",
 	"simulation BD-R driver for timing/speed tests",
 	0,
-	(dstat_t *)0,
+	NULL,
 	identify_simul,
 	drive_attach,
 	init_simul,
@@ -330,7 +330,7 @@ static	struct timeval	tv2;
 
 	simul_nwa += blocks;
 
-	gettimeofday(&tv1, (struct timezone *)0);
+	gettimeofday(&tv1, NULL);
 	if (tv2.tv_sec != 0) {		/* Already did gettimeofday(&tv2) */
 		tv_sub(&tv1, &tv2);
 		if (sleep_rest != 0) {
@@ -382,9 +382,9 @@ static	struct timeval	tv2;
 		sleep_rest += mod;
 		sleep_time -= mod;
 		if (sleep_time > 0) {
-			gettimeofday(&tv1, (struct timezone *)0);
+			gettimeofday(&tv1, NULL);
 			usleep(sleep_time);
-			gettimeofday(&tv2, (struct timezone *)0);
+			gettimeofday(&tv2, NULL);
 			tv2.tv_sec -= tv1.tv_sec;
 			tv2.tv_usec -= tv1.tv_usec;
 			rsleep = tv2.tv_sec * 1000000 + tv2.tv_usec;
@@ -394,7 +394,7 @@ static	struct timeval	tv2;
 		sleep_rest = sleep_time;
 	}
 
-	gettimeofday(&tv2, (struct timezone *)0);
+	gettimeofday(&tv2, NULL);
 	return (size);
 }
 
