@@ -220,7 +220,7 @@ find_main(int ac, char **av, char **ev, FILE *std[3], squit_t *quit)
 		Tree = find_printnode();
 	} else if (!fa.found_action) {
 		Tree = find_addprint(Tree, &fa);
-		if (Tree == (findn_t *)NULL) {
+		if (Tree == NULL) {
 			ret = geterrno();
 			goto out;
 		}

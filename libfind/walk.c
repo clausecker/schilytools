@@ -248,7 +248,7 @@ treewalk(char *nm,		/* The name to start walking		*/
 			statf = wstat;
 	}
 
-	ret = walk(nm, statf, fn, state, (struct pdirs *)0);
+	ret = walk(nm, statf, fn, state, NULL);
 	walkhome(state);
 	walkclose(state);
 
@@ -274,7 +274,7 @@ walk(char *nm,			/* The current name for the walk	*/
 
 	varp->pdirs = last;
 #ifdef	USE_DIRFD
-	thisd.p_dir  = (DIR *)NULL;
+	thisd.p_dir  = NULL;
 #endif
 	thisd.p_varp = varp;
 	otail = varp->Curdtail;
@@ -493,10 +493,10 @@ type_known:
 		 * If we are out of fd's, close the directory above and
 		 * try again.
 		 */
-		if (thisd.p_dir == (DIR *)NULL && geterrno() == EMFILE) {
+		if (thisd.p_dir == NULL && geterrno() == EMFILE) {
 			if (last != NULL && last->p_dir) {
 				closedir(last->p_dir);
-				last->p_dir = (DIR *)NULL;
+				last->p_dir = NULL;
 			}
 			thisd.p_dir = (*opendirp)(nm, last);
 		}
@@ -594,7 +594,7 @@ type_known:
 #ifdef	USE_DIRFD
 			if (thisd.p_dir) {
 				closedir(thisd.p_dir);
-				thisd.p_dir = (DIR *)NULL;
+				thisd.p_dir = NULL;
 			}
 #endif
 			if (need_cd && state->level > 0 && xchdotdot(last,
@@ -1057,7 +1057,7 @@ dopendir(const char *name, struct pdirs *pd)
 		name = pd->p_varp->Curdir;
 	if ((nm = strdup(name)) == NULL) {
 		seterrno(ENAMETOOLONG);
-		return ((DIR *)NULL);
+		return (NULL);
 	}
 
 	p = nm;
@@ -1085,7 +1085,7 @@ dopendir(const char *name, struct pdirs *pd)
 				seterrno(err);
 			else
 				seterrno(ENAMETOOLONG);
-			return ((DIR *)NULL);
+			return (NULL);
 		}
 		close(fd);
 		fd = dfd;

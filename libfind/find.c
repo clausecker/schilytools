@@ -229,7 +229,7 @@ EXPORT void
 find_argsinit(finda_t *fap)
 {
 	fap->Argc = 0;
-	fap->Argv = (char **)NULL;
+	fap->Argv = NULL;
 	fap->std[0] = stdin;
 	fap->std[1] = stdout;
 	fap->std[2] = stderr;
@@ -241,7 +241,7 @@ find_argsinit(finda_t *fap)
 	fap->walkflags = 0;
 	fap->maxdepth = -1;
 	fap->mindepth = -1;
-	fap->plusp = (struct plusargs *)NULL;
+	fap->plusp = NULL;
 	fap->jmp = NULL;
 	fap->error = 0;
 	fap->argsize = 0;
@@ -280,7 +280,7 @@ find_addprint(findn_t *np, finda_t *fap)
 	n = allocnode(fap);
 	if (n == NULL) {
 		find_freenode(np);
-		return ((void *)NULL);
+		return (NULL);
 	}
 	n->op = AND;
 	n->left = (char *)np;
@@ -328,7 +328,7 @@ find_free(findn_t *t, finda_t *fap)
 LOCAL void
 find_freenode(findn_t *t)
 {
-	if (t == (findn_t *)NULL || t == &Printnode)
+	if (t == NULL || t == &Printnode)
 		return;
 
 	switch (t->op) {
@@ -485,7 +485,7 @@ nextarg(finda_t *fap, findn_t *t)
 		}
 		errjmp(fap, EX_BAD);
 		/* NOTREACHED */
-		return ((char *)0);
+		return (NULL);
 	} else {
 		if (fap->primarg) {
 			char	*arg = fap->primarg;
@@ -504,9 +504,9 @@ find_parse(finda_t *fap)
 	findn_t		*ret;
 
 	if (!_nexttoken(fap))
-		return ((findn_t *)NULL);	/* Immediate parse error */
+		return (NULL);	/* Immediate parse error */
 	if (fap->primtype == FIND_ENDARGS)
-		return ((findn_t *)NULL);	/* Empty command	 */
+		return (NULL);	/* Empty command	 */
 
 	ret = parse(fap);
 	if (ret)
@@ -551,7 +551,7 @@ parse(finda_t *fap)
 err:
 	find_freenode(n);
 	fap->primtype = FIND_ERRARG;		/* Mark as "parse aborted"	*/
-	return ((findn_t *)NULL);
+	return (NULL);
 }
 
 LOCAL findn_t *
@@ -588,7 +588,7 @@ parseand(finda_t *fap)
 err:
 	find_freenode(n);
 	fap->primtype = FIND_ERRARG;		/* Mark as "parse aborted"	*/
-	return ((findn_t *)NULL);
+	return (NULL);
 }
 
 LOCAL findn_t *
@@ -601,9 +601,9 @@ parseprim(finda_t *fap)
 		Llong	ll;
 
 	n = allocnode(fap);
-	if (n == (findn_t *)NULL) {
+	if (n == NULL) {
 		fap->primtype = FIND_ERRARG;	/* Mark as "parse aborted"	*/
-		return ((findn_t *)NULL);
+		return (NULL);
 	}
 
 	fap->jmp = &jmp;
@@ -613,7 +613,7 @@ parseprim(finda_t *fap)
 		 */
 		find_freenode(n);
 		fap->jmp = ojmp;		/* Restore old jump target */
-		return ((findn_t *)NULL);
+		return (NULL);
 	}
 	switch (n->op = fap->primtype) {
 
@@ -1240,7 +1240,7 @@ parseprim(finda_t *fap)
 				_("Incomplete expression.\n"));
 		find_freenode(n);
 		fap->jmp = ojmp;		/* Restore old jump target */
-		return ((findn_t *)NULL);
+		return (NULL);
 
 	case OPEN:
 		nexttoken(fap);
@@ -1248,7 +1248,7 @@ parseprim(finda_t *fap)
 		if (n->this == NULL) {
 			find_freenode(n);
 			fap->jmp = ojmp;	/* Restore old jump target */
-			return ((findn_t *)NULL);
+			return (NULL);
 		}
 		if (fap->primtype != CLOSE) {
 			ferrmsgno(fap->std[2], EX_BAD,
@@ -1276,7 +1276,7 @@ parseprim(finda_t *fap)
 		n->this = (char *)parseprim(fap);
 		if (n->this == NULL) {
 			find_freenode(n);
-			n = (findn_t *)NULL;
+			n = NULL;
 		}
 		fap->jmp = ojmp;		/* Restore old jump target */
 		return (n);
@@ -1292,7 +1292,7 @@ parseprim(finda_t *fap)
 		find_usage(fap->std[2]);
 		find_freenode(n);
 		fap->jmp = ojmp;		/* Restore old jump target */
-		return ((findn_t *)NULL);
+		return (NULL);
 
 	default:
 		ferrmsgno(fap->std[2], EX_BAD,
@@ -2907,7 +2907,7 @@ main(int ac, char **av)
 		Tree = find_printnode();
 	} else if (!fa.found_action) {
 		Tree = find_addprint(Tree, &fa);
-		if (Tree == (findn_t *)NULL)
+		if (Tree == NULL)
 			return (geterrno());
 	}
 	walkinitstate(&walkstate);
