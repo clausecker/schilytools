@@ -88,8 +88,8 @@ insert_sic(siconvt_t *sip)
 {
 	siconvt_t	**sp = &glist;
 
-	if (sip == (siconvt_t *)NULL)		/* No table arg */
-		return ((siconvt_t *)NULL);
+	if (sip == NULL)		/* No table arg */
+		return (NULL);
 	if (sip->sic_next)			/* Already in list */
 		return (sip);
 
@@ -149,7 +149,7 @@ sic_open(char *charset)
 	siconvt_t	*sip = glist;
 
 	if (charset == NULL || *charset == '\0')
-		return ((siconvt_t *)NULL);
+		return (NULL);
 
 	while (sip) {
 		if (strcmp(sip->sic_name, charset) == 0) {
@@ -304,7 +304,7 @@ create_sic(char *name)
 	int		numtrans = 0;
 
 	if (name == NULL || *name == '\0')
-		return ((siconvt_t *)NULL);
+		return (NULL);
 
 #ifdef	USE_ICONV
 	/*
@@ -315,15 +315,15 @@ create_sic(char *name)
 	}
 #else
 	if (strncmp("iconv:", name, 6) == 0) {
-		return ((siconvt_t *)NULL);
+		return (NULL);
 	}
 #endif
 
-	if ((f = pfopen(name)) == (FILE *)NULL) {
+	if ((f = pfopen(name)) == NULL) {
 		if (strcmp(name, "default") == 0) {
-			if ((cs2uni = (UInt16_t *)
+			if ((cs2uni =
 			    malloc(sizeof (UInt16_t) * TAB_SIZE)) == NULL) {
-				return ((siconvt_t *)NULL);
+				return (NULL);
 			}
 			/*
 			 * Set up a 1:1 translation table like ISO-8859-1
@@ -335,14 +335,14 @@ create_sic(char *name)
 #ifdef	USE_ICONV
 		return (create_iconv_sic(name));
 #else
-		return ((siconvt_t *)NULL);
+		return (NULL);
 #endif
 	}
 
-	if ((cs2uni = (UInt16_t *)
+	if ((cs2uni =
 			malloc(sizeof (UInt16_t) * TAB_SIZE)) == NULL) {
 		fclose(f);
-		return ((siconvt_t *)NULL);
+		return (NULL);
 	}
 
 	/*
@@ -378,14 +378,14 @@ create_sic(char *name)
 
 	if (numtrans == 0) {		/* No valid translations found */
 		free(cs2uni);
-		return ((siconvt_t *)NULL);
+		return (NULL);
 	}
 
 do_reverse:
-	if ((uni2cs = (UInt8_t **)
+	if ((uni2cs =
 			malloc(sizeof (unsigned char *) * TAB_SIZE)) == NULL) {
 		free(cs2uni);
-		return ((siconvt_t *)NULL);
+		return (NULL);
 	}
 	for (i = 0; i < TAB_SIZE; i++)	/* Map all pages to the nullpage */
 		uni2cs[i] = nullpage;
@@ -410,10 +410,10 @@ do_reverse:
 			 * Do not write to the nullpage but replace it by
 			 * new and specific memory.
 			 */
-			if ((page = (UInt8_t *) malloc(TAB_SIZE)) == NULL) {
+			if ((page = malloc(TAB_SIZE)) == NULL) {
 				free(cs2uni);
 				freetbl(uni2cs);
-				return ((siconvt_t *)NULL);
+				return (NULL);
 			}
 			for (j = 0; j < TAB_SIZE; j++)
 				page[j] = '\0';
@@ -422,10 +422,10 @@ do_reverse:
 		page[low] = i;		/* Set up the reverse translation */
 	}
 
-	if ((sip = (siconvt_t *)malloc(sizeof (siconvt_t))) == NULL) {
+	if ((sip = malloc(sizeof (siconvt_t))) == NULL) {
 		free(cs2uni);
 		freetbl(uni2cs);
-		return ((siconvt_t *)NULL);
+		return (NULL);
 	}
 
 	sip->sic_name = strdup(name);
@@ -456,24 +456,24 @@ create_iconv_sic(char *name)
 
 /*cerror("init_unls_iconv(%s)\n", name);*/
 	if (name == NULL || *name == '\0')
-		return ((siconvt_t *)NULL);
+		return (NULL);
 
 	nm = name;
 	if (strncmp("iconv:", name, 6) == 0)
 		nm = &name[6];
 
-	if ((sip = (siconvt_t *)malloc(sizeof (siconvt_t)))
+	if ((sip = malloc(sizeof (siconvt_t)))
 							== NULL) {
-		return ((siconvt_t *)NULL);
+		return (NULL);
 	}
 	if ((from = iconv_open("UCS-2BE", nm)) == (iconv_t)-1) {
 		free(sip);
-		return ((siconvt_t *)NULL);
+		return (NULL);
 	}
 	if ((to = iconv_open(nm, "UCS-2BE")) == (iconv_t)-1) {
 		free(sip);
 		iconv_close(from);
-		return ((siconvt_t *)NULL);
+		return (NULL);
 	}
 
 	sip->sic_name = strdup(name);
@@ -499,21 +499,21 @@ dup_iconv_sic(siconvt_t *sip)
 	iconv_t		from;
 	char		*nm;
 
-	if ((sp = (siconvt_t *)malloc(sizeof (siconvt_t)))
+	if ((sp = malloc(sizeof (siconvt_t)))
 							== NULL) {
-		return ((siconvt_t *)NULL);
+		return (NULL);
 	}
 	nm = sip->sic_name;
 	if (strncmp("iconv:", nm, 6) == 0)
 		nm = &nm[6];
 	if ((from = iconv_open("UCS-2BE", nm)) == (iconv_t)-1) {
 		free(sp);
-		return ((siconvt_t *)NULL);
+		return (NULL);
 	}
 	if ((to = iconv_open(nm, "UCS-2BE")) == (iconv_t)-1) {
 		free(sp);
 		iconv_close(from);
-		return ((siconvt_t *)NULL);
+		return (NULL);
 	}
 	sp->sic_name = sip->sic_name;	/* Allow to compare name pointers */
 	sp->sic_uni2cs = NULL;
