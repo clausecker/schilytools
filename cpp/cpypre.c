@@ -406,9 +406,9 @@ char * yyreds[] =
 #define YYRECOVERING()	(!!yyerrflag)
 #define YYNEW(type)	malloc(sizeof(type) * yynewmax)
 #define YYCOPY(to, from, type) \
-	(type *) memcpy(to, (char *) from, yymaxdepth * sizeof (type))
+	memcpy(to, from, yymaxdepth * sizeof (type))
 #define YYENLARGE( from, type) \
-	(type *) realloc((char *) from, yynewmax * sizeof(type))
+	realloc(from, yynewmax * sizeof(type))
 #ifndef YYDEBUG
 #	define YYDEBUG	1	/* make debugging available */
 #endif
@@ -598,8 +598,8 @@ yyparse(void)
 			yynewmax = 2 * yymaxdepth;	/* double table size */
 			if (yymaxdepth == YYMAXDEPTH)	/* first time growth */
 			{
-				char *newyys = (char *)YYNEW(int);
-				char *newyyv = (char *)YYNEW(YYSTYPE);
+				char *newyys = YYNEW(int);
+				char *newyyv = YYNEW(YYSTYPE);
 				if (newyys != 0 && newyyv != 0)
 				{
 					yys = YYCOPY(newyys, yys, int);
