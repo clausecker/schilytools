@@ -103,7 +103,7 @@ makestr(register unsigned char *s)
 		unsigned char *tmp;
 	register unsigned char *s1;
 
-	if ((tmp = (unsigned char *)malloc(strlen((char *)s)+1)) == NULL) {
+	if ((tmp = malloc(strlen((char *)s)+1)) == NULL) {
 		raisecond("makstr", 0L);
 	}
 	for (s1 = tmp; (*s1++ = *s++) != '\0'; );

@@ -449,7 +449,7 @@ main(int ac, char *av[])
 					linecnt = 0;
 				page();
 				fclose(f);
-				f = (FILE *)0;
+				f = NULL;
 			}
 			for (i = 0; ; ) {
 				if (direction == FORWARD) {
@@ -799,7 +799,7 @@ get_action(void)
 		/* FALLTHRU */
 	case 'r':
 	case 'R':
-		if (f == (FILE *)0)
+		if (f == NULL)
 			searchnext = 1;
 		else if (do_search() < 0)
 			return (-1);
@@ -1191,14 +1191,14 @@ read_pattern(void)
 	}
 	*s = '\0';
 	if (aux)
-		free((char *)aux);
+		free(aux);
 #if	MB_LEN_MAX > 1
 	patlen = wcslen(searchbuf);
 #else
 	patlen = strlen(searchbuf);
 #endif
-	aux = (int *) malloc(patlen * sizeof (int));
-	state = (int *) malloc((patlen+1) * sizeof (int));
+	aux = malloc(patlen * sizeof (int));
+	state = malloc((patlen+1) * sizeof (int));
 #if	MB_LEN_MAX > 1
 	alt = patwcompile(searchbuf, patlen, aux);
 #else
