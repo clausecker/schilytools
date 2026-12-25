@@ -34,9 +34,6 @@ static	UConst char sccsid[] =
  * Added POSIX pattern support (c) 2017 by J. Schilling
  */
 
-#ifndef	NULL
-#define	NULL	0
-#endif
 #define	NOT	'!'	/* might use ^ */
 
 static int cclass(const char *p, int sub, char **ret);

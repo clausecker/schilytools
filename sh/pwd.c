@@ -65,9 +65,6 @@ static	UConst char sccsid[] =
 #endif
 
 #define	DOT	'.'
-#ifndef	NULL
-#define	NULL	0
-#endif
 #define	SLASH	'/'
 #define	PARTLY	2		/* ncwdname may contain symlinks */
 
