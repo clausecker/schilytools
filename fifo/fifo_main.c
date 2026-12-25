@@ -111,7 +111,7 @@ set_signal(int sig, RETSIGTYPE (*handler)(int))
 	sigemptyset(&sa.sa_mask);
 	sa.sa_handler = handler;
 	sa.sa_flags = SA_RESTART;
-	(void) sigaction(sig, &sa, (struct sigaction *)0);
+	(void) sigaction(sig, &sa, NULL);
 #else
 #ifdef	HAVE_SIGSETMASK
 	struct sigvec	sv;
@@ -119,7 +119,7 @@ set_signal(int sig, RETSIGTYPE (*handler)(int))
 	sv.sv_mask = 0;
 	sv.sv_handler = handler;
 	sv.sv_flags = 0;
-	(void) sigvec(sig, &sv, (struct sigvec *)0);
+	(void) sigvec(sig, &sv, NULL);
 #else
 	(void) signal(sig, handler);
 #endif
@@ -202,7 +202,7 @@ main(int ac, char *av[])
 	}
 	initfifo();
 	fifo_prmp(0);
-	on_comerr((void (*)(int, void *))fifo_stats, (void *)0);
+	on_comerr((void (*)(int, void *))fifo_stats, NULL);
 	runfifo(ac, av);
 	if (pid != 0) {
 		wait(0);
