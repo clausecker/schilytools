@@ -364,7 +364,7 @@ cmd_run(job *jobp)
 
 #ifdef	__EMX__
 	pid = spawnl(P_NOWAIT, shell, filename(shell), shellflag,
-							cmd, (char *)NULL);
+							cmd, NULL);
 	if (pid < 0)
 		comerr("Can't spawn %s.\n", shell);
 #else	/* ! __EMX__ */
@@ -373,7 +373,7 @@ cmd_run(job *jobp)
 		comerr("Can't find sh.exe.\n");		/* DJGPP setup problem */
 
 	Exit = spawnl(P_WAIT, shell, filename(shell), shellflag,
-							cmd, (char *)NULL);
+							cmd, NULL);
 	if (Exit) {
 		/* TODO: DOS error code to UNIX error code */
 		Exit = 0xFF<<8;
@@ -491,7 +491,7 @@ nowait:
 	curjobs--;
 	jobp->j_pid = 0;
 	jobp->j_obj = (obj_t *)NULL;
-	curtarget = (obj_t *)NULL;
+	curtarget = NULL;
 
 	if (NoError)
 		return (0);

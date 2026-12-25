@@ -195,12 +195,12 @@ LOCAL char *
 get_suffix(char *name, char *suffix)
 {
 	register char	*p;
-	register char	*suff = (char *)NULL;
+	register char	*suff = NULL;
 
 	if (suffix != NULL) {
 		p = filename(name);
 		suff = rstr(p, suffix);
-		if (suff == (char *)NULL) /* No suffix: return end of string */
+		if (suff == NULL) /* No suffix: return end of string */
 			suff = &p[strlen(p)];
 		return (suff);
 	}
@@ -208,7 +208,7 @@ get_suffix(char *name, char *suffix)
 	for (p = filename(name); *p; p++)
 		if (*p == '.')
 			suff = p;
-	if (suff == (char *)NULL)	/* No suffix: return end of string */
+	if (suff == NULL)	/* No suffix: return end of string */
 		suff = p;
 	return (suff);
 }
@@ -247,7 +247,7 @@ isprecious(obj_t *obj)
 {
 	list_t	*l;
 
-	if (Precious == (obj_t *)NULL)
+	if (Precious == NULL)
 		return (FALSE);
 
 	if (Precious->o_list == NULL)
@@ -269,7 +269,7 @@ isphony(obj_t *obj)
 {
 	list_t	*l;
 
-	if (Phony == (obj_t *)NULL)
+	if (Phony == NULL)
 		return (FALSE);
 
 	for (l = Phony->o_list; l; l = l->l_next)
@@ -287,7 +287,7 @@ _pattern_rule(register patr_t *prule, register char *name)
 	register char	*p;
 
 	if (prule == NULL)
-		return ((patr_t *)0);
+		return (NULL);
 
 	if (Debug > 1)
 		printf("Searching pattern rule for: %s \n", name);
@@ -363,7 +363,7 @@ suffix_rule(register obj_t *obj, int *rtypep)
 	BOOL	found_suffix = FALSE;
 
 	if (Suffixes == NULL)
-		return ((obj_t *)0);
+		return (NULL);
 
 	if (Debug > 1)
 		printf("Searching double suffix rule for: %s \n", obj->o_name);
@@ -400,7 +400,7 @@ suffix_rule(register obj_t *obj, int *rtypep)
 	if (rp)
 		free(rp);
 	if (found_suffix)
-		return ((obj_t *) 0);
+		return (NULL);
 
 	if (Debug > 1)
 		printf("Searching single suffix rule for: %s \n", obj->o_name);
@@ -412,7 +412,7 @@ suffix_rule(register obj_t *obj, int *rtypep)
 			return (o);
 		}
 	}
-	return ((obj_t *) 0);
+	return (NULL);
 }
 
 LOCAL void
@@ -448,7 +448,7 @@ ssuffix_rule(register obj_t *obj)
 		char	*ext;
 
 	if (!SSuffrules)
-		return ((obj_t *)0);
+		return (NULL);
 
 	if (Debug > 1)
 		printf("Searching simple-suffix rule for: %s \n", obj->o_name);
@@ -459,14 +459,14 @@ ssuffix_rule(register obj_t *obj)
 		if (obj->o_list == (list_t *)NULL) {
 			ext = "\"\"";		/* obj has no suffix: use "" */
 		} else {
-			return ((obj_t *)NULL);	/* obj has dependency list   */
+			return (NULL);	/* obj has dependency list   */
 		}
 	}
 	rule = ssufflook(ext, FALSE);
-	if (rule == (obj_t *)NULL ||		/* no default rules known   */
+	if (rule == NULL ||		/* no default rules known   */
 	    rule->o_list == (list_t *)NULL ||	/* no source suffix list    */
 	    rule->o_cmd == (cmd_t *)NULL)	/* no commands defined	    */
-		return ((obj_t *)NULL);
+		return (NULL);
 	return (rule);
 }
 
@@ -486,7 +486,7 @@ default_rule(obj_t *obj, int *rtypep)
 		/*
 		 * XXX We need to check if this is a good idea.
 		 */
-		rule = (obj_t *)NULL;
+		rule = NULL;
 	}
 #endif
 	rule = pattern_rule(obj);
@@ -513,7 +513,7 @@ default_rule(obj_t *obj, int *rtypep)
 	rule = Deflt;	/* .DEFAULT:	*/
 
 	if (rule == (obj_t *)NULL || rule->o_cmd == (cmd_t *)NULL)
-		return ((obj_t *)NULL);
+		return (NULL);
 	return ((obj_t *)rule->o_cmd);	/* XXX Hack for now, should return drule */
 }
 
@@ -524,12 +524,12 @@ EXPORT list_t *
 list_nth(register list_t *list, int n)
 {
 	if (n < 0)
-		return ((list_t *)NULL);
+		return (NULL);
 
 	for (; list; list = list->l_next)
 		if (--n < 0)
 			return (list);
-	return ((list_t *)NULL);
+	return (NULL);
 }
 
 /*
@@ -547,7 +547,7 @@ EXPORT char *
 build_path(int level, char *name, size_t namelen, char *path, size_t psize)
 {
 	list_t *lp;
-	char	*dir_name = (char *)NULL;
+	char	*dir_name = NULL;
 	register int n = level;
 
 	if (n <= 1) {
@@ -556,12 +556,12 @@ build_path(int level, char *name, size_t namelen, char *path, size_t psize)
 			namelen += slashlen + ObjDirlen;
 		}
 	} else if (level != MAXLEVEL) {
-		if ((lp = list_nth(SearchList, n - 2)) == (list_t *)NULL)
-			return ((char *)NULL);
+		if ((lp = list_nth(SearchList, n - 2)) == NULL)
+			return (NULL);
 		dir_name = lp->l_obj->o_name;
 		namelen += slashlen + lp->l_obj->o_namelen;
 	}
-	if (dir_name == (char *)NULL)
+	if (dir_name == NULL)
 		return (name);
 
 	if (namelen >= psize) {
@@ -592,7 +592,7 @@ etoolong(char *topic, char *name)
  *      textp points to a string that is currently been worked on,
  *	sub_ptr is the write pointer.
  */
-static char *sub_ptr = (char *)NULL;
+static char *sub_ptr = NULL;
 
 /*
  * Check whether a pointer is inside the growable buffer (gbuf)
@@ -669,7 +669,7 @@ sub_arg(int n, list_t *depends, obj_t *target)
 		char	arg[TYPICAL_NAMEMAX];
 		char	*argp;
 
-	if ((depends = list_nth(depends, n)) == (list_t *)NULL)
+	if ((depends = list_nth(depends, n)) == NULL)
 		return (FALSE);
 
 	/*
@@ -883,7 +883,7 @@ dynmac(char *cmd, obj_t *obj, obj_t *source, char *suffix, list_t *depends,
 			"WARNING: illegal substitution: '$r%s'\n", ocmd);
 			break;
 		}
-		while (sub_arg(num++, depends, (obj_t *)0)) {
+		while (sub_arg(num++, depends, NULL)) {
 			if (sb1 != gbuf)
 				sp1 = gbuf + (sp1 - sb1);
 			if (sp1 != sub_ptr)	/* Add only if nonempty arg */
@@ -903,7 +903,7 @@ dynmac(char *cmd, obj_t *obj, obj_t *source, char *suffix, list_t *depends,
 		num = 1;			/* $^ -> all dependencies  */
 		if (depends->l_obj != NULL)	/* For implicit rules	   */
 			num = 0;		/* include implicit source */
-		while (sub_arg(num++, depends, (obj_t *)0)) {
+		while (sub_arg(num++, depends, NULL)) {
 			if (sb1 != gbuf)
 				sp1 = gbuf + (sp1 - sb1);
 			if (sp1 != sub_ptr)	/* Add only if nonempty arg */
@@ -1375,11 +1375,11 @@ rstr(char *s1, char *s2)
 	l1 = strlen(s1);
 	l2 = strlen(s2);
 	if (l2 > l1)
-		return ((char *)NULL);
+		return (NULL);
 
 	if (streql(&s1[l1 - l2], s2))
 		return (&s1[l1 - l2]);
-	return ((char *)NULL);
+	return (NULL);
 }
 
 /*
@@ -1714,7 +1714,7 @@ exp_name(char *name,			/* The macro name		*/
 		 * Allow dynamic macros to appear in $() or ${} too.
 		 */
 		o = objlook(name, FALSE);
-		if (o == (obj_t *)NULL) {
+		if (o == NULL) {
 			/*
 			 * Check for $O -> ObjDir (pseudo dyn) macro.
 			 * $O is a pseudo dyn macro as we allow to overwrite it
@@ -1945,7 +1945,7 @@ searchobj(register obj_t *obj, int maxlevel, int mode)
 				break;
 			if ((filedate = gftime(namep)) != NOTIME)
 				break;
-			if (level == WDLEVEL && ObjDir == (char *)NULL) {
+			if (level == WDLEVEL && ObjDir == NULL) {
 				/*
 				 * Working dir has just been searched don't
 				 * look again if no .OBJDIR has been defined.
@@ -2046,14 +2046,14 @@ again:
 	newsource.o_flags = 0;
 	newsource.o_level = MAXLEVEL;
 	newsource.o_fileindex = 0;
-	newsource.o_list = (list_t *)NULL;
-	newsource.o_cmd = (cmd_t *)NULL;
-	newsource.o_node = (obj_t *)NULL;
+	newsource.o_list = NULL;
+	newsource.o_cmd = NULL;
+	newsource.o_node = NULL;
 
 	if (prule->p_flags & PF_TERM)
 		newsource.o_flags |= F_TERM;
 
-	if ((source = objlook(sourcename, FALSE)) != (obj_t *)NULL) {
+	if ((source = objlook(sourcename, FALSE)) != NULL) {
 		make(source, TRUE, dlev);	/* source found, update it  */
 		/* XXX make() return value ??? */
 
@@ -2074,8 +2074,8 @@ again:
 		if (prule != NULL)
 			goto again;
 
-		*pcmd = (cmd_t *)NULL;
-		source = (obj_t *)0;
+		*pcmd = NULL;
+		source = NULL;
 		goto out;
 	}
 
@@ -2122,8 +2122,8 @@ suff_src(char *name, obj_t *rule, int *rtypep, char **suffixp, cmd_t **pcmd,
 			return (source);
 	}
 	if (found_suffix) {
-		*pcmd = (cmd_t *)NULL;
-		return ((obj_t *)0);
+		*pcmd = NULL;
+		return (NULL);
 	}
 	/*
 	 * XXX We should never come here.
@@ -2172,9 +2172,9 @@ one_suff_src(char *name, char *suffix, cmd_t **pcmd, int dlev)
 	newsource.o_flags = 0;
 	newsource.o_level = MAXLEVEL;
 	newsource.o_fileindex = 0;
-	newsource.o_list = (list_t *)NULL;
-	newsource.o_cmd = (cmd_t *)NULL;
-	newsource.o_node = (obj_t *)NULL;
+	newsource.o_list = NULL;
+	newsource.o_cmd = NULL;
+	newsource.o_node = NULL;
 
 	for (suf = Suffixes; suf; suf = suf->l_next) {
 	again:
@@ -2220,7 +2220,7 @@ one_suff_src(char *name, char *suffix, cmd_t **pcmd, int dlev)
 		if (strlcpy(endbase, suf->l_obj->o_name, endlen) >= endlen)
 			etoolong("build suffix source name", sourcename);
 		newsource.o_namelen = sourcelen + suf->l_obj->o_namelen;
-		if ((source = objlook(sourcename, FALSE)) != (obj_t *)NULL) {
+		if ((source = objlook(sourcename, FALSE)) != NULL) {
 			make(source, TRUE, dlev); /* source known, update it */
 			/* XXX make() return value ??? */
 
@@ -2251,8 +2251,8 @@ one_suff_src(char *name, char *suffix, cmd_t **pcmd, int dlev)
 		free(sp);
 	if (rp)
 		free(rp);
-	*pcmd = (cmd_t *)NULL;
-	return ((obj_t *)0);
+	*pcmd = NULL;
+	return (NULL);
 }
 
 /*
@@ -2276,14 +2276,14 @@ ssuff_src(char *name, obj_t *rule, int *rtypep, char **suffixp, cmd_t **pcmd,
 		size_t	sourcelen;
 		size_t	len;
 
-	*suffixp = get_suffix(name, (char *)0);	/* Use '.' (dot) suffix only */
+	*suffixp = get_suffix(name, NULL);	/* Use '.' (dot) suffix only */
 
 	if ((len = strlen(name)) >= slen) {
 		slen = len + 16;		/* Add space for '\0' and suf */
 		sourcename = sp = ___realloc(sp, slen,
 					"simple suffix source name");
 	}
-	copy_base(name, sourcename, slen, (char *)NULL);
+	copy_base(name, sourcename, slen, NULL);
 	endbase = sourcename + strlen(sourcename);
 	endlen = slen - (endbase - sourcename);
 
@@ -2294,9 +2294,9 @@ ssuff_src(char *name, obj_t *rule, int *rtypep, char **suffixp, cmd_t **pcmd,
 	newsource.o_flags = 0;
 	newsource.o_level = MAXLEVEL;
 	newsource.o_fileindex = 0;
-	newsource.o_list = (list_t *)NULL;
-	newsource.o_cmd = (cmd_t *)NULL;
-	newsource.o_node = (obj_t *)NULL;
+	newsource.o_list = NULL;
+	newsource.o_cmd = NULL;
+	newsource.o_node = NULL;
 
 	do {
 		if (suf->l_obj->o_namelen >= endlen) {
@@ -2318,7 +2318,7 @@ ssuff_src(char *name, obj_t *rule, int *rtypep, char **suffixp, cmd_t **pcmd,
 		if (strlcpy(endbase, suf->l_obj->o_name, endlen) >= endlen)
 			etoolong("build simple suffix source name", sourcename);
 		newsource.o_namelen = sourcelen + suf->l_obj->o_namelen;
-		if ((source = objlook(sourcename, FALSE)) != (obj_t *)NULL) {
+		if ((source = objlook(sourcename, FALSE)) != NULL) {
 			make(source, TRUE, dlev); /* source known, update it */
 			/* XXX make() return value ??? */
 			break;
@@ -2344,7 +2344,7 @@ ssuff_src(char *name, obj_t *rule, int *rtypep, char **suffixp, cmd_t **pcmd,
 		*pcmd = ncmd;
 		*rtypep |= RTYPE_NEEDFREE;
 	} else {
-		*pcmd = (cmd_t *)NULL;
+		*pcmd = NULL;
 	}
 	return (source);
 }
@@ -2364,11 +2364,11 @@ findsrc(obj_t *obj, obj_t *rule, int *rtypep, char **suffixp, cmd_t **pcmd,
 		BadObj->o_date = BADTIME;
 		BadObj->o_type = ':';
 	}
-	*suffixp = (char *)NULL;
-	*pcmd = (cmd_t *)NULL;
+	*suffixp = NULL;
+	*pcmd = NULL;
 
 	if (obj->o_flags & F_TERM)
-		return ((obj_t *)0);
+		return (NULL);
 
 	switch (rtype) {
 
@@ -2408,7 +2408,7 @@ LOCAL date_t
 default_cmd(register obj_t *obj, char *depname, date_t deptime, int deplevel,
 		BOOL must_exist, int dlev)
 {
-	obj_t	*rule = (obj_t *)NULL;
+	obj_t	*rule = NULL;
 	obj_t	*source;
 	cmd_t	*cmd;
 	cmd_t	*cp;
@@ -2424,7 +2424,7 @@ default_cmd(register obj_t *obj, char *depname, date_t deptime, int deplevel,
 	}
 
 	if (((obj->o_flags & F_TERM) == 0) &&
-	    ((rule = default_rule(obj, &rtype)) == (obj_t *)NULL)) {
+	    ((rule = default_rule(obj, &rtype)) == NULL)) {
 		/*
 		 * Found no default dependency rule for this target.
 		 * This is most likely a placeholder target where no
@@ -2478,7 +2478,7 @@ default_cmd(register obj_t *obj, char *depname, date_t deptime, int deplevel,
 	 */
 	if ((source =
 		findsrc(obj, rule, &rtype, &suffix, &cmd,
-						dlev)) == (obj_t *)NULL) {
+						dlev)) == NULL) {
 
 		/* Probably a obj file name. */
 		if (searchobj(obj, MAXLEVEL, ObjSearch) != NOTIME)
@@ -2550,7 +2550,7 @@ default_cmd(register obj_t *obj, char *depname, date_t deptime, int deplevel,
 	 * if there is no slash in the path name. move_tgt() will not move such
 	 * a file and we thus do not check such files here as well.
 	 */
-	if (!Tflag && ObjDir != (char *)NULL &&
+	if (!Tflag && ObjDir != NULL &&
 	    obj->o_level == WDLEVEL && strchr(obj->o_name, SLASH) == NULL) {
 		int	m;			/* for move status */
 		int	a = 0;			/* == 1 if file at src level */
@@ -2796,7 +2796,7 @@ omake(obj_t *obj, BOOL must_exist)
 {
 	date_t	mtime;
 
-	if (obj == (obj_t *)NULL)
+	if (obj == NULL)
 		return (TRUE);
 
 	if (Debug > 2)

@@ -220,19 +220,19 @@ setup_env(void)
 	register char	*ep;
 	extern	 char	*getenv();
 
-	if ((ep = getenv("PATH")) == (char *) NULL || *ep == '\0')
+	if ((ep = getenv("PATH")) == NULL || *ep == '\0')
 		putenv("PATH=.bin,,\\bin,\\lib");
 
-	if ((ep = getenv("SUFF")) == (char *) NULL || *ep == '\0')
+	if ((ep = getenv("SUFF")) == NULL || *ep == '\0')
 		putenv("SUFF=,.prg,.tos,.ttp");
 
-	if ((ep = getenv("LIBPATH")) == (char *) NULL || *ep == '\0')
+	if ((ep = getenv("LIBPATH")) == NULL || *ep == '\0')
 		putenv("LIBPATH=\\lib,\\bin");
 
-	if ((ep = getenv("TMPDIR")) == (char *) NULL || *ep == '\0')
+	if ((ep = getenv("TMPDIR")) == NULL || *ep == '\0')
 		putenv("TMPDIR=\\tmp");
 
-	if ((ep = getenv("INCDIR")) == (char *) NULL || *ep == '\0')
+	if ((ep = getenv("INCDIR")) == NULL || *ep == '\0')
 		putenv("INCDIR=\\include");
 }
 #endif
@@ -565,7 +565,7 @@ setup_dotvars(void)
 		obj = NULL;
 	if (obj != NULL)
 		Suffixes = obj->o_list;
-	if (Debug > 1 && Suffixes != (list_t *) NULL) {
+	if (Debug > 1 && Suffixes != NULL) {
 		register list_t *p;
 
 		error(".SUFFIXES :\t");
@@ -667,7 +667,7 @@ printdirs(void)
 
 	error(".OBJSEARCH :\t%s\n", searchtype(ObjSearch));
 
-	if (SearchList != (list_t *) NULL) {
+	if (SearchList != NULL) {
 		register list_t *p;
 			error(".SEARCHLIST :\t");
 		for (p = SearchList; p; p = p->l_next)
@@ -1113,7 +1113,7 @@ main(int ac, char *av[])
 			failures++;
 	}
 
-	if (i == 0 && !domake((char *) NULL))	/* Make default target */
+	if (i == 0 && !domake(NULL))	/* Make default target */
 		failures++;
 	if (failures && Failed) {
 		omake(Failed, TRUE);	/* Make .FAILED target */
@@ -1876,7 +1876,7 @@ again:
 	/*
 	 * No touch if make was called with -n.
 	 */
-	if ((f = fileopen(objname, "rwcub")) != (FILE *)NULL) {
+	if ((f = fileopen(objname, "rwcub")) != NULL) {
 		file_raise(f, FALSE);
 #ifdef	HAVE_UTIME
 		utime(objname, NULL);

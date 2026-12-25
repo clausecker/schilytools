@@ -384,7 +384,7 @@ define_obj(register obj_t *obj, int n, int objcnt, int type,
 	listappend(obj, dep);
 
 	if (obj->o_cmd != (cmd_t *) NULL) {
-		if (cmd != (cmd_t *) NULL) {
+		if (cmd != NULL) {
 			warn("Multiple commands defined for '%s'", obj->o_name);
 			/* XXX freelist()/freecmd() ??? */
 		}
@@ -620,12 +620,12 @@ get_var(char *name)
 {
 	obj_t	*o = objlook(name, FALSE);
 
-	if (o == (obj_t *)NULL)
-		return ((char *)NULL);
+	if (o == NULL)
+		return (NULL);
 
 	if (basetype(o->o_type) == EQUAL && o->o_list != NULL)
 		return (o->o_list->l_obj->o_name);
-	return ((char *)NULL);
+	return (NULL);
 }
 
 /*
@@ -651,7 +651,7 @@ define_var(char *name, char *val)
 		ov = objlook(val, TRUE);
 		tail = listcat(ov, tail);
 	}
-	*tail = (list_t *) NULL;
+	*tail = NULL;
 	o->o_list = list;
 	o->o_type = EQUAL;
 	o->o_flags &= ~F_NEWNODE;
@@ -675,7 +675,7 @@ define_lvar(char *name, char *vallist)
 		return;
 	o->o_flags |= Mflags;			/* Add current global flags */
 	tail = mklist(vallist, tail, FALSE);
-	*tail = (list_t *) NULL;
+	*tail = NULL;
 	o->o_list = list;
 	o->o_type = EQUAL;
 	o->o_flags &= ~F_NEWNODE;
@@ -693,7 +693,7 @@ varvaln(name, n)
 
 	if (o)
 		return (list_nth(o->o_list, n));
-	return ((list_t *)0);
+	return (NULL);
 }
 #endif	/* NEEDED */
 
@@ -764,7 +764,7 @@ getobjname(void)
 LOCAL obj_t *
 getobj(void)
 {
-	return (getobjname() ? objlook(gbuf, TRUE) : (obj_t *) NULL);
+	return (getobjname() ? objlook(gbuf, TRUE) : NULL);
 }
 
 /*
@@ -837,7 +837,7 @@ getname(int type)
 LOCAL obj_t *
 getnam(int type)
 {
-	return (getname(type) ? objlook(gbuf, TRUE) : (obj_t *) NULL);
+	return (getname(type) ? objlook(gbuf, TRUE) : NULL);
 }
 
 /*
@@ -938,7 +938,7 @@ cplist(list_t *l)
 		tail = listcat(l->l_obj, tail);
 		l = l->l_next;
 	}
-	*tail = (list_t *) NULL;
+	*tail = NULL;
 	return (list);
 }
 
@@ -973,7 +973,7 @@ exp_list(obj_t *o, list_t **tail)
 	} else {
 		tail = listcat(o, tail);
 	}
-	*tail = (list_t *) NULL;
+	*tail = NULL;
 	return (tail);
 }
 
@@ -992,7 +992,7 @@ exp_olist(list_t *l)
 		tail = exp_list(l->l_obj, tail);
 		l = l->l_next;
 	}
-	*tail = (list_t *) NULL;
+	*tail = NULL;
 	return (list);
 }
 #endif	/* NEEDED */
@@ -1039,7 +1039,7 @@ getlist(int *typep)
 			} else
 				tail = listcat(o, tail);
 		}
-	} else while ((o = getnam(type)) != (obj_t *) NULL) {
+	} else while ((o = getnam(type)) != NULL) {
 		if (type == '=') {
 			tail = listcat(o, tail);
 		} else {
@@ -1051,7 +1051,7 @@ getlist(int *typep)
 			tail = exp_list(o, tail);
 		}
 	}
-	*tail = (list_t *) NULL;
+	*tail = NULL;
 	return (list);
 }
 
@@ -1071,7 +1071,7 @@ is_shvar(obj_t **op, int *typep, list_t ***tailp)
 		return (TRUE);
 	}
 	if (streql(o->o_name, "sh")) {
-		if ((o = getnam(*typep)) == (obj_t *)NULL) {
+		if ((o = getnam(*typep)) == NULL) {
 			return (FALSE);
 		}
 		if (streql(o->o_name, "=")) {
@@ -1100,7 +1100,7 @@ getshvar(int *typep)
 	p = shout(gbuf);
 
 	tail = mklist(p, tail, FALSE);
-	*tail = (list_t *) NULL;
+	*tail = NULL;
 	return (list);
 }
 
@@ -1154,7 +1154,7 @@ getcmd(void)
 	}
 /*printf("getcmd: lastc: %c %CX '%.20s'\n", lastc, lastc, readbufp);*/
 	setincmd(FALSE);
-	*tail = (cmd_t *) NULL;
+	*tail = NULL;
 	return (list);
 }
 
@@ -1179,7 +1179,7 @@ exp_ovec(obj_t *ovec[], int objcnt)
 
 	for (i = 0; i < objcnt; i++) {
 		tail = exp_list(ovec[i], tail);
-		*tail = (list_t *) NULL;
+		*tail = NULL;
 	}
 
 	for (i = 0; list; i++) {
@@ -1215,7 +1215,7 @@ read_ovec(obj_t *ovec[], int *typep)
 		while (white(lastc))
 			getch();
 /*printf("lastc: '%c'", lastc); if (o) printf(" nameL %s\n", o->o_name);*/
-		if (o != (obj_t *) NULL) {
+		if (o != NULL) {
 			p = o->o_name;
 			if (p[0] == '+' && p[1] == '\0') {
 				if (c == '=') {
@@ -1329,7 +1329,7 @@ EXPORT list_t *
 cvtvpath(list_t *l)
 {
 	list_t	*lsave;
-	list_t	*list = (list_t *)0;
+	list_t	*list = NULL;
 	list_t	**tail = &list;
 	char	vpath[NAMEMAX];
 	char	*vpe = &vpath[NAMEMAX-1];
@@ -1344,7 +1344,7 @@ cvtvpath(list_t *l)
 		}
 		*p2 = '\0';
 		tail = mklist(vpath, tail, TRUE);
-		*tail = (list_t *) NULL;
+		*tail = NULL;
 		lsave = l = list;
 
 		tail = &list;
@@ -1353,7 +1353,7 @@ cvtvpath(list_t *l)
 			tail = listcat(l->l_obj, tail);
 			tail = listcat(l->l_obj, tail);
 		}
-		*tail = (list_t *) NULL;
+		*tail = NULL;
 		freelist(lsave);
 	}
 	if (Do_Warn)
@@ -1482,7 +1482,7 @@ _objlook(obj_t *table[], char *name, BOOL create)
 			pp = &p->o_right;
 	}
 	if (!create)
-		return ((obj_t *) NULL);
+		return (NULL);
 
 	/*
 	 * Add new entry to ObjTab.
@@ -1519,7 +1519,7 @@ objlist(char *name)
 	obj_t	*o;
 
 	if ((o = objlook(name, FALSE)) == NULL)
-		return ((list_t *)NULL);
+		return (NULL);
 	return (o->o_list);
 }
 

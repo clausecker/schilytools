@@ -58,7 +58,7 @@ EXPORT	void	makeincs(void);
  */
 EXPORT	int	lastc		= 0;		/* last input character	    */
 EXPORT	int	firstc		= 0;		/* first character in line  */
-LOCAL	FILE	*mfp		= (FILE *)NULL;	/* currently open make file */
+LOCAL	FILE	*mfp		= NULL;	/* currently open make file */
 EXPORT	char	*mfname 	= NULL;		/* name of current make file */
 LOCAL	int	olineno		= 1;		/* old line number (include) */
 EXPORT	int	lineno		= 1;		/* current line number	    */
@@ -87,7 +87,7 @@ fillrdbuf(void)
 {
 	ssize_t	ret;
 
-	if (mfp == (FILE *) NULL)	/* EOF while reading from a string. */
+	if (mfp == NULL)	/* EOF while reading from a string. */
 		return (EOF);
 	readbfp = rd_buffer;
 	readbfstart = rd_buffer;	/* used for better error reporting */
@@ -200,7 +200,7 @@ getch(void)
 	}
 
 	if (lastc == '#' && !incmd) {
-		if (mfp == (FILE *) NULL)	/* Do not skip past # when */
+		if (mfp == NULL)	/* Do not skip past # when */
 			return;			/* reading from string.	   */
 		skipline();
 	}
@@ -283,7 +283,7 @@ readfile(char *name, BOOL must_exist)
 		mfp = stdin;
 		name = "Standard in";
 	} else {
-		if ((mfp = fileopen(name, "ru")) == (FILE *)NULL && must_exist)
+		if ((mfp = fileopen(name, "ru")) == NULL && must_exist)
 			comerr("Can not open '%s'.\n", name);
 	}
 	file_raise(mfp, FALSE);
@@ -295,7 +295,7 @@ readfile(char *name, BOOL must_exist)
 		parsefile();
 		fclose(mfp);
 	}
-	mfp = (FILE *) NULL;
+	mfp = NULL;
 	mfname = NULL;
 	col = 0;
 }
@@ -379,7 +379,7 @@ doinclude(char *name, BOOL must_exist)
 		list_t	l;
 
 		o->o_date = newtime;		/* Force to be out of date  */
-		l.l_next = (list_t *)0;		/* Only one element:	    */
+		l.l_next = NULL;		/* Only one element:	    */
 		l.l_obj = o;			/* The file to be included  */
 		IncludeFailed->o_list = &l;	/* Make it $^		    */
 		IncludeFailed->o_date = (date_t)0;
