@@ -264,7 +264,7 @@ openlist(char *listfile)
 
 	if (streql(listfile, "-")) {
 		listf = stdin;
-	} else if ((listf = fileopen(listfile, "r")) == (FILE *)NULL)
+	} else if ((listf = fileopen(listfile, "r")) == NULL)
 		comerr(_("Cannot open '%s'.\n"), listfile);
 
 	return (listf);
