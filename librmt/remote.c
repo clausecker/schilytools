@@ -255,7 +255,7 @@ rmtrmt(const char *rmt_name)
 	rmt_program = rmt_name;
 
 	if (ormt && *ormt == '\0')
-		return ((const char *)NULL);
+		return (NULL);
 	return (ormt);
 }
 
@@ -267,7 +267,7 @@ rmtrsh(const char *rsh_name)
 	rsh_program = rsh_name;
 
 	if (orsh && *orsh == '\0')
-		return ((const char *)NULL);
+		return (NULL);
 	return (orsh);
 }
 
