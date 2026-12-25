@@ -137,11 +137,6 @@ static int	striccmp(char *str, char *pat);
 static int	first_char(void);
 static void	toss_yysec(void);
 
-#undef	index
-#define	index	strchr
-#undef	rindex
-#define	rindex	strrchr
-
 int
 main(int ac, char *av[])
 {
@@ -277,10 +272,10 @@ find_entries(char *file)
 	}
 	curfile = savestr(file);
 	lineno = 0;
-	cp = rindex(file, '.');
+	cp = strrchr(file, '.');
 	/* .l implies lisp or lex source code */
 	if (cp && cp[1] == 'l' && cp[2] == '\0') {
-		if (index(";([", first_char()) != NULL) {	/* lisp */
+		if (strchr(";([", first_char()) != NULL) {	/* lisp */
 			L_funcs(inf);
 			(void) fclose(inf);
 			return;
@@ -332,13 +327,13 @@ pfnote(char *name, int ln,
 		head = np = malloc(sizeof (NODE));
 	}
 	if (xflag == 0 && !strcmp(name, "main")) {
-		fp = rindex(curfile, '/');
+		fp = strrchr(curfile, '/');
 		if (fp == 0)
 			fp = curfile;
 		else
 			fp++;
 		(void) sprintf(nbuf, "M%s", fp);
-		fp = rindex(nbuf, '.');
+		fp = strrchr(nbuf, '.');
 		if (fp && fp[2] == 0)
 			*fp = 0;
 		name = nbuf;
@@ -730,7 +725,7 @@ toss_comment(char *start)
 	 * first, see if the end-of-comment is on the same line
 	 */
 	do {
-		while ((sp = index(start, '*')) != NULL)
+		while ((sp = strchr(start, '*')) != NULL)
 			if (sp[1] == '/')
 				return (++sp);
 			else
@@ -750,7 +745,7 @@ getaline(void)
 
 	(void) fseek(inf, lineftell, 0);
 	(void) fgets(lbuf, sizeof (lbuf), inf);
-	cp = rindex(lbuf, '\n');
+	cp = strrchr(lbuf, '\n');
 	if (cp)
 		*cp = 0;
 	(void) fseek(inf, saveftell, 0);
@@ -1025,7 +1020,7 @@ L_getit(int special)
 	if (*dbp == 0)
 		return;
 	if (special) {
-		if ((cp = index(dbp, ')')) == NULL)
+		if ((cp = strchr(dbp, ')')) == NULL)
 			return;
 		while (cp >= dbp && *cp != ':')
 			cp--;
