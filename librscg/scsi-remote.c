@@ -217,8 +217,8 @@ scgo_rversion(SCSI *scgp, int what)
 {
 	int	f;
 
-	if (scgp == (SCSI *)0 || scgp->local == NULL)
-		return ((char *)0);
+	if (scgp == NULL || scgp->local == NULL)
+		return (NULL);
 
 	f = scglocal(scgp)->remfd;
 
@@ -252,7 +252,7 @@ scgo_rversion(SCSI *scgp, int what)
 		scglocal(scgp)->v_sccs_id = rscsiversion(scgp, f, SCG_SCCS_ID);
 		return (scglocal(scgp)->v_sccs_id);
 	}
-	return ((char *)0);
+	return (NULL);
 }
 
 LOCAL int
@@ -380,20 +380,20 @@ scgo_rgetbuf(SCSI *scgp, long amt)
 	int	ret;
 
 	if (scgp->local == NULL)
-		return ((void *)0);
+		return (NULL);
 
 	ret = rscsigetbuf(scgp, scglocal(scgp)->remfd, amt);
 	if (ret < 0)
-		return ((void *)0);
+		return (NULL);
 
 #ifdef	HAVE_VALLOC
-	scgp->bufbase = (void *)valloc((size_t)amt);
+	scgp->bufbase = valloc((size_t)amt);
 #else
-	scgp->bufbase = (void *)malloc((size_t)amt);
+	scgp->bufbase = malloc((size_t)amt);
 #endif
 	if (scgp->bufbase == NULL) {
 		scgo_rfreebuf(scgp);
-		return ((void *)0);
+		return (NULL);
 	}
 	return (scgp->bufbase);
 }
@@ -497,7 +497,7 @@ scgo_rsend(SCSI *scgp)
 LOCAL void
 rscsiabrt(int sig)
 {
-	rscsiaborted((SCSI *)0, -1);
+	rscsiaborted(NULL, -1);
 }
 
 LOCAL int
