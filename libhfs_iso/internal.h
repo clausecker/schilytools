@@ -29,7 +29,7 @@
 # define SIZE(type, n)		((size_t) (sizeof(type) * (n)))
 # define ALLOC(type, n)		((type *) calloc(sizeof(type), n))
 # define ALLOCX(type, n)	((n) ? ALLOC(type, n) : (type *) 0)
-# define FREE(ptr)		{if (ptr) free((void *) ptr) ;}
+# define FREE(ptr)		{if (ptr) free(ptr) ;}
 
 # define REALLOC(ptr, type, n)  \
     ((type *) ((ptr) ? realloc(ptr, SIZE(type, n)) : malloc(SIZE(type, n))))
