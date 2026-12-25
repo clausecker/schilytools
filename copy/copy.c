@@ -176,19 +176,19 @@ setup_env(void)
 	register char	*ep;
 	extern	 char	*getenv(const char *);
 
-	if ((ep = getenv("PATH")) == (char *)NULL || *ep == '\0')
+	if ((ep = getenv("PATH")) == NULL || *ep == '\0')
 		putenv("PATH=.bin,,\\bin,\\lib");
 
-	if ((ep = getenv("SUFF")) == (char *)NULL || *ep == '\0')
+	if ((ep = getenv("SUFF")) == NULL || *ep == '\0')
 		putenv("SUFF=,.prg,.tos,.ttp");
 
-	if ((ep = getenv("LIBPATH")) == (char *)NULL || *ep == '\0')
+	if ((ep = getenv("LIBPATH")) == NULL || *ep == '\0')
 		putenv("LIBPATH=\\lib,\\bin");
 
-	if ((ep = getenv("TMPDIR")) == (char *)NULL || *ep == '\0')
+	if ((ep = getenv("TMPDIR")) == NULL || *ep == '\0')
 		putenv("TMPDIR=\\tmp");
 
-	if ((ep = getenv("INCDIR")) == (char *)NULL || *ep == '\0')
+	if ((ep = getenv("INCDIR")) == NULL || *ep == '\0')
 		putenv("INCDIR=\\include");
 }
 #endif
@@ -246,7 +246,7 @@ main(int ac, char *av[])
 
 	save_args(ac, av);
 
-	file_raise((FILE *)NULL, FALSE);
+	file_raise(NULL, FALSE);
 
 	(void) setlocale(LC_ALL, "");
 
