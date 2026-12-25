@@ -160,7 +160,7 @@
  */
 Error unconfigured architecture
 
-#include <schily/err_arch.h>	/* Avoid "unknown directive" with K&R */
+#error unconfigured architecture
 #endif
 
 #endif	/* SCHILY_BUILD */

@@ -62,7 +62,7 @@ extern "C" {
  */
 error  Only one of _BIT_FIELDS_LTOH or _BIT_FIELDS_HTOL may be defined
 
-#include <schily/err_bit.h>	/* Avoid "unknown directive" with K&R */
+#error Only one of _BIT_FIELDS_LTOH or _BIT_FIELDS_HTOL may be defined
 #endif
 
 

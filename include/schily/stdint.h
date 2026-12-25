@@ -223,7 +223,7 @@ extern "C" {
  */
 error  Sizeof char is not equal 1
 
-#include <schily/err_char.h>	/* Avoid "unknown directive" with K&R */
+#error Sizeof char is not equal 1
 #endif
 
 #if	defined(__STDC__) || defined(CHAR_IS_UNSIGNED)
@@ -237,7 +237,7 @@ error  Sizeof char is not equal 1
 #else
 	error		No int16_t found
 
-#include <schily/err_type.h>	/* Avoid "unknown directive" with K&R */
+#error Type is missing
 #endif
 
 #if SIZEOF_INT == 4
@@ -249,7 +249,7 @@ error  Sizeof char is not equal 1
 #else
 	error		No int32_t found
 
-#include <schily/err_type.h>	/* Avoid "unknown directive" with K&R */
+#error Type is missing
 #endif
 
 #if SIZEOF_LONG_INT == 8
@@ -283,7 +283,7 @@ error  Sizeof char is not equal 1
 #else
 	error		No intptr_t found
 
-#include <schily/err_type.h>	/* Avoid "unknown directive" with K&R */
+#error Type is missing
 #endif
 #endif
 #endif
@@ -295,7 +295,7 @@ typedef	unsigned char		UInt8_t;
 #else
 	error		No uint16_t found
 
-#include <schily/err_type.h>	/* Avoid "unknown directive" with K&R */
+#error Type is missing
 #endif
 
 #if SIZEOF_UNSIGNED_INT == 4
@@ -307,7 +307,7 @@ typedef	unsigned char		UInt8_t;
 #else
 	error		No int32_t found
 
-#include <schily/err_type.h>	/* Avoid "unknown directive" with K&R */
+#error Type is missing
 #endif
 
 #if SIZEOF_UNSIGNED_LONG_INT == 8
@@ -344,7 +344,7 @@ typedef	unsigned char		UInt8_t;
 #else
 	error		No uintptr_t found
 
-#include <schily/err_type.h>	/* Avoid "unknown directive" with K&R */
+#error Type is missing
 #endif
 #endif
 #endif

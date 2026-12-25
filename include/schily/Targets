@@ -5,7 +5,6 @@ X_MK_LIST=	\
 		btorder.mk blake2.mk \
 		ccomdefs.mk checkerr.mk ctype.mk \
 		dbgmalloc.mk deflts.mk device.mk dirent.mk dlfcn.mk \
-		err_arch.mk err_bit.mk err_char.mk err_type.mk \
 		errno.mk fcntl.mk \
 		fetchdir.mk find.mk float.mk fnmatch.mk fstream.mk \
 		getargs.mk getcwd.mk getopt.mk grp.mk \
