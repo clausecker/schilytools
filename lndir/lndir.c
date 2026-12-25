@@ -272,7 +272,7 @@ dodir(char *fn,		/* name of "from" directory, either absolute or
 		}
 		ocurdir = rcurdir;
 		rcurdir = buf;
-		curdir = silent ? buf : (char *)0;
+		curdir = silent ? buf : NULL;
 		if (!silent)
 		    printf ("%s:\n", buf);
 		if ((stat (dp->d_name, &sc) < 0) && (errno == ENOENT)) {
