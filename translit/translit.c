@@ -114,7 +114,7 @@ main(int ac, char *av[])
 	is_translit = streql(filename(av[0]), "translit");
 	cac = --ac;
 	cav = ++av;
-	file_raise((FILE *)NULL, FALSE);
+	file_raise(NULL, FALSE);
 
 	if (getallargs(&cac, &cav, opts, &help, &prversion,
 					&cflag, &delflg, &sqflg) < 0) {
