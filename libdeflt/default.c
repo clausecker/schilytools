@@ -32,7 +32,7 @@ static	UConst char sccsid[] =
 
 #define	MAXLINE	512
 
-static	FILE	*dfltfile	= (FILE *)NULL;
+static	FILE	*dfltfile	= NULL;
 static	const char *dfltsect	= NULL;
 static	int	dfltflags	= DC_STD;
 
@@ -54,16 +54,16 @@ EXPORT	int	defltcntl(int cmd, int flags);
 EXPORT int
 defltopen(const char *name)
 {
-	if (dfltfile != (FILE *)NULL) {
+	if (dfltfile != NULL) {
 		fclose(dfltfile);
 		dfltfile = NULL;
 	}
 
-	if (name == (char *)NULL) {
+	if (name == NULL) {
 		return (0);
 	}
 
-	if ((dfltfile = fopen(name, "r")) == (FILE *)NULL) {
+	if ((dfltfile = fopen(name, "r")) == NULL) {
 		return (-1);
 	}
 	dfltflags = DC_STD;
@@ -81,7 +81,7 @@ defltclose(void)
 {
 	int	ret;
 
-	if (dfltfile != (FILE *)NULL) {
+	if (dfltfile != NULL) {
 		ret = fclose(dfltfile);
 		dfltfile = NULL;
 		return (ret);
@@ -127,7 +127,7 @@ defltsect(const char *name)
 EXPORT int
 defltfirst(void)
 {
-	if (dfltfile == (FILE *)NULL) {
+	if (dfltfile == NULL) {
 		return (-1);
 	}
 	rewind(dfltfile);
@@ -167,8 +167,8 @@ defltfirst(void)
 EXPORT char *
 defltread(const char *name)
 {
-	if (dfltfile == (FILE *)NULL) {
-		return ((char *)NULL);
+	if (dfltfile == NULL) {
+		return (NULL);
 	}
 	defltfirst();
 	return (defltnext(name));
@@ -184,8 +184,8 @@ defltnext(const char *name)
 	register int	namelen;
 	static	 char	buf[MAXLINE];
 
-	if (dfltfile == (FILE *)NULL) {
-		return ((char *)NULL);
+	if (dfltfile == NULL) {
+		return (NULL);
 	}
 	namelen = strlen(name);
 
@@ -194,7 +194,7 @@ defltnext(const char *name)
 		if (buf[len-1] == '\n') {
 			buf[len-1] = 0;
 		} else {
-			return ((char *)NULL);
+			return (NULL);
 		}
 		/*
 		 * Check for end of current section. Seek to the end of file to
@@ -202,7 +202,7 @@ defltnext(const char *name)
 		 */
 		if (dfltsect != NULL && buf[0] == '[') {
 			fseek(dfltfile, (off_t)0, SEEK_END);
-			return ((char *)NULL);
+			return (NULL);
 		}
 		if (dfltflags & DC_CASE) {
 			if (strncmp(name, buf, namelen) == 0) {
@@ -214,7 +214,7 @@ defltnext(const char *name)
 			}
 		}
 	}
-	return ((char *)NULL);
+	return (NULL);
 }
 
 EXPORT int
