@@ -59,7 +59,7 @@ re_input(void)
 	if (using_plan_a) {
 		i_size = 0;
 		if (i_ptr != Null(char **))
-			free((char *)i_ptr);
+			free(i_ptr);
 		if (i_womp != Nullch)
 			free(i_womp);
 		i_womp = Nullch;
@@ -182,9 +182,9 @@ _("Can't find %s--attempting to get it from SCCS.\n"),
 		if (*s == '\n')
 			iline++;
 	}
-	i_ptr = (char **)malloc((MEM)((iline + 2) * sizeof (char *)));
+	i_ptr = malloc((MEM)((iline + 2) * sizeof (char *)));
 	if (i_ptr == Null(char **)) {	/* shucks, it was a near thing */
-		free((char *)i_womp);
+		free(i_womp);
 		return (FALSE);
 	}
 

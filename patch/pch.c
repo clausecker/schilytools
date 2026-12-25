@@ -110,11 +110,11 @@ void
 set_hunkmax(void)
 {
 	if (p_line == Null(char **))
-		p_line = (char **) malloc(hunkmax * sizeof (char *));
+		p_line = malloc(hunkmax * sizeof (char *));
 	if (p_len == Null(size_t *))
-		p_len  = (size_t *) malloc(hunkmax * sizeof (size_t));
+		p_len  = malloc(hunkmax * sizeof (size_t));
 	if (p_char == Nullch)
-		p_char = (char *)  malloc(hunkmax * sizeof (char));
+		p_char = malloc(hunkmax * sizeof (char));
 }
 
 /* Enlarge the arrays containing the current hunk of patch. */
@@ -136,9 +136,9 @@ grow_hunkmax(void)
 	assert(p_line != Null(char **) &&
 	    p_len != Null(size_t *) &&
 	    p_char != Nullch);
-	p_line = (char **) realloc((char *)p_line, hunkmax * sizeof (char *));
-	p_len  = (size_t *) realloc((char *)p_len,  hunkmax * sizeof (size_t));
-	p_char = (char *)  realloc((char *)p_char, hunkmax * sizeof (char));
+	p_line = realloc(p_line, hunkmax * sizeof (char *));
+	p_len  = realloc(p_len,  hunkmax * sizeof (size_t));
+	p_char = realloc(p_char, hunkmax * sizeof (char));
 	if (p_line != Null(char **) &&
 	    p_len != Null(size_t *) &&
 	    p_char != Nullch) {
@@ -1227,13 +1227,13 @@ pch_swap(void)
 	    p_len == Null(size_t *) ||
 	    p_char == Nullch) {
 		if (p_line != Null(char **))
-			free((char *)p_line);
+			free(p_line);
 		p_line = tp_line;
 		if (p_len != Null(size_t *))
-			free((char *)p_len);
+			free(p_len);
 		p_len = tp_len;
 		if (p_char != Nullch)
-			free((char *)p_char);
+			free(p_char);
 		p_char = tp_char;
 		return (FALSE);		/* not enough memory to swap hunk! */
 	}
@@ -1292,11 +1292,11 @@ pch_swap(void)
 	p_ptrn_lines = p_repl_lines;
 	p_repl_lines = i;
 	if (tp_line != Null(char **))
-		free((char *)tp_line);
+		free(tp_line);
 	if (tp_len != Null(size_t *))
-		free((char *)tp_len);
+		free(tp_len);
 	if (tp_char != Nullch)
-		free((char *)tp_char);
+		free(tp_char);
 	return (TRUE);
 }
 

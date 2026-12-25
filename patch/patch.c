@@ -130,22 +130,22 @@ main(int argc, char **argv)
 	TMPDLEN = strlen(tmpdir) + 1;
 	tmpname_len = strlen(tmpdir) + 20;
 
-	TMPOUTNAME = (char *) malloc(tmpname_len);
+	TMPOUTNAME = malloc(tmpname_len);
 	strcpy(TMPOUTNAME, tmpdir);
 	strcat(TMPOUTNAME, "/patchoXXXXXX");
 	Mktemp(TMPOUTNAME);
 
-	TMPINNAME = (char *) malloc(tmpname_len);
+	TMPINNAME = malloc(tmpname_len);
 	strcpy(TMPINNAME, tmpdir);
 	strcat(TMPINNAME, "/patchiXXXXXX");
 	Mktemp(TMPINNAME);
 
-	TMPREJNAME = (char *) malloc(tmpname_len);
+	TMPREJNAME = malloc(tmpname_len);
 	strcpy(TMPREJNAME, tmpdir);
 	strcat(TMPREJNAME, "/patchrXXXXXX");
 	Mktemp(TMPREJNAME);
 
-	TMPPATNAME = (char *) malloc(tmpname_len);
+	TMPPATNAME = malloc(tmpname_len);
 	strcpy(TMPPATNAME, tmpdir);
 	strcat(TMPPATNAME, "/patchpXXXXXX");
 	Mktemp(TMPPATNAME);
