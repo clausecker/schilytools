@@ -303,7 +303,7 @@ nse_check_sccs(wchar_t *targ, wchar_t *dep)
 #ifdef SUNOS4_AND_AFTER
 	slash = wcsrchr(dep, (int) slash_char); 
 #else
-	slash = rindex(dep, '/');
+	slash = strrchr(dep, '/');
 #endif
 	if (slash == NULL) {
 		return;
@@ -516,7 +516,7 @@ nse_check_derived_src(Name target, wchar_t *dep, Cmd_line command_template)
 #ifdef SUNOS4_AND_AFTER
 	suffix = wcsrchr(target->string, (int) period_char ); 
 #else
-	suffix = rindex(target->string, '.');
+	suffix = strrchr(target->string, '.');
 #endif
 	if (suffix != NULL) {
 		for (sufx = sufx_hdr; sufx != NULL; sufx = sufx->next) {
@@ -573,7 +573,7 @@ nse_check_no_deps_no_rule(Name target, Property line, Property command)
 #ifdef SUNOS4_AND_AFTER
 	suffix = wcsrchr(target->string, (int) period_char); 
 #else
-	suffix = rindex(target->string, '.');
+	suffix = strrchr(target->string, '.');
 #endif
 	if (suffix != NULL) {
 		for (sufx = sufx_hdr; sufx != NULL; sufx = sufx->next) {
