@@ -427,7 +427,7 @@ prstats(void)
 	int	usec;
 	int	tmsec;
 
-	if (gettimeofday(&stoptime, (struct timezone *)0) < 0)
+	if (gettimeofday(&stoptime, NULL) < 0)
 		comerr(_("Cannot get time\n"));
 
 	sec = stoptime.tv_sec - starttime.tv_sec;
@@ -457,7 +457,7 @@ prstats_silent(void)
 	int	usec;
 	int	tmsec;
 
-	if (gettimeofday(&stoptime, (struct timezone *)0) < 0)
+	if (gettimeofday(&stoptime, NULL) < 0)
 		comerr(_("Cannot get time\n"));
 
 	sec = stoptime.tv_sec - starttime.tv_sec;
