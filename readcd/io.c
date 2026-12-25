@@ -147,7 +147,7 @@ getvalue(char *s, long *lp, long mini, long maxi,
 EXPORT BOOL
 getlong(char *s, long *lp, long mini, long maxi)
 {
-	return (getvalue(s, lp, mini, maxi, prt_std, cvt_std, (void *)0));
+	return (getvalue(s, lp, mini, maxi, prt_std, cvt_std, NULL));
 }
 
 EXPORT BOOL

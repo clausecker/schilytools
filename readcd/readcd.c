@@ -795,7 +795,7 @@ prstats(void)
 	int	usec;
 	int	tmsec;
 
-	if (gettimeofday(&stoptime, (struct timezone *)0) < 0)
+	if (gettimeofday(&stoptime, NULL) < 0)
 		comerr(_("Cannot get time\n"));
 
 	sec = stoptime.tv_sec - starttime.tv_sec;
@@ -823,7 +823,7 @@ prstats_silent(void)
 	int	usec;
 	int	tmsec;
 
-	if (gettimeofday(&stoptime, (struct timezone *)0) < 0)
+	if (gettimeofday(&stoptime, NULL) < 0)
 		comerr(_("Cannot get time\n"));
 
 	sec = stoptime.tv_sec - starttime.tv_sec;
@@ -2119,7 +2119,7 @@ read_generic(SCSI *scgp, parm_t *parmp,
 	file_raise(f, FALSE);
 
 	error(_("end:  %8ld\n"), end);
-	if (gettimeofday(&starttime, (struct timezone *)0) < 0)
+	if (gettimeofday(&starttime, NULL) < 0)
 		comerr(_("Cannot get start time\n"));
 
 	if (meshpoints > 0) {
@@ -2294,7 +2294,7 @@ write_disk(SCSI *scgp, parm_t *parmp)
 		comerr(_("Cannot open '%s'.\n"), filename);
 
 	error(_("end:  %8ld\n"), end);
-	if (gettimeofday(&starttime, (struct timezone *)0) < 0)
+	if (gettimeofday(&starttime, NULL) < 0)
 		comerr(_("Cannot get start time\n"));
 
 	for (; addr < end; addr += cnt) {
@@ -2763,7 +2763,7 @@ oldmode(SCSI *scgp, int *errp, int *retrp)
 	fillbytes(cmode, sizeof (cmode), '\0');
 
 	if (!get_mode_params(scgp, 0x01, _("CD error recovery parameter"),
-			mode, (Uchar *)0, (Uchar *)cmode, (Uchar *)0, &len)) {
+			mode, NULL, (Uchar *)cmode, NULL, &len)) {
 		return;
 	}
 	if (xdebug)
@@ -2800,7 +2800,7 @@ domode(SCSI *scgp, int err, int retr)
 	fillbytes(cmode, sizeof (cmode), '\0');
 
 	if (!get_mode_params(scgp, 0x01, _("CD error recovery parameter"),
-			mode, (Uchar *)0, (Uchar *)cmode, (Uchar *)0, &len)) {
+			mode, NULL, (Uchar *)cmode, NULL, &len)) {
 		return;
 	}
 	if (xdebug || (err == -1 && retr == -1)) {
@@ -2924,7 +2924,7 @@ ovtime(SCSI *scgp)
 
 	printf(_("Doing 1000 'TEST UNIT READY' operations.\n"));
 
-	if (gettimeofday(&starttime, (struct timezone *)0) < 0)
+	if (gettimeofday(&starttime, NULL) < 0)
 		comerr(_("Cannot get start time\n"));
 
 	for (i = 1000; --i >= 0; ) {
@@ -2946,7 +2946,7 @@ ovtime(SCSI *scgp)
 	if (i >= 0) {
 		printf(_("Doing 1000 'SEEK_G0 (0)' operations.\n"));
 
-		if (gettimeofday(&starttime, (struct timezone *)0) < 0)
+		if (gettimeofday(&starttime, NULL) < 0)
 			comerr(_("Cannot get start time\n"));
 
 		for (i = 1000; --i >= 0; ) {
@@ -2967,7 +2967,7 @@ ovtime(SCSI *scgp)
 
 	printf(_("Doing 1000 'SEEK_G1 (0)' operations.\n"));
 
-	if (gettimeofday(&starttime, (struct timezone *)0) < 0)
+	if (gettimeofday(&starttime, NULL) < 0)
 		comerr(_("Cannot get start time\n"));
 
 	for (i = 1000; --i >= 0; ) {
