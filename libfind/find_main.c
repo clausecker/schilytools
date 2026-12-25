@@ -44,7 +44,7 @@ static	UConst char sccsid[] =
 
 LOCAL	int	walkfunc(char *nm, struct stat *fs, int type,
 				struct WALK *state);
-LOCAL	int	getflg(char *optstr, long *argp);
+LOCAL	int	getflg(char *optstr, int *argp);
 EXPORT	int	find_main(int ac, char **av, char **ev,
 				FILE *std[3], squit_t *quit);
 
@@ -100,7 +100,7 @@ walkfunc(char *nm, struct stat *fs, int type, struct WALK *state)
 
 /* ARGSUSED */
 LOCAL int
-getflg(char *optstr, long *argp)
+getflg(char *optstr, int *argp)
 {
 #ifdef	GETFLG_DEBUG
 	error("optstr: '%s'\n", optstr);
@@ -112,13 +112,13 @@ getflg(char *optstr, long *argp)
 	switch (*optstr) {
 
 	case 'H':
-		*(int *)argp |= WALK_ARGFOLLOW;
+		*argp |= WALK_ARGFOLLOW;
 		return (TRUE);
 	case 'L':
-		*(int *)argp |= WALK_ALLFOLLOW;
+		*argp |= WALK_ALLFOLLOW;
 		return (TRUE);
 	case 'P':
-		*(int *)argp &= ~(WALK_ARGFOLLOW | WALK_ALLFOLLOW);
+		*argp &= ~(WALK_ARGFOLLOW | WALK_ALLFOLLOW);
 		return (TRUE);
 
 	default:
@@ -169,7 +169,7 @@ find_main(int ac, char **av, char **ev, FILE *std[3], squit_t *quit)
 	cac--, cav++;
 	getargs(&cac, (char * const **)&cav, "help,version,&",
 			&help, &prversion,
-			getflg, (long *)&fa.walkflags);
+			getflg, &fa.walkflags);
 	if (help) {
 		find_usage(std[2]);
 		goto out;

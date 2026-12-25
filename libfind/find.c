@@ -220,7 +220,7 @@ EXPORT	void	find_usage(FILE *f);
 EXPORT	char	*find_strvers(void);
 EXPORT	int	find_vers(void);
 #ifdef	FIND_MAIN
-LOCAL	int	getflg(char *optstr, long *argp);
+LOCAL	int	getflg(char *optstr, int *argp);
 EXPORT	int	main(int ac, char **av);
 #endif
 
@@ -2814,7 +2814,7 @@ find_vers(void)
 
 /* ARGSUSED */
 LOCAL int
-getflg(char *optstr, long *argp)
+getflg(char *optstr, int *argp)
 {
 	if (optstr[1] != '\0')
 		return (-1);
@@ -2822,13 +2822,13 @@ getflg(char *optstr, long *argp)
 	switch (*optstr) {
 
 	case 'H':
-		*(int *)argp |= WALK_ARGFOLLOW;
+		*argp |= WALK_ARGFOLLOW;
 		return (TRUE);
 	case 'L':
-		*(int *)argp |= WALK_ALLFOLLOW;
+		*argp |= WALK_ALLFOLLOW;
 		return (TRUE);
 	case 'P':
-		*(int *)argp &= ~(WALK_ARGFOLLOW | WALK_ALLFOLLOW);
+		*argp &= ~(WALK_ARGFOLLOW | WALK_ALLFOLLOW);
 		return (TRUE);
 
 	default:
@@ -2869,7 +2869,7 @@ main(int ac, char **av)
 	cac--, cav++;
 	getargs(&cac, (char * const **)&cav, "help,version,&",
 			&help, &prversion,
-			getflg, (long *)&fa.walkflags);
+			getflg, &fa.walkflags);
 	if (help) {
 		find_usage(stderr);
 		return (0);
