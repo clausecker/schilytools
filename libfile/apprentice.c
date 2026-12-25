@@ -91,7 +91,7 @@ int
 init_magic(char *fn)	/* list of magic files */
 {
         maxmagic = MAXMAGIS;
-	__f_magic = (struct magic *) calloc(sizeof(struct magic), maxmagic);
+	__f_magic = calloc(sizeof(struct magic), maxmagic);
 	if (__f_magic == NULL) 
 		return -1;
 
@@ -184,7 +184,7 @@ parse(char *l, int *ndx, int check)
 #define ALLOC_INCR	20
 	if (nd+1 >= maxmagic){
 	    maxmagic += ALLOC_INCR;
-	    if ((__f_magic2 = (struct magic *) realloc(__f_magic, 
+	    if ((__f_magic2 = realloc(__f_magic, 
 						  sizeof(struct magic) * 
 						  maxmagic)) == NULL) {
 		    maxmagic -= ALLOC_INCR;
