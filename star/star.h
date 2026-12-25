@@ -670,10 +670,6 @@ typedef	struct	{
  * of FINFO that may be copied without breaking things. This is needed for
  * e.g. the options -newest and -newest-file.
  */
-#ifndef	offsetof
-#define	offsetof(TYPE, MEMBER)	((size_t) &((TYPE *)0)->MEMBER)
-#endif
-
 #define	init_finfo(fip)	(fip)->f_flags = 0, (fip)->f_xflags = 0
 
 /*

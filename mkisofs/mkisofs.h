@@ -860,10 +860,6 @@ extern char	*e_strdup(const char *);
  * Instead, we use offsetof(..., name) and add the name size.
  * See iso9660.h
  */
-#ifndef	offsetof
-#define	offsetof(TYPE, MEMBER)	((size_t) &((TYPE *)0)->MEMBER)
-#endif
-
 #ifdef UDF
 extern int	use_udf;
 #endif

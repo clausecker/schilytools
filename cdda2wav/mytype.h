@@ -36,7 +36,3 @@ error need an integer type with 32 bits, but do not know one!
 #ifndef	FALSE
 #define	FALSE	0
 #endif
-
-#ifndef	offsetof
-#define	offsetof(TYPE, MEMBER)	((size_t) &((TYPE *)0)->MEMBER)
-#endif

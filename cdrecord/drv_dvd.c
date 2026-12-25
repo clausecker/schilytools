@@ -1879,9 +1879,6 @@ print_dvd_info(SCSI *scgp)
 		}
 /*		print_dvd0F((struct dvd_structure_0F *)mode);*/
 		adp = (adip_t *)&mode[4];
-#ifndef	offsetof
-#define	offsetof(TYPE, MEMBER)  ((size_t) &((TYPE *)0)->MEMBER)
-#endif
 /*		printf("size %d %d\n", sizeof (adip_t), offsetof(adip_t, res_controldat));*/
 		printf(_("Category/Version	%02X\n"), adp->cat_vers);
 		printf(_("Disk size		%02X\n"), adp->disk_size);
