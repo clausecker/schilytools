@@ -239,7 +239,7 @@ getvalue(char *s, long *lp, long mini, long maxi,
 EXPORT BOOL
 getlong(char *s, long *lp, long mini, long maxi)
 {
-	return (getvalue(s, lp, mini, maxi, prt_std, cvt_std, (void *)0));
+	return (getvalue(s, lp, mini, maxi, prt_std, cvt_std, NULL));
 }
 
 EXPORT BOOL
@@ -256,7 +256,7 @@ getint(char *s, int *ip, int mini, int maxi)
 EXPORT BOOL
 getdiskcyls(char *s, long *lp, long mini, long maxi)
 {
-	return (getvalue(s, lp, mini, maxi, prt_std, cvt_cyls, (void *)0));
+	return (getvalue(s, lp, mini, maxi, prt_std, cvt_cyls, NULL));
 }
 
 EXPORT BOOL
@@ -318,7 +318,7 @@ strval(int val, struct strval *sp)
 			return (sp);
 		sp++;
 	}
-	return ((struct strval *)0);
+	return (NULL);
 }
 
 EXPORT struct strval *
@@ -329,7 +329,7 @@ namestrval(const char *name, struct strval *sp)
 			return (sp);
 		sp++;
 	}
-	return ((struct strval *)0);
+	return (NULL);
 }
 
 EXPORT BOOL

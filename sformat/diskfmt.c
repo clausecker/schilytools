@@ -243,7 +243,7 @@ Adaptec4000(SCSI *scgp)
 
 	setlabel_from_val(scgp, dp, d_label);
 	if (Prpart) {
-		prconfig(scgp, dp, (struct disk *)0);
+		prconfig(scgp, dp, NULL);
 		/* NOTREACHED */
 	}
 	if (label)
@@ -730,7 +730,7 @@ prpercent(long ftim)
 		alarm(fatim);
 		pause();
 #endif
-		if (gettimeofday(&tv, (struct timezone *)0) < 0)
+		if (gettimeofday(&tv, NULL) < 0)
 			break;
 		printf("%4lld%%\b\b\b\b\b",
 			(Llong)(tv.tv_sec-starttime.tv_sec)*100/(Llong)ftim);

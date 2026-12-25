@@ -164,7 +164,7 @@ fill_stamp(struct si_stamp *stamp)
 	struct	timeval	tv;
 	char	*uname;
 
-	gettimeofday(&tv, (struct timezone *)0);
+	gettimeofday(&tv, NULL);
 	stamp->si_time = tv.tv_sec;
 	stamp->si_xtime = 0;
 

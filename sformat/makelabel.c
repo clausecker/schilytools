@@ -708,7 +708,7 @@ getasciilabel(register struct dk_label *lp)
 
 	labelbuf[0] = '\0';
 	if (lp->dkl_magic != DKL_MAGIC || lp->dkl_cksum != do_cksum(lp))
-		return ((char *)0);
+		return (NULL);
 	if ((idx = strstr(lp->dkl_asciilabel, " cyl")) != NULL) {
 		strncpy(labelbuf, lp->dkl_asciilabel, idx-lp->dkl_asciilabel);
 		labelbuf[idx - lp->dkl_asciilabel] = '\0';
@@ -954,7 +954,7 @@ cvt_cyls(char *linep, long *lp, long mini, long maxi, struct disk *dp)
 	 * convert as int.
 	 */
 	if (*linep != '>')
-		return (cvt_std(linep, lp, mini, maxi, (void *)0));
+		return (cvt_std(linep, lp, mini, maxi, NULL));
 
 	if (linep[1] == '>') {
 		doshift = TRUE;
@@ -969,7 +969,7 @@ cvt_cyls(char *linep, long *lp, long mini, long maxi, struct disk *dp)
 		if (strchr("abcdefgh", linep[0]) && linep[1] == '\0')
 			part = linep[0] - 'a';
 		else
-			if (!cvt_std(linep, &part, 0L, NDKMAP, (void *)0))
+			if (!cvt_std(linep, &part, 0L, NDKMAP, NULL))
 				return (FALSE);
 	} else {
 		if (doshift) {
@@ -1047,7 +1047,7 @@ cvt_bcyls(char *linep, long *lp, long mini, long maxi, struct disk *dp)
 	 * convert as int.
 	 */
 	if (*linep != '>')
-		return (cvt_std(linep, lp, mini, maxi, (void *)0));
+		return (cvt_std(linep, lp, mini, maxi, NULL));
 
 	if (*++linep) {
 
@@ -1057,7 +1057,7 @@ cvt_bcyls(char *linep, long *lp, long mini, long maxi, struct disk *dp)
 		if (strchr("abcdefgh", linep[0]) && linep[1] == '\0')
 			part = linep[0] - 'a';
 		else
-			if (!cvt_std(linep, &part, 0L, NDKMAP, (void *)0))
+			if (!cvt_std(linep, &part, 0L, NDKMAP, NULL))
 				return (FALSE);
 	} else {
 		part = getnextpart();

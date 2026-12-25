@@ -219,7 +219,7 @@ expand_df(struct dsk_fnd *df, int found)
 {
 	struct dsk_fnd	*xdf;
 
-	xdf = (struct  dsk_fnd *) realloc(df,
+	xdf = realloc(df,
 					sizeof (struct  dsk_fnd) * (found+1));
 	disk_null(&xdf[found].disk, 1);
 	return (xdf);
@@ -459,7 +459,7 @@ again:
 	if (xdebug)
 		printf("scan for disk: %.28s\n", name);
 
-	disks_found = (struct  dsk_fnd *) malloc(sizeof (struct  dsk_fnd));
+	disks_found = malloc(sizeof (struct  dsk_fnd));
 	disk_null(&disks_found[found].disk, 1);
 
 	/*
@@ -649,7 +649,7 @@ set_diskvar(char *word, struct disk *dp)
 {
 	register struct keyw *kp = keyw;
 
-	long	*valp = (long *)0;
+	long	*valp = NULL;
 	long	l;
 
 	if (xdebug) printf("diskvar: '%s' : ", word);

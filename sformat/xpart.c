@@ -68,7 +68,7 @@ main(int ac, char **av)
 	if (!opendatfile("sformat.dat"))
 		return;
 
-	ext_part(scgp, name, (char *)0, &d_xlabel, 0);
+	ext_part(scgp, name, NULL, &d_xlabel, 0);
 
 	closedatfile();
 }
@@ -81,7 +81,7 @@ save_part(struct dk_label *lp)
 {
 	struct dk_label *rp;
 
-	rp = (struct dk_label *)malloc(sizeof (*lp));
+	rp = malloc(sizeof (*lp));
 	if (rp == 0) {
 		errmsg("No space for label.\n");
 		return ((struct dk_label *)0);

@@ -238,7 +238,7 @@ set_error_rec_params(SCSI *scgp, struct disk *dp)
 	fillbytes((caddr_t)cmode, sizeof (cmode), '\0');
 
 	if (!get_mode_params(scgp, 1, "error recovery parameter",
-				(u_char *)0, cmode, mode, (u_char *)0, &len))
+				NULL, cmode, mode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);
@@ -284,7 +284,7 @@ set_disre_params(SCSI *scgp, struct disk *dp)
 	fillbytes((caddr_t)cmode, sizeof (cmode), '\0');
 
 	if (!get_mode_params(scgp, 2, "disre parameter",
-				(u_char *)0, cmode, mode, (u_char *)0, &len))
+				NULL, cmode, mode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);
@@ -347,7 +347,7 @@ set_format_params(SCSI *scgp, struct disk *dp)
 	fillbytes((caddr_t)cmode, sizeof (cmode), '\0');
 
 	if (!get_mode_params(scgp, 3, "format parameter",
-				(u_char *)0, cmode, mode, (u_char *)0, &len))
+				NULL, cmode, mode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);
@@ -424,7 +424,7 @@ set_geom(SCSI *scgp, struct disk *dp)
 	fillbytes((caddr_t)cmode, sizeof (cmode), '\0');
 
 	if (!get_mode_params(scgp, 4, "geometry",
-				(u_char *)0, cmode, mode, (u_char *)0, &len))
+				NULL, cmode, mode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);
@@ -467,7 +467,7 @@ set_common_control(SCSI *scgp, struct disk *dp)
 	fillbytes((caddr_t)cmode, sizeof (cmode), '\0');
 
 	if (!get_mode_params(scgp, 0xA, "common device control",
-				(u_char *)0, cmode, mode, (u_char *)0, &len))
+				NULL, cmode, mode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);
@@ -553,10 +553,10 @@ get_error_rec_defaults(SCSI *scgp, struct disk *dp)
 
 	if (defmodes == 0 && dp->formatted > 0 &&
 		get_mode_params(scgp, 1, "error recovery parameter",
-				mode, cmode, (u_char *)0, (u_char *)0, &len))
+				mode, cmode, NULL, NULL, &len))
 		;
 	else if (!get_mode_params(scgp, 1, "error recovery parameter",
-				(u_char *)0, cmode, mode, (u_char *)0, &len))
+				NULL, cmode, mode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);
@@ -601,10 +601,10 @@ get_disre_defaults(SCSI *scgp, struct disk *dp)
 
 	if (defmodes == 0 && dp->formatted > 0 &&
 		get_mode_params(scgp, 2, "disre parameter",
-				mode, cmode, (u_char *)0, (u_char *)0, &len))
+				mode, cmode, NULL, NULL, &len))
 		;
 	else if (!get_mode_params(scgp, 2, "disre parameter",
-				(u_char *)0, cmode, mode, (u_char *)0, &len))
+				NULL, cmode, mode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);
@@ -666,10 +666,10 @@ get_format_defaults(SCSI *scgp, struct disk *dp)
 
 	if (defmodes == 0 && dp->formatted > 0 &&
 		get_mode_params(scgp, 3, "format parameter",
-				mode, cmode, (u_char *)0, (u_char *)0, &len))
+				mode, cmode, NULL, NULL, &len))
 		;
 	else if (!get_mode_params(scgp, 3, "format parameter",
-				(u_char *)0, cmode, mode, (u_char *)0, &len))
+				NULL, cmode, mode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);
@@ -745,10 +745,10 @@ get_geom_defaults(SCSI *scgp, struct disk *dp)
 
 	if (defmodes == 0 && dp->formatted > 0 &&
 		get_mode_params(scgp, 4, "geometry",
-			mode, (u_char *)0, (u_char *)0, (u_char *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		;
 	else if (!get_mode_params(scgp, 4, "geometry",
-			(u_char *)0, (u_char *)0, mode, (u_char *)0, &len))
+			NULL, NULL, mode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);
@@ -793,10 +793,10 @@ get_common_control_defaults(SCSI *scgp, struct disk *dp)
 
 	if (defmodes == 0 && dp->formatted > 0 &&
 		get_mode_params(scgp, 0xA, "common device control",
-			mode, (u_char *)0, (u_char *)0, (u_char *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		;
 	else if (!get_mode_params(scgp, 0xA, "common device control",
-			(u_char *)0, (u_char *)0, mode, (u_char *)0, &len))
+			NULL, NULL, mode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);
@@ -824,10 +824,10 @@ get_sony_format_defaults(SCSI *scgp, struct disk *dp)
 
 	if (defmodes == 0 && dp->formatted > 0 &&
 		get_mode_params(scgp, 0x20, "sony format",
-			mode, (u_char *)0, (u_char *)0, (u_char *)0, &len))
+			mode, NULL, NULL, NULL, &len))
 		;
 	else if (!get_mode_params(scgp, 0x20, "sony format",
-			(u_char *)0, (u_char *)0, mode, (u_char *)0, &len))
+			NULL, NULL, mode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);
@@ -869,7 +869,7 @@ set_sony_params(SCSI *scgp, struct disk *dp)
 	fillbytes((caddr_t)cmode, sizeof (cmode), '\0');
 
 	if (!get_mode_params(scgp, 0x20, "sony format",
-				(u_char *)0, cmode, mode, (u_char *)0, &len))
+				NULL, cmode, mode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);
@@ -888,7 +888,7 @@ set_sony_params(SCSI *scgp, struct disk *dp)
 	mp->format_mode = dp->fmt_mode;
 
 	if (mp->format_mode <= 1) {
-		fillbytes((char *)&mp->format_type,
+		fillbytes(&mp->format_type,
 			sizeof (*mp) - ((char *)&mp->format_type-(char *)mp),
 									'\0');
 	} else {

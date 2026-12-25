@@ -83,12 +83,12 @@ random_rwv_test(SCSI *scgp, long first, long last, BOOL isrw)
 {
 	int	ret = 0;
 
-	if ((bad_blocks = (struct bb_list *) malloc((unsigned)((MAXBAD+1) *
+	if ((bad_blocks = malloc((unsigned)((MAXBAD+1) *
 					sizeof (struct bb_list)))) == 0) {
 		comerr("No memory for bad block list.\n");
 		/* NOTREACHED */
 	}
-	fillbytes((char *)bad_blocks,
+	fillbytes(bad_blocks,
 				((MAXBAD+1) * sizeof (struct bb_list)), '\0');
 
 	getstarttime();
@@ -201,7 +201,7 @@ rand_rw(SCSI *scgp, long first, long last)
 				ret | WRITE_FAULT | (j < 0?DATA_LOST:0));
 		} else {
 			if (verify(scgp, pos[(i+1)%2], 1, &bad_block) < 0) {
-				ret = check_fault(scgp, rw_verify, (char *)0,
+				ret = check_fault(scgp, rw_verify, NULL,
 						pos[(i+1)%2], pos[i%2]);
 				add_bad(pos[(i+1)%2], ret | VERIFY_FAULT);
 			}
@@ -261,7 +261,7 @@ rand_v(SCSI *scgp, long first, long last)
 #endif
 
 		if (verify(scgp, pos, 1, &bad_block) < 0) {
-			ret = check_fault(scgp, rw_verify, (char *)0,
+			ret = check_fault(scgp, rw_verify, NULL,
 					pos, pos);
 			add_bad(pos, ret | VERIFY_FAULT);
 		}

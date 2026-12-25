@@ -91,7 +91,7 @@ char	*datpath[] = {
 EXPORT BOOL
 opendatfile(char *filename)
 {
-	FILE	*f	= (FILE *)NULL;
+	FILE	*f	= NULL;
 	static char	namebuf[128];
 	char	*pp;
 	int	pi	= -1;
@@ -99,7 +99,7 @@ opendatfile(char *filename)
 	if (filename == NULL)
 		filename = "sformat.dat";
 
-	while (f == (FILE *)NULL) {
+	while (f == NULL) {
 		if ((pp = datpath[++pi]) == NULL)
 			break;
 		sprintf(namebuf, "%s%.80s", pp, filename);
@@ -108,7 +108,7 @@ opendatfile(char *filename)
 		f = fileopen(namebuf, "r");
 	}
 
-	if (f == (FILE *)NULL) {
+	if (f == NULL) {
 		errmsg("Can't open '%s'.\n", namebuf);
 		return (FALSE);
 	}
@@ -136,7 +136,7 @@ closedatfile(void)
 	if (fclose(dat_file) != 0)
 		return (FALSE);
 
-	dat_file = (FILE *)NULL;
+	dat_file = NULL;
 	dat_fname = NULL;
 	return (TRUE);
 }
@@ -329,7 +329,7 @@ scanforline(char *wanted, char *stopon)
 
 	do {
 		if (!initial_tab)
-			return ((char *)0);
+			return (NULL);
 		if (firstitem())
 			word = nextitem();
 		else

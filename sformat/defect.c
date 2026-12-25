@@ -358,7 +358,7 @@ del_def(void)
 	if (n >= i)
 		return;
 
-	movebytes((char *)&l->def_bfi[n+1], (char *)&l->def_bfi[n],
+	movebytes(&l->def_bfi[n+1], &l->def_bfi[n],
 				(i-n-1)*sizeof (struct scsi_def_bfi));
 	length -= sizeof (l->def_bfi[0]);
 	i_to_2_byte(l->hd.length, length);
@@ -423,6 +423,6 @@ sort_def(void)
 	length = a_to_u_2_byte(l->hd.length);
 	i = length/sizeof (l->def_bfi[0]);
 
-	qsort((char *)&l->def_bfi[0], i, sizeof (struct scsi_def_bfi),
+	qsort(&l->def_bfi[0], i, sizeof (struct scsi_def_bfi),
 			(int (*)(const void *, const void *))cmp_def_bfi);
 }

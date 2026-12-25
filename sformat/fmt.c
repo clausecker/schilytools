@@ -1325,7 +1325,7 @@ datestr(void)
 {
 	time_t	clck;
 
-	clck = time((time_t *)0);
+	clck = time(NULL);
 	return (asctime(localtime(&clck)));
 }
 
@@ -1338,14 +1338,14 @@ prdate(void)
 EXPORT void
 getstarttime(void)
 {
-	if (gettimeofday(&starttime, (struct timezone *)0) < 0)
+	if (gettimeofday(&starttime, NULL) < 0)
 		comerr("Cannot get start time\n");
 }
 
 EXPORT void
 getstoptime(void)
 {
-	if (gettimeofday(&stoptime, (struct timezone *)0) < 0)
+	if (gettimeofday(&stoptime, NULL) < 0)
 		comerr("Cannot get stop time\n");
 }
 
@@ -1366,7 +1366,7 @@ gettimediff(struct timeval *tp)
 		sec--;
 		usec += 1000000;
 	}
-	if (tp != (struct timeval *)0) {
+	if (tp != NULL) {
 		tp->tv_sec = sec;
 		tp->tv_usec = usec;
 	}
@@ -1405,7 +1405,7 @@ initbuf(void)
 	extern	char	*strcat();
 
 	cp = Sbuf;
-	t = time((time_t *)0);
+	t = time(NULL);
 	sprintf(str, "J. Schilling  -Schreibtest- %s", ctime(&t));
 	len = strlen(str);
 	str[--len] = '\0';
@@ -1443,7 +1443,7 @@ disk_null(struct disk *dp, int init)
 			while ((ppp = pp) != 0) {
 				pp = ppp->n_next;
 				free(ppp->n_data);
-				free((char *)ppp);
+				free(ppp);
 			}
 		}
 	}

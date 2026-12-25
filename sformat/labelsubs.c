@@ -548,7 +548,7 @@ select_partition(SCSI *scgp, struct disk *dp)
 
 	label_null(&d_xlabel);
 	if (dp->labelread > 0)
-		movebytes((char *)d_label, (char *)&d_xlabel, sizeof (*d_label));
+		movebytes(d_label, &d_xlabel, sizeof (*d_label));
 	if (!yes("Use default partition? "))
 		pname = NULL;
 	if (ext_part(scgp, dp->disk_type, pname, dp->default_part,
@@ -556,7 +556,7 @@ select_partition(SCSI *scgp, struct disk *dp)
 		if (dp->labelread < 0 || yes("Use selected label? ")) {
 			printf("setval: %d\n", setval_from_label(dp, &d_xlabel));
 /*			merge_label(&d_xlabel, d_label);*/
-			movebytes((char *)&d_xlabel, (char *)d_label,
+			movebytes(&d_xlabel, d_label,
 							sizeof (*d_label));
 			if (dp->labelread < 0)
 				dp->labelread = 0;
@@ -572,7 +572,7 @@ select_partition(SCSI *scgp, struct disk *dp)
 	} else if (pname == NULL) {
 		if (get_defpart(&d_xlabel)) {
 			printparts(&d_xlabel);
-			movebytes((char *)&d_xlabel, (char *)d_label,
+			movebytes(&d_xlabel, d_label,
 							sizeof (*d_label));
 		}
 #endif
@@ -597,7 +597,7 @@ get_default_partition(SCSI *scgp, struct disk *dp)
 				/* NOTREACHED */
 			}
 /*			merge_label(&d_xlabel, d_label);*/
-			movebytes((char *)&d_xlabel, (char *)d_label,
+			movebytes(&d_xlabel, d_label,
 							sizeof (*d_label));
 			dp->labelread = 1;
 	} else {
