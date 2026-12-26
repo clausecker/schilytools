@@ -71,20 +71,20 @@ gf(char *appl)
 	static char	filename[SIZE];
 	char		in_line[SIZE], *ptrs[3], *fmat[2], *tmp;
 
-	TR("Gf: entry appl=(%s)\n", appl, EMPTY, EMPTY);
-	(void) cat (filename, NOGETTEXT("/usr/lib/M2/"), appl, EMPTY);
+	TR("Gf: entry appl=(%s)\n", appl, NULL, NULL);
+	(void) cat (filename, NOGETTEXT("/usr/lib/M2/"), appl, (char *)NULL);
 	fmat[0] = NOGETTEXT("DBBD");
-	fmat[1] = EMPTY;
-	TR("Gf: fmat[0]=(%s) fmat[1]=(%s)\n", fmat[0], fmat[1], EMPTY);
-	if (sweep (VERIFY, filename, EMPTY, '\n', ':', SIZE, fmat, in_line, ptrs,
+	fmat[1] = NULL;
+	TR("Gf: fmat[0]=(%s) fmat[1]=(%s)\n", fmat[0], fmat[1], NULL);
+	if (sweep (VERIFY, filename, NULL, '\n', ':', SIZE, fmat, in_line, ptrs,
 	  (int (*)(char *, int, char **)) NULL, (int (*)(char **, char **, int)) NULL) != FOUND) {
-		TR("Gf: not found\n", EMPTY, EMPTY, EMPTY);
-		return (EMPTY);
+		TR("Gf: not found\n", NULL, NULL, NULL);
+		return (NULL);
 		}
 	tmp = strrchr (ptrs[1], (char) 01);
 	*tmp = '\0';						/* Find and clobber control A. */
-	(void) cat (filename, ptrs[1], NOGETTEXT("/.fred/.FRED"), EMPTY);
-	TR("Gf: returns (%s)\n", filename, EMPTY, EMPTY);
+	(void) cat (filename, ptrs[1], NOGETTEXT("/.fred/.FRED"), (char *)NULL);
+	TR("Gf: returns (%s)\n", filename, NULL, NULL);
 	return (filename);
 }
 

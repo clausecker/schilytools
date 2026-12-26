@@ -101,7 +101,7 @@ ftrans(int opcode, char *file1, char *file2, char *area, int asize)
 	int		retcode;
 
 	TR("Ftrans: %d (%s) (%s)\n", opcode, file1, file2);
-	TR("Ftrans: area=%d size=%d\n", area, asize, EMPTY);
+	TR("Ftrans: area=%d size=%d\n", area, asize, NULL);
 
 	if ((opcode == RENAME || opcode == CPY) &&
 	  (fp2 = fopen (file2, READ)) != NULL) {
@@ -136,7 +136,7 @@ ftrans(int opcode, char *file1, char *file2, char *area, int asize)
 		return (retcode);
 	if ((opcode == MOVE || opcode == RENAME) && unlink (file1) == ERROR)
 		return (LIVESRC);
-	TR("Ftrans: normal return\n", EMPTY, EMPTY, EMPTY);
+	TR("Ftrans: normal return\n", NULL, NULL, NULL);
 	return (DONE);
 }
 
@@ -148,13 +148,13 @@ copyrest(FILE *fp1, FILE *fp2, char *place, int bsize)
 	int		retcode = DONE;
 
 	TR("Copyrest: fp1=%d fp2=%d place=%d ", fp1, fp2, place);
-	TR("size=%d\n", bsize, EMPTY, EMPTY);
+	TR("size=%d\n", bsize, NULL, NULL);
 
-	if (place == EMPTY) {
+	if (place == NULL) {
 		if (bsize <= 0)
 			bsize = BUFSIZE;
-		if ((space = malloc ((unsigned) bsize)) == EMPTY) {
-			TR("Copyrest: no space\n", EMPTY, EMPTY, EMPTY);
+		if ((space = malloc ((unsigned) bsize)) == NULL) {
+			TR("Copyrest: no space\n", NULL, NULL, NULL);
 			return (NOSPACE);
 			}
 		}
@@ -171,9 +171,9 @@ copyrest(FILE *fp1, FILE *fp2, char *place, int bsize)
 			break;
 			}
 
-	if (place == EMPTY)
+	if (place == NULL)
 		(void) free (space);
-	TR("Copyrest: returns %d\n", retcode, EMPTY, EMPTY);
+	TR("Copyrest: returns %d\n", retcode, NULL, NULL);
 	return (retcode);
 }
 
@@ -184,10 +184,10 @@ getrec(FILE *file, char buffer[], int recsep, int rectype, int maxlen)
 	int	lc;		/* must be int to hold EOF */
 
 	TR("Getrec: file=%d recsep=(%c) maxlen=%d", file, recsep, maxlen);
-	TR(" rectype=%d buffer=%d\n", rectype, buffer, EMPTY);
+	TR(" rectype=%d buffer=%d\n", rectype, buffer, NULL);
 
 	if (rectype == FIXED) {
-		TR("Getrec: FIXED record size\n", EMPTY, EMPTY, EMPTY);
+		TR("Getrec: FIXED record size\n", NULL, NULL, NULL);
 		count = fread (buffer, sizeof (char), (unsigned) maxlen, file);
 		if (count == 0)
 			return (FILE1EOF);
@@ -197,12 +197,12 @@ getrec(FILE *file, char buffer[], int recsep, int rectype, int maxlen)
 			return (SHORTREC);
 		}
 	else if (rectype == VARIED) {
-		TR("Getrec: VARIED record size\n", EMPTY, EMPTY, EMPTY);
+		TR("Getrec: VARIED record size\n", NULL, NULL, NULL);
 		count = 0;
 		while ((lc = fgetc (file)) != EOF) {
 			if ((char) lc == recsep) {
 				buffer[count] = '\0';
-				TR("Getrec: returns buffer=(%s)\n", buffer, EMPTY, EMPTY);
+				TR("Getrec: returns buffer=(%s)\n", buffer, NULL, NULL);
 				return (DONE);
 				}
 			else {
@@ -211,7 +211,7 @@ getrec(FILE *file, char buffer[], int recsep, int rectype, int maxlen)
 					return (BIGREC);
 				}
 			}
-		TR("Getrec: end of file\n", EMPTY, EMPTY, EMPTY);
+		TR("Getrec: end of file\n", NULL, NULL, NULL);
 		buffer[count] = '\0';
 		return (FILE1EOF);
 		}
@@ -226,7 +226,7 @@ rec_cmp(char *args[], char *fmatch[], int recsep)
 			cmpstat;					/* Comparison value. */
 
 	cmpstat = SAME;
-	for (i = 0; fmatch[i] != EMPTY; i++) {
+	for (i = 0; fmatch[i] != NULL; i++) {
 		cmpstat = strcmp (fmatch[i], args[i]);
 		if (fmatch[i][0] == recsep || cmpstat == 0)
 			cmpstat = SAME;
@@ -240,7 +240,7 @@ rec_cmp(char *args[], char *fmatch[], int recsep)
 			break;						/* The for loop. */
 			}
 		}
-	TR("Rec_cmp: returns %d\n", cmpstat, EMPTY, EMPTY);
+	TR("Rec_cmp: returns %d\n", cmpstat, NULL, NULL);
 	return (cmpstat);
 }
 
@@ -264,12 +264,12 @@ argchop(char *s, int fldsep, char **sargs)
 			sargs[subs++] = &s[i];		/* An argument begins here. */
 		i++;
 		}
-	sargs[subs] = EMPTY;
+	sargs[subs] = NULL;
 # ifdef TRACE							/* Echo the fields. */
-	for (i = 0; sargs[i] != EMPTY; i++)
-		TR(".. %d (%s)\n", i, sargs[i], EMPTY);
+	for (i = 0; sargs[i] != NULL; i++)
+		TR(".. %d (%s)\n", i, sargs[i], NULL);
 # endif
-	TR("Argchop: normal return\n", EMPTY, EMPTY, EMPTY);
+	TR("Argchop: normal return\n", NULL, NULL, NULL);
 	return (DONE);
 }
 
@@ -298,11 +298,11 @@ sweep(int opcode, char *file1, char *file2, int recsep, int fldsep,
 	TR("Sweep: opcode=%d file1=(%s) file2=(%s)\n", opcode, file1, file2);
 	TR(".. recsep=(%c) fldsep=(%c) maxlen=%d ", recsep, fldsep, maxlen);
 	TR("usrbuf=%d usrmatch=%d chop=%d\n", usrbuf, usrmatch, chop);
-	TR(".. usrbuf=(%s) compare=%d\n", usrbuf, comparef, EMPTY);
+	TR(".. usrbuf=(%s) compare=%d\n", usrbuf, comparef, NULL);
 #ifdef TRACE
-	TR(".. fmatch ..\n", EMPTY, EMPTY, EMPTY);
-	for (i = 0; fmatch[i] != EMPTY; i++)
-		TR("%d (%s)\n", i, fmatch[i], EMPTY);
+	TR(".. fmatch ..\n", NULL, NULL, NULL);
+	for (i = 0; fmatch[i] != NULL; i++)
+		TR("%d (%s)\n", i, fmatch[i], NULL);
 #endif
 
 	if ((fp1 = fopen (file1, READ)) == NULL) {
@@ -313,7 +313,7 @@ sweep(int opcode, char *file1, char *file2, int recsep, int fldsep,
 				return (NOSOURCE);
 			if ((fp1 = fopen (file1, READ)) == NULL)
 				return (NOSOURCE);
-			TR("Sweep: made a blank file1\n", EMPTY, EMPTY, EMPTY);
+			TR("Sweep: made a blank file1\n", NULL, NULL, NULL);
 			opcode = PUTNOW;			/* Since buffers are unneeded. */
 			}
 		else
@@ -339,7 +339,7 @@ sweep(int opcode, char *file1, char *file2, int recsep, int fldsep,
 	action += OFILE1;					/* Flag file1 as open. */
 
 	TR("Sweep: file1%s open\n", ((action & OFILE2) > 0) ? " and file2" : "",
-	  EMPTY, EMPTY);
+	  NULL, NULL);
 
 	if (opcode == PUTNOW)
 		goto begin;						/* Because we need no allocations. */
@@ -389,64 +389,64 @@ sweep(int opcode, char *file1, char *file2, int recsep, int fldsep,
 
 	retcode = NOSPACE;					/* All errors will be for this. */
 
-	if (usrbuf == EMPTY) {				/* We must allocate a buffer. */
-		TR("Sweep: no usrbuf\n", EMPTY, EMPTY, EMPTY);
-		if ((realrec = malloc ((unsigned) maxlen)) == EMPTY)
+	if (usrbuf == NULL) {				/* We must allocate a buffer. */
+		TR("Sweep: no usrbuf\n", NULL, NULL, NULL);
+		if ((realrec = malloc ((unsigned) maxlen)) == NULL)
 			goto bye;
 		action += ALLOC1;				/* A buffer was allocated. */
-		TR("Sweep: allocated (1) realrec=%d\n", realrec, EMPTY, EMPTY);
-		if ((hackrec = malloc ((unsigned) maxlen)) == EMPTY)
+		TR("Sweep: allocated (1) realrec=%d\n", realrec, NULL, NULL);
+		if ((hackrec = malloc ((unsigned) maxlen)) == NULL)
 			goto bye;
 		action += ALLOC2;
-		TR("Sweep: allocated (2) hackrec=%d\n", hackrec, EMPTY, EMPTY);
+		TR("Sweep: allocated (2) hackrec=%d\n", hackrec, NULL, NULL);
 		if (usrmatch == NULL) { /* User provided no field pointers. */
 			j = (maxlen / 2 + 1) * sizeof (char*);
 			if ((arg = malloc ((unsigned) j)) == NULL)
 				goto bye;
 			action += ALLOC3;			/* Pointer space was allocated. */
-			TR("Sweep: allocated (3) arg=%d\n", arg, EMPTY, EMPTY);
+			TR("Sweep: allocated (3) arg=%d\n", arg, NULL, NULL);
 			}
 		else
 			arg = usrmatch;
 		}
 	
 	else {								/* A usrbuf area was specified */
-		TR("Sweep: usrbuf given\n", EMPTY, EMPTY, EMPTY);
+		TR("Sweep: usrbuf given\n", NULL, NULL, NULL);
 		if (usrmatch == NULL) {
-			TR("Sweep: no usrmatch\n", EMPTY, EMPTY, EMPTY);
+			TR("Sweep: no usrmatch\n", NULL, NULL, NULL);
 			if ((opcode & REPLACE) > 0 || (opcode & INSERT) > 0) {
 				/* Alas, we cannot use the area. */
-				if ((realrec = malloc ((unsigned) maxlen)) == EMPTY)
+				if ((realrec = malloc ((unsigned) maxlen)) == NULL)
 					goto bye;
 				action += ALLOC1;
-				TR("Sweep: allocated (4) realrec=%d\n", realrec, EMPTY, EMPTY);
+				TR("Sweep: allocated (4) realrec=%d\n", realrec, NULL, NULL);
 				}
 			else
 				realrec = usrbuf;
-			if ((hackrec = malloc ((unsigned) maxlen)) == EMPTY)
+			if ((hackrec = malloc ((unsigned) maxlen)) == NULL)
 				goto bye;
 			action += ALLOC2;
-			TR("Sweep: allocated (5) hackrec=%d\n", hackrec, EMPTY, EMPTY);
+			TR("Sweep: allocated (5) hackrec=%d\n", hackrec, NULL, NULL);
 			j = (maxlen / 2 + 1) * sizeof (char*);
 			if ((arg = malloc ((unsigned) j)) == NULL)
 				goto bye;
 			action += ALLOC3;
-			TR("Sweep: allocated (6) arg=%d\n", arg, EMPTY, EMPTY);
+			TR("Sweep: allocated (6) arg=%d\n", arg, NULL, NULL);
 			}
 		else {							/* We have usrbuf and usrmatch. */
 			if ((opcode & REPLACE) > 0 || (opcode & INSERT) > 0) {
-				if ((hackrec = malloc ((unsigned) maxlen)) == EMPTY)
+				if ((hackrec = malloc ((unsigned) maxlen)) == NULL)
 					goto bye;
 				action += ALLOC2;
-				TR("Sweep: allocated (7) hackrec=%d\n", hackrec, EMPTY, EMPTY);
+				TR("Sweep: allocated (7) hackrec=%d\n", hackrec, NULL, NULL);
 				}
 			else
 				hackrec = usrbuf;
 			arg = usrmatch;
-			if ((realrec = malloc ((unsigned) maxlen)) == EMPTY)
+			if ((realrec = malloc ((unsigned) maxlen)) == NULL)
 				goto bye;
 			action += ALLOC1;
-			TR("Sweep: allocated (8) realrec=%d\n", realrec, EMPTY, EMPTY);
+			TR("Sweep: allocated (8) realrec=%d\n", realrec, NULL, NULL);
 			}
 		}
 
@@ -495,13 +495,13 @@ begin:
 			 * did not match. */
 
 		if (cmpstat == SAME) {
-			TR("Sweep: Enter SAME section\n", EMPTY, EMPTY, EMPTY);
+			TR("Sweep: Enter SAME section\n", NULL, NULL, NULL);
 			if ((opcode & INSERT) > 0)
 				retcode = NOTNEW;
 			else if ((opcode & VERIFY) > 0)
 				retcode = FOUND;
 			else {
-				if ((opcode & REPLACE) > 0 && usrbuf != EMPTY)
+				if ((opcode & REPLACE) > 0 && usrbuf != NULL)
 					fprintf (fp2, "%s%c", usrbuf, recsep);
 					/* And if this was a DELETE, nothing is printed. */
 				retcode = DONE;
@@ -510,17 +510,17 @@ begin:
 			}
 
 		else if (cmpstat == BEFORE) {
-			TR("Sweep: Enter BEFORE section\n", EMPTY, EMPTY, EMPTY);
+			TR("Sweep: Enter BEFORE section\n", NULL, NULL, NULL);
 			/* Put the record into the "scratch" file. */
 			if ((opcode & VERIFY) == 0)
 				fprintf (fp2, "%s%c", realrec, recsep);
 			}
 
 		else {							/* cmpstat == AFTER. */
-			TR("Sweep: enter AFTER section\n", EMPTY, EMPTY, EMPTY);
+			TR("Sweep: enter AFTER section\n", NULL, NULL, NULL);
 			/* Match goes (or should have come) before this one. */
 			if (opcode == SEQINSERT) {
-				if (usrbuf != EMPTY)
+				if (usrbuf != NULL)
 					fprintf (fp2, "%s%c", usrbuf, recsep);
 				/* Put in the INSERTed one, then replace the old one. */
 				fprintf (fp2, "%s%c", realrec, recsep);
@@ -532,10 +532,10 @@ begin:
 			goto bye;
 			}
 		}								/* End of while loop. */
-	TR("Sweep: end of record loop\n", EMPTY, EMPTY, EMPTY);
+	TR("Sweep: end of record loop\n", NULL, NULL, NULL);
 
 	if (i != FILE1EOF) {
-		TR("Sweep: funny death\n", EMPTY, EMPTY, EMPTY);
+		TR("Sweep: funny death\n", NULL, NULL, NULL);
 		retcode = i;					/* So user knows about bad data. */
 		goto bye;
 		}
@@ -545,7 +545,7 @@ begin:
 	action -= OFILE1;
 
 	if (((opcode & VERIFY) | (opcode & REPLACE) | (opcode & DELETE)) > 0) {
-		TR("Sweep: not there\n", EMPTY, EMPTY, EMPTY);
+		TR("Sweep: not there\n", NULL, NULL, NULL);
 		if ((opcode & VERIFY) == 0) {
 			if (fclose (fp2) == ERROR)
 				retcode = RESETERR;
@@ -560,8 +560,8 @@ begin:
 		}
 
 	if ((opcode & INSERT) > 0) {
-		TR("Sweep: insert tail record\n", EMPTY, EMPTY, EMPTY);
-		if (usrbuf != EMPTY)
+		TR("Sweep: insert tail record\n", NULL, NULL, NULL);
+		if (usrbuf != NULL)
 			fprintf (fp2, "%s%c", usrbuf, recsep);
 		retcode = DONE;
 		}
@@ -570,39 +570,39 @@ begin:
 
 bye:
 
-	TR("Sweep: closing retcode=%d action=%d\n", retcode, action, EMPTY);
+	TR("Sweep: closing retcode=%d action=%d\n", retcode, action, NULL);
 	if (retcode == DONE) {				/* Successful on a file update. */
 		if ((action & OFILE1) > 0 && (action & OFILE2) > 0)
-			retcode = copyrest (fp1, fp2, EMPTY, BUFSIZE);
+			retcode = copyrest (fp1, fp2, NULL, BUFSIZE);
 		}
 
 	if ((action & OFILE1) > 0) {
 		if (fclose (fp1) == ERROR)
 			retcode = NOCLOSE;
-		TR("Sweep: file1 closed\n", EMPTY, EMPTY, EMPTY);
+		TR("Sweep: file1 closed\n", NULL, NULL, NULL);
 		}
 	if ((action & OFILE2) > 0) {
 		if (fclose (fp2) == ERROR)
 			retcode = NOCLOSE;
-		TR("Sweep: file2 closed\n", EMPTY, EMPTY, EMPTY);
+		TR("Sweep: file2 closed\n", NULL, NULL, NULL);
 		}
 
 	/* With the files closed, we now replace file1 with file2 (if needed). */
 	if (retcode == DONE) {
-		if ((retcode = ftrans (MOVE, file2, file1, EMPTY, BUFSIZE)) != DONE)
+		if ((retcode = ftrans (MOVE, file2, file1, NULL, BUFSIZE)) != DONE)
 			retcode += RECURSE;
-		TR("Sweep: final transfer\n", EMPTY, EMPTY, EMPTY);
+		TR("Sweep: final transfer\n", NULL, NULL, NULL);
 		}
 	if ((action & ALLOC1) > 0) {
-		TR("Sweep: free realrec\n", EMPTY, EMPTY, EMPTY);
+		TR("Sweep: free realrec\n", NULL, NULL, NULL);
 		free (realrec);
 		}
 	if ((action & ALLOC2) > 0) {
-		TR("Sweep: free hackrec\n", EMPTY, EMPTY, EMPTY);
+		TR("Sweep: free hackrec\n", NULL, NULL, NULL);
 		free (hackrec);
 		}
 	if ((action & ALLOC3) > 0) {
-		TR("Sweep: free arg\n", EMPTY, EMPTY, EMPTY);
+		TR("Sweep: free arg\n", NULL, NULL, NULL);
 		free (arg);
 		}
 	return (retcode);

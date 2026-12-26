@@ -46,15 +46,6 @@
 
 /* EMACS_MODES: c !fill tabstop=4 */
 
-/* define EMPTY is used as an indicator for an empty string or as a last
- * argument.  It should always be used for such purposes when calling
- * filehand.  Because we only compare to this address, and do not
- * actually use it, it is safe to do this on all machines.  No pointer
- * problems can occur because we are concerned only with a constant
- * address, not its contents. */
-
-# define EMPTY (char*) 0
-
             /* Operation codes for routine ftrans. */
 
 /* These opcodes will cause an error if file2 exists. */
