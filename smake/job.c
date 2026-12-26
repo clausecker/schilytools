@@ -605,7 +605,7 @@ doecho(register char *s, BOOL print)
 				if (c == '\\' && s[1] != '\0') {
 					c = *++s;
 					switch (c) {
-					case 'a': c = ALERT; break;
+					case 'a': c = '\a'; break;
 					case 'b': c = '\b'; break;
 					case 'c': print = FALSE; goto ndone;
 					case 'f': c = '\f'; break;

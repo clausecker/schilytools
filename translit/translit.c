@@ -360,7 +360,7 @@ unesc(Uchar **cpp)
 	switch (c = **cpp) {
 
 	case 'a':
-		return (ALERT);
+		return ('\a');
 	case 'b':
 		return ('\b');
 	case 'f':

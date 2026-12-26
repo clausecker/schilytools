@@ -164,7 +164,7 @@ escape_char(unsigned char *cp, unsigned char *res, int echomode)
 
 	switch (*++cp) {
 #if	defined(DO_SYSPRINTF) || defined(DO_ECHO_A)
-	case 'a':	c = ALERT; break;
+	case 'a':	c = '\a'; break;
 #endif
 	case 'b':	c = '\b'; break;
 	case 'c':	if (echomode)

@@ -884,7 +884,7 @@ prch(register int cnt, register char *buf, dst_t *dstp)
 		else switch (c) {
 
 		case '\0':	printf("  \\0"); break;
-		case ALERT:	printf("  \\a"); break;
+		case '\a':	printf("  \\a"); break;
 		case '\b':	printf("  \\b"); break;
 		case '\f':	printf("  \\f"); break;
 		case '\n':	printf("  \\n"); break;
@@ -949,7 +949,7 @@ again:
 			switch (wc) {
 
 			case '\0':	printf("  \\0"); break;
-			case ALERT:	printf("  \\a"); break;
+			case '\a':	printf("  \\a"); break;
 			case '\b':	printf("  \\b"); break;
 			case '\f':	printf("  \\f"); break;
 			case '\n':	printf("  \\n"); break;
