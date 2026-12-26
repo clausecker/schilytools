@@ -82,7 +82,7 @@ xsearch(ewin_t *wp, BOOL domark)
 	i = getcmdline(wp, buf, sizeof (buf), "+Search: ");
 	if (i == 0)
 		return;
-	movebytes(C buf, C sbuf, i + 1);
+	movebytes(buf, sbuf, i + 1);
 	sflg = i;
 	while (--n >= 0) {
 		if ((newdot = search(wp, wp->dot, sbuf, i, domark)) > wp->eof) {
@@ -128,7 +128,7 @@ xrsearch(ewin_t *wp, BOOL domark)
 	i = getcmdline(wp, buf, sizeof (buf), "-Search: ");
 	if (i == 0)
 		return;
-	movebytes(C buf, C sbuf, i + 1);
+	movebytes(buf, sbuf, i + 1);
 	sflg = -i;
 	while (--n >= 0) {
 		if ((newdot = reverse(wp, wp->dot, sbuf, i, domark)) > wp->eof) {

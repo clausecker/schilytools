@@ -137,7 +137,7 @@ insert(ewin_t *wp, register Uchar *str, register long size)
 		wp_gaplink(wp)->size += amount;
 		n -= amount;
 		if (amount > 16) {
-			movebytes(C str, C to, amount);
+			movebytes(str, to, amount);
 			str += amount;
 		} else {
 			while (amount--)
@@ -617,7 +617,7 @@ extract(ewin_t *wp, epos_t begin, Uchar *str, int size)
 
 	while (size) {
 		amount = min(size, linksize);
-		movebytes(C from, C out, (int)amount);
+		movebytes(from, out, (int)amount);
 		size -= amount;
 		out += amount;
 		if (size) {

@@ -491,7 +491,7 @@ splitbuffer(ewin_t *wp, register headr_t *linkp, int pos)
 	from = linkp->cont + pos;
 	to = newlinkp->cont;
 	if (newsize > 16) {
-		movebytes(C from, C to, newsize * sizeof (echar_t));
+		movebytes(from, to, newsize * sizeof (echar_t));
 	} else while (to < end) {
 		*to++ = *from++;
 	}
@@ -526,7 +526,7 @@ again:
 	if ((from = linkp->cont) != (to = linkp->buf)) {
 		linkp->flags |= MODIFIED;
 		if (linkp->size > 16) {
-			movebytes(C from, C to, linkp->size * sizeof (echar_t));
+			movebytes(from, to, linkp->size * sizeof (echar_t));
 		} else {
 			end = to + linkp->size;
 			while (to < end)
@@ -547,7 +547,7 @@ again:
 		to = linkp->cont + linkp->size;
 		linkp->flags |= MODIFIED;
 		if (next->size > 16) {
-			movebytes(C from, C to, next->size * sizeof (echar_t));
+			movebytes(from, to, next->size * sizeof (echar_t));
 		} else {
 			end = from + next->size;
 			while (from < end)
