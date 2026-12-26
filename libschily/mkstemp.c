@@ -29,7 +29,7 @@
 
 #ifndef	HAVE_MKSTEMP
 
-#define	MKSTEMP_TRIES	16384
+#define	MKSTEMP_TRIES	100
 
 EXPORT int
 mkstemp(char *path)
@@ -63,11 +63,13 @@ mkstemp(char *path)
 	val += ++seq;
 
 	for (tryno = 0; tryno < MKSTEMP_TRIES; tryno++) {
-		unsigned long	v = val;
-
 		for (i = 0; i < 6; i++) {
-			p[i] = chars[v % (sizeof (chars) - 1)];
-			v /= (sizeof (chars) - 1);
+			/*
+			 * Classic ANSI C / POSIX.1-2001 example LCG;
+			 * use upper bits to avoid low-bit periodicity.
+			 */
+			val = val * 1103515245UL + 12345UL;
+			p[i] = chars[(val >> 16) % (sizeof (chars) - 1)];
 		}
 
 #if defined(O_CREAT) && defined(O_EXCL)
@@ -95,7 +97,6 @@ mkstemp(char *path)
 			return (fd);
 		}
 #endif
-		val = val * 1103515245UL + 12345UL;
 	}
 
 	seterrno(EEXIST);
