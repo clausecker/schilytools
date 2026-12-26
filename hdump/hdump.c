@@ -57,10 +57,6 @@ static	UConst char sccsid[] =
 #define	CONCAT(a, b)	a##b
 
 #define	octdig(x)	(x >= '0' && x <= '7')
-#ifndef	TRUE
-#define	TRUE		1
-#define	FALSE		0
-#endif
 
 /*
  * The current display state
