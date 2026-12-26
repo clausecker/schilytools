@@ -101,9 +101,6 @@ STATIC	int symlen = SYMLEN;
 
 
 #define SALT '#'
-#ifndef BUFSIZ
-#define BUFSIZ 512
-#endif
 
 STATIC	char *pbeg;
 STATIC	char *pbuf;
