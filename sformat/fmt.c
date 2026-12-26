@@ -1402,7 +1402,6 @@ initbuf(void)
 	register int	len;
 	static	 char	str[128];
 		long	t;
-	extern	char	*strcat();
 
 	cp = Sbuf;
 	t = time(NULL);

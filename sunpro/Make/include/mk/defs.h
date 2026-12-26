@@ -385,7 +385,7 @@ extern	void		build_suffix_list(Name target_suffix);
 extern	Boolean		check_auto_dependencies(Name target, int auto_count, Name *automatics);
 extern	void		check_state(Name temp_file_name);
 extern	void		cond_macros_into_string(Name np, String_rec *buffer);
-extern	void		construct_target_string();
+extern	void		construct_target_string(void);
 extern	void		create_xdrs_ptr(void);
 extern	void		depvar_add_to_list (Name name, Boolean cmdline);
 #ifdef DISTRIBUTED
@@ -472,7 +472,7 @@ extern	void		setvar_envvar(Avo_DoJobMsg *dmake_job_msg);
 extern	void		setvar_envvar(void);
 #endif
 extern	void		special_reader(Name target, Name_vector depes, Cmd_line command, Separator separator);
-extern	void		startup_rxm();
+extern	void		startup_rxm(void);
 extern	Doname		target_can_be_built(Name target);
 extern	char		*time_to_string(const timestruc_t &time);
 extern	void		update_target(Property line, Doname result);

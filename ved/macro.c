@@ -102,7 +102,7 @@ myhome(void)
 	struct	passwd	*pw;
 #else
 		char	*fields[7];
-	extern	char	*getuname();
+	extern	char	*getuname(int);
 #endif
 
 	if (home)

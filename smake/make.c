@@ -218,7 +218,6 @@ LOCAL void
 setup_env(void)
 {
 	register char	*ep;
-	extern	 char	*getenv();
 
 	if ((ep = getenv("PATH")) == NULL || *ep == '\0')
 		putenv("PATH=.bin,,\\bin,\\lib");
