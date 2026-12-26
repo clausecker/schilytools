@@ -372,9 +372,9 @@ nse_backquotes(wchar_t *str)
 	if (bq) {
 		bq = wcschr(&bq[1], (int) backquote_char);
 #else
-	bq = index(str, '`');
+	bq = strchr(str, '`');
 	if (bq) {
-		bq = index(&bq[1], '`');
+		bq = strchr(&bq[1], '`');
 #endif
 		if (bq) {
 			return true;
