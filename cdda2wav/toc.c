@@ -1387,107 +1387,131 @@ request_titles(void)
 	 * There seems to be no other free freedb-style service left.
 	 *
 	 * Formats accepted by gnudb.org, Sep 2025:
-	 *   cddb hello= uniqcode schily.cdda2wav.net cdda2wav 3.02_linux_x86_64_x86_64
+	 *   cddb hello=uniqcode schily.cdda2wav.net cdda2wav 3.02_linux_x86_64_x86_64
 	 *   cddb hello=uniqcode user host cdda2wav 3.02_linux_x86_64_x86_64
 	 *   cddb hello=uniqcode uniqcode host cdda2wav 3.02_linux_x86_64_x86_64
 	 */
-	if (global.cddbp_user != NULL) {
-		char *s = malloc(100+2*64+strlen(VERSION)+strlen(VERSION_OS));
-		if (s == NULL) {
+	if (global.cddbp_user != NULL && global.cddbp_user[0] != '\0') {
+		char	user[256];
+		char	*q;
+		int	len;
+		BOOL	space_err = FALSE;
+		BOOL	ascii_err = FALSE;
+
+		if (strlen(global.cddbp_user) >= sizeof (user)) {
+			errmsgno(EX_BAD, _("CDDBP user name too long.\n"));
 			retval = -1;
-			goto errout;
+			goto signoff;
 		}
-		strcpy(s, "cddb hello=");
-		strncat(s, global.cddbp_user, 64);
-		strcat(s, " ");
-		strncat(s, global.cddbp_user, 64);
-		strcat(s, " schily.cdda2wav.net cdda2wav ");
-		strcat(s, VERSION);
-		strcat(s, VERSION_OS);
-		writen(sock_fd, s, strlen(s));
-		free(s);
+		strcpy(user, global.cddbp_user);
+		for (q = user; *q != '\0'; q++) {
+			if (*q == ' ') {
+				if (!space_err) {
+					space_err = TRUE;
+					errmsgno(EX_BAD,
+					_("Warning: Space in user name '%s', replacing with '_'.\n"),
+					global.cddbp_user);
+				}
+				*q = '_';
+			} else if (*q < ' ' || *q > '~') {
+				if (!ascii_err) {
+					ascii_err = TRUE;
+					errmsgno(EX_BAD,
+					_("Warning: Nonascii character in user name '%s', replacing with '_'.\n"),
+					global.cddbp_user);
+				}
+				*q = '_';
+			}
+		}
+		len = snprintf(outbuff, sizeof (outbuff),
+			"cddb hello=%s %s schily.cdda2wav.net cdda2wav %s%s",
+			user, user, VERSION, VERSION_OS);
+		if (len < 0 || (size_t)len >= sizeof (outbuff)) {
+			errmsgno(EX_BAD, _("CDDBP hello line too long.\n"));
+			retval = -1;
+			goto signoff;
+		}
+		writen(sock_fd, outbuff, len);
 	} else {
-
-	/*
-	 * The original part not using a unique code.
-	 * Alternatively one could change this part to assemble the cddb line
-	 * in memory first, with alternatives for gnudb.
-	 */
-	hostname[0] = '\0';
-	if (0 > gethostname(hostname, sizeof (hostname)))
-		strcpy(hostname, "unknown_host");
-	hostname[sizeof (hostname)-1] = '\0';
-	writen(sock_fd, "cddb hello ", 11);
-	if (pw != NULL) {
-		BOOL	space_err = FALSE;
-		BOOL	ascii_err = FALSE;
 		/*
-		 * change spaces to underscores
+		 * The original part not using a unique code.
+		 * Alternatively one could change this part to assemble the
+		 * cddb line in memory first, with alternatives for gnudb.
 		 */
-		char	*q = pw->pw_name;
-		while (*q != '\0') {
-			if (*q == ' ') {
-				if (!space_err) {
-					space_err = TRUE;
-					errmsgno(EX_BAD,
-					_("Warning: Space in user name '%s'.\n"),
-					pw->pw_name);
+		hostname[0] = '\0';
+		if (0 > gethostname(hostname, sizeof (hostname)))
+			strcpy(hostname, "unknown_host");
+		hostname[sizeof (hostname)-1] = '\0';
+		writen(sock_fd, "cddb hello ", 11);
+		if (pw != NULL) {
+			BOOL	space_err = FALSE;
+			BOOL	ascii_err = FALSE;
+			/*
+			 * change spaces to underscores
+			 */
+			char	*q = pw->pw_name;
+
+			while (*q != '\0') {
+				if (*q == ' ') {
+					if (!space_err) {
+						space_err = TRUE;
+						errmsgno(EX_BAD,
+						_("Warning: Space in user name '%s', replacing with '_'.\n"),
+						pw->pw_name);
+					}
+					*q = '_';
 				}
-				*q = '_';
-			}
-			if (*q < ' ' || *q > '~') {
-				if (!ascii_err) {
-					ascii_err = TRUE;
-					errmsgno(EX_BAD,
-					_("Warning: Nonascii character in user name '%s'.\n"),
-					pw->pw_name);
+				if (*q < ' ' || *q > '~') {
+					if (!ascii_err) {
+						ascii_err = TRUE;
+						errmsgno(EX_BAD,
+						_("Warning: Nonascii character in user name '%s', replacing with '_'.\n"),
+						pw->pw_name);
+					}
+					*q = '_';
 				}
-				*q = '_';
+				q++;
 			}
-			q++;
+			writen(sock_fd, pw->pw_name, strlen(pw->pw_name));
+		} else {
+			writen(sock_fd, "unknown", 7);
 		}
-		writen(sock_fd, pw->pw_name, strlen(pw->pw_name));
-	} else {
-		writen(sock_fd, "unknown", 7);
-	}
-	writen(sock_fd, " ", 1);
+		writen(sock_fd, " ", 1);
 
-	/* change spaces to underscores */
-	{
-		char *q = hostname;
-		BOOL	space_err = FALSE;
-		BOOL	ascii_err = FALSE;
+		/* change spaces to underscores */
+		{
+			char	*q = hostname;
+			BOOL	space_err = FALSE;
+			BOOL	ascii_err = FALSE;
 
-		while (*q != '\0') {
-			if (*q == ' ') {
-				if (!space_err) {
-					space_err = TRUE;
-					errmsgno(EX_BAD,
-					_("Warning: Space in hostname '%s'.\n"),
-					hostname);
+			while (*q != '\0') {
+				if (*q == ' ') {
+					if (!space_err) {
+						space_err = TRUE;
+						errmsgno(EX_BAD,
+						_("Warning: Space in hostname '%s'.\n"),
+						hostname);
+					}
+					*q = '_';
 				}
-				*q = '_';
-			}
-			if (*q < ' ' || *q > '~') {
-				if (!ascii_err) {
-					ascii_err = TRUE;
-					errmsgno(EX_BAD,
-					_("Warning: Nonascii character in hostname '%s'.\n"),
-					hostname);
+				if (*q < ' ' || *q > '~') {
+					if (!ascii_err) {
+						ascii_err = TRUE;
+						errmsgno(EX_BAD,
+						_("Warning: Nonascii character in hostname '%s'.\n"),
+						hostname);
+					}
+					*q = '_';
 				}
-				*q = '_';
+				q++;
 			}
-			q++;
 		}
+
+		writen(sock_fd, hostname, strlen(hostname));
+		writen(sock_fd, " cdda2wav ", 10);
+		writen(sock_fd, VERSION, strlen(VERSION));
+		writen(sock_fd, VERSION_OS, strlen(VERSION_OS));
 	}
-
-	writen(sock_fd, hostname, strlen(hostname));
-	writen(sock_fd, " cdda2wav ", 10);
-	writen(sock_fd, VERSION, strlen(VERSION));
-	writen(sock_fd, VERSION_OS, strlen(VERSION_OS));
-	/* End of original cddbp code. */
-
-    	}
 	writen(sock_fd, "\n", 1);
 
 	readbytes = readn(sock_fd, inbuff, sizeof (inbuff));

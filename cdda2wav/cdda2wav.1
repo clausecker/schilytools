@@ -14,7 +14,7 @@
 .if n .ds s sz
 .if t .ds m \\(*m
 .if n .ds m micro
-.TH CDDA2WAV 1 "2025/09/25" "J\*org Schilling" "Schily\'s USER COMMANDS"
+.TH CDDA2WAV 1 "2026/12/29" "J\*org Schilling" "Schily\'s USER COMMANDS"
 .SH NAME
 cdda2wav \- dumps CD audio data into sound files with extra data verification
 .SH SYNOPSIS
@@ -1067,6 +1067,9 @@ is used for cddbp title lookups when supplied.
 .B CDDBP_PORT
 is used for cddbp title lookups when supplied.
 .TP
+.B CDDBP_USER
+is used for cddbp title lookups when supplied.
+.TP
 .B RSH
 If the 
 .B RSH
@@ -1600,7 +1603,7 @@ option). This is just for information purposes.
 .SS "Lookup album and track titles option"
 .B \-L " cddbp mode"
 Cdda2wav tries to retrieve performer, album-, and track titles from a cddbp
-server. The default server right now is 'freedb.freedb.org'.
+server. The default server right now is 'gnudb.gnudb.org'.
 It is planned to have more control over the server handling later.
 The parameter defines how multiple entries are handled:
 .IP \fB0\fP
@@ -1615,6 +1618,10 @@ this option.
 .B cddbp\-port " portnumber"
 When using \-L or \-cddb, the server port being contacted can be set with
 this option.
+.SS "Set user name for title lookups"
+.B cddbp\-user " username"
+When using \-L or \-cddb, the user name (gnudb.org uniqcode) used during
+the server handshake can be set with this option.
 .SH "HINTS ON USAGE"
 Don't create samples you cannot read. First check your sample player
 software and sound card hardware. I experienced problems with very low

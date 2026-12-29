@@ -1061,7 +1061,8 @@ OPTIONS:\n\
         [-q] [-w] [-v vopts] [-R] [-P overlap] [-B] [-T] [-C input-endianess]\n\
         [-e] [-n sectors] [-N] [-J] [-L cddbp-mode] [-H] [-g] [-l buffers] [-D cd-device]\n\
         [-I interface] [-K sound-device] [-O audiotype] [-E output-endianess]\n\
-        [-A auxdevice] [-paranoia] [-cddbp-server=name] [-cddbp-port=port] [-version]\n"),
+        [-A auxdevice] [-paranoia] [-cddbp-server=name] [-cddbp-port=port]\n\
+        [-cddbp-user=name] [-version]\n"),
 		stderr);
 	/* END CSTYLED */
 
@@ -1126,7 +1127,7 @@ OPTIONS:\n\
        -paraopts=opts		set options for lib paranoia (see -paraopts=help).\n\
        -cddbp-server=servername	set the cddbp server to use for title lookups.\n\
        -cddbp-port=portnumber	set the cddbp port to use for title lookups.\n\
-       -cddbp-user=username     set the unique user name for title lookups (needed for gnudb).\n\
+       -cddbp-user=username	set the unique user name for title lookups (needed for gnudb).\n\
        -interactive		select interactive mode (used by gstreamer plugin).\n\
        -version			print version information.\n\
 \n\
@@ -1259,7 +1260,8 @@ init_globals(void)
 	global.cddb_genre[0] = '\0';	/* disc identifying genre for CDDB database */
 	global.cddbp = 0;		/* flag if titles shall be looked up from CDDBP */
 	global.cddbp_server = NULL;	/* user supplied CDDBP server */
-	global.cddbp_port = NULL;		/* user supplied CDDBP port */
+	global.cddbp_port = NULL;	/* user supplied CDDBP port */
+	global.cddbp_user = NULL;	/* user supplied CDDBP user name */
 	global.illleadout_cd = 0;	/* flag if illegal leadout is present */
 	global.reads_illleadout = 0;	/* flag if cdrom drive reads cds with illegal leadouts */
 	global.copyright_message = NULL;
@@ -2941,6 +2943,11 @@ main(int argc, char *argv[])
 	env_p = getenv("CDDBP_PORT");
 	if (env_p != NULL) {
 		global.cddbp_port = env_p;
+	}
+
+	env_p = getenv("CDDBP_USER");
+	if (env_p != NULL) {
+		global.cddbp_user = env_p;
 	}
 
 	gargs(argc, argv);
