@@ -1919,6 +1919,7 @@ emit_cdindex_form(char *fname_baseval)
 
 			if (ii == CDROM_LEADOUT)
 				break;
+			fprintf(cdindex_form, "      <Track Num=\"%u\">\n", ii);
 			if (IS__AUDIO(p)) {
 				fprintf(cdindex_form, "         <Artist>%s</Artist>\n",
 					global.trackperformer[ii] ? ascii2html(global.trackperformer[ii]) : "");
