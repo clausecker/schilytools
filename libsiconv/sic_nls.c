@@ -154,7 +154,7 @@ sic_open(char *charset)
 	while (sip) {
 		if (strcmp(sip->sic_name, charset) == 0) {
 #ifdef	USE_ICONV
-			if (sip->sic_cd2uni != 0)
+			if (sip->sic_cd2uni != NULL)
 				return (dup_iconv_sic(sip));
 #endif
 			sip->sic_refcnt++;
