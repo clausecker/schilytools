@@ -432,13 +432,13 @@ dump(void)
 #define MAXOUT 80
 	if (!tgpscan) {/* scan again to insure <= MAXOUT chars between linefeeds */
 		register char c,*pblank; char savc,stopc,brk;
-		tgpscan=1; brk=stopc=pblank=0; p2=inptr; savc= *p2; *p2='\0';
+		tgpscan=1; brk=stopc=0; pblank=NULL; p2=inptr; savc= *p2; *p2='\0';
 		while (c= *p1++) {
 			if (c=='\\') c= *p1++;
 			if (stopc==c) stopc=0;
 			else if (c=='"' || c=='\'') stopc=c;
-			if (p1-outptr>MAXOUT && pblank!=0) {
-				*pblank++='\n'; inptr=pblank; dump(); brk=1; pblank=0;
+			if (p1-outptr>MAXOUT && pblank!=NULL) {
+				*pblank++='\n'; inptr=pblank; dump(); brk=1; pblank=NULL;
 			}
 			if (c==' ' && stopc==0) pblank=p1-1;
 		}
@@ -948,11 +948,11 @@ for (;;) {
 		if (flslvl==0) {p=doincl(p); continue;}
 	} else if (np==ifnloc) {/* ifndef */
 		++flslvl; p=skipbl(p); np=slookup(inptr,p,0); --flslvl;
-		if (flslvl==0 && np->value==0) ++trulvl;
+		if (flslvl==0 && np->value==NULL) ++trulvl;
 		else ++flslvl;
 	} else if (np==ifdloc) {/* ifdef */
 		++flslvl; p=skipbl(p); np=slookup(inptr,p,0); --flslvl;
-		if (flslvl==0 && np->value!=0) ++trulvl;
+		if (flslvl==0 && np->value!=NULL) ++trulvl;
 		else ++flslvl;
 	} else if (np==eifloc) {/* endif */
 		if (flslvl) {if (--flslvl==0) sayline(NOINCLUDE);}
@@ -1283,7 +1283,7 @@ static struct symtab nsym;		/* Hack: Dummy nulled symtab */
 			if (*np++ == '\0') {
 				if (enterf == DROP) {
 					sp->name[0] = DROP;
-					sp->value = 0;
+					sp->value = NULL;
 				}
 				return (lastsym = sp);
 			}
@@ -1320,8 +1320,8 @@ slookup(register char *p1, register char *p2, int enterf)
 			 c3= *p3; *p3='\0';	/* truncate to symlen chars or less */
 	if (enterf==1) p1=copy(p1);
 	np=lookup(p1,enterf); *p3=c3; *p2=c2;
-	if (np->value!=0 && flslvl==0) newp=subst(p2,np);
-	else newp=0;
+	if (np->value!=NULL && flslvl==0) newp=subst(p2,np);
+	else newp=NULL;
 	return(np);
 }
 
@@ -1333,7 +1333,7 @@ subst(register char *p, struct symtab *sp)
 	char *actual[MAXFRM]; /* actual[n] is text of nth actual */
 	char acttxt[BUFFERSIZ]; /* space for actuals */
 
-	if (0==(vp=sp->value)) return(p);
+	if (NULL==(vp=sp->value)) return(p);
 	if ((p-macforw)<=macdam) {
 		if (++maclvl>symsiz && !rflag) {
 			pperror("%s: macro recursion",sp->name); return(p);
@@ -1456,7 +1456,7 @@ STATIC char *
 strdex(char *s, int c)
 {
 	while (*s) if (*s++==c) return(--s);
-	return(0);
+	return(NULL);
 }
 
 int
@@ -1702,7 +1702,7 @@ main(int argc, char *argv[])
 # endif
 	/* dirs[nd++] = "/compool"; */
 	}
-	dirs[nd++] = 0;
+	dirs[nd++] = NULL;
 	defloc=ppsym("define");
 	udfloc=ppsym("undef");
 	incloc=ppsym("include");
@@ -1719,7 +1719,7 @@ main(int argc, char *argv[])
 	for (i=sizeof(macbit)/sizeof(macbit[0]); --i>=0; ) macbit[i]=0;
 
 	if (! nopredef) {
-		varloc = 0;
+		varloc = NULL;
 # if unix
 	ysysloc=stsym("unix");
 # endif

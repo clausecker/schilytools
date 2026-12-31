@@ -121,7 +121,7 @@ for (;;) {
 		if (0==strcmp(inptr,"defined")) {ifdef=1; ++flslvl; val=DEFINED;}
 		else {
 			sp=lookup(inptr,-1); if (ifdef!=0) {ifdef=0; --flslvl;}
-			yylval= (sp->value==0) ? 0 : 1;
+			yylval= (sp->value==NULL) ? 0 : 1;
 			val=number;
 		}
 	} else 	if (*inptr=='\'') {/* character constant */

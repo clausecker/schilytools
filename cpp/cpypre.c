@@ -484,7 +484,7 @@ yycvtok(int i)
 int
 yyparse(void)
 {
-	register YYSTYPE *yypvt = 0;	/* top of value stack for $vars */
+	register YYSTYPE *yypvt = NULL;	/* top of value stack for $vars */
 
 #if defined(__cplusplus) || defined(lint)
 /*
@@ -600,7 +600,7 @@ yyparse(void)
 			{
 				char *newyys = YYNEW(int);
 				char *newyyv = YYNEW(YYSTYPE);
-				if (newyys != 0 && newyyv != 0)
+				if (newyys != NULL && newyyv != NULL)
 				{
 					yys = YYCOPY(newyys, yys, int);
 					yyv = YYCOPY(newyyv, yyv, YYSTYPE);
@@ -612,7 +612,7 @@ yyparse(void)
 			{
 				yys = YYENLARGE(yys, int);
 				yyv = YYENLARGE(yyv, YYSTYPE);
-				if (yys == 0 || yyv == 0)
+				if (yys == NULL || yyv == NULL)
 					yynewmax = 0;	/* failed */
 			}
 #endif
