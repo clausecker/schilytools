@@ -121,7 +121,7 @@ getresp(char *repstr, char *result)
 	*/
 	FSAVE(FTLEXIT | FTLMSG | FTLCLN);
 	if ((had_standinp && (!HADY || (Domrs && !HADM)))) {
-		Ffile = 0;
+		Ffile = NULL;
 		fatal(gettext("standard input specified w/o -y and/or -m keyletter (de16)"));
 	}
 	/*
@@ -167,7 +167,7 @@ getcomments(void)
 	*/
 	FSAVE(FTLEXIT | FTLMSG | FTLCLN);
 	if ((had_standinp && (!HADY || (Domrs && !HADM)))) {
-		Ffile = 0;
+		Ffile = NULL;
 		fatal("standard input specified w/o -y and/or -m keyletter (de16)");
 	}
 	/*
@@ -283,7 +283,7 @@ mrfixup(void)
 			fatal(gettext("MR number too long (co24)"));
 		copy(ap,*argv++ = stalloc(len));
 	}
-	*argv = 0;
+	*argv = NULL;
 }
 
 

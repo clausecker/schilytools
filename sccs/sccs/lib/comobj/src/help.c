@@ -324,7 +324,7 @@ lochelp(char *ky, char *fi, size_t fisize)
 		hold = strtok(locfile, "\t ");
 		if (!(strcmp(ky, hold)))
 		{
-			hold = strtok(0, "\n");
+			hold = strtok(NULL, "\n");
 			strlcpy(fi, hold, fisize); /* copy file name to fi */
 			fclose(fp);
 			return (1); /* entry found */

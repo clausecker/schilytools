@@ -121,7 +121,7 @@ parseN(Nparms *N)
 		}
 		len += 3;			/* Add "s.\0"	*/
 		N->n_prefix = xmalloc(len);
-		cat(N->n_prefix, parm, slseen?"":"/", sdot, (char *)0);
+		cat(N->n_prefix, parm, slseen?"":"/", sdot, (char *)NULL);
 		N->n_subd = 1;
 	}
 #ifdef	BULK_DEBUG

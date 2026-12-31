@@ -104,7 +104,7 @@ main(int argc, register char **argv)
 		while (1) {
 			if (current_optind < optind) {
 			    current_optind = optind;
-			    argv[i] = 0;
+			    argv[i] = NULL;
 			    if (optind > i+1) {
 				argv[i+1] = NULL;
 			    }
@@ -121,7 +121,7 @@ main(int argc, register char **argv)
 				/* if it's due to -- then break; */
 				if (argv[i][0] == '-' &&
 				    argv[i][1] == '-') {
-					argv[i] = 0;
+					argv[i] = NULL;
 					break;
 				}
 				optind++;

@@ -213,7 +213,7 @@ main(int argc, char *argv[])
 	while (1) {
 			if(current_optind < optind) {
 			   current_optind = optind;
-			   argv[j] = 0;
+			   argv[j] = NULL;
 			   if (optind > j+1 ) {
 			      if((argv[j+1][0] != '-') && !no_arg){
 			        argv[j+1] = NULL;
@@ -236,7 +236,7 @@ main(int argc, char *argv[])
 				/* if it's due to -- then break; */
 			       if(argv[j][0] == '-' &&
 				      argv[j][1] == '-') {
-			          argv[j] = 0;
+			          argv[j] = NULL;
 			          break;
 			       }
 			       optind++;
@@ -840,9 +840,9 @@ admin(char *afile)
 			   perform 'val' with appropriate keyletters
 			*/
 #if	defined(INS_BASE)
-			execlp(Valpgmp, Valpgm, "-s", afile, (char *)0);
+			execlp(Valpgmp, Valpgm, "-s", afile, (char *)NULL);
 #endif
-			execlp(Valpgm, Valpgm, "-s", afile, (char *)0);
+			execlp(Valpgm, Valpgm, "-s", afile, (char *)NULL);
 			sprintf(SccsError, gettext("cannot execute '%s'"),
 				Valpgm);
 #ifdef	HAVE_VFORK
@@ -1245,10 +1245,10 @@ admin(char *afile)
 					}
 					sprintf(line,"%c%c %c %s\n",
 						CTLCHAR,FLAG,'a' + k,locks);
-					locks = 0;
+					locks = NULL;
 					if (lval) {
 						ffree(lval);
-						tval = lval = 0;
+						tval = lval = NULL;
 					}
 					if (ck_it)
 						had_flag[k] = ck_it = 0;
@@ -1276,7 +1276,7 @@ admin(char *afile)
 				had_flag[k] = 0;
 				if (flag_p[k]) {
 					ffree(flag_p[k]);
-					flag_p[k] = 0;
+					flag_p[k] = NULL;
 				}
 			}
 		}
@@ -2074,7 +2074,7 @@ adjust(char *line)
 		}
 	}
 	if (length(line) == 0)
-		return (0);
+		return (NULL);
 	if (line == t_line) {
 		t_unlock = fmalloc(size(line));
 		copy(line, t_unlock);
@@ -2173,7 +2173,7 @@ code(FILE *iptr, char *afile, off_t offset, int thash, struct packet *pktp)
 	/* close the stream to xfile and reopen it at offset.  Offset is
 	 * the end of sccs header info and before gfile contents
 	 */
-	putline(pktp,0);
+	putline(pktp, NULL);
 	fseek(pktp->p_xiop, offset, SEEK_SET);
 	pktp->p_nhash = thash;
 

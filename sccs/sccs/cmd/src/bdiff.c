@@ -368,7 +368,7 @@ main(int argc, char *argv[])
 			/*
 			 * The fallback diff may not support -a.
 			 */
-			(void) execlp(diff, diff, otmp, ntmp, (char *)0);
+			(void) execlp(diff, diff, otmp, ntmp, (char *)NULL);
 #endif
 
 			/*

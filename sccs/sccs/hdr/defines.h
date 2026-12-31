@@ -969,7 +969,7 @@ extern	int	usrerr(const char *f, ...);
  *	USXALLOC) are taken from macros.h 1.1
  */
 
-# define copy(srce, dest)	cat(dest, srce, (char *)0)
+# define copy(srce, dest)	cat(dest, srce, (char *)NULL)
 # define xfopen(file, mode)	fdfopen(xopen(file, mode), mode)
 # define xfcreat(file, mode)	fdfopen(xcreat(file, mode), O_WRONLY|O_BINARY)
 # define remove(file)		xunlink(file)

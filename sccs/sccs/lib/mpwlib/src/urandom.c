@@ -83,7 +83,7 @@ rtime(struct timeval *tvp)
 	int		i;
 	unsigned int	u;
 
-	gettimeofday(tvp, 0);
+	gettimeofday(tvp, NULL);
 	if (have_usec > 0)		/* We know we have usecs */
 		return;
 	if (tvp->tv_usec != 0) {	/* Usec != 0 on first call */
@@ -93,7 +93,7 @@ rtime(struct timeval *tvp)
 
 	if (have_usec == 0) {		/* First call with tv_usec == 0 */
 		for (i = 0; i < 1000; i++) {
-			gettimeofday(&tv2, 0);
+			gettimeofday(&tv2, NULL);
 			if (tvp->tv_usec != tv2.tv_usec)
 				break;
 		}

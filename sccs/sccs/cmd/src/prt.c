@@ -200,7 +200,7 @@ main(int argc, char *argv[])
 				}
 			    }
 			    if (argv[j][0] == '-') {
-				argv[j] = 0;
+				argv[j] = NULL;
 			    }
 			    current_optind = optind;
 			}
@@ -216,7 +216,7 @@ main(int argc, char *argv[])
 				/* if it's due to -- then break; */
 				if (argv[j][0] == '-' &&
 				    argv[j][1] == '-') {
-					argv[j] = 0;
+					argv[j] = NULL;
 					break;
 				}
 				optind++;

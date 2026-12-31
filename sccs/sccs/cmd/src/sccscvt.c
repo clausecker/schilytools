@@ -793,7 +793,7 @@ get_setup(char *file)
 	if ((pk2.p_flags & PF_V6) == 0) 
 		pk2.p_flags |= PF_GMT; 
 
-	if (dodelt(&pk2, &stats, NULL, 0) == 0)
+	if (dodelt(&pk2, &stats, NULL, 0) == NULL)
 		fmterr(&pk2);
 	flushto(&pk2, EUSERTXT, FLUSH_NOCOPY);
 	get_off = stell(&pk2);

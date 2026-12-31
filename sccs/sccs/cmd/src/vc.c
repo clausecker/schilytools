@@ -169,9 +169,9 @@ main(int argc, char *argv[])
 		lineptr = line;
 		Lineno++;
 
-		if (Repflag != 0) {
+		if (Repflag != NULL) {
 			ffree(Repflag);
-			Repflag = 0;
+			Repflag = NULL;
 		}
 
 		if (Skiptabs) {
@@ -730,7 +730,7 @@ findstr(char *astr, char *pat)
 	register char *s, *t, c;
 	char *temp;
 
-	for (s=astr; ((c = *s) != '\0') && any(c,pat)==0; s++)
+	for (s=astr; ((c = *s) != '\0') && !any(c,pat); s++)
 		if (c=='\\') {
 			if (s[1]==0) {
 				sprintf(SccsError,"syntax on line %d (vc19)",Lineno);

@@ -204,7 +204,7 @@ main(int argc, char *argv[])
 	while (1) {
 			if (current_optind < optind) {
 			    current_optind = optind;
-			    argv[j] = 0;
+			    argv[j] = NULL;
 			    if (optind > j+1) {
 				if ((argv[j+1][0] != '-') && (no_arg == 0)) {
 					argv[j+1] = NULL;
@@ -226,7 +226,7 @@ main(int argc, char *argv[])
 				/* if it's due to -- then break; */
 				if (argv[j][0] == '-' &&
 				    argv[j][1] == '-') {
-					argv[j] = 0;
+					argv[j] = NULL;
 					break;
 				}
 				optind++;
@@ -1357,9 +1357,9 @@ getbody(struct sid *gsid, struct packet *pkt)
 		to standard output
 		*/
 #if	defined(INS_BASE)
-		execlp(Getpgmp, Getpgm, NOGETTEXT("-s"), NOGETTEXT("-p"), rarg, filearg, (char *)0);
+		execlp(Getpgmp, Getpgm, NOGETTEXT("-s"), NOGETTEXT("-p"), rarg, filearg, (char *)NULL);
 #endif
-		execlp(Getpgm, Getpgm, NOGETTEXT("-s"), NOGETTEXT("-p"), rarg, filearg, (char *)0);
+		execlp(Getpgm, Getpgm, NOGETTEXT("-s"), NOGETTEXT("-p"), rarg, filearg, (char *)NULL);
 		sprintf(SccsError, gettext("cannot execute '%s'"),
 			Getpgm);
 #ifdef	HAVE_VFORK

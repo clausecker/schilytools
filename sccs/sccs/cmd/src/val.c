@@ -252,7 +252,7 @@ process(char *p_line, int argc, char *argv[])
 	while (1) {
 			if (current_optind < optind) {
 				current_optind = optind;
-				argv[j] = 0;
+				argv[j] = NULL;
 				if (optind > j+1) {
 					if ((argv[j+1][0] != '-') &&
 					    (no_arg == 0)) {
@@ -275,7 +275,7 @@ process(char *p_line, int argc, char *argv[])
 				/* if it's due to -- then break; */
 				if (argv[j][0] == '-' &&
 				    argv[j][1] == '-') {
-					argv[j] = 0;
+					argv[j] = NULL;
 					break;
 				}
 				optind++;
@@ -1004,7 +1004,7 @@ read_mod(register struct packet *pkt)
 			satoi(p, &ser);
 			if (iord == END)
 				rem_q(pkt, ser);
-			else if (pkt->p_apply != 0) {
+			else if (pkt->p_apply != NULL) {
 				ap = &pkt->p_apply[ser];
 				if (ap->a_code == APPLY)
 					add_q(pkt, ser, iord == INS ? YES : NO,
@@ -1299,7 +1299,7 @@ get_setup(char *file)
 	if ((pk2.p_flags & PF_V6) == 0)
 		pk2.p_flags |= PF_GMT;
 
-	if (dodelt(&pk2, &stats, NULL, 0) == 0)
+	if (dodelt(&pk2, &stats, NULL, 0) == NULL)
 		fmterr(&pk2);
 	flushto(&pk2, EUSERTXT, FLUSH_NOCOPY);
 	get_off = stell(&pk2);

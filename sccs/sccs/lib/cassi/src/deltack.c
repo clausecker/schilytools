@@ -107,7 +107,7 @@ deltack(char pfile[], char *mrs, char *nsid, char *apl, char *sflags[NFLAGS])
 	(void) strlcpy(hold, mrs, sizeof (hold));
 	h = strtok(hold, ",\0");
 	(void) msg(apl, pfile, h, sthold, type, nsid, fred, sflags);
-	while ((h = strtok(0, ",\0 ")) != NULL) {
+	while ((h = strtok(NULL, ",\0 ")) != NULL) {
 		(void) msg(apl, pfile, h, sthold, type, nsid, fred, sflags);
 	}
 	return (1);
@@ -133,7 +133,7 @@ promdelt(char *cmrs, char *statp, char *type, char *fred,
 	(void) strtok(hold, ",");
 	cmrlist[0] = hold;
 	for (i = 1; i < MAXLIST; i++) {
-		if ((cmrlist[i] = strtok(0, ",\0")) == NULL) {
+		if ((cmrlist[i] = strtok(NULL, ",\0")) == NULL) {
 			break;
 		}
 	}
@@ -169,9 +169,9 @@ promdelt(char *cmrs, char *statp, char *type, char *fred,
 		else
 			strcpy(type, NOGETTEXT("sw"));
 			/* rebuild cmr comma separated list */
-		cat(nold, cmrlist[0], (char *)0);
+		cat(nold, cmrlist[0], (char *)NULL);
 		for (i = 1; i < numcmrs; i++) {
-			cat(nold, ",", cmrlist[i], (char *)0);
+			cat(nold, ",", cmrlist[i], (char *)NULL);
 		}
 		strcpy(cmrs, nold);
 		return (1);
@@ -274,9 +274,9 @@ promdelt(char *cmrs, char *statp, char *type, char *fred,
 	/* set status */
 	strcpy(statp, "sd");
 	/* reformat the cmrlist into a comma separated cmr list */
-	cat(nold, cmrlist[0], (char *)0);
+	cat(nold, cmrlist[0], (char *)NULL);
 	for (i = 1; i < numcmrs; i++) {
-		cat(nold, nold, ",", cmrlist[i], (char *)0);
+		cat(nold, nold, ",", cmrlist[i], (char *)NULL);
 	}
 	strcpy(cmrs, nold);
 	return (1);
@@ -304,7 +304,7 @@ msg(char *syst, char *name, char *cmrs, char *stats, char *types, char *sids,
 	if (*name != '/') { /* not full path name */
 		if (getcwd(path, sizeof (path)) == NULL)
 			(void) fatal(gettext("getcwd() failed (ge20)"));
-		cat(pname, path, "/", name, (char *)0);
+		cat(pname, path, "/", name, (char *)NULL);
 	} else {
 		strlcpy(pname, name, sizeof (pname));
 	}

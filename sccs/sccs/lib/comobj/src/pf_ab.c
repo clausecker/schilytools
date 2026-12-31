@@ -76,9 +76,9 @@ pf_ab(char *s, register struct pfile *pp, int all)
 	p = p + i + 1;
 	date_ab(p,&pp->pf_date, 0);
 	p = Datep;
-	pp->pf_ilist = 0;
-	pp->pf_elist = 0;
-	pp->pf_cmrlist = 0;
+	pp->pf_ilist = NULL;
+	pp->pf_elist = NULL;
+	pp->pf_cmrlist = NULL;
 	if (!all || !*p)
 		return;
 	p += 2;

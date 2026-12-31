@@ -579,7 +579,7 @@ main(int argc, char **argv)
 	while (1) {
 			if (current_optind < optind) {
 				current_optind = optind;
-				argv[i] = 0;
+				argv[i] = NULL;
 				if (optind > i+1) {
 					argv[i+1] = NULL;
 				}
@@ -1067,7 +1067,7 @@ command(char **argv, bool forkflag, char *arg0)
 	           } else {
 	              char **pp = NULL;
 
-	              if (macro_opstr_p != 0) {
+	              if (macro_opstr_p != NULL) {
 	                 if (strchr(macro_opstr_p, p[1]) == NULL) {
 			    usrerr("%s %s", gettext("unknown option"), p);
 			    exit(EX_USAGE);
@@ -1078,7 +1078,7 @@ command(char **argv, bool forkflag, char *arg0)
 			 *np++ = p;
 		      }
 		      nextp = *(argv+1);
-		      if (p[2] == '\0' && nextp != 0 && *nextp != '-') {
+		      if (p[2] == '\0' && nextp != NULL && *nextp != '-') {
 			if ((strcmp(maincmd->sccsname,"print")  != 0) &&
 			    (strcmp(maincmd->sccsname,"prt")    != 0) &&
 			    (strcmp(maincmd->sccsname,"branch") != 0) &&
@@ -1359,7 +1359,7 @@ command(char **argv, bool forkflag, char *arg0)
 		*np++ = NewOpt;
 	nfiles = 0;
 	listfilesp = head_files.next;
-	while (listfilesp != 0) {
+	while (listfilesp != NULL) {
 	   if (!no_sdot) {
 	      *np++ = listfilesp->s_filename;
 	   } else {
@@ -2002,7 +2002,7 @@ makefile(char *name, const char *in_SccsDir)
 			 * should include the test.
 			 */
 			if (np[1] == 's' && np[2] == '.' &&
-			    (Sp = strstr(name, SccsPath)) != 0) {
+			    (Sp = strstr(name, SccsPath)) != NULL) {
 				if ((Sp+strlen(SccsPath)) == np) {
 					Spath = TRUE;
 				}
@@ -2679,7 +2679,7 @@ do_unedit(char *fn)
 			perror(gettext("Sccs: no mem"));
 			exit(EX_OSERR);
 		}
-		cat(Gfile, &Cwd[2], gfile, (char *)0);
+		cat(Gfile, &Cwd[2], gfile, (char *)NULL);
 		gfile = Gfile;
 	}
 	q = strrchr(pfn, '/');
@@ -3023,7 +3023,7 @@ static char *
 gstrcpy(char *to, const char *from, unsigned int xlength)
 {
 	if (strlen(from) >= xlength) {
-		gstrbotch(from, (char *)0);
+		gstrbotch(from, NULL);
 	}
 	return (strcpy(to, from));
 }
@@ -3244,7 +3244,7 @@ enter(int nfiles, char **argv)
 		if (!NewMode) {
 			gstrcpy(buf, filep, sizeof (buf));
 			cp = strrchr(buf, '/');
-			if (cp != 0) {
+			if (cp != NULL) {
 				*cp = '\0';
 			}
 			if (stat(buf, &statb) == -1) {
@@ -3833,7 +3833,7 @@ dorecurse(char **argv, char **np, char *dir, struct sccsprog *cmd)
 			perror(gettext("Sccs: no mem"));
 			exit(EX_OSERR);
 		}
-		cat(dpath, SccsDir, "/", dir, (char *)0);
+		cat(dpath, SccsDir, "/", dir, (char *)NULL);
 		SccsDir = "";
 	}
 
@@ -3904,7 +3904,7 @@ dorecurse(char **argv, char **np, char *dir, struct sccsprog *cmd)
 	}
 
 	walkinitstate(&walkstate);
-	find_timeinit(time(0));
+	find_timeinit(time(NULL));
 	walkstate.walkflags = fa.walkflags;
 	walkstate.tree	    = find_node;
 	wa.rval		    = 0;

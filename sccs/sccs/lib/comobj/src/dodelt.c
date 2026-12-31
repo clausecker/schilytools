@@ -65,7 +65,7 @@ dodelt(register struct packet *pkt, struct stats *statp, struct sid *sidp,
 	time_t	TN;
 	int	Tns;
 
-	pkt->p_idel = 0;
+	pkt->p_idel = NULL;
 	founddel = 0;
 
 	dtime(&Timenow);
@@ -80,7 +80,7 @@ dodelt(register struct packet *pkt, struct stats *statp, struct sid *sidp,
 	stats_ab(pkt,statp);
 	lhash = pkt->p_clhash;
 	while (getadel(pkt,&dt) == BDELTAB) {
-		if (pkt->p_idel == 0) {
+		if (pkt->p_idel == NULL) {
 			if ((TN < dt.d_dtime.dt_sec) ||
 			    ((TN == dt.d_dtime.dt_sec) &&
 			    (Tns < dt.d_dtime.dt_nsec))) {
@@ -253,11 +253,11 @@ doixg(char *p, struct ixg **ixgp)
 		;
 	curp = fmalloc((unsigned)
 		(sizeof (struct ixg) + (cnt-1)*sizeof (curp->i_ser[0])));
-	if (*ixgp == 0)
+	if (*ixgp == NULL)
 		*ixgp = curp;
 	else
 		prevp->i_next = curp;
-	curp->i_next = 0;
+	curp->i_next = NULL;
 	curp->i_type = (char) type;
 	curp->i_cnt = (char) cnt;
 	for (i=0; cnt>0; --cnt)

@@ -160,7 +160,7 @@ main(int argc, char *argv[])
 	while (1) {
 			if (current_optind < optind) {
 			   current_optind = optind;
-			   argv[i] = 0;
+			   argv[i] = NULL;
 			   if (optind > i+1) {
 			      if ((argv[i+1][0]!='-') && (no_arg==0)) {
 				 argv[i+1] = NULL;
@@ -182,7 +182,7 @@ main(int argc, char *argv[])
 				/* if it's due to -- then break; */
 			       if(argv[i][0] == '-' &&
 				      argv[i][1] == '-') {
-			          argv[i] = 0;
+			          argv[i] = NULL;
 			          break;
 			       }
 			       optind++;
@@ -484,7 +484,7 @@ rmchg(char *file)
 	the MR and comments sections will be changed 
 	(by 'escdodelt', called by 'dodelt').
 	*/
-	if (dodelt(&gpkt,&stats,&sid,D_type) == 0)
+	if (dodelt(&gpkt,&stats,&sid,D_type) == NULL)
 		fmterr(&gpkt);
 
 	/*
@@ -781,7 +781,7 @@ esccmfdelt(struct packet *pkt)
 		 i=0;
 		 outhold[0]= '\0';
 		 holdptr[0]= strtok(holder,",\n");
-		 while((holdptr[++i] = strtok(0,",\n")) != NULL)
+		 while((holdptr[++i] = strtok(NULL,",\n")) != NULL)
 			;
 		 if(!holdptr[1])
 			{
@@ -803,7 +803,7 @@ esccmfdelt(struct packet *pkt)
 					{
 						printf(gettext("%s is not editable now\n"),
 						       holdptr[j]);
-						 cat(outhold,outhold,holdptr[j],",", (char *)0);
+						 cat(outhold,outhold,holdptr[j],",", (char *)NULL);
 						 break;
 						}
 					else
@@ -817,7 +817,7 @@ esccmfdelt(struct packet *pkt)
 				}
 			 else
 				{
-				 cat(outhold,outhold,holdptr[j],",", (char *)0);
+				 cat(outhold,outhold,holdptr[j],",", (char *)NULL);
 				}
 			j++;
 			}
@@ -830,7 +830,7 @@ esccmfdelt(struct packet *pkt)
 			*p = 'c';
 			pend=strend(p);
 			*--pend='\n';
-			putline(pkt,0);
+			putline(pkt, NULL);
 			/* place new line */
 			pp=strend(outhold);
 			*pp= '\0';
@@ -851,7 +851,7 @@ fredck(struct packet *pkt)
 	strlcpy(holder, p, sizeof (holder));
 	mrhold[0]=strtok(holder,"\n,");
 	i=0;
-	while((mrhold[++i] = strtok(0,"\n,")) != NULL)
+	while((mrhold[++i] = strtok(NULL,"\n,")) != NULL)
 		;
 	for(j=0;j<i;j++)
 	{
@@ -909,7 +909,7 @@ msg(char *app, char *name, char *cmrs, char *stats, char *sids, char *fred,
 	{
 		if(getcwd(path,sizeof(path)) == NULL)
                  	efatal(gettext("getcwd() failed (ge20)"));
-		cat(pname,path,"/",name, (char *)0);
+		cat(pname,path,"/",name, (char *)NULL);
 	}
 	else
 	{
@@ -951,7 +951,7 @@ testfred(char *cmr, char *fredfile)
 		char *cmrh[2],*dcmrh[2];
 		cmrh[1] = NULL;
 		dcmrh[1] = NULL;
-		cat(dcmr,NOGETTEXT("D"),cmr, (char *)0);
+		cat(dcmr,NOGETTEXT("D"),cmr, (char *)NULL);
 		cmrh[0]=cmr;
 		dcmrh[0]=dcmr;
 		return(sweep(SEQVERIFY,fredfile,NULL,'\n',WHITE,80,cmrh,NULL,NULL,
@@ -981,12 +981,12 @@ split_mrs(void)
 			*argv += 1;
 			ap = *argv;
 			copy(ap,*dargv++ = stalloc(size(ap)));
-			*dargv = 0;
+			*dargv = NULL;
 			continue;
 		}
 		else {
 			copy(*argv,*nargv++ = stalloc(size(*argv)));
-			*nargv = 0;
+			*nargv = NULL;
 		}
 	Varg = NVarg;
 }
@@ -1061,7 +1061,7 @@ ckmrs(struct packet *pkt, char *p)
 		if (equal(mr_ptr,*argv)) {
 			pkt->p_wrttn = 1;
 			copy(mr_ptr,*eargv++ = stalloc(size(mr_ptr)));
-			*eargv = 0;
+			*eargv = NULL;
 		}
 }
 

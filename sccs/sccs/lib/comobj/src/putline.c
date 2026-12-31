@@ -143,8 +143,8 @@ putlline(register struct packet *pkt, char *newline, ssize_t llen)
 			p = (signed char *)pkt->p_line;
 			u_p = (unsigned char *)pkt->p_line;
 		} else {
-			p =  0;
-			u_p = 0;
+			p =  NULL;
+			u_p = NULL;
 		}
 	}
 	if (p) {
@@ -295,6 +295,6 @@ xrm(register struct packet *pkt)
 {
 	if (pkt->p_xiop)
 		(void) fclose(pkt->p_xiop);
-	pkt->p_xiop = 0;
+	pkt->p_xiop = NULL;
 	pkt->p_xcreate = 0;
 }

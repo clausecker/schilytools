@@ -99,7 +99,7 @@ extern	void __comobj(void);
 			 * If we ever allow to mmap() files > 2G, we still need
 			 * to prevent this for 32 bit binaries.
 			 */
-			pkt->p_mmbase = mmap((void *)0, pkt->p_mmsize,
+			pkt->p_mmbase = mmap(NULL, pkt->p_mmsize,
 					PROT_READ|PROT_WRITE, MAP_PRIVATE,
 					fileno(pkt->p_iop),
 					(off_t)0);

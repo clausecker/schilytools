@@ -93,7 +93,7 @@ doflags(struct packet *pkt)
 	register char **sflags = pkt->p_sflags;
 
 	for (k = 0; k < NFLAGS; k++)
-		sflags[k] = 0;
+		sflags[k] = NULL;
 	while ((p = getline(pkt)) != NULL && *p++ == CTLCHAR && *p++ == FLAG) {
 		NONBLANK(p);
 		k = *p++ - 'a';

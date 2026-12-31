@@ -1775,7 +1775,7 @@ diffdir(char **argv, struct pdirs *pdirs)
 	dir1 = setupdir(file1);
 	dir2 = setupdir(file2);
 	d1 = dir1; d2 = dir2;
-	while (d1->d_entry != 0 || d2->d_entry != 0) {
+	while (d1->d_entry != NULL || d2->d_entry != NULL) {
 		if (d1->d_entry && useless(d1->d_entry)) {
 			d1++;
 			continue;
@@ -1784,9 +1784,9 @@ diffdir(char **argv, struct pdirs *pdirs)
 			d2++;
 			continue;
 		}
-		if (d1->d_entry == 0)
+		if (d1->d_entry == NULL)
 			cmp = 1;
-		else if (d2->d_entry == 0)
+		else if (d2->d_entry == NULL)
 			cmp = -1;
 		else
 			cmp = strcmp(d1->d_entry, d2->d_entry);
@@ -1835,9 +1835,9 @@ diffdir(char **argv, struct pdirs *pdirs)
 	}
 	if (lflag) {
 		scanpr(dir1, ONLY,
-			gettext("Only in %.*s"), file1, efile1, 0, 0);
+			gettext("Only in %.*s"), file1, efile1, NULL, NULL);
 		scanpr(dir2, ONLY,
-			gettext("Only in %.*s"), file2, efile2, 0, 0);
+			gettext("Only in %.*s"), file2, efile2, NULL, NULL);
 		scanpr(dir1, SAME,
 		    gettext("Common identical files in %.*s and %.*s"),
 		    file1, efile1, file2, efile2);
@@ -1933,7 +1933,7 @@ setfile(char **fpp, char **epp, char *filen)
 	char *cp;
 
 	*fpp = malloc(BUFSIZ);
-	if (*fpp == 0) {
+	if (*fpp == NULL) {
 		(void) fprintf(stderr, "diff: ");
 		(void) fprintf(stderr, gettext("out of memory\n"));
 		exit(1);
@@ -1984,7 +1984,7 @@ only(struct dir *dp, int which)
 static struct dir *
 setupdir(char *cp)
 {
-	struct dir *dp = 0, *ep;
+	struct dir *dp = NULL, *ep;
 	struct dirent *rp;
 	int nitems;
 	int	dplen;
@@ -1994,9 +1994,9 @@ setupdir(char *cp)
 	dirp = opendir(cp);
 	if (Nflag && dirp == NULL) {
 		dp = malloc(sizeof (struct dir));
-		if (dp == 0)
+		if (dp == NULL)
 			error(gettext(NO_MEM_ERR));
-		dp[0].d_entry = 0;		/* delimiter */
+		dp[0].d_entry = NULL;		/* delimiter */
 		return (dp);
 	}
 	if (dirp == NULL) {
@@ -2008,12 +2008,12 @@ setupdir(char *cp)
 	nitems = 0;
 	dplen = 0;
 	dp = malloc(sizeof (struct dir));
-	if (dp == 0)
+	if (dp == NULL)
 		error(gettext(NO_MEM_ERR));
 
 	while ((rp = readdir(dirp)) != NULL) {
 		ep = &dp[nitems++];
-		ep->d_entry = 0;
+		ep->d_entry = NULL;
 		ep->d_flags = 0;
 		ep->d_dev1 = 0;
 		ep->d_dev2 = 0;
@@ -2022,7 +2022,7 @@ setupdir(char *cp)
 		size = strlen(rp->d_name);
 		if (size > 0) {
 			ep->d_entry = malloc(size + 1);
-			if (ep->d_entry == 0)
+			if (ep->d_entry == NULL)
 				error(gettext(NO_MEM_ERR));
 
 			(void) strcpy(ep->d_entry, rp->d_name);
@@ -2032,10 +2032,10 @@ setupdir(char *cp)
 			dp = realloc(dp,
 				(dplen + 1) * sizeof (struct dir));
 		}
-		if (dp == 0)
+		if (dp == NULL)
 			error(gettext(NO_MEM_ERR));
 	}
-	dp[nitems].d_entry = 0;		/* delimiter */
+	dp[nitems].d_entry = NULL;		/* delimiter */
 	(void) closedir(dirp);
 	qsort(dp, nitems, sizeof (struct dir),
 		(int (*)(const void *, const void *))entcmp);
@@ -2301,7 +2301,7 @@ notsame:
 	return (result);
 }
 
-char	*prargs[] = { "pr", "-h", 0, 0, 0 };
+char	*prargs[] = { "pr", "-h", NULL, NULL, NULL };
 
 static int
 calldiff(char *wantpr)

@@ -566,7 +566,7 @@ dofile(char *name)
 	}
 
 	bname = pname = name;
-	if ((pname = strrchr(pname, '/')) == 0)
+	if ((pname = strrchr(pname, '/')) == NULL)
 		pname = name;
 	else
 		bname = ++pname;

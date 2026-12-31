@@ -56,7 +56,7 @@ logname(void)
 	uid = getuid();
 	log_name = getpwuid(uid);
 	if (!log_name) {
-		return (0);
+		return (NULL);
 	} else {
 		strlcpy(saveid, log_name->pw_name, sizeof (saveid));
 		sccs_user(saveid);

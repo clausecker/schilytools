@@ -155,7 +155,7 @@ main(int argc, register char *argv[])
 	while (1) {
 			if (current_optind < optind) {
 			   current_optind = optind;
-			   argv[i] = 0;
+			   argv[i] = NULL;
 			   if (optind > i+1) {
 			      if ((argv[i+1][0] != '-') && (no_arg == 0)) {
 			         argv[i+1] = NULL;
@@ -176,7 +176,7 @@ main(int argc, register char *argv[])
 			      /* if it's due to -- then break; */
 			      if (argv[i][0] == '-' &&
 				  argv[i][1] == '-') {
-			         argv[i] = 0;
+			         argv[i] = NULL;
 			         break;
 			      }
 			      optind++;
@@ -531,7 +531,7 @@ get(struct packet *pkt, char *file)
 
 	if (pkt->p_verbose && (num_files > 1 || had_dir || had_standinp))
 		fprintf(pkt->p_stdout, "\n%s:\n", pkt->p_file);
-	if (dodelt(pkt, &stats, NULL, 0) == 0)
+	if (dodelt(pkt, &stats, NULL, 0) == NULL)
 		fmterr(pkt);
 	finduser(pkt);
 	doflags(pkt);
@@ -601,7 +601,7 @@ get(struct packet *pkt, char *file)
 		The mod of the file depends on whether or not the `k'
 		keyletter has been set.
 		*/
-		if (pkt->p_gout == 0) {
+		if (pkt->p_gout == NULL) {
 			if (HADP) {
 				pkt->p_gout = stdout;
 			} else {
@@ -1111,7 +1111,7 @@ cmrinsert(register struct packet *pkt)
 	int bad;
 	int isvalid;
 
-	if (pkt->p_sflags[CMFFLAG - 'a'] == 0)	{ /* CMFFLAG was not set. */
+	if (pkt->p_sflags[CMFFLAG - 'a'] == NULL) { /* CMFFLAG was not set. */
 		return (0);
 	}
 	if (HADP && !HADZ) { /* no CMFFLAG and no place to prompt. */

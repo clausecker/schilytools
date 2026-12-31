@@ -184,7 +184,7 @@ main(int argc, register char *argv[])
 	while (1) {
 		        if(current_optind < optind) {
 			   current_optind = optind;
-			   argv[i] = 0;
+			   argv[i] = NULL;
 			   if (optind > i+1 ) {
 			      if( (argv[i+1][0]!='-')&&(no_arg==0) ) {
 				 argv[i+1] = NULL;
@@ -206,7 +206,7 @@ main(int argc, register char *argv[])
 				/* if it's due to -- then break; */
 			       if(argv[i][0] == '-' &&
 				      argv[i][1] == '-') {
-			          argv[i] = 0;
+			          argv[i] = NULL;
 			          break;
 			       }
 			       optind++;
@@ -519,7 +519,7 @@ delta(char *file)
 	if (pp != NULL && pp->pf_cmrlist != NULL)
 		strlcpy(Cmrs, pp->pf_cmrlist, sizeof (Cmrs));
 
-	if (dodelt(&gpkt,&stats,NULL,0) == 0)
+	if (dodelt(&gpkt,&stats,NULL,0) == NULL)
 		fmterr(&gpkt);
 
         if ((HADF) && !exists(auxf(gpkt.p_file,'p'))) {
@@ -531,8 +531,8 @@ delta(char *file)
                 gpkt.p_reqsid.s_br = 0;
                 gpkt.p_reqsid.s_seq = 0;
                 gpkt.p_cutoff = cutoff;
-                ilist = 0;
-                elist = 0;
+                ilist = NULL;
+                elist = NULL;
                 ser = getser(&gpkt);
                 newsid(&gpkt, 0);	/* sets gpkt.p_reqsid */
         } else {        
@@ -1308,12 +1308,12 @@ dodiff(char *newf, char *oldf, int difflim)
  		if (HADD) {
 #if	defined(INS_BASE)
 		   diffpgm = Diffpgmp;
- 		   execl(Diffpgmp, Diffpgmp, "-a", oldf, newf, (char *)0);
+ 		   execl(Diffpgmp, Diffpgmp, "-a", oldf, newf, (char *)NULL);
 #endif
 		   diffpgm = Diffpgm;
- 		   execl(Diffpgm, Diffpgm, "-a", oldf, newf, (char *)0);
+ 		   execl(Diffpgm, Diffpgm, "-a", oldf, newf, (char *)NULL);
 		   diffpgm = Diffpgm2;
- 		   execl(Diffpgm2, Diffpgm2, "-a", oldf, newf, (char *)0);
+ 		   execl(Diffpgm2, Diffpgm2, "-a", oldf, newf, (char *)NULL);
 #ifdef	USE_FSDIFF
  		} else if (HADB) {
 #else
@@ -1321,16 +1321,16 @@ dodiff(char *newf, char *oldf, int difflim)
 #endif
 #if	defined(INS_BASE)
 		   diffpgm = BDiffpgmp;
- 		   execl(BDiffpgmp,BDiffpgmp,oldf,newf,num,"-s", (char *)0);
+ 		   execl(BDiffpgmp,BDiffpgmp,oldf,newf,num,"-s", (char *)NULL);
 #endif
 		   diffpgm = BDiffpgm;
- 		   execl(BDiffpgm,BDiffpgm,oldf,newf,num,"-s", (char *)0);
+ 		   execl(BDiffpgm,BDiffpgm,oldf,newf,num,"-s", (char *)NULL);
 		   diffpgm = BDiffpgm2;
- 		   execl(BDiffpgm2,BDiffpgm2,oldf,newf,num,"-s", (char *)0);
+ 		   execl(BDiffpgm2,BDiffpgm2,oldf,newf,num,"-s", (char *)NULL);
 #ifdef	USE_FSDIFF
  		} else {
 		   diffpgm = FDiffpgmp;
- 		   execl(FDiffpgmp, FDiffpgmp, oldf, newf, (char *)0);
+ 		   execl(FDiffpgmp, FDiffpgmp, oldf, newf, (char *)NULL);
 #endif
 		}
 		close(1);
@@ -1342,7 +1342,7 @@ dodiff(char *newf, char *oldf, int difflim)
 		return(iop);
 	}
 	/*NOTREACHED*/
-	return (0);	/* fake for gcc */
+	return (NULL);	/* fake for gcc */
 }
 
 /*
@@ -1866,7 +1866,7 @@ fixghash(struct packet *pkt, int ser)
 	pk2.p_stdout = stderr;
 	pk2.p_cutoff = MAX_TIME;
 
-	if (dodelt(&pk2, &stats, NULL, 0) == 0)
+	if (dodelt(&pk2, &stats, NULL, 0) == NULL)
 		fmterr(&pk2);
 	flushto(&pk2, EUSERTXT, FLUSH_NOCOPY);
 

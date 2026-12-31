@@ -118,7 +118,7 @@ main(int argc, register char *argv[])
 	while (1) {
 			if (current_optind < optind) {
 				current_optind = optind;
-				argv[i] = 0;
+				argv[i] = NULL;
 				if (optind > i+1) {
 					if ((argv[i+1][0] != '-') &&
 					    (no_arg == 0)) {
@@ -142,7 +142,7 @@ main(int argc, register char *argv[])
 				/* if it's due to -- then break; */
 				if (argv[i][0] == '-' &&
 				    argv[i][1] == '-') {
-					argv[i] = 0;
+					argv[i] = NULL;
 					break;
 				}
 				optind++;
@@ -158,7 +158,7 @@ main(int argc, register char *argv[])
 
 			case 'p':
 				if (!p[0]) {
-					argv[i] = 0;
+					argv[i] = NULL;
 					continue;
 				}
 				chksid(sid_ab(p, &sid), &sid);
@@ -312,7 +312,7 @@ static	int	idx;
 	if (exists(auxf(gpkt.p_file, 'p')))
 		fatal(gettext("p-file exists (cb1)"));
 
-	if (dodelt(&gpkt, &stats, NULL, 0) == 0)
+	if (dodelt(&gpkt, &stats, NULL, 0) == NULL)
 		fmterr(&gpkt);
 
 	Cvec = fmalloc((unsigned) (n = ((maxser(&gpkt)+1) * sizeof (*Cvec))));
