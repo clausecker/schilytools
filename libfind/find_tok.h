@@ -208,10 +208,10 @@ LOCAL	char	*tokennames[] = {
 	"chctime",	/* 87 CHCTIME	POSIX Extension */
 	"chmtime",	/* 88 CHMTIME	POSIX Extension */
 	"chfile",	/* 89 CHFILE	POSIX Extension */
-	0,		/* 90 End of primary list	*/
+	NULL,		/* 90 End of primary list	*/
 	"exec",		/* 91 Map EXECPLUS -> "exec"	*/
 	"execdir",	/* 92 Map EXECDIRPLUS -> "execdir" */
-	0		/* 93 End of list		*/
+	NULL		/* 93 End of list		*/
 };
 #define	NTOK	((sizeof (tokennames) / sizeof (tokennames[0])) - 1)
 

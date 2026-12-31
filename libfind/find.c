@@ -162,7 +162,7 @@ extern	time_t	find_sixmonth;		/* 6 months before limit (ls)	*/
 extern	time_t	find_now;		/* now limit (ls)		*/
 LOCAL	time_t	find_xnow;		/* The exact start time		*/
 
-LOCAL	findn_t	Printnode = { 0, 0, 0, PRINT };
+LOCAL	findn_t	Printnode = { NULL, NULL, NULL, PRINT };
 
 EXPORT	void	find_argsinit(finda_t *fap);
 EXPORT	void	find_sqinit(squit_t *quit);
@@ -300,9 +300,9 @@ allocnode(finda_t *fap)
 	n = __fjmalloc(fap->std[2], sizeof (findn_t), "allocnode", JM_RETURN);
 	if (n == NULL)
 		return (n);
-	n->left = 0;
-	n->right = 0;
-	n->this = 0;
+	n->left = NULL;
+	n->right = NULL;
+	n->this = NULL;
 	n->op = 0;
 	n->val.l = 0;
 	n->val2.l = 0;
@@ -1303,7 +1303,7 @@ parseprim(finda_t *fap)
 	}
 	fap->jmp = ojmp;			/* Restore old jump target */
 	fap->primtype = FIND_ERRARG;		/* Mark as "parse aborted" */
-	return (0);
+	return (NULL);
 }
 
 #define	S_ALLPERM	(S_IRWXU|S_IRWXG|S_IRWXO)
@@ -2901,9 +2901,9 @@ main(int ac, char **av)
 			return (EX_BAD);
 		}
 	} else {
-		Tree = 0;
+		Tree = NULL;
 	}
-	if (Tree == 0) {
+	if (Tree == NULL) {
 		Tree = find_printnode();
 	} else if (!fa.found_action) {
 		Tree = find_addprint(Tree, &fa);
@@ -2918,7 +2918,7 @@ main(int ac, char **av)
 			return (geterrno());
 	}
 
-	find_timeinit(time(0));
+	find_timeinit(time(NULL));
 
 	walkstate.walkflags	= fa.walkflags;
 	walkstate.maxdepth	= fa.maxdepth;

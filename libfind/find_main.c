@@ -214,9 +214,9 @@ find_main(int ac, char **av, char **ev, FILE *std[3], squit_t *quit)
 		}
 #endif
 	} else {
-		Tree = 0;
+		Tree = NULL;
 	}
-	if (Tree == 0) {
+	if (Tree == NULL) {
 		Tree = find_printnode();
 	} else if (!fa.found_action) {
 		Tree = find_addprint(Tree, &fa);
@@ -244,7 +244,7 @@ find_main(int ac, char **av, char **ev, FILE *std[3], squit_t *quit)
 		}
 	}
 
-	find_timeinit(time(0));
+	find_timeinit(time(NULL));
 
 	walkstate.walkflags	= fa.walkflags;
 	walkstate.maxdepth	= fa.maxdepth;

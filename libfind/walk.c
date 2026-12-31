@@ -289,7 +289,7 @@ walk(char *nm,			/* The current name for the walk	*/
 			char	*p;
 
 			p = strcatl(&varp->Curdir[varp->Curdtail], nm,
-								(char *)0);
+								(char *)NULL);
 			varp->Curdtail = p - varp->Curdir;
 			/*
 			 * Let state->base point to the last component for
@@ -315,7 +315,7 @@ walk(char *nm,			/* The current name for the walk	*/
 	} else {
 		char	*p;
 
-		p = strcatl(&varp->Curdir[varp->Curdtail], "/", nm, (char *)0);
+		p = strcatl(&varp->Curdir[varp->Curdtail], "/", nm, (char *)NULL);
 		varp->Curdtail = p - varp->Curdir;
 		state->base++;
 	}
