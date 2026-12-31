@@ -51,7 +51,7 @@ extern	long		SamplesNeeded(long amount, long undersampling);
 extern	unsigned int	get_current_track_writing(void);
 
 #if defined(sun) && !defined(SVR4)
-#define	atexit(f)	on_exit(f, 0)
+#define	atexit(f)	on_exit(f, NULL)
 #endif
 
 #ifndef	_LINUX_CDROM_H

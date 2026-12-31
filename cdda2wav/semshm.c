@@ -383,7 +383,7 @@ shm_request_nommap(int size, unsigned char **memptr)
 		return (-1);
 	}
 
-	if (shmctl(SHMEM_ID, IPC_RMID, 0) < 0) {
+	if (shmctl(SHMEM_ID, IPC_RMID, NULL) < 0) {
 		errmsg(_("Shmctl failed to detach shared memory segment.\n"));
 		return (-1);
 	}
@@ -455,13 +455,13 @@ shm_request(int size, unsigned char **memptr)
 
 #ifdef  MAP_ANONYMOUS   /* HP/UX */
 	f = -1;
-	addr = mmap(0, mmap_sizeparm(size),
+	addr = mmap(NULL, mmap_sizeparm(size),
 					PROT_READ|PROT_WRITE,
 					MAP_SHARED|MAP_ANONYMOUS, f, 0);
 #else
 	if ((f = open("/dev/zero", O_RDWR)) < 0)
 		comerr(_("Cannot open '/dev/zero'.\n"));
-	addr = mmap(0, mmap_sizeparm(size),
+	addr = mmap(NULL, mmap_sizeparm(size),
 					PROT_READ|PROT_WRITE,
 					MAP_SHARED, f, 0);
 #endif

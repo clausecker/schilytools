@@ -2671,7 +2671,7 @@ LOCAL void
 Read_MCN_toshiba(subq_chnl **sub_ch)
 {
 	if (Toshiba3401() != 0 && global.quiet == 0 &&
-	    ((*sub_ch) != 0 &&
+	    ((*sub_ch) != NULL &&
 	    (((subq_catalog *)(*sub_ch)->data)->mc_valid & 0x80))) {
 		/*
 		 * no valid MCN yet. do more searching

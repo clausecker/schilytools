@@ -1256,8 +1256,8 @@ init_globals(void)
 	global.cddb_year = 0;		/* disc identifying year for CDDB database */
 	global.cddb_genre[0] = '\0';	/* disc identifying genre for CDDB database */
 	global.cddbp = 0;		/* flag if titles shall be looked up from CDDBP */
-	global.cddbp_server = 0;	/* user supplied CDDBP server */
-	global.cddbp_port = 0;		/* user supplied CDDBP port */
+	global.cddbp_server = NULL;	/* user supplied CDDBP server */
+	global.cddbp_port = NULL;		/* user supplied CDDBP port */
 	global.illleadout_cd = 0;	/* flag if illegal leadout is present */
 	global.reads_illleadout = 0;	/* flag if cdrom drive reads cds with illegal leadouts */
 	global.copyright_message = NULL;
