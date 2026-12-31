@@ -250,7 +250,7 @@ cdr_t	cdr_cw7501 = {
 	2, 2,
 	"cw_7501",
 	"driver for Matsushita/Panasonic CW-7501",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	cw7501_attach,
@@ -469,7 +469,7 @@ cw7501_next_wr_addr(SCSI *scgp, track_t *trackp, long *ap)
 	 */
 	nwa = (struct cw7501_nwa *)buf;
 
-	if (trackp != 0 && trackp->track > 0 && is_packet(trackp)) {
+	if (trackp != NULL && trackp->track > 0 && is_packet(trackp)) {
 		fillbytes((caddr_t)buf, sizeof (buf), '\0');
 
 		scgp->silent++;
@@ -580,7 +580,7 @@ cw7501_open_track(SCSI *scgp, cdr_t *dp, track_t *trackp)
 				pad_track(scgp, dp, trackp,
 					trackp->trackstart-trackp->pregapsize,
 					(Llong)(trackp->pregapsize-trackp->trackstart)*trackp->secsize,
-					FALSE, 0);
+					FALSE, NULL);
 				if (write_track_data(scgp, dp, track_base(trackp)) < 0)
 					return (-1);
 			} else {
@@ -590,7 +590,7 @@ cw7501_open_track(SCSI *scgp, cdr_t *dp, track_t *trackp)
 				pad_track(scgp, dp, trackp,
 					trackp->trackstart-trackp->pregapsize,
 					(Llong)trackp->pregapsize*trackp->secsize,
-					FALSE, 0);
+					FALSE, NULL);
 			}
 		}
 		return (0);
@@ -880,7 +880,7 @@ cw7501_rezero(SCSI *scgp, int reset, int dwreset)
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
 	fillbytes((caddr_t)scmd, sizeof (*scmd), '\0');
-	scmd->addr = (caddr_t)0;
+	scmd->addr = NULL;
 	scmd->size = 0;
 	scmd->flags = SCG_DISRE_ENA;
 	scmd->cdb_len = SC_G0_CDBLEN;

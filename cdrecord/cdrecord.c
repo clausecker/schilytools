@@ -643,20 +643,20 @@ main(int ac, char *av[])
 		 * Warning: If you modify this section of code, you must
 		 * change the name of the program.
 		 */
-		vers = scg_version(0, SCG_VERSION);
-		auth = scg_version(0, SCG_AUTHOR);
+		vers = scg_version(NULL, SCG_VERSION);
+		auth = scg_version(NULL, SCG_AUTHOR);
 		printf(_("Using libscg version '%s-%s'.\n"), auth, vers);
-		if (auth == 0 || strcmp("schily", auth) != 0) {
+		if (auth == NULL || strcmp("schily", auth) != 0) {
 			errmsgno(EX_BAD,
 			_("Warning: using inofficial version of libscg (%s-%s '%s').\n"),
-				auth, vers, scg_version(0, SCG_SCCS_ID));
+				auth, vers, scg_version(NULL, SCG_SCCS_ID));
 		}
 
 		vers = scg_version(scgp, SCG_VERSION);
 		auth = scg_version(scgp, SCG_AUTHOR);
 		if (lverbose > 1)
 			error(_("Using libscg transport code version '%s-%s'\n"), auth, vers);
-		if (auth == 0 || strcmp("schily", auth) != 0) {
+		if (auth == NULL || strcmp("schily", auth) != 0) {
 			errmsgno(EX_BAD,
 			_("Warning: using inofficial libscg transport code version (%s-%s '%s').\n"),
 				auth, vers, scg_version(scgp, SCG_SCCS_ID));
@@ -666,7 +666,7 @@ main(int ac, char *av[])
 		auth = scg_version(scgp, SCG_RAUTHOR);
 		if (lverbose > 1 && vers && auth)
 			error(_("Using remote transport code version '%s-%s'\n"), auth, vers);
-		if (auth != 0 && strcmp("schily", auth) != 0) {
+		if (auth != NULL && strcmp("schily", auth) != 0) {
 			errmsgno(EX_BAD,
 			_("Warning: using inofficial remote transport code version (%s-%s '%s').\n"),
 				auth, vers, scg_version(scgp, SCG_RSCCS_ID));
@@ -840,7 +840,7 @@ main(int ac, char *av[])
 		long	physbufsize = -1;
 
 		tsize = -1;
-		(*dp->cdr_buffer_cap)(scgp, &tsize, (long *)0);
+		(*dp->cdr_buffer_cap)(scgp, &tsize, NULL);
 
 		fillbytes(buf, 4, '\0');
 		if (read_buffer(scgp, buf, 4, 0) >= 0 &&
@@ -1063,7 +1063,7 @@ main(int ac, char *av[])
 	if (flags & F_PRATIP) {
 		comexit(0);
 	}
-	if (cuefilename != 0 && (dp->cdr_dstat->ds_flags & DSF_NOCD) != 0)
+	if (cuefilename != NULL && (dp->cdr_dstat->ds_flags & DSF_NOCD) != 0)
 		comerrno(EX_BAD, _("Wrong media, the cuefile= option only works with CDs.\n"));
 	/*
 	 * The next actions should depend on the disk type.
@@ -2526,7 +2526,7 @@ int oper = -1;
 			 */
 			if (bsize > 0 && bytes > bsize) { /* buffer size known */
 				scgp->silent++;
-				per = (*dp->cdr_buffer_cap)(scgp, (long *)0, &bfree);
+				per = (*dp->cdr_buffer_cap)(scgp, NULL, &bfree);
 				scgp->silent--;
 				if (per >= 0) {
 					per = 100*(bsize - bfree) / bsize;
@@ -2599,7 +2599,7 @@ int oper = -1;
 		}
 #ifdef	XBCAP
 		if (bsize > 0) {			/* buffer size known */
-			(*dp->cdr_buffer_cap)(scgp, (long *)0, &bfree);
+			(*dp->cdr_buffer_cap)(scgp, NULL, &bfree);
 			per = 100*(bsize - bfree) / bsize;
 			if (per != oper)
 				printf("[buf %3d%%] %3ld %3ld\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b",
@@ -2721,7 +2721,7 @@ int oper = -1;
 							neednl?"\n":"", bytes);
 			if (bytesp)
 				*bytesp = bytes;
-(*dp->cdr_buffer_cap)(scgp, (long *)0, (long *)0);
+(*dp->cdr_buffer_cap)(scgp, NULL, NULL);
 			return (-1);
 		}
 		amt -= amount;
@@ -2752,7 +2752,7 @@ int oper = -1;
 			 */
 			if (bsize > 0 && bytes > bsize) { /* buffer size known */
 				scgp->silent++;
-				per = (*dp->cdr_buffer_cap)(scgp, (long *)0, &bfree);
+				per = (*dp->cdr_buffer_cap)(scgp, NULL, &bfree);
 				scgp->silent--;
 				if (per >= 0) {
 					per = 100*(bsize - bfree) / bsize;
@@ -2837,7 +2837,7 @@ write_buf(SCSI *scgp, cdr_t *dp, track_t *trackp, char *bp, long startsec,
 							neednl?"\n":"", bytes);
 			if (bytesp)
 				*bytesp = bytes;
-(*dp->cdr_buffer_cap)(scgp, (long *)0, (long *)0);
+(*dp->cdr_buffer_cap)(scgp, NULL, NULL);
 			return (-1);
 		}
 		amt -= amount;
@@ -3356,7 +3356,7 @@ checkdsize(SCSI *scgp, cdr_t *dp, long tsize, UInt32_t flags)
 	 * session.
 	 */
 	scgp->silent++;
-	(*dp->cdr_next_wr_address)(scgp, (track_t *)0, &startsec);
+	(*dp->cdr_next_wr_address)(scgp, NULL, &startsec);
 	scgp->silent--;
 
 	/*
@@ -4222,7 +4222,7 @@ gargs(int ac, char **av, int *tracksp, track_t *trackp, char **devp,
 		trackp[tracks].dbtype = dbtype;
 		trackp[tracks].flags = flags;
 		trackp[tracks].nindex = 1;
-		trackp[tracks].tindex = 0;
+		trackp[tracks].tindex = NULL;
 		if (isrc) {
 #ifdef	AUINFO
 			setisrc(isrc, &trackp[tracks]);
@@ -4776,7 +4776,7 @@ print_msinfo(SCSI *scgp, cdr_t *dp)
 	 * like to get the next writable address for the next (unwritten)
 	 * session.
 	 */
-	if (dp->cdr_next_wr_address(scgp, (track_t *)0, &fa) < 0) {
+	if (dp->cdr_next_wr_address(scgp, NULL, &fa) < 0) {
 		errmsgno(EX_BAD, _("Cannot read first writable address.\n"));
 		return;
 	}
@@ -5061,7 +5061,7 @@ wait_input(void)
 #ifdef	HAVE_SELECT
 	FD_ZERO(&in);
 	FD_SET(STDIN_FILENO, &in);
-	select(1, &in, NULL, NULL, 0);
+	select(1, &in, NULL, NULL, NULL);
 #else
 #ifdef	HAVE_POLL
 	pfd.fd = STDIN_FILENO;

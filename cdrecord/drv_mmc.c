@@ -171,7 +171,7 @@ cdr_t	cdr_mmc = {
 	372, 372,
 	"mmc_cdr",
 	"generic SCSI-3/mmc   CD-R/CD-RW driver",
-	0,
+	NULL,
 	NULL,
 	identify_mmc,
 	attach_mmc,
@@ -218,7 +218,7 @@ cdr_t	cdr_mmc_sony = {
 	372, 372,
 	"mmc_cdr_sony",
 	"generic SCSI-3/mmc   CD-R/CD-RW driver (Sony 928 variant)",
-	0,
+	NULL,
 	NULL,
 	identify_mmc,
 	attach_mmc,
@@ -265,7 +265,7 @@ cdr_t	cdr_cd = {
 	372, 372,
 	"mmc_cd",
 	"generic SCSI-3/mmc   CD-ROM driver",
-	0,
+	NULL,
 	NULL,
 	identify_mmc,
 	attach_mmc,
@@ -312,7 +312,7 @@ cdr_t	cdr_oldcd = {
 	372, 372,
 	"scsi2_cd",
 	"generic SCSI-2       CD-ROM driver",
-	0,
+	NULL,
 	NULL,
 	identify_mmc,
 	drive_attach,
@@ -360,7 +360,7 @@ cdr_t	cdr_cd_dvd = {
 	372, 372,
 	"mmc_cd_dvd",
 	"generic SCSI-3/mmc   CD/DVD/BD driver (checks media)",
-	0,
+	NULL,
 	NULL,
 	identify_mmc,
 	attach_mmc,
@@ -839,7 +839,7 @@ attach_mmc(SCSI *scgp, cdr_t *dp)
 		if ((mp->p_len+2) >= (unsigned)28)
 			dp->cdr_flags |= CDR_FORCESPEED;
 
-		if (get_tattoo_yamaha(scgp, FALSE, 0, 0))
+		if (get_tattoo_yamaha(scgp, FALSE, NULL, NULL))
 			dp->cdr_flags |= CDR_DISKTATTOO;
 	}
 
@@ -903,7 +903,7 @@ attach_mmc(SCSI *scgp, cdr_t *dp)
 		}
 		p = hasdrvopt(driveropts, "tattooinfo");
 		if (p != NULL && *p == '1' && (dp->cdr_flags & CDR_DISKTATTOO) != 0) {
-			get_tattoo_yamaha(scgp, TRUE, 0, 0);
+			get_tattoo_yamaha(scgp, TRUE, NULL, NULL);
 		}
 		p = hasdrvopt(driveropts, "tattoofile");
 		if (p != NULL && (dp->cdr_flags & CDR_DISKTATTOO) != 0) {
@@ -1665,7 +1665,7 @@ speed_select_mmc(SCSI *scgp, cdr_t *dp, int *speedp)
 	/*
 	 * Neither set nor get speed.
 	 */
-	if (speedp == 0)
+	if (speedp == NULL)
 		return (0);
 
 
@@ -1724,7 +1724,7 @@ speed_select_mmc(SCSI *scgp, cdr_t *dp, int *speedp)
 		return (-1);
 	}
 
-	if (scsi_get_speed(scgp, 0, &val) >= 0) {
+	if (scsi_get_speed(scgp, NULL, &val) >= 0) {
 		if (val > 0) {
 			curspeed = val / 176;
 			*speedp = curspeed;
@@ -1797,7 +1797,7 @@ next_wr_addr_mmc(SCSI *scgp, track_t *trackp, long *ap)
 	 * or with 0xFF (if the track hasn't been started yet and is invisible
 	 */
 
-	if (trackp != 0 && trackp->track > 0 && is_packet(trackp)) {
+	if (trackp != NULL && trackp->track > 0 && is_packet(trackp)) {
 		scgp->silent++;
 		result = get_trackinfo(scgp, (caddr_t)&track_info, TI_TYPE_TRACK,
 							trackp->trackno,
@@ -1872,7 +1872,7 @@ write_leadin_mmc(SCSI *scgp, cdr_t *dp, track_t *trackp)
 			printf("Writing lead-in...\n");
 
 		pad_track(scgp, dp, &trackp[1], -150, (Llong)0,
-					FALSE, 0);
+					FALSE, NULL);
 #endif
 	}
 /*	if (flags & F_RAW) {*/
@@ -1931,7 +1931,7 @@ open_track_mmc(SCSI *scgp, cdr_t *dp, track_t *trackp)
 				pad_track(scgp, dp, trackp,
 					trackp->trackstart-trackp->pregapsize,
 					(Llong)(trackp->pregapsize-trackp->trackstart)*trackp->secsize,
-					FALSE, 0);
+					FALSE, NULL);
 				if (write_track_data(scgp, dp, track_base(trackp)) < 0)
 					return (-1);
 			} else {
@@ -1941,7 +1941,7 @@ open_track_mmc(SCSI *scgp, cdr_t *dp, track_t *trackp)
 				pad_track(scgp, dp, trackp,
 					trackp->trackstart-trackp->pregapsize,
 					(Llong)trackp->pregapsize*trackp->secsize,
-					FALSE, 0);
+					FALSE, NULL);
 			}
 		}
 		return (0);

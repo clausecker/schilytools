@@ -147,7 +147,7 @@ cdr_t	cdr_dvdplus = {
 	1000, 1000,
 	"mmc_dvdplus",
 	"generic SCSI-3/mmc-3 DVD+R/DVD+RW driver (checks media)",
-	0,
+	NULL,
 	NULL,
 	identify_dvdplus,
 	attach_dvdplus,
@@ -194,7 +194,7 @@ cdr_t	cdr_dvdplusr = {
 	1000, 1000,
 	"mmc_dvdplusr",
 	"generic SCSI-3/mmc-3 DVD+R driver",
-	0,
+	NULL,
 	NULL,
 	identify_dvdplus,
 	attach_dvdplus,
@@ -241,7 +241,7 @@ cdr_t	cdr_dvdplusrw = {
 	1000, 1000,
 	"mmc_dvdplusrw",
 	"generic SCSI-3/mmc-3 DVD+RW driver",
-	0,
+	NULL,
 	NULL,
 	identify_dvdplus,
 	attach_dvdplus,
@@ -911,7 +911,7 @@ speed_select_dvdplus(SCSI *scgp, cdr_t *dp, int *speedp)
 	/*
 	 * Neither set nor get speed.
 	 */
-	if (speedp == 0)
+	if (speedp == NULL)
 		return (0);
 
 
@@ -966,7 +966,7 @@ speed_select_dvdplus(SCSI *scgp, cdr_t *dp, int *speedp)
 	}
 
 	scgp->silent++;
-	if (scsi_get_speed(scgp, 0, &val) >= 0) {
+	if (scsi_get_speed(scgp, NULL, &val) >= 0) {
 		if (val > 0) {
 			curspeed = val / 1385;
 			*speedp = curspeed;
@@ -994,7 +994,7 @@ LOCAL long	dvd_next_addr;
 LOCAL int
 next_wr_addr_dvdplusrw(SCSI *scgp, track_t *trackp, long *ap)
 {
-	if (trackp == 0 || trackp->track <= 1) {
+	if (trackp == NULL || trackp->track <= 1) {
 		dvd_next_addr = 0;
 	}
 	if (ap)
@@ -1010,7 +1010,7 @@ next_wr_addr_dvdplusr(SCSI *scgp, track_t *trackp, long *ap)
 	int			tracks;
 	long			next_addr = -1;
 
-	if (trackp == 0) {
+	if (trackp == NULL) {
 		fillbytes((caddr_t)&di, sizeof (di), '\0');
 		if (get_diskinfo(scgp, &di, sizeof (di)) < 0)
 			return (-1);

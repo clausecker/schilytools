@@ -136,7 +136,7 @@ cdr_t	cdr_philips_cdd521O = {
 	2, 2,
 	"philips_cdd521_old",
 	"driver for Philips old CDD-521",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	philips_attach,
@@ -180,7 +180,7 @@ cdr_t	cdr_philips_dumb = {
 	2, 2,
 	"philips_dumb",
 	"driver for Philips CDD-521 with pessimistic assumptions",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	philips_attach,
@@ -224,7 +224,7 @@ cdr_t	cdr_philips_cdd521 = {
 	2, 2,
 	"philips_cdd521",
 	"driver for Philips CDD-521",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	philips_attach,
@@ -269,7 +269,7 @@ cdr_t	cdr_philips_cdd522 = {
 	2, 2,
 	"philips_cdd522",
 	"driver for Philips CDD-522",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	philips_attach,
@@ -313,7 +313,7 @@ cdr_t	cdr_tyuden_ew50 = {
 	2, 2,
 	"tyuden_ew50",
 	"driver for Taiyo Yuden EW-50",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	philips_attach,
@@ -357,7 +357,7 @@ cdr_t	cdr_kodak_pcd600 = {
 	6, 6,
 	"kodak_pcd_600",
 	"driver for Kodak PCD-600",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	philips_attach,
@@ -401,7 +401,7 @@ cdr_t	cdr_plasmon_rf4100 = {
 	2, 4,
 	"plasmon_rf4100",
 	"driver for Plasmon RF 4100",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	plasmon_attach,
@@ -445,7 +445,7 @@ cdr_t	cdr_pioneer_dw_s114x = {
 	2, 4,
 	"pioneer_dws114x",
 	"driver for Pioneer DW-S114X",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	philips_attach,
@@ -491,7 +491,7 @@ cdr_t	cdr_yamaha_cdr100 = {
 	2, 4,
 	"yamaha_cdr100",
 	"driver for Yamaha CDR-100 / CDR-102",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	philips_attach,
@@ -536,7 +536,7 @@ cdr_t	cdr_ricoh_ro1060 = {
 	2, 2,
 	"ricoh_ro1060c",
 	"driver for Ricoh RO-1060C",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	ricoh_attach,
@@ -581,7 +581,7 @@ cdr_t	cdr_ricoh_ro1420 = {
 	2, 2,
 	"ricoh_ro1420c",
 	"driver for Ricoh RO-1420C",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	ricoh_attach,
@@ -811,7 +811,7 @@ speed_select_philips(SCSI *scgp, cdr_t *dp, int *speedp)
 LOCAL int
 speed_select_pioneer(SCSI *scgp, cdr_t *dp, int *speedp)
 {
-	if (speedp != 0 && *speedp < 2) {
+	if (speedp != NULL && *speedp < 2) {
 		*speedp = 2;
 		if (lverbose)
 			printf(_("WARNING: setting to minimum speed (2).\n"));
@@ -862,7 +862,7 @@ philips_getdisktype(SCSI *scgp, cdr_t *dp)
 	int	audio = -1;
 
 	scgp->silent++;
-	dummy = (*dp->cdr_next_wr_address)(scgp, (track_t *)0, &lilen);
+	dummy = (*dp->cdr_next_wr_address)(scgp, NULL, &lilen);
 	scgp->silent--;
 
 	/*

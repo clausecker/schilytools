@@ -598,8 +598,8 @@ file_ok:
 	if (sp->xfp == NULL && geterrno() == ENOENT) {
 		char	*p;
 
-		if (strchr(word, '/') == 0 &&
-		    strchr(cuename(), '/') != 0) {
+		if (strchr(word, '/') == NULL &&
+		    strchr(cuename(), '/') != NULL) {
 			js_snprintf(cname, sizeof (cname),
 				"%s", cuename());
 			p = strrchr(cname, '/');
@@ -1314,7 +1314,7 @@ newtrack(track_t trackp[], state_t *sp)
 				track, sp->trackno, trackp[track].tracktype);
 	}
 	trackp[track].nindex = 1;
-	trackp[track].tindex = 0;
+	trackp[track].tindex = NULL;
 
 	if (xdebug > 1) {
 		printf(_("Track[%2.2d] %2.2d flags 0x%08X\n"), 0, 0, trackp[0].flags);

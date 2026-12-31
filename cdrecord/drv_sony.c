@@ -246,7 +246,7 @@ cdr_t	cdr_sony_cdu924 = {
 	2, 4,
 	"sony_cdu924",
 	"driver for Sony CDU-924 / CDU-948",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	sony_attach,
@@ -708,7 +708,7 @@ speed_select_sony(SCSI *scgp, cdr_t *dp, int *speedp)
 	if (err < 0)
 		return (err);
 
-	if (speedp == 0)
+	if (speedp == NULL)
 		return (0);
 
 	fillbytes((caddr_t)&md, sizeof (md), '\0');
@@ -844,7 +844,7 @@ open_track_sony(SCSI *scgp, cdr_t *dp, track_t *trackp)
 				pad_track(scgp, dp, trackp,
 					trackp->trackstart-trackp->pregapsize,
 					(Llong)(trackp->pregapsize-trackp->trackstart)*trackp->secsize,
-					FALSE, 0);
+					FALSE, NULL);
 				if (write_track_data(scgp, dp, track_base(trackp)) < 0)
 					return (-1);
 			} else {
@@ -854,7 +854,7 @@ open_track_sony(SCSI *scgp, cdr_t *dp, track_t *trackp)
 				pad_track(scgp, dp, trackp,
 					trackp->trackstart-trackp->pregapsize,
 					(Llong)trackp->pregapsize*trackp->secsize,
-					FALSE, 0);
+					FALSE, NULL);
 			}
 		}
 		return (0);
@@ -1344,7 +1344,7 @@ buf_cap_sony(SCSI *scgp, long *sp, long *fp)
 	if (fp)
 		*fp = freespace;
 
-	if (scgp->verbose || (sp == 0 && fp == 0))
+	if (scgp->verbose || (sp == NULL && fp == NULL))
 		printf(_("BFree: %ld K BSize: %ld K\n"), freespace >> 10, bufsize >> 10);
 
 	if (bufsize == 0)

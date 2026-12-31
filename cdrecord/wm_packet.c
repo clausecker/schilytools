@@ -229,7 +229,7 @@ int oper = -1;
 #ifdef	BCAP
 			if (bsize > 0) {			/* buffer size known */
 				scgp->silent++;
-				per = (*dp->cdr_buffer_cap)(scgp, (long *)0, &bfree);
+				per = (*dp->cdr_buffer_cap)(scgp, NULL, &bfree);
 				scgp->silent--;
 				if (per >= 0) {
 					per = 100*(bsize - bfree) / bsize;

@@ -416,7 +416,7 @@ fillup_pack(register txtarg_t *ap)
 	if (ap->p) {
 		fillbytes(ap->p, &ap->tp->text[12] - ap->p, '\0');
 		fillcrc((Uchar *)ap->tp, sizeof (*ap->tp));
-		ap->p  = 0;
+		ap->p  = NULL;
 		ap->tp++;
 	}
 }
@@ -438,7 +438,7 @@ fillpacks(register txtarg_t *ap, register char *from, register int len,
 				_("CD-Text size overflow in track %d.\n"),
 				track_no);
 		}
-		if (p == 0) {
+		if (p == NULL) {
 			p = tp->text;
 			tp->pack_type = pack_type;
 			if (pack_type != 0x8f)
@@ -457,7 +457,7 @@ fillpacks(register txtarg_t *ap, register char *from, register int len,
 
 		if (p >= &tp->text[12]) {
 			fillcrc((Uchar *)tp, sizeof (*tp));
-			p = 0;
+			p = NULL;
 			tp++;
 		}
 	} while (len > 0);

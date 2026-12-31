@@ -134,7 +134,7 @@ cdr_t	cdr_dvd = {
 	1000, 1000,
 	"mmc_dvd",
 	"generic SCSI-3/mmc-2 DVD-R/DVD-RW/DVD-RAM driver",
-	0,
+	NULL,
 	NULL,
 	identify_dvd,
 	attach_dvd,
@@ -704,7 +704,7 @@ speed_select_dvd(SCSI *scgp, cdr_t *dp, int *speedp)
 	/*
 	 * Neither set nor get speed.
 	 */
-	if (speedp == 0)
+	if (speedp == NULL)
 		return (0);
 
 
@@ -760,7 +760,7 @@ speed_select_dvd(SCSI *scgp, cdr_t *dp, int *speedp)
 
 	scgp->silent++;
 	val = 0;
-	if (scsi_get_speed(scgp, 0, &val) >= 0) {
+	if (scsi_get_speed(scgp, NULL, &val) >= 0) {
 		if (val > 0) {
 			curspeed = val / 1385;
 			*speedp = curspeed;
@@ -803,7 +803,7 @@ next_wr_addr_dvd(SCSI *scgp, track_t *trackp, long *ap)
 	 * If the track pointer is set to NULL, our caller likes to get
 	 * the next writable address for the next (unwritten) session.
 	 */
-	if (trackp == 0) {
+	if (trackp == NULL) {
 		fillbytes((caddr_t)&di, sizeof (di), '\0');
 		if (get_diskinfo(scgp, &di, sizeof (di)) < 0)
 			return (-1);

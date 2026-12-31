@@ -257,7 +257,7 @@ cdr_t	cdr_teac_cdr50 = {
 	2, 4,
 	"teac_cdr50",
 	"driver for Teac CD-R50S, Teac CD-R55S, JVC XR-W2010, Pinnacle RCD-5020",
-	0,
+	NULL,
 	NULL,
 	drive_identify,
 	teac_attach,
@@ -351,7 +351,7 @@ speed_select_teac(SCSI *scgp, cdr_t *dp, int *speedp)
 	if (status < 0)
 		return (status);
 
-	if (speedp == 0)
+	if (speedp == NULL)
 		return (0);
 
 	fillbytes((caddr_t)&md, sizeof (md), '\0');
@@ -401,7 +401,7 @@ select_secsize_teac(SCSI *scgp, track_t *trackp)
 LOCAL int
 next_wr_addr_jvc(SCSI *scgp, track_t *trackp, long *ap)
 {
-	if (trackp != 0 && trackp->track > 0) {
+	if (trackp != NULL && trackp->track > 0) {
 		*ap = lba_addr;
 	} else {
 		long	nwa;
@@ -907,7 +907,7 @@ opt_power_judge(SCSI *scgp, int judge)
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
 	fillbytes((caddr_t)scmd, sizeof (*scmd), '\0');
-	scmd->addr = (caddr_t)0;
+	scmd->addr = NULL;
 	scmd->size = 0;
 	scmd->flags = SCG_RECV_DATA|SCG_DISRE_ENA;
 	scmd->cdb_len = SC_G5_CDBLEN;
@@ -932,7 +932,7 @@ clear_subcode(SCSI *scgp)
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
 	fillbytes((caddr_t)scmd, sizeof (*scmd), '\0');
-	scmd->addr = (caddr_t)0;
+	scmd->addr = NULL;
 	scmd->size = 0;
 	scmd->flags = SCG_DISRE_ENA;
 	scmd->cdb_len = SC_G5_CDBLEN;
@@ -956,7 +956,7 @@ set_limits(SCSI *scgp, long lba, long length)
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
 	fillbytes((caddr_t)scmd, sizeof (*scmd), '\0');
-	scmd->addr = (caddr_t)0;
+	scmd->addr = NULL;
 	scmd->size = 0;
 	scmd->flags = SCG_DISRE_ENA;
 	scmd->cdb_len = SC_G5_CDBLEN;
@@ -1030,7 +1030,7 @@ teac_freeze(SCSI *scgp, int bp_flag)
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
 	fillbytes((caddr_t)scmd, sizeof (*scmd), '\0');
-	scmd->addr = (caddr_t)0;
+	scmd->addr = NULL;
 	scmd->size = 0;
 	scmd->flags = SCG_DISRE_ENA;
 	scmd->cdb_len = SC_G5_CDBLEN;
@@ -1052,7 +1052,7 @@ teac_wr_pma(SCSI *scgp)
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
 	fillbytes((caddr_t)scmd, sizeof (*scmd), '\0');
-	scmd->addr = (caddr_t)0;
+	scmd->addr = NULL;
 	scmd->size = 0;
 	scmd->flags = SCG_DISRE_ENA;
 	scmd->cdb_len = SC_G5_CDBLEN;
@@ -1183,7 +1183,7 @@ buf_cap_teac(SCSI *scgp, long *sp, long *fp)
 	if (fp)
 		*fp = freespace;
 
-	if (scgp->verbose || (sp == 0 && fp == 0))
+	if (scgp->verbose || (sp == NULL && fp == NULL))
 		printf(_("BFree: %ld K BSize: %ld K\n"), freespace >> 10, bufsize >> 10);
 
 	if (bufsize == 0)

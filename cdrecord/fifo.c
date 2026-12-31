@@ -257,12 +257,12 @@ mkshare(int size)
 
 #ifdef	MAP_ANONYMOUS	/* HP/UX */
 	f = -1;
-	addr = mmap(0, mmap_sizeparm(size),
+	addr = mmap(NULL, mmap_sizeparm(size),
 			PROT_READ|PROT_WRITE, MAP_SHARED|MAP_ANONYMOUS, f, 0);
 #else
 	if ((f = open("/dev/zero", O_RDWR)) < 0)
 		comerr(_("Cannot open '/dev/zero'.\n"));
-	addr = mmap(0, mmap_sizeparm(size),
+	addr = mmap(NULL, mmap_sizeparm(size),
 			PROT_READ|PROT_WRITE, MAP_SHARED, f, 0);
 #endif
 	if (addr == (char *)-1)
@@ -310,7 +310,7 @@ mkshm(int size)
 	if (debug) errmsgno(EX_BAD, _("shared memory segment attached at: %p size %d\n"),
 				(void *)addr, size);
 
-	if (shmctl(id, IPC_RMID, 0) < 0)
+	if (shmctl(id, IPC_RMID, NULL) < 0)
 		comerr(_("shmctl failed to detach shared memory segment\n"));
 
 #ifdef	SHM_LOCK
@@ -318,7 +318,7 @@ mkshm(int size)
 	 * Although SHM_LOCK is standard, it seems that all versions of AIX
 	 * ommit this definition.
 	 */
-	if (shmctl(id, SHM_LOCK, 0) < 0)
+	if (shmctl(id, SHM_LOCK, NULL) < 0)
 		comerr(_("shmctl failed to lock shared memory segment\n"));
 #endif
 
@@ -576,7 +576,7 @@ EXPORT int
 wait_faio(void)
 {
 	if (faio_pid > 0 && !faio_didwait)
-		return (wait(0));
+		return (wait(NULL));
 	faio_didwait = TRUE;
 	return (0);
 }

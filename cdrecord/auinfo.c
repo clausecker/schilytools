@@ -71,7 +71,7 @@ auinfopen(char *name)
 	strncpy(infname, name, sizeof (infname)-1);
 	infname[sizeof (infname)-1] = '\0';
 	p = strrchr(infname, '.');
-	if (p != 0 && &p[4] < &name[sizeof (infname)]) {
+	if (p != NULL && &p[4] < &name[sizeof (infname)]) {
 		strcpy(&p[1], "inf");
 	}
 
