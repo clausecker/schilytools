@@ -796,7 +796,7 @@ get_mb_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 	 * the required raw data and it *should* remain the same between the
 	 * two calls
 	 */
-	if (s_entry == 0) {
+	if (s_entry == NULL) {
 		/*
 		 * test that the CRC is OK - not set for MacBinary I files (and
 		 * incorrect in some MacBinary II files!). If this fails, then
@@ -1202,7 +1202,7 @@ get_dbl_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 LOCAL int
 get_sgl_info(char *hname, char *dname, dir_ent *s_entry, int ret)
 {
-	FileInfo	*info = 0;	/* finderinfo struct */
+	FileInfo	*info = NULL;	/* finderinfo struct */
 	a_hdr		*hp;
 static	a_entry		*entries;
 	a_entry		*ep;
@@ -1224,7 +1224,7 @@ static	a_entry		*entries;
 	 */
 	hp = (a_hdr *) p_buf;
 
-	if (s_entry == 0) {
+	if (s_entry == NULL) {
 		if (p_num < A_HDR_SIZE ||
 			d_getl(hp->magic) != APPLE_SINGLE ||
 			(d_getl(hp->version) != A_VERSION1 &&
@@ -2187,7 +2187,7 @@ get_hfs_rname(char *wname, char *dname, char *rname)
 			 * - use the given dname as this
 			 * is the name we may use on the CD
 			 */
-			type = (*(hfs_types[i].get_info)) (rname, dname, 0, i);
+			type = (*(hfs_types[i].get_info)) (rname, dname, NULL, i);
 			if (type != 0) {
 				fclose(p_fp);
 				return (type);

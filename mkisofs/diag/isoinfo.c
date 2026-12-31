@@ -138,7 +138,7 @@ LOCAL int	do_sectors = 0;
 LOCAL int	do_pathtab = 0;
 LOCAL int	do_pvd = 0;
 LOCAL BOOL	debug = FALSE;
-LOCAL char	*xtract = 0;
+LOCAL char	*xtract = NULL;
 LOCAL BOOL	Xtract = FALSE;
 LOCAL char	er_id[256];
 LOCAL int	su_version = 0;
@@ -1127,7 +1127,7 @@ parse_dir(struct todo *dp, char *rootname,
 	int	rlen;
 	int	blen;
 	int	rr_flags = 0;
-static	char	*n = 0;
+static	char	*n = NULL;
 static	int	nlen = 0;
 
 
@@ -1182,7 +1182,7 @@ static	int	nlen = 0;
 				n = ___realloc(n, blen, _("find_stat name"));
 				nlen = blen;
 			}
-			strcatl(n, rootname, name_buf, (char *)0);
+			strcatl(n, rootname, name_buf, (char *)NULL);
 			if (name_buf[0] == '.' && name_buf[1] == '\0')
 				n[rlen] = '\0';
 
@@ -1476,7 +1476,7 @@ main(int argc, char *argv[])
 						_("space for pattern state"));
 		}
 
-		find_timeinit(time(0));
+		find_timeinit(time(NULL));
 		walkstate.walkflags	= walkflags;
 		walkstate.maxdepth	= maxdepth;
 		walkstate.mindepth	= mindepth;

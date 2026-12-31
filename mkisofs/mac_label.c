@@ -240,7 +240,7 @@ gen_mac_label(defer *mac_boot)
 		mpm[mpc].ntype = PM2;
 		mpm[mpc].type = (char *)mac_part->pmPartType;
 		mpm[mpc].start = mac_boot->extent = last_extent;
-		mpm[mpc].name = 0;
+		mpm[mpc].name = NULL;
 
 		/* flag that we have a boot file */
 		have_hfs_boot++;

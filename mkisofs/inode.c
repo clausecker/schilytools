@@ -335,7 +335,7 @@ update_inode(struct directory_entry *s_entry, int value)
 
 	pnt = s_entry->rr_attributes;
 	len = s_entry->total_rr_attr_size;
-	pnt = parse_xa(pnt, &len, 0);
+	pnt = parse_xa(pnt, &len, NULL);
 	while (len >= 4) {
 		if (pnt[3] != 1 && pnt[3] != 2) {
 			errmsgno(EX_BAD,
@@ -370,7 +370,7 @@ update_nlink(struct directory_entry *s_entry, int value)
 
 	pnt = s_entry->rr_attributes;
 	len = s_entry->total_rr_attr_size;
-	pnt = parse_xa(pnt, &len, 0);
+	pnt = parse_xa(pnt, &len, NULL);
 	while (len >= 4) {
 		if (pnt[3] != 1 && pnt[3] != 2) {
 			errmsgno(EX_BAD,

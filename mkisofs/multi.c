@@ -448,7 +448,7 @@ check_rr_dates(struct directory_entry *dpnt, struct directory_entry *current,
 	 * We basically need to parse the rr attributes again, and dig out the
 	 * dates and file types.
 	 */
-	pnt = parse_xa(pnt, &len, /* dpnt */ 0);
+	pnt = parse_xa(pnt, &len, /* dpnt */ NULL);
 	while (len >= 4) {
 		if (pnt[3] != 1 && pnt[3] != 2) {
 			errmsgno(EX_BAD,
@@ -2023,7 +2023,7 @@ check_rr_relocation(struct directory_entry *de)
 			cont_offset = 0,
 			cont_size = 0;
 
-	pnt = parse_xa(pnt, &len, /* dpnt */ 0);
+	pnt = parse_xa(pnt, &len, /* dpnt */ NULL);
 	while (len >= 4) {
 		if (pnt[3] != 1 && pnt[3] != 2) {
 			errmsgno(EX_BAD,

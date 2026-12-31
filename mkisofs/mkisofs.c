@@ -277,10 +277,10 @@ int	apple_both = 0;		/* common flag (for above) */
 int	hfs_extra = 0;		/* extra HFS blocks added to end of ISO vol */
 int	use_mac_name = 0;	/* use Mac name for ISO/Joliet/RR flag */
 hce_mem	*hce;			/* libhfs/mkisofs extras */
-char	*hfs_boot_file = 0;	/* name of HFS boot file */
+char	*hfs_boot_file = NULL;	/* name of HFS boot file */
 int	gen_pt = 0;		/* generate HFS partition table */
-char	*autoname = 0;		/* AutoStart filename */
-char	*magic_file = 0;	/* name of magic file */
+char	*autoname = NULL;		/* AutoStart filename */
+char	*magic_file = NULL;	/* name of magic file */
 int	probe = 0;		/* search files for HFS/Unix type */
 int	nomacfiles = 0;		/* don't look for Mac/Unix files */
 int	hfs_select = 0;		/* Mac/Unix types to select */
@@ -2266,7 +2266,7 @@ Copyright (C) 1997-2020 %s\n"),
 	if (data_change_warn)
 		errconfig("WARN|GROW|SHRINK *");
 	if (dirmode_str) {
-		char	*end = 0;
+		char	*end = NULL;
 
 		rationalize++;
 		use_RockRidge++;
@@ -2285,7 +2285,7 @@ Copyright (C) 1997-2020 %s\n"),
 	if (disable_deep_reloc)
 		RR_relocation_depth = 0xFFFFFFFF;
 	if (filemode_str) {
-		char	*end = 0;
+		char	*end = NULL;
 
 		rationalize++;
 		use_RockRidge++;
@@ -2304,7 +2304,7 @@ Copyright (C) 1997-2020 %s\n"),
 	}
 #endif
 	if (gid_str) {
-		char	*end = 0;
+		char	*end = NULL;
 
 		rationalize++;
 		use_RockRidge++;
@@ -2379,7 +2379,7 @@ Copyright (C) 1997-2020 %s\n"),
 	if (omit_version_number && iso9660_level < 4)
 		warn_violate++;
 	if (new_dirmode_str) {
-		char	*end = 0;
+		char	*end = NULL;
 
 		rationalize++;
 
@@ -2455,7 +2455,7 @@ Copyright (C) 1997-2020 %s\n"),
 	}
 #endif
 	if (uid_str) {
-		char	*end = 0;
+		char	*end = NULL;
 
 		rationalize++;
 		use_RockRidge++;
@@ -3171,7 +3171,7 @@ extern		int	walkfunc(char *nm, struct stat *fs, int type, struct WALK *state);
 						_("space for pattern state"));
 		}
 
-		find_timeinit(time(0));
+		find_timeinit(time(NULL));
 		walkstate.walkflags	= walkflags;
 		walkstate.maxdepth	= maxdepth;
 		walkstate.mindepth	= mindepth;
@@ -3897,7 +3897,7 @@ get_graft(char *arg, char *graft_point, size_t glen, char *nodename,
 EXPORT void *
 e_malloc(size_t size)
 {
-	void		*pt = 0;
+	void		*pt = NULL;
 
 	if (size == 0)
 		size = 1;

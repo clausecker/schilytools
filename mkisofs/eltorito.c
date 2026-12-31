@@ -153,7 +153,7 @@ insert_boot_cat(void)
 			ex_boot_enoent(_("catalog directory"), p1);
 			/* NOTREACHED */
 		}
-		this_dir = 0;
+		this_dir = NULL;
 
 		/* get the basename (p3) of the directory */
 		if ((p3 = strrchr(p1, '/')) != NULL)
@@ -166,7 +166,7 @@ insert_boot_cat(void)
 			if (strcmp(dir->de_name, p3) == 0)
 				this_dir = dir;
 
-		if (this_dir == 0) {
+		if (this_dir == NULL) {
 			ex_boot_enoent(_("catalog directory"), p3);
 			/* NOTREACHED */
 		}
@@ -262,7 +262,7 @@ get_torito_desc(struct eltorito_boot_descriptor *boot_desc)
 #ifdef	__needed__
 	struct eltorito_section_entry boot_section_record;
 #endif
-	struct eltorito_sectionheader_entry *last_section_header = 0;
+	struct eltorito_sectionheader_entry *last_section_header = NULL;
 
 	memset(boot_desc, 0, sizeof (*boot_desc));
 	boot_desc->type[0] = 0;

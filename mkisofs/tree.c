@@ -798,7 +798,7 @@ got_valid_name:
 
 			pnt = s_entry->rr_attributes;
 			len = s_entry->total_rr_attr_size;
-			pnt = parse_xa(pnt, &len, 0);
+			pnt = parse_xa(pnt, &len, NULL);
 /*			pnt = parse_xa(pnt, &len, s_entry);*/
 
 			/*
@@ -1015,7 +1015,7 @@ attach_dot_entries(struct directory *dirnode, struct stat *this_stat,
 EXPORT char *
 find_rr_attribute(unsigned char *pnt, int len, char *attr_type)
 {
-	pnt = parse_xa(pnt, &len, 0);
+	pnt = parse_xa(pnt, &len, NULL);
 	while (len >= 4) {
 		if (pnt[3] != 1 && pnt[3] != 2) {
 			errmsgno(EX_BAD,
@@ -1366,7 +1366,7 @@ extern	BOOL		nodesc;
 	 */
 	if (this_dir->hfs_info) {
 		del_hfs_info(this_dir->hfs_info);
-		this_dir->hfs_info = 0;
+		this_dir->hfs_info = NULL;
 	}
 #endif	/* APPLE_HYB */
 
@@ -2501,7 +2501,7 @@ EXPORT struct directory *
 find_or_create_directory(struct directory *parent, char *path,
 		struct directory_entry *de, int flag)
 {
-	struct directory *child = 0;
+	struct directory *child = NULL;
 	struct directory *dpnt;
 	struct directory_entry *orig_de;
 	struct directory *next_brother;

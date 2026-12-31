@@ -86,7 +86,7 @@ make_desktop(hfsvol *vol, int end)
 	ent.u.file.rsize = 0;			/* resource size == 0 */
 	strcpy(ent.u.file.creator, DBFC);	/* creator */
 	strcpy(ent.u.file.type, DBT);		/* type */
-	ent.crdate = ent.mddate = time(0);	/* date is now */
+	ent.crdate = ent.mddate = time(NULL);	/* date is now */
 	ent.fdflags = HFS_FNDR_ISINVISIBLE;	/* invisible files */
 
 	/*
@@ -131,7 +131,7 @@ make_desktop(hfsvol *vol, int end)
 		ent.u.file.dsize = clps;	/* size = clump size */
 
 		/* open file */
-		if ((hfp = hfs_open(vol, DB)) == 0)
+		if ((hfp = hfs_open(vol, DB)) == NULL)
 			perr(hfs_error);
 
 		/* "write" file */

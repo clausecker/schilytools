@@ -114,7 +114,7 @@ debug_hash(void)
 	int	tot = 0;
 
 	for (i = 0; i < NR_HASH; i++, p++) {
-		if (*p == 0)
+		if (*p == NULL)
 			j++;
 		else {
 			p2 = *p;

@@ -1064,7 +1064,7 @@ assign_file_addresses(struct directory *dpnt, BOOL isnest)
 	while (dpnt) {
 #ifdef DVD_AUD_VID
 		if ((dvd_aud_vid_flag & DVD_SPEC_VIDEO) && root == dpnt->parent &&
-		    ((p = strstr(dpnt->whole_name, "VIDEO_TS")) != 0)&&
+		    ((p = strstr(dpnt->whole_name, "VIDEO_TS")) != NULL)&&
 					strcmp(p, "VIDEO_TS") == 0) {
 			int	maxlen = strlen(dpnt->whole_name)-8+1;
 
@@ -1075,7 +1075,7 @@ assign_file_addresses(struct directory *dpnt, BOOL isnest)
 			fprintf(stderr, _("Found 'VIDEO_TS', the path is %s \n"), dvd_path);
 #endif
 			title_set_info = DVDGetFileSet(dvd_path);
-			if (title_set_info == 0) {
+			if (title_set_info == NULL) {
 				/*
 				 * Do not switch off -dvd-video but let is fail later.
 				 */
@@ -1173,7 +1173,7 @@ assign_file_addresses(struct directory *dpnt, BOOL isnest)
 				}
 				if (!finddir) {
 #ifdef	DVD_AUD_VID
-					if (title_set_info != 0) {
+					if (title_set_info != NULL) {
 						DVDFreeFileSet(title_set_info);
 					}
 #endif
@@ -1249,7 +1249,7 @@ assign_file_addresses(struct directory *dpnt, BOOL isnest)
 				dwpnt->pad = 0;
 				dwpnt->dw_flags = 0;
 #ifdef DVD_AUD_VID
-				if ((dvd_aud_vid_flag & DVD_SPEC_VIDEO) && (title_set_info != 0)) {
+				if ((dvd_aud_vid_flag & DVD_SPEC_VIDEO) && (title_set_info != NULL)) {
 					int pad;
 
 					pad = DVDGetFilePad(title_set_info, s_entry->name);
@@ -2584,7 +2584,7 @@ hfs_file_gen(UInt32_t start_extent)
 	hce->error = e_malloc(1024);
 
 	/* mark as unallocated for use later */
-	hce->hfs_ce = hce->hfs_hdr = hce->hfs_map = 0;
+	hce->hfs_ce = hce->hfs_hdr = hce->hfs_map = NULL;
 
 	/* reserve space for the label partition - if it is needed */
 #ifdef PREP_BOOT
@@ -2692,7 +2692,7 @@ hfs_file_gen(UInt32_t start_extent)
 	}
 	/* finished with any HFS type errors */
 	free(hce->error);
-	hce->error = 0;
+	hce->error = NULL;
 
 	/*
 	 * the ISO files need to start on a multiple of the HFS allocation
@@ -2728,7 +2728,7 @@ gen_prepboot(void)
 	hce = e_malloc(sizeof (hce_mem));
 
 	/* mark as unallocated for use later */
-	hce->hfs_ce = hce->hfs_hdr = hce->hfs_map = 0;
+	hce->hfs_ce = hce->hfs_hdr = hce->hfs_map = NULL;
 
 	/* reserve space for the label partition - if it is needed */
 	hce->hfs_map_size = HFS_MAP_SIZE;
@@ -2918,7 +2918,7 @@ insert_padding_file(int size)
 	size *= HFS_BLOCKSZ;
 
 	dwpnt = e_malloc(sizeof (struct deferred_write));
-	dwpnt->s_entry = 0;
+	dwpnt->s_entry = NULL;
 	/* set the padding to zero */
 	dwpnt->pad = 0;
 	/* set offset to zero */

@@ -44,7 +44,7 @@ static	UConst char sccsid[] =
 
 #define	HFS_MIN_SIZE	1600	/* 800k == 1600 HFS blocks */
 
-LOCAL hfsvol  *vol_save = 0;	/* used to "destroy" an HFS volume */
+LOCAL hfsvol  *vol_save = NULL;	/* used to "destroy" an HFS volume */
 
 LOCAL	int	AlcSiz(Ulong);
 LOCAL	int	XClpSiz(Ulong);
@@ -283,7 +283,7 @@ make_mac_volume(struct directory *dpnt, UInt32_t start_extent)
 					hce->hfs_hdr_size + hce->hfs_map_size);
 		adj_size_other(dpnt);
 	}
-	if ((vol = hfs_mount(hce, 0, 0)) == 0) {
+	if ((vol = hfs_mount(hce, 0, 0)) == NULL) {
 		sprintf(hce->error, _("can't HFS mount %s"), vol_name);
 		return (-1);
 	}
@@ -439,7 +439,7 @@ copy_to_mac_vol(hfsvol *vol, struct directory *node)
 				s_entry->whole_name);
 		}
 		/* open file */
-		if ((hfp = hfs_open(vol, ent->name)) == 0) {
+		if ((hfp = hfs_open(vol, ent->name)) == NULL) {
 			sprintf(hce->error, _("can't HFS open %s"),
 				s_entry->whole_name);
 			return (-1);

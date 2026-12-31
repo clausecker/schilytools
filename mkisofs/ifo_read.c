@@ -66,7 +66,7 @@ ifoReadVTSI(int file, ifo_handle_t *ifofile)
 	if (!vtsi_mat) {
 /*		fprintf(stderr, "Memmory allocation error\n");*/
 		free(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	ifofile->vtsi_mat = vtsi_mat;
@@ -78,13 +78,13 @@ ifoReadVTSI(int file, ifo_handle_t *ifofile)
 	if (lseek(file, offset, SEEK_SET) != offset) {
 		errmsg(_("Failed to seek VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	if (read(file, &sector, sizeof (sector)) != sizeof (sector)) {
 		errmsg(_("Failed to read VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	B2N_32(sector);
@@ -98,13 +98,13 @@ ifoReadVTSI(int file, ifo_handle_t *ifofile)
 	if (lseek(file, offset, SEEK_SET) != offset) {
 		errmsg(_("Failed to seek VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	if (read(file, &sector, sizeof (sector)) != sizeof (sector)) {
 		errmsg(_("Failed to read VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	B2N_32(sector);
@@ -119,14 +119,14 @@ ifoReadVTSI(int file, ifo_handle_t *ifofile)
 	if (lseek(file, offset, SEEK_SET) != offset) {
 		errmsg(_("Failed to seek VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 
 	if (read(file, &sector, sizeof (sector)) != sizeof (sector)) {
 		errmsg(_("Failed to read VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	B2N_32(sector);
@@ -141,14 +141,14 @@ ifoReadVTSI(int file, ifo_handle_t *ifofile)
 	if (lseek(file, offset, SEEK_SET) != offset) {
 		errmsg(_("Failed to seek VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 
 	if (read(file, &sector, sizeof (sector)) != sizeof (sector)) {
 		errmsg(_("Failed to read VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	B2N_32(sector);
@@ -177,7 +177,7 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 	if (!vmgi_mat) {
 /*		fprintf(stderr, "Memmory allocation error\n");*/
 		free(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	ifofile->vmgi_mat = vmgi_mat;
@@ -189,13 +189,13 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 	if (lseek(file, offset, SEEK_SET) != offset) {
 		errmsg(_("Failed to seek VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	if (read(file, &sector, sizeof (sector)) != sizeof (sector)) {
 		errmsg(_("Failed to read VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	B2N_32(sector);
@@ -209,14 +209,14 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 	if (lseek(file, offset, SEEK_SET) != offset) {
 		errmsg(_("Failed to seek VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 
 	if (read(file, &sector, sizeof (sector)) != sizeof (sector)) {
 		errmsg(_("Failed to read VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	B2N_32(sector);
@@ -231,14 +231,14 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 	if (lseek(file, offset, SEEK_SET) != offset) {
 		errmsg(_("Failed to seek VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 
 	if (read(file, &titles, sizeof (titles)) != sizeof (titles)) {
 		errmsg(_("Failed to read VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	B2N_16(titles);
@@ -253,14 +253,14 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 	if (lseek(file, offset, SEEK_SET) != offset) {
 		errmsg(_("Failed to seek VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 
 	if (read(file, &sector, sizeof (sector)) != sizeof (sector)) {
 		errmsg(_("Failed to read VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	B2N_32(sector);
@@ -275,14 +275,14 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 	if (lseek(file, offset, SEEK_SET) != offset) {
 		errmsg(_("Failed to seek VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 
 	if (read(file, &sector, sizeof (sector)) != sizeof (sector)) {
 		errmsg(_("Failed to read VIDEO_TS.IFO.\n"));
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	B2N_32(sector);
@@ -293,7 +293,7 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 	if (!tt_srpt) {
 /*		fprintf(stderr, "Memmory allocation error\n");*/
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	ifofile->tt_srpt = tt_srpt;
@@ -305,12 +305,12 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 
 	if (lseek(file, offset, SEEK_SET) != offset) {
 		errmsg(_("Failed to seek VIDEO_TS.IFO.\n"));
-		return (0);
+		return (NULL);
 	}
 
 	if (read(file, &titles, sizeof (titles)) != sizeof (titles)) {
 		errmsg(_("Failed to read VIDEO_TS.IFO.\n"));
-		return (0);
+		return (NULL);
 	}
 
 	B2N_16(titles);
@@ -321,7 +321,7 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 	if (!tt_srpt->title) {
 /*		fprintf(stderr, "Memmory allocation error\n");*/
 		ifoClose(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	/* Start sector of each title in TT_SRPT */
@@ -331,13 +331,13 @@ ifoReadVGMI(int file, ifo_handle_t *ifofile)
 		if (lseek(file, offset, SEEK_SET) != offset) {
 			errmsg(_("Failed to seek VIDEO_TS.IFO.\n"));
 			ifoClose(ifofile);
-			return (0);
+			return (NULL);
 		}
 
 		if (read(file, &sector, sizeof (sector)) != sizeof (sector)) {
 			errmsg(_("Failed to read VIDEO_TS.IFO.\n"));
 			ifoClose(ifofile);
-			return (0);
+			return (NULL);
 		}
 
 		B2N_32(sector);
@@ -378,7 +378,7 @@ ifoOpen(dvd_reader_t *dvd, int title)
 	if ((file = open(full_path, O_RDONLY | O_BINARY)) == -1) {
 		errmsg(_("Failed to open '%s'.\n"), full_path);
 		free(ifofile);
-		return (0);
+		return (NULL);
 	}
 
 	/* Determine if we have a VMGI or VTSI */
@@ -386,14 +386,14 @@ ifoOpen(dvd_reader_t *dvd, int title)
 	if (read(file, identifier, sizeof (identifier)) != sizeof (identifier)) {
 		errmsg(_("Failed to read VIDEO_TS.IFO.\n"));
 		free(ifofile);
-		return (0);
+		return (NULL);
 	}
 
-	if ((strstr("DVDVIDEO-VMG", identifier) != 0) && (title == 0)) {
+	if ((strstr("DVDVIDEO-VMG", identifier) != NULL) && (title == 0)) {
 		ifofile = ifoReadVGMI(file, ifofile);
 		close(file);
 		return (ifofile);
-	} else if ((strstr("DVDVIDEO-VTS", identifier) != 0) && (title != 0)) {
+	} else if ((strstr("DVDVIDEO-VTS", identifier) != NULL) && (title != 0)) {
 		ifofile = ifoReadVTSI(file, ifofile);
 		close(file);
 		return (ifofile);
@@ -401,8 +401,8 @@ ifoOpen(dvd_reader_t *dvd, int title)
 		errmsgno(EX_BAD, _("Giving up this is not a valid IFO file.\n"));
 		close(file);
 		free(ifofile);
-		ifofile = 0;
-		return (0);
+		ifofile = NULL;
+		return (NULL);
 	}
 }
 
@@ -417,7 +417,7 @@ ifoFree_TT_SRPT(ifo_handle_t *ifofile)
 			free(ifofile->tt_srpt->title);
 		}
 		free(ifofile->tt_srpt);
-		ifofile->tt_srpt = 0;
+		ifofile->tt_srpt = NULL;
 	}
 }
 
@@ -439,6 +439,6 @@ ifoClose(ifo_handle_t *ifofile)
 	}
 
 	free(ifofile);
-	ifofile = 0;
+	ifofile = NULL;
 }
 #endif /* DVD_AUD_VID */

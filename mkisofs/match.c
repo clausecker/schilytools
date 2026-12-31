@@ -166,7 +166,7 @@ del_sort(void)
 		s_mat = s_mat1;
 	}
 
-	s_mats = 0;
+	s_mats = NULL;
 }
 
 #endif /* SORTING */
@@ -361,7 +361,7 @@ gen_ishidden(int n)
 	if (n >= MAX_MAT)
 		return (0);
 
-	return ((int)(mats[n] != 0));
+	return ((int)(mats[n] != NULL));
 }
 
 EXPORT void
@@ -384,5 +384,5 @@ gen_del_match(int n)
 		mat = mat1;
 	}
 
-	mats[n] = 0;
+	mats[n] = NULL;
 }

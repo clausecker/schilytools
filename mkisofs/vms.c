@@ -113,7 +113,7 @@ getopt(int argc, char *argv[], char *flags)
 	optind++;
 	if (*argv[optind] != '-')
 		return (EOF);
-	optarg = 0;
+	optarg = NULL;
 
 	c = *(argv[optind] + 1);
 	pnt = strchr(flags, c);
@@ -204,7 +204,7 @@ readdir(int context)
 		0, 0, &status, 0);
 
 	if (status == SS$_NOMOREFILES)
-		return (0);
+		return (NULL);
 
 	/* Now trim trailing spaces from the name */
 	i = result.dsc$w_length - 1;
@@ -255,7 +255,7 @@ open_file(char *fn)
 	fab->fab$b_fac = FAB$M_BIO | FAB$M_GET;
 	fab->fab$b_org = FAB$C_SEQ;
 	fab->fab$b_rfm = FAB$C_FIX;
-	fab->fab$l_xab = (char *) 0;
+	fab->fab$l_xab = NULL;
 
 	rms_status = sys$open(rab->rab$l_fab);
 	if (rms_status != RMS$_NORMAL && rms_status != RMS$_CREATED)

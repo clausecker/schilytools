@@ -72,7 +72,7 @@ EXPORT void
 DVDCloseFile(dvd_file_t *dvd_file)
 {
 	free(dvd_file);
-	dvd_file = 0;
+	dvd_file = NULL;
 }
 
 
@@ -95,13 +95,13 @@ DVDOpenFilePath(dvd_reader_t *dvd, char *filename)
 
 	dvd_file = e_malloc(sizeof (dvd_file_t));
 	if (!dvd_file)
-		return (0);
+		return (NULL);
 	dvd_file->dvd = dvd;
 	dvd_file->filesize = 0;
 
 	if (stat(full_path, &fileinfo) < 0) {
 		free(dvd_file);
-		return (0);
+		return (NULL);
 	}
 	dvd_file->filesize = fileinfo.st_size / DVD_VIDEO_LB_LEN;
 
@@ -123,7 +123,7 @@ DVDOpenVOBPath(dvd_reader_t *dvd, int title, int menu)
 
 	dvd_file = e_malloc(sizeof (dvd_file_t));
 	if (!dvd_file)
-		return (0);
+		return (NULL);
 	dvd_file->dvd = dvd;
 	dvd_file->filesize = 0;
 
@@ -137,7 +137,7 @@ DVDOpenVOBPath(dvd_reader_t *dvd, int title, int menu)
 		}
 		if (stat(filename, &fileinfo) < 0) {
 			free(dvd_file);
-			return (0);
+			return (NULL);
 		}
 		dvd_file->filesize = fileinfo.st_size / DVD_VIDEO_LB_LEN;
 	} else {
@@ -191,12 +191,12 @@ DVDOpenFile(dvd_reader_t *dvd, int titlenum, dvd_read_domain_t domain)
 
 	case DVD_READ_TITLE_VOBS:
 		if (titlenum == 0)
-			return (0);
+			return (NULL);
 		return (DVDOpenVOBPath(dvd, titlenum, 0));
 
 	default:
 		errmsgno(EX_BAD, _("Invalid domain for file open.\n"));
-		return (0);
+		return (NULL);
 	}
 	return (DVDOpenFilePath(dvd, filename));
 }
@@ -213,7 +213,7 @@ DVDOpenPath(const char *path_root)
 
 	dvd = e_malloc(sizeof (dvd_reader_t));
 	if (!dvd)
-		return (0);
+		return (NULL);
 	dvd->path_root = e_strdup(path_root);
 
 	return (dvd);
@@ -230,13 +230,13 @@ DVDOpen(const char *path)
 	int		ret;
 
 	if (!path)
-		return (0);
+		return (NULL);
 
 	ret = stat(path, &fileinfo);
 	if (ret < 0) {
 	/* If we can't stat the file, give up */
 		errmsg(_("Can't stat '%s'.\n"), path);
-		return (0);
+		return (NULL);
 	}
 
 
@@ -246,7 +246,7 @@ DVDOpen(const char *path)
 
 	/* If it's none of the above, screw it. */
 	errmsgno(EX_BAD, _("Could not open '%s'.\n"), path);
-	return (0);
+	return (NULL);
 }
 
 /*
@@ -258,7 +258,7 @@ DVDClose(dvd_reader_t *dvd)
 	if (dvd) {
 		if (dvd->path_root) free(dvd->path_root);
 		free(dvd);
-		dvd = 0;
+		dvd = NULL;
 	}
 }
 

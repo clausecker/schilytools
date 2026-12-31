@@ -284,7 +284,7 @@ directory_size(struct directory *dpnt)
 	Uchar dummy_buf[SECTOR_SIZE];
 
 	/* parent directory */
-	size_in_bytes = set_file_ident_desc(dummy_buf, 0, 0, 0, 0, 0);
+	size_in_bytes = set_file_ident_desc(dummy_buf, 0, NULL, 0, 0, 0);
 
 	/* directory contents */
 	for (de = dpnt->jcontents; de; de = de->jnext) {
@@ -819,7 +819,7 @@ set_file_ident_desc(unsigned char *buf, UInt32_t rba, char *name,
 	set16(&fid->file_version_number, 1);
 	set8(&fid->file_characteristics,
 		(is_directory ? UDF_FILE_CHARACTERISTIC_DIRECTORY : 0)
-		+ (name == 0) * UDF_FILE_CHARACTERISTIC_PARENT);
+		+ (name == NULL) * UDF_FILE_CHARACTERISTIC_PARENT);
 	set32(&fid->icb.extent_length, SECTOR_SIZE);
 	set32(&fid->icb.extent_location.logical_block_number, file_entry_rba);
 	set16(&fid->icb.extent_location.partition_reference_number, 0);
@@ -1627,7 +1627,7 @@ write_one_udf_directory(struct directory *dpnt, FILE *outfile)
 	ident_size = set_file_ident_desc(
 		buf,
 		base_sector,
-		0,
+		NULL,
 		1,
 		parent->self->udf_file_entry_sector - lba_udf_partition_start,
 		(parent == root) ? 0 : parent->self->udf_file_entry_sector);

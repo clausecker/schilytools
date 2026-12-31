@@ -139,7 +139,7 @@ scsidev_open(char *path)
 	cdr_defaults(&path, NULL, NULL, NULL, NULL);
 			/* path, debug, verboseopen */
 	scgp = scg_open(path, errstr, sizeof (errstr), 0, 0);
-	if (scgp == 0) {
+	if (scgp == NULL) {
 		errmsg(_("%s%sCannot open SCSI driver.\n"), errstr, errstr[0]?". ":"");
 		return (-1);
 	}

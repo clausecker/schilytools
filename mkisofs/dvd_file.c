@@ -175,14 +175,14 @@ DVDGetFileSet(char *dvd)
 	_dvd = DVDOpen(dvd);
 	if (!_dvd) {
 		errmsgno(EX_BAD, _("Can't open device '%s'.\n"), dvd);
-		return (0);
+		return (NULL);
 	}
 	vmg_ifo = ifoOpen(_dvd, 0);
 	if (!vmg_ifo) {
 		errmsgno(EX_BAD, _("Can't open VMG info for '%s'.\n"), dvd);
 		/* Close the DVD */
 		DVDClose(_dvd);
-		return (0);
+		return (NULL);
 	}
 
 	/* Check mount point */
@@ -194,7 +194,7 @@ DVDGetFileSet(char *dvd)
 	if (stat(temppoint, &fileinfo) < 0) {
 		/* If we can't stat the file, give up */
 		errmsg(_("Can't stat '%s'.\n"), temppoint);
-		return (0);
+		return (NULL);
 	}
 
 
@@ -254,7 +254,7 @@ DVDGetFileSet(char *dvd)
 	vmg_ifo_file = DVDOpenFile(_dvd, 0, DVD_READ_INFO_FILE);
 
 	/* Find the actual right size of VIDEO_TS.IFO when VOB is present */
-	if (vmg_vob_file != 0) {
+	if (vmg_vob_file != NULL) {
 		if (vmg_ifo->vmgi_mat->vmgi_last_sector + 1
 				< vmg_ifo->vmgi_mat->vmgm_vobs) {
 			ifo = vmg_ifo->vmgi_mat->vmgm_vobs;
@@ -263,13 +263,13 @@ DVDGetFileSet(char *dvd)
 		}
 	}
 
-	if ((vmg_vob_file == 0) && max_size_vmg < 2 * DVDFileSize(vmg_ifo_file)) {
+	if ((vmg_vob_file == NULL) && max_size_vmg < 2 * DVDFileSize(vmg_ifo_file)) {
 		errmsgno(EX_BAD, _("IFO is not of correct size aborting.\n"));
 		DVDFreeFileSetArrays(sector, title, title_sets_array,
 					sector_sets_array);
 		DVDFreeFileSet(title_set_info);
-		return (0);
-	} else if ((vmg_vob_file != 0) &&
+		return (NULL);
+	} else if ((vmg_vob_file != NULL) &&
 		    (max_size_vmg < ifo + DVDFileSize(vmg_ifo_file) +
 		    DVDFileSize(vmg_vob_file) ||
 		    max_size_vmg < 2 * DVDFileSize(vmg_ifo_file) +
@@ -278,11 +278,11 @@ DVDGetFileSet(char *dvd)
 		DVDFreeFileSetArrays(sector, title, title_sets_array,
 					sector_sets_array);
 		DVDFreeFileSet(title_set_info);
-		return (0);
+		return (NULL);
 	}
 
 	/* Find the actuall right size of VIDEO_TS.IFO */
-	if (vmg_vob_file == 0) {
+	if (vmg_vob_file == NULL) {
 		if (max_size_vmg > 2 * DVDFileSize(vmg_ifo_file)) {
 			ifo = max_size_vmg - DVDFileSize(vmg_ifo_file);
 		} else {
@@ -295,7 +295,7 @@ DVDGetFileSet(char *dvd)
 	title_set_info->title_set[0].pad_ifo = ifo - DVDFileSize(vmg_ifo_file);
 
 	/* Find the actuall right size of VIDEO_TS.VOB */
-	if (vmg_vob_file != 0) {
+	if (vmg_vob_file != NULL) {
 		menu_vob = max_size_vmg - ifo - DVDFileSize(vmg_ifo_file);
 		snprintf(temppoint, sizeof (temppoint),
 				"%s/VIDEO_TS/VIDEO_TS.VOB", mountpoint);
@@ -304,7 +304,7 @@ DVDGetFileSet(char *dvd)
 			DVDFreeFileSetArrays(sector, title, title_sets_array,
 						sector_sets_array);
 			DVDFreeFileSet(title_set_info);
-			return (0);
+			return (NULL);
 		}
 
 		title_set_info->title_set[0].realsize_menu = fileinfo.st_size;
@@ -337,7 +337,7 @@ DVDGetFileSet(char *dvd)
 		DVDFreeFileSetArrays(sector, title, title_sets_array,
 					sector_sets_array);
 		DVDFreeFileSet(title_set_info);
-		return (0);
+		return (NULL);
 	}
 
 	title_set_info->title_set[0].realsize_bup = fileinfo.st_size;
@@ -362,7 +362,7 @@ DVDGetFileSet(char *dvd)
 				DVDFreeFileSetArrays(sector, title,
 					title_sets_array, sector_sets_array);
 				DVDFreeFileSet(title_set_info);
-				return (0);
+				return (NULL);
 			}
 
 			snprintf(temppoint, sizeof (temppoint),
@@ -374,7 +374,7 @@ DVDGetFileSet(char *dvd)
 				DVDFreeFileSetArrays(sector, title,
 					title_sets_array, sector_sets_array);
 				DVDFreeFileSet(title_set_info);
-				return (0);
+				return (NULL);
 			}
 
 
@@ -418,9 +418,9 @@ DVDGetFileSet(char *dvd)
 				DVDFreeFileSetArrays(sector, title,
 					title_sets_array, sector_sets_array);
 				DVDFreeFileSet(title_set_info);
-				return (0);
-			} else if ((vts_title_file != 0) &&
-				    (vts_menu_file != 0) &&
+				return (NULL);
+			} else if ((vts_title_file != NULL) &&
+				    (vts_menu_file != NULL) &&
 				    (max_size_vts
 				    < 2 * DVDFileSize(vts_ifo_file) +
 				    DVDFileSize(vts_title_file) +
@@ -429,9 +429,9 @@ DVDGetFileSet(char *dvd)
 				DVDFreeFileSetArrays(sector, title,
 					title_sets_array, sector_sets_array);
 				DVDFreeFileSet(title_set_info);
-				return (0);
-			} else if ((vts_title_file != 0) &&
-				    (vts_menu_file == 0) &&
+				return (NULL);
+			} else if ((vts_title_file != NULL) &&
+				    (vts_menu_file == NULL) &&
 				    (max_size_vts
 				    < 2 * DVDFileSize(vts_ifo_file) +
 				    DVDFileSize(vts_title_file))) {
@@ -439,9 +439,9 @@ DVDGetFileSet(char *dvd)
 				DVDFreeFileSetArrays(sector, title,
 					title_sets_array, sector_sets_array);
 				DVDFreeFileSet(title_set_info);
-				return (0);
-			} else if ((vts_menu_file != 0) &&
-				    (vts_title_file == 0) &&
+				return (NULL);
+			} else if ((vts_menu_file != NULL) &&
+				    (vts_title_file == NULL) &&
 				    (max_size_vts
 				    < 2 * DVDFileSize(vts_ifo_file) +
 				    DVDFileSize(vts_menu_file))) {
@@ -449,18 +449,18 @@ DVDGetFileSet(char *dvd)
 				DVDFreeFileSetArrays(sector, title,
 					title_sets_array, sector_sets_array);
 				DVDFreeFileSet(title_set_info);
-				return (0);
+				return (NULL);
 			}
 
 
 			/* Find the actuall right size of VTS_XX_0.IFO */
-			if ((vts_title_file == 0) && (vts_menu_file == 0)) {
+			if ((vts_title_file == NULL) && (vts_menu_file == NULL)) {
 				if (max_size_vts > 2 * DVDFileSize(vts_ifo_file)) {
 					ifo = max_size_vts - DVDFileSize(vts_ifo_file);
 				} else {
 					ifo = vts_ifo->vtsi_mat->vtsi_last_sector + 1;
 				}
-			} else if (vts_title_file == 0) {
+			} else if (vts_title_file == NULL) {
 				if (vts_ifo->vtsi_mat->vtsi_last_sector + 1 <
 				    vts_ifo->vtsi_mat->vtstt_vobs) {
 					ifo = vmg_ifo->vtsi_mat->vtstt_vobs;
@@ -484,7 +484,7 @@ DVDGetFileSet(char *dvd)
 
 
 			/* Find the actuall right size of VTS_XX_0.VOB */
-			if (vts_menu_file != 0) {
+			if (vts_menu_file != NULL) {
 				if (vts_ifo->vtsi_mat->vtsm_vobs == 0)  {
 					/*
 					 * Apparently start sector 0 means that
@@ -499,15 +499,15 @@ DVDGetFileSet(char *dvd)
 						errmsgno(EX_BAD,
 							_("%s/VIDEO_TS/VTS_%02i_0.IFO appears to be corrupted.\n"),
 							mountpoint, counter+1);
-						return (0);
+						return (NULL);
 					}
-				} else if ((vts_title_file != 0) &&
+				} else if ((vts_title_file != NULL) &&
 					(vts_ifo->vtsi_mat->vtstt_vobs -
 					vts_ifo->vtsi_mat->vtsm_vobs >
 						DVDFileSize(vts_menu_file))) {
 					menu_vob = vts_ifo->vtsi_mat->vtstt_vobs -
 							vts_ifo->vtsi_mat->vtsm_vobs;
-				} else if (vts_title_file == 0) {
+				} else if (vts_title_file == NULL) {
 					menu_vob = max_size_vts
 						- DVDFileSize(vts_ifo_file)
 						- vts_ifo->vtsi_mat->vtsm_vobs;
@@ -524,7 +524,7 @@ DVDGetFileSet(char *dvd)
 						title_sets_array,
 						sector_sets_array);
 					DVDFreeFileSet(title_set_info);
-					return (0);
+					return (NULL);
 				}
 
 				snprintf(temppoint, sizeof (temppoint),
@@ -535,7 +535,7 @@ DVDGetFileSet(char *dvd)
 					DVDFreeFileSetArrays(sector, title,
 						title_sets_array, sector_sets_array);
 					DVDFreeFileSet(title_set_info);
-					return (0);
+					return (NULL);
 				}
 
 				title_set_info->title_set[counter + 1].realsize_menu = fileinfo.st_size;
@@ -552,7 +552,7 @@ DVDGetFileSet(char *dvd)
 
 			/* Find the actuall total size of VTS_XX_[1 to 9].VOB */
 
-			if (vts_title_file != 0) {
+			if (vts_title_file != NULL) {
 				title_vob = max_size_vts - ifo - menu_vob -
 					DVDFileSize(vts_ifo_file);
 				if (title_vob < DVDFileSize(vts_title_file)) {
@@ -563,7 +563,7 @@ DVDGetFileSet(char *dvd)
 						title_sets_array,
 						sector_sets_array);
 					DVDFreeFileSet(title_set_info);
-					return (0);
+					return (NULL);
 				}
 				/*
 				 * Find out how many vob files
@@ -611,7 +611,7 @@ DVDGetFileSet(char *dvd)
 				DVDFreeFileSetArrays(sector, title,
 					title_sets_array, sector_sets_array);
 				DVDFreeFileSet(title_set_info);
-				return (0);
+				return (NULL);
 			}
 
 			title_set_info->title_set[counter + 1].size_bup =
@@ -624,16 +624,16 @@ DVDGetFileSet(char *dvd)
 
 			/* Closing files */
 
-			if (vts_menu_file != 0) {
+			if (vts_menu_file != NULL) {
 				DVDCloseFile(vts_menu_file);
 			}
 
-			if (vts_title_file != 0) {
+			if (vts_title_file != NULL) {
 				DVDCloseFile(vts_title_file);
 			}
 
 
-			if (vts_ifo_file != 0) {
+			if (vts_ifo_file != NULL) {
 				DVDCloseFile(vts_ifo_file);
 			}
 
@@ -673,11 +673,11 @@ DVDGetFilePad(title_set_info_t *title_set_info, char *name)
 		return (0);
 	}
 	if (memcmp(name, "VIDEO_TS", 8) == 0) {
-		if (strstr(name, ".IFO") != 0) {
+		if (strstr(name, ".IFO") != NULL) {
 			return (title_set_info->title_set[0].pad_ifo);
-		} else if (strstr(name, ".VOB") != 0) {
+		} else if (strstr(name, ".VOB") != NULL) {
 			return (title_set_info->title_set[0].pad_menu);
-		} else if (strstr(name, ".BUP") != 0) {
+		} else if (strstr(name, ".BUP") != NULL) {
 			return (title_set_info->title_set[0].pad_bup);
 		} else {
 			return (0);
@@ -693,9 +693,9 @@ DVDGetFilePad(title_set_info_t *title_set_info, char *name)
 		if (title > title_set_info->num_titles) {
 			return (0);
 		} else {
-			if (strstr(name, ".IFO") != 0) {
+			if (strstr(name, ".IFO") != NULL) {
 				return (title_set_info->title_set[title].pad_ifo);
-			} else if (strstr(name, ".BUP") != 0) {
+			} else if (strstr(name, ".BUP") != NULL) {
 				return (title_set_info->title_set[title].pad_bup);
 			} else if (vob == 0) {
 				return (title_set_info->title_set[title].pad_menu);
