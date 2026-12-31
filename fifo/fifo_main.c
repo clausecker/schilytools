@@ -205,7 +205,7 @@ main(int ac, char *av[])
 	on_comerr((void (*)(int, void *))fifo_stats, NULL);
 	runfifo(ac, av);
 	if (pid != 0) {
-		wait(0);
+		wait(NULL);
 		fifo_stats();
 	} else {
 		exit(0);
