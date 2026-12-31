@@ -20371,7 +20371,7 @@ LIBS="$ac_save_LIBS"
 fi
 if eval "test \"`echo '$ac_cv_lib_'$ac_lib_var`\" = yes"; then
   echo "$ac_t""yes" 1>&6
-  lib_rt=""
+  lib_attr=""
 else
   echo "$ac_t""no" 1>&6
 echo $ac_n "checking for getxattr in -lattr""... $ac_c" 1>&6

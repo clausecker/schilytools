@@ -730,7 +730,7 @@ fi
 
 if test "$ac_cv_header_attr_xattr_h" = yes || test "$ac_cv_header_sys_xattr_h" = yes; then
   AC_CHECKING(for Linux flavor Extended Attribute support)
-  AC_CHECK_LIB(c, getxattr, lib_rt="",
+  AC_CHECK_LIB(c, getxattr, lib_attr="",
 	[AC_CHECK_LIB(attr, getxattr, lib_attr="-lattr")])
   ac_save_LIBS="$LIBS"
   LIBS="$LIBS $lib_attr"
