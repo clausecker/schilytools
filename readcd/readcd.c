@@ -489,7 +489,7 @@ main(int ac, char *av[])
 			scg_help(stderr);
 			exit(0);
 		}
-		if ((scgp = scg_open(dev, errstr, sizeof (errstr), debug, lverbose)) == (SCSI *)0) {
+		if ((scgp = scg_open(dev, errstr, sizeof (errstr), debug, lverbose)) == NULL) {
 			scg_openerr(errstr);
 			/* NOTREACHED */
 		}
@@ -950,15 +950,15 @@ doit(SCSI *scgp)
 		switch (i) {
 
 		case 5:		ovtime(scgp);		break;
-		case 11:	read_disk(scgp, 0);	break;
-		case 12:	write_disk(scgp, 0);	break;
+		case 11:	read_disk(scgp, NULL);	break;
+		case 12:	write_disk(scgp, NULL);	break;
 		case 15:	ra(scgp);		break;
 /*		case 16:	reada_disk(scgp, 0, 0);	break;*/
 		case 17:	readc2_disk(scgp, &params);	break;
 #ifdef	CLONE_WRITE
-		case 18:	readcd_disk(scgp, 0);	break;
-		case 19:	read_lin(scgp, 0);	break;
-		case 20:	read_ftoc(scgp, 0, FALSE);	break;
+		case 18:	readcd_disk(scgp, NULL);	break;
+		case 19:	read_lin(scgp, NULL);	break;
+		case 20:	read_ftoc(scgp, NULL, FALSE);	break;
 #endif
 		}
 	}
@@ -1643,7 +1643,7 @@ fread_2048(SCSI *scgp, rparm_t *rp, caddr_t bp, long addr, int cnt)
 		int	crc;
 
 		crc = crc_check((unsigned char *)p, MODE_1);
-		ret = do_decode_L2((unsigned char *)p, MODE_1, FALSE, 0);
+		ret = do_decode_L2((unsigned char *)p, MODE_1, FALSE, NULL);
 
 		if (ret < 0)
 			OK = FALSE;
