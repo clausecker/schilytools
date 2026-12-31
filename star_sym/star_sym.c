@@ -398,8 +398,8 @@ doscan(int ac, char **av)
 	fa.walkflags = WALK_CHDIR | WALK_PHYS;
 	fa.walkflags |= WALK_NOEXIT;
 
-	Tree = 0;
-	if (Tree == 0) {
+	Tree = NULL;
+	if (Tree == NULL) {
 		Tree = find_printnode();
 	} else if (!fa.found_action) {
 		Tree = find_addprint(Tree, &fa);
@@ -421,7 +421,7 @@ doscan(int ac, char **av)
 		}
 	}
 
-	find_timeinit(time(0));
+	find_timeinit(time(NULL));
 
 	walkstate.walkflags	= fa.walkflags;
 	walkstate.maxdepth	= fa.maxdepth;
