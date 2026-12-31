@@ -14,8 +14,8 @@ char *hfs_error = "no error";	/* static error string */
  * The MAC OS X linker does not grok "common" varaibles.
  * Make __roothandle a "data" variable.
  */
-hfsvol *hfs_mounts = 0;		/* linked list of mounted volumes */
-hfsvol *hfs_curvol = 0;		/* current volume */
+hfsvol *hfs_mounts = NULL;	/* linked list of mounted volumes */
+hfsvol *hfs_curvol = NULL;	/* current volume */
 #else
 hfsvol *hfs_mounts;		/* linked list of mounted volumes */
 hfsvol *hfs_curvol;		/* current volume */

@@ -324,7 +324,7 @@ l_readmdb(hfsvol *vol)
   ext->clump = mdb->drXTClpSiz;
   ext->flags = 0;
 
-  ext->prev = ext->next = 0;
+  ext->prev = ext->next = NULL;
 
   /* catalog pseudo-file structs */
 
@@ -361,7 +361,7 @@ l_readmdb(hfsvol *vol)
   cat->clump = mdb->drCTClpSiz;
   cat->flags = 0;
 
-  cat->prev = cat->next = 0;
+  cat->prev = cat->next = NULL;
 
   return 0;
 }
@@ -486,9 +486,9 @@ l_readvbm(hfsvol *vol)
   if (s2 > vbmsz)
 	vbmsz = s2;
   bp = ALLOC(block, vbmsz);
-  if (bp == 0)
+  if (bp == NULL)
     {
-      ERROR(ENOMEM, 0);
+      ERROR(ENOMEM, NULL);
       return -1;
     }
 
@@ -499,7 +499,7 @@ l_readvbm(hfsvol *vol)
       if (b_readlb(vol, vbmst++, bp++) < 0)
 	{
 	  FREE(vol->vbm);
-	  vol->vbm = 0;
+	  vol->vbm = NULL;
 
 	  return -1;
 	}

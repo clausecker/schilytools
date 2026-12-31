@@ -113,7 +113,7 @@ f_doblock(hfsfile *file, unsigned long number, block *bp,
     {
       ExtDataRec *extrec;
 
-      f_getptrs(file, 0, 0, &extrec);
+      f_getptrs(file, NULL, NULL, &extrec);
 
       fabn = file->fabn = 0;
       memcpy(file->ext, extrec, sizeof(ExtDataRec));
@@ -148,7 +148,7 @@ f_doblock(hfsfile *file, unsigned long number, block *bp,
 	  abnum -= num;
 	}
 
-      if (v_extsearch(file, fabn, &file->ext, 0) <= 0)
+      if (v_extsearch(file, fabn, &file->ext, NULL) <= 0)
 	return -1;
 
       file->fabn = fabn;
@@ -181,7 +181,7 @@ f_alloc(hfsfile *file)
 
   /* update the file's extents */
 
-  f_getptrs(file, 0, &pylen, &extrec);
+  f_getptrs(file, NULL, &pylen, &extrec);
 
   start  = file->fabn;
   end    = *pylen / vol->mdb.drAlBlkSiz;
@@ -274,7 +274,7 @@ f_alloc(hfsfile *file)
       if (file->fabn)
 	{
 	  if ((n.nnum == 0 &&
-	       v_extsearch(file, file->fabn, 0, &n) <= 0) ||
+	       v_extsearch(file, file->fabn, NULL, &n) <= 0) ||
 	      v_putextrec(&file->ext, &n) < 0)
 	    {
 	      v_freeblocks(vol, &blocks);
@@ -406,7 +406,7 @@ f_trunc(hfsfile *file)
       if (file->fabn)
 	{
 	  if (n.nnum == 0 &&
-	      v_extsearch(file, file->fabn, 0, &n) <= 0)
+	      v_extsearch(file, file->fabn, NULL, &n) <= 0)
 	    return -1;
 
 	  if (file->ext[0].xdrNumABlks)
@@ -458,7 +458,7 @@ f_flush(hfsfile *file)
 	  file->cat.u.fil.filRStBlk  = file->cat.u.fil.filRExtRec[0].xdrStABN;
 	  file->cat.u.fil.filClpSize = file->clump;
 
-	  if (v_catsearch(file->vol, file->parid, file->name, 0, 0, &n) <= 0 ||
+	  if (v_catsearch(file->vol, file->parid, file->name, NULL, NULL, &n) <= 0 ||
 	      v_putcatrec(&file->cat, &n) < 0)
 	    return -1;
 

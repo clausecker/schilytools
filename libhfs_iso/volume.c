@@ -51,11 +51,11 @@ v_catsearch(hfsvol *vol, long parid, char *name, CatDataRec *data,
   unsigned char *ptr;
   int found;
 
-  if (np == 0)
+  if (np == NULL)
     np = &n;
 
   r_makecatkey(&key, parid, name);
-  r_packcatkey(&key, pkey, 0);
+  r_packcatkey(&key, pkey, NULL);
 
   found = bt_search(&vol->cat, pkey, np);
   if (found <= 0)
@@ -90,11 +90,11 @@ v_extsearch(hfsfile *file, unsigned int fabn, ExtDataRec *data, node *np)
   unsigned char *ptr;
   int found;
 
-  if (np == 0)
+  if (np == NULL)
     np = &n;
 
   r_makeextkey(&key, file->fork, file->cat.u.fil.filFlNum, fabn);
-  r_packextkey(&key, pkey, 0);
+  r_packextkey(&key, pkey, NULL);
 
   /* in case bt_search() clobbers these */
 
@@ -128,10 +128,10 @@ v_getthread(hfsvol *vol, long id, CatDataRec *thread, node *np, int type)
   CatDataRec rec;
   int found;
 
-  if (thread == 0)
+  if (thread == NULL)
     thread = &rec;
 
-  found = v_catsearch(vol, id, "", thread, 0, np);
+  found = v_catsearch(vol, id, "", thread, NULL, np);
   if (found <= 0)
     return found;
 
@@ -304,7 +304,7 @@ v_resolve(hfsvol **vol, char *path, CatDataRec *data, long *parid,
 
   nptr = strchr(path, ':');
 
-  if (*path == ':' || nptr == 0)
+  if (*path == ':' || nptr == NULL)
     {
       dirid = (*vol)->cwd;  /* relative path */
 
@@ -313,7 +313,7 @@ v_resolve(hfsvol **vol, char *path, CatDataRec *data, long *parid,
 
       if (*path == 0)
 	{
-	  found = v_getdthread(*vol, dirid, data, 0);
+	  found = v_getdthread(*vol, dirid, data, NULL);
 	  if (found <= 0)
 	    return found;
 
@@ -332,7 +332,7 @@ v_resolve(hfsvol **vol, char *path, CatDataRec *data, long *parid,
 
       if (nptr - path > HFS_MAX_VLEN)
 	{
-	  ERROR(ENAMETOOLONG, 0);
+	  ERROR(ENAMETOOLONG, NULL);
 	  return -1;
 	}
 
@@ -355,7 +355,7 @@ v_resolve(hfsvol **vol, char *path, CatDataRec *data, long *parid,
 	{
 	  ++path;
 
-	  found = v_getdthread(*vol, dirid, data, 0);
+	  found = v_getdthread(*vol, dirid, data, NULL);
 	  if (found <= 0)
 	    return found;
 
@@ -364,7 +364,7 @@ v_resolve(hfsvol **vol, char *path, CatDataRec *data, long *parid,
 
       if (*path == 0)
 	{
-	  found = v_getdthread(*vol, dirid, data, 0);
+	  found = v_getdthread(*vol, dirid, data, NULL);
 	  if (found <= 0)
 	    return found;
 
@@ -381,7 +381,7 @@ v_resolve(hfsvol **vol, char *path, CatDataRec *data, long *parid,
 
       if (*path && *path != ':')
 	{
-	  ERROR(ENAMETOOLONG, 0);
+	  ERROR(ENAMETOOLONG, NULL);
 	  return -1;
 	}
 
@@ -452,9 +452,9 @@ v_destruct(hfsvol *vol)
 int
 v_getvol(hfsvol **vol)
 {
-  if (*vol == 0)
+  if (*vol == NULL)
     {
-      if (hfs_curvol == 0)
+      if (hfs_curvol == NULL)
 	{
 	  ERROR(EINVAL, "no volume is current");
 	  return -1;
@@ -529,9 +529,9 @@ v_adjvalence(hfsvol *vol, long parid, int isdir, int adj)
   else if (parid == HFS_CNID_ROOTPAR)
     return 0;
 
-  if (v_getdthread(vol, parid, &data, 0) <= 0 ||
+  if (v_getdthread(vol, parid, &data, NULL) <= 0 ||
       v_catsearch(vol, data.u.dthd.thdParID, data.u.dthd.thdCName,
-		  &data, 0, &n) <= 0 ||
+		  &data, NULL, &n) <= 0 ||
       data.cdrType != cdrDirRec)
     {
       ERROR(EIO, "can't find parent directory");
@@ -539,7 +539,7 @@ v_adjvalence(hfsvol *vol, long parid, int isdir, int adj)
     }
 
   data.u.dir.dirVal  += adj;
-  data.u.dir.dirMdDat = d_tomtime(time(0));
+  data.u.dir.dirMdDat = d_tomtime(time(NULL));
 
   return v_putcatrec(&data, &n);
 }
@@ -571,7 +571,7 @@ v_newfolder(hfsvol *vol, long parid, char *name)
   data.u.dir.dirFlags = 0;
   data.u.dir.dirVal   = 0;
   data.u.dir.dirDirID = id;
-  data.u.dir.dirCrDat = d_tomtime(time(0));
+  data.u.dir.dirCrDat = d_tomtime(time(NULL));
   data.u.dir.dirMdDat = data.u.dir.dirCrDat;
   data.u.dir.dirBkDat = 0;
 
@@ -637,7 +637,7 @@ v_scavenge(hfsvol *vol)
   node n;
   unsigned int pt, blks;
 
-  if (vbm == 0)
+  if (vbm == NULL)
     return 0;
 
   markexts(vbm, &vol->mdb.drXTExtRec);

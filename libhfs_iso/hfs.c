@@ -60,7 +60,7 @@ hfs_mount(char *path, int pnum, int flags)
 #ifndef APPLE_HYB
   struct stat dev;
 #endif
-  hfsvol *vol = 0;
+  hfsvol *vol = NULL;
 
 #ifndef APPLE_HYB
   /* see if the volume is already mounted */
@@ -91,13 +91,13 @@ hfs_mount(char *path, int pnum, int flags)
 	}
     }
 #endif /* APPLE_HYB */
-  if (vol == 0)
+  if (vol == NULL)
     {
       vol = ALLOC(hfsvol, 1);
-      if (vol == 0)
+      if (vol == NULL)
 	{
-	  ERROR(ENOMEM, 0);
-	  return 0;
+	  ERROR(ENOMEM, NULL);
+	  return NULL;
 	}
 
       vol->flags  = 0;
@@ -105,21 +105,21 @@ hfs_mount(char *path, int pnum, int flags)
       vol->vstart = 0;
       vol->vlen   = 0;
       vol->lpa    = 0;
-      vol->vbm    = 0;
+      vol->vbm    = NULL;
       vol->cwd    = HFS_CNID_ROOTDIR;
 
       vol->refs   = 0;
-      vol->files  = 0;
-      vol->dirs   = 0;
-      vol->prev   = 0;
-      vol->next   = 0;
+      vol->files  = NULL;
+      vol->dirs   = NULL;
+      vol->prev   = NULL;
+      vol->next   = NULL;
 
-      vol->ext.map     = 0;
+      vol->ext.map     = NULL;
       vol->ext.mapsz   = 0;
       vol->ext.flags   = 0;
       vol->ext.compare = r_compareextkeys;
 
-      vol->cat.map     = 0;
+      vol->cat.map     = NULL;
       vol->cat.mapsz   = 0;
       vol->cat.flags   = 0;
       vol->cat.compare = r_comparecatkeys;
@@ -161,7 +161,7 @@ hfs_mount(char *path, int pnum, int flags)
 
 	  v_destruct(vol);
 
-	  return 0;
+	  return NULL;
 	}
 #endif /* APPLE_HYB */
 
@@ -174,7 +174,7 @@ hfs_mount(char *path, int pnum, int flags)
 	  close(vol->fd);
 	  v_destruct(vol);
 #endif /* APPLE_HYB */
-	  return 0;
+	  return NULL;
 	}
 
       /* verify this is an HFS volume */
@@ -187,7 +187,7 @@ hfs_mount(char *path, int pnum, int flags)
 	  v_destruct(vol);
 
 	  ERROR(EINVAL, "not a Macintosh HFS volume");
-	  return 0;
+	  return NULL;
 	}
 
       /* do minimal consistency checks */
@@ -200,7 +200,7 @@ hfs_mount(char *path, int pnum, int flags)
 	  v_destruct(vol);
 
 	  ERROR(EINVAL, "bad volume allocation block size");
-	  return 0;
+	  return NULL;
 	}
 
       if (vol->vlen == 0)
@@ -217,7 +217,7 @@ hfs_mount(char *path, int pnum, int flags)
 	  close(vol->fd);
 #endif /* APPLE_HYB */
 	  v_destruct(vol);
-	  return 0;
+	  return NULL;
 	}
 
       if (! (vol->mdb.drAtrb & HFS_ATRB_UMOUNTED))
@@ -230,7 +230,7 @@ hfs_mount(char *path, int pnum, int flags)
 	      close(vol->fd);
 #endif /* APPLE_HYB */
 	      v_destruct(vol);
-	      return 0;
+	      return NULL;
 	    }
 	}
 
@@ -239,7 +239,7 @@ hfs_mount(char *path, int pnum, int flags)
       else
 	vol->mdb.drAtrb &= ~HFS_ATRB_HLOCKED;
 
-      vol->prev = 0;
+      vol->prev = NULL;
       vol->next = hfs_mounts;
 
       if (hfs_mounts)
@@ -385,7 +385,7 @@ hfs_umount(hfsvol *vol)
   if (vol == hfs_mounts)
     hfs_mounts = vol->next;
   if (vol == hfs_curvol)
-    hfs_curvol = 0;
+    hfs_curvol = NULL;
 
   v_destruct(vol);
 
@@ -416,7 +416,7 @@ hfs_getvol(char *name)
 {
   hfsvol *vol;
 
-  if (name == 0)
+  if (name == NULL)
     return hfs_curvol;
 
   for (vol = hfs_mounts; vol; vol = vol->next)
@@ -425,7 +425,7 @@ hfs_getvol(char *name)
 	return vol;
     }
 
-  return 0;
+  return NULL;
 }
 
 /*
@@ -501,10 +501,10 @@ hfs_format(char *path, int pnum, char *vname)
   vol.cwd    = HFS_CNID_ROOTDIR;
 
   vol.refs   = 0;
-  vol.files  = 0;
-  vol.dirs   = 0;
-  vol.prev   = 0;
-  vol.next   = 0;
+  vol.files  = NULL;
+  vol.dirs   = NULL;
+  vol.prev   = NULL;
+  vol.next   = NULL;
 
 #ifndef APPLE_HYB
   vol.fd = open(path, O_RDWR);
@@ -576,7 +576,7 @@ hfs_format(char *path, int pnum, char *vname)
   vbmsz = (vol.vlen / vol.lpa + 4095) / 4096;
 
   vol.mdb.drSigWord  = 0x4244;
-  vol.mdb.drCrDate   = d_tomtime(time(0));
+  vol.mdb.drCrDate   = d_tomtime(time(NULL));
   vol.mdb.drLsMod    = vol.mdb.drCrDate;
   vol.mdb.drAtrb     = 0;
   vol.mdb.drNmFls    = 0;
@@ -684,9 +684,9 @@ hfs_format(char *path, int pnum, char *vname)
   hce->hfs_map = ALLOC(unsigned char, ((hce->hfs_hdr_size + hce->hfs_map_size)
 			*HFS_BLOCKSZ));
 
-  if (hce->hfs_ce == 0 || hce->hfs_map == 0)
+  if (hce->hfs_ce == NULL || hce->hfs_map == NULL)
     {
-      ERROR(ENOMEM, 0);
+      ERROR(ENOMEM, NULL);
       result = -1;
     }
 
@@ -751,7 +751,7 @@ hfs_format(char *path, int pnum, char *vname)
   ext->f.clump = vol.mdb.drXTClpSiz;
   ext->f.flags = 0;
 
-  ext->f.prev = ext->f.next = 0;
+  ext->f.prev = ext->f.next = NULL;
 
   n_init(&ext->hdrnd, ext, ndHdrNode, 0);
 
@@ -776,11 +776,11 @@ hfs_format(char *path, int pnum, char *vname)
     ext->hdr.bthResv[i] = 0;
 
   map = ALLOC(char, HFS_MAP1SZ);
-  if (map == 0)
+  if (map == NULL)
     {
       if (result == 0)
 	{
-	  ERROR(ENOMEM, 0);
+	  ERROR(ENOMEM, NULL);
 	  result = -1;
 	}
     }
@@ -838,7 +838,7 @@ hfs_format(char *path, int pnum, char *vname)
   cat->f.clump = vol.mdb.drCTClpSiz;
   cat->f.flags = 0;
 
-  cat->f.prev = cat->f.next = 0;
+  cat->f.prev = cat->f.next = NULL;
 
   n_init(&cat->hdrnd, cat, ndHdrNode, 0);
 
@@ -863,11 +863,11 @@ hfs_format(char *path, int pnum, char *vname)
     cat->hdr.bthResv[i] = 0;
 
   map = ALLOC(char, HFS_MAP1SZ);
-  if (map == 0)
+  if (map == NULL)
     {
       if (result == 0)
 	{
-	  ERROR(ENOMEM, 0);
+	  ERROR(ENOMEM, NULL);
 	  result = -1;
 	}
     }
@@ -938,12 +938,12 @@ hfs_chdir(hfsvol *vol, char *path)
   CatDataRec data;
 
   if (v_getvol(&vol) < 0 ||
-      v_resolve(&vol, path, &data, 0, 0, 0) <= 0)
+      v_resolve(&vol, path, &data, NULL, NULL, NULL) <= 0)
     return -1;
 
   if (data.cdrType != cdrDirRec)
     {
-      ERROR(ENOTDIR, 0);
+      ERROR(ENOTDIR, NULL);
       return -1;
     }
 
@@ -980,7 +980,7 @@ hfs_setcwd(hfsvol *vol, long id)
 
   /* make sure the directory exists */
 
-  if (v_getdthread(vol, id, 0, 0) <= 0)
+  if (v_getdthread(vol, id, NULL, NULL) <= 0)
     return -1;
 
   vol->cwd = id;
@@ -998,7 +998,7 @@ hfs_dirinfo(hfsvol *vol, long *id, char *name)
   CatDataRec thread;
 
   if (v_getvol(&vol) < 0 ||
-      v_getdthread(vol, *id, &thread, 0) <= 0)
+      v_getdthread(vol, *id, &thread, NULL) <= 0)
     return -1;
 
   *id = thread.u.dthd.thdParID;
@@ -1022,13 +1022,13 @@ hfs_opendir(hfsvol *vol, char *path)
   unsigned char pkey[HFS_CATKEYLEN];
 
   if (v_getvol(&vol) < 0)
-    return 0;
+    return NULL;
 
   dir = ALLOC(hfsdir, 1);
-  if (dir == 0)
+  if (dir == NULL)
     {
-      ERROR(ENOMEM, 0);
-      return 0;
+      ERROR(ENOMEM, NULL);
+      return NULL;
     }
 
   dir->vol = vol;
@@ -1042,33 +1042,33 @@ hfs_opendir(hfsvol *vol, char *path)
     }
   else
     {
-      if (v_resolve(&vol, path, &data, 0, 0, 0) <= 0)
+      if (v_resolve(&vol, path, &data, NULL, NULL, NULL) <= 0)
 	{
 	  FREE(dir);
-	  return 0;
+	  return NULL;
 	}
 
       if (data.cdrType != cdrDirRec)
 	{
 	  FREE(dir);
-	  ERROR(ENOTDIR, 0);
-	  return 0;
+	  ERROR(ENOTDIR, NULL);
+	  return NULL;
 	}
 
       dir->dirid = data.u.dir.dirDirID;
-      dir->vptr  = 0;
+      dir->vptr  = NULL;
 
       r_makecatkey(&key, dir->dirid, "");
-      r_packcatkey(&key, pkey, 0);
+      r_packcatkey(&key, pkey, NULL);
 
       if (bt_search(&vol->cat, pkey, &dir->n) <= 0)
 	{
 	  FREE(dir);
-	  return 0;
+	  return NULL;
 	}
     }
 
-  dir->prev = 0;
+  dir->prev = NULL;
   dir->next = vol->dirs;
 
   if (vol->dirs)
@@ -1101,15 +1101,15 @@ hfs_readdir(hfsdir *dir, hfsdirent *ent)
 	    break;
 	}
 
-      if (vol == 0)
+      if (vol == NULL)
 	{
 	  ERROR(ENOENT, "no more entries");
 	  return -1;
 	}
 
-      if (v_getdthread(vol, HFS_CNID_ROOTDIR, &data, 0) <= 0 ||
+      if (v_getdthread(vol, HFS_CNID_ROOTDIR, &data, NULL) <= 0 ||
 	  v_catsearch(vol, HFS_CNID_ROOTPAR, data.u.dthd.thdCName,
-		      &data, cname, 0) < 0)
+		      &data, cname, NULL) < 0)
 	return -1;
 
       r_unpackdirent(HFS_CNID_ROOTPAR, cname, &data, ent);
@@ -1214,26 +1214,26 @@ hfs_open(hfsvol *vol, char *path)
   hfsfile *file;
 
   if (v_getvol(&vol) < 0)
-    return 0;
+    return NULL;
 
   file = ALLOC(hfsfile, 1);
-  if (file == 0)
+  if (file == NULL)
     {
-      ERROR(ENOMEM, 0);
-      return 0;
+      ERROR(ENOMEM, NULL);
+      return NULL;
     }
 
-  if (v_resolve(&vol, path, &file->cat, &file->parid, file->name, 0) <= 0)
+  if (v_resolve(&vol, path, &file->cat, &file->parid, file->name, NULL) <= 0)
     {
       FREE(file);
-      return 0;
+      return NULL;
     }
 
   if (file->cat.cdrType != cdrFilRec)
     {
       FREE(file);
-      ERROR(EISDIR, 0);
-      return 0;
+      ERROR(EISDIR, NULL);
+      return NULL;
     }
 
   file->vol   = vol;
@@ -1242,7 +1242,7 @@ hfs_open(hfsvol *vol, char *path)
 
   f_selectfork(file, 0);
 
-  file->prev = 0;
+  file->prev = NULL;
   file->next = vol->files;
 
   if (vol->files)
@@ -1291,7 +1291,7 @@ hfs_read(hfsfile *file, void *buf, unsigned long len)
   unsigned long *lglen, count;
   unsigned char *ptr = buf;
 
-  f_getptrs(file, &lglen, 0, 0);
+  f_getptrs(file, &lglen, NULL, NULL);
 
   if (file->pos + len > *lglen)
     len = *lglen - file->pos;
@@ -1334,11 +1334,11 @@ hfs_write(hfsfile *file, void *buf, unsigned long len)
 
   if (file->vol->flags & HFS_READONLY)
     {
-      ERROR(EROFS, 0);
+      ERROR(EROFS, NULL);
       return -1;
     }
 
-  f_getptrs(file, &lglen, &pylen, 0);
+  f_getptrs(file, &lglen, &pylen, NULL);
 
   count = len;
 
@@ -1346,7 +1346,7 @@ hfs_write(hfsfile *file, void *buf, unsigned long len)
 
   if (count)
     {
-      file->cat.u.fil.filMdDat = d_tomtime(time(0));
+      file->cat.u.fil.filMdDat = d_tomtime(time(NULL));
       file->flags |= HFS_UPDATE_CATREC;
     }
 
@@ -1403,19 +1403,19 @@ hfs_truncate(hfsfile *file, unsigned long len)
 {
   unsigned long *lglen;
 
-  f_getptrs(file, &lglen, 0, 0);
+  f_getptrs(file, &lglen, NULL, NULL);
 
   if (*lglen > len)
     {
       if (file->vol->flags & HFS_READONLY)
 	{
-	  ERROR(EROFS, 0);
+	  ERROR(EROFS, NULL);
 	  return -1;
 	}
 
       *lglen = len;
 
-      file->cat.u.fil.filMdDat = d_tomtime(time(0));
+      file->cat.u.fil.filMdDat = d_tomtime(time(NULL));
       file->flags |= HFS_UPDATE_CATREC;
 
       if (file->pos > len)
@@ -1435,7 +1435,7 @@ hfs_lseek(hfsfile *file, long offset, int from)
   unsigned long *lglen;
   long newpos;
 
-  f_getptrs(file, &lglen, 0, 0);
+  f_getptrs(file, &lglen, NULL, NULL);
 
   switch (from)
     {
@@ -1452,7 +1452,7 @@ hfs_lseek(hfsfile *file, long offset, int from)
       break;
 
     default:
-      ERROR(EINVAL, 0);
+      ERROR(EINVAL, NULL);
       return -1;
     }
 
@@ -1531,7 +1531,7 @@ hfs_stat(hfsvol *vol, char *path, hfsdirent *ent)
   char name[HFS_MAX_FLEN + 1];
 
   if (v_getvol(&vol) < 0 ||
-      v_resolve(&vol, path, &data, &parid, name, 0) <= 0)
+      v_resolve(&vol, path, &data, &parid, name, NULL) <= 0)
     return -1;
 
   r_unpackdirent(parid, name, &data, ent);
@@ -1562,12 +1562,12 @@ hfs_setattr(hfsvol *vol, char *path, hfsdirent *ent)
   node n;
 
   if (v_getvol(&vol) < 0 ||
-      v_resolve(&vol, path, &data, 0, 0, &n) <= 0)
+      v_resolve(&vol, path, &data, NULL, NULL, &n) <= 0)
     return -1;
 
   if (vol->flags & HFS_READONLY)
     {
-      ERROR(EROFS, 0);
+      ERROR(EROFS, NULL);
       return -1;
     }
 
@@ -1588,7 +1588,7 @@ hfs_fsetattr(hfsfile *file, hfsdirent *ent)
 {
   if (file->vol->flags & HFS_READONLY)
     {
-      ERROR(EROFS, 0);
+      ERROR(EROFS, NULL);
       return -1;
     }
 
@@ -1614,24 +1614,24 @@ hfs_mkdir(hfsvol *vol, char *path)
   if (v_getvol(&vol) < 0)
     return -1;
 
-  found = v_resolve(&vol, path, &data, &parid, name, 0);
+  found = v_resolve(&vol, path, &data, &parid, name, NULL);
   if (found < 0 || parid == 0)
     return -1;
   else if (found)
     {
-      ERROR(EEXIST, 0);
+      ERROR(EEXIST, NULL);
       return -1;
     }
 
   if (parid == HFS_CNID_ROOTPAR)
     {
-      ERROR(EINVAL, 0);
+      ERROR(EINVAL, NULL);
       return -1;
     }
 
   if (vol->flags & HFS_READONLY)
     {
-      ERROR(EROFS, 0);
+      ERROR(EROFS, NULL);
       return -1;
     }
 
@@ -1655,37 +1655,37 @@ hfs_rmdir(hfsvol *vol, char *path)
   unsigned char pkey[HFS_CATKEYLEN];
 
   if (v_getvol(&vol) < 0 ||
-      v_resolve(&vol, path, &data, &parid, name, 0) <= 0)
+      v_resolve(&vol, path, &data, &parid, name, NULL) <= 0)
     return -1;
 
   if (data.cdrType != cdrDirRec)
     {
-      ERROR(ENOTDIR, 0);
+      ERROR(ENOTDIR, NULL);
       return -1;
     }
 
   if (data.u.dir.dirVal != 0)
     {
-      ERROR(ENOTEMPTY, 0);
+      ERROR(ENOTEMPTY, NULL);
       return -1;
     }
 
   if (parid == HFS_CNID_ROOTPAR)
     {
-      ERROR(EINVAL, 0);
+      ERROR(EINVAL, NULL);
       return -1;
     }
 
   if (vol->flags & HFS_READONLY)
     {
-      ERROR(EROFS, 0);
+      ERROR(EROFS, NULL);
       return -1;
     }
 
   /* delete directory record */
 
   r_makecatkey(&key, parid, name);
-  r_packcatkey(&key, pkey, 0);
+  r_packcatkey(&key, pkey, NULL);
 
   if (bt_delete(&vol->cat, pkey) < 0)
     return -1;
@@ -1693,7 +1693,7 @@ hfs_rmdir(hfsvol *vol, char *path)
   /* delete thread record */
 
   r_makecatkey(&key, data.u.dir.dirDirID, "");
-  r_packcatkey(&key, pkey, 0);
+  r_packcatkey(&key, pkey, NULL);
 
   if (bt_delete(&vol->cat, pkey) < 0 ||
       v_adjvalence(vol, parid, 1, -1) < 0)
@@ -1719,24 +1719,24 @@ hfs_create(hfsvol *vol, char *path, char *type, char *creator)
   if (v_getvol(&vol) < 0)
     return -1;
 
-  found = v_resolve(&vol, path, &data, &parid, name, 0);
+  found = v_resolve(&vol, path, &data, &parid, name, NULL);
   if (found < 0 || parid == 0)
     return -1;
   else if (found)
     {
-      ERROR(EEXIST, 0);
+      ERROR(EEXIST, NULL);
       return -1;
     }
 
   if (parid == HFS_CNID_ROOTPAR)
     {
-      ERROR(EINVAL, 0);
+      ERROR(EINVAL, NULL);
       return -1;
     }
 
   if (vol->flags & HFS_READONLY)
     {
-      ERROR(EROFS, 0);
+      ERROR(EROFS, NULL);
       return -1;
     }
 
@@ -1768,7 +1768,7 @@ hfs_create(hfsvol *vol, char *path, char *type, char *creator)
   data.u.fil.filRStBlk = 0;
   data.u.fil.filRLgLen = 0;
   data.u.fil.filRPyLen = 0;
-  data.u.fil.filCrDat  = d_tomtime(time(0));
+  data.u.fil.filCrDat  = d_tomtime(time(NULL));
   data.u.fil.filMdDat  = data.u.fil.filCrDat;
   data.u.fil.filBkDat  = 0;
 
@@ -1811,24 +1811,24 @@ hfs_delete(hfsvol *vol, char *path)
   int found;
 
   if (v_getvol(&vol) < 0 ||
-      v_resolve(&vol, path, &file.cat, &file.parid, file.name, 0) <= 0)
+      v_resolve(&vol, path, &file.cat, &file.parid, file.name, NULL) <= 0)
     return -1;
 
   if (file.cat.cdrType != cdrFilRec)
     {
-      ERROR(EISDIR, 0);
+      ERROR(EISDIR, NULL);
       return -1;
     }
 
   if (file.parid == HFS_CNID_ROOTPAR)
     {
-      ERROR(EINVAL, 0);
+      ERROR(EINVAL, NULL);
       return -1;
     }
 
   if (vol->flags & HFS_READONLY)
     {
-      ERROR(EROFS, 0);
+      ERROR(EROFS, NULL);
       return -1;
     }
 
@@ -1851,7 +1851,7 @@ hfs_delete(hfsvol *vol, char *path)
   /* delete file record */
 
   r_makecatkey(&key, file.parid, file.name);
-  r_packcatkey(&key, pkey, 0);
+  r_packcatkey(&key, pkey, NULL);
 
   if (bt_delete(&vol->cat, pkey) < 0 ||
       v_adjvalence(vol, file.parid, 0, -1) < 0)
@@ -1859,14 +1859,14 @@ hfs_delete(hfsvol *vol, char *path)
 
   /* delete file thread, if any */
 
-  found = v_getfthread(vol, file.cat.u.fil.filFlNum, 0, 0);
+  found = v_getfthread(vol, file.cat.u.fil.filFlNum, NULL, NULL);
   if (found < 0)
     return -1;
 
   if (found)
     {
       r_makecatkey(&key, file.cat.u.fil.filFlNum, "");
-      r_packcatkey(&key, pkey, 0);
+      r_packcatkey(&key, pkey, NULL);
 
       if (bt_delete(&vol->cat, pkey) < 0)
 	return -1;
@@ -1892,13 +1892,13 @@ hfs_rename(hfsvol *vol, char *srcpath, char *dstpath)
   node n;
 
   if (v_getvol(&vol) < 0 ||
-      v_resolve(&vol, srcpath, &src, &srcid, srcname, 0) <= 0)
+      v_resolve(&vol, srcpath, &src, &srcid, srcname, NULL) <= 0)
     return -1;
 
   isdir  = (src.cdrType == cdrDirRec);
   srcvol = vol;
 
-  found = v_resolve(&vol, dstpath, &dst, &dstid, dstname, 0);
+  found = v_resolve(&vol, dstpath, &dst, &dstid, dstname, NULL);
   if (found < 0)
     return -1;
 
@@ -1921,7 +1921,7 @@ hfs_rename(hfsvol *vol, char *srcpath, char *dstpath)
       dstid = dst.u.dir.dirDirID;
       strcpy(dstname, srcname);
 
-      found = v_catsearch(vol, dstid, dstname, 0, 0, 0);
+      found = v_catsearch(vol, dstid, dstname, NULL, NULL, NULL);
       if (found < 0)
 	return -1;
     }
@@ -1933,7 +1933,7 @@ hfs_rename(hfsvol *vol, char *srcpath, char *dstpath)
       char *ptr;
 
       ptr = strrchr(dstpath, ':');
-      if (ptr == 0)
+      if (ptr == NULL)
 	ptr = dstpath;
       else
 	++ptr;
@@ -1981,14 +1981,14 @@ hfs_rename(hfsvol *vol, char *srcpath, char *dstpath)
 	      return -1;
 	    }
 
-	  if (v_getdthread(vol, id, &dst, 0) <= 0)
+	  if (v_getdthread(vol, id, &dst, NULL) <= 0)
 	    return -1;
 	}
     }
 
   if (vol->flags & HFS_READONLY)
     {
-      ERROR(EROFS, 0);
+      ERROR(EROFS, NULL);
       return -1;
     }
 
@@ -1998,7 +1998,7 @@ hfs_rename(hfsvol *vol, char *srcpath, char *dstpath)
     {
       if (strlen(dstname) > HFS_MAX_VLEN)
 	{
-	  ERROR(ENAMETOOLONG, 0);
+	  ERROR(ENAMETOOLONG, NULL);
 	  return -1;
 	}
 
@@ -2009,7 +2009,7 @@ hfs_rename(hfsvol *vol, char *srcpath, char *dstpath)
   /* remove source record */
 
   r_makecatkey(&key, srcid, srcname);
-  r_packcatkey(&key, record, 0);
+  r_packcatkey(&key, record, NULL);
 
   if (bt_delete(&vol->cat, record) < 0)
     return -1;

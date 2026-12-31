@@ -468,7 +468,7 @@ n_delete(node *np, unsigned char *record, int *flag)
     {
       /* special case: first record changed; update parent record key */
 
-      n_index(np->bt, HFS_NODEREC(*np, 0), np->nnum, record, 0);
+      n_index(np->bt, HFS_NODEREC(*np, 0), np->nnum, record, NULL);
       *flag = 1;
     }
 

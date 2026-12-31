@@ -28,13 +28,13 @@
 
 # define SIZE(type, n)		((size_t) (sizeof(type) * (n)))
 # define ALLOC(type, n)		((type *) calloc(sizeof(type), n))
-# define ALLOCX(type, n)	((n) ? ALLOC(type, n) : (type *) 0)
+# define ALLOCX(type, n)	((n) ? ALLOC(type, n) : (type *) NULL)
 # define FREE(ptr)		{if (ptr) free(ptr) ;}
 
 # define REALLOC(ptr, type, n)  \
     ((type *) ((ptr) ? realloc(ptr, SIZE(type, n)) : malloc(SIZE(type, n))))
 # define REALLOCX(ptr, type, n)  \
-    ((n) ? REALLOC(type, n) : (FREE(ptr), (type *) 0))
+    ((n) ? REALLOC(type, n) : (FREE(ptr), (type *) NULL))
 
 # define BMTST(bm, num)  \
   (((char *) (bm))[(num) >> 3] & (0x80 >> ((num) & 0x07)))

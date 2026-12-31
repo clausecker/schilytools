@@ -206,7 +206,7 @@ b_writeab(hfsvol *vol, unsigned int anum, unsigned int idx, block *bp)
     }
 
   vol->mdb.drAtrb &= ~HFS_ATRB_UMOUNTED;
-  vol->mdb.drLsMod = d_tomtime(time(0));
+  vol->mdb.drLsMod = d_tomtime(time(NULL));
   ++vol->mdb.drWrCnt;
 
   vol->flags |= HFS_UPDATE_MDB;

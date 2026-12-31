@@ -204,9 +204,9 @@ bt_readhdr(btree *bt)
   /* don't set bt->map until we're done, since getnode() checks it */
 
   map = ALLOC(char, HFS_MAP1SZ);
-  if (map == 0)
+  if (map == NULL)
     {
-      ERROR(ENOMEM, 0);
+      ERROR(ENOMEM, NULL);
       return -1;
     }
 
@@ -242,10 +242,10 @@ bt_readhdr(btree *bt)
 	}
 
       newmap = REALLOC(map, char, bt->mapsz + HFS_MAPXSZ);
-      if (newmap == 0)
+      if (newmap == NULL)
 	{
 	  FREE(map);
-	  ERROR(ENOMEM, 0);
+	  ERROR(ENOMEM, NULL);
 	  return -1;
 	}
       map = newmap;
@@ -391,9 +391,9 @@ bt_space(btree *bt, unsigned int nrecs)
       /* extend tree map */
 
       newmap = REALLOC(bt->map, char, bt->mapsz + HFS_MAPXSZ);
-      if (newmap == 0)
+      if (newmap == NULL)
 	{
-	  ERROR(ENOMEM, 0);
+	  ERROR(ENOMEM, NULL);
 	  return -1;
 	}
 
@@ -481,7 +481,7 @@ bt_insertx(node *np, unsigned char *record, int *reclen)
 
       if (np->rnum < 0)
 	{
-	  n_index(np->bt, HFS_NODEREC(child, 0), child.nnum, rec, 0);
+	  n_index(np->bt, HFS_NODEREC(child, 0), child.nnum, rec, NULL);
 	  if (*reclen == 0)
 	    return bt_putnode(np);
 	}
@@ -610,7 +610,7 @@ bt_deletex(node *np, unsigned char *key, unsigned char *record, int *flag)
 
 	  if (np->rnum == 0)
 	    {
-	      n_index(np->bt, HFS_NODEREC(*np, 0), np->nnum, record, 0);
+	      n_index(np->bt, HFS_NODEREC(*np, 0), np->nnum, record, NULL);
 	      *flag = 1;
 	    }
 
@@ -701,7 +701,7 @@ bt_search(btree *bt, unsigned char *key, node *np)
 
   if (np->nnum == 0)
     {
-      ERROR(ENOENT, 0);
+      ERROR(ENOENT, NULL);
       return 0;
     }
 
@@ -720,7 +720,7 @@ bt_search(btree *bt, unsigned char *key, node *np)
 	case ndIndxNode:
 	  if (np->rnum < 0)
 	    {
-	      ERROR(ENOENT, 0);
+	      ERROR(ENOENT, NULL);
 	      return 0;
 	    }
 
@@ -730,7 +730,7 @@ bt_search(btree *bt, unsigned char *key, node *np)
 
 	case ndLeafNode:
 	  if (! found)
-	    ERROR(ENOENT, 0);
+	    ERROR(ENOENT, NULL);
 
 	  return found;
 
