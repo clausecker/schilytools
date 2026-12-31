@@ -53,13 +53,13 @@ setinput(FILE *f)
 {
 	if (rawstrm == NULL)
 		rawstrm = mkfstream(f,
-				(fstr_fun)0, readchar, (fstr_efun)berror);
+				NULL, readchar, (fstr_efun)berror);
 	else
 		f = fssetfile(rawstrm, f);
 
 	if (instrm == NULL)			/* Pfusch in sgetc */
 		instrm = mkfstream((FILE *)rawstrm,
-				NULL, (fstr_rfun)0, (fstr_efun)berror);
+				NULL, NULL, (fstr_efun)berror);
 	return (f);
 }
 
