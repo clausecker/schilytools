@@ -116,7 +116,7 @@ AC_CHECK_HEADERS(bsd/dev/scsireg.h)
 dnl Check for HP-UX sys/bsdtty.h (needed for TIOCGPGRP)
 AC_CHECK_HEADERS(sys/bsdtty.h)
 dnl Check for Linux kernel definitions
-AC_CHECK_HEADERS(scsi/scsi.h scsi/sg.h linux/scsi.h linux.sg.h)
+AC_CHECK_HEADERS(scsi/scsi.h scsi/sg.h linux/scsi.h linux/sg.h)
 AC_CHECK_HEADERS(linux/types.h linux/gfp.h asm/types.h)
 AC_CHECK_HEADERS(sys/capability.h)
 AC_CHECK_HEADERS(selinux/selinux.h)
