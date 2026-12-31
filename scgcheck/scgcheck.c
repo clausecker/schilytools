@@ -416,7 +416,7 @@ doopen(char *sdevname)
 	SCSI	*scgp;
 	char	errstr[128];
 
-	if ((scgp = scg_open(sdevname, errstr, sizeof (errstr), debug, lverbose)) == (SCSI *)0) {
+	if ((scgp = scg_open(sdevname, errstr, sizeof (errstr), debug, lverbose)) == NULL) {
 		errmsg(_("%s%sCannot open SCSI driver.\n"), errstr, errstr[0]?". ":"");
 		fprintf(logfile, _("%s. %s%sCannot open SCSI driver.\n"),
 			errmsgstr(geterrno()), errstr, errstr[0]?". ":"");
@@ -448,13 +448,13 @@ checkversion(SCSI *scgp)
 	 * Warning: If you modify this section of code, you must
 	 * change the name of the program.
 	 */
-	vers = scg_version(0, SCG_VERSION);
-	auth = scg_version(0, SCG_AUTHOR);
+	vers = scg_version(NULL, SCG_VERSION);
+	auth = scg_version(NULL, SCG_AUTHOR);
 	chkprint(_("Using libscg version '%s-%s'\n"), auth, vers);
-	if (auth == 0 || strcmp("schily", auth) != 0) {
+	if (auth == NULL || strcmp("schily", auth) != 0) {
 		errmsgno(EX_BAD,
 		_("Warning: using inofficial version of libscg (%s-%s '%s').\n"),
-			auth, vers, scg_version(0, SCG_SCCS_ID));
+			auth, vers, scg_version(NULL, SCG_SCCS_ID));
 	}
 
 	vers = scg_version(scgp, SCG_VERSION);
@@ -462,7 +462,7 @@ checkversion(SCSI *scgp)
 	if (lverbose > 1)
 		error(_("Using libscg transport code version '%s-%s'\n"), auth, vers);
 	fprintf(logfile, _("Using libscg transport code version '%s-%s'\n"), auth, vers);
-	if (auth == 0 || strcmp("schily", auth) != 0) {
+	if (auth == NULL || strcmp("schily", auth) != 0) {
 		errmsgno(EX_BAD,
 		_("Warning: using inofficial libscg transport code version (%s-%s '%s').\n"),
 			auth, vers, scg_version(scgp, SCG_SCCS_ID));
@@ -477,7 +477,7 @@ checkversion(SCSI *scgp)
 	if (lverbose > 1 && vers && auth)
 		error(_("Using remote transport code version '%s-%s'\n"), auth, vers);
 
-	if (auth != 0 && strcmp("schily", auth) != 0) {
+	if (auth != NULL && strcmp("schily", auth) != 0) {
 		errmsgno(EX_BAD,
 		_("Warning: using inofficial remote transport code version (%s-%s '%s').\n"),
 			auth, vers, scg_version(scgp, SCG_RSCCS_ID));
