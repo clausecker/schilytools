@@ -439,8 +439,8 @@
 #undef HAVE_PROC_PIDPATH	/* proc_pidpath() is present in libc */
 #undef HAVE_GETAUXVAL		/* getauxval() is present in libc (Linux) */
 #undef HAVE_ELF_AUX_INFO	/* elf_aux_info() is present in libc (FreeBSD) */
-#undef HAVE_VAR_PROGNAME	/* extern char *__progname is present in libc */
-#undef HAVE_VAR_PROGNAME_FULL	/* extern char *__progname_full is present in libc */
+#undef HAVE_VAR___PROGNAME	/* extern char *__progname is present in libc */
+#undef HAVE_VAR___PROGNAME_FULL	/* extern char *__progname_full is present in libc */
 #undef HAVE_GETLOADAVG		/* getloadavg() is present in libc */
 #undef HAVE_ALLOCA		/* alloca() is present (else use malloc())*/
 #undef HAVE_REALLOC_NULL	/* realloc() implements realloc(NULL, size) */
