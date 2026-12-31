@@ -1263,7 +1263,7 @@ checkgoto(char *tname, char *ent, char *cm, int col, int line)
 		BOOL	out_tty = isatty(STDOUT_FILENO);
 		BOOL	hadbad = FALSE;
 
-	if (p == 0) {
+	if (p == NULL) {
 badfmt:
 		/*
 		 * Be compatible to 'vi' in case of bad format.
@@ -1752,7 +1752,7 @@ read_names(char *fname, BOOL do_tc, BOOL obsolete_last)
 				++p;
 				p = strchr(p, '|');
 			}
-			if (p == 0)
+			if (p == NULL)
 				p = strchr(tbuf, ':');
 			if (p) {
 				int amt = p - tbuf;
