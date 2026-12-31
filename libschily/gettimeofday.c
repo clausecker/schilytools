@@ -45,7 +45,7 @@ gettimeofday(struct timeval *tp,
 	FILETIME	ft;
 	Int64_t		T;
 
-	if (tp == 0)
+	if (tp == NULL)
 		return (0);
 
 	GetSystemTimeAsFileTime(&ft);	/* 100ns time since 1601 */
@@ -74,7 +74,7 @@ gettimeofday(struct timeval *tp,
 {
 	time_t	t;
 
-	if (tp == 0)
+	if (tp == NULL)
 		return (0);
 
 	(void) time(&t);

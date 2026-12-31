@@ -106,7 +106,7 @@
 	while (lstate < lsp) {			\
 		if (*lstate++ == ln) {		\
 			ret = lsp;		\
-			lsp = 0;		\
+			lsp = NULL;		\
 			break;			\
 		}				\
 	}					\

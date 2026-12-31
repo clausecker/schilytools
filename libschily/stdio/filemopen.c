@@ -31,5 +31,5 @@ filemopen(const char *name, const char *mode, mode_t cmode)
 	if ((ret = open(name, omode, cmode)) < 0)
 		return ((FILE *)NULL);
 
-	return (_fcons((FILE *)0, ret, flag | FI_CLOSE));
+	return (_fcons(NULL, ret, flag | FI_CLOSE));
 }

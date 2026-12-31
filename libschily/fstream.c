@@ -76,7 +76,7 @@ mkfstream(FILE *f,		/* The "file" parameter may be a fstream * */
 	fsp->fstr_pushed = NULL;
 	fsp->fstr_func = sfun;
 	fsp->fstr_rfunc = rfun;
-	fsp->fstr_auxp = 0;
+	fsp->fstr_auxp = NULL;
 	return (fsp);
 }
 
@@ -86,7 +86,7 @@ mkfstream(FILE *f,		/* The "file" parameter may be a fstream * */
 EXPORT fstream *
 fspush(fstream *fsp, fstr_efun efun) /* efun: error function used by this func */
 {
-	fstream	*new = mkfstream(NULL, (fstr_fun)0, (fstr_rfun)0, efun);
+	fstream	*new = mkfstream(NULL, NULL, NULL, efun);
 
 	if (new == NULL)
 		return (new);
@@ -161,7 +161,7 @@ fsgetc(register fstream *fsp)
 	 * If our buffer is non-empty, "read" from the buffer.
 	 */
 	while (*fsp->fstr_bp == '\0') {			/* buffer is empty  */
-		if (fsp->fstr_func != (fstr_fun)0) {	/* call function    */
+		if (fsp->fstr_func != NULL) {		/* call function    */
 			int	ret;
 
 			/*
@@ -181,7 +181,7 @@ fsgetc(register fstream *fsp)
 #ifdef DEBUG
 			printf("read character from file at %06x\n", fsp->fstr_file);
 #endif
-			if (fsp->fstr_rfunc != (fstr_rfun)0)
+			if (fsp->fstr_rfunc != NULL)
 				return ((*fsp->fstr_rfunc)(fsp));
 			return (EOF);
 		}

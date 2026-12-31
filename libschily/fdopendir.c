@@ -51,7 +51,7 @@ EXPORT DIR *
 fdopendir(int fd)
 {
 	int	n;
-	DIR	*ret = 0;
+	DIR	*ret = NULL;
 	char	buf[PATH_MAX];
 	char	*proc_name;
 	struct save_wd save_wd;

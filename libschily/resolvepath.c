@@ -222,7 +222,7 @@ register 	char	*e;
 			if (bx == NULL)
 				return (-1);
 #endif
-			strcatl(bx, buf, lname, (char *)0);
+			strcatl(bx, buf, lname, (char *)NULL);
 			/*
 			 * Check whether we are in a symlink loop.
 			 * This is when the path does not change or when

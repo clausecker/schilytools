@@ -31,7 +31,7 @@ wcschr(register const wchar_t *s, register wchar_t c)
 		if (*s == c)
 			return ((wchar_t *)s);
 	} while (*s++ != '\0');
-	return (0);
+	return (NULL);
 }
 
 #endif

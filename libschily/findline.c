@@ -94,7 +94,7 @@ findline(const char *fname, char delim, const char *string, int field,
 	FILE	*f;
 	int	ret;
 
-	if ((f = fileopen(fname, "r")) == 0)
+	if ((f = fileopen(fname, "r")) == NULL)
 		return (OPEN_ERROR);
 
 	ret = ofindline(f, delim, string, field, array, arraysize);

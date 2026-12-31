@@ -78,13 +78,13 @@ _io_get_my_flag(register FILE *fp)
 
 	fl = &_io_myfl[f];
 
-	if (fl->fl_io == 0 || fl->fl_io == fp)
+	if (fl->fl_io == NULL || fl->fl_io == fp)
 		return (fl->fl_flags);
 
 	while (fl && fl->fl_io != fp)
 		fl = fl->fl_next;
 
-	if (fl == 0)
+	if (fl == NULL)
 		return (0);
 
 	return (fl->fl_flags);
@@ -107,8 +107,8 @@ _io_set_my_flag(FILE *fp, int flag)
 
 		while (fl && fl->fl_io != fp)
 			fl = fl->fl_next;
-		if (fl == 0) {
-			if ((fl = malloc(sizeof (*fl))) == 0)
+		if (fl == NULL) {
+			if ((fl = malloc(sizeof (*fl))) == NULL)
 				return;
 			fl->fl_next = fl2->fl_next;
 			fl2->fl_next = fl;

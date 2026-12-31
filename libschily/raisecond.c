@@ -60,7 +60,7 @@ LOCAL	void raiseabort(const char *);
 #ifdef	HAVE_SCANSTACK
 #include <schily/stkframe.h>
 #define	next_frame(vp)	do {						    \
-				if (((struct frame *)(vp))->fr_savfp == 0) { \
+				if (((struct frame *)(vp))->fr_savfp == NULL) { \
 					vp = NULL;			    \
 					break;				    \
 				}					    \
@@ -78,7 +78,7 @@ LOCAL	void raiseabort(const char *);
  * The MAC OS X linker does not grok "common" varaibles.
  * Make __roothandle a "data" variable.
  */
-EXPORT	SIGBLK	*__roothandle = 0;
+EXPORT	SIGBLK	*__roothandle = NULL;
 #else
 EXPORT	SIGBLK	*__roothandle;
 #endif

@@ -679,7 +679,7 @@ pow5mult(Bigint *b, int k)
 	if (!(p5 = p5s)) {
 		/* first time */
 		p5 = p5s = i2b(625);
-		p5->next = 0;
+		p5->next = NULL;
 		}
 	for(;;) {
 		if (k & 1) {
@@ -691,7 +691,7 @@ pow5mult(Bigint *b, int k)
 			break;
 		if (!(p51 = p5->next)) {
 			p51 = p5->next = mult(p5,p5);
-			p51->next = 0;
+			p51->next = NULL;
 			}
 		p5 = p51;
 		}
@@ -1277,7 +1277,7 @@ strtod(CONST char *s00, char **se)
 	rv = y;
 	if (k > 9)
 		rv = tens[k - 9] * rv + z;
-	bd0 = 0;
+	bd0 = NULL;
 	if (nd <= DBL_DIG
 #ifndef RND_PRODQUOT
 		&& FLT_ROUNDS == 1
@@ -1854,7 +1854,7 @@ __dtoa(double d, int mode, int ndigits, int *decpt, int *sign, char **rve)
 		result->k = result_k;
 		result->maxwds = 1 << result_k;
 		Bfree(result);
-		result = 0;
+		result = NULL;
 		}
 
 	if (word0(d) & Sign_bit) {
@@ -2067,7 +2067,7 @@ __dtoa(double d, int mode, int ndigits, int *decpt, int *sign, char **rve)
 		eps = ieps*d + 7.;
 		word0(eps) -= (P-1)*Exp_msk1;
 		if (ilim == 0) {
-			S = mhi = 0;
+			S = mhi = NULL;
 			d -= 5.;
 			if (d > eps)
 				goto one_digit;
@@ -2130,7 +2130,7 @@ __dtoa(double d, int mode, int ndigits, int *decpt, int *sign, char **rve)
 		/* Yes. */
 		ds = tens[k];
 		if (ndigits < 0 && ilim <= 0) {
-			S = mhi = 0;
+			S = mhi = NULL;
 			if (ilim < 0 || d <= 5*ds)
 				goto no_digits;
 			goto one_digit;
@@ -2168,7 +2168,7 @@ __dtoa(double d, int mode, int ndigits, int *decpt, int *sign, char **rve)
 
 	m2 = b2;
 	m5 = b5;
-	mhi = mlo = 0;
+	mhi = mlo = NULL;
 	if (leftright) {
 		if (mode < 2) {
 			i =

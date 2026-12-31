@@ -29,7 +29,7 @@ basename(char *name)
 {
 	char	*n;
 
-	if (name == 0 || *name == '\0')
+	if (name == NULL || *name == '\0')
 		return (".");
 
 	n = name + strlen(name);

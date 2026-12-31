@@ -44,7 +44,7 @@ setnstimeofday(struct timespec *tp)
 	SYSTEMTIME	st;
 	Int64_t		T;
 
-	if (tp == 0)
+	if (tp == NULL)
 		return (0);
 
 	/* 100ns time since 1601 */

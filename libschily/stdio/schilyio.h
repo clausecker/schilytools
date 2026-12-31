@@ -130,7 +130,7 @@ extern	int	_fl_max;	/* max fd currently in _io_myfl */
 #ifdef	MY_FLAG_IS_MACRO
 #define	my_flag(p)	((int)fileno(p) >= _fl_max ?			\
 				_io_get_my_flag(p) :			\
-			((flp(p)->fl_io == 0 || flp(p)->fl_io == p) ?	\
+			((flp(p)->fl_io == NULL || flp(p)->fl_io == p) ?	\
 				flp(p)->fl_flags :			\
 				_io_get_my_flag(p)))
 #else
@@ -227,16 +227,16 @@ extern	int	_filbuf(FILE *);
  *	and if iop->_flag refers to a stream with appropriate modes.
  *	If _iob[] gets expanded by malloc() we cannot check upper bound.
  */
-#define	down(f)		((f) == 0 || (__js_fp f)->_flag == 0 ? \
+#define	down(f)		((f) == NULL || (__js_fp f)->_flag == 0 ? \
 				(raisecond(_badfile, 0L), NULL) : (f))
 
-#define	down1(f, fl1)	((f) == 0 || (__js_fp f)->_flag == 0 ? \
+#define	down1(f, fl1)	((f) == NULL || (__js_fp f)->_flag == 0 ? \
 					(raisecond(_badfile, 0L), NULL) : \
 				(((__js_fp f)->_flag & fl1) != fl1 ? \
 					(raisecond(_badop, 0L), NULL) : \
 					(f)))
 
-#define	down2(f, fl1, fl2)	((f) == 0 || (__js_fp f)->_flag == 0 ? \
+#define	down2(f, fl1, fl2)	((f) == NULL || (__js_fp f)->_flag == 0 ? \
 				(raisecond(_badfile, 0L), NULL) : \
 				    (((__js_fp f)->_flag & fl1) != fl1 && \
 				    ((__js_fp f)->_flag & fl2)  != fl2 ? \

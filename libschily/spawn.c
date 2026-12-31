@@ -124,7 +124,7 @@ const	char	**pav;
 		av = xav;
 	} else {
 		av = malloc((ac+1)*sizeof (char *));
-		if (av == 0)
+		if (av == NULL)
 			return (-1);
 	}
 	pav = (const char **)av;

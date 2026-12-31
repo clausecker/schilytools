@@ -93,13 +93,13 @@ usleep(int usec)
 	struct timeval tv;
 	tv.tv_sec = usec / 1000000;
 	tv.tv_usec = usec % 1000000;
-	select(0, 0, 0, 0, &tv);
+	select(0, NULL, NULL, NULL, &tv);
 #endif
 
 #if	defined(HAVE_POLL) && !defined(HAVE_USLEEP)
 #define	HAVE_USLEEP
 
-	if (poll(0, 0, usec/1000) < 0)
+	if (poll(NULL, 0, usec/1000) < 0)
 		comerr("poll delay failed.\n");
 
 #endif
@@ -116,7 +116,7 @@ usleep(int usec)
 	ts.tv_sec = usec / 1000000;
 	ts.tv_nsec = (usec % 1000000) * 1000;
 
-	nanosleep(&ts, 0);
+	nanosleep(&ts, NULL);
 #endif
 
 #if	(defined(_MSC_VER) || defined(__MINGW32__)) && !defined(HAVE_USLEEP)

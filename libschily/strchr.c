@@ -30,7 +30,7 @@ strchr(register const char *s, register int c)
 		if (*s == (char)c)
 			return ((char *)s);
 	} while (*s++ != '\0');
-	return (0);
+	return (NULL);
 }
 
 #endif

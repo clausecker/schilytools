@@ -978,7 +978,7 @@ dosflags(register const char *argp, void *vfmt, int *pac, char *const **pav,
 	register const char *p	= argp;
 	register int	i;
 	register void	*curarg = NULL;
-	getpargfun	curfun = 0;
+	getpargfun	curfun = NULL;
 		char	type;
 
 	/*
