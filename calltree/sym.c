@@ -49,7 +49,7 @@ newsym(char *name, sym_t *gtab)
 	tmp->s_flags		= 0;
 
 	if (gtab != L_CREATE)
-		t = lookup(name, &gtab, FALSE);
+		t = lookup(name, &gtab, L_LOOK);
 	if (t) {
 		tmp->s_name = t->s_name;
 	} else {

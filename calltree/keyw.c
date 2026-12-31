@@ -45,7 +45,7 @@ LOCAL	char *keywlist[] = {
 		"break", "case", "continue", "default", "do", "else","for",
 		"goto", "if", "return", "sizeof", "switch", "typedef", "while",
 
-		0
+		NULL
 };
 
 EXPORT void
@@ -53,7 +53,7 @@ initkeyw(void)
 {
 	register char	**np = keywlist;
 
-	while (*np != 0)
+	while (*np != NULL)
 		lookup(*np++, &keywords, L_CREATE);
 }
 

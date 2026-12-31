@@ -41,7 +41,7 @@ static	UConst char sccsid[] =
 
 #ifdef	HAVE_FORK
 #	include <schily/wait.h>
-#	define	Pwait(f)	{ wait(0); fclose(f); }
+#	define	Pwait(f)	{ wait(NULL); fclose(f); }
 #else
 #	define	Pwait(f)	pclose(f)
 #endif
@@ -91,9 +91,9 @@ char	*Argv [MAXARGS] = { "cpp", "-I/usr/include" };
 #endif	/* HAVE_FORK */
 #endif	/* _MSC_VER */
 #ifdef	__EMX__
-char	*Env[2] = { "PATH=/lib;/usr/ccs/lib;/usr/bin;/bin", 0 };
+char	*Env[2] = { "PATH=/lib;/usr/ccs/lib;/usr/bin;/bin", NULL };
 #else
-char	*Env[2] = { "PATH=/lib:/usr/ccs/lib:/usr/bin:/bin", 0 };
+char	*Env[2] = { "PATH=/lib:/usr/ccs/lib:/usr/bin:/bin", NULL };
 #endif
 
 LOCAL	void	usage(int exitcode);
@@ -155,7 +155,7 @@ main(int ac, char *av[])
 	int	i;
 	int	help = 0;
 	int	version = 0;
-	char	*thisname = 0;
+	char	*thisname = NULL;
 	int	cac;
 	char *const * cav;
 
@@ -231,7 +231,7 @@ main(int ac, char *av[])
 	}
 	if (thisname)
 		mflag = TRUE;
-	if (thisname == 0)
+	if (thisname == NULL)
 		thisname = "main";
 
 	if (indents > sizeof (indent)-1) {
@@ -500,7 +500,7 @@ printusage(int indt, sym_t *tab)
 		printf(" ....\n");
 	} else
 		printf("\n");
-	if ((--depth > 0) && sym != 0 && !isrecurse && !rflag) {
+	if ((--depth > 0) && sym != NULL && !isrecurse && !rflag) {
 		sym->s_flags |= S_RECURSE;
 		printusage(indt+1, sym->s_uses);
 		sym->s_flags &= ~S_RECURSE;
