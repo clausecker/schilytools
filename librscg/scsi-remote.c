@@ -503,8 +503,8 @@ rscsiabrt(int sig)
 LOCAL int
 rscsigetconn(SCSI *scgp, char *host)
 {
-	static	struct servent	*sp = 0;
-	static	struct passwd	*pw = 0;
+	static	struct servent	*sp = NULL;
+	static	struct passwd	*pw = NULL;
 		char		*name = "root";
 		char		*p;
 		char		*rscsi;
@@ -515,14 +515,14 @@ rscsigetconn(SCSI *scgp, char *host)
 
 
 	signal(SIGPIPE, rscsiabrt);
-	if (sp == 0) {
+	if (sp == NULL) {
 		sp = getservbyname("shell", "tcp");
-		if (sp == 0) {
+		if (sp == NULL) {
 			comerrno(EX_BAD, "shell/tcp: unknown service\n");
 			/* NOTREACHED */
 		}
 		pw = getpwuid(getuid());
-		if (pw == 0) {
+		if (pw == NULL) {
 			comerrno(EX_BAD, "who are you? No passwd entry found.\n");
 			/* NOTREACHED */
 		}
@@ -555,7 +555,7 @@ rscsigetconn(SCSI *scgp, char *host)
 #endif
 #ifdef	HAVE_RCMD
 		rscsisock = rcmd(&rscsipeer, (unsigned short)sp->s_port,
-					pw->pw_name, name, rscsi, 0);
+					pw->pw_name, name, rscsi, NULL);
 #else
 		rscsisock = _rcmdrsh(&rscsipeer, (unsigned short)sp->s_port,
 					pw->pw_name, name, rscsi, rsh);
@@ -962,7 +962,7 @@ _rcmdrsh(char **ahost,
 	int	pp[2];
 	int	pid;
 
-	if (rsh == 0)
+	if (rsh == NULL)
 		rsh = "rsh";
 
 	/*
@@ -1091,7 +1091,7 @@ _rcmdrsh(char **ahost,
 		 * Wait for the intermediate child.
 		 * The real 'rsh' program is completely detached from us.
 		 */
-		wait(0);
+		wait(NULL);
 		return (pp[0]);
 	}
 	return (-1);	/* keep gcc happy */
