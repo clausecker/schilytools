@@ -70,7 +70,7 @@ ___realloc(void *ptr, size_t size, char *msg)
 		/* NOTREACHED */
 	}
 #ifdef	DEBUG
-	if (heapanfang == 0)
+	if (heapanfang == NULL)
 		heapanfang = ret;
 	if (heapende < (ret + size))
 		heapende = ret + size;
@@ -89,7 +89,7 @@ ___malloc(size_t size, char *msg)
 		/* NOTREACHED */
 	}
 #ifdef	DEBUG
-	if (heapanfang == 0)
+	if (heapanfang == NULL)
 		heapanfang = ret;
 	if (heapende < (ret + size))
 		heapende = ret + size;
@@ -108,7 +108,7 @@ checkalloc(unsigned int size)
 	if ((result = malloc(size)) == NULL)
 		comerr("No memory\n");
 #ifdef	DEBUG
-	if (heapanfang == 0)
+	if (heapanfang == NULL)
 		heapanfang = result;
 	if (heapende < (result + size))
 		heapende = result + size;

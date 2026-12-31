@@ -338,7 +338,7 @@ doinclude(char *name, BOOL must_exist)
 	rd_buffer = include_buf;
 
 	setup_dotvars();
-	name = substitute(name, NullObj, 0, 0);
+	name = substitute(name, NullObj, NULL, NULL);
 	name = strsave(name);
 
 	/*
@@ -408,7 +408,7 @@ doinclude(char *name, BOOL must_exist)
 		lp->l_obj = o;
 		*inctail = lp;
 		inctail = &lp->l_next;
-		lp->l_next = 0;
+		lp->l_next = NULL;
 
 		/*
 		 * The code in update.c needs to make sure that o->o_level has
@@ -458,7 +458,7 @@ makeincs(void)
 {
 	list_t	*l;
 
-	for (l = Incs; l != 0; l = l->l_next) {
+	for (l = Incs; l != NULL; l = l->l_next) {
 /*		printf("inc(%s)\n", l->l_obj->o_name);*/
 		omake(l->l_obj, TRUE);
 	}

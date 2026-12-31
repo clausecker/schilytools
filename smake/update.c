@@ -453,7 +453,7 @@ ssuffix_rule(register obj_t *obj)
 	if (Debug > 1)
 		printf("Searching simple-suffix rule for: %s \n", obj->o_name);
 
-	ext = get_suffix(obj->o_name, (char *)0); /* Use '.' (dot) suffix only*/
+	ext = get_suffix(obj->o_name, NULL); /* Use '.' (dot) suffix only*/
 
 	if (ext[0] == '\0') {
 		if (obj->o_list == (list_t *)NULL) {
@@ -853,14 +853,14 @@ dynmac(char *cmd, obj_t *obj, obj_t *source, char *suffix, list_t *depends,
 	case '<':
 		if (depends->l_obj == NULL && !nowarn("$<"))
 			warn_implicit(obj, "$<", "");
-		sub_arg(0, depends, (obj_t *)0); /* $< -> implicit source  */
+		sub_arg(0, depends, NULL); /* $< -> implicit source  */
 		break;
 	case '0': case '1': case '2': case '3': case '4':
 	case '5': case '6': case '7': case '8': case '9':
 		if (depends->l_obj == NULL && obj->o_type == 0 && !nowarn("$#"))
 			warn_displaced(obj, "$#", "");
 		cmd = astoi(p, &num);		/* $1 -> first dependency */
-		sub_arg(num, depends, (obj_t *)0); /* $0 -> implicit source  */
+		sub_arg(num, depends, NULL); /* $0 -> implicit source  */
 		break;
 	case 'r':
 		/*
@@ -2607,7 +2607,7 @@ badtime:
 LOCAL date_t
 make(register obj_t *obj, BOOL must_exist, int dlev)
 {
-		char	*depname = 0;
+		char	*depname = NULL;
 		date_t	deptime = NOTIME;
 		date_t	mtime;
 		short	deplevel = MAXLEVEL;

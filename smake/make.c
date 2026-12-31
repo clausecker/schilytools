@@ -403,7 +403,7 @@ read_makefiles(void)
 	patr_t	*oPatrules = Patrules;
 	patr_t	**opattail = pattail;
 
-	Patrules = 0;
+	Patrules = NULL;
 	pattail = &Patrules;
 	xssrules = 0;
 
@@ -821,7 +821,7 @@ doexport(char *oname)
 				xname = l->l_obj->o_name;
 				if (gbuf != NULL)
 					xname = substitute(xname,
-								NullObj, 0, 0);
+								NullObj, NULL, NULL);
 				len += strlen(xname)+1;
 				l = l->l_next;
 			}
@@ -836,7 +836,7 @@ doexport(char *oname)
 				xname = l->l_obj->o_name;
 				if (gbuf != NULL)
 					xname = substitute(xname,
-								NullObj, 0, 0);
+								NullObj, NULL, NULL);
 				strcat(name, xname);
 				if (l->l_next == NULL)
 					break;
@@ -996,7 +996,7 @@ main(int ac, char *av[])
 	 * For this reason, we call read_makemacs() before, let it parse only
 	 * and kill any unwanted content from MFCmdline.
 	 */
-	if (NullObj == 0)	/* First make sure we may expand vars	*/
+	if (NullObj == NULL)	/* First make sure we may expand vars	*/
 		NullObj = objlook(Nullstr, TRUE);
 
 	scan_cmdline(ac, av);	/* Identify and save cmd line macro defs */
@@ -1611,7 +1611,7 @@ setmakeenv(char *envbase, char *envp)
 	register char	*p;
 	register char	*macbase;
 
-	if (Cmdlinecount == 0 && (MFCmdline == 0 || *MFCmdline == '\0')) {
+	if (Cmdlinecount == 0 && (MFCmdline == NULL || *MFCmdline == '\0')) {
 		/*
 		 * No command line macros and no inherited command line
 		 * macros from MAKEFLAGS, so just call putenv() and return.
@@ -1813,10 +1813,10 @@ copy_file(char *from, char *objname)
 	FILE	*fout;
 	int	cnt = -1;
 
-	if ((fin = fileopen(from, "rub")) == 0)
+	if ((fin = fileopen(from, "rub")) == NULL)
 		errmsg("Can't open '%s'.\n", from);
 	else {
-		if ((fout = fileopen(objname, "wtcub")) == 0)
+		if ((fout = fileopen(objname, "wtcub")) == NULL)
 			errmsg("Can't create '%s'.\n", objname);
 		else {
 			file_raise(fin, FALSE);

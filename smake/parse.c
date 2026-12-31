@@ -111,7 +111,7 @@ parsefile(void)
 	if (Dmake > 0)
 		error(">>>>>>>>>>>>>>>> Reading makefile '%s'\n", mfname);
 
-	ovec[0] = 0;
+	ovec[0] = NULL;
 	lineno = 1;
 	col = 0;
 	getch();
@@ -520,8 +520,8 @@ define_patrule(obj_t *obj, list_t *dep, cmd_t *cmd, int type)
 			l->l_obj->o_flags |= F_PERCENT;
 	}
 	if (dep == NULL) {
-		p->p_src_prefix = 0;
-		p->p_src_suffix = 0;
+		p->p_src_prefix = NULL;
+		p->p_src_suffix = NULL;
 		p->p_src_pfxlen = 0;
 		p->p_src_suflen = 0;
 	} else {
@@ -543,7 +543,7 @@ define_patrule(obj_t *obj, list_t *dep, cmd_t *cmd, int type)
 		p->p_flags |= PF_TERM;	/* Make it a termiator rule */
 	*pattail = p;
 	pattail = &p->p_next;
-	p->p_next = 0;
+	p->p_next = NULL;
 }
 
 /*
@@ -956,7 +956,7 @@ exp_list(obj_t *o, list_t **tail)
 
 		if (in_parser == FALSE)
 			in_parser = TRUE;
-		xname = substitute(name, NullObj, 0, 0);
+		xname = substitute(name, NullObj, NULL, NULL);
 		if (in_parser == TRUE)
 			in_parser = FALSE;
 		if (streql(name, xname)) {
