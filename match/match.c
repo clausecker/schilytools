@@ -506,6 +506,6 @@ pmatch(char *linep, int llen, char *pat, int *aux, int alt, int *state)
 		return (((long)((char *)patmatch(UC pat, aux, UC linep, 0, llen, alt, state) - linep))
 								== llen);
 	} else {
-		return (patlmatch(UC pat, aux, UC linep, 0, llen, alt, state) != 0);
+		return (patlmatch(UC pat, aux, UC linep, 0, llen, alt, state) != NULL);
 	}
 }
