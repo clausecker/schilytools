@@ -100,7 +100,7 @@ main(int ac, char **av)
 	printf("#ifndef	__AVOFFSET_H\n");
 	printf("#define	__AVOFFSET_H\n\n");
 
-	stdir = stack_direction(0);
+	stdir = stack_direction(NULL);
 	printf("#define	STACK_DIRECTION	%d\n", stdir);
 	fflush(stdout);
 
@@ -183,7 +183,7 @@ stack_direction(long *lp)
 	for (i = 0; i < 4; i++)
 		dummy[i] = lp;
 
-	if (lp == 0) {
+	if (lp == NULL) {
 		return (stack_direction((long *)dummy));
 	} else {
 		if ((long *)dummy == lp)
