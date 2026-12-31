@@ -133,7 +133,7 @@ main(int ac, char *av[])
 LOCAL FILE *
 tagfsearch(void)
 {
-	register FILE	*f = 0;
+	register FILE	*f = NULL;
 	register Uchar	*p = &dotdot[dotdotlen];
 
 	strcpy(C p, "tags");	/* No overflow, there is enough space */
@@ -153,7 +153,7 @@ tagfsearch(void)
 LOCAL FILE *
 tagfopen(void)
 {
-	register FILE	*f = 0;
+	register FILE	*f = NULL;
 	register Uchar	*p = tags;
 	register Uchar	*p2;
 	register Uchar	c;
@@ -162,7 +162,7 @@ tagfopen(void)
 	if (dotdotlen == 0)
 		dotdotlen = strlen(C dotdot);
 	dotdot[dotdotlen] = 0;
-	while (f == 0) {
+	while (f == NULL) {
 		while (*p && *p == ' ')
 			p++;
 		if (*p == '\0')
@@ -365,9 +365,9 @@ ts_push(ewin_t *wp)
 {
 	register tstack	*tsp;
 
-	if ((tsp = malloc(sizeof (tstack))) == 0)
+	if ((tsp = malloc(sizeof (tstack))) == NULL)
 		return;
-	if ((tsp->ts_name = malloc(strlen(C wp->curfile)+1)) == 0) {
+	if ((tsp->ts_name = malloc(strlen(C wp->curfile)+1)) == NULL) {
 		free(tsp);
 		return;
 	}
@@ -386,7 +386,7 @@ ts_pop(void)
 {
 	register tstack	*tsp;
 
-	if (tstackp == 0)
+	if (tstackp == NULL)
 		return;
 	tsp = tstackp->ts_next;
 	free(tstackp->ts_name);
@@ -457,7 +457,7 @@ vrtag(ewin_t *wp)
 {
 	BOOL	newfile = FALSE;
 
-	if (tstackp == 0) {
+	if (tstackp == NULL) {
 		writeerr(wp, "Stack empty");
 		return;
 	}

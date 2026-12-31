@@ -50,25 +50,25 @@ static	UConst char sccsid[] =
 #include "ttys.h"
 #include <schily/termcap.h>
 
-LOCAL	int (*sputchar)(int c)	= 0;	/* scr putc for tputs*/
+LOCAL	int (*sputchar)(int c)	= NULL;	/* scr putc for tputs*/
 
-EXPORT	void (*TTYclrscreen)(ewin_t *wp)	= 0;	/* clr screen */
-EXPORT	void (*TTYclr_endscr)(ewin_t *wp)	= 0;	/* clr to end of scr */
-EXPORT	void (*TTYclrendln)(void)	= 0;	/* clr to end of line*/
-EXPORT	void (*TTYdelchars)(int)	= 0;	/* delete chars */
-EXPORT	void (*TTYdellines)(int)	= 0;	/* delete lines */
-EXPORT	void (*TTYinschars)(char *)	= 0;	/* insert chars */
-EXPORT	void (*TTYinslines)(int)	= 0;	/* insert lines */
-EXPORT	void (*TTYaltvideo)(char *)	= 0;	/* alternate video */
-EXPORT	void (*TTYhome)(void)	= 0;	/* cursor home */
-EXPORT	void (*TTYup)(int)	= 0;	/* cursor up */
-EXPORT	void (*TTYdown)(int)	= 0;	/* cursor down */
-EXPORT	void (*TTYleft)(int)	= 0;	/* cursor left */
-EXPORT	void (*TTYright)(int)	= 0;	/* cursor right */
-EXPORT	void (*TTYcursor)(int y, int x) = 0; /* move cursor abs */
-EXPORT	void (*TTYsscroll)(int, int) = 0;	/* set scroll region */
-EXPORT	void (*TTYsup)(int)	= 0;	/* scroll up */
-EXPORT	void (*TTYsdown)(int)	= 0;	/* scroll down */
+EXPORT	void (*TTYclrscreen)(ewin_t *wp)	= NULL;	/* clr screen */
+EXPORT	void (*TTYclr_endscr)(ewin_t *wp)	= NULL;	/* clr to end of scr */
+EXPORT	void (*TTYclrendln)(void)	= NULL;	/* clr to end of line*/
+EXPORT	void (*TTYdelchars)(int)	= NULL;	/* delete chars */
+EXPORT	void (*TTYdellines)(int)	= NULL;	/* delete lines */
+EXPORT	void (*TTYinschars)(char *)	= NULL;	/* insert chars */
+EXPORT	void (*TTYinslines)(int)	= NULL;	/* insert lines */
+EXPORT	void (*TTYaltvideo)(char *)	= NULL;	/* alternate video */
+EXPORT	void (*TTYhome)(void)	= NULL;	/* cursor home */
+EXPORT	void (*TTYup)(int)	= NULL;	/* cursor up */
+EXPORT	void (*TTYdown)(int)	= NULL;	/* cursor down */
+EXPORT	void (*TTYleft)(int)	= NULL;	/* cursor left */
+EXPORT	void (*TTYright)(int)	= NULL;	/* cursor right */
+EXPORT	void (*TTYcursor)(int y, int x) = NULL; /* move cursor abs */
+EXPORT	void (*TTYsscroll)(int, int) = NULL;	/* set scroll region */
+EXPORT	void (*TTYsup)(int)	= NULL;	/* scroll up */
+EXPORT	void (*TTYsdown)(int)	= NULL;	/* scroll down */
 
 
 LOCAL	char	_stbuf[1024];	/* storage for the decoded termcap entries */
@@ -364,7 +364,7 @@ tty_start(int (*outchar)(int c))
 	init_fk_maps();
 	setupttycmds();
 	sputchar = outchar;
-	return (0);
+	return (NULL);
 }
 
 LOCAL void
@@ -832,7 +832,7 @@ gettc(void)
 	if (!GT) BT = NULL;	/* If we can't tab, we can't backtab either */
 
 	if (tgoto(CM, 2, 2)[0] == 'O')
-		CA = FALSE, CM = 0;
+		CA = FALSE, CM = NULL;
 	else
 		CA = TRUE;
 

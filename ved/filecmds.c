@@ -146,7 +146,7 @@ glob(ewin_t *wp, Uchar *buf)
 	tmp[0] = '\0';
 	fgetline(pp[0], tmp, sizeof (tmp));
 	fclose(pp[0]);
-	wait(0);
+	wait(NULL);
 /*	cdbg("line: '%s'\n", tmp);*/
 	if (strchr(tmp, ' ')) {
 		writeerr(wp, "Ambiguous");

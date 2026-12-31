@@ -183,7 +183,7 @@ write_vedtmp(ewin_t *wp, FILE *f,
 		writefunc(wp, f, str, strlen(C str)+1, uvedtmp);
 		snprintf(C str, sizeof (str), "%13d", tcol);
 		writefunc(wp, f, str, strlen(C str)+1, uvedtmp);
-		gettimeofday(&tv, 0);
+		gettimeofday(&tv, NULL);
 		snprintf(C str, sizeof (str), "%13ld\n", (long)tv.tv_sec);
 		writefunc(wp, f, str, strlen(C str), uvedtmp);
 	}
@@ -306,7 +306,7 @@ read_vedtmp(ewin_t *wp, char *buf, int len, int *idxp, time_t *ctimep,
 		idx = 0L;
 	if (wp->curfile != NULL)
 		nlen = strlen(C wp->curfile);
-	gettimeofday(&tv, 0);
+	gettimeofday(&tv, NULL);
 	/*
 	 * Search as long as we did not yet scan the whole file.
 	 * Remember a possible slot in "idx" even if we did not
@@ -352,7 +352,7 @@ read_vedtmp(ewin_t *wp, char *buf, int len, int *idxp, time_t *ctimep,
 			 * are not present anymore.
 			 * First check time of last visit...
 			 */
-			cvt_vedtmp(UC buf, cnt, 0, 0, &dat);
+			cvt_vedtmp(UC buf, cnt, NULL, NULL, &dat);
 #ifdef	DEBUG
 			if (0 && !inedit) {
 				time_t	t = dat;
@@ -427,7 +427,7 @@ get_vedtmp(ewin_t *wp, epos_t *posp, int *colp)
 	if ((amt = read_vedtmp(wp, C curfname, sizeof (curfname),
 						NULL, NULL,
 								FALSE)) > 0) {
-		cvt_vedtmp(curfname, amt, posp, colp, 0);
+		cvt_vedtmp(curfname, amt, posp, colp, NULL);
 		return (TRUE);
 	}
 	return (FALSE);

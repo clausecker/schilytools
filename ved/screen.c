@@ -156,7 +156,7 @@ extern	Uchar	*ctab[];	/* The character string table		    */
 /*
  * XXX static beseitigen! -> automatic.
  */
-LOCAL	headr_t	*passlink = 0;		/* Used by getnext(). Both should be */
+LOCAL	headr_t	*passlink = NULL;		/* Used by getnext(). Both should be */
 LOCAL	int	passoffset = 0;		/* set with findpos() and left alone */
 
 /*

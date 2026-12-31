@@ -842,7 +842,7 @@ findpos(ewin_t *wp, register epos_t pos, headr_t **returnlinkp,
 #ifdef	TIMEPOS
 	struct timeval t1, t2;
 
-	gettimeofday(&t1, 0);
+	gettimeofday(&t1, NULL);
 #endif	/* TIMEPOS */
 #endif	/* FASTPOS */
 
@@ -858,7 +858,7 @@ findpos(ewin_t *wp, register epos_t pos, headr_t **returnlinkp,
 	if (wp->winlink) {
 		if (((headr_t *)wp->winlink)->flags & INVALID)
 			cdbg("winoff: %lld INVALID", (Llong)wp->winoff);
-		if (((headr_t *)wp->winlink)->next == 0) {
+		if (((headr_t *)wp->winlink)->next == NULL) {
 			cdbg("winoff: %lld winoff+winlink->size: %lld eof: %lld",
 				(Llong)wp->winoff,
 				(Llong)wp->winoff+((headr_t *)wp->winlink)->size,
@@ -886,7 +886,7 @@ findpos(ewin_t *wp, register epos_t pos, headr_t **returnlinkp,
 	while (linkp->size <= pos) {
 		pos -= linkp->size;
 		linkp = linkp->next;
-		if (linkp == 0 || linkp->flags & INVALID) {		/* Paranoia */
+		if (linkp == NULL || linkp->flags & INVALID) {		/* Paranoia */
 			rsttmodes(wp);
 #ifdef	FASTPOS
 			error("findpos: winlink: %p winpos: %lld winoff: %lld pos: %lld eof: %lld\n",
@@ -913,7 +913,7 @@ checkpos:
 	;
 #endif
 #ifdef	TIMEPOS
-	gettimeofday(&t2, 0);
+	gettimeofday(&t2, NULL);
 	t2.tv_sec -= t1.tv_sec;
 	t2.tv_usec -= t1.tv_usec;
 	while (t2.tv_usec < 0) {
@@ -925,7 +925,7 @@ checkpos:
 #endif	/* TIMEPOS */
 #ifdef	CHECKPOS
 #ifdef	TIMEPOS
-	gettimeofday(&t1, 0);
+	gettimeofday(&t1, NULL);
 #endif
 	/*
 	 * Uncomment to force a difference that needs to be found.
@@ -933,7 +933,7 @@ checkpos:
 /*	(*returnoff)++;*/
 	ckfindpos(wp, SAVE, returnlinkp, returnoff);
 #ifdef	TIMEPOS
-	gettimeofday(&t2, 0);
+	gettimeofday(&t2, NULL);
 	t2.tv_sec -= t1.tv_sec;
 	t2.tv_usec -= t1.tv_usec;
 	while (t2.tv_usec < 0) {
@@ -970,7 +970,7 @@ ckfindpos(ewin_t *wp, register epos_t pos, headr_t **returnlinkp,
 	while (linkp->size <= pos) {
 		pos -= linkp->size;
 		linkp = linkp->next;
-		if (linkp == 0 || linkp->flags & INVALID) {		/* Paranoia */
+		if (linkp == NULL || linkp->flags & INVALID) {		/* Paranoia */
 			rsttmodes(wp);
 			error("pos: %d linkp: %X\n", pos, linkp);
 			error("\nBAD POSITION TO BE FOUND\n");
@@ -1016,7 +1016,7 @@ epos_t	SAVE = pos;
 
 	while (linkpos > pos) {
 		linkp = linkp->prev;
-		if (linkp == 0 || linkp->flags & INVALID) {		/* Paranoia */
+		if (linkp == NULL || linkp->flags & INVALID) {		/* Paranoia */
 			rsttmodes(wp);
 #ifdef	FASTPOS
 			error("rfindpos: winlink: %p winpos: %lld winoff: %lld pos: %lld eof: %lld\n",

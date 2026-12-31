@@ -233,7 +233,7 @@ t_start(ewin_t *wp)
 	if (TTYsdown)
 		f_scr_down = 1;
 
-	return (UC 0);
+	return (NULL);
 }
 
 

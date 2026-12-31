@@ -87,7 +87,7 @@ findtmpdir(void)
 			break;
 	}
 	if (tmpdir == NULL) {
-		if (*tp != 0) {
+		if (*tp != NULL) {
 			tmpdir = UC *tp;
 		} else {
 			tmpdir = UC ".";

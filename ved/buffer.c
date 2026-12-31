@@ -219,7 +219,7 @@ getbuffer(ewin_t *wp)
 			return (buf);
 		}
 	}
-	if ((buf = malloc(BUFFERSIZE * sizeof (echar_t))) == 0) {
+	if ((buf = malloc(BUFFERSIZE * sizeof (echar_t))) == NULL) {
 		rsttmodes(wp);
 		raisecond("Out of memory", 0);
 	}

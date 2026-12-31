@@ -139,7 +139,7 @@ macro_init(ewin_t *wp)
 		char	m_name[M_NAMELEN + 1];
 		char	m_string[M_STRINGLEN + 1];
 
-	first_macro = 0;
+	first_macro = NULL;
 
 	snprintf(fname, sizeof (fname), "%s%s", myhome(), "/.vedmac");
 	if ((f = fileopen(fname, "rb")) == (FILE *) NULL) {

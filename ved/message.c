@@ -192,7 +192,7 @@ writemsg(ewin_t *wp, char *str, ...)
 	va_list	args;
 	int	len = 0;
 
-	if (str == 0) {
+	if (str == NULL) {
 		strncpy(C infostr, C DefInfostr, sizeof (infostr));
 		infostr[sizeof (infostr)-1] = '\0';
 		updatemsg = 0;
@@ -229,7 +229,7 @@ writemsg(ewin_t *wp, char *str, ...)
 
 	printfield(infostr, len);
 	setcursor(wp);
-	if (str != 0)
+	if (str != NULL)
 		flush();
 }
 
@@ -349,7 +349,7 @@ _writeerr(ewin_t *wp, BOOL dobeep, char *str, va_list args)
 {
 	int	len = 0;
 
-	if (str == 0) {
+	if (str == NULL) {
 		errdefault();
 		updateerr = 0;
 	} else {
@@ -377,7 +377,7 @@ _writeerr(ewin_t *wp, BOOL dobeep, char *str, va_list args)
 		printfield(namestr, nameerrsize);
 	}
 	setcursor(wp);
-	if (str != 0)
+	if (str != NULL)
 		flush();
 }
 
@@ -454,7 +454,7 @@ defaultinfo(ewin_t *wp, Uchar *str)
 EXPORT void
 defaulterr(ewin_t *wp, Uchar *str)
 {
-	if (str == 0) {
+	if (str == NULL) {
 		DefErrorstr[0] = '\0';
 		writeerr(wp, "");
 	} else {

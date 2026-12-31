@@ -337,7 +337,7 @@ reverse(ewin_t *wp, epos_t begin, Uchar *pattern, int patsize, BOOL domark)
 			/* XXX Ist das richtig ??? */
 /*			if (searchstr[readsize-1] == '\n')*/
 /*				searchstr[readsize-1] = '\0';*/
-			for (start = 0, bestplace = 0; start < readsize; ++start)
+			for (start = 0, bestplace = NULL; start < readsize; ++start)
 				if ((place = UC patmatch(pattern, aux, searchstr,
 							start, readsize, alt, state)) != NULL)
 					if (!firsttime ||

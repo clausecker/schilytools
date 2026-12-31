@@ -745,7 +745,7 @@ LOCAL struct fk_maps {
 	Uchar	*fk_map;
 	char	*fk_comment;
 } fk_maps[] = {
-	{ "k0", 0,	0 },
+	{ "k0", NULL,	NULL },
 	{ "k1", UC "", "Quit Editor  (F1)" },
 	{ "k2", UC "", "Top of File  (F2)" },
 	{ "k3", UC "", "Delete char  (F3)" },
@@ -776,7 +776,7 @@ LOCAL struct fk_maps {
 				/* \015 was ^M before Mac OS X */
 	{ "kS",	UC "999999\015",	"Delete to end of screen" },
 
-	{ 0, 0, 0},
+	{ NULL, NULL, NULL},
 };
 #ifdef VI
 {					/* Command mappings. */
@@ -843,8 +843,8 @@ LOCAL char *
 pretty_string(register Uchar *s)
 {
 	static	 Uchar	buf[16];
-	static	 Uchar	*str = 0;
-	register Uchar	*s1  = 0;
+	static	 Uchar	*str = NULL;
+	register Uchar	*s1  = NULL;
 	register int	len;
 
 	if (str && str != buf)
@@ -854,7 +854,7 @@ pretty_string(register Uchar *s)
 	if (len > sizeof (buf))
 		s1 = str = malloc(len);
 
-	if (s1 == 0) {
+	if (s1 == NULL) {
 		len = sizeof (buf);
 		s1 = str = buf;
 	}

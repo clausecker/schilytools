@@ -308,7 +308,7 @@ main(int ac, char *av[])
 		wp->curfile = curfname;
 	}
 	if (streql(getenv("SLASH"), "off") && strchr(C curfname, '/')) {
-		if (wp->curfile != 0)
+		if (wp->curfile != NULL)
 			*wp->curfile = '\0';
 	}
 
@@ -326,7 +326,7 @@ main(int ac, char *av[])
 	 * XXX There might be problems with macros if we introduce a "scratch"
 	 * XXX file editing here. Check if this is possible.
 	 */
-	if (wp->curfile == 0 || *wp->curfile == '\0') {
+	if (wp->curfile == NULL || *wp->curfile == '\0') {
 		excomerrno(wp, EX_BAD,
 			"No name in .vedtmp, need filename to edit.\n");
 	}
