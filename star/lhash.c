@@ -91,7 +91,7 @@ hash_build(FILE *fp)
 		register	size_t	size = hash_size(HASH_DFLT_SIZE);
 
 		h_tab = ___malloc(size * sizeof (struct h_elem *), "list option");
-		for (i = 0; i < size; i++) h_tab[i] = 0;
+		for (i = 0; i < size; i++) h_tab[i] = NULL;
 	}
 	_hash_build(fp, h_tab);
 }
@@ -105,7 +105,7 @@ hash_xbuild(FILE *fp)
 		register	size_t	size = hash_size(HASH_DFLT_SIZE);
 
 		h_xtab = ___malloc(size * sizeof (struct h_elem *), "exclude option");
-		for (i = 0; i < size; i++) h_xtab[i] = 0;
+		for (i = 0; i < size; i++) h_xtab[i] = NULL;
 	}
 	_hash_build(fp, h_xtab);
 }

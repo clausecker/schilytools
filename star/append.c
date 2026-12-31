@@ -111,7 +111,7 @@ hash_new(size_t size)
 
 	h_size = size;
 	h_tab = ___malloc(size * sizeof (struct h_elem *), "new hash");
-	for (i = 0; i < size; i++) h_tab[i] = 0;
+	for (i = 0; i < size; i++) h_tab[i] = NULL;
 
 	cachesize += size * sizeof (struct h_elem *);
 }
@@ -144,7 +144,7 @@ uhash_lookup(FINFO *info)
 	}
 	if (slash)
 		info->f_name[info->f_namelen++] = '/';
-	return (0);
+	return (NULL);
 }
 
 LOCAL void
@@ -162,7 +162,7 @@ hash_add(FINFO *info)
 		info->f_name[--info->f_namelen] = '\0';
 		slash = TRUE;
 	}
-	if ((hp = uhash_lookup(info)) != 0) {
+	if ((hp = uhash_lookup(info)) != NULL) {
 		if (hp->h_time < info->f_mtime) {
 			hp->h_time = info->f_mtime;
 			hp->h_nsec = info->f_mnsec;
@@ -214,7 +214,7 @@ update_newer(FINFO *info)
 	 * Since this function is only called with FINFO data from the
 	 * filesystem, it is sufficient to check F_NSECS.
 	 */
-	if ((hp = uhash_lookup(info)) != 0) {
+	if ((hp = uhash_lookup(info)) != NULL) {
 		if (info->f_mtime > hp->h_time)
 			return (TRUE);
 		if ((hp->h_flags & HF_NSEC) && (info->f_flags & F_NSECS) &&

@@ -752,7 +752,7 @@ sym_dirprepare(FINFO *info, imap_t *idir)
 	if (dirp == NULL) {
 		return (idir);
 	} else {
-		dp2 = dfetchdir(dirp, info->f_name, &ents2, 0, &ino2);
+		dp2 = dfetchdir(dirp, info->f_name, &ents2, NULL, &ino2);
 		closedir(dirp);
 	}
 	if ((oino2 = ___malloc(ents2 * sizeof (ino_t), "sym_dirprepare oino2")) == NULL) {
@@ -1017,7 +1017,7 @@ move2dir(char *dir, char *name, ino_t oino)
 	if (xdebug)
 		error("Cannot rename '%s' from '%s'.\n", pathp, sym_tmpdir);
 
-	onp = oifind_node((imap_t *)0, oino);
+	onp = oifind_node(NULL, oino);
 	if (onp == NULL) {
 		if (xdebug)
 			error("Cannot link/move any file to '%s'.\n",
@@ -1307,9 +1307,9 @@ sym_initmaps(void)
 		hoimaps = ___malloc(HASH_ENTS * sizeof (imap_t *), "oimap hash");
 		hnimaps = ___malloc(HASH_ENTS * sizeof (imap_t *), "nimap hash");
 		for (hv = 0; hv < HASH_ENTS; hv++) {
-			himaps[hv] = 0;
-			hoimaps[hv] = 0;
-			hnimaps[hv] = 0;
+			himaps[hv] = NULL;
+			hoimaps[hv] = NULL;
+			hnimaps[hv] = NULL;
 		}
 	}
 }
@@ -1531,7 +1531,7 @@ sym_initsym(void)
 	ents = 0;
 	dirp = lopendir(sym_tmpdir);
 	if (dirp) {
-		dp = dfetchdir(dirp, sym_tmpdir, &ents, 0, NULL);
+		dp = dfetchdir(dirp, sym_tmpdir, &ents, NULL, NULL);
 		closedir(dirp);
 	} else {
 		dp = NULL;
@@ -2159,10 +2159,10 @@ LOCAL BOOL
 dirdiskonly(FINFO *info, size_t *odep, char ***odp)
 {
 	register char	**ep1;	   /* Directory entry pointer array (arch) */
-	register char	**ep2 = 0; /* Directory entry pointer array (disk) */
+	register char	**ep2 = NULL; /* Directory entry pointer array (disk) */
 	register char	*dp2;	   /* Directory names string from disk	   */
-	register char	**oa = 0;  /* Only in arch pointer array	   */
-	register char	**od = 0;  /* Only on disk pointer array	   */
+	register char	**oa = NULL;  /* Only in arch pointer array	   */
+	register char	**od = NULL;  /* Only on disk pointer array	   */
 	register size_t	i;
 		size_t	ents1 = (size_t)-1;
 		size_t	ents2;
@@ -2185,7 +2185,7 @@ dirdiskonly(FINFO *info, size_t *odep, char ***odp)
 	ep1 = sortdir(info->f_dir, &ents1);	/* from archive */
 	dirp = lopendir(info->f_name);
 	if (dirp) {
-		dp2 = dfetchdir(dirp, info->f_name, &ents2, 0, NULL);
+		dp2 = dfetchdir(dirp, info->f_name, &ents2, NULL, NULL);
 		closedir(dirp);
 	} else {
 		dp2 = NULL;

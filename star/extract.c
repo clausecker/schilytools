@@ -1526,13 +1526,13 @@ copy_file(char *from, char *to, BOOL do_symlink, int eflags)
 	}
 
 rretry:
-	if ((fin = lfilemopen(from, "rub", S_IREAD|S_IWRITE)) == 0) {
+	if ((fin = lfilemopen(from, "rub", S_IREAD|S_IWRITE)) == NULL) {
 		if (geterrno() == EINTR)
 			goto rretry;
 		errmsg("Cannot open '%s'.\n", from);
 	} else {
 wretry:
-		if ((fout = lfilemopen(to, "wtcub", S_IREAD|S_IWRITE)) == 0) {
+		if ((fout = lfilemopen(to, "wtcub", S_IREAD|S_IWRITE)) == NULL) {
 			if (geterrno() == EINTR)
 				goto wretry;
 #ifdef	__really__
@@ -2010,7 +2010,7 @@ void_file(FINFO *info)
 				info->f_rsize = llsize;
 		}
 
-		ret = xt_file(info, void_func, 0, 0, "void");
+		ret = xt_file(info, void_func, NULL, 0, "void");
 		if (ret < 0)
 			die(EX_BAD);
 

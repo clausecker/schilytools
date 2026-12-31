@@ -649,7 +649,7 @@ main(int ac, char **av)
 #endif
 
 #ifdef	HAVE_FORK
-	while (wait(0) >= 0) {
+	while (wait(NULL) >= 0) {
 		;
 		/* LINTED */
 	}
@@ -1714,7 +1714,7 @@ BOOL	Ointeractive	 = FALSE;
 			BOOL	did_stdout = FALSE;
 			int	i;
 
-			now = time(0);
+			now = time(NULL);
 			now = now +60;
 			find_argsinit(&fa);
 			fa.walkflags = walkflags;

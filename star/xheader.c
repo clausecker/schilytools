@@ -2405,7 +2405,7 @@ get_xfflags(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 LOCAL void
 get_dir(FINFO *info, char *keyword, int klen, char *arg, size_t len)
 {
-	info->f_dir = 0;
+	info->f_dir = NULL;
 	info->f_dirlen = 0;
 
 	if (len == 0)

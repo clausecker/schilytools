@@ -421,7 +421,7 @@ grow_sp_list(sp_t *sparse, int *nspp)
 	else
 		*nspp += 512;
 	new = realloc(sparse, *nspp*sizeof (sp_t));
-	if (new == 0) {
+	if (new == NULL) {
 		errmsg("Cannot grow sparse buf.\n");
 		free(sparse);
 	}
@@ -445,7 +445,7 @@ get_sp_list(FINFO *info, int *nsparsep)
 	EDEBUG(("rsize: %lld\n", (Llong)info->f_rsize));
 
 	sparse = malloc(nsparse*sizeof (sp_t));
-	if (sparse == 0) {
+	if (sparse == NULL) {
 		errmsg("Cannot alloc sparse buf.\n");
 		*nsparsep = 0;
 		return (sparse);
@@ -514,7 +514,7 @@ get_sp_list(FINFO *info, int *nsparsep)
 		if (readblock((char *)ptb, TBLOCK) == EOF) {
 			free(sparse);
 			*nsparsep = 0;
-			return (0);
+			return (NULL);
 		}
 		if ((props.pr_flags & PR_GNU_SPARSE_BUG) == 0)
 			info->f_rsize -= TBLOCK;
@@ -526,7 +526,7 @@ get_sp_list(FINFO *info, int *nsparsep)
 		EDEBUG(("ind: %d\n", ind));
 
 		if ((ind+SPARSE_EXT_HDR) > nsparse) {
-			if ((sparse = grow_sp_list(sparse, &nsparse)) == 0) {
+			if ((sparse = grow_sp_list(sparse, &nsparse)) == NULL) {
 				*nsparsep = 0;
 				return (NULL);
 			}
@@ -572,7 +572,7 @@ get_sp_list(FINFO *info, int *nsparsep)
 					sparse[i-1].sp_numbytes));
 			free(sparse);
 			*nsparsep = 0;
-			return (0);
+			return (NULL);
 		}
 		EDEBUG(("i: %d offset: %lld numbytes: %lld\n", i,
 				(Llong)sparse[i].sp_offset,
@@ -685,7 +685,7 @@ smk_sp_list(int f, FINFO *info, sp_t **spp, register off_t hpos)
 		i++;
 		if (i >= nsparse) {
 			if ((sparse = grow_sp_list(sparse,
-					&nsparse)) == 0) {
+					&nsparse)) == NULL) {
 				lseek(f, (off_t)0, SEEK_SET);
 				return (0);
 			}
@@ -725,7 +725,7 @@ mk_sp_list(int *fp, FINFO *info, sp_t **spp)
 	*spp = NULL;
 	info->f_rsize = 0;
 	sparse = malloc(nsparse*sizeof (sp_t));
-	if (sparse == 0) {
+	if (sparse == NULL) {
 		errmsg("Cannot alloc sparse buf.\n");
 		return (i);
 	}
@@ -884,7 +884,7 @@ mk_sp_list(int *fp, FINFO *info, sp_t **spp)
 				i++;
 				if (i >= nsparse) {
 					if ((sparse = grow_sp_list(sparse,
-							&nsparse)) == 0) {
+							&nsparse)) == NULL) {
 						lseek(*fp, (off_t)0, SEEK_SET);
 						return (0);
 					}
@@ -1045,7 +1045,7 @@ get_sparse(FILE *f, FINFO *info)
 	int	ret;
 
 	sparse = get_sp_list(info, &nsparse);
-	if (sparse == 0) {
+	if (sparse == NULL) {
 		errmsgno(EX_BAD, "Skipping '%s' sorry ...\n", info->f_name);
 		errmsgno(EX_BAD, "WARNING: '%s' is damaged\n", info->f_name);
 		void_file(info);
@@ -1093,7 +1093,7 @@ cmp_sparse(FILE *f, FINFO *info)
 	int	nsparse;
 
 	sparse = get_sp_list(info, &nsparse);
-	if (sparse == 0) {
+	if (sparse == NULL) {
 		errmsgno(EX_BAD, "Skipping '%s' sorry ...\n", info->f_name);
 		void_file(info);
 		fclose(f);

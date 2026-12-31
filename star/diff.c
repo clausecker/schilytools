@@ -726,10 +726,10 @@ LOCAL BOOL
 dirdiffs(FILE *f, FINFO *info)
 {
 	register char	**ep1;	   /* Directory entry pointer array (arch) */
-	register char	**ep2 = 0; /* Directory entry pointer array (disk) */
+	register char	**ep2 = NULL; /* Directory entry pointer array (disk) */
 	register char	*dp2;	   /* Directory names string from disk	   */
-	register char	**oa = 0;  /* Only in arch pointer array	   */
-	register char	**od = 0;  /* Only on disk pointer array	   */
+	register char	**oa = NULL;  /* Only in arch pointer array	   */
+	register char	**od = NULL;  /* Only on disk pointer array	   */
 	register size_t	i;
 		size_t	ents1 = (size_t)-1;
 		size_t	ents2;
@@ -756,7 +756,7 @@ dirdiffs(FILE *f, FINFO *info)
 		dp2 = NULL;
 		err = geterrno();
 	} else {
-		dp2 = dfetchdir(dirp, info->f_name, &ents2, 0, NULL);
+		dp2 = dfetchdir(dirp, info->f_name, &ents2, NULL, NULL);
 		err = geterrno();
 		closedir(dirp);
 	}

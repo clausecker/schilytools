@@ -651,12 +651,12 @@ put_volhdr(char *name, BOOL putv)
 {
 extern	Ullong	tsize;
 
-	if ((multivol || tsize > 0) && name == 0)
+	if ((multivol || tsize > 0) && name == NULL)
 		name = "<none>";
 
 	put_gvolhdr(name);
 
-	if (name == 0)
+	if (name == NULL)
 		return;
 
 	if (!putv)
@@ -674,7 +674,7 @@ put_svolhdr(char *name)
 	if ((props.pr_flags & PR_VOLHDR) == 0)
 		return;
 
-	if (name == 0 || *name == '\0')
+	if (name == NULL || *name == '\0')
 		name = "<none>";
 
 	fillbytes(&finfo, sizeof (FINFO), '\0');

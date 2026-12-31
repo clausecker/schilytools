@@ -1470,7 +1470,7 @@ buf_drain(void)
 	if (use_fifo) {
 		fifo_oflush();	/* Set FIFO_MEOF flag and wake other side */
 		fifo_oclose();	/* Close sync pipe to finally wake other side */
-		wait(0);
+		wait(NULL);
 	}
 #endif
 }

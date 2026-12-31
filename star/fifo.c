@@ -1451,12 +1451,12 @@ mkshare(long size)
 
 #ifdef	MAP_ANONYMOUS	/* HP/UX */
 	f = -1;
-	addr = mmap(0, mmap_sizeparm(size), PROT_READ|PROT_WRITE,
+	addr = mmap(NULL, mmap_sizeparm(size), PROT_READ|PROT_WRITE,
 					MAP_SHARED|MAP_ANONYMOUS, f, 0);
 #else
 	if ((f = open("/dev/zero", O_RDWR)) < 0)
 		comerr("Cannot open '/dev/zero'.\n");
-	addr = mmap(0, mmap_sizeparm(size), PROT_READ|PROT_WRITE,
+	addr = mmap(NULL, mmap_sizeparm(size), PROT_READ|PROT_WRITE,
 					MAP_SHARED, f, 0);
 #endif
 	if (addr == (char *)-1)
@@ -1520,7 +1520,7 @@ mkshm(long size)
 			(void *)addr, size);
 	}
 
-	if (shmctl(id, IPC_RMID, 0) < 0)
+	if (shmctl(id, IPC_RMID, NULL) < 0)
 		comerr("shmctl failed\n");
 
 #ifdef	SHM_LOCK
@@ -1528,7 +1528,7 @@ mkshm(long size)
 	 * Although SHM_LOCK is standard, it seems that all versions of AIX
 	 * ommit this definition.
 	 */
-	if (getuid() == 0 && shmctl(id, SHM_LOCK, 0) < 0)
+	if (getuid() == 0 && shmctl(id, SHM_LOCK, NULL) < 0)
 		errmsg("shmctl failed to lock shared memory segment\n");
 #endif
 
