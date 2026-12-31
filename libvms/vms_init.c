@@ -47,7 +47,7 @@ vms_set_prio(int prio)
 		xxx_item_t jpi_prib_itm;
 		int term;
 	} jpi_itm_lst =
-	    {	{ sizeof (prio_base), JPI$_PRIB, &prio_base, 0 },
+	    {	{ sizeof (prio_base), JPI$_PRIB, &prio_base, NULL },
 		0
 	    };
 
@@ -56,8 +56,8 @@ vms_set_prio(int prio)
 	if (prio == 0) {
 		/* Reset process base priority to its original value. */
 		if (prio_base_orig >= 0) {
-			sts = sys$setpri(0, 0, prio_base_orig,
-			    &prio_prev, 0, 0);
+			sts = sys$setpri(NULL, NULL, prio_base_orig,
+			    &prio_prev, NULL, NULL);
 			if ((sts& STS$M_SEVERITY) != STS$K_SUCCESS) {
 				return (-1);
 			}
@@ -69,11 +69,11 @@ vms_set_prio(int prio)
 		/* Get and save the original process base priority. */
 		if (prio_base_orig < 0) {
 			sts = sys$getjpiw(0,	/* Event flag. */
-			    0,			/* Process ID. */
-			    0,			/* Process name. */
+			    NULL,		/* Process ID. */
+			    NULL,		/* Process name. */
 			    &jpi_itm_lst,	/* Item list. */
-			    0,			/* IOSB. */
-			    0,			/* AST address. */
+			    NULL,		/* IOSB. */
+			    NULL,		/* AST address. */
 			    0);			/* AST parameter. */
 
 			if ((sts& STS$M_SEVERITY) == STS$K_SUCCESS) {
@@ -82,17 +82,17 @@ vms_set_prio(int prio)
 		}
 
 		/* Set process priority as requested. */
-		sts = sys$setpri(0, 0, (prio- 1), &prio_prev, 0, 0);
+		sts = sys$setpri(NULL, NULL, (prio- 1), &prio_prev, NULL, NULL);
 
 		if ((sts& STS$M_SEVERITY) != STS$K_SUCCESS) {
 			return (-3);
 		} else {
 			sts = sys$getjpiw(0,	/* Event flag. */
-			    0,			/* Process ID. */
-			    0,			/* Process name. */
+			    NULL,		/* Process ID. */
+			    NULL,		/* Process name. */
 			    &jpi_itm_lst,	/* Item list. */
-			    0,			/* IOSB. */
-			    0,			/* AST address. */
+			    NULL,		/* IOSB. */
+			    NULL,		/* AST address. */
 			    0);			/* AST parameter. */
 
 			if ((sts& STS$M_SEVERITY) != STS$K_SUCCESS) {
@@ -366,7 +366,7 @@ get_rms_defaults(void)
 
 	/* Get process RMS_DEFAULT values. */
 
-	sts = sys$getjpiw(0, 0, 0, &jpi_itm_lst, 0, 0, 0);
+	sts = sys$getjpiw(0, NULL, NULL, &jpi_itm_lst, NULL, NULL, 0);
 	if ((sts& STS$M_SEVERITY) != STS$K_SUCCESS) {
 		/* Failed.  Don't try again. */
 		rms_defaults_known = -1;
