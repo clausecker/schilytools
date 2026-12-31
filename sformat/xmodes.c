@@ -207,7 +207,7 @@ set_page(SCSI *scgp, struct disk *dp, int page, int type, BOOL mpsave)
 		printf("%s (type %d)\n", name, type);
 #ifdef	FMT
 	if (!get_mode_params(scgp, page, name,
-					mode, cmode, dmode, (u_char *)0, &len))
+					mode, cmode, dmode, NULL, &len))
 		return (FALSE);
 	if (len == 0)
 		return (TRUE);

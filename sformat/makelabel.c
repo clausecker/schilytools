@@ -365,14 +365,14 @@ prvttab(register FILE *f, register struct dk_label *lp, int i, int n)
 	struct strval	*sp;
 
 	if (lp->dkl_vtoc.v_part[i].p_tag != default_vtmap[i].p_tag) {
-		if ((sp = strval(lp->dkl_vtoc.v_part[i].p_tag, vtags)) != 0) {
+		if ((sp = strval(lp->dkl_vtoc.v_part[i].p_tag, vtags)) != NULL) {
 			fprintf(f, "%s, ", sp->s_name);
 			if (n % 4)
 				n++;
 		}
 	}
 	if (lp->dkl_vtoc.v_part[i].p_flag != default_vtmap[i].p_flag) {
-		if ((sp = strval(lp->dkl_vtoc.v_part[i].p_flag, vflags)) != 0) {
+		if ((sp = strval(lp->dkl_vtoc.v_part[i].p_flag, vflags)) != NULL) {
 			fprintf(f, "%s, ", sp-> s_name);
 			if (n % 4)
 				n++;

@@ -789,7 +789,7 @@ format_disk(SCSI *scgp, struct disk *dp, int clear_gdl)
 #ifdef	SIGKILL
 	kill(pid, SIGKILL);
 #endif
-	while (wait(0) > 0)
+	while (wait(NULL) > 0)
 		;
 #endif
 	return (ret);
@@ -843,7 +843,7 @@ reformat_disk(SCSI *scgp, struct disk *dp)
 #ifdef	SIGKILL
 	kill(pid, SIGKILL);
 #endif
-	while (wait(0) > 0)
+	while (wait(NULL) > 0)
 		;
 #endif
 	return (ret);
@@ -895,7 +895,7 @@ reformat_with_bad(struct disk *dp)
 #ifdef	SIGKILL
 	kill(pid, SIGKILL);
 #endif
-	while (wait(0) > 0)
+	while (wait(NULL) > 0)
 		;
 #endif
 	return (ret);
@@ -950,7 +950,7 @@ acb_format_disk(SCSI *scgp, struct disk *dp, int clear_gdl)
 #ifdef	SIGKILL
 	kill(pid, SIGKILL);
 #endif
-	while (wait(0) > 0)
+	while (wait(NULL) > 0)
 		;
 #endif
 	return (ret);

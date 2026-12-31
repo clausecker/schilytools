@@ -68,7 +68,7 @@ main(int ac, char **av)
 	if (!opendatfile("sformat.dat"))
 		return;
 
-	ext_part(scgp, name, NULL, &d_xlabel, 0);
+	ext_part(scgp, name, NULL, &d_xlabel, NULL);
 
 	closedatfile();
 }
@@ -82,9 +82,9 @@ save_part(struct dk_label *lp)
 	struct dk_label *rp;
 
 	rp = malloc(sizeof (*lp));
-	if (rp == 0) {
+	if (rp == NULL) {
 		errmsg("No space for label.\n");
-		return ((struct dk_label *)0);
+		return (NULL);
 	}
 	movebytes(lp, rp, sizeof (*lp));
 	return (rp);
@@ -109,7 +109,7 @@ ext_part(SCSI *scgp, char *dname, char *pname, char *defpname,
 						dname, pname, defpname);
 
 	for (i = 0; i < MAXLABELS; i++)
-		label[i] = 0;
+		label[i] = NULL;
 
 	if (rewinddatfile() < 0)
 		goto defpart;
@@ -124,7 +124,7 @@ ext_part(SCSI *scgp, char *dname, char *pname, char *defpname,
 		}
 		if (ret > 0) {
 			label[nlabel] = save_part(&tlabel);
-			if (label[nlabel] == 0)
+			if (label[nlabel] == NULL)
 				break;
 			nlabel++;
 		}
@@ -133,7 +133,7 @@ defpart:
 	if (nlabel == 0 && def_func) {
 		if (def_func && (*def_func)(scgp, dp, &tlabel)) {
 			label[nlabel] = save_part(&tlabel);
-			if (label[nlabel] == 0)
+			if (label[nlabel] == NULL)
 				return (FALSE);
 			nlabel++;
 		}
@@ -294,13 +294,13 @@ set_onepart(char *word, struct dk_label *lp)
 	if (!isval(word = nextword()))
 		return (FALSE);
 
-	if ((vtag = namestrval(word, vtags)) != 0) {
+	if ((vtag = namestrval(word, vtags)) != NULL) {
 		if (!checkcomma())
 			return (FALSE);
 		if (!isval(word = nextword()))
 			return (FALSE);
 	}
-	if ((vflag = namestrval(word, vflags)) != 0) {
+	if ((vflag = namestrval(word, vflags)) != NULL) {
 		if (!checkcomma())
 			return (FALSE);
 		if (!isval(word = nextword()))

@@ -84,7 +84,7 @@ random_rwv_test(SCSI *scgp, long first, long last, BOOL isrw)
 	int	ret = 0;
 
 	if ((bad_blocks = malloc((unsigned)((MAXBAD+1) *
-					sizeof (struct bb_list)))) == 0) {
+					sizeof (struct bb_list)))) == NULL) {
 		comerr("No memory for bad block list.\n");
 		/* NOTREACHED */
 	}

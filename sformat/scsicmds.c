@@ -171,7 +171,7 @@ test_unit_ready(SCSI *scgp)
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
 	fillbytes((caddr_t)scmd, sizeof (*scmd), '\0');
-	scmd->addr = (caddr_t)0;
+	scmd->addr = NULL;
 	scmd->size = 0;
 	scmd->flags = SCG_DISRE_ENA | (scgp->silent ? SCG_SILENT:0);
 	scmd->cdb_len = SC_G0_CDBLEN;
@@ -190,7 +190,7 @@ rezero_unit(SCSI *scgp)
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
 	fillbytes((caddr_t)scmd, sizeof (*scmd), '\0');
-	scmd->addr = (caddr_t)0;
+	scmd->addr = NULL;
 	scmd->size = 0;
 	scmd->flags = SCG_DISRE_ENA;
 	scmd->cdb_len = SC_G0_CDBLEN;
@@ -674,7 +674,7 @@ qic02(SCSI *scgp, int cmd)
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
 	fillbytes((caddr_t)scmd, sizeof (*scmd), '\0');
-	scmd->addr = (caddr_t)0;
+	scmd->addr = NULL;
 	scmd->size = 0;
 	scmd->flags = SCG_DISRE_ENA;
 	scmd->cdb_len = SC_G0_CDBLEN;
@@ -694,7 +694,7 @@ start_stop_unit(SCSI *scgp, int flg)
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
 	fillbytes((caddr_t)scmd, sizeof (*scmd), '\0');
-	scmd->addr = (caddr_t)0;
+	scmd->addr = NULL;
 	scmd->size = 0;
 	scmd->flags = SCG_DISRE_ENA;
 	scmd->cdb_len = SC_G0_CDBLEN;
@@ -789,7 +789,7 @@ verify(SCSI *scgp, long start, int count, long *bad_block)
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
 	fillbytes((caddr_t)scmd, sizeof (*scmd), '\0');
-	scmd->addr = (caddr_t)0;
+	scmd->addr = NULL;
 	scmd->size = 0;
 	scmd->flags = SCG_DISRE_ENA;
 	scmd->cdb_len = SC_G1_CDBLEN;

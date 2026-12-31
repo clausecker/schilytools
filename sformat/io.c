@@ -362,7 +362,7 @@ getstrval(const char *s, long *lp, struct strval *sp, long deflt)
 			for (csp = sp; csp->s_name; csp++) {
 				printf("%s\t%s\n", csp->s_name, csp->s_text);
 			}
-		} else if ((csp = namestrval(linep, sp)) != 0) {
+		} else if ((csp = namestrval(linep, sp)) != NULL) {
 			*lp = csp->s_val;
 			return (TRUE);
 		}

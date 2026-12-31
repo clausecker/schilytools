@@ -413,20 +413,20 @@ map_alldisks(void)
 #ifdef	HAVE_DKIO
 #ifdef	SVR4
 	d = opendir("/dev/rdsk/");
-	if (d == 0) {
+	if (d == NULL) {
 		errmsg("Cannot open '/dev/rdsk'\n");
 		return;
 	}
 #else
 	d = opendir("/dev/");
-	if (d == 0) {
+	if (d == NULL) {
 		errmsg("Cannot open '/dev'\n");
 		return;
 	}
 #endif
 
 	i = -1;
-	while ((dp = readdir(d)) != 0) {
+	while ((dp = readdir(d)) != NULL) {
 		if (dp->d_name[0] == '.' && (dp->d_name[1] == '\0' ||
 			(dp->d_name[1] == '.' && dp->d_name[2] == '\0')))
 			continue;

@@ -466,7 +466,7 @@ main(int ac, char *av[])
 		char	errstr[80];
 
 /*		if ((scgp = scg_open(dev, errstr, sizeof (errstr), debug, lverbose)) == (SCSI *)0)*/
-		if ((scgp = scg_open(dev, errstr, sizeof (errstr), debug, 0)) == (SCSI *)0)
+		if ((scgp = scg_open(dev, errstr, sizeof (errstr), debug, 0)) == NULL)
 			comerr("%s%sCannot open SCSI driver.\n", errstr, errstr[0]?". ":"");
 	} else {
 		if (scsibus == -1 && target >= 0 && lun >= 0)
@@ -885,8 +885,8 @@ format_one(SCSI *scgp)
 				getstoptime();
 				gtprintf("Total: %d errs: %d %ld.%03ldms/seek\n",
 					i, err,
-					gettimediff(0)/(i/1000),
-					gettimediff(0)%1000);
+					gettimediff(NULL)/(i/1000),
+					gettimediff(NULL)%1000);
 			}
 		} else for (;;) {
 			if (i == 0)
@@ -906,8 +906,8 @@ format_one(SCSI *scgp)
 				getstoptime();
 				gtprintf("Total: %d errs: %d %ld.%03ldms/seek\n",
 					i, err,
-					gettimediff(0)/(i/1000),
-					gettimediff(0)%1000);
+					gettimediff(NULL)/(i/1000),
+					gettimediff(NULL)%1000);
 			}
 		}
 	}
@@ -1439,7 +1439,7 @@ disk_null(struct disk *dp, int init)
 			struct node *pp = dp->parts;
 			struct node *ppp;
 
-			while ((ppp = pp) != 0) {
+			while ((ppp = pp) != NULL) {
 				pp = ppp->n_next;
 				free(ppp->n_data);
 				free(ppp);
@@ -1451,9 +1451,9 @@ disk_null(struct disk *dp, int init)
 		*p++ = -1;
 	}
 	dp->flags		= 0;
-	dp->disk_type		= 0;
-	dp->alt_disk_type	= 0;
-	dp->default_part	= 0;
-	dp->mode_pages		= 0;
-	dp->parts		= 0;
+	dp->disk_type		= NULL;
+	dp->alt_disk_type	= NULL;
+	dp->default_part	= NULL;
+	dp->mode_pages		= NULL;
+	dp->parts		= NULL;
 }

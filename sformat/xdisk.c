@@ -433,7 +433,7 @@ select_disk(SCSI *scgp, struct disk *dp, struct dsk_fnd *df, int found,
 			dp->disk_type = permstring(df[deflt].name);
 			dp->default_part = df[deflt].disk.default_part;
 		}
-		if (dp->mode_pages == 0 && df[deflt].disk.mode_pages) {
+		if (dp->mode_pages == NULL && df[deflt].disk.mode_pages) {
 			printf("If you deny the next question there will be no mode pages from data base.\n");
 			if (yes("Use mode page list from default entry? "))
 				dp->mode_pages = df[deflt].disk.mode_pages;

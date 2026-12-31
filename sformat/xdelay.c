@@ -50,7 +50,7 @@ struct nlist nl[] = {
 #else
 	{ "_avenrun"},
 #endif
-	{ 0 },
+	{ NULL },
 };
 
 LOCAL	void	xinit(void);
@@ -61,14 +61,14 @@ xinit(void)
 {
 	initialized = 1;
 
-	kd = kvm_open(0, 0, 0, O_RDONLY, 0);
+	kd = kvm_open(NULL, NULL, NULL, O_RDONLY, NULL);
 	if (!kd)
 		return;
 
 	kvm_nlist(kd, nl);
 	if (nl[0].n_type == 0) {
 		kvm_close(kd);
-		kd = 0;
+		kd = NULL;
 		return;
 	}
 /*	printf("avenrun: %X\n", nl[0].n_value);*/
