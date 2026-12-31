@@ -76,11 +76,11 @@ LOCAL	BOOL	bdiffmode = FALSE;
 
 LOCAL	line	*oldfile;	/* Offsets and hashes for old file */
 LOCAL	char	*oldname;	/* Old file name */
-LOCAL	FILE	*of = 0;	/* File pointer for old file */
+LOCAL	FILE	*of = NULL;	/* File pointer for old file */
 LOCAL	long	olc = 0;	/* Line count for old file */
 LOCAL	line	*newfile;	/* Offsets and hashes for new file */
 LOCAL	char	*newname;	/* New file name */
-LOCAL	FILE	*nf = 0;	/* File pointer for new file */
+LOCAL	FILE	*nf = NULL;	/* File pointer for new file */
 LOCAL	long	nlc = 0;	/* Line count for new file */
 LOCAL	long	clc = 0;	/* Common line count */
 LOCAL	off_t	ooff;		/* Saved seek offset for old file */
