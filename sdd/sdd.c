@@ -1317,7 +1317,7 @@ LOCAL void
 getstarttime(void)
 {
 #ifdef	timerclear
-	if (showtime && gettimeofday(&starttime, 0L) < 0)
+	if (showtime && gettimeofday(&starttime, NULL) < 0)
 		comerr("Cannot get starttime\n");
 #endif
 }
@@ -1339,7 +1339,7 @@ prstats(void)
 #endif
 
 #ifdef	timerclear
-	if (showtime && gettimeofday(&stoptime, 0L) < 0)
+	if (showtime && gettimeofday(&stoptime, NULL) < 0)
 			comerr("Cannot get stoptime\n");
 #endif
 	if (flags & NULLIN) {
