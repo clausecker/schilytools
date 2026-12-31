@@ -70,7 +70,7 @@ printf("crc_check %d\n", crc_check((unsigned char *)xxx, EDC_MODE_1));
 printf("crc_check %d\n", crc_check((unsigned char *)xxx, EDC_MODE_1));
 
 #define	FALSE	0
-	do_decode_L2((unsigned char *)xxx, EDC_MODE_1, FALSE, 0);
+	do_decode_L2((unsigned char *)xxx, EDC_MODE_1, FALSE, NULL);
 
 printf("crc_check %d\n", crc_check((unsigned char *)xxx, EDC_MODE_1));
 
