@@ -449,7 +449,7 @@ static RWSlistCollectablesQueue acknowledgeQueue;
 int
 getRxmMessage(void)
 {
-        RWCollectable	*msg = (RWCollectable *)0;
+        RWCollectable	*msg = NULL;
 	int		msgType = 0;
 //	sigset_t	newset;
 //	sigset_t	oldset;
@@ -492,7 +492,7 @@ getRxmMessage(void)
 Avo_JobResultMsg *
 getJobResultMsg(void)
 {
-	RWCollectable *msg = 0;
+	RWCollectable *msg = NULL;
 
 	if (!(msg = jobResultQueue.get())) {
 		while (getRxmMessage() != __AVO_JOBRESULTMSG);
@@ -509,7 +509,7 @@ getJobResultMsg(void)
 Avo_AcknowledgeMsg *
 getAcknowledgeMsg(void)
 {
-	RWCollectable *msg = 0;
+	RWCollectable *msg = NULL;
 
 	if (!(msg = acknowledgeQueue.get())) {
 		while (getRxmMessage() != __AVO_ACKNOWLEDGEMSG);

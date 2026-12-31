@@ -2646,7 +2646,7 @@ read_files_and_state(int argc, char **argv)
  * any of the DMake-added options/variables in MAKEFLAGS.
  */
 
-	makeflags_and_macro.start = 0;
+	makeflags_and_macro.start = NULL;
 	makeflags_and_macro.size = 0;
 	enter_argv_values(mf_argc, mf_argv, &makeflags_and_macro);
 	enter_argv_values(argc, argv, &makeflags_and_macro);
@@ -3162,7 +3162,7 @@ read_files_and_state(int argc, char **argv)
 		   char tmp_path[MAXPATHLEN];
 		   char *slashp;
 
-		   if ((slashp = strrchr(make_state->string_mb, '/')) != 0) {
+		   if ((slashp = strrchr(make_state->string_mb, '/')) != NULL) {
 		      strncpy(tmp_path, make_state->string_mb, 
 				(slashp - make_state->string_mb));
 			tmp_path[slashp - make_state->string_mb]=0;
@@ -3472,8 +3472,8 @@ append_makeflags_string(Name name, String makeflags_string)
 		fatal(gettext("Internal error: name not recognized in append_makeflags_string()"));
 	}
 	Property prop = maybe_append_prop(name, macro_prop);
-	if( prop == 0 || prop->body.macro.value == 0 ||
-	    prop->body.macro.value->string_mb == 0 ) {
+	if( prop == NULL || prop->body.macro.value == NULL ||
+	    prop->body.macro.value->string_mb == NULL ) {
 		return;
 	}
 	char mbs_value[MAXPATHLEN + 100];
@@ -4047,7 +4047,7 @@ ALLOC_ARRAY:
 	if (Ar->size) {
 		cp1 = Ar->start;
 	} else {
-		cp1 = 0;
+		cp1 = NULL;
 	}
 	Ar->size += 128;
 	Ar->start = getmem(Ar->size);

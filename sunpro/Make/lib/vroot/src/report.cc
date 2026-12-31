@@ -167,7 +167,7 @@ make_it(char *filename)
 			argv[0]= NOCATGETS("csh");
 			argv[1]= NOCATGETS("-c");
 			argv[2]= command;
-			argv[3]= 0;			
+			argv[3]= NULL;			
 			(void)dup2(2, 1);
 			execve(NOCATGETS("/bin/sh"), argv, environ);
 			perror(NOCATGETS("execve error"));

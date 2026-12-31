@@ -3818,7 +3818,7 @@ us_sleep(unsigned int nusecs)
 	if (tv.tv_usec <= 0) {
 		tv.tv_usec = 1000;
 	}
-	return (select(0, 0, 0, 0, &tv));
+	return (select(0, NULL, NULL, NULL, &tv));
 #else
 	sleep((999999+nusecs)/1000000);
 #endif

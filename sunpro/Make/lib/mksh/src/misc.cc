@@ -221,12 +221,12 @@ getname_fn(wchar_t *name, int len, Boolean dont_enter, Boolean * foundp)
 	(void) wcstombs(mbs_name, ws.get_string(), (length * MB_LEN_MAX) + 1);
 
 	/* Look for the string */
-	if (dont_enter || (foundp != 0)) {
+	if (dont_enter || (foundp != NULL)) {
 		np = hashtab.lookup(mbs_name);
-		if (foundp != 0) {
-			*foundp = (np != 0) ? true : false;
+		if (foundp != NULL) {
+			*foundp = (np != NULL) ? true : false;
 		}
-		if ((np != 0) || dont_enter) {
+		if ((np != NULL) || dont_enter) {
 			if(tmp_mbs_buffer != NULL) {
 				retmem_mb(tmp_mbs_buffer);
 			}
@@ -1050,7 +1050,7 @@ Wstring::append_to_str(struct _String * str, unsigned off, unsigned length)
 Name
 Name_set::lookup(const char *key)
 {
-	for (entry *node = root; node != 0;) {
+	for (entry *node = root; node != NULL;) {
 		int res = strcmp(key, node->name->string_mb);
 		if (res < 0) {
 			node = node->left;
@@ -1060,19 +1060,19 @@ Name_set::lookup(const char *key)
 			return node->name;
 		}
 	}
-	return 0;
+	return NULL;
 }
 
 Name
 Name_set::insert(const char *key, Boolean &found)
 {
-	Name	name = 0;
+	Name	name = NULL;
 
-	if (root != 0) {
-		for (entry *node = root; name == 0;) {
+	if (root != NULL) {
+		for (entry *node = root; name == NULL;) {
 			int res = strcmp(key, node->name->string_mb);
 			if (res < 0) {
-				if (node->left != 0) {
+				if (node->left != NULL) {
 					node = node->left;
 				} else {
 					found = false;
@@ -1082,7 +1082,7 @@ Name_set::insert(const char *key, Boolean &found)
 					rebalance(node);
 				}
 			} else if (res > 0) {
-				if (node->right != 0) {
+				if (node->right != NULL) {
 					node = node->right;
 				} else {
 					found = false;
@@ -1100,18 +1100,18 @@ Name_set::insert(const char *key, Boolean &found)
 		found = false;
 		name = ALLOC(Name);
 
-		root = new entry(name, 0);
+		root = new entry(name, NULL);
 	}
 	return name;
 }
 
 void
 Name_set::insert(Name name) {
-	if (root != 0) {
+	if (root != NULL) {
 		for (entry *node = root;;) {
 			int res = strcmp(name->string_mb, node->name->string_mb);
 			if (res < 0) {
-				if (node->left != 0) {
+				if (node->left != NULL) {
 					node = node->left;
 				} else {
 					node->left = new entry(name, node);
@@ -1119,7 +1119,7 @@ Name_set::insert(Name name) {
 					break;
 				}
 			} else if (res > 0) {
-				if (node->right != 0) {
+				if (node->right != NULL) {
 					node = node->right;
 				} else {
 					node->right = new entry(name, node);
@@ -1132,24 +1132,24 @@ Name_set::insert(Name name) {
 			}
 		}
 	} else {
-		root = new entry(name, 0);
+		root = new entry(name, NULL);
 	}
 }
 
 void
 Name_set::rebalance(Name_set::entry *node) {
-	for (; node != 0; node = node->parent) {
+	for (; node != NULL; node = node->parent) {
 		entry *right = node->right;
 		entry *left = node->left;
 
-		unsigned rdepth = (right != 0) ? right->depth : 0;
-		unsigned ldepth = (left != 0) ? left->depth : 0;
+		unsigned rdepth = (right != NULL) ? right->depth : 0;
+		unsigned ldepth = (left != NULL) ? left->depth : 0;
 
 		if (ldepth > rdepth + 1) {
-			if ((node->left = left->right) != 0) {
+			if ((node->left = left->right) != NULL) {
 				left->right->parent = node;
 			}
-			if ((left->parent = node->parent) != 0) {
+			if ((left->parent = node->parent) != NULL) {
 				if (node == node->parent->right) {
 					node->parent->right = left;
 				} else {
@@ -1164,10 +1164,10 @@ Name_set::rebalance(Name_set::entry *node) {
 			node->setup_depth();
 			node = left;
 		} else if (rdepth > ldepth + 1) {
-			if ((node->right = right->left) != 0) {
+			if ((node->right = right->left) != NULL) {
 				right->left->parent = node;
 			}
-			if ((right->parent = node->parent) != 0) {
+			if ((right->parent = node->parent) != NULL) {
 				if (node == node->parent->right) {
 					node->parent->right = right;
 				} else {
@@ -1188,8 +1188,8 @@ Name_set::rebalance(Name_set::entry *node) {
 
 Name_set::iterator
 Name_set::begin() const {
-	for (entry *node = root; node != 0; node = node->left) {
-		if (node->left == 0) {
+	for (entry *node = root; node != NULL; node = node->left) {
+		if (node->left == NULL) {
 			return iterator(node);
 		}
 	}
@@ -1198,14 +1198,14 @@ Name_set::begin() const {
 
 Name_set::iterator&
 Name_set::iterator::operator++() {
-	if (node != 0) {
-		if (node->right != 0) {
+	if (node != NULL) {
+		if (node->right != NULL) {
 			node = node->right;
-			while (node->left != 0) {
+			while (node->left != NULL) {
 				node = node->left;
 			}
 		} else {
-			while ((node->parent != 0) && (node->parent->right == node)) {
+			while ((node->parent != NULL) && (node->parent->right == node)) {
 				node = node->parent;
 			}
 			node = node->parent;

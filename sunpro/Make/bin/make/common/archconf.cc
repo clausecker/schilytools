@@ -336,7 +336,7 @@ do_sysctl()
 		mib[0] = CTL_HW;
 		mib[1] = HW_MODEL;
 		len = sizeof (nbuf);
-		if (sysctl(mib, 2, nbuf, &len, 0, 0) >= 0) {
+		if (sysctl(mib, 2, nbuf, &len, NULL, 0) >= 0) {
 			unblank(nbuf);
 			define_var("MAKE_MODEL", nbuf);
 		}
@@ -349,7 +349,7 @@ do_sysctl()
 		mib[0] = CTL_HW;
 		mib[1] = HW_MACHINE_ARCH;
 		len = sizeof (nbuf);
-		if (sysctl(mib, 2, nbuf, &len, 0, 0) >= 0) {
+		if (sysctl(mib, 2, nbuf, &len, NULL, 0) >= 0) {
 			archcvt(nbuf);
 			define_var("MAKE_ARCH", nbuf);
 		}

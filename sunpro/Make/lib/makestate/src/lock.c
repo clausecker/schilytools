@@ -156,12 +156,12 @@ file_lock(char *name, char *lockname, int timeout)
 				(void) close(fd);
 			} else {
 				file_lock_error(msg, name,
-				    (const char *)"creat(%s)", tmpname, 0);
+				    (const char *)"creat(%s)", tmpname, NULL);
 				return (msg);
 			}
 			if (stat(tmpname, &fs_statb) == -1) {
 				file_lock_error(msg, name,
-				    (const char *)"stat(%s)", tmpname, 0);
+				    (const char *)"stat(%s)", tmpname, NULL);
 				return (msg);
 			}
 			(void) unlink(tmpname);

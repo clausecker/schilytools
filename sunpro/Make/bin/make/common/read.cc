@@ -353,7 +353,7 @@ read_simple_file(Name makefile_name, Boolean chase_path, Boolean doname_it, Bool
 			if(!make_state_locked) {
 				printf(NOCATGETS("-- NO LOCKING for read\n"));
 				retmem_mb(make_state_lockfile);
-				make_state_lockfile = 0;
+				make_state_lockfile = NULL;
 				return failed;
 			}
 		}

@@ -567,7 +567,7 @@ adjust_pmake_max_jobs (int new_pmake_max_jobs)
 
 static char	m2_file[MAXPATHLEN];
 static int	m2_shm_id = -1;
-static sem_t*	m2_shm_sem = 0;
+static sem_t*	m2_shm_sem = NULL;
 static int	m2_toplevel = 0;
 
 static int
@@ -588,7 +588,7 @@ m2_getshm(char *var)
 	}
 
 	/* attach shared memory */
-	if ((m2_shm_sem = (sem_t*) shmat(m2_shm_id, 0, 0666)) == (sem_t*)-1) {
+	if ((m2_shm_sem = (sem_t*) shmat(m2_shm_id, NULL, 0666)) == (sem_t*)-1) {
 		return -1;
 	}
 #else
@@ -600,7 +600,7 @@ m2_getshm(char *var)
 
 	write(fd, &shm_sem, sizeof(shm_sem));
 
-	m2_shm_sem = (sem_t *) mmap(0, sizeof(*m2_shm_sem),
+	m2_shm_sem = (sem_t *) mmap(NULL, sizeof(*m2_shm_sem),
 				PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0);
 	close(fd);
 	if (m2_shm_sem == MAP_FAILED)
@@ -614,7 +614,7 @@ static int
 m2_init() {
 	char	*var;
 
-	if ((var = getenv(NOCATGETS("__DMAKE_M2_FILE__"))) == 0) {
+	if ((var = getenv(NOCATGETS("__DMAKE_M2_FILE__"))) == NULL) {
 		/* compose tmp file name */
 		sprintf(m2_file, NOCATGETS("%s/dmake.m2.%d.XXXXXX"), tmpdir, getpid());
 
@@ -636,7 +636,7 @@ m2_init() {
 		return (-1);
 
 	/* root process */
-	if (var == 0) {
+	if (var == NULL) {
 		const char *key = NOCATGETS("__DMAKE_M2_FILE__");
 
 		/* initialize semaphore */
@@ -668,7 +668,7 @@ m2_fini() {
 		if (shmctl(m2_shm_id, IPC_STAT, &stat) == 0) {
 			if (stat.shm_nattch <= 1) {
 				/* destroy semaphore */
-				if (m2_shm_sem != 0) {
+				if (m2_shm_sem != NULL) {
 					(void) sem_destroy(m2_shm_sem);
 				}
 
@@ -679,7 +679,7 @@ m2_fini() {
 				(void) unlink(m2_file);
 			} else {
 				/* detach shared memory */
-				if (m2_shm_sem != 0) {
+				if (m2_shm_sem != NULL) {
 					(void) shmdt((char*) m2_shm_sem);
 				}
 			}
@@ -687,7 +687,7 @@ m2_fini() {
 #else
 		if (m2_toplevel) {
 			/* destroy semaphore */
-			if (m2_shm_sem != 0) {
+			if (m2_shm_sem != NULL) {
 				(void) sem_destroy(m2_shm_sem);
 			}
 
@@ -698,13 +698,13 @@ m2_fini() {
 		(void) munmap((char *) m2_shm_sem, sizeof(*m2_shm_sem));
 #endif
 		m2_shm_id = -1;
-		m2_shm_sem = 0;
+		m2_shm_sem = NULL;
 	}
 }
 
 static int
 m2_acquire_job() {
-	if ((m2_shm_id >= 0) && (m2_shm_sem != 0)) {
+	if ((m2_shm_id >= 0) && (m2_shm_sem != NULL)) {
 		if (sem_trywait(m2_shm_sem) == 0) {
 			return 1;
 		}
@@ -717,7 +717,7 @@ m2_acquire_job() {
 
 static int
 m2_release_job() {
-	if ((m2_shm_id >= 0) && (m2_shm_sem != 0)) {
+	if ((m2_shm_id >= 0) && (m2_shm_sem != NULL)) {
 		if (sem_post(m2_shm_sem) == 0) {
 			return 0;
 		}

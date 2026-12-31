@@ -89,12 +89,12 @@ fgetws(wchar_t *ws, int n, FILE *f)
 
 	p = fgets(bp, n, f);
 	if (p == NULL) {
-		ws = (wchar_t *)0;
+		ws = NULL;
 		goto out;
 	}
 
 	if (mbstowcs(ws, buf, n) < 0) {
-		ws = (wchar_t *)0;
+		ws = NULL;
 		goto out;
 	}
 

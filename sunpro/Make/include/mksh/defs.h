@@ -978,8 +978,8 @@ private:
 		entry(Name name_, entry *parent_) : 
 			name(name_),
 			parent(parent_),
-			left(0),
-			right(0),
+			left(NULL),
+			right(NULL),
 			depth(1)
 		{}
 
@@ -991,8 +991,8 @@ private:
 		unsigned	depth;
 
 		void setup_depth() {
-			unsigned rdepth = (right != 0) ? right->depth : 0;
-			unsigned ldepth = (left != 0) ? left->depth : 0;
+			unsigned rdepth = (right != NULL) ? right->depth : 0;
+			unsigned ldepth = (left != NULL) ? left->depth : 0;
 			depth = 1 + ((ldepth > rdepth) ? ldepth : rdepth);
 		}
 	};
@@ -1006,7 +1006,7 @@ public:
 	struct iterator {
 	public:
 		// constructors
-		iterator() : node(0) {}
+		iterator() : node(NULL) {}
 		iterator(entry *node_) : node(node_) {}
 
 		// dereference operator
@@ -1033,7 +1033,7 @@ public:
 
 public:
 	// constructor
-	Name_set() : root(0) {}
+	Name_set() : root(NULL) {}
 
 	// lookup, insert and remove operations
 	Name lookup(const char *key);
