@@ -98,8 +98,8 @@ struct pr {
 					width,				\
 					format,				\
 					CONCAT(pr_, name),		\
-					0,				\
-					0, 0 }
+					NULL,				\
+					0, NULL }
 
 
 LOCAL BOOL	is_od = FALSE;		/* This is "od" and not "hdump"	   */
@@ -243,15 +243,15 @@ DEF_PR(ld_f, 24, long double, " %23.14Le");
  * These output descriptors are block oriented.
  * They are called once per line.
  */
-LOCAL	pr_t	d_asc = { sizeof (char), 4, "", 0, prasc };	/* od -ta   */
-LOCAL	pr_t	d_ch  = { sizeof (char), 4, "", 0, prch };	/* od -c    */
-LOCAL	pr_t	d_mbch = { sizeof (char), 4, "", 0, prmbch };	/* od -C/-tc */
+LOCAL	pr_t	d_asc = { sizeof (char), 4, "", NULL, prasc };	/* od -ta   */
+LOCAL	pr_t	d_ch  = { sizeof (char), 4, "", NULL, prch };	/* od -c    */
+LOCAL	pr_t	d_mbch = { sizeof (char), 4, "", NULL, prmbch };	/* od -C/-tc */
 
-LOCAL	pr_t	d_ascii = { sizeof (char), 3, "", 0, prascii };	/* hd -a    */
-LOCAL	pr_t	d_bbytes = { sizeof (char), 4, "", 0, prbbytes }; /* hd -b  */
-LOCAL	pr_t	d_cbytes = { sizeof (char), 4, "", 0, prcbytes }; /* hd -c  */
-LOCAL	pr_t	d_short = { sizeof (short), 4, "", 0, prshort }; /* hd	    */
-LOCAL	pr_t	d_long = { sizeof (long), 4, "", 0, prlong };	/* hd -l    */
+LOCAL	pr_t	d_ascii = { sizeof (char), 3, "", NULL, prascii };	/* hd -a    */
+LOCAL	pr_t	d_bbytes = { sizeof (char), 4, "", NULL, prbbytes }; /* hd -b  */
+LOCAL	pr_t	d_cbytes = { sizeof (char), 4, "", NULL, prcbytes }; /* hd -c  */
+LOCAL	pr_t	d_short = { sizeof (short), 4, "", NULL, prshort }; /* hd	    */
+LOCAL	pr_t	d_long = { sizeof (long), 4, "", NULL, prlong };	/* hd -l    */
 
 LOCAL	pr_t	*pr_root;
 LOCAL	pr_t	**pr_tail = &pr_root;
