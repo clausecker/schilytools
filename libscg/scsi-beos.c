@@ -232,7 +232,7 @@ scgo_close(SCSI *scgp)
 	struct _fdmap_	*fnext;
 
 	for (f = (struct _fdmap_ *)scgp->local; f; f = fnext) {
-		scgp->local = 0;
+		scgp->local = NULL;
 		fnext = f->next;
 		close(f->fd);
 		free(f);

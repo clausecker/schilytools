@@ -366,7 +366,7 @@ extern	char		**environ;
 	/* read sconf -r and get number of kernel mscsi lines ! */
 
 	evsave = environ;
-	environ = 0;
+	environ = NULL;
 	if ((cmd = popen(SCSI_CFG, "r")) == NULL) {
 		if (scgp->errstr)
 			js_snprintf(scgp->errstr, SCSI_ERRSTR_SIZE,
@@ -423,7 +423,7 @@ extern	char		**environ;
 			SCSI_DEV, l + 1); /* enumeration starts with 1 */
 
 		evsave = environ;
-		environ = 0;
+		environ = NULL;
 		if ((cmd = popen(sconf, "r")) == NULL) {
 			if (scgp->errstr)
 				js_snprintf(scgp->errstr, SCSI_ERRSTR_SIZE,

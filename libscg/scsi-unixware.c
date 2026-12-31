@@ -235,7 +235,7 @@ extern	char		**environ;
 	/* read pdiconfig output and get all attached scsi devices ! */
 
 	evsave = environ;
-	environ = 0;
+	environ = NULL;
 	if ((cmd = xpopen(SCSI_CFG, "r")) == NULL) {
 		if (scgp->errstr)
 			js_snprintf(scgp->errstr, SCSI_ERRSTR_SIZE,
@@ -899,7 +899,7 @@ xpopen(char *cmd, char *type)
 
 		fclose(pp[0]);
 		(void) fexecl("/bin/sh", stdin, pp[1], stderr,
-					"sh", "-c", cmd, (char *)0);
+					"sh", "-c", cmd, (char *)NULL);
 		_exit(1);
 	}
 	fclose(pp[1]);

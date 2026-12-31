@@ -269,7 +269,7 @@ scgo_open(SCSI *scgp, char *device)
 					buschar, buschar1, buschar2,
 					tgt, tlun);
 	strcpy(gk_device, devname);
-	status = sys$assign(&gk_device_desc, &gk_chan, 0, 0);
+	status = sys$assign(&gk_device_desc, &gk_chan, 0, NULL);
 	if (!(status & 1)) {
 		js_fprintf((FILE *)scgp->errfile,
 			"Unable to access scsi-device \"%s\"\n", &gk_device[0]);
@@ -427,7 +427,7 @@ do_scg_cmd(SCSI *scgp, struct scg_cmd *sp)
 		js_fprintf(fp, "PH_CH_TMOUT: %d", gk_desc.SCSI$L_PH_CH_TMOUT);
 		js_fprintf(fp, " DISCON_TMOUT: %d\n", gk_desc.SCSI$L_DISCON_TMOUT);
 	}
-	status = sys$qiow(GK_EFN, gk_chan, IO$_DIAGNOSE, &gk_iosb, 0, 0,
+	status = sys$qiow(GK_EFN, gk_chan, IO$_DIAGNOSE, &gk_iosb, NULL, 0,
 			&gk_desc, sizeof (gk_desc), 0, 0, 0, 0);
 
 

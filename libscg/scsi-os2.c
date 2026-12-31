@@ -205,7 +205,7 @@ scgo_getbuf(SCSI *scgp, long amt)
 
 	if (rc) {
 		js_fprintf((FILE *)scgp->errfile, "Cannot allocate buffer.\n");
-		return ((void *)0);
+		return (NULL);
 	}
 	scgp->bufbase = buffer;
 
@@ -218,7 +218,7 @@ scgo_getbuf(SCSI *scgp, long amt)
 		return (scgp->bufbase);
 
 	js_fprintf((FILE *)scgp->errfile, "Cannot lock memory buffer.\n");
-	return ((void *)0); /* Error */
+	return (NULL); /* Error */
 }
 
 LOCAL void

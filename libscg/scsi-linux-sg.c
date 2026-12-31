@@ -581,7 +581,7 @@ openbydev:
 		}
 
 		sg_clearnblock(f);		/* Be very proper about this */
-		if (!sg_mapdev(scgp, f, &busno, &tgt, &tlun, 0, 0, b)) {
+		if (!sg_mapdev(scgp, f, &busno, &tgt, &tlun, NULL, NULL, b)) {
 			close(f);
 			/*
 			 * If sg_mapdev() failes, this may be /dev/pg* device.

@@ -55,7 +55,7 @@ LOCAL	char	_scg_trans_version[] = "scsi-sgi.c-1.38";	/* The version for this tra
 
 #ifdef	USE_DSLIB
 
-struct dsreq	*dsp = 0;
+struct dsreq	*dsp = NULL;
 #define	MAX_SCG		1	/* Max # of SCSI controllers */
 
 #else
@@ -162,7 +162,7 @@ scgo_open(SCSI *scgp, char *device)
 				"/dev/scsi/sc%dd%dl%d", busno, tgt, tlun);
 #ifdef	USE_DSLIB
 		dsp = dsopen(devname, O_RDWR);
-		if (dsp == 0)
+		if (dsp == NULL)
 			return (-1);
 #else
 		f = open(devname, O_RDWR);
@@ -402,7 +402,7 @@ scgo_send(SCSI *scgp)
 	struct dsreq	ds;
 	struct dsreq	*dsp = &ds;
 
-	dsp->ds_iovbuf = 0;
+	dsp->ds_iovbuf = NULL;
 	dsp->ds_iovlen = 0;
 #endif
 
@@ -418,7 +418,7 @@ scgo_send(SCSI *scgp)
 		flags |= DSRQ_WRITE;
 
 	dsp->ds_flags	= flags;
-	dsp->ds_link	= 0;
+	dsp->ds_link	= NULL;
 	dsp->ds_synch	= 0;
 	dsp->ds_ret  	= 0;
 

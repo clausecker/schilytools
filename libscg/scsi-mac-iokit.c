@@ -136,7 +136,7 @@ LOCAL char *devnames[] = {
 		"IOCompactDiscServices",
 		"IODVDServices",
 		"IOBDServices",
-		0
+		NULL
 };
 #define	NDEVS	((int)(sizeof (devnames) / sizeof (devnames[0]) - 1))
 

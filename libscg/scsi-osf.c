@@ -220,7 +220,7 @@ scsi_checktgt(SCSI *scgp, int f, int busno, int tgt, int tlun)
 
 	sc = *sp;
 	fillbytes((caddr_t)sp, sizeof (*sp), '\0');
-	sp->addr = (caddr_t)0;
+	sp->addr = NULL;
 	sp->size = 0;
 	sp->flags = SCG_DISRE_ENA | SCG_SILENT;
 	sp->cdb_len = SC_G0_CDBLEN;

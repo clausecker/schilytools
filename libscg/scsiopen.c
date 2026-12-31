@@ -116,7 +116,7 @@ scg_open(char *scsidev, char *errs, int slen, int debug, int be_verbose)
 	if (scgp == NULL) {
 		if (errs)
 			js_snprintf(errs, slen, "No memory for SCSI structure");
-		return ((SCSI *)0);
+		return (NULL);
 	}
 	scgp->debug = debug;
 	scgp->overbose = be_verbose;
@@ -206,7 +206,7 @@ scg_open(char *scsidev, char *errs, int slen, int debug, int be_verbose)
 							js_snprintf(errs, slen,
 								"Invalid lun specifier '%s'",
 										&devp[2]);
-						return ((SCSI *)0);
+						return (NULL);
 					}
 				}
 				n = -1;
@@ -273,7 +273,7 @@ nulldevice:
 		if (errs && scgp->errstr)
 			js_snprintf(errs, slen, "%s", scgp->errstr);
 		scg_sfree(scgp);
-		return ((SCSI *)0);
+		return (NULL);
 	}
 	return (scgp);
 }
