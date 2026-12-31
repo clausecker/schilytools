@@ -183,8 +183,8 @@ main(int ac, char *av[])
 	cac--, cav++;
 	file_raise(f1, FALSE);
 	file_raise(f2, FALSE);
-	setbuf(f1, 0);
-	setbuf(f2, 0);
+	setbuf(f1, NULL);
+	setbuf(f2, NULL);
 #ifdef	_FASCII		/* Mark Williamc C */
 	f1->_ff &= ~_FASCII;
 	f2->_ff &= ~_FASCII;
