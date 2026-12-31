@@ -261,7 +261,7 @@ main(int ac, char *av[])
 			scg_help(stderr);
 			exit(0);
 		}
-		if ((scgp = scg_open(dev, errstr, sizeof (errstr), debug, lverbose)) == (SCSI *)0) {
+		if ((scgp = scg_open(dev, errstr, sizeof (errstr), debug, lverbose)) == NULL) {
 			err = geterrno();
 
 			errmsgno(err, _("%s%sCannot open SCSI driver.\n"), errstr, errstr[0]?". ":"");
