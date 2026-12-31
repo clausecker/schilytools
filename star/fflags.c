@@ -50,7 +50,7 @@ static	UConst char sccsid[] =
 #include <ext2fs/ext2_fs.h>
 
 #else	/* !HAVE_EXT2FS_EXT2_FS_H */
-#if defined(HAVE_USABLE_EXT2_FS_H) || defined(TRY_EXT2_FS)
+#if defined(HAVE_USABLE_LINUX_EXT2_FS_H) || defined(TRY_EXT2_FS)
 /*
  * Be very careful in case that the Linux Kernel maintainers
  * unexpectedly fix the bugs in the Linux Lernel include files.
@@ -78,7 +78,7 @@ static	UConst char sccsid[] =
 #undef	__KERNEL__
 #endif	/* TRY_EXT2_FS */
 #include <linux/ext2_fs.h>
-#endif	/* defined(HAVE_USABLE_EXT2_FS_H) || defined(TRY_EXT2_FS) */
+#endif	/* defined(HAVE_USABLE_LINUX_EXT2_FS_H) || defined(TRY_EXT2_FS) */
 #endif	/* HAVE_EXT2FS_EXT2_FS_H */
 #include <schily/ioctl.h>
 
