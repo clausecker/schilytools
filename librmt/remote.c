@@ -230,11 +230,11 @@ EXPORT void
 rmtinit(int (*errmsgn)(int, const char *, ...), void (*eexit)(int))
 {
 	rmt_errmsgno = errmsgn;
-	if (rmt_errmsgno == (int (*)(int, const char *, ...))0)
+	if (rmt_errmsgno == NULL)
 		rmt_errmsgno = errmsgno;
 
 	rmt_exit = eexit;
-	if (rmt_exit == (void (*)(int))0)
+	if (rmt_exit == NULL)
 		rmt_exit = exit;
 }
 
@@ -323,8 +323,8 @@ rmtgetconn(char *host,	/* The host name to connect to		    */
 		int trsize,	/* Max transfer size for SO_SNDBUF/SO_RCVBUF */
 		int excode)	/* If != 0 use value to exit() in this func  */
 {
-	static	struct servent	*sp = 0;
-	static	struct passwd	*pw = 0;
+	static	struct servent	*sp = NULL;
+	static	struct passwd	*pw = NULL;
 		char		*name = "root";
 		char		*p;
 		const char	*rmt = NULL;
@@ -335,9 +335,9 @@ rmtgetconn(char *host,	/* The host name to connect to		    */
 
 
 	signal(SIGPIPE, rmtabrt);
-	if (sp == 0) {
+	if (sp == NULL) {
 		sp = getservbyname("shell", "tcp");
-		if (sp == 0) {
+		if (sp == NULL) {
 			rmt_errmsgno(EX_BAD, "shell/tcp: unknown service\n");
 			if (excode)
 				rmt_exit(excode);
@@ -345,7 +345,7 @@ rmtgetconn(char *host,	/* The host name to connect to		    */
 			return (-2);		/* exit function did not exit */
 		}
 		pw = getpwuid(getuid());
-		if (pw == 0) {
+		if (pw == NULL) {
 			rmt_errmsgno(EX_BAD,
 				"who are you? No passwd entry found.\n");
 			if (excode)
@@ -398,7 +398,7 @@ rmtgetconn(char *host,	/* The host name to connect to		    */
 #endif
 #ifdef	HAVE_RCMD
 		rmtsock = rcmd(&rmtpeer, (unsigned short)sp->s_port,
-					pw->pw_name, name, rmt, 0);
+					pw->pw_name, name, rmt, NULL);
 #else
 		rmtsock = _rcmdrsh(&rmtpeer, (unsigned short)sp->s_port,
 					pw->pw_name, name, rmt, rsh);
@@ -1397,7 +1397,7 @@ _rcmdrsh(char **ahost,
 	int	pp[2];
 	int	pid;
 
-	if (rsh == 0)
+	if (rsh == NULL)
 		rsh = "rsh";
 
 	/*
@@ -1527,7 +1527,7 @@ _rcmdrsh(char **ahost,
 		 * Wait for the intermediate child.
 		 * The real 'rsh' program is completely detached from us.
 		 */
-		wait(0);
+		wait(NULL);
 		return (pp[0]);
 	}
 	return (-1);	/* keep gcc happy */
