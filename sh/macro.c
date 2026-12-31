@@ -62,7 +62,7 @@ static	UConst char sccsid[] =
 #define	MAXPATHLEN	1024
 #endif
 
-#define	no_pipe	(int *)0
+#define	no_pipe	(int *)NULL
 
 		int	macflag;
 static unsigned char	quote;	/* used locally */
@@ -525,7 +525,7 @@ docolon:
 				error(badsub);
 				return (EOF);
 			}
-			argp = 0;
+			argp = NULL;
 			if (bra) {		/* ${...} */
 				/*
 				 * This place is probably the wrong place to
@@ -541,7 +541,7 @@ docolon:
 					 * on parameter value and setchar(c).
 					 */
 					argp = (unsigned char *)relstak();
-					if ((v == 0 ||
+					if ((v == NULL ||
 					    (nulflg && *v == 0)) ^
 					    (setchar(c))) {
 						int	ntrim = trimflag;
@@ -637,7 +637,7 @@ docolon:
 					 * Clear to let it fail later with
 					 * an unset error with set -u.
 					 */
-					argp = 0;
+					argp = NULL;
 				}
 			}
 #endif

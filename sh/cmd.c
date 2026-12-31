@@ -91,16 +91,16 @@ makefork(int flgs, struct trenod *i)
 	t = (struct forknod *)getstor(sizeof (struct forknod));
 	t->forktyp = flgs|TFORK;
 	t->forktre = i;
-	t->forkio = 0;
+	t->forkio = NULL;
 	return ((struct trenod *)t);
 }
 
 static struct trenod *
 makelist(int type, struct trenod *i, struct trenod *r)
 {
-	struct lstnod *t = 0;
+	struct lstnod *t = NULL;
 
-	if (i == 0 || r == 0) {
+	if (i == NULL || r == NULL) {
 		synbad();
 	} else {
 		t = (struct lstnod *)getstor(sizeof (struct lstnod));
@@ -137,7 +137,7 @@ cmd(int sym, int flg)
 			wdval = ';';
 			chkpr();
 		}
-	} else if (i == 0 && (flg & MTFLG) == 0) {
+	} else if (i == NULL && (flg & MTFLG) == 0) {
 		synbad();
 	}
 	switch (wdval) {
@@ -151,7 +151,7 @@ cmd(int sym, int flg)
 	case ';':
 		if ((e = cmd(sym, flg | MTFLG)) != NULL)
 			i = makelist(TLST, i, e);
-		else if (i == 0) {
+		else if (i == NULL) {
 			synbad();
 		}
 		break;
@@ -226,7 +226,7 @@ term(int flg)
 	/*
 	 * ^ is a relic from the days of UPPER CASE ONLY tty model 33s
 	 */
-	if ((t = item(DOIOFLG | (flg&SEMIFLG))) != 0 &&
+	if ((t = item(DOIOFLG | (flg&SEMIFLG))) != NULL &&
 	    (wdval == '^' || wdval == '|')) {
 		struct trenod	*left;
 		struct trenod	*right;
@@ -296,13 +296,13 @@ syncase(int esym)
 
 	if (wdval == esym) {
 		wdset &= ~IN_CASE;
-		return (0);
+		return (NULL);
 	} else {
 		struct regnod *r =
 		    (struct regnod *)getstor(sizeof (struct regnod));
 		struct argnod *argp;
 
-		r->regptr = 0;
+		r->regptr = NULL;
 		r->regflag = 0;
 #ifdef	DO_POSIX_CASE
 		if (wdval == '(')
@@ -352,7 +352,7 @@ syncase(int esym)
 #endif
 		} else {
 			chksym(esym);
-			r->regnxt = 0;
+			r->regnxt = NULL;
 		}
 		return (r);
 	}
@@ -377,7 +377,7 @@ item(BOOL flag)
 	if (flag & DOIOFLG)
 		io = inout(NULL);
 	else
-		io = 0;
+		io = NULL;
 	abegin--;
 	switch (wdval) {
 	case CASYM:
@@ -415,7 +415,7 @@ item(BOOL flag)
 					cmd(FISYM, NLFLG) :
 						(w == EFSYM ?
 						(wdval = IFSYM, tt = item(0)) :
-						0));
+						NULL));
 			if (w == EFSYM) {
 #ifdef	DO_SETIO_NOFORK
 				if (tt->tretyp != TSETIO)
@@ -442,7 +442,7 @@ item(BOOL flag)
 			r = (struct trenod *)t;
 
 			t->fortyp = wdval == FORSYM ? TFOR : TSELECT;
-			t->forlst = 0;
+			t->forlst = NULL;
 			chkword();
 			if (fndef)
 				t->fornam = make(wdarg->argval);
@@ -521,15 +521,15 @@ item(BOOL flag)
 		}
 
 	default:
-		if (io == 0)
-			return (0);
+		if (io == NULL)
+			return (NULL);
 		/* FALLTHROUGH */
 
 #ifdef	DO_EMPTY_SEMI
 	case ';':
-		if (io == 0) {
+		if (io == NULL) {
 			if (!(flag&SEMIFLG))
-				return (0);
+				return (NULL);
 
 			if (word() == ';')
 				synbad();
@@ -543,7 +543,7 @@ item(BOOL flag)
 			struct comnod *t;
 			struct argnod *argp;
 			struct argnod **argtail;
-			struct argnod *argset = 0;
+			struct argnod *argset = NULL;
 #ifndef	ARGS_RIGHT_TO_LEFT
 			struct argnod **argstail = &argset;
 #endif
@@ -671,7 +671,7 @@ item(BOOL flag)
 
 				t->comtyp = TCOM;
 				t->comset = argset;
-				*argtail = 0;
+				*argtail = NULL;
 
 				if (nohash == 0 &&
 				    (fndef == 0 || (flags & hashflg))) {
@@ -774,7 +774,7 @@ inout(struct ionod *lastio)
 	else
 		iop->ioname = (char *)(wdarg->argval);
 
-	iop->iolink = 0;
+	iop->iolink = NULL;
 	iop->iofile = iof;
 	if (iof & IODOC) {
 		iop->iolst = iopend;

@@ -88,7 +88,7 @@ static	void	cprint(unsigned char *a1,
 static	int	ismonitor(int xflags);
 static	int	exallocjob(struct trenod *t, int xflags);
 
-#define	no_pipe	(int *)0
+#define	no_pipe	(int *)NULL
 
 /* ========	command execution	======== */
 
@@ -107,7 +107,7 @@ execute(struct trenod *argt, int xflags, int errorflg, int *pf1, int *pf2)
 	if (!errorflg)
 		flags &= ~errflg;
 
-	if ((t = argt) != 0 && execbrk == 0) {
+	if ((t = argt) != NULL && execbrk == 0) {
 		int treeflgs;
 		unsigned char **com = NULL;
 		int type;
@@ -148,7 +148,7 @@ execute(struct trenod *argt, int xflags, int errorflg, int *pf1, int *pf2)
 					free(n->namval);
 					free(n->namenv);
 
-					n->namval = 0;
+					n->namval = NULL;
 					n->namflg &= ~(N_EXPORT | N_ENVCHG);
 				}
 #endif
@@ -226,7 +226,7 @@ execute(struct trenod *argt, int xflags, int errorflg, int *pf1, int *pf2)
 				short	cmdhash = 0;
 				short	comtype = 0;
 #ifdef	DO_POSIX_SPEC_BLTIN
-				const struct sysnod	*sp = 0;
+				const struct sysnod	*sp = NULL;
 #endif
 				int			pushov = 0;
 
@@ -241,7 +241,7 @@ execute(struct trenod *argt, int xflags, int errorflg, int *pf1, int *pf2)
 							comptr(t)->comarg;
 					argn = 1;	/* Cheat */
 				} else {
-					gchain = 0;
+					gchain = NULL;
 					argn = getarg((struct comnod *)t);
 					com = scan(argn);
 					gchain = schain;
@@ -501,7 +501,7 @@ execute(struct trenod *argt, int xflags, int errorflg, int *pf1, int *pf2)
 #endif
 						break;
 					}
-				} else if (t->treio == 0) {
+				} else if (t->treio == NULL) {
 					chktrap();
 #ifdef	DO_POSIX_E
 					/*
@@ -823,8 +823,8 @@ script:
 				swap_iodoc_nm(fiotemp);
 				xflags |= XEC_LINKED;
 			} else if (!(xflags & XEC_LINKED)) {
-				iotemp = 0;
-				fiotemp  = 0;
+				iotemp = NULL;
+				fiotemp  = NULL;
 			}
 #ifdef ACCT
 			suspacct();
@@ -879,8 +879,8 @@ script:
 				} else
 #endif
 				{
-					rmtemp(0);
-					rmfunctmp(0);
+					rmtemp(NULL);
+					rmfunctmp(NULL);
 					clearjobs();
 				}
 				execa(com, pos, isvfork, NULL);
@@ -1070,20 +1070,20 @@ script:
 			{
 				struct namnod *n = lookup(forptr(t)->fornam);
 				unsigned char	**args;
-				struct dolnod *argsav = 0;
+				struct dolnod *argsav = NULL;
 				int	argn;
 #ifdef	DO_SELECT
 				int	printlist = 1;
 #endif
 
-				if (forptr(t)->forlst == 0) {
+				if (forptr(t)->forlst == NULL) {
 					argn = dolc;
 					args = dolv + 1;
 					argsav = useargs();
 				} else {
 					struct argnod *schain = gchain;
 
-					gchain = 0;
+					gchain = NULL;
 					argn = getarg(forptr(t)->forlst);
 					args = scan(argn);
 					gchain = schain;
@@ -1267,7 +1267,7 @@ nextexpr:
 						} while (regp->regflag &&
 						    (regp =
 						    regp->regnxt));
-						regp = 0;
+						regp = NULL;
 						break;
 					} else {
 						rex = rex->argnxt;

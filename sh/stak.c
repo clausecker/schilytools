@@ -228,7 +228,7 @@ xmalloc(register size_t size)
 #define	tosscheck(stk)
 #endif
 #define	tossgrowing()							\
-	if (stk.topitem != 0) {		/* any growing stack? */	\
+	if (stk.topitem != NULL) {	/* any growing stack? */	\
 		Stackblk *nextitem;					\
 									\
 		tosscheck(stk);						\
@@ -252,7 +252,7 @@ xmalloc(register size_t size)
 static void
 tossgrowing(void)
 {
-	if (stk.topitem != 0) {		/* any growing stack? */
+	if (stk.topitem != NULL) {	/* any growing stack? */
 		Stackblk *nextitem;
 
 #ifdef	TOSSCHECK
@@ -295,7 +295,7 @@ stalloc(int size)
 	if (size < sizeof (Llong))
 		size = sizeof (Llong);
 	nstk = xmalloc(sizeof (Stackblkhdr) + size);
-	if (nstk == 0)
+	if (nstk == NULL)
 		error(nostack);
 
 	TPRS("@ ");
@@ -446,7 +446,7 @@ tdystak(unsigned char *sav, struct ionod *iosav)
 
 	rmtemp(iosav);			/* pop temp files */
 
-	if (sav == 0) {
+	if (sav == NULL) {
 		/* EMPTY */
 		STPRS("tdystak(0)\n");
 	} else {
@@ -469,7 +469,7 @@ tdystak(unsigned char *sav, struct ionod *iosav)
 	 * pop stack to sav (if zero, pop everything).
 	 * stk.topitem points at the ptr before the data & magic.
 	 */
-	while (stk.topitem != 0 && (sav == 0 || stk.topitem != blk)) {
+	while (stk.topitem != NULL && (sav == NULL || stk.topitem != blk)) {
 		debugsav(sav);
 		tossgrowing();		/* toss the stack top */
 	}
@@ -516,10 +516,10 @@ debugstak(void)
 static void
 debugsav(unsigned char *sav)
 {
-	if (stk.topitem == 0) {
+	if (stk.topitem == NULL) {
 		/* EMPTY */
 		STPRS("tdystak: stk.topitem == 0\n");
-	} else if (sav != 0 &&
+	} else if (sav != NULL &&
 	    stk.topitem == (Stackblk *)(sav - sizeof (Stackblkhdr))) {
 		/* EMPTY */
 		STPRS("tdystak: stk.topitem == link ptr of arg: ");
@@ -561,7 +561,7 @@ __growstak(int incr)
 	unsigned int	basoff;
 	unsigned char	*oldbsy;
 
-	if (stk.topitem == 0)		/* paranoia */
+	if (stk.topitem == NULL)	/* paranoia */
 		grostalloc();		/* make a trivial stack */
 
 	/*
@@ -672,7 +672,7 @@ void
 addblok(unsigned reqd)
 {
 	USED(reqd);
-	if (stakbot == 0) {
+	if (stakbot == NULL) {
 		grostalloc();		/* allocate initial arena */
 		stklow = (char *)stk.topitem;
 	}
@@ -714,7 +714,7 @@ shfree(void *ap)
 	char	*p = ap;
 	Heapblk	*blk;
 
-	if (p == 0)			/* Required by POSIX		*/
+	if (p == NULL)			/* Required by POSIX		*/
 		return;			/* Ignore any NULL pointer	*/
 
 	if (p < stklow) {		/* Below heap addresses		*/

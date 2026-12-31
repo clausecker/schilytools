@@ -233,7 +233,7 @@ word(void)
 		if (iopend && eolchar(c)) {
 			struct ionod *tmp_iopend;
 			tmp_iopend = iopend;
-			iopend = 0;
+			iopend = NULL;
 			copy(tmp_iopend);
 		}
 	}
@@ -438,7 +438,7 @@ match_cmd(unsigned char *argp)
 	*argp++ = 0;
 	arg = (struct argnod *)endstak(argp);
 
-	iopend = 0;
+	iopend = NULL;
 	tc = cmd(')', MTFLG | NLFLG | SEMIFLG);	/* Tell parser to stop at ) */
 	iopend = oiopend;
 	wdset = owdset;
@@ -723,13 +723,13 @@ retry:
 		if (c == 0) {
 			f->fnxt++;
 			f->nxtoff++;
-			if (f->feval == 0)
+			if (f->feval == NULL)
 				goto retry;	/* = c = readc(); */
 			if (estabf(*f->feval++))
 				c = EOF;
 			else
 				c = SPACE;
-			if ((flags & readpr) && standin->fstak == 0)
+			if ((flags & readpr) && standin->fstak == NULL)
 				prc(c);
 			return (c);
 		}
@@ -737,7 +737,7 @@ retry:
 		if (isascii(c)) {
 			f->fnxt++;
 			f->nxtoff++;
-			if ((flags & readpr) && standin->fstak == 0)
+			if ((flags & readpr) && standin->fstak == NULL)
 				prc(c);
 			if (c == NL)
 				f->flin++;
@@ -783,7 +783,7 @@ retry:
 			mlen = 1;
 		}
 
-		if ((flags & readpr) && standin->fstak == 0) {
+		if ((flags & readpr) && standin->fstak == NULL) {
 			unsigned char	*p;
 
 			for(p = f->fnxt, i = mlen; --i >= 0; )

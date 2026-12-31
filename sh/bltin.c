@@ -87,7 +87,7 @@ static	void	syshist(int argc, unsigned char **argv,
 static unsigned char *etilde(unsigned char *arg, unsigned char *s);
 #endif
 
-#define	no_pipe	(int *)0
+#define	no_pipe	(int *)NULL
 
 void
 builtin(int type, int argc, unsigned char **argv, struct trenod *t,
@@ -170,7 +170,7 @@ builtin(int type, int argc, unsigned char **argv, struct trenod *t,
 				dotcnt++;
 #endif
 
-				execexp(0, (Intptr_t)f, xflags);
+				execexp(NULL, (Intptr_t)f, xflags);
 
 #ifdef	DO_POSIX_RETURN
 				dotcnt--;
@@ -260,7 +260,7 @@ builtin(int type, int argc, unsigned char **argv, struct trenod *t,
 	case SYSEXEC:			/* POSIX special builtin */
 		argv++;
 		ioset = 0;
-		if (a1 == 0) {
+		if (a1 == NULL) {
 			setmode(0);
 			break;
 		}
@@ -292,8 +292,8 @@ builtin(int type, int argc, unsigned char **argv, struct trenod *t,
 		else {
 			flags |= forcexit; /* bad exec will terminate shell */
 			oldsigs(TRUE);
-			rmtemp(0);
-			rmfunctmp(0);
+			rmtemp(NULL);
+			rmfunctmp(NULL);
 #ifdef ACCT
 			doacct();
 #endif
@@ -390,7 +390,7 @@ builtin(int type, int argc, unsigned char **argv, struct trenod *t,
 		if (flags & rshflg) {
 			free(np);
 			failed(argv[0], restricted);
-		} else if ((a1 && *a1) || (a1 == 0 && (a1 = homenod.namval))) {
+		} else if ((a1 && *a1) || (a1 == NULL && (a1 = homenod.namval))) {
 			unsigned char *cdpath;
 			unsigned char *dir;
 			int f;
@@ -401,7 +401,7 @@ builtin(int type, int argc, unsigned char **argv, struct trenod *t,
 			 */
 			cwdset();
 
-			if ((cdpath = cdpnod.namval) == 0 ||
+			if ((cdpath = cdpnod.namval) == NULL ||
 			    *a1 == '/' ||
 			    cf(a1, UC ".") == 0 ||
 			    cf(a1, UC "..") == 0 ||
@@ -548,7 +548,7 @@ builtin(int type, int argc, unsigned char **argv, struct trenod *t,
 			if (cnt > 1)
 #endif
 				setargs(argv + argc - cnt);
-		} else if (comptr(t)->comset == 0) {
+		} else if (comptr(t)->comset == NULL) {
 			/*
 			 * scan name chain and print
 			 */
@@ -1058,7 +1058,7 @@ builtin(int type, int argc, unsigned char **argv, struct trenod *t,
 		syshist(argc, argv, t, xflags);
 		if (intrptr) {		/* Was set by syshist()?	*/
 			*intrptr = 0;	/* Clear interrupt counter	*/
-			intrptr = 0;	/* Disable intrptr for now	*/
+			intrptr = NULL;	/* Disable intrptr for now	*/
 		}
 		break;
 
@@ -1067,7 +1067,7 @@ builtin(int type, int argc, unsigned char **argv, struct trenod *t,
 
 		if (intrptr) {		/* Was set by shedit_bshist()?	*/
 			*intrptr = 0;	/* Clear interrupt counter	*/
-			intrptr = 0;	/* Disable intrptr for now	*/
+			intrptr = NULL;	/* Disable intrptr for now	*/
 		}
 		break;
 
@@ -1239,7 +1239,7 @@ builtin(int type, int argc, unsigned char **argv, struct trenod *t,
 		syshist(argc, argv, t, xflags);
 		if (intrptr) {		/* Was set by syshist()?	*/
 			*intrptr = 0;	/* Clear interrupt counter	*/
-			intrptr = 0;	/* Disable intrptr for now	*/
+			intrptr = NULL;	/* Disable intrptr for now	*/
 		}
 		break;
 #endif
@@ -1639,7 +1639,7 @@ syshist(int argc, unsigned char **argv, struct trenod *t, int xflags)
 	}
 
 	lseek(fd, (off_t)0, SEEK_SET);
-	execexp(0, (Intptr_t)fd, xflags);
+	execexp(NULL, (Intptr_t)fd, xflags);
 	/*
 	 * Add re-executed commands to the history.
 	 */

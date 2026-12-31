@@ -200,7 +200,7 @@ getpath(unsigned char *s)
 	} else if (flags & ppath) {
 		return ((unsigned char *)defppath);
 #endif
-	} else if ((path = pathnod.namval) == 0) {
+	} else if ((path = pathnod.namval) == NULL) {
 		return ((unsigned char *)defpath);
 	} else {
 		pathlen = length(path)-1;
@@ -266,7 +266,7 @@ catpath(unsigned char *path, unsigned char *name)
 	}
 	if (*scanp == COLON)
 		scanp++;
-	path = (*scanp ? scanp : 0);
+	path = (*scanp ? scanp : NULL);
 	scanp = name;
 	do {
 		GROWSTAK(argp);
@@ -292,7 +292,7 @@ nextpath(unsigned char *path)
 	if (*scanp == COLON)
 		scanp++;
 
-	return (*scanp ? scanp : 0);
+	return (*scanp ? scanp : NULL);
 }
 
 static const char	*xecmsg;
@@ -397,7 +397,7 @@ execs(unsigned char *ap, unsigned char *t[], int isvfork, unsigned char *av0)
 		flags = 0;	/* Clear flags		*/
 		flags2 = 0;	/* Clear flags2		*/
 		*flagadr = 0;	/* Clear $-		*/
-		comdiv = 0;	/* Clear sh -c arg	*/
+		comdiv = NULL;	/* Clear sh -c arg	*/
 		ioset = 0;	/* Clear /dev/null redirect */
 		clearup();	/* remove open files and for loop junk */
 		if (input)
@@ -605,7 +605,7 @@ scan(int argn)
 		trim(*comargn);
 		argp = argp->argnxt;
 
-		if (argp == 0 || Rcheat(argp) & ARGMK) {
+		if (argp == NULL || Rcheat(argp) & ARGMK) {
 			gsort(comargn, comargm);
 			comargm = comargn;
 		}

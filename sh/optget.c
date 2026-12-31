@@ -39,7 +39,7 @@ optinit(struct optv *optv)
 	optv->optret = 0;
 	optv->ooptind = 1;
 	optv->optflag = 0;
-	optv->optarg = 0;
+	optv->optarg = NULL;
 }
 
 /*

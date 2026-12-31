@@ -166,7 +166,7 @@ sh_findbuiltin(unsigned char *name)
 		if (eq(name, bp->sysnam))
 			return (bp);
 	}
-	return (0);
+	return (NULL);
 }
 
 /*

@@ -244,7 +244,7 @@ char	*flagname[] =
 	"vi",
 #endif
 	"xtrace",		/* -x POSIX */
-	0
+	NULL
 };
 #endif
 
@@ -577,7 +577,7 @@ again:
 						namscan(exportenv);
 #endif
 				}
-			} else if (wc == 'c' && argc > 2 && comdiv == 0) {
+			} else if (wc == 'c' && argc > 2 && comdiv == NULL) {
 				comdiv = argp[2];
 				argp[1] = argp[0];
 				argp++;
@@ -785,7 +785,7 @@ struct dolnod *
 freeargs(struct dolnod *blk)
 {
 	unsigned char **argp;
-	struct dolnod *argr = 0;
+	struct dolnod *argr = NULL;
 	struct dolnod *argblk;
 	int cnt;
 
@@ -819,7 +819,7 @@ copyargs(unsigned char *from[], int n)
 	unsigned char **fp = from;
 	unsigned char **pp;
 
-	np -> dolnxt = 0;
+	np -> dolnxt = NULL;
 	np->doluse = 1;	/* use count */
 	pp = np->dolarg = alloc((n+1)*sizeof (char *));
 	dolv = pp;
@@ -835,7 +835,7 @@ static struct dolnod *
 clean_args(struct dolnod *blk)
 {
 	unsigned char **argp;
-	struct dolnod *argr = 0;
+	struct dolnod *argr = NULL;
 	struct dolnod *argblk;
 
 	if ((argblk = blk) != NULL) {
@@ -865,9 +865,9 @@ clearup(void)
 		dolc = globdolc;
 	if (globdolh)
 		dolh = globdolh;
-	globdolv = 0;
+	globdolv = NULL;
 	globdolc = 0;
-	globdolh = 0;
+	globdolh = NULL;
 	while ((argfor = clean_args(argfor)) != NULL)
 		/* LINTED */
 		;
@@ -940,8 +940,8 @@ restorargs(struct dolnod *olddolh, int funcntp)
 		dolh -> doluse++;
 	argfor = freeargs(dolh);
 	if (funcntp == 1) {
-		globdolh = 0;
-		globdolv = 0;
+		globdolh = NULL;
+		globdolv = NULL;
 		globdolc = 0;
 	}
 }

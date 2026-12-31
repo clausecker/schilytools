@@ -96,8 +96,8 @@ initf(int fd)
 	f->fsiz = ((flags & oneflg) == 0 ? BUFFERSIZE : 1);
 	f->fnxt = f->fend = f->fbuf;
 	f->nxtoff = f->endoff = 0;
-	f->feval = 0;
-	f->alias = 0;
+	f->feval = NULL;
+	f->alias = NULL;
 	f->flin = 1;
 	f->feof = FALSE;
 	f->lastwc = 0;
@@ -115,7 +115,7 @@ estabf(unsigned char *s)
 	f->nxtoff = 0;
 	f->endoff = length(s);
 	f->flin = 1;
-	return (f->feof = (s == 0));
+	return (f->feof = (s == NULL));
 }
 
 void
@@ -126,8 +126,8 @@ push(struct fileblk *af)
 	(f = af)->fstak = standin;
 	f->peekn = 0;
 	f->feof = 0;
-	f->feval = 0;
-	f->alias = 0;
+	f->feval = NULL;
+	f->alias = NULL;
 	f->lastwc = 0;
 	f->mbs[0] = '\0';
 	f->mbs[1] = '\0';
@@ -605,7 +605,7 @@ swap_iodoc_nm(struct ionod *i)
 			break;
 		free(i->ioname);
 		i->ioname = i->iolink;
-		i->iolink = 0;
+		i->iolink = NULL;
 
 		i = i->iolst;
 	}

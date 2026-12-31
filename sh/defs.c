@@ -158,5 +158,5 @@ int		ucb_builtins;
  */
 unsigned char	*stakbas;	/* Stack base after addblok() */
 unsigned char	*staktop;	/* Points behind local stak */
-unsigned char	*stakbot = 0;	/* Bottom addr for local stak */
+unsigned char	*stakbot = NULL;	/* Bottom addr for local stak */
 unsigned char	*brkend;	/* The first invalid address */

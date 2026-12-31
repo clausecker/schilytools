@@ -292,8 +292,8 @@ sysnlook(unsigned char *w, const struct sysnod syswds[], int n)
 	int	mid;
 	int	cond;
 
-	if (w == 0 || *w == 0)
-		return (0);
+	if (w == NULL || *w == 0)
+		return (NULL);
 
 	low = 0;
 	high = n - 1;
@@ -308,7 +308,7 @@ sysnlook(unsigned char *w, const struct sysnod syswds[], int n)
 		else
 			return (&syswds[mid]);
 	}
-	return (0);
+	return (NULL);
 }
 
 /*
@@ -398,7 +398,7 @@ replace(unsigned char **a, unsigned char *v)
 void
 dfault(struct namnod *n, unsigned char *v)
 {
-	if (n->namval == 0)
+	if (n->namval == NULL)
 		assign(n, v);
 }
 
@@ -424,7 +424,7 @@ assign(struct namnod *n, unsigned char *v)
 		func_unhash(n->namid);
 		freefunc(n);
 
-		n->funcval = 0;
+		n->funcval = NULL;
 		n->namflg = N_DEFAULT;
 	}
 #endif
@@ -633,7 +633,7 @@ readvar(int namec, unsigned char **names)
 			if (*names)
 				n = lookup(*names++);
 			else
-				n = 0;
+				n = NULL;
 			if (eolchar(d)) {
 				break;
 			} else {	/* strip imbedded IFS characters */
@@ -691,7 +691,7 @@ readvar(int namec, unsigned char **names)
 		if (*names)
 			n = lookup(*names++);
 		else
-			n = 0;
+			n = NULL;
 	}
 
 	if (eof)
@@ -728,7 +728,7 @@ make(unsigned char *v)
 		movstr(v, p = alloc(length(v)));
 		return (p);
 	} else
-		return (0);
+		return (NULL);
 }
 
 /*
@@ -774,11 +774,11 @@ lookup(register unsigned char *nam)
 	nscan = alloc(sizeof (*nscan));
 	nscan->namlft = nscan->namrgt = nscan->nampush = (struct namnod *)NIL;
 	nscan->namid = make(nam);
-	nscan->namval = 0;
+	nscan->namval = NULL;
 	nscan->namflg = N_DEFAULT;
-	nscan->namenv = 0;
+	nscan->namenv = NULL;
 #ifdef	DO_POSIX_UNSET
-	nscan->funcval = 0;
+	nscan->funcval = NULL;
 #endif
 
 #ifdef	NAME_DEBUG
@@ -1092,7 +1092,7 @@ popval(struct namnod *n)
 	} else {
 		if (n->namval)
 			free(n->namval);
-		n->namval = 0;
+		n->namval = NULL;
 		n->namflg = N_DEFAULT;
 	}
 	use(n);
@@ -1157,7 +1157,7 @@ pushnam(struct namnod *n)
 #endif
 			if (!(namflg & ENV_NOFREE)) {
 				n->namflg = 0;
-				n->namenv = 0;
+				n->namenv = NULL;
 				if (n->namval) {
 					/* Release for re-use */
 					free(n->namval);
@@ -1196,7 +1196,7 @@ local_setenv(int flg)
 	namflg = flg;
 	namscan(pushnam);
 	namflg = 0;
-	*argnam++ = 0;
+	*argnam++ = NULL;
 	return (er);
 }
 
@@ -1216,7 +1216,7 @@ findnam(unsigned char *nam)
 	int		LR;
 
 	if (!chkid(nam))
-		return (0);
+		return (NULL);
 	while (nscan) {
 		if ((LR = cf(nam, nscan->namid)) == 0)
 			return (nscan);
@@ -1225,7 +1225,7 @@ findnam(unsigned char *nam)
 		else
 			nscan = nscan->namrgt;
 	}
-	return (0);
+	return (NULL);
 }
 
 void
@@ -1271,19 +1271,19 @@ unset_name(unsigned char *name, int uflg)
 			free(n->namval);
 			free(n->namenv);
 		}
-		n->namval = n->namenv = 0;
+		n->namval = n->namenv = NULL;
 		n->namflg = N_DEFAULT;
 #else
 		if ((n->namflg & N_FUNCTN) && (uflg & UNSET_FUNC)) {
 			func_unhash(name);
 			freefunc(n);
-			n->funcval = 0;
+			n->funcval = NULL;
 			n->namflg &= ~N_FUNCTN;
 		} else {
 			call_dolocale++;
 			free(n->namval);
 			free(n->namenv);
-			n->namval = n->namenv = 0;
+			n->namval = n->namenv = NULL;
 			n->namflg &= (N_FUNCTN|N_LOCAL|N_PUSHOV);
 		}
 #endif
@@ -1296,7 +1296,7 @@ unset_name(unsigned char *name, int uflg)
 				setmail(mailnod.namval);
 			else if (n == &mailnod &&
 				    (mailpnod.namflg & ~N_FUNCTN) == N_DEFAULT)
-				setmail(0);
+				setmail(NULL);
 		}
 	}
 }
@@ -1313,16 +1313,16 @@ static char *localevar[] = {
 	"LC_MESSAGES",
 	"LC_NUMERIC",
 	"LANG",
-	0
+	NULL
 };
 
 static char *fake_env[] = {
-	0,
-	0,
-	0,
-	0,
-	0,
-	0
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	NULL
 };
 
 /*
@@ -1469,7 +1469,7 @@ ev_insert(char *name)
 	*p = '\0';
 	n = lookup((unsigned char *)name);
 	*p = '=';
-	if (n == 0)
+	if (n == NULL)
 		return;
 
 	assign(n, (unsigned char *)&p[1]);

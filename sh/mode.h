@@ -56,7 +56,7 @@ typedef short BOOL;
 
 #define	BYTESPERWORD	(sizeof (char *))
 #define	ALIGNSIZ	(sizeof (double))
-#define	NIL		((char *)0)
+#define	NIL		((char *)NULL)
 
 
 /*

@@ -85,7 +85,7 @@ static	UConst char sccsid[] =
 #include	<sgtty.h>
 #endif
 
-#define	no_pipe	(int *)0
+#define	no_pipe	(int *)NULL
 
 pid_t mypid, mypgid, mysid;
 
@@ -98,7 +98,7 @@ int mailchk = 0;
 static int	posix = 0;
 
 static unsigned char	*mailp;
-static long	*mod_time = 0;
+static long	*mod_time = NULL;
 static BOOL login_shell = FALSE;
 
 #if vax
@@ -147,7 +147,7 @@ main(int c, char *v[], char *e[])
 	 * initialize storage allocation
 	 */
 
-	if (stakbot == 0) {
+	if (stakbot == NULL) {
 		addblok((unsigned)0);
 	}
 
@@ -479,7 +479,7 @@ main(int c, char *v[], char *e[])
 			}
 		}
 #if	defined(INT_DOLMINUS) || defined(INTERACTIVE)
-		if ((flags & stdflg) && (flags & oneflg) == 0 && comdiv == 0) {
+		if ((flags & stdflg) && (flags & oneflg) == 0 && comdiv == NULL) {
 			/*
 			 * This is an interactive shell, mark it as interactive.
 			 */
@@ -650,7 +650,7 @@ exfile(int prof)
 	loopcnt = peekc = peekn = 0;
 	fndef = 0;
 	nohash = 0;
-	iopend = 0;
+	iopend = NULL;
 
 	/*
 	 * initf() initializes the input filehdr or flushes the content of the
@@ -673,12 +673,12 @@ exfile(int prof)
 	 */
 	for (;;) {
 		bosh.intrcnt = 0; /* Reset interrupt counter */
-		tdystak(0, 0);
+		tdystak(NULL, NULL);
 		stakchk();	/* may reduce sbrk */
 		clearcurjob();	/* clear thisjob */
 		exitset();
 
-		if ((flags & prompt) && standin->fstak == 0 && !eof) {
+		if ((flags & prompt) && standin->fstak == NULL && !eof) {
 
 			if (mailp) {
 				time(&curtime);
@@ -769,7 +769,7 @@ exfile(int prof)
 void
 chkpr(void)
 {
-	if ((flags & prompt) && standin->fstak == 0) {
+	if ((flags & prompt) && standin->fstak == NULL) {
 #ifdef	INTERACTIVE
 		if (flags2 & vedflg) {
 			editpr(1);
@@ -877,12 +877,12 @@ chkmail(void)
 
 	while (*s) {
 		start = s;
-		save = 0;
+		save = NULL;
 		flg = 0;
 
 		while (*s) {
 			if (*s != COLON) {
-				if (*s == '%' && save == 0)
+				if (*s == '%' && save == NULL)
 					save = s;
 
 				s++;

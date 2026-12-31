@@ -91,7 +91,7 @@ hcreate(void)
 	table = alloc(TABLENGTH * sizeof (struct node *));
 
 	for (j = 0; j < TABLENGTH; ++j) {
-		table[j] = 0;
+		table[j] = NULL;
 	}
 
 	bitsper = 0;
@@ -136,24 +136,24 @@ hfind(unsigned char *str)
 
 	i = hash(str);
 
-	if (table[i] == 0) {
+	if (table[i] == NULL) {
 		last = &table[i];
-		next = 0;
-		return (0);
+		next = NULL;
+		return (NULL);
 	} else {
 		q = &table[i];
 		p = table[i];
-		while (p != 0 && (res = STRCMP(str, p->item.key))) {
+		while (p != NULL && (res = STRCMP(str, p->item.key))) {
 			q = &(p->next);
 			p = p->next;
 		}
 
-		if (p != 0 && res == 0)
+		if (p != NULL && res == 0)
 			return (&(p->item));
 		else {
 			last = q;
 			next = p;
-			return (0);
+			return (NULL);
 		}
 	}
 }

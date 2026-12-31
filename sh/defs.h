@@ -255,7 +255,7 @@ extern "C" {
 #define		OTPIPE		1	/* Output fd index in pipe fd array */
 
 /* arg list terminator */
-#define		ENDARGS		0
+#define		ENDARGS		NULL
 
 #ifdef	SCHILY_INCLUDES
 #include	<schily/mconfig.h>

@@ -233,7 +233,7 @@ ignoring(int i)
 	struct sigaction act;
 	if (trapflg[i] & SIGIGN)
 		return (1);
-	sigaction(i, 0, &act);
+	sigaction(i, NULL, &act);
 	if (act.sa_handler == SIG_IGN) {
 		trapflg[i] |= SIGIGN;
 		return (1);
@@ -244,9 +244,9 @@ ignoring(int i)
 static void
 clrsig(int i, int dofree)
 {
-	if (dofree && trapcom[i] != 0) {
+	if (dofree && trapcom[i] != NULL) {
 		free(trapcom[i]);
-		trapcom[i] = 0;
+		trapcom[i] = NULL;
 	}
 
 
@@ -275,7 +275,7 @@ done(int sig)
 	struct excode savrex;
 
 	if ((t = trapcom[0]) != NULL && (trapflg[0] & SIGCLR) == 0) {
-		trapcom[0] = 0;
+		trapcom[0] = NULL;
 		/* Save exit value so trap handler will not change its val */
 		savxit = exitval;
 		savex = ex;
@@ -295,9 +295,9 @@ done(int sig)
 		rmtemp(xiotemp);
 		xiotemp = NULL;
 	} else {
-		rmtemp(0);
+		rmtemp(NULL);
 	}
-	rmfunctmp(0);
+	rmfunctmp(NULL);
 
 #ifdef ACCT
 	doacct();
@@ -320,7 +320,7 @@ done(int sig)
 
 		sigemptyset(&set);
 		sigaddset(&set, sig);
-		sigprocmask(SIG_UNBLOCK, &set, 0);
+		sigprocmask(SIG_UNBLOCK, &set, NULL);
 		handle(sig, SIG_DFL);
 		/*
 		 * We cannot use mypid here as we may get a signal before we
@@ -450,7 +450,7 @@ stdsigs(void)
 			i = rtmax;
 			continue;
 		}
-		if (sigval[i] == 0)
+		if (sigval[i] == NULL)
 			continue;
 #ifndef	DO_POSIX_TRAP
 		if (i != SIGSEGV && ignoring(i))
@@ -489,7 +489,7 @@ oldsigs(int dofree)
 	while (i--) {
 		t = trapcom[i];
 		f = trapflg[i];
-		if (t == 0 || *t) {
+		if (t == NULL || *t) {
 			clrsig(i, dofree);
 #ifdef	HAVE_VFORK
 			if ((f & SIGMOD) && !dofree)
@@ -775,7 +775,7 @@ sh_sleep(unsigned int ticks)
 
 	alarm(0);
 	sigaction(SIGALRM, &oact, NULL);
-	sigprocmask(SIG_SETMASK, &oset, 0);
+	sigprocmask(SIG_SETMASK, &oset, NULL);
 #else
 	sleep(ticks);
 #endif
@@ -862,7 +862,7 @@ init_sigval(void)
 #endif
 #ifdef	SIGKILL
 #ifdef	__set_nullsig__
-	set_sigval(SIGKILL, 0);
+	set_sigval(SIGKILL, NULL);
 #endif
 #endif
 #ifdef	SIGBUS
@@ -892,13 +892,13 @@ init_sigval(void)
 	set_sigval(SIGUSR2, done);
 #endif
 #ifdef	SIGCHLD
-	set_sigval(SIGCHLD, 0);
+	set_sigval(SIGCHLD, NULL);
 #endif
 #ifdef	SIGPWR
 	set_sigval(SIGPWR, done);
 #endif
 #ifdef	SIGWINCH
-	set_sigval(SIGWINCH, 0);
+	set_sigval(SIGWINCH, NULL);
 #endif
 #ifdef	SIGURG
 	set_sigval(SIGURG, done);
@@ -907,19 +907,19 @@ init_sigval(void)
 	set_sigval(SIGPOLL, done);
 #endif
 #ifdef	SIGSTOP
-	set_sigval(SIGSTOP, 0);
+	set_sigval(SIGSTOP, NULL);
 #endif
 #ifdef	SIGTSTP
-	set_sigval(SIGTSTP, 0);
+	set_sigval(SIGTSTP, NULL);
 #endif
 #ifdef	SIGCONT
-	set_sigval(SIGCONT, 0);
+	set_sigval(SIGCONT, NULL);
 #endif
 #ifdef	SIGTTIN
-	set_sigval(SIGTTIN, 0);
+	set_sigval(SIGTTIN, NULL);
 #endif
 #ifdef	SIGTTOU
-	set_sigval(SIGTTOU, 0);
+	set_sigval(SIGTTOU, NULL);
 #endif
 #ifdef	SIGVTALRM
 	set_sigval(SIGVTALRM, done);
@@ -936,16 +936,16 @@ init_sigval(void)
 	set_sigval(SIGXFSZ, done);
 #endif
 #ifdef	SIGWAITING
-	set_sigval(SIGWAITING, 0);
+	set_sigval(SIGWAITING, NULL);
 #endif
 #ifdef	SIGLWP
-	set_sigval(SIGLWP, 0);
+	set_sigval(SIGLWP, NULL);
 #endif
 #ifdef	SIGFREEZE
-	set_sigval(SIGFREEZE, 0);
+	set_sigval(SIGFREEZE, NULL);
 #endif
 #ifdef	SIGTHAW
-	set_sigval(SIGTHAW, 0);
+	set_sigval(SIGTHAW, NULL);
 #endif
 
 #ifdef	SIGSTKFLT

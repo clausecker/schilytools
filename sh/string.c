@@ -145,7 +145,7 @@ length(unsigned char *as)
 {
 	unsigned char	*s;
 
-	if ((s = as) != 0)
+	if ((s = as) != NULL)
 		while (*s++)
 			/* LINTED */
 			;

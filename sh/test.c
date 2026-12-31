@@ -169,7 +169,7 @@ test(int argn, unsigned char *com[])
 			return (SYNBAD);
 		}
 	}
-	com[ac] = 0;
+	com[ac] = NULL;
 	if (ac <= 1)				/* POSIX case: 0 args	*/
 		return (1);			/* test exits false	*/
 	if (setjmp(testsyntax))
@@ -337,7 +337,7 @@ nxtarg(int mt)
 	if (ap >= ac) {
 		if (mt) {
 			ap++;
-			return (0);
+			return (NULL);
 		}
 		failed((unsigned char *)"test", noarg);
 	}
@@ -358,7 +358,7 @@ exp(void)
 
 	p1 = e1();
 	p2 = nxtarg(1);
-	if (p2 != 0) {
+	if (p2 != NULL) {
 		if (eq(p2, "-o"))
 			return (p1 | exp());
 
@@ -380,7 +380,7 @@ e1(void)
 	p1 = e2();
 	p2 = nxtarg(1);
 
-	if ((p2 != 0) && eq(p2, "-a"))
+	if ((p2 != NULL) && eq(p2, "-a"))
 		return (p1 & e1());
 	ap--;
 	return (p1);
@@ -411,7 +411,7 @@ e3(void)
 	}
 	p2 = nxtarg(1);
 	ap--;
-	if ((p2 == 0) || (!eq(p2, "=") && !eq(p2, "!="))) {
+	if ((p2 == NULL) || (!eq(p2, "=") && !eq(p2, "!="))) {
 		if (eq(a, "-t")) {
 			unsigned char	*na;
 
@@ -428,7 +428,7 @@ e3(void)
 	}
 
 	p2 = nxtarg(1);
-	if (p2 == 0) {
+	if (p2 == NULL) {
 #ifdef	DO_SYSATEXPR
 		if (isexpr && digit(*a)) {
 			ll_1 = str2imax(a);

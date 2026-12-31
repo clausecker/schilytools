@@ -82,10 +82,10 @@ expand(unsigned char *as, int rcnt)
 {
 	int	count;
 	DIR	*dirf;
-	unsigned char	*rescan = 0;
-	unsigned char	*slashsav = 0;
+	unsigned char	*rescan = NULL;
+	unsigned char	*slashsav = NULL;
 	unsigned char	*s, *cs;
-	unsigned char *s2 = 0;
+	unsigned char *s2 = NULL;
 	struct argnod	*schain = gchain;
 	BOOL	slash;
 	int	len;
@@ -194,7 +194,7 @@ expand(unsigned char *as, int rcnt)
 			if (*rs == '/') {
 				rescan = rs;
 				*rs = 0;
-				gchain = 0;
+				gchain = NULL;
 			}
 		} while (*rs++);
 
@@ -227,7 +227,7 @@ expand(unsigned char *as, int rcnt)
 			}
 		}
 #endif
-		while ((e = readdir(dirf)) != 0 && (trapnote & SIGSET) == 0) {
+		while ((e = readdir(dirf)) != NULL && (trapnote & SIGSET) == 0) {
 			char	*name = e->d_name;
 
 #ifdef	DO_GLOBSKIPDOT

@@ -192,7 +192,7 @@ pathsrch:
 	}
 
 	if (count > 0) {
-		if (h == 0) {
+		if (h == NULL) {
 			hentry.cost = 0;
 			hentry.key = make(name);
 			h = henter(hentry);
@@ -232,7 +232,7 @@ void
 zaphash(void)
 {
 	hscan(zapentry);
-	relcmd.next = 0;
+	relcmd.next = NULL;
 }
 
 /*
@@ -247,7 +247,7 @@ zapcd(void)
 		ptr->data |= CDMARK;
 		ptr = ptr->next;
 	}
-	relcmd.next = 0;
+	relcmd.next = NULL;
 }
 
 /*

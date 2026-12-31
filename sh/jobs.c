@@ -291,7 +291,7 @@ pgid2job(pid_t pgid)
 {
 	struct job *jp;
 
-	for (jp = joblst; jp != 0 && jp->j_pid != pgid; jp = jp->j_nxtp)
+	for (jp = joblst; jp != NULL && jp->j_pid != pgid; jp = jp->j_nxtp)
 		/* LINTED */
 		;
 
@@ -319,13 +319,13 @@ str2job(char *cmdp, char *job, int mustbejob)
 		int j;
 		char *p;
 		i = strlen(++job);
-		jp = 0;
+		jp = NULL;
 		for (njp = jobcur; njp; njp = njp->j_curp) {
 			if (njp->j_jid == 0)
 				continue;
 			for (p = njp->j_cmd, j = strlen(p); j >= i; p++, j--) {
 				if (strncmp(job, p, i) == 0) {
-					if (jp != 0) {
+					if (jp != NULL) {
 						Failure((unsigned char *)cmdp,
 						    ambiguous);
 						return (NULL);
@@ -337,12 +337,12 @@ str2job(char *cmdp, char *job, int mustbejob)
 		}
 	} else {
 		i = strlen(job);
-		jp = 0;
+		jp = NULL;
 		for (njp = jobcur; njp; njp = njp->j_curp) {
 			if (njp->j_jid == 0)
 				continue;
 			if (strncmp(job, njp->j_cmd, i) == 0) {
-				if (jp != 0) {
+				if (jp != NULL) {
 					Failure((unsigned char *)cmdp,
 							ambiguous);
 					return (NULL);
@@ -352,7 +352,7 @@ str2job(char *cmdp, char *job, int mustbejob)
 		}
 	}
 
-	if (mustbejob && (jp == 0 || jp->j_jid == 0)) {
+	if (mustbejob && (jp == NULL || jp->j_jid == 0)) {
 		Failure((unsigned char *)cmdp, nosuchjob);
 		return (NULL);
 	}
@@ -911,7 +911,7 @@ printjob(struct job *jp, int propts)
 		sp = 1;
 		if (jobcur == jp)
 			prc_buff('+');
-		else if (jobcur != 0 && jobcur->j_curp == jp)
+		else if (jobcur != NULL && jobcur->j_curp == jp)
 			prc_buff('-');
 		else
 			sp++;
@@ -1153,7 +1153,7 @@ allocjob(char *cmdp, unsigned char *cwdp, int monitor)
 	}
 	cwdlen = strlen((char *)cwdp) + 1;
 	jp = alloc(sizeof (struct job) + cmdlen + cwdlen);
-	if (jp == 0)
+	if (jp == NULL)
 		error(nostack);
 	jobcnt++;
 	jp->j_cmd = ((char *)jp) + sizeof (struct job);
@@ -1418,10 +1418,10 @@ sysfgbg(int argc, char *argv[])
 		return;
 	}
 
-	if (*++argv == 0) {
+	if (*++argv == NULL) {
 		struct job *jp;
 		for (jp = jobcur; ; jp = jp->j_curp) {
-			if (jp == 0) {
+			if (jp == NULL) {
 				Failure((unsigned char *)cmdp, nocurjob);
 				return;
 			}
@@ -1477,7 +1477,7 @@ syswait(int argc, char *argv[])
 				jp->j_flag |= J_REPORTED;
 		}
 	} else while (--argc) {
-		if ((jp = str2job(cmdp, *++argv, 0)) == 0) {
+		if ((jp = str2job(cmdp, *++argv, 0)) == NULL) {
 #ifdef	DO_POSIX_WAIT
 			exitval =
 			ex.ex_status =
@@ -1948,7 +1948,7 @@ hupforegnd(void)
 		}
 	}
 #ifdef	SIGCHLD
-	sigprocmask(SIG_SETMASK, &oset, 0);
+	sigprocmask(SIG_SETMASK, &oset, NULL);
 #endif
 }
 
@@ -2372,12 +2372,12 @@ static	int	myint;
 
 #ifdef	MAP_ANONYMOUS	/* HP/UX */
 	f = -1;
-	addr = mmap(0, mmap_sizeparm(size), PROT_READ|PROT_WRITE,
+	addr = mmap(NULL, mmap_sizeparm(size), PROT_READ|PROT_WRITE,
 					MAP_SHARED|MAP_ANONYMOUS, f, 0);
 #else
 	if ((f = open("/dev/zero", O_RDWR)) < 0)
 		goto err;
-	addr = mmap(0, mmap_sizeparm(size), PROT_READ|PROT_WRITE,
+	addr = mmap(NULL, mmap_sizeparm(size), PROT_READ|PROT_WRITE,
 					MAP_SHARED, f, 0);
 	close(f);
 #endif
