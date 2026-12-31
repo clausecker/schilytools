@@ -396,7 +396,7 @@ struct tape_info {
 };
 #ifdef	XXX
  tapes[] = {
-	{ MT_ISTS,	"ts11",		0,		TSXS0_BITS },
+	{ MT_ISTS,	"ts11",		NULL,		TSXS0_BITS },
 	{ 0 }
 };
 #endif
