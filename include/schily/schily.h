@@ -665,7 +665,7 @@ extern	char	*js_savestr(const char *s);
  * Control how the siglongjmp() should be handled:
  */
 #define	JM_EXIT		((sigjmps_t *)-1) /* Call comexit(errno) instead */
-#define	JM_RETURN	((sigjmps_t *)0)  /* Return instead		 */
+#define	JM_RETURN	((sigjmps_t *)NULL) /* Return instead		 */
 
 extern	int	js_jmexval(int exval);
 #ifdef	FOUND_SIZE_T

@@ -27,6 +27,12 @@
 #ifndef _SCHILY_UTYPES_H
 #include <schily/utypes.h>
 #endif
+#ifdef	HAVE_STDDEF_H
+#ifndef	_INCL_STDDEF_H
+#include <stddef.h>
+#define	_INCL_STDDEF_H
+#endif
+#endif
 
 #ifdef	__cplusplus
 extern "C" {
@@ -85,7 +91,7 @@ typedef	int	(*getpargfun)(const char *__arg, void *__valp,
 				int *__pac, char *const **__pav,
 				const char *__opt);
 
-#define	NO_ARGFUN	(getargpfun)0
+#define	NO_ARGFUN	(getargpfun)NULL
 
 struct ga_flags {
 	const char	*ga_format;	/* Comma separated list for one flag */
@@ -102,7 +108,7 @@ struct ga_props {
 /*
  * This may be used instead of a struct ga_props * parameter:
  */
-#define	GA_NO_PROPS	(struct ga_props *)0	/* Default behavior	*/
+#define	GA_NO_PROPS	(struct ga_props *)NULL	/* Default behavior	*/
 #define	GA_POSIX_PROPS	(struct ga_props *)-1	/* POSIX behavior	*/
 
 /*

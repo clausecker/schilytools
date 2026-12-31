@@ -25,6 +25,13 @@
 #include <schily/mconfig.h>
 #endif
 
+#ifdef	HAVE_STDDEF_H
+#ifndef	_INCL_STDDEF_H
+#include <stddef.h>
+#define	_INCL_STDDEF_H
+#endif
+#endif
+
 #ifdef	HAVE_DLFCN_H
 #ifndef _INCL_DLFCN_H
 #include <dlfcn.h>			/* POSIX */
@@ -81,7 +88,7 @@
  * dlsym() speudo handle for SunOS-4.0
  */
 #if	defined(HAVE_DLSYM) && !defined(RTLD_SELF)
-#define	RTLD_SELF		(void *)0
+#define	RTLD_SELF		(void *)NULL
 #endif
 
 #ifdef	__cplusplus

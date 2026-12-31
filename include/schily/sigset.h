@@ -60,7 +60,7 @@
 				sigaddset(&__new, (s));	\
 				sigprocmask(SIG_UNBLOCK, &__new, NULL);\
 			}
-#define	restore_sigs(a)	sigprocmask(SIG_SETMASK, &a, 0);
+#define	restore_sigs(a)	sigprocmask(SIG_SETMASK, &a, NULL);
 
 #else	/* !HAVE_SIGPROCMASK */
 #if	defined(HAVE_SIGBLOCK) && defined(HAVE_SIGSETMASK)

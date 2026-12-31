@@ -23,6 +23,13 @@
 #include <schily/mconfig.h>
 #endif
 
+#ifdef	HAVE_STDDEF_H
+#ifndef	_INCL_STDDEF_H
+#include <stddef.h>
+#define	_INCL_STDDEF_H
+#endif
+#endif
+
 #ifdef	HAVE_LOCALE_H
 #ifndef	_INCL_LOCALE_H
 #include <locale.h>		/* LC_* definitions */
@@ -45,7 +52,7 @@
 
 #ifndef	USE_LOCALE
 #undef	setlocale
-#define	setlocale(n, s)		((void *)0)
+#define	setlocale(n, s)		((void *)NULL)
 #endif
 
 

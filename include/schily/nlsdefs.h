@@ -77,11 +77,11 @@
 #define	dcgettext(d, s, c)		((char *)s)
 
 #undef	textdomain
-#define	textdomain(a)			((char *)0)
+#define	textdomain(a)			((char *)NULL)
 #undef	bindtextdomain
-#define	bindtextdomain(d, dir)		((char *)0)
+#define	bindtextdomain(d, dir)		((char *)NULL)
 #undef	bind_textdomain_codeset
-#define	bind_textdomain_codeset(d, c)	((char *)0)
+#define	bind_textdomain_codeset(d, c)	((char *)NULL)
 #endif
 
 #ifdef	lint

@@ -54,15 +54,15 @@
 
 #if	!defined(HAVE_MBTOWC) || !defined(HAVE_WCTOMB)
 #if	defined(HAVE_MBRTOWC) && defined(HAVE_WCRTOMB)
-#	define	mbtowc(wp, cp, len)	mbrtowc(wp, cp, len, (mbstate_t *)0)
-#	define	wctomb(cp, wc)		wcrtomb(cp, wc, (mbstate_t *)0)
+#	define	mbtowc(wp, cp, len)	mbrtowc(wp, cp, len, (mbstate_t *)NULL)
+#	define	wctomb(cp, wc)		wcrtomb(cp, wc, (mbstate_t *)NULL)
 #else
 #	define	NO_WCHAR
 #endif
 #endif
 
 #ifndef	HAVE_MBSINIT
-#define	mbsinit(sp)			((int)((sp) == 0))
+#define	mbsinit(sp)			((int)((sp) == NULL))
 #endif
 #ifndef	HAVE_MBRTOWC
 #define	mbrtowc(wp, cp, len, sp)	mbtowc(wp, cp, len)
@@ -169,7 +169,7 @@
 #define	wcrtomb(cp, wc, sp)	(*(cp) = wc, 1)
 
 #undef	mbsinit
-#define	mbsinit(sp)		((int)((sp) == 0))
+#define	mbsinit(sp)		((int)((sp) == NULL))
 
 #undef	wcwidth
 #define	wcwidth(wc)		(1)
