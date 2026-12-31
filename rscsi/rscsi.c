@@ -165,7 +165,7 @@ main(int argc, char **argv)
 		debug_file = fopen(debug_name, "w");
 
 	if (argc > 0) {
-		if (debug_file == 0) {
+		if (debug_file == NULL) {
 			rscsirespond(-1, geterrno());
 			exit(EX_BAD);
 		}
