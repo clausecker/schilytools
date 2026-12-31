@@ -328,7 +328,7 @@ pfnote(char *name, int ln,
 	}
 	if (xflag == 0 && !strcmp(name, "main")) {
 		fp = strrchr(curfile, '/');
-		if (fp == 0)
+		if (fp == NULL)
 			fp = curfile;
 		else
 			fp++;
@@ -342,7 +342,7 @@ pfnote(char *name, int ln,
 	np->file = curfile;
 	np->f = f;
 	np->lno = ln;
-	np->left = np->right = 0;
+	np->left = np->right = NULL;
 	if (xflag == 0) {
 		lbuf[50] = 0;
 		(void) strcat(lbuf, "$");
