@@ -49,4 +49,4 @@ int	opterr = 1;
 int	optind = 1;
 int	optopt = 0;
 int	optflg = 0;
-char	*optarg = 0;
+char	*optarg = NULL;
