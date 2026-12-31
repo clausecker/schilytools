@@ -141,7 +141,7 @@ msg(char *fmt, ...)
     va_list args;
     if (curdir) {
 	fprintf (stderr, "%s:\n", curdir);
-	curdir = 0;
+	curdir = NULL;
     }
     va_start(args, fmt);
     vfprintf (stderr, fmt, args);
@@ -154,7 +154,7 @@ mperror(char *s)
 {
     if (curdir) {
 	fprintf (stderr, "%s:\n", curdir);
-	curdir = 0;
+	curdir = NULL;
     }
     perror (s);
 }
@@ -323,7 +323,7 @@ dodir(char *fn,		/* name of "from" directory, either absolute or
 	if (symlen >= 0) {
 	    /* Link exists in new tree.  Print message if it doesn't match. */
 	    if (!equivalent (basesymlen>=0 ? basesym : buf, symbuf,
-			     basesymlen>=0 ? (char **) 0 : &p))
+			     basesymlen>=0 ? NULL : &p))
 		msg ("%s: %s", dp->d_name, symbuf);
 	} else {
 	    char *sympath;
