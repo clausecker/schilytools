@@ -1469,11 +1469,11 @@ brepeat(register Argvec *vp, register FILE *std[], int flag)
 		while (count-- > 0) {
 			if (dtime) {
 				if (sttime) {
-					d = time(0) - sttime;
+					d = time(NULL) - sttime;
 					if (d < dtime)
 						sleep(dtime - d);
 				}
-				sttime = time(0);
+				sttime = time(NULL);
 			}
 #ifdef DEBUGX
 		printf("        brepeat: executing '%s'\n", cmdln); flush();

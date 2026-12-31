@@ -56,11 +56,11 @@ static	UConst char sccsid[] =
 
 /* Kostet mehr Code den ganzen Kram auf den Stack zu tun */
 
-LOCAL	jmps_t	*tjmp	= 0;	/* jmp_buf steht auf dem Stack */
+LOCAL	jmps_t	*tjmp	= NULL;	/* jmp_buf steht auf dem Stack */
 LOCAL	int	tac	= 0;
-LOCAL	char	**tav	= 0;
-LOCAL	FILE	**tstd	= 0;
-LOCAL	Argvec	*tvp	= 0;
+LOCAL	char	**tav	= NULL;
+LOCAL	FILE	**tstd	= NULL;
+LOCAL	Argvec	*tvp	= NULL;
 
 #define	exp2	_exp2	/* Some compilers do not like exp2() */
 

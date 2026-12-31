@@ -255,7 +255,7 @@ setinput(FILE *f)
 	 * The raw fstream contains the unprocessed input.
 	 */
 	if (rawstrm == NULL)
-		rawstrm = mkfstream(f, (fstr_fun)0, readchar, (fstr_efun)berror);
+		rawstrm = mkfstream(f, NULL, readchar, (fstr_efun)berror);
 	else
 		f = fssetfile(rawstrm, f);
 
@@ -263,7 +263,7 @@ setinput(FILE *f)
 	 * The secondary fstream is a store for the processed input.
 	 */
 	if (instrm == NULL)			/* Pfusch in fsgetc */
-		instrm = mkfstream((FILE *) rawstrm, f_input_expand, (fstr_rfun)0,
+		instrm = mkfstream((FILE *) rawstrm, f_input_expand, NULL,
 							(fstr_efun)berror);
 	qlevel = 0;
 	return (f);
@@ -457,8 +457,8 @@ input_expand(fstream *os, fstream *is)
 			begina(FALSE);
 			break;
 		} else if (!strchr(fsep, c) && !ctlc) {
-			void	*seen = 0;
-			fstream	*push = 0;
+			void	*seen = NULL;
+			fstream	*push = NULL;
 
 			/*
 			 * Could be a word, so try alias expansion

@@ -52,7 +52,7 @@ makestr(register char *s)
 
 	if ((tmp = malloc((size_t)strlen(s)+1)) == NULL) {
 		raisecond("makestr", (long)NULL);
-		return (0);
+		return (NULL);
 	}
 	for (s1 = tmp; (*s1++ = *s++) != '\0'; );
 	return (tmp);
@@ -222,8 +222,8 @@ EXPORT char *
 quote_string(register char *s, register char *spec)
 {
 	static	 char	buf[16];
-	static	 char	*str = 0;
-	register char	*s1  = 0;
+	static	 char	*str = NULL;
+	register char	*s1  = NULL;
 	register int	len;
 
 	if (str && str != buf)
@@ -232,7 +232,7 @@ quote_string(register char *s, register char *spec)
 	if (len > sizeof (buf))
 		s1 = str = malloc(len);
 
-	if (s1 == 0) {
+	if (s1 == NULL) {
 		len = sizeof (buf);
 		s1 = str = buf;
 	}
@@ -251,8 +251,8 @@ EXPORT char *
 pretty_string(register Uchar *s)
 {
 	static	 Uchar	buf[16];
-	static	 Uchar	*str = 0;
-	register Uchar	*s1  = 0;
+	static	 Uchar	*str = NULL;
+	register Uchar	*s1  = NULL;
 	register int	len;
 
 	if (str && str != buf)
@@ -262,7 +262,7 @@ pretty_string(register Uchar *s)
 	if (len > sizeof (buf))
 		s1 = str = malloc(len);
 
-	if (s1 == 0) {
+	if (s1 == NULL) {
 		len = sizeof (buf);
 		s1 = str = buf;
 	}

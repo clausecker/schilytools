@@ -116,7 +116,7 @@ reset_tty_pgrp(void)
 #ifdef	JOBCONTROL
 	FILE	*f;
 
-	if ((f = getinfile()) != 0 && oldpgrp != 0)
+	if ((f = getinfile()) != NULL && oldpgrp != 0)
 		tty_setpgrp(fdown(f), oldpgrp);
 #endif	/* JOBCONTROL */
 }

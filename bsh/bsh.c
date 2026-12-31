@@ -96,7 +96,7 @@ LOCAL	int sig_err_cnt	= 0;		/* abort on 10.th error */
 #ifdef	INTERACTIVE
 int	prompt		= 0;
 #else
-Tnode	**cur_base	= 0;		/* for use by history */
+Tnode	**cur_base	= NULL;		/* for use by history */
 int	history		= 0;
 #endif
 
@@ -320,7 +320,7 @@ error  No function to set uid available
 		sigset_t set;
 
 		sigemptyset(&set);	/* csh macht login falsch */
-		sigprocmask(SIG_SETMASK, &set, 0);
+		sigprocmask(SIG_SETMASK, &set, NULL);
 	}
 #else
 #	if defined(HAVE_SIGSETMASK)
@@ -783,7 +783,7 @@ getpwdir(char *name)
 EXPORT char *
 mypwhome(void)
 {
-	static char *my_pwhome = 0;
+	static char *my_pwhome = NULL;
 
 	if (!my_pwhome)
 		my_pwhome = getpwdir(user);

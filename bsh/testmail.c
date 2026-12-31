@@ -47,7 +47,7 @@ testmail(void)
 		BOOL	dopath = TRUE;
 
 	if (mailcheck > 0) {
-		time_t	ltime = time(0);
+		time_t	ltime = time(NULL);
 
 		if ((lastcheck + mailcheck) > ltime)
 			return;

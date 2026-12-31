@@ -622,7 +622,7 @@ dbg_malloc(register size_t size, char *file, int line)
 	void		*ret = malloc(size);
 	register	SPACE	*this;
 
-	if (ret == 0)
+	if (ret == NULL)
 		return (ret);
 
 	this = chunkaddr(ret); /* zeigt auf Blockstart*/
@@ -639,7 +639,7 @@ dbg_calloc(size_t nelem, register size_t elsize, char *file, int line)
 	void		*ret = calloc(nelem, elsize);
 	register	SPACE	*this;
 
-	if (ret == 0)
+	if (ret == NULL)
 		return (ret);
 
 	this = chunkaddr(ret); /* zeigt auf Blockstart*/
@@ -656,7 +656,7 @@ dbg_realloc(void *t, register size_t size, char *file, int line)
 	void		*ret = realloc(t, size);
 	register	SPACE	*this;
 
-	if (ret == 0)
+	if (ret == NULL)
 		return (ret);
 
 	this = chunkaddr(ret); /* zeigt auf Blockstart*/
@@ -674,7 +674,7 @@ dbg_mark_alloc(void *t, char *file, int line)
 	register	SPACE	*new;
 	register	size_t	size;
 
-	if (t == 0)
+	if (t == NULL)
 		return;
 
 	this = chunkaddr(t);	/* zeigt auf Blockstart */

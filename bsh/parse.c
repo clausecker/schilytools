@@ -739,7 +739,7 @@ argend(char *term, int quotec)
 	if (quotec != 0)
 		return (delim == quotec);
 	else
-		return ((BOOL) (strchr(term, delim) != 0));
+		return ((BOOL) (strchr(term, delim) != NULL));
 }
 
 

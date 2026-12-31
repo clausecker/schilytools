@@ -44,7 +44,7 @@ static	UConst char sccsid[] =
 
 LOCAL	char	*curr_wd	= NULL;
 LOCAL	char	*last_wd	= NULL;
-LOCAL	Tnode	*dirs		= 0;
+LOCAL	Tnode	*dirs		= NULL;
 LOCAL	BOOL	pwd_done	= FALSE;
 
 LOCAL	int	lchdir(char *path);

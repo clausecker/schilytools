@@ -709,7 +709,7 @@ fexec(char **path, register char *name, FILE *in, FILE *out, FILE *err,
 		}
 		free(pathlist);
 #ifdef	VFORK
-		Vlist = 0;
+		Vlist = NULL;
 #endif
 	}
 
@@ -738,8 +738,8 @@ fexec(char **path, register char *name, FILE *in, FILE *out, FILE *err,
 #endif
 
 #ifdef	VFORK
-	Vtmp = 0;
-	Vlist = 0;
+	Vtmp = NULL;
+	Vlist = NULL;
 #endif
 	if (path)
 		*path = tmp;

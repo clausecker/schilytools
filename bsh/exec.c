@@ -467,15 +467,15 @@ execcmd(Argvec *vp, FILE *std[], int flag)
 			if (child > 0) {
 				if (Vlist) {
 					free(Vlist);
-					Vlist = 0;
+					Vlist = NULL;
 				}
 				if (Vtmp) {
 					free(Vtmp);
-					Vtmp = 0;
+					Vtmp = NULL;
 				}
 				if (Vav) {
 					free(Vav);
-					Vav = 0;
+					Vav = NULL;
 				}
 			}
 			if (child >= 0)
@@ -643,7 +643,7 @@ parseback(FILE *f, Tnode **npp)
 		if (c == ' ' || c == '\t' || c == '\n') {
 			if (cnt > 0) {
 				*p2 = '\0';
-				this = allocnode(STRING, (Tnode *)makestr(line), 0);
+				this = allocnode(STRING, (Tnode *)makestr(line), NULL);
 				*ep = this;
 				ep = &this->tn_right.tn_node;
 				p2 = line;

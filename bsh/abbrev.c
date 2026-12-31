@@ -140,7 +140,7 @@ LOCAL	char	sn_badfile[]	= "bad_sym_file";
 #include "strsubs.h"
 #include <schily/patmatch.h>
 
-#define	open_failed(f)	(f == (FILE *)0)
+#define	open_failed(f)	(f == NULL)
 #endif	/* !BOURNE_SHELL */
 
 /*
@@ -170,8 +170,6 @@ struct abent {
 #define	ABF_BEGIN	1	/* replace only if begin of cmd		   */
 #define	ABF_POP		2	/* pop only, but keep in .globals/.locals  */
 
-#define	AB_NULL	(abent_t *)0
-
 /*
  * Table entry, one is allocated for each abbreviation type.
  *
@@ -186,8 +184,8 @@ typedef struct abtab {
 	uid_t	at_altowner;		/* alternate permitted file owner */
 } abtab_t;
 
-LOCAL	abtab_t	ab_tabs[ABTABS]	= {	{0, 0, 0, 0, 0, (uid_t)-1},
-					{0, 0, 0, 0, 0, (uid_t)-1}};
+LOCAL	abtab_t	ab_tabs[ABTABS]	= {	{NULL, NULL, NULL, NULL, 0, (uid_t)-1},
+					{NULL, NULL, NULL, NULL, 0, (uid_t)-1}};
 
 EXPORT	abidx_t	deftab		= GLOBAL_AB;	/* Use .globals by default */
 
@@ -257,7 +255,7 @@ _ab_lookup(abtab_t *ap, char *name, BOOL new)
 	register int		cmp;
 #endif
 
-	for (lp = AB_NULL, np = ap->at_ent; np != AB_NULL; ) {
+	for (lp = NULL, np = ap->at_ent; np != NULL; ) {
 		register char	*s1;
 		register char	*s2;
 
@@ -279,11 +277,11 @@ _ab_lookup(abtab_t *ap, char *name, BOOL new)
 		np = np->ab_next;
 	}
 	if (!new)
-		return (AB_NULL);
+		return (NULL);
 
 	np = _ab_newnode();
 	np->ab_name = name;
-	if (lp == AB_NULL) {			/* make first in chain */
+	if (lp == NULL) {			/* make first in chain */
 		np->ab_next = ap->at_ent;
 		ap->at_ent = np;
 	} else {				/* in middle of chain */
@@ -299,11 +297,11 @@ _ab_newnode(void)
 {
 	register abent_t	*new;
 
-	if ((new = malloc(sizeof (abent_t))) == AB_NULL)
+	if ((new = malloc(sizeof (abent_t))) == NULL)
 		raisecond(sn_no_mem, (long)"_ab_newnode");
-	new->ab_next = AB_NULL;
-	new->ab_push = AB_NULL;
-	new->ab_seen = AB_NULL;
+	new->ab_next = NULL;
+	new->ab_push = NULL;
+	new->ab_seen = NULL;
 	new->ab_name = NULL;
 	new->ab_value = NULL;
 	new->ab_flags = 0;
@@ -388,7 +386,7 @@ _ab_dump(register abent_t *np, FILE_p f, int aflags)
 {
 	register abent_t *tp;
 
-	if (np == AB_NULL)
+	if (np == NULL)
 		return;
 	_ab_dump(np->ab_next, f, aflags);
 	tp = np;
@@ -397,7 +395,7 @@ _ab_dump(register abent_t *np, FILE_p f, int aflags)
 	 * persistent base entry.
 	 */
 	if (aflags & AB_PERSIST)
-		while (tp->ab_push != AB_NULL)
+		while (tp->ab_push != NULL)
 			tp = tp->ab_push;
 	if (!(ctlc && (aflags & AB_INTR)))
 		_ab_list(tp, f, aflags);
@@ -414,11 +412,11 @@ _ab_list(register abent_t *np, FILE_p f, int aflags)
 	 * With AB_PERSIST skip pushed values and only list the
 	 * persistent base entry.
 	 */
-	if (np != AB_NULL && (aflags & AB_PERSIST)) {
-		while (np->ab_push != AB_NULL)
+	if (np != NULL && (aflags & AB_PERSIST)) {
+		while (np->ab_push != NULL)
 			np = np->ab_push;
 	}
-	if (np != AB_NULL && np->ab_value != NULL &&
+	if (np != NULL && np->ab_value != NULL &&
 	    ((np->ab_flags & ABF_POP) == 0 || aflags & AB_PERSIST)) {
 		if ((aflags & AB_POSIX)) {
 			_ab_prposix(np, f, aflags);
@@ -444,13 +442,13 @@ _ab_match(register abent_t *np, FILE_p f, int aflags, char *pattern, int *aux,
 #endif
 	BOOL		ok;
 
-	if (np == AB_NULL)
+	if (np == NULL)
 		return (FALSE);
 	ok = _ab_match(np->ab_next, f, aflags, pattern, aux, alt, state);
 	if (ctlc)
 		return (FALSE);
 	tp = np;
-	while (tp->ab_push != AB_NULL)
+	while (tp->ab_push != NULL)
 		tp = tp->ab_push;
 #ifdef	BOURNE_SHELL
 	if (gmatch(tp->ab_name, pattern)) {
@@ -478,7 +476,7 @@ _ab_close(register abent_t *np, abidx_t tab)
 	register abent_t *tp;
 	register abent_t *sp;
 
-	while (np != AB_NULL) {
+	while (np != NULL) {
 		if (!ab_inblock(tab, np->ab_name))
 			free(np->ab_name);
 		tp = np;
@@ -492,7 +490,7 @@ _ab_close(register abent_t *np, abidx_t tab)
 				free(tp->ab_value);
 			sp = tp->ab_push;	/* Save push ptr */
 			free(tp);
-		} while ((tp = sp) != AB_NULL);	/* Use remembered push ptr */
+		} while ((tp = sp) != NULL);	/* Use remembered push ptr */
 	}
 }
 
@@ -776,7 +774,7 @@ ab_close(abidx_t tab)
 	_ab_close(ap->at_ent, tab);
 	ap->at_fname = NULL;
 	ap->at_mtime = (time_t)0;
-	ap->at_ent = AB_NULL;
+	ap->at_ent = NULL;
 	if (ap->at_blk != NULL) {
 		free(ap->at_blk);
 		ap->at_blk = NULL;
@@ -807,7 +805,7 @@ ab_insert(abidx_t tab, char *name, char *val, int aflags)
 	 * If this entry has not been pushed on top of old replacements,
 	 * update the underlying file storage.
 	 */
-	if (np->ab_push == AB_NULL)
+	if (np->ab_push == NULL)
 		_ab_output(ap);
 	return (TRUE);
 }
@@ -856,8 +854,8 @@ _ab_delete(register abent_t *np, abidx_t tab, int aflags)
 {
 	register abent_t	*op;
 
-	if (np != AB_NULL && np->ab_value != NULL) {
-		if (np->ab_push != AB_NULL) {	/* If saved old value */
+	if (np != NULL && np->ab_value != NULL) {
+		if (np->ab_push != NULL) {	/* If saved old value */
 			do {
 				op = np->ab_push;
 				if (!ab_inblock(tab, np->ab_value))
@@ -869,7 +867,7 @@ _ab_delete(register abent_t *np, abidx_t tab, int aflags)
 			} while (np->ab_push && (aflags & AB_POPALL));
 		}
 
-		if (np->ab_push == AB_NULL) {	/* The last definition */
+		if (np->ab_push == NULL) {	/* The last definition */
 			if (aflags & AB_POP) {
 				np->ab_flags |= ABF_POP;
 			} else {
@@ -899,7 +897,7 @@ ab_delete(abidx_t tab, char *name, int aflags)
 LOCAL void
 _ab_deleteall(register abent_t *np, abidx_t tab, int aflags)
 {
-	if (np == AB_NULL)
+	if (np == NULL)
 		return;
 	_ab_deleteall(np->ab_next, tab, aflags);
 	if (!(ctlc && (aflags & AB_INTR)))
@@ -923,7 +921,7 @@ ab_value(abidx_t tab, char *name, void **seen, int aflags)
 	register abent_t	*np;
 
 	np = _ab_lookup(_ab_down(tab), name, FALSE);
-	if (np == AB_NULL)
+	if (np == NULL)
 		return (NULL);
 	if (np->ab_flags & ABF_POP)
 		return (NULL);

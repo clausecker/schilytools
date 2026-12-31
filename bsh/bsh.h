@@ -31,9 +31,6 @@
 #include "shortnames.h"
 #endif
 
-
-#define	F_NULL	(int (*)(void)) 0
-
 #define	TEST			/* include test code */
 
 /*

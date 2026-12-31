@@ -181,7 +181,7 @@ wait_prusage(siginfo_t *info, int options, struct tms *tms_startp,
 	if ((options & WNOHANG) && (info->si_pid == 0))
 		return (0);	/* no children */
 
-	if (rusage == 0)
+	if (rusage == NULL)
 		goto norusage;
 
 	wait_times(info, rusage);

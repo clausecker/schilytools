@@ -343,7 +343,7 @@ exp(char *n, int i, Tnode *l, BOOL patm)
 		 */
 		l1 = allocnode(STRING, (Tnode *)makestr(dir), l1);
 
-	} else while ((dent = readdir(dirp)) != 0 && !ctlc) {
+	} else while ((dent = readdir(dirp)) != NULL && !ctlc) {
 		int	namlen;
 		char	*name = dent->d_name;
 

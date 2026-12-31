@@ -283,7 +283,7 @@ extern	char	*inithome;
 extern	BOOL	ins_mode;
 extern	BOOL	i_should_echo;
 
-LOCAL	MYFILE	*infile		= 0;			/* FILE * to read frm */
+LOCAL	MYFILE	*infile		= NULL;			/* FILE * to read frm */
 LOCAL	HISTPTR	first_line	= (HISTPTR) NULL;	/* Oldest line	    */
 LOCAL	HISTPTR	last_line	= (HISTPTR) NULL;	/* Newest line in h   */
 LOCAL	HISTPTR	rub_line	= (HISTPTR) NULL;
@@ -315,7 +315,7 @@ makewstr(register wchar_t *s)
 	if ((tmp = malloc((size_t)((wcslen(s)+1)) * sizeof (wchar_t))) ==
 	    NULL) {
 		raisecond("makewstr", (long)NULL);
-		return (0);
+		return (NULL);
 	}
 	for (s1 = tmp; (*s1++ = *s++) != '\0'; );
 	return (tmp);
@@ -478,9 +478,9 @@ histrange(unsigned *firstp, unsigned *lastp, unsigned *nextp)
 	 * and first_line or last_line are still NULL pointers.
 	 */
 	if (firstp)
-		*firstp = first_line == 0 ? 0 : first_line->h_number;
+		*firstp = first_line == NULL ? 0 : first_line->h_number;
 	if (lastp)
-		*lastp = last_line == 0 ? 0 : last_line->h_number;
+		*lastp = last_line == NULL ? 0 : last_line->h_number;
 	if (nextp)					/* XXX */
 		*nextp = (hnumber + 1) ? hnumber + 1 : hnumber + 2;
 }
@@ -1772,7 +1772,7 @@ xp_tilde(char *ns, int *delp)
 	}
 	if (dels) {
 		if (ep == NULL)
-			return (0);
+			return (NULL);
 		if (delp)
 			*delp = dels;
 		return (towcs(NULL, 0, ep, -1));
@@ -1782,7 +1782,7 @@ xp_tilde(char *ns, int *delp)
 	pw = getpwnam(ns);
 	endpwent();
 	if (pw == NULL)
-		return (0);
+		return (NULL);
 	if (delp)
 		*delp = dels;
 	return (towcs(NULL, 0, pw->pw_dir, -1));
@@ -1825,7 +1825,7 @@ xp_files(register wchar_t *lp, register wchar_t *cp, BOOL show, int *multip,
 #ifdef	__do_beep_when_in_word__
 		beep();
 #endif
-		return (0);
+		return (NULL);
 	}
 	if (show) {
 		(void) fprintf(stderr, "\r\n");
@@ -1863,7 +1863,7 @@ again:
 	len = cp - wp;
 	tp = malloc((len+2) * sizeof (wchar_t));
 	if (tp == NULL)
-		return (0);
+		return (NULL);
 	wcsncpy(tp, wp, len);
 	tp[len] = '\0';
 	if (tp[0] != '~') {
@@ -1881,7 +1881,7 @@ again:
 	ns = tombs(NULL, 0, tp, -1);
 	free(tp);
 	if (ns == NULL)
-		return (0);
+		return (NULL);
 
 	if (ns[0] == '~')
 		return (xp_tilde(++ns, delp));
@@ -1898,7 +1898,7 @@ again:
 #ifdef	__do_beep_when_expand_to_null__
 		beep();
 #endif
-		return (0);
+		return (NULL);
 	}
 
 	/*

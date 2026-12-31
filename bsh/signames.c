@@ -97,7 +97,7 @@ main(void)
 	int	s;
 
 	for (i = 0; i < NSIG+6; i++) {
-		if ((t = strsignal(i)) == 0)
+		if ((t = strsignal(i)) == NULL)
 			t = "NULL";
 		if (sig2str(i, n) < 0)
 			strcpy(n, "XXX");
@@ -330,7 +330,7 @@ LOCAL struct signames {
 #ifdef	SIGVIRT
 	{ SIGVIRT,	"VIRT",		"Virtual timer alarm", },
 #endif
-	{ 0,	0,	0, },
+	{ 0,	NULL,	NULL, },
 };
 
 #ifdef	_SIGRTMIN
@@ -516,7 +516,7 @@ LOCAL struct signames rtsignames[] = {
 	{ _SIGRTMAX-1,	"RTMAX-1",	"Second Last Realtime Signal", },
 	{ _SIGRTMAX,	"RTMAX",	"Last Realtime Signal", },
 #endif
-	{ 0,	0,	0, },
+	{ 0,	NULL,	NULL, },
 };
 
 LOCAL int	rtmin;
