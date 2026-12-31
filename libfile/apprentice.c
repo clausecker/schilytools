@@ -62,7 +62,7 @@ int	__f_nmagic = 0;		/* number of valid magic[]s 		*/
  * The MAC OS X linker does not grok "common" varaibles.
  * Make __f_magic a "data" variable.
  */
-struct  magic *__f_magic = 0;	/* array of magic entries		*/
+struct  magic *__f_magic = NULL; /* array of magic entries		*/
 #else
 struct  magic *__f_magic;	/* array of magic entries		*/
 #endif

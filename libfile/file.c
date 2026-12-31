@@ -189,22 +189,22 @@ get_magic_match(const char *inname)
 
 	/* check the file is regular and non-zero length */
 	if (stat(inname, &sb) != 0)
-		return 0;
+		return NULL;
 
 	if (sb.st_size == 0 || ! S_ISREG(sb.st_mode))
-		return 0;
+		return NULL;
 
 	if ((fd = open(inname, O_RDONLY)) < 0)
-		    return 0;
+		    return NULL;
 
 	/*
 	 * try looking at the first HOWMANY bytes
 	 */
 	if ((nbytes = read(fd, (char *)buf, HOWMANY)) == -1)
-		return 0;
+		return NULL;
 
 	if (nbytes == 0)
-		return 0;
+		return NULL;
 	else {
 		buf[nbytes++] = '\0';	/* null-terminate it */
 		match = softmagic(buf, nbytes);

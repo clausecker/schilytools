@@ -134,7 +134,7 @@ match(unsigned char *s, int nbytes)
 
 		return (__f_magic[magindex].desc);
 	}
-	return 0;			/* no match at all */
+	return NULL;			/* no match at all */
 }
 
 
