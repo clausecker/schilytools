@@ -172,7 +172,7 @@ main(int argc, char **argv)
 		debug_file = fopen(debug_name, "w");
 
 	if (argc > 0) {
-		if (debug_file == 0) {
+		if (debug_file == NULL) {
 			rmtrespond((long)-1, geterrno());
 			exit(EX_BAD);
 		}
@@ -1128,15 +1128,15 @@ readarg(char *buf, int n)
 LOCAL char *
 preparebuffer(int size)
 {
-static	char	*buffer		= 0;
+static	char	*buffer		= NULL;
 static	int	buffersize	= 0;
 
-	if (buffer != 0 && size <= buffersize)
+	if (buffer != NULL && size <= buffersize)
 		return (buffer);
-	if (buffer != 0)
+	if (buffer != NULL)
 		free(buffer);
 	buffer = malloc(size);
-	if (buffer == 0) {
+	if (buffer == NULL) {
 		DEBUG("rmtd: cannot allocate buffer space\n");
 		rmterror("Cannot allocate buffer space");
 		exit(EX_BAD);
