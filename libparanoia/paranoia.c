@@ -685,8 +685,6 @@ stage1_matched(c_block *old, c_block *new, long matchbegin, long matchend,
 
 }
 
-#define	CB_NULL		(void (*)(long, int))0
-
 /*
  * i_iterate_stage1 (internal)
  *
@@ -795,7 +793,7 @@ i_iterate_stage1(cdrom_paranoia *p, c_block *old, c_block *new,
 					if (jj < end) {
 						stage1_matched(old, new, matchbegin, matchend, matchoffset, callback);
 					} else {
-						stage1_matched(old, new, matchbegin, matchend, matchoffset, CB_NULL);
+						stage1_matched(old, new, matchbegin, matchend, matchoffset, NULL);
 					}
 				}
 				ret++;
@@ -1078,7 +1076,7 @@ i_iterate_stage2(cdrom_paranoia *p, v_fragment *v, sync_result *r,
 			 * Note also that flags aren't used in stage 2 (since neither verified
 			 * fragments nor the root have them).
 			 */
-			if (try_sort_sync(p, i, (Uchar *)0, rc(root), j,
+			if (try_sort_sync(p, i, NULL, rc(root), j,
 					&matchbegin, &matchend, &offset, callback)) {
 
 				/*
@@ -2001,7 +1999,7 @@ i_stage2_each(root_block *root, v_fragment *v, void (*callback)(long, int))
 				i_paranoia_overlap(rv(root), cv(l),
 					begin, beginL,
 					rs(root), cs(l),
-					(long *)0, &end);
+					NULL, &end);
 			}
 
 			/*

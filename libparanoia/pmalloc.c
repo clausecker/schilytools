@@ -79,7 +79,7 @@ _prealloc(void *ptr, size_t size)
 {
 	void	*p;
 
-	if (ptr == 0)
+	if (ptr == NULL)
 		return (_pmalloc(size));
 
 	p = realloc(ptr, size + radd);
