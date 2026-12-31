@@ -230,7 +230,7 @@ savestr(char *s)
 	if (!s)
 		s = "Oops";
 	rv = strdup(s);
-	if (rv == Nullch) {
+	if (rv == NULL) {
 		if (using_plan_a) {
 			out_of_mem = TRUE;
 		} else {
@@ -464,7 +464,7 @@ fetchname(char *at, int strip_leading, int assume_exists, dtime_t *dtp)
 	dtp->dt_zone = DT_NO_ZONE;	/* No timezone seen yet */
 
 	if (!at)
-		return (Nullch);
+		return (NULL);
 	s = savestr(at);
 	for (t = s; isspace(UCH *t); t++) {
 		;
@@ -484,7 +484,7 @@ fetchname(char *at, int strip_leading, int assume_exists, dtime_t *dtp)
 	if (strEQ(sn, "/dev/null")) {	/* files can be created by diffing */
 		dtp->dt_sec = 0;	/* against /dev/null. */
 		free(s);
-		return (Nullch);
+		return (NULL);
 	}
 	fetchtime(t, dtp);
 
@@ -512,7 +512,7 @@ fetchname(char *at, int strip_leading, int assume_exists, dtime_t *dtp)
 			if (stat(tmpbuf, &file_stat) < 0 &&
 			    stat(tmpbuf+5, &file_stat) < 0) {
 				free(name);
-				name = Nullch;
+				name = NULL;
 			}
 		}
 	}

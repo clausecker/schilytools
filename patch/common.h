@@ -97,10 +97,7 @@
 
 /* handy definitions */
 
-#define	Null(t)		((t)0)
-#define	Nullch		Null(char *)
-#define	Nullfp		Null(FILE *)
-#define	Nulline		Null(LINENUM)
+#define	Nulline		((LINENUM)0)
 
 #define	strNE(s1, s2)		(strcmp(s1, s2))
 #define	strEQ(s1, s2)		(strcmp(s1, s2) == 0)

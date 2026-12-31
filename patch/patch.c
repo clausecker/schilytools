@@ -114,7 +114,7 @@ main(int argc, char **argv)
 	buf = ___malloc(BUFFERSIZE, _("general purpose buffer"));
 
 	for (i = 0; i < MAXFILEC; i++)
-		filearg[i] = Nullch;
+		filearg[i] = NULL;
 
 	/* Cons up the names of the temporary files.  */
 	{
@@ -168,7 +168,7 @@ main(int argc, char **argv)
 	    reinitialize_almost_everything()) {
 
 		filemode = S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH;
-		if (outname == Nullch)
+		if (outname == NULL)
 			outname = savestr(filearg[0]);
 
 		/* initialize the patched file */
@@ -283,7 +283,7 @@ _("Lost hunk on alloc error!\n"));
 
 				if (skip_rest_of_patch) { /* just got decided */
 					Fclose(ofp);
-					ofp = Nullfp;
+					ofp = NULL;
 				}
 			}
 
@@ -355,7 +355,7 @@ _("\n\nRan out of memory using Plan A--trying again...\n\n"));
 			}
 		}
 		Fclose(rejfp);
-		rejfp = Nullfp;
+		rejfp = NULL;
 		if (failed) {
 			failtotal += failed;
 			if (failtotal <= 0)
@@ -424,23 +424,23 @@ reinitialize_almost_everything(void)
 	last_frozen_line = 0;
 
 	filec = 0;
-	if (filearg[0] != Nullch && !out_of_mem) {
+	if (filearg[0] != NULL && !out_of_mem) {
 		free(filearg[0]);
-		filearg[0] = Nullch;
+		filearg[0] = NULL;
 	}
 
-	if (outname != Nullch) {
+	if (outname != NULL) {
 		free(outname);
-		outname = Nullch;
+		outname = NULL;
 	}
 
 	last_offset = 0;
 
 	diff_type = 0;
 
-	if (revision != Nullch) {
+	if (revision != NULL) {
 		free(revision);
-		revision = Nullch;
+		revision = NULL;
 	}
 
 	reverse = reverse_flag_specified;
@@ -460,12 +460,12 @@ reinitialize_almost_everything(void)
 static void
 init_defaults(void)
 {
-	if (Argv[0] == Nullch) {
+	if (Argv[0] == NULL) {
 		do_posix = TRUE; /* Default to POSIX behavior	*/
 	} else {
 		char *s = strrchr(Argv[0], '/');
 
-		if (s == Nullch)
+		if (s == NULL)
 			s = Argv[0];
 		else
 			s++;
@@ -476,7 +476,7 @@ init_defaults(void)
 			do_posix = TRUE;
 		}
 	}
-	if (getenv("POSIXLY_CORRECT") != Nullch) {
+	if (getenv("POSIXLY_CORRECT") != NULL) {
 		do_posix = TRUE; /* Do it similar to GNU patch	*/
 		wall_plus = TRUE; /* POSIX + old patch options	*/
 	}
@@ -978,7 +978,7 @@ static void
 init_output(char *name)
 {
 	ofp = fopen(name, "w");
-	if (ofp == Nullfp)
+	if (ofp == NULL)
 		pfatal(_("can't create %s.\n"), name);
 }
 
@@ -988,7 +988,7 @@ static void
 init_reject(char *name)
 {
 	rejfp = fopen(name, "w");
-	if (rejfp == Nullfp)
+	if (rejfp == NULL)
 		pfatal(_("can't create %s.\n"), name);
 }
 
@@ -1023,7 +1023,7 @@ spew_output(void)
 	file_stat.st_size = -1;
 	fstat(fileno(ofp), &file_stat);
 	Fclose(ofp);
-	ofp = Nullfp;
+	ofp = NULL;
 }
 
 /* Copy one line from input to output. */

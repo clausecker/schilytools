@@ -47,9 +47,9 @@ static LINENUM p_end = -1;		/* last line in hunk */
 static LINENUM p_max;			/* max allowed value of p_end */
 static LINENUM p_context = 3;		/* # of context lines */
 static LINENUM p_input_line = 0;	/* current line # from patch file */
-static char **p_line = Null(char **);	/* the text of the hunk */
-static size_t *p_len = Null(size_t *);	/* length of each line */
-static char *p_char = Nullch;		/* +, -, and ! */
+static char **p_line = NULL;	/* the text of the hunk */
+static size_t *p_len = NULL;	/* length of each line */
+static char *p_char = NULL;		/* +, -, and ! */
 static LINENUM hunkmax = INITHUNKMAX;	/* size of above arrays to begin with */
 static size_t p_indent;			/* indent to patch */
 static LINENUM p_base;			/* where to intuit this time */
@@ -86,9 +86,9 @@ re_patch(void)
 void
 open_patch_file(char *filename)
 {
-	if (filename == Nullch || !*filename || strEQ(filename, "-")) {
+	if (filename == NULL || !*filename || strEQ(filename, "-")) {
 		pfp = fopen(TMPPATNAME, "w");
-		if (pfp == Nullfp)
+		if (pfp == NULL)
 			pfatal(_("can't create %s.\n"), TMPPATNAME);
 		while (fgetaline(stdin, &buf, &bufsize) > 0)
 			fputs(buf, pfp);
@@ -96,7 +96,7 @@ open_patch_file(char *filename)
 		filename = TMPPATNAME;
 	}
 	pfp = fopen(filename, "r");
-	if (pfp == Nullfp)
+	if (pfp == NULL)
 		pfatal(_("patch file %s not found\n"), filename);
 	Fstat(fileno(pfp), &file_stat);
 	p_filesize = file_stat.st_size;
@@ -109,11 +109,11 @@ open_patch_file(char *filename)
 void
 set_hunkmax(void)
 {
-	if (p_line == Null(char **))
+	if (p_line == NULL)
 		p_line = malloc(hunkmax * sizeof (char *));
-	if (p_len == Null(size_t *))
+	if (p_len == NULL)
 		p_len  = malloc(hunkmax * sizeof (size_t));
-	if (p_char == Nullch)
+	if (p_char == NULL)
 		p_char = malloc(hunkmax * sizeof (char));
 }
 
@@ -133,22 +133,22 @@ grow_hunkmax(void)
 	 * move into p_len's old space.  Not on PDP-11's however.  But it
 	 * doesn't matter.
 	 */
-	assert(p_line != Null(char **) &&
-	    p_len != Null(size_t *) &&
-	    p_char != Nullch);
+	assert(p_line != NULL &&
+	    p_len != NULL &&
+	    p_char != NULL);
 	p_line = realloc(p_line, hunkmax * sizeof (char *));
 	p_len  = realloc(p_len,  hunkmax * sizeof (size_t));
 	p_char = realloc(p_char, hunkmax * sizeof (char));
-	if (p_line != Null(char **) &&
-	    p_len != Null(size_t *) &&
-	    p_char != Nullch) {
+	if (p_line != NULL &&
+	    p_len != NULL &&
+	    p_char != NULL) {
 		return;
 	}
-	if (p_line == Null(char **))
+	if (p_line == NULL)
 		p_line = op_line;
-	if (p_len == Null(size_t *))
+	if (p_len == NULL)
 		p_len = op_len;
-	if (p_char == Null(char *))
+	if (p_char == NULL)
 		p_char = op_char;
 	hunkmax /= 2;
 
@@ -198,7 +198,7 @@ there_is_another_patch(void)
 			(Llong)p_indent);
 	}
 	skip_to(p_start, p_sline);
-	while (filearg[0] == Nullch) {
+	while (filearg[0] == NULL) {
 		if (force) {
 			say(_("No file to patch.  Skipping...\n"));
 			filearg[0] = savestr(bestguess);
@@ -211,7 +211,7 @@ there_is_another_patch(void)
 			bestguess = savestr(buf);
 			filearg[0] = fetchname(buf, 0, FALSE, NULL);
 		}
-		if (filearg[0] == Nullch) {
+		if (filearg[0] == NULL) {
 			ask(_("No file found--skip this patch? [n] "));
 			if (*buf != 'y') {
 				continue;
@@ -242,14 +242,14 @@ intuit_diff_type(void)
 	size_t indent;
 	char *s;
 	char *t;
-	char *indtmp = Nullch;
-	char *oldtmp = Nullch;
-	char *newtmp = Nullch;
-	char *indname = Nullch;
-	char *oldname = Nullch;
-	char *newname = Nullch;
+	char *indtmp = NULL;
+	char *oldtmp = NULL;
+	char *newtmp = NULL;
+	char *indname = NULL;
+	char *oldname = NULL;
+	char *newname = NULL;
 	int retval;
-	bool no_filearg = (filearg[0] == Nullch);
+	bool no_filearg = (filearg[0] == NULL);
 
 	is_null_time[0] = is_null_time[1] = FALSE;
 	ok_to_create_file = FALSE;
@@ -329,7 +329,7 @@ intuit_diff_type(void)
 			*t = '\0';
 			if (!*revision) {
 				free(revision);
-				revision = Nullch;
+				revision = NULL;
 			}
 		}
 		if ((!diff_type || diff_type == ED_DIFF) &&
@@ -390,17 +390,17 @@ intuit_diff_type(void)
 	scan_exit:
 
 	if (no_filearg) {
-		if (indtmp != Nullch) {
+		if (indtmp != NULL) {
 			indname = fetchname(indtmp, strippath,
 						ok_to_create_file, NULL);
 		}
-		if (oldtmp != Nullch) {
+		if (oldtmp != NULL) {
 			oldname = fetchname(oldtmp, strippath,
 						ok_to_create_file,
 						&file_times[0]);
 			is_null_time[0] = file_times[0].dt_sec == 0;
 		}
-		if (newtmp != Nullch) {
+		if (newtmp != NULL) {
 			newname = fetchname(newtmp, strippath,
 						ok_to_create_file,
 						&file_times[1]);
@@ -428,16 +428,16 @@ intuit_diff_type(void)
 	}
 	if (bestguess) {
 		free(bestguess);
-		bestguess = Nullch;
+		bestguess = NULL;
 	}
-	if (filearg[0] != Nullch) {
+	if (filearg[0] != NULL) {
 		bestguess = savestr(filearg[0]);
-	} else if (indtmp != Nullch) {
+	} else if (indtmp != NULL) {
 		bestguess = fetchname(indtmp, strippath, TRUE, NULL);
 	} else {
-		if (oldtmp != Nullch)
+		if (oldtmp != NULL)
 			oldname = fetchname(oldtmp, strippath, TRUE, NULL);
-		if (newtmp != Nullch)
+		if (newtmp != NULL)
 			newname = fetchname(newtmp, strippath, TRUE, NULL);
 
 		if (do_wall && oldname && newname) {
@@ -457,17 +457,17 @@ intuit_diff_type(void)
 			bestguess = savestr(newname);
 		}
 	}
-	if (indtmp != Nullch)
+	if (indtmp != NULL)
 		free(indtmp);
-	if (oldtmp != Nullch)
+	if (oldtmp != NULL)
 		free(oldtmp);
-	if (newtmp != Nullch)
+	if (newtmp != NULL)
 		free(newtmp);
-	if (indname != Nullch)
+	if (indname != NULL)
 		free(indname);
-	if (oldname != Nullch)
+	if (oldname != NULL)
 		free(oldname);
-	if (newname != Nullch)
+	if (newname != NULL)
 		free(newname);
 	return (retval);
 }
@@ -581,9 +581,9 @@ _("Unexpected end of file in patch.\n"));
 			assert(p_end < hunkmax);
 			p_char[p_end] = *buf;
 #ifdef zilog
-			p_line[(short)p_end] = Nullch;
+			p_line[(short)p_end] = NULL;
 #else
-			p_line[p_end] = Nullch;
+			p_line[p_end] = NULL;
 #endif
 			switch (*buf) {
 
@@ -1219,20 +1219,20 @@ pch_swap(void)
 	tp_line = p_line;
 	tp_len = p_len;
 	tp_char = p_char;
-	p_line = Null(char **);	/* force set_hunkmax to allocate again */
-	p_len = Null(size_t *);
-	p_char = Nullch;
+	p_line = NULL;	/* force set_hunkmax to allocate again */
+	p_len = NULL;
+	p_char = NULL;
 	set_hunkmax();
-	if (p_line == Null(char **) ||
-	    p_len == Null(size_t *) ||
-	    p_char == Nullch) {
-		if (p_line != Null(char **))
+	if (p_line == NULL ||
+	    p_len == NULL ||
+	    p_char == NULL) {
+		if (p_line != NULL)
 			free(p_line);
 		p_line = tp_line;
-		if (p_len != Null(size_t *))
+		if (p_len != NULL)
 			free(p_len);
 		p_len = tp_len;
-		if (p_char != Nullch)
+		if (p_char != NULL)
 			free(p_char);
 		p_char = tp_char;
 		return (FALSE);		/* not enough memory to swap hunk! */
@@ -1291,11 +1291,11 @@ pch_swap(void)
 	i = p_ptrn_lines;
 	p_ptrn_lines = p_repl_lines;
 	p_repl_lines = i;
-	if (tp_line != Null(char **))
+	if (tp_line != NULL)
 		free(tp_line);
-	if (tp_len != Null(size_t *))
+	if (tp_len != NULL)
 		free(tp_len);
-	if (tp_char != Nullch)
+	if (tp_char != NULL)
 		free(tp_char);
 	return (TRUE);
 }
@@ -1388,7 +1388,7 @@ do_ed_script(void)
 	char	*t;
 	off_t	beginning_of_this_line;
 	bool	this_line_is_command = FALSE;
-	FILE	*pipefp = 0;
+	FILE	*pipefp = NULL;
 
 	if (!skip_rest_of_patch) {
 		Unlink(TMPOUTNAME);

@@ -58,19 +58,19 @@ re_input(void)
 {
 	if (using_plan_a) {
 		i_size = 0;
-		if (i_ptr != Null(char **))
+		if (i_ptr != NULL)
 			free(i_ptr);
-		if (i_womp != Nullch)
+		if (i_womp != NULL)
 			free(i_womp);
-		i_womp = Nullch;
-		i_ptr = Null(char **);
+		i_womp = NULL;
+		i_ptr = NULL;
 	} else {
 		using_plan_a = TRUE;	/* maybe the next one is smaller */
 		Close(tifd);
 		tifd = -1;
 		free(tibuf[0]);
 		free(tibuf[1]);
-		tibuf[0] = tibuf[1] = Nullch;
+		tibuf[0] = tibuf[1] = NULL;
 		tiline[0] = tiline[1] = -1;
 		tireclen = 0;
 	}
@@ -161,7 +161,7 @@ _("Can't find %s--attempting to get it from SCCS.\n"),
 	}
 	i_womp = malloc((MEM)(i_size+2)); /* lint says: may alloc less than */
 					/* i_size, I thing that's okay */
-	if (i_womp == Nullch)
+	if (i_womp == NULL)
 		return (FALSE);
 	if ((ifd = open(filename, O_RDONLY)) < 0)
 		pfatal(_("Can't open file %s\n"), filename);
@@ -183,7 +183,7 @@ _("Can't find %s--attempting to get it from SCCS.\n"),
 			iline++;
 	}
 	i_ptr = malloc((MEM)((iline + 2) * sizeof (char *)));
-	if (i_ptr == Null(char **)) {	/* shucks, it was a near thing */
+	if (i_ptr == NULL) {	/* shucks, it was a near thing */
 		free(i_womp);
 		return (FALSE);
 	}
@@ -200,7 +200,7 @@ _("Can't find %s--attempting to get it from SCCS.\n"),
 
 	/* now check for revision, if any */
 
-	if (revision != Nullch) {
+	if (revision != NULL) {
 		if (!rev_in_string(i_womp)) {
 			if (force) {
 				if (verbose)
@@ -232,20 +232,20 @@ plan_b(char *filename)			/* File to patch */
 	ssize_t	i = 0;
 	size_t	maxlen = 1;
 
-	bool found_revision = (revision == Nullch);
+	bool found_revision = (revision == NULL);
 
 	using_plan_a = FALSE;
-	if ((ifp = fopen(filename, "r")) == Nullfp)
+	if ((ifp = fopen(filename, "r")) == NULL)
 		pfatal(_("Can't open file %s\n"), filename);
 	if ((tifd = creat(TMPINNAME, 0666)) < 0)
 		pfatal(_("Can't open file %s\n"), TMPINNAME);
 	while ((i = fgetaline(ifp, &buf, &bufsize)) > 0) {
-		if (revision != Nullch && !found_revision && rev_in_string(buf))
+		if (revision != NULL && !found_revision && rev_in_string(buf))
 			found_revision = TRUE;
 		if (i > maxlen)
 			maxlen = i;	/* find longest line */
 	}
-	if (revision != Nullch) {
+	if (revision != NULL) {
 		if (!found_revision) {
 			if (force) {
 				if (verbose)
@@ -272,7 +272,7 @@ _("Good.  This file appears to be the %s version.\n"),
 	tireclen = maxlen;
 	tibuf[0] = malloc((MEM)(tibufsize + 1));
 	tibuf[1] = malloc((MEM)(tibufsize + 1));
-	if (tibuf[1] == Nullch)
+	if (tibuf[1] == NULL)
 		fatal(_("Can't seem to get enough memory.\n"));
 
 	for (i = 1; ; i++) {
@@ -280,7 +280,7 @@ _("Good.  This file appears to be the %s version.\n"),
 			if (write(tifd, tibuf[0], tibufsize) < tibufsize)
 				pfatal(_("can't write temp file.\n"));
 		if (fgets(tibuf[0] + maxlen * (i%lines_per_buf),
-		    maxlen + 1, ifp) == Nullch) {
+		    maxlen + 1, ifp) == NULL) {
 			input_lines = i - 1;
 			if (i % lines_per_buf) {
 				if (write(tifd, tibuf[0], tibufsize) <
@@ -336,7 +336,7 @@ rev_in_string(char *string)
 	char *s;
 	int patlen;
 
-	if (revision == Nullch)
+	if (revision == NULL)
 		return (TRUE);
 	patlen = strlen(revision);
 	if (strnEQ(string, revision, patlen) && isspace(UCH string[patlen]))
