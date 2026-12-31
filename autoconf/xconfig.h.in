@@ -16,12 +16,9 @@
  * Header Files
  */
 #undef PROTOTYPES	/* if Compiler supports ANSI C prototypes */
-#undef HAVE_INLINE	/* if Compiler supports "inline" keyword */
 #undef HAVE_AR_H	/* to use ar.h */
 #undef HAVE_ASSERT_H	/* to use assert.h */
-#undef HAVE_STDIO_H	/* to use stdio.h */
 #undef HAVE_STDARG_H	/* to use stdarg.h, else use varargs.h NOTE: SaberC on a Sun has prototypes but no stdarg.h */
-#undef HAVE_VARARGS_H	/* to use use varargs.h NOTE: The free HP-UX C-compiler has stdarg.h but no PROTOTYPES */
 #undef HAVE_STDLIB_H	/* to use general utility defines (malloc(), size_t ...) and general C library prototypes */
 #undef HAVE_STDDEF_H	/* to use offsetof(), ptrdiff_t, wchar_t, size_t */
 #undef HAVE_STRING_H	/* to get NULL and ANSI C string function prototypes */
@@ -44,7 +41,6 @@
 #undef HAVE_NDIR_H	/* to use ndir.h */
 #undef HAVE_SYS_NDIR_H	/* to use sys/ndir.h */
 #undef HAVE_ALLOCA_H	/* if alloca.h exists */
-#undef HAVE_MALLOC_H	/* if malloc.h exists */
 #undef HAVE_POSIX_MALLOC_H /* The Haiku include file for malloc()/valloc()/... */
 #undef HAVE_SGTTY_H	/* if sgtty.h exists */
 #undef HAVE_TERMIOS_H	/* to use POSIX termios.h */
@@ -57,7 +53,6 @@
 #undef HAVE_UCONTEXT_H	/* if ucontext.h exists */
 #undef HAVE_SYS_ACL_H	/* to use <sys/acl.h> for ACL definitions */
 #undef HAVE_ACLUTILS_H	/* to use <aclutils.h> for NFSv4 ACL extensions */
-#undef HAVE_ACLLIB_H	/* if HP-UX <acllib.h> is present */
 #undef HAVE_ACL_LIBACL_H /* if Linux <acl/libacl.h> is present */
 #undef HAVE_SHADOW_H	/* if shadow.h exists */
 #undef HAVE_SYSLOG_H	/* if syslog.h exists */
@@ -84,8 +79,6 @@
 #undef HAVE_SYS_MOUNT_H		/* if sys/mount.h is present */
 #undef HAVE_WAIT_H		/* to use wait.h for prototypes and union wait */
 #undef HAVE_SYS_WAIT_H		/* else use sys/wait.h */
-#undef HAVE_ULIMIT_H		/* to use ulimit() as fallback for getrlimit()  */
-#undef HAVE_PROCESS_H		/* to use process.h for spawn*() and cwait() */
 #undef HAVE_SYS_RESOURCE_H	/* to use sys/resource.h for rlimit() and wait3() */
 #undef HAVE_SYS_DBX_PLUGIN_H	/* to use sys/dbx_plugin.h for RLIM_NLIMITS on z/OS */
 #undef HAVE_PROCFS_H		/* to use procfs.h instead of sys/procfs.h (Solaris forces profcs-2) */
@@ -95,20 +88,15 @@
 #undef HAVE_SYS_SYSCTL_H	/* to use BSD sysctl() */
 #undef HAVE_SYS_UTSNAME_H	/* to use uname() */
 #undef HAVE_SYS_PRIOCNTL_H	/* to use SVr4 priocntl() instead of nice()/setpriority() */
-#undef HAVE_SYS_RTPRIOCNTL_H	/* if the system supports SVr4 real time classes */
 #undef HAVE_SYS_PROCSET_H	/* if the system supports SVr4 process sets */
 #undef HAVE_SYS_LOADAVG_H	/* to use getloadavg() */
 #undef HAVE_SYS_AUXV_H		/* whether we have sys/auxv.h */
 #undef HAVE_SYS_SYSCALL_H	/* to use syscall() */
 #undef HAVE_SYS_MTIO_H		/* to use mtio definitions from sys/mtio.h */
-#undef HAVE_SYS_TAPE_H		/* to use mtio definitions from AIX sys/tape.h */
-#undef HAVE_SYS_MMAN_H		/* to use definitions for mmap()/madvise()... from sys/mman.h */
 #undef HAVE_SYS_SHM_H		/* to use definitions for shmget() ... from sys/shm.h */
 #undef HAVE_SYS_SEM_H		/* to use definitions for semget() ... from sys/sem.h */
 #undef HAVE_SYS_IPC_H		/* to use definitions for ftok() ... from sys/ipc.h */
 #undef HAVE_SEMAPHORE_H		/* to use definitions for sema_init() ... from semaphore.h */
-#undef HAVE_SYS_MKDEV_H		/* to use definitions for major()/minor()/makedev() */
-#undef HAVE_SYS_SYSMACROS_H	/* to use definitions for major()/minor()/makedev() */
 #undef MAJOR_IN_MKDEV		/* if we should include sys/mkdev.h to get major()/minor()/makedev() */
 #undef MAJOR_IN_SYSMACROS	/* if we should include sys/sysmacros.h to get major()/minor()/makedev() */
 #undef HAVE_SYS_DKIO_H		/* if we may include sys/dkio.h for disk ioctls */
@@ -118,14 +106,11 @@
 #undef HAVE_SYS_TYPES_H		/* if we may include sys/types.h (the standard) */
 #undef HAVE_SYS_STYPES_H	/* if we may include sys/stypes.h (JOS) */
 #undef HAVE_SYS_FILEDESC_H	/* if we may include sys/filedesc.h (JOS) */
-#undef HAVE_SYS_STAT_H		/* if we may include sys/stat.h (the standard) */
 #undef HAVE_SYS_ACCT_H		/* if we may include sys/acct.h */
 #undef HAVE_TYPES_H		/* if we may include types.h (rare cases e.g. ATARI TOS) */
-#undef HAVE_STAT_H		/* if we may include stat.h (rare cases e.g. ATARI TOS) */
 #undef HAVE_POLL_H		/* if we may include poll.h to use poll() */
 #undef HAVE_SYS_POLL_H		/* if we may include sys/poll.h to use poll() */
 #undef HAVE_SYS_SELECT_H	/* if we may have sys/select.h nonstandard use for select() on some systems*/
-#undef NEED_SYS_SELECT_H	/* if we need sys/select.h to use select() (this is nonstandard) */
 #undef HAVE_NETDB_H		/* if we have netdb.h for get*by*() and rcmd() */
 #undef HAVE_ARPA_AIXRCMDS_H	/* if we have arpa/aixrcmds.h for get*by*() and rcmd() */
 #undef HAVE_SYS_SOCKET_H	/* if we have sys/socket.h for socket() */
@@ -177,7 +162,6 @@
 #undef HAVE_LIBINTL_H		/* if we may include libintl.h */
 #undef HAVE_LOCALE_H		/* if we may include locale.h */
 #undef HAVE_LANGINFO_H		/* if we may include langinfo.h */
-#undef HAVE_NL_TYPES_H		/* if we may include nl_types.h */
 #undef HAVE_CTYPE_H		/* if we may include ctype.h */
 #undef HAVE_WCTYPE_H		/* if we may include wctype.h */
 #undef HAVE_WCHAR_H		/* if we may include wchar.h */
@@ -186,14 +170,9 @@
 #undef HAVE_PRIV_H		/* if we may include priv.h */
 #undef HAVE_SYS_PRIV_H		/* if we may include sys/priv.h */
 #undef HAVE_EXEC_ATTR_H		/* if we may include exec_attr.h */
-#undef HAVE_SECDB_H		/* if we may include secdb.h */
-#undef HAVE_PTHREAD_H		/* if we may include pthread.h */
-#undef HAVE_THREAD_H		/* if we may include thread.h */
 
 #undef HAVE_LIBGEN_H		/* if we may include libgen.h */
 #undef HAVE_REGEX_H		/* if we may include regex.h */
-#undef HAVE_REGEXP_H		/* if we may include regexp.h */
-#undef HAVE_REGEXPR_H		/* if we may include regexpr.h */
 
 #undef HAVE_DLFCN_H		/* if we may include dlfcn.h */
 #undef HAVE_LINK_H		/* if we may include link.h */
@@ -201,8 +180,6 @@
 #undef HAVE_LIBELF_H		/* if we may include libelf.h */
 
 #undef HAVE_RANLIB_H		/* if we may include ranlib.h */
-
-#undef HAVE_EXPAT_H		/* if we may include expat.h */
 
 /*
  * Convert to SCHILY name
@@ -216,12 +193,8 @@
 #ifdef	HAVE_ELF_H
 #define	HAVE_ELF			/* This system uses ELF */
 #else
-#	ifdef	HAVE_AOUTHDR_H
-#	define	HAVE_COFF		/* This system uses COFF */
-#	else
-#		ifdef HAVE_A_OUT_H
-#		define HAVE_AOUT	/* This system uses AOUT */
-#		endif
+#	if !defined(HAVE_AOUTHDR_H) && defined(HAVE_A_OUT_H)
+#	define HAVE_AOUT		/* This system uses AOUT */
 #	endif
 #endif
 
@@ -234,20 +207,16 @@
 /*
  * Library Functions
  */
-#undef HAVE_ACCESS		/* access() is present in libc */
 #undef HAVE_EACCESS		/* eaccess() is present in libc */
 #undef HAVE_EUIDACCESS		/* euidaccess() is present in libc */
 #undef HAVE_ACCESS_E_OK		/* access() implements E_OK (010) for effective UIDs */
-#undef HAVE_CRYPT_IN_LIBC	/* whether crypt() is in libc (needs no -lcrypt) */
 #undef HAVE_CRYPT		/* crypt() is present in libc or libcrypt */
 #undef HAVE_STRERROR		/* strerror() is present in libc */
 #undef HAVE_MEMCHR		/* memchr() is present in libc */
 #undef HAVE_MEMCMP		/* memcmp() is present in libc */
 #undef HAVE_MEMCPY		/* memcpy() is present in libc */
-#undef HAVE_MEMCCPY		/* memccpy() is present in libc */
 #undef HAVE_MEMMOVE		/* memmove() is present in libc */
 #undef HAVE_MEMSET		/* memset() is present in libc */
-#undef HAVE_MADVISE		/* madvise() is present in libc */
 #undef HAVE_MLOCK		/* mlock() is present in libc */
 #undef HAVE_MLOCKALL		/* working mlockall() is present in libc */
 #undef HAVE_MMAP		/* working mmap() is present in libc */
@@ -259,14 +228,11 @@
 #undef HAVE_FDOPENDIR		/* fdopendir() is present in libc */
 #undef HAVE_GETDELIM		/* getdelim() is present in libc */
 #undef HAVE_OPENAT		/* P openat() is present in libc */
-#undef HAVE_ATTROPEN		/* attropen() is present in libc */
 #undef HAVE_FSTATAT		/* P fstatat() is present in libc */
 #undef HAVE_FCHOWNAT		/* P fchownat() is present in libc */
 #undef HAVE_FUTIMESAT		/* futimesat() is present in libc */
 #undef HAVE_RENAMEAT		/* P renameat() is present in libc */
 #undef HAVE_UNLINKAT		/* P unlinkat() is present in libc */
-#undef HAVE___ACCESSAT		/* __accessat() is present in libc */
-#undef HAVE_ACCESSAT		/* accessat() is present in libc */
 #undef HAVE_REALPATH		/* realpath() is present in libc */
 #undef HAVE_RESOLVEPATH		/* resolvepath() is present in libc */
 /*
@@ -282,7 +248,6 @@
 #undef HAVE_SYMLINKAT		/* P symlinkat() is present in libc */
 #undef HAVE_UTIMENSAT		/* P utimensat() is present in libc */
 #undef HAVE_IOCTL		/* ioctl() is present in libc */
-#undef HAVE_FCNTL		/* fcntl() is present in libc */
 #undef HAVE_PIPE		/* pipe() is present in libc */
 #undef HAVE__PIPE		/* _pipe() is present in libc */
 #undef HAVE_POPEN		/* popen() is present in libc */
@@ -290,17 +255,12 @@
 #undef HAVE__POPEN		/* _popen() is present in libc */
 #undef HAVE__PCLOSE		/* _pclose() is present in libc */
 #undef HAVE_CLOSEFROM		/* closefrom() is present in libc */
-#undef HAVE_STATVFS		/* statvfs() is present in libc */
-#undef HAVE_QUOTACTL		/* quotactl() is present in libc */
-#undef HAVE_QUOTAIOCTL		/* use ioctl(f, Q_QUOTACTL, &q) instead of quotactl() */
 #undef HAVE_GETPID		/* getpid() is present in libc */
-#undef HAVE_GETPPID		/* getppid() is present in libc */
 #undef HAVE_SETREUID		/* setreuid() is present in libc */
 #undef HAVE_SETRESUID		/* setresuid() is present in libc */
 #undef HAVE_SETEUID		/* seteuid() is present in libc */
 #undef HAVE_SETUID		/* setuid() is present in libc */
 #undef HAVE_SETREGID		/* setregid() is present in libc */
-#undef HAVE_SETRESGID		/* setresgid() is present in libc */
 #undef HAVE_SETEGID		/* setegid() is present in libc */
 #undef HAVE_SETGID		/* setgid() is present in libc */
 #undef HAVE_GETUID		/* getuid() is present in libc */
@@ -337,12 +297,8 @@
 #undef HAVE_TCGETSID		/* tcgetsid() is present in libc */
 #undef HAVE_WAIT		/* wait() is present in libc */
 #undef HAVE_WAIT3		/* working wait3() is present in libc */
-#undef HAVE_WAIT4		/* wait4() is present in libc */
-#undef HAVE_WAIT6		/* wait6() is present in libc */
 #undef HAVE_WAITID		/* waitid() is present in libc */
-#undef HAVE_WAITPID		/* waitpid() is present in libc */
 #undef HAVE_WNOWAIT_WAITPID	/* waitpid() supports NOWAIT */
-#undef HAVE_CWAIT		/* cwait() is present in libc */
 #undef HAVE_GETHOSTID		/* gethostid() is present in libc */
 #undef HAVE_GETHOSTNAME		/* gethostname() is present in libc */
 #undef HAVE_GETDOMAINNAME	/* getdomainname() is present in libc */
@@ -363,13 +319,9 @@
 #undef HAVE_TIMEGM		/* timegm() is present in libc */
 #undef HAVE_TIMELOCAL		/* timelocal() is present in libc */
 #undef HAVE_FTIME		/* ftime() is present in libc */
-#undef HAVE_STIME		/* stime() is present in libc */
 #undef HAVE_TZSET		/* tzset() is present in libc */
-#undef HAVE_CTIME		/* ctime() is present in libc */
 #undef HAVE_CFTIME		/* cftime() is present in libc */
-#undef HAVE_ASCFTIME		/* ascftime() is present in libc */
 #undef HAVE_STRFTIME		/* strftime() is present in libc */
-#undef HAVE_GETHRTIME		/* gethrtime() is present in libc */
 #undef HAVE_POLL		/* poll() is present in libc */
 #undef HAVE_SELECT		/* select() is present in libc */
 #undef HAVE_ISASTREAM		/* isastream() is present in libc */
@@ -379,12 +331,10 @@
 #undef HAVE_CHOWN		/* chown() is present in libc */
 #undef HAVE_FCHOWN		/* fchown() is present in libc */
 #undef HAVE_LCHOWN		/* lchown() is present in libc */
-#undef HAVE_TRUNCATE		/* truncate() is present in libc */
 #undef HAVE_FTRUNCATE		/* ftruncate() is present in libc */
 #undef HAVE_BRK			/* brk() is present in libc */
 #undef HAVE_SBRK		/* sbrk() is present in libc */
 #undef HAVE_VA_COPY		/* va_copy() is present in varargs.h/stdarg.h */
-#undef HAVE__VA_COPY		/* __va_copy() is present in varargs.h/stdarg.h */
 #undef HAVE_DTOA		/* BSD-4.4 __dtoa() is present in libc */
 #undef HAVE_DTOA_R		/* BSD-4.4 __dtoa() with result ptr (reentrant) */
 #undef HAVE_DUP			/* dup() is present in libc */
@@ -398,7 +348,6 @@
 #undef HAVE_READLINK		/* readlink() is present in libc */
 #undef HAVE_SYMLINK		/* symlink() is present in libc */
 #undef HAVE_LINK		/* link() is present in libc */
-#undef HAVE_HARD_SYMLINKS	/* link() allows hard links on symlinks */
 #undef HAVE_LINK_NOFOLLOW	/* link() does not follow symlinks when hard linking symlinks */
 #undef HAVE_RENAME		/* rename() is present in libc */
 #undef HAVE_MKFIFO		/* mkfifo() is present in libc */
@@ -406,46 +355,19 @@
 #undef HAVE_ECVT		/* ecvt() is present in libc */
 #undef HAVE_FCVT		/* fcvt() is present in libc */
 #undef HAVE_GCVT		/* gcvt() is present in libc */
-#undef HAVE_ECVT_R		/* ecvt_r() is present in libc */
-#undef HAVE_FCVT_R		/* fcvt_r() is present in libc */
-#undef HAVE_GCVT_R		/* gcvt_r() is present in libc */
 #undef HAVE_QECVT		/* qecvt() is present in libc */
 #undef HAVE_QFCVT		/* qfcvt() is present in libc */
-#undef HAVE_QGCVT		/* qgcvt() is present in libc */
-#undef HAVE__QECVT		/* _qecvt() is present in libc */
-#undef HAVE__QFCVT		/* _qfcvt() is present in libc */
-#undef HAVE__QGCVT		/* _qgcvt() is present in libc */
-#undef HAVE__QECVT_R		/* _qecvt_r() is present in libc */
-#undef HAVE__QFCVT_R		/* _qfcvt_r() is present in libc */
-#undef HAVE__QGCVT_R		/* _qgcvt_r() is present in libc */
 #undef HAVE__LDECVT		/* _ldecvt() is present in libc */
 #undef HAVE__LDFCVT		/* _ldfcvt() is present in libc */
-#undef HAVE__LDGCVT		/* _ldgcvt() is present in libc */
-#undef HAVE__LDECVT_R		/* _ldecvt_r() is present in libc */
-#undef HAVE__LDFCVT_R		/* _ldfcvt_r() is present in libc */
-#undef HAVE__LDGCVT_R		/* _ldgcvt_r() is present in libc */
-#undef HAVE_ECONVERT		/* econvert() is present in libc */
-#undef HAVE_FCONVERT		/* fconvert() is present in libc */
-#undef HAVE_GCONVERT		/* gconvert() is present in libc */
-#undef HAVE_QECONVERT		/* qeconvert() is present in libc */
-#undef HAVE_QFCONVERT		/* qfconvert() is present in libc */
-#undef HAVE_QGCONVERT		/* qgconvert() is present in libc */
 #undef HAVE_ISINF		/* isinf() is present in libc */
 #undef HAVE_ISNAN		/* isnan() is present in libc */
 #undef HAVE_C99_ISINF		/* isinf() is present in math.h/libc */
 #undef HAVE_C99_ISNAN		/* isnan() is present in math.h/libc */
-#undef HAVE_GETC_UNLOCKED	/* getc_unlocked() is present in libc */
-#undef HAVE_GETCHAR_UNLOCKED	/* getchar_unlocked() is present in libc */
 #undef HAVE_PUTC_UNLOCKED	/* putc_unlocked() is present in libc */
-#undef HAVE_PUTCHAR_UNLOCKED	/* putchar_unlocked() is present in libc */
-#undef HAVE_FLOCKFILE		/* flockfile() is present in libc */
-#undef HAVE_FUNLOCKFILE		/* funlockfile() is present in libc */
-#undef HAVE_FTRYLOCKFILE	/* ftrylockfile() is present in libc */
 #undef HAVE_FINITE		/* finite() is present in libc/ieeefp.h (SVr4) */
 #undef HAVE_ISNAND		/* isnand() is present in libc/ieeefp.h (SVr4) */
 #undef HAVE_RAND		/* rand() is present in libc */
 #undef HAVE_DRAND48		/* drand48() is present in libc */
-#undef HAVE_ICONV_IN_LIBC	/* whether iconv() is in libc (needs no -liconv) */
 #undef HAVE_ICONV		/* iconv() is present in libiconv */
 #undef HAVE_ICONV_OPEN		/* iconv_open() is present in libiconv */
 #undef HAVE_ICONV_CLOSE		/* iconv_close() is present in libiconc */
@@ -457,15 +379,10 @@
 #undef HAVE_DOSSETPRIORITY	/* DosSetPriority() is present in libc */
 #undef HAVE_DOSALLOCSHAREDMEM	/* DosAllocSharedMem() is present in libc */
 #undef HAVE_SEEKDIR		/* seekdir() is present in libc */
-#undef HAVE_GETENV		/* getenv() is present in libc */
 #undef HAVE_PUTENV		/* putenv() is present in libc (preferred function) */
-#undef HAVE_SETENV		/* setenv() is present in libc (use instead of putenv()) */
 #undef HAVE_UNSETENV		/* unsetenv() is present in libc */
 #undef HAVE_UNAME		/* uname() is present in libc */
 #undef HAVE_SNPRINTF		/* snprintf() is present in libc */
-#undef HAVE_VPRINTF		/* vprintf() is present in libc */
-#undef HAVE_VFPRINTF		/* vfprintf() is present in libc */
-#undef HAVE_VSPRINTF		/* vsprintf() is present in libc */
 #undef HAVE_VSNPRINTF		/* vsnprintf() is present in libc */
 #undef HAVE_STRCAT		/* strcat() is present in libc */
 #undef HAVE_STRNCAT		/* strncat() is present in libc */
@@ -488,9 +405,6 @@
 #undef HAVE_STRNCASECMP		/* strncasecmp() is present in libc */
 #undef HAVE_BASENAME		/* basename() is present in libc */
 #undef HAVE_DIRNAME		/* dirname() is present in libc */
-#undef HAVE_PATHCONF		/* pathconf() is present in libc */
-#undef HAVE_FPATHCONF		/* fpathconf() is present in libc */
-#undef HAVE_LPATHCONF		/* lpathconf() is present in libc */
 #undef HAVE_STRTOL		/* strtol() is present in libc */
 #undef HAVE_STRTOLL		/* strtoll() is present in libc */
 #undef HAVE_STRTOUL		/* strtoul() is present in libc */
@@ -504,10 +418,7 @@
 #undef HAVE_KILL		/* kill() is present in libc */
 #undef HAVE_KILLPG		/* killpg() is present in libc */
 #undef HAVE_SIGNAL		/* signal() is present in libc */
-#undef HAVE_SIGHOLD		/* sighold() is present in libc */
 #undef HAVE_SIGRELSE		/* sigrelse() is present in libc */
-#undef HAVE_SIGIGNORE		/* sigignore() is present in libc */
-#undef HAVE_SIGPAUSE		/* sigpause() is present in libc */
 #undef HAVE_SIGPROCMASK		/* sigprocmask() is present in libc (POSIX) */
 #undef HAVE_SIGSETMASK		/* sigsetmask() is present in libc (BSD) */
 #undef HAVE_SIGSET		/* sigset() is present in libc (POSIX) */
@@ -518,31 +429,13 @@
 #undef HAVE_SLEEP		/* sleep() is present in libc */
 #undef HAVE_USLEEP		/* usleep() is present in libc */
 #undef HAVE_FORK		/* fork() is present in libc */
-#undef HAVE_FORKX		/* forkx() is present in libc */
-#undef HAVE_FORKALL		/* forkall() is present in libc */
-#undef HAVE_FORKALLX		/* forkallx() is present in libc */
 #undef HAVE_VFORK		/* working vfork() is present in libc */
-#undef HAVE_VFORKX		/* working vforkx() is present in libc */
 #undef HAVE_EXECL		/* execl() is present in libc */
-#undef HAVE_EXECLE		/* execle() is present in libc */
-#undef HAVE_EXECLP		/* execlp() is present in libc */
-#undef HAVE_EXECV		/* execv() is present in libc */
-#undef HAVE_EXECVE		/* execve() is present in libc */
 #undef HAVE_EXECVP		/* execvp() is present in libc */
-#undef HAVE_SPAWNL		/* spawnl() is present in libc */
-#undef HAVE_SPAWNLE		/* spawnle() is present in libc */
-#undef HAVE_SPAWNLP		/* spawnlp() is present in libc */
-#undef HAVE_SPAWNLPE		/* spawnlpe() is present in libc */
-#undef HAVE_SPAWNV		/* spawnv() is present in libc */
-#undef HAVE_SPAWNVE		/* spawnve() is present in libc */
-#undef HAVE_SPAWNVP		/* spawnvp() is present in libc */
-#undef HAVE_SPAWNVPE		/* spawnvpe() is present in libc */
 #undef HAVE_ATEXIT		/* atexit() is present in libc */
-#undef HAVE_ON_EXIT		/* on_exit() (SunOS-4.x) is present in libc */
 #undef HAVE_GETEXECNAME		/* getexecname() is present in libc */
 #undef HAVE_GETEXECPATH		/* getexecpath() is present in libc */
 #undef HAVE_GETPROGNAME		/* getprogname() is present in libc */
-#undef HAVE_SETPROGNAME		/* setprogname() is present in libc */
 #undef HAVE_PROC_PIDPATH	/* proc_pidpath() is present in libc */
 #undef HAVE_GETAUXVAL		/* getauxval() is present in libc (Linux) */
 #undef HAVE_ELF_AUX_INFO	/* elf_aux_info() is present in libc (FreeBSD) */
@@ -550,13 +443,8 @@
 #undef HAVE_VAR_PROGNAME_FULL	/* extern char *__progname_full is present in libc */
 #undef HAVE_GETLOADAVG		/* getloadavg() is present in libc */
 #undef HAVE_ALLOCA		/* alloca() is present (else use malloc())*/
-#undef HAVE_MALLOC		/* malloc() is present in libc */
-#undef HAVE_CALLOC		/* calloc() is present in libc */
-#undef HAVE_REALLOC		/* realloc() is present in libc */
 #undef HAVE_REALLOC_NULL	/* realloc() implements realloc(NULL, size) */
 #undef HAVE_VALLOC		/* valloc() is present in libc (else use malloc())*/
-#undef HAVE_MEMALIGN		/* memalign() is present in libc */
-#undef HAVE_POSIX_MEMALIGN	/* posix_memalign() is present in libc */
 #undef vfork
 #undef HAVE_WCSCAT		/* wcscat() is present in libc */
 #undef HAVE_WCSNCAT		/* wcsncat() is present in libc */
@@ -576,40 +464,19 @@
 #undef HAVE_WCSSPN		/* wcsspn() is present in libc */
 #undef HAVE_WCSCSPN		/* wcscspn() is present in libc */
 #undef HAVE_WCWIDTH		/* wcwidth() is present in libc */
-#undef HAVE_WCSWIDTH		/* wcswidth() is present in libc */
 #undef HAVE_WCTYPE		/* wctype() is present in libc */
 #undef HAVE_ISWCTYPE		/* iswctype() is present in libc */
 #undef HAVE_FGETWS		/* fgetws() is present in libc */
 #undef HAVE_WCSTOL		/* wcstol() is present in libc */
-#undef HAVE_WCSTOLL		/* wcstoul() is present in libc */
-#undef HAVE_WCSTOUL		/* wcstoul() is present in libc */
-#undef HAVE_WCSTOULL		/* wcstoull() is present in libc */
 
 
 #undef HAVE_CHFLAGS		/* chflags() is present in libc */
-#undef HAVE_FCHFLAGS		/* fchflags() is present in libc */
-#undef HAVE_FFLAGSTOSTR		/* fflagstostr() is present in libc */
-#undef HAVE_STRTOFFLAGS		/* strtofflags() is present in libc */
 
-#undef HAVE_GETTEXT_IN_LIBC	/* whether gettext() is in libc (needs no -lintl) */
 #undef HAVE_GETTEXT		/* gettext() is present in -lintl */
 #undef HAVE_SETLOCALE		/* setlocale() is present in libc */
 #undef HAVE_LOCALECONV		/* localeconv() is present in libc */
 #undef HAVE_NL_LANGINFO		/* nl_langinfo() is present in libc */
 
-#undef HAVE_EXPAT_IN_LIBC	/* whether XML_Parse() is in libc (needs no -lexpat) */
-#undef HAVE_XML_PARSE		/* whether XML_Parse() libc or -lexpat */
-
-#undef HAVE_PCSC_IN_LIBC	/* whether SCardEstablishContext() is in libc (needs no -lpcsclite) */
-#undef HAVE_SCARDESTABLISHCONTEXT	/* whether SCardEstablishContext() libc or -lpcsclite */
-
-#undef HAVE_CRYPTO_IN_LIBC	/* whether CRYPTO_free() is in libc (needs no -lcrypto) */
-#undef HAVE_CRYPTO_FREE		/* whether CRYPTO_free() libc or -lcrypto */
-
-#undef HAVE_SSL_IN_LIBC		/* whether SSL_free() is in libc (needs no -lssl) */
-#undef HAVE_SSL_FREE		/* whether SSL_free() libc or -lssl */
-
-#undef HAVE_SETBUF		/* setbuf() is present in libc */
 #undef HAVE_SETVBUF		/* setvbuf() is present in libc */
 
 #undef HAVE_FNMATCH		/* fnmatch() is present in libc */
@@ -622,23 +489,13 @@
 #undef HAVE_SETPPRIV		/* setppriv() is present in libc */
 #undef HAVE_PRIV_SET		/* priv_set() is present in libc */
 #undef HAVE_ISSETUGID		/* issetugid() is present in libc */
-#undef HAVE_GETROLES		/* getroles() is present in libc (AIX) */
 #undef HAVE_PRIVBIT_SET		/* privbit_set() is present in libc (AIX) */
 
-#undef HAVE_GETAUTHATTR		/* getauthattr() is present in -lsecdb */
-#undef HAVE_GETUSERATTR		/* getuserattr() is present in -lsecdb */
-#undef HAVE_GETEXECATTR		/* getexecattr() is present in -lsecdb */
-#undef HAVE_GETPROFATTR		/* getprofattr() is present in -lsecdb */
-
 #undef HAVE_GMATCH		/* gmatch() is present in -lgen */
-
-#undef HAVE_ELF_BEGIN		/* elf_begin() is present in -lelf */
 
 #undef HAVE_CLONE_AREA		/* clone_area() is present in libc */
 #undef HAVE_CREATE_AREA		/* create_area() is present in libc */
 #undef HAVE_DELETE_AREA		/* delete_area() is present in libc */
-
-#undef HAVE_RES_INIT_IN_LIBC	/* whether res_init() is in libc (needs no -lresolv) */
 
 #undef HAVE_DLOPEN_IN_LIBC	/* whether dlopen() is in libc (needs no -ldl) */
 #undef HAVE_DLOPEN		/* dlopen() is present in libc */
@@ -647,31 +504,12 @@
 #undef HAVE_DLERROR		/* dlerror() is present in libc */
 #undef HAVE_DLINFO		/* dlinfo() is present in libc */
 #undef HAVE_SHL_LOAD		/* shl_load() is present in libc */
-#undef HAVE_SHL_UNLOAD		/* shl_unload() is present in libc */
-#undef HAVE_SHL_GETHANDLE	/* shl_gethandle() is present in libc */
 #undef HAVE_LOADLIBRARY		/* LoadLibrary() as present in libc */
-#undef HAVE_FREELIBRARY		/* FreeLibrary() is present in libc */
-#undef HAVE_GETPROCADDRESS	/* GetProcAddress() is present in libc */
-
-#undef HAVE_YIELD		/* yield() is present in libc */
-#undef HAVE_THR_YIELD		/* thr_yield() is present in libc */
-
-#undef HAVE_PTHREAD_CREATE	/* pthread_create() is present in libpthread */
-#undef HAVE_PTHREAD_KILL	/* pthread_kill() is present in libpthread */
-#undef HAVE_PTHREAD_MUTEX_LOCK	/* pthread_mutex_lock() is present in libpthread */
-#undef HAVE_PTHREAD_COND_WAIT	/* pthread_cond_wait() is present in libpthread */
-#undef HAVE_PTHREAD_SPIN_LOCK	/* pthread_spin_lock() is present in libpthread */
 
 #undef HAVE_CLOCK_GETTIME_IN_LIBC /* whether clock_gettime() is in libc (needs no -lrt) */
 #undef HAVE_CLOCK_GETTIME	/* clock_gettime() is present in librt */
 #undef HAVE_CLOCK_SETTIME	/* clock_settime() is present in librt */
-#undef HAVE_CLOCK_GETRES	/* clock_getres() is present in librt */
-#undef HAVE_SCHED_GETPARAM	/* sched_getparam() is present in librt */
-#undef HAVE_SCHED_SETPARAM	/* sched_setparam() is present in librt */
-#undef HAVE_SCHED_GETSCHEDULER	/* sched_getscheduler() is present in librt */
 #undef HAVE_SCHED_SETSCHEDULER	/* sched_setscheduler() is present in librt */
-#undef HAVE_SCHED_YIELD		/* sched_yield() is present in librt */
-#undef HAVE_NANOSLEEP		/* nanosleep() is present in librt */
 
 /*
  * The POSIX.1e draft has been withdrawn in 1997.
@@ -725,14 +563,7 @@
 #if !defined(_MSC_VER) && !defined(__MINGW32__)
 #undef HAVE__DEV_TTY		/* /dev/tty present */
 #undef HAVE__DEV_NULL		/* /dev/null present */
-#undef HAVE__DEV_ZERO		/* /dev/zero present */
 #undef HAVE__DEV_STDIN		/* /dev/stdin present */
-#undef HAVE__DEV_STDOUT		/* /dev/stdout present */
-#undef HAVE__DEV_STDERR		/* /dev/stderr present */
-#undef HAVE__DEV_FD_0		/* /dev/fd/0 present */
-#undef HAVE__DEV_FD_1		/* /dev/fd/1 present */
-#undef HAVE__DEV_FD_2		/* /dev/fd/2 present */
-#undef HAVE__USR_SRC_LINUX_INCLUDE	/* /usr/src/linux/include present */
 
 #undef HAVE_SYMLINK__BIN	/* /bin is a symlink */
 
@@ -752,14 +583,11 @@
 #undef	BIN_SHELL_CE_IS_BROKEN	/* /bin/sh -ce is broken */
 #undef	BIN_SHELL_BOSH		/* /bin/bosh is a working Bourne Shell */
 #undef	OPT_SCHILY_BIN_SHELL_BOSH /* /opt/schily/bin/bosh is a working Bourne Shell */
-#undef	CNF_PATH_ED		/* e.g. "/bin/ed" */
 #undef	CNF_PATH_RED		/* e.g. "/bin/red" */
 
 /*
  * OS madness
  */
-#undef HAVE_BROKEN_LINUX_EXT2_FS_H	/* whether <linux/ext2_fs.h> is broken */
-#undef HAVE_BROKEN_SRC_LINUX_EXT2_FS_H	/* whether /usr/src/linux/include/linux/ext2_fs.h is broken */
 #undef HAVE_USABLE_LINUX_EXT2_FS_H	/* whether linux/ext2_fs.h is usable at all */
 #undef HAVE_BROKEN_SCSI_SCSI_H		/* whether <scsi/scsi.h> is broken */
 #undef HAVE_BROKEN_SRC_SCSI_SCSI_H	/* whether /usr/src/linux/include/scsi/scsi.h is broken */
@@ -790,19 +618,12 @@
 #undef HAVE_FTELLO		/* ftello() is present in default compile mode */
 
 #undef HAVE_RCMD		/* rcmd() is present in libc/libsocket */
-#undef HAVE_SOCKET		/* socket() is present in libc/libsocket */
 #undef HAVE_SOCKETPAIR		/* socketpair() is present in libc/libsocket */
 #undef HAVE_GETSERVBYNAME	/* getservbyname() is present in libc/libsocket */
 #undef HAVE_INET_NTOA		/* inet_ntoa() is present in libc/libsocket */
-#undef HAVE_GETADDRINFO		/* getaddrinfo() is present in libc/libsocket */
 #undef HAVE_GETNAMEINFO		/* getnameinfo() is present in libc/libsocket */
 #undef HAVE_HOST2NETNAME	/* host2netname() is present in libc/libsocket */
-#undef HAVE_NETNAME2HOST	/* netname2host() is present in libc/libsocket */
 
-
-#if	defined(HAVE_QUOTACTL) || defined(HAVE_QUOTAIOCTL)
-#	define HAVE_QUOTA	/* The system inludes quota */
-#endif
 
 /*
  * We need to test for the include files too because Apollo Domain/OS has a
@@ -815,16 +636,6 @@
 	defined(HAVE_SYS_SHM_H) && defined(HAVE_SYS_IPC_H)
 #	define	HAVE_USGSHM	/* USG shared memory is present */
 #endif
-#if	defined(HAVE_SEMGET) && defined(HAVE_SYS_SHM_H) && defined(HAVE_SYS_IPC_H)
-#	define	HAVE_USGSEM	/* USG semaphores are present */
-#endif
-
-#if	defined(HAVE_GETPGRP) && !defined(HAVE_BSD_GETPGRP)
-#define	HAVE_POSIX_GETPGRP 1	/* getpgrp() in libc is POSIX compliant */
-#endif
-#if	defined(HAVE_SETPGRP) && !defined(HAVE_BSD_SETPGRP)
-#define	HAVE_POSIX_SETPGRP 1	/* setpgrp() in libc is POSIX compliant */
-#endif
 
 /*
  * Structures
@@ -835,9 +646,6 @@
 #undef HAVE_MTGET_TYPE		/* if struct mtget contains mt_type (drive type) */
 #undef HAVE_MTGET_MODEL		/* if struct mtget contains mt_model (drive type) */
 #undef HAVE_MTGET_DSREG		/* if struct mtget contains mt_dsreg (drive status) */
-#undef HAVE_MTGET_DSREG1	/* if struct mtget contains mt_dsreg1 (drive status msb) */
-#undef HAVE_MTGET_DSREG2	/* if struct mtget contains mt_dsreg2 (drive status lsb) */
-#undef HAVE_MTGET_GSTAT		/* if struct mtget contains mt_gstat (generic status) */
 #undef HAVE_MTGET_ERREG		/* if struct mtget contains mt_erreg (error register) */
 #undef HAVE_MTGET_RESID		/* if struct mtget contains mt_resid (residual count) */
 #undef HAVE_MTGET_FILENO	/* if struct mtget contains mt_fileno (file #) */
@@ -872,7 +680,6 @@
 #undef HAVE_ST_FSTYPE		/* if struct stat contains st_fstype */
 #undef HAVE_ST_ACLCNT		/* if struct stat contains st_aclcnt */
 #undef HAVE_ST_RDEV		/* if struct stat contains st_rdev */
-#undef HAVE_ST_FLAG		/* if struct stat contains st_flag */
 #undef HAVE_ST_FLAGS		/* if struct stat contains st_flags */
 #undef STAT_MACROS_BROKEN	/* if the macros S_ISDIR, S_ISREG .. don't work */
 
@@ -918,19 +725,13 @@
 #undef SIZEOF_UNSIGNED_LONG_INT
 #undef SIZEOF_UNSIGNED_LONG_LONG
 #undef SIZEOF_UNSIGNED___INT64
-#undef SIZEOF_UNSIGNED_CHAR_P
-#undef SIZEOF_FLOAT
-#undef SIZEOF_DOUBLE
-#undef SIZEOF_LONG_DOUBLE
 
 #undef SIZEOF_SIZE_T
-#undef SIZEOF_SSIZE_T
 #undef SIZEOF_PTRDIFF_T
 
 #undef SIZEOF_MODE_T
 #undef SIZEOF_UID_T
 #undef SIZEOF_GID_T
-#undef SIZEOF_PID_T
 
 /*
  * If sizeof (mode_t) is < sizeof (int) and used with va_arg(),
@@ -943,8 +744,6 @@
 #endif
 
 #undef SIZEOF_DEV_T
-#undef SIZEOF_MAJOR_T
-#undef SIZEOF_MINOR_T
 
 #undef SIZEOF_TIME_T
 #undef SIZEOF_WCHAR		/* sizeof (L'a')	*/
@@ -978,33 +777,6 @@
 
 #undef	HAVE_TYPE_INTMAX_T	/* if <stdint.h> defines intmax_t */
 #undef	HAVE_TYPE_UINTMAX_T	/* if <stdint.h> defines uintmax_t */
-
-#ifndef	NEED_INTTYPES
-#define	NO_INTTYPES
-#endif
-#if	defined(ultrix)		/* Ultrix has these types somewhere else */
-#ifndef	NO_INTTYPES		/* so we cannot define them here	*/
-#define	NO_INTTYPES
-#endif
-#endif
-#ifndef	NO_INTTYPES
-#undef int8_t			/* To be used if int8_t is not present */
-#undef int16_t			/* To be used if int16_t is not present */
-#undef int32_t			/* To be used if int32_t is not present */
-#if	defined(HAVE_LONGLONG) || defined(HAVE___INT64)
-#undef int64_t			/* To be used if int64_t is not present */
-#endif
-#undef intmax_t			/* To be used if intmax_t is not present */
-#undef uint8_t			/* To be used if uint8_t is not present */
-#undef uint16_t			/* To be used if uint16_t is not present */
-#undef uint32_t			/* To be used if uint32_t is not present */
-#if	defined(HAVE_LONGLONG) || defined(HAVE___INT64)
-#undef uint64_t			/* To be used if uint64_t is not present */
-#endif
-#undef uintmax_t		/* To be used if uintmax_t is not present */
-#endif	/* NO_INTTYPES */
-
-#undef	HAVE_TYPE_GREG_T	/* if <sys/frame.h> defines greg_t */
 
 #undef	HAVE_TYPE_RLIM_T	/* if <sys/resource.h> defines rlim_t */
 #undef	HAVE_TYPE_IDTYPE_T	/* if <sys/wait.h> defines idtype_t */
@@ -1040,8 +812,6 @@
 /*#undef HAVE_SIZE_T*/
 /*#undef NO_SIZE_T*/
 #undef VA_LIST_IS_ARRAY		/* va_list is an array */
-#undef GETGROUPS_T
-#define GID_T		GETGROUPS_T
 
 /*
  * Define as the return type of signal handlers (int or void).
@@ -1071,9 +841,6 @@
 				/* XXX is bad anyway. If we define	   */
 				/* XXX _XOPEN_SOURCE we will loose caddr_t */
 
-#undef HAVE_FSEEKO		/* Do we need this? If HAVE_LARGEFILES is  */
-				/* defined, we have fseeko()		   */
-
 #endif	/* HAVE_LARGEFILES */
 #endif	/* USE_LARGEFILES */
 
@@ -1085,13 +852,9 @@
  */
 #undef HAVE_ACL_GET_FILE	/* acl_get_file() function */
 #undef HAVE_ACL_SET_FILE	/* acl_set_file() function */
-#undef HAVE_ACL_GET_ENTRY	/* acl_get_entry() function */
 #undef HAVE_ACL_FROM_TEXT	/* acl_from_text() function */
 #undef HAVE_ACL_TO_TEXT		/* acl_to_text() function */
-#undef HAVE_ACL_TO_TEXT_NP	/* acl_to_text_np() function */
 #undef HAVE_ACL_GET_BRAND_NP	/* acl_get_brand_np() function */
-#undef HAVE_ACL_IS_TRIVIAL_NP	/* acl_is_trivial_np() function */
-#undef HAVE_ACL_STRIP_NP	/* acl_strip_np() function */
 #undef HAVE_ACL_FREE		/* acl_free() function */
 #undef HAVE_ACL_DELETE_DEF_FILE	/* acl_delete_def_file() function */
 #undef HAVE_ACL_EXTENDED_FILE	/* acl_extended_file() function (Linux only)*/
@@ -1158,31 +921,7 @@
 #endif
 
 /*
- * HP-UX ACL support.
- * Note: unfortunately, HP-UX has an (undocumented) acl() function in libc.
- */
-#undef HAVE_GETACL		/* getacl() function */
-#undef HAVE_FGETACL		/* fgetacl() function */
-#undef HAVE_SETACL		/* setacl() function */
-#undef HAVE_FSETACL		/* fsetacl() function */
-#undef HAVE_STRTOACL		/* strtoacl() function */
-#undef HAVE_ACLTOSTR		/* acltostr() function */
-#undef HAVE_CPACL		/* cpacl() function */
-#undef HAVE_FCPACL		/* fcpacl() function */
-#undef HAVE_CHOWNACL		/* chownacl() function */
-#undef HAVE_SETACLENTRY		/* setaclentry() function */
-#undef HAVE_FSETACLENTRY	/* fsetaclentry() function */
-
-#if defined(HAVE_GETACL) && defined(HAVE_FGETACL) && \
-    defined(HAVE_SETACL) && defined(HAVE_FSETACL) && \
-    defined(HAVE_STRTOACL) && defined(HAVE_ACLTOTEXT)
-#	define	HAVE_HP_ACL	1 /* HP-UX ACL's present */
-#endif
-
-/*
  * Global definition whether ACL support is present.
- * As HP-UX differs too much from other implementations, HAVE_HP_ACL is not
- * included in HAVE_ANY_ACL.
  */
 #if defined(HAVE_POSIX_ACL) || defined(HAVE_SUN_ACL) || defined(HAVE_NFSV4_ACL)
 #	define	HAVE_ANY_ACL	1 /* Any ACL implementation present */
@@ -1191,29 +930,17 @@
 #endif	/* USE_ACL */
 
 /*
- * Mainly needed for z/OS that seems to be the only OS based on EBCDIC.
- */
-#if	('i' + 1) < 'j'
-#define	HAVE_EBCDIC
-#else
-#define	HAVE_ASCII
-#endif
-
-/*
  * Misc CC / LD related stuff
  */
 #undef NO_USER_MALLOC		/* If we cannot define our own malloc()	*/
-#undef NO_USER_XCVT		/* If we cannot define our own ecvt()/fcvt()/gcvt() */
 #undef HAVE_DYN_ARRAYS		/* If the compiler allows dynamic sized arrays */
 #undef HAVE_PRAGMA_WEAK		/* If the compiler allows #pragma weak */
 #undef HAVE_LINK_WEAK		/* If the linker sees weak entries in other files */
-#undef HAVE_STRINGIZE		/* If the cpp supports ANSI C stringize */
 #undef inline
 
 /*
  * Strings that help to maintain OS/platform id's in C-programs
  */
-#undef HOST_ALIAS		/* Output from config.guess (orig)	*/
 #undef HOST_SUB			/* Output from config.sub (modified)	*/
 #undef HOST_CPU			/* CPU part from HOST_SUB		*/
 #undef HOST_VENDOR		/* VENDOR part from HOST_SUB		*/

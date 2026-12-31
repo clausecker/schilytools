@@ -15,14 +15,12 @@ XEXEEXT= @XEXEEXT@
 OBJEXT= @OBJEXT@
 
 YACC= @YACC@			# Yacc parser is present
-BISON= @BISON@			# Bison parser if present
 TSORT_PROG= @TSORT@		# Path to tsort program if present
 LORDER_PROG= @LORDER@		# Path to lorder program if present
 CPP= @CPP@			# Command to run C preprocessor
 CPPX= @CPPX@			# Command to run cpp with any type of file
 CPPX_IN= @CPPX_IN@		# Used with CPPX when "gcc -E - <" is needed
 
-LARGEFILE_CC_OPT= @largefile_cc_opt@	# Largefile option for IRIX
 SUN_CC64_OPT= @sun_cc64_opt@	# Used on e.g. Solaris and Linux
 HP_CC_ANSI_OPT= @hp_cc_ansi_opt@	# Used on HP-UX
 HP_CC_OPT_OPT= @hp_cc_opt_opt@	# Used on HP-UX
@@ -34,15 +32,9 @@ SOLARIS_MANSTYLE=@solaris_manstyle@
 MAY_LINUX_SRC_INCLUDE= @may_linux_src_include@	# /usr/src/include useful
 
 SCSILIB= @scsi_lib@		# IRIX libcam (outdated)
-LIB_SCSI= @lib_scsi@		# New SCSI lib variable
-LIB_RESOLV= @lib_resolv@	# libresolv if code is not in libc
 LIB_CRYPT= @lib_crypt@		# Library for crypt() if not in libc
 LIB_INTL= @lib_intl@		# Library for gettext() if not in libc
 LIB_ICONV= @lib_iconv@		# Library for iconv() if not in libc
-LIB_EXPAT= @lib_expat@		# Expat library if present
-LIB_PCSC= @lib_pcsc@		# PCSC library if present
-LIB_CRYPTO= @lib_crypto@	# Crypto library for OpenSSL & friends
-LIB_SSL= @lib_ssl@		# SSL library for OpenSSL & friends
 LIB_NSL= @lib_nsl@		# For gethostbyname() / socket() ... users
 LIB_ACL= @lib_acl@		# Full (test/set) ACL users like star
 LIB_ACL_TEST= @lib_acl_test@	# Test only ACL users like libfind
@@ -53,6 +45,5 @@ LIB_ELF= @lib_elf@		# Standard ELF library if present
 LIB_PTHREAD= @lib_pthread@	# POSIX thread library if not in libc
 LIB_RT= @lib_rt@		# Real time lib for e.g. clock_gettime()
 LIB_DL= @lib_dl@		# Dynamic linker library
-LIB_DIR= @lib_dir@		# Lib for opendir() if not in libc
 LIB_CAP= @lib_cap@		# Linux capability lib
 LIB_SELINUX= @lib_selinux@	# SELinux lib

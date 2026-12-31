@@ -40,10 +40,7 @@ AC_HP_CC_ANSI_OPT
 AC_HP_CC_OPT_OPT
 AC_HP_CC_GPROF_OPT
 dnl AC_PROG_INSTALL
-AC_PROG_RANLIB
-AC_PROG_MAKE_SET
 AC_CHECK_PROGS(YACC, yacc 'bison -y' byacc, noyacc)
-AC_CHECK_PROGS(BISON, bison, nobison)
 #
 # We need both tsort/lorder or none of them
 #
@@ -67,7 +64,6 @@ path_ed=/bin/ed
 path_red=/bin/red
 AC_MSG_RESULT(cross compiling is not yet supported using /bin/ed and /bin/red)
 fi
-AC_DEFINE_UNQUOTED_STRING(CNF_PATH_ED,$path_ed)
 AC_DEFINE_UNQUOTED_STRING(CNF_PATH_RED,$path_red)
 
 dnl Checks for header files.
@@ -78,25 +74,22 @@ AC_HEADER_STDINT
 ac_xsave_LIBS="$LIBS"
 LIBS=""
 AC_HEADER_DIRENT
-lib_dir="$LIBS"
 LIBS="$ac_xsave_LIBS"
 AC_HEADER_STAT
 AC_HEADER_TIME
 AC_HEADER_SYS_WAIT
-dnl check whether select() needs sys/select.h
-AC_HEADER_SYS_SELECT
 dnl check whether select() needs sys/socket.h (BeOS)
 AC_HEADER_SELECT2
 AC_CHECK_HEADERS(ar.h)
 AC_CHECK_HEADERS(assert.h)
-AC_CHECK_HEADERS(stdio.h varargs.h stdarg.h stdlib.h stddef.h string.h strings.h unistd.h fcntl.h io.h sys/file.h)
+AC_CHECK_HEADERS(stddef.h strings.h unistd.h fcntl.h io.h sys/file.h)
 AC_CHECK_HEADERS(conio.h)
 AC_CHECK_HEADERS(getopt.h)
 AC_CHECK_HEADERS(limits.h)
 AC_CHECK_HEADERS(a.out.h aouthdr.h elf.h)
 AC_CHECK_HEADERS(sysexits.h)
-AC_CHECK_HEADERS(malloc.h posix/malloc.h sgtty.h termios.h termio.h)
-AC_CHECK_HEADERS(pwd.h grp.h sys/acl.h aclutils.h acllib.h acl/libacl.h)
+AC_CHECK_HEADERS(posix/malloc.h sgtty.h termios.h termio.h)
+AC_CHECK_HEADERS(pwd.h grp.h sys/acl.h aclutils.h acl/libacl.h)
 AC_CHECK_HEADERS(signal.h siginfo.h sys/siginfo.h ucontext.h)
 AC_CHECK_HEADERS(shadow.h syslog.h)
 AC_CHECK_HEADERS(sys/time.h sys/times.h utime.h sys/utime.h sys/ioctl.h sys/filio.h sys/param.h sys/systeminfo.h sys/sysctl.h)
@@ -104,11 +97,9 @@ AC_CHECK_HEADERS(sys/loadavg.h)
 AC_CHECK_HEADERS(sys/syscall.h)
 AC_CHECK_HEADERS(mach/machine.h)
 AC_CHECK_HEADERS(mntent.h sys/mntent.h sys/mnttab.h sys/mount.h)
-AC_CHECK_HEADERS(sys/fork.h vfork.h wait.h sys/wait.h sys/resource.h sys/dbx_plugin.h procfs.h sys/procfs.h libproc.h)
-AC_CHECK_HEADERS(ulimit.h)
-AC_CHECK_HEADERS(process.h)
-AC_CHECK_HEADERS(sys/utsname.h sys/priocntl.h sys/rtpriocntl.h sys/procset.h sys/auxv.h)
-AC_CHECK_HEADERS(sys/mtio.h sys/tape.h sys/mman.h linux/pg.h camlib.h)
+AC_CHECK_HEADERS(sys/fork.h wait.h sys/resource.h sys/dbx_plugin.h procfs.h sys/procfs.h libproc.h)
+AC_CHECK_HEADERS(sys/utsname.h sys/priocntl.h sys/procset.h sys/auxv.h)
+AC_CHECK_HEADERS(sys/mtio.h sys/mman.h linux/pg.h camlib.h)
 AC_CHECK_HEADERS(sys/shm.h sys/sem.h sys/ipc.h semaphore.h)
 AC_CHECK_HEADERS(sys/dkio.h sys/dklabel.h sun/dkio.h sun/dklabel.h)
 AC_CHECK_HEADERS(sys/types.h sys/stat.h types.h stat.h)
@@ -118,7 +109,7 @@ AC_CHECK_HEADERS(sys/mkdev.h sys/sysmacros.h)
 AC_CHECK_HEADERS(poll.h sys/poll.h sys/select.h)
 AC_CHECK_HEADERS(netdb.h arpa/aixrcmds.h sys/socket.h netinet/in.h stropts.h)
 AC_CHECK_HEADERS(ieeefp.h fp.h)
-AC_CHECK_HEADERS(values.h float.h math.h)
+AC_CHECK_HEADERS(values.h math.h)
 AC_CHECK_HEADERS(arpa/inet.h)
 AC_CHECK_HEADERS(rpc/rpc.h)
 AC_CHECK_HEADERS(bsd/dev/scsireg.h)
@@ -144,17 +135,15 @@ AC_CHECK_HEADERS(attr/xattr.h)
 dnl Check for Mas OS X ac, av, env delarations
 AC_CHECK_HEADERS(crt_externs.h)
 AC_CHECK_HEADERS(fnmatch.h)
-AC_CHECK_HEADERS(libintl.h locale.h langinfo.h nl_types.h)
+AC_CHECK_HEADERS(libintl.h locale.h langinfo.h)
 AC_CHECK_HEADERS(ctype.h wctype.h wchar.h iconv.h)
 AC_CHECK_HEADERS(priv.h sys/priv.h)
-AC_CHECK_HEADERS(exec_attr.h secdb.h)
+AC_CHECK_HEADERS(exec_attr.h)
 AC_CHECK_HEADERS(direct.h)
-AC_CHECK_HEADERS(pthread.h thread.h)
 AC_CHECK_HEADERS(libgen.h)
-AC_CHECK_HEADERS(regex.h regexp.h regexpr.h)
+AC_CHECK_HEADERS(regex.h)
 AC_CHECK_HEADERS(dlfcn.h link.h dl.h libelf.h)
 AC_CHECK_HEADERS(ranlib.h)
-AC_CHECK_HEADERS(expat.h)
 
 dnl from aclocal.m4 (uses AC_TRY_COMPILE)
 AC_HEADER_MAKEDEV
@@ -176,11 +165,9 @@ dnl Checks for typedefs, structures, and compiler characteristics.
 AC_C_CONST
 AC_C_BIGENDIAN
 AC_C_BITFIELDS
-AC_C_STRINGIZE
 AC_C_INLINE
 AC_C_NOINLINE
 AC_TYPE_SIGNAL
-AC_TYPE_GETGROUPS
 AC_TYPE_LONGLONG
 AC_TYPE___INT64
 AC_TYPE_LONGDOUBLE
@@ -230,7 +217,6 @@ AC_CHECK_TYPE(blksize_t, long)
 AC_CHECK_TYPE(blkcnt_t, Intmax_t)
 AC_TYPE_CLOCK_T
 AC_TYPE_SOCKLEN_T
-AC_HAVE_TYPE([#include <sys/frame.h>], greg_t)
 AC_HAVE_TYPE([#include <sys/resource.h>], rlim_t)
 dnl NetBSD-5 has an idtype_t that is in conflict with POSIX
 dnl AC_HAVE_TYPE([#include <sys/wait.h>], idtype_t)
@@ -247,114 +233,6 @@ AC_CHECK_TYPE(u_char, unsigned char)
 AC_CHECK_TYPE(u_short, unsigned short)
 AC_CHECK_TYPE(u_int, unsigned int)
 AC_CHECK_TYPE(u_long, unsigned long)
-
-AC_INCL_CHECK_TYPE(
-[#ifdef	HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef	HAVE_STDINT_H
-#include <stdint.h>
-#endif
-], int8_t, Int8_t)
-
-AC_INCL_CHECK_TYPE(
-[#ifdef	HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef	HAVE_STDINT_H
-#include <stdint.h>
-#endif
-], int16_t, Int16_t)
-
-AC_INCL_CHECK_TYPE(
-[#ifdef	HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef	HAVE_STDINT_H
-#include <stdint.h>
-#endif
-], int32_t, Int32_t)
-
-AC_INCL_CHECK_TYPE(
-[#ifdef	HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef	HAVE_STDINT_H
-#include <stdint.h>
-#endif
-], int64_t, Int64_t)
-
-AC_INCL_CHECK_TYPE(
-[#ifdef	HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef	HAVE_STDINT_H
-#include <stdint.h>
-#endif
-], intmax_t, Intmax_t)
-
-AC_INCL_CHECK_TYPE(
-[#ifdef	HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef	HAVE_STDINT_H
-#include <stdint.h>
-#endif
-], intptr_t, Intptr_t)
-
-AC_INCL_CHECK_TYPE(
-[#ifdef	HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef	HAVE_STDINT_H
-#include <stdint.h>
-#endif
-], uint8_t, UInt8_t)
-
-AC_INCL_CHECK_TYPE(
-[#ifdef	HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef	HAVE_STDINT_H
-#include <stdint.h>
-#endif
-], uint16_t, UInt16_t)
-
-AC_INCL_CHECK_TYPE(
-[#ifdef	HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef	HAVE_STDINT_H
-#include <stdint.h>
-#endif
-], uint32_t, UInt32_t)
-
-AC_INCL_CHECK_TYPE(
-[#ifdef	HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef	HAVE_STDINT_H
-#include <stdint.h>
-#endif
-], uint64_t, UInt64_t)
-
-AC_INCL_CHECK_TYPE(
-[#ifdef	HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef	HAVE_STDINT_H
-#include <stdint.h>
-#endif
-], uintmax_t, UIntmax_t)
-
-AC_INCL_CHECK_TYPE(
-[#ifdef	HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef	HAVE_STDINT_H
-#include <stdint.h>
-#endif
-], uintptr_t, UIntptr_t)
 
 AC_INCL_CHECK_TYPE(
 [#ifdef	HAVE_WCHAR_H
@@ -407,23 +285,15 @@ AC_CHECK_SIZEOF(unsigned int)
 AC_CHECK_SIZEOF(unsigned long int)
 AC_CHECK_SIZEOF(unsigned long long)
 AC_CHECK_SIZEOF(unsigned __int64)
-AC_CHECK_SIZEOF(unsigned char *)
-AC_CHECK_SIZEOF(float)
-AC_CHECK_SIZEOF(double)
-AC_CHECK_SIZEOF(long double)
 
 AC_CHECK_SIZEOF(size_t)
-AC_CHECK_SIZEOF(ssize_t)
 AC_CHECK_SIZEOF(ptrdiff_t)
 
 AC_CHECK_SIZEOF(mode_t)
 AC_CHECK_SIZEOF(uid_t)
 AC_CHECK_SIZEOF(gid_t)
-AC_CHECK_SIZEOF(pid_t)
 
 AC_CHECK_SIZEOF(dev_t)
-AC_CHECK_SIZEOF(major_t)
-AC_CHECK_SIZEOF(minor_t)
 
 dnl This call must be past AC_CHECK_SIZEOF(long int)
 AC_CHECK_SIZE_TIME_T
@@ -441,9 +311,6 @@ AC_STRUCT_TIMESPEC
 AC_STRUCT_MTGET_TYPE
 AC_STRUCT_MTGET_MODEL
 AC_STRUCT_MTGET_DSREG
-AC_STRUCT_MTGET_DSREG1
-AC_STRUCT_MTGET_DSREG2
-AC_STRUCT_MTGET_GSTAT
 AC_STRUCT_MTGET_ERREG
 AC_STRUCT_MTGET_RESID
 AC_STRUCT_MTGET_FILENO
@@ -467,7 +334,6 @@ AC_STRUCT_ST_BLOCKS
 AC_STRUCT_ST_FSTYPE
 AC_STRUCT_ST_ACLCNT
 AC_STRUCT_ST_RDEV
-AC_STRUCT_ST_FLAG
 AC_STRUCT_ST_FLAGS
 AC_STRUCT_DIRENT_D_INO
 AC_STRUCT_DIRENT_D_TYPE
@@ -496,7 +362,6 @@ AC_FUNC_WAIT3
 AC_FUNC_MLOCK
 AC_FUNC_MLOCKALL
 AC_FUNC_VA_COPY
-AC_FUNC__VA_COPY
 AC_FUNC_ECVT
 AC_FUNC_FCVT
 AC_FUNC_GCVT
@@ -508,7 +373,6 @@ AC_MMAP_SIZEP
 AC_FUNC_SMMAP
 AC_FUNC_SHMGET
 AC_FUNC_ALLOCA
-AC_FUNC_QUOTAIOCTL
 AC_FUNC_FCNTL_LOCKF
 AC_FUNC_UNAME
 AC_CHECK_FUNCS(execl)
@@ -525,17 +389,17 @@ AC_FUNC_PRINTF_Z
 AC_FUNC_PRINTF_LL
 AC_FUNC_REALLOC_NULL
 AC_FUNC_WAITID
-AC_CHECK_FUNCS(access eaccess euidaccess)
-AC_CHECK_FUNCS(memchr memcmp memcpy memccpy memmove memset)
-AC_CHECK_FUNCS(brk sbrk strerror nice flock lockf fchdir statvfs quotactl)
+AC_CHECK_FUNCS(eaccess euidaccess)
+AC_CHECK_FUNCS(memchr memcmp memcpy memmove memset)
+AC_CHECK_FUNCS(brk sbrk strerror nice flock lockf fchdir)
 AC_CHECK_FUNCS(realpath resolvepath)
 AC_CHECK_FUNCS(dup dup2)
 AC_CHECK_FUNCS(getcwd shmat semget)
 AC_CHECK_FUNCS(lstat readlink symlink link rename mkfifo mknod)
 AC_CHECK_FUNCS(setreuid setresuid seteuid setuid)
-AC_CHECK_FUNCS(setregid setresgid setegid setgid)
+AC_CHECK_FUNCS(setregid setegid setgid)
 AC_CHECK_FUNCS(getuid geteuid getgid getegid)
-AC_CHECK_FUNCS(getpid getppid)
+AC_CHECK_FUNCS(getpid)
 AC_CHECK_FUNCS(getpgid setpgid getsid setsid)
 AC_CHECK_FUNCS(getpgrp setpgrp)
 AC_CHECK_FUNCS(getpwnam getpwent getpwuid setpwent endpwent)
@@ -545,37 +409,27 @@ AC_CHECK_FUNCS(getspnam getspwnam)
 AC_CHECK_FUNCS(getlogin)
 dnl Cannot simply include "waitid" here as the so called POSIX compliant
 dnl Mac OS X comes with a completely broken waitid() implementation.
-AC_CHECK_FUNCS(sync fsync fork forkx vforkx forkall forkallx wait wait4 wait6 waitpid getrusage getrlimit setrlimit ulimit)
-AC_CHECK_FUNCS(execl execle execlp execv execve execvp)
-AC_CHECK_FUNCS(spawnl spawnle spawnlp spawnlpe)
-AC_CHECK_FUNCS(spawnv spawnve spawnvp spawnvpe)
-AC_CHECK_FUNCS(cwait)
+AC_CHECK_FUNCS(sync fsync fork wait getrusage getrlimit setrlimit ulimit)
+AC_CHECK_FUNCS(execvp)
 AC_CHECK_FUNCS(getexecname)
 AC_CHECK_FUNCS(getexecpath)
-AC_CHECK_FUNCS(getprogname setprogname)
+AC_CHECK_FUNCS(getprogname)
 AC_CHECK_FUNCS(proc_pidpath getauxval elf_aux_info)
 AC_CHECK_FUNCS(getloadavg)
 AC_CHECK_FUNCS(gethostid gethostname getdomainname getdtablesize)
-AC_CHECK_FUNCS(gettimeofday settimeofday time stime gethrtime)
+AC_CHECK_FUNCS(gettimeofday settimeofday time)
 AC_CHECK_FUNCS(ftime tzset mktime gmtime localtime timegm timelocal)
-AC_CHECK_FUNCS(ctime cftime ascftime strftime)
+AC_CHECK_FUNCS(cftime strftime)
 AC_CHECK_FUNCS(poll select isastream)
 AC_CHECK_FUNCS(chown fchown lchown chmod fchmod lchmod times utime utimes futimes lutimes)
 AC_CHECK_FUNCS(utimens lutimens)
 AC_CHECK_FUNCS(futimens utimensat)
-AC_CHECK_FUNCS(ioctl fcntl)
+AC_CHECK_FUNCS(ioctl)
 dnl AC_CHECK_FUNCS(ecvt fcvt gcvt)
-AC_CHECK_FUNCS(qecvt qfcvt qgcvt)
-AC_CHECK_FUNCS(_qecvt _qfcvt _qgcvt)
-AC_CHECK_FUNCS(_qecvt_r _qfcvt_r _qgcvt_r)
-AC_CHECK_FUNCS(_ldecvt _ldfcvt _ldgcvt)
-AC_CHECK_FUNCS(ecvt_r fcvt_r gcvt_r)
-AC_CHECK_FUNCS(_ldecvt_r _ldfcvt_r _ldgcvt_r)
-AC_CHECK_FUNCS(econvert fconvert gconvert)
-AC_CHECK_FUNCS(qeconvert qfconvert qgconvert)
+AC_CHECK_FUNCS(qecvt qfcvt)
+AC_CHECK_FUNCS(_ldecvt _ldfcvt)
 AC_CHECK_FUNCS(isinf isnan)
-AC_CHECK_FUNCS(getc_unlocked getchar_unlocked putc_unlocked putchar_unlocked)
-AC_CHECK_FUNCS(flockfile funlockfile ftrylockfile)
+AC_CHECK_FUNCS(putc_unlocked)
 AC_CHECK_FUNCS(rand drand48)
 AC_CHECK_FUNCS(strtol strtoll strtoul strtoull strtod)
 AC_CHECK_FUNCS(setpriority DosSetPriority)
@@ -584,12 +438,6 @@ AC_CHECK_FUNCS(getdelim)
 AC_CHECK_FUNCS(seekdir fdopendir)
 dnl These are POSIX.1 functions (syscalls on Solaris)
 AC_CHECK_FUNCS(openat fstatat fchownat futimesat renameat unlinkat)
-dnl This is a library function for the Solaris extended attr interface
-AC_CHECK_FUNCS(attropen)
-dnl This appeared on Solaris 11 Build 63
-AC_CHECK_FUNCS(__accessat)
-dnl This appeared not yet in POSIX
-AC_CHECK_FUNCS(accessat)
 dnl This are POSIX extensions not found on Solaris 10
 AC_CHECK_FUNCS(mkdirat faccessat fchmodat linkat mkfifoat mknodat readlinkat symlinkat)
 AC_CHECK_FUNCS(pipe _pipe)
@@ -597,9 +445,9 @@ AC_CHECK_FUNCS(popen pclose _popen _pclose)
 AC_CHECK_FUNCS(closefrom)
 AC_CHECK_FUNCS(strsignal str2sig sig2str)
 AC_CHECK_FUNCS(kill killpg)
-AC_CHECK_FUNCS(signal sighold sigrelse sigignore sigpause sigprocmask sigsetmask sigset sigaltstack sigblock)
-AC_CHECK_FUNCS(alarm sleep usleep yield)
-AC_CHECK_FUNCS(atexit on_exit)
+AC_CHECK_FUNCS(signal sigrelse sigprocmask sigsetmask sigset sigaltstack sigblock)
+AC_CHECK_FUNCS(alarm sleep usleep)
+AC_CHECK_FUNCS(atexit)
 dnl tcgetattr and tcsetattr are a inline functions in termios.h on Android
 AC_CHECK_DFUNC([
 #ifdef	HAVE_TERMIOS_H
@@ -612,9 +460,9 @@ AC_CHECK_DFUNC([
 #endif
 ], tcsetattr)
 AC_CHECK_FUNCS(tcgetpgrp tcsetpgrp tcgetsid)
-AC_CHECK_FUNCS(getenv putenv setenv unsetenv)
+AC_CHECK_FUNCS(putenv unsetenv)
 AC_CHECK_FUNCS(snprintf strcasecmp strncasecmp)
-AC_CHECK_FUNCS(vprintf vfprintf vsprintf vsnprintf)
+AC_CHECK_FUNCS(vsnprintf)
 
 AC_CHECK_DFUNCS([
 #ifdef	HAVE_STRING_H
@@ -627,21 +475,19 @@ AC_CHECK_DFUNCS([
 #endif
 ], wcscat wcsncat wcscmp wcsncmp wcscpy wcslcat wcslcpy wcsncpy wcsdup wcsndup wcslen wcsnlen wcschr wcsrchr wcsstr wcsspn wcscspn)
 
-AC_CHECK_FUNCS(wcwidth wcswidth wctype iswctype wcstol wcstoll wcstoul wcstoull)
+AC_CHECK_FUNCS(wcwidth wctype iswctype wcstol)
 AC_CHECK_FUNCS(fgetws)
 AC_CHECK_FUNCS(basename dirname)
-AC_CHECK_FUNCS(pathconf fpathconf lpathconf)
-AC_CHECK_FUNCS(malloc calloc valloc realloc memalign posix_memalign)
-AC_CHECK_FUNCS(madvise)
+AC_CHECK_FUNCS(valloc)
 AC_CHECK_FUNCS(mktemp mkstemp)
-AC_CHECK_FUNCS(chflags fchflags fflagstostr strtofflags)
+AC_CHECK_FUNCS(chflags)
 AC_CHECK_FUNCS(fnmatch)
-AC_CHECK_FUNCS(truncate ftruncate)
+AC_CHECK_FUNCS(ftruncate)
 AC_CHECK_FUNCS(getppriv setppriv priv_set)
 AC_CHECK_FUNCS(issetugid)
-AC_CHECK_FUNCS(getroles privbit_set)
+AC_CHECK_FUNCS(privbit_set)
 AC_CHECK_FUNCS(setlocale localeconv nl_langinfo)
-AC_CHECK_FUNCS(setbuf setvbuf)
+AC_CHECK_FUNCS(setvbuf)
 AC_CHECK_FUNCS(clone_area create_area delete_area)
 
 dnl The official POSIX rule is not to define "new" interfaces that
@@ -745,7 +591,6 @@ AC_VAR___PROGNAME
 AC_VAR___PROGNAME_FULL
 
 dnl Checks for OS characteristics.
-AC_HARD_SYMLINKS
 AC_LINK_NOFOLLOW
 AC_ACCESS_E_OK
 AC_FNMATCH_IGNORECASE
@@ -763,7 +608,7 @@ AC_CHECK_LIB(c, dlopen, lib_dl="",
 ac_save_LIBS="$LIBS"
 LIBS="$LIBS $lib_dl"
 AC_CHECK_FUNCS(dlopen dlclose dlsym dlerror dlinfo)
-AC_CHECK_FUNCS(shl_load shl_unload shl_gethandle)
+AC_CHECK_FUNCS(shl_load)
 LIBS="$ac_save_LIBS"
 if test ."$lib_dl" = .""; then
 	AC_DEFINE(HAVE_DLOPEN_IN_LIBC)
@@ -777,7 +622,7 @@ AC_CHECK_DFUNCS([
 #undef	u_long
 #include <windows.h>
 #endif
-], LoadLibrary FreeLibrary GetProcAddress)
+], LoadLibrary)
 
 dnl ??? AC_CHECK_LIB(socket, socket, lib_socket="-lsocket")
 dnl
@@ -790,19 +635,11 @@ AC_CHECK_LIB(c, gethostbyname, lib_nsl="",
     [AC_CHECK_LIB(network, gethostbyname, lib_nsl="-lnetwork")])])
 LIBS="$ac_save_LIBS"
 LIBS="$LIBS $lib_nsl $lib_socket"
-AC_CHECK_FUNCS(rcmd socket socketpair)
+AC_CHECK_FUNCS(rcmd socketpair)
 AC_CHECK_FUNCS(getservbyname inet_ntoa)
-AC_CHECK_FUNCS(getaddrinfo getnameinfo)
-AC_CHECK_FUNCS(host2netname netname2host)
+AC_CHECK_FUNCS(getnameinfo)
+AC_CHECK_FUNCS(host2netname)
 LIBS="$ac_save_LIBS"
-
-ac_save_LIBS="$LIBS"
-AC_CHECK_LIB(c, res_init, lib_resolv="",
-  [AC_CHECK_LIB(resolv, res_init, lib_resolv="-lresolv")])
-LIBS="$ac_save_LIBS"
-if test ."$lib_resolv" = .""; then
-	AC_DEFINE(HAVE_RESOLV_IN_LIBC)
-fi
 
 dnl Check for largefile support
 dnl Do this last to make sure that no large file definition
@@ -815,7 +652,6 @@ dnl are available in Large File mode
 dnl AC_FUNC_FSEEKO
 AC_HAVE_LARGEFILES
 
-AC_DEFINE_UNQUOTED_STRING(HOST_ALIAS,$host_alias)
 AC_DEFINE_UNQUOTED_STRING(HOST_SUB,$host)
 AC_DEFINE_UNQUOTED_STRING(HOST_CPU,$host_cpu)
 AC_DEFINE_UNQUOTED_STRING(HOST_VENDOR,$host_vendor)
@@ -825,9 +661,6 @@ dnl AC_CHECK_LIB(crypt, crypt, lib_crypt="-lcrypt")
 
 AC_CHECK_LIB(c, crypt, lib_crypt="",
   [AC_CHECK_LIB(crypt, crypt, lib_crypt="-lcrypt")])
-if test ."$lib_crypt" = .""; then
-	AC_DEFINE(HAVE_CRYPT_IN_LIBC)
-fi
 
 ac_save_LIBS="$LIBS"
 LIBS="$LIBS $lib_crypt"
@@ -836,9 +669,6 @@ LIBS="$ac_save_LIBS"
 
 AC_CHECK_ILIB([#include <libintl.h>], c, gettext, lib_intl="",
   [AC_CHECK_ILIB([#include <libintl.h>], intl, gettext, lib_intl="-lintl")])
-if test ."$lib_intl" = .""; then
-	AC_DEFINE(HAVE_GETTEXT_IN_LIBC)
-fi
 
 ac_save_LIBS="$LIBS"
 LIBS="$LIBS $lib_intl"
@@ -847,9 +677,6 @@ LIBS="$ac_save_LIBS"
 
 AC_CHECK_ILIB([#include <iconv.h>], c, iconv_open, lib_iconv="",
     [AC_CHECK_ILIB([#include <iconv.h>], iconv, iconv_open, lib_iconv="-liconv")])
-if test ."$lib_iconv" = .""; then
-	AC_DEFINE(HAVE_ICONV_IN_LIBC)
-fi
 
 ac_save_LIBS="$LIBS"
 LIBS="$LIBS $lib_iconv"
@@ -862,64 +689,8 @@ AC_CHECK_DFUNC([#include <iconv.h>], libiconv_open)
 AC_CHECK_DFUNC([#include <iconv.h>], libiconv_close)
 LIBS="$ac_save_LIBS"
 
-AC_CHECK_LIB(c, XML_Parse, lib_expat="",
-  [AC_CHECK_LIB(expat, XML_Parse, lib_expat="-lexpat")])
-if test ."$lib_expat" = ."" -a "$ac_cv_lib_c_XML_Parse" = yes ; then
-	AC_DEFINE(HAVE_EXPAT_IN_LIBC)
-fi
-ac_save_LIBS="$LIBS"
-LIBS="$LIBS $lib_expat"
-AC_CHECK_FUNCS(XML_Parse)
-LIBS="$ac_save_LIBS"
-
-if test "$CC" = cl.exe; then
-	echo configure does not yet support library checks for cl.exe:
-	echo checking for SCardEstablishContext in -lwinscard... we know it is present
-	lib_pcsc="-lwinscard"
-	AC_DEFINE(HAVE_SCARDESTABLISHCONTEXT)
-else
-	AC_CHECK_LIB(c, SCardEstablishContext, lib_pcsc="",
-	  [AC_CHECK_LIB(winscard, SCardEstablishContext, lib_pcsc="-lwinscard",
-	  [AC_CHECK_LIB(pcsclite, SCardEstablishContext, lib_pcsc="-lpcsclite")])])
-	if test ."$lib_pcsc" = ."" -a "$ac_cv_lib_c_SCardEstablishContext" = yes ; then
-		AC_DEFINE(HAVE_PCSC_IN_LIBC)
-	fi
-	ac_save_LIBS="$LIBS"
-	LIBS="$LIBS $lib_pcsc"
-	AC_CHECK_FUNCS(SCardEstablishContext)
-	LIBS="$ac_save_LIBS"
-fi
-
-if test "$CC" = cl.exe; then
-	echo configure does not yet support library checks for cl.exe:
-	echo checking for CRYPTO_free in -llibeay32... we know it is present
-	echo checking for SSL_free in -lssleay32... we know it is present
-	lib_crypto="-llibeay32"
-	lib_ssl="-lssleay32"
-else
-	AC_CHECK_LIB(c, CRYPTO_free, lib_crypto="",
-	  [AC_CHECK_LIB(crypto, CRYPTO_free, lib_crypto="-lcrypto")])
-	if test ."$lib_crypto" = ."" -a "$ac_cv_lib_c_CRYPTO_free" = yes ; then
-		AC_DEFINE(HAVE_CRYPTO_IN_LIBC)
-	fi
-	ac_save_LIBS="$LIBS"
-	LIBS="$LIBS $lib_crypto"
-	AC_CHECK_FUNCS(CRYPTO_free)
-	LIBS="$ac_save_LIBS"
-	AC_CHECK_LIB(c, SSL_free, lib_ssl="",
-	  [AC_CHECK_LIB(ssl, SSL_free, lib_ssl="-lssl")])
-	if test ."$lib_ssl" = ."" -a "$ac_cv_lib_c_SSL_free" = yes ; then
-		AC_DEFINE(HAVE_SSL_IN_LIBC)
-	fi
-	ac_save_LIBS="$LIBS"
-	LIBS="$LIBS $lib_ssl"
-	AC_CHECK_FUNCS(SSL_free)
-	LIBS="$ac_save_LIBS"
-fi
-
 if test $ac_cv_header_camlib_h = yes; then
   scsi_lib=-lcam
-  lib_scsi=-lcam
 fi
 
 if test "$ac_cv_header_sys_acl_h" = yes; then
@@ -938,8 +709,7 @@ if test "$ac_cv_header_sys_acl_h" = yes; then
   LIBS="$LIBS $lib_acl"
   AC_CHECK_FUNCS(acl_get_file acl_set_file acl_from_text acl_to_text acl_free acl_delete_def_file)
   AC_CHECK_FUNCS(acl_extended_file)
-  AC_CHECK_FUNCS(acl_get_entry)
-  AC_CHECK_FUNCS(acl_to_text_np acl_get_brand_np acl_is_trivial_np acl_strip_np)
+  AC_CHECK_FUNCS(acl_get_brand_np)
   LIBS="$ac_save_LIBS"
 
   AC_CHECKING(for Solaris UFS Access Control List support)
@@ -956,11 +726,6 @@ if test "$ac_cv_header_sys_acl_h" = yes; then
 
   dnl On Solaris, there is no need for lib_acl_test as acl(2) is in -libc
 
-  AC_CHECKING(for HP-UX Access Control List support)
-  AC_CHECK_FUNCS(getacl fgetacl setacl fsetacl strtoacl acltostr cpacl fcpacl chownacl setaclentry fsetaclentry)
-
-  dnl XXX lib_acl_test: How do we test for ACLs on HP-UX?
-
 fi
 
 if test "$ac_cv_header_attr_xattr_h" = yes || test "$ac_cv_header_sys_xattr_h" = yes; then
@@ -975,10 +740,6 @@ fi
 
 AC_CHECKING(for RBAC support)
 AC_CHECK_LIB(secdb, getuserattr, lib_secdb="-lsecdb")
-ac_save_LIBS="$LIBS"
-LIBS="$LIBS $lib_secdb"
-AC_CHECK_FUNCS(getauthattr getuserattr getexecattr getprofattr)
-LIBS="$ac_save_LIBS"
 
 AC_CHECKING(for gmatch() support)
 AC_CHECK_LIB(gen, gmatch, lib_gen="-lgen")
@@ -989,12 +750,6 @@ LIBS="$ac_save_LIBS"
 
 AC_CHECKING(for ELF support)
 AC_CHECK_LIB(elf, elf_begin, lib_elf="-lelf")
-ac_save_LIBS="$LIBS"
-LIBS="$LIBS $lib_elf"
-AC_CHECK_FUNCS(elf_begin)
-LIBS="$ac_save_LIBS"
-
-AC_CHECK_FUNCS(thr_yield)
 
 dnl AC_CHECK_LIB(c, sem_post, lib_sem="",
 dnl   [AC_CHECK_LIB(pthread, sem_post, lib_sem="-lpthread")])
@@ -1006,12 +761,6 @@ dnl LIBS="$ac_save_LIBS"
 AC_CHECK_LIB(c, pthread_create, lib_pthread="",
   [AC_CHECK_LIB(pthread, pthread_create, lib_pthread="-lpthread")])
 
-ac_save_LIBS="$LIBS"
-LIBS="$LIBS $lib_pthread"
-AC_CHECK_FUNCS(pthread_create pthread_kill)
-AC_CHECK_FUNCS(pthread_mutex_lock pthread_cond_wait pthread_spin_lock)
-LIBS="$ac_save_LIBS"
-
 AC_CHECK_LIB(c, clock_gettime, lib_rt="",
   [AC_CHECK_LIB(rt, clock_gettime, lib_rt="-lrt",
   [AC_CHECK_LIB(posix4, clock_gettime, lib_rt="-lposix4")])])
@@ -1021,10 +770,8 @@ fi
 
 ac_save_LIBS="$LIBS"
 LIBS="$LIBS $lib_rt"
-AC_CHECK_FUNCS(clock_gettime clock_settime clock_getres)
-AC_CHECK_FUNCS(sched_getparam sched_setparam sched_getscheduler sched_setscheduler)
-AC_CHECK_FUNCS(sched_yield)
-AC_CHECK_FUNCS(nanosleep)
+AC_CHECK_FUNCS(clock_gettime clock_settime)
+AC_CHECK_FUNCS(sched_setscheduler)
 LIBS="$ac_save_LIBS"
 
 AC_CHECK_LIB(cap, cap_get_proc, lib_cap="-lcap")
@@ -1054,9 +801,8 @@ dnl AC_CHECK_FILES(/dev/stdin /dev/stdout /dev/stderr)
 dnl AC_CHECK_FILES(/dev/fd/0 /dev/fd/1 /dev/fd/2)
 dnl AC_CHECK_FILES(/usr/src/linux/include)
 
-AC_STAT_FILES(/dev/tty /dev/null /dev/zero)
-AC_STAT_FILES(/dev/stdin /dev/stdout /dev/stderr)
-AC_STAT_FILES(/dev/fd/0 /dev/fd/1 /dev/fd/2)
+AC_STAT_FILES(/dev/tty /dev/null)
+AC_STAT_FILES(/dev/stdin)
 AC_STAT_FILES(/usr/src/linux/include)
 
 AC_STAT_SYMLINK_FILES(/bin)
@@ -1132,23 +878,16 @@ fi
 
 AC_SUBST(may_linux_src_include)
 
-AC_SUBST(largefile_cc_opt)
 AC_SUBST(sun_cc64_opt)
 AC_SUBST(hp_cc_ansi_opt)
 AC_SUBST(hp_cc_opt_opt)
 AC_SUBST(hp_cc_gprof_opt)
 
 AC_SUBST(lib_crypt)
-AC_SUBST(lib_resolv)
 AC_SUBST(lib_intl)
 AC_SUBST(lib_iconv)
-AC_SUBST(lib_expat)
-AC_SUBST(lib_pcsc)
-AC_SUBST(lib_crypto)
-AC_SUBST(lib_ssl)
 AC_SUBST(lib_nsl)
 AC_SUBST(scsi_lib)
-AC_SUBST(lib_scsi)
 AC_SUBST(lib_acl)
 AC_SUBST(lib_acl_test)
 AC_SUBST(lib_attr)
@@ -1158,7 +897,6 @@ AC_SUBST(lib_elf)
 AC_SUBST(lib_pthread)
 AC_SUBST(lib_rt)
 AC_SUBST(lib_dl)
-AC_SUBST(lib_dir)
 AC_SUBST(lib_cap)
 AC_SUBST(lib_selinux)
 AC_SUBST(solaris_manstyle)
