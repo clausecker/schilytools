@@ -61,7 +61,7 @@ int	totflg	= 0;
 int	nfiles	= 0;
 int	help	= 0;
 int	prversion = 0;
-char	*filename = 0;	/* current file name */
+char	*filename = NULL;	/* current file name */
 
 LOCAL	void	usage(int exitcode);
 EXPORT	int	main(int ac, char **av);
