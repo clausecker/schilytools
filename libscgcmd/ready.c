@@ -139,7 +139,7 @@ test_unit_ready(SCSI *scgp)
 	register struct	scg_cmd	*scmd = scgp->scmd;
 
 	fillbytes((caddr_t)scmd, sizeof (*scmd), '\0');
-	scmd->addr = (caddr_t)0;
+	scmd->addr = NULL;
 	scmd->size = 0;
 	scmd->flags = SCG_DISRE_ENA | (scgp->silent ? SCG_SILENT:0);
 	scmd->cdb_len = SC_G0_CDBLEN;

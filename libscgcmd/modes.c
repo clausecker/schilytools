@@ -182,7 +182,7 @@ get_mode_params(SCSI *scgp, int page, char *pagename, Uchar *modep,
 	if (lenp)
 		*lenp = len;
 #else
-	if (lenp == 0)
+	if (lenp == NULL)
 		len = 0xFF;
 #endif
 
