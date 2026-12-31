@@ -35,8 +35,8 @@ EXPORT	char	*tgoto(char *CM, int col, int line);
  * The MAC OS X linker does not grok "common" varaibles.
  * Make UP/BC a "data" variable.
  */
-EXPORT	char	*UP = 0; /* Cursor up 1 line			*/
-EXPORT	char	*BC = 0; /* Back Cursor movement (Cursor left)	*/
+EXPORT	char	*UP = NULL; /* Cursor up 1 line			*/
+EXPORT	char	*BC = NULL; /* Back Cursor movement (Cursor left)	*/
 #else
 EXPORT	char	*UP;	/* Cursor up 1 line			*/
 EXPORT	char	*BC;	/* Back Cursor movement (Cursor left)	*/
@@ -59,7 +59,7 @@ tgoto(char *cm, int col, int line)
 	register int	val = line;
 		int	usecol = 0;
 
-	if (p == 0) {
+	if (p == NULL) {
 badfmt:
 		/*
 		 * Be compatible to 'vi' in case of bad format.

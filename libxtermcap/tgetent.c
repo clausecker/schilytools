@@ -78,7 +78,7 @@ LOCAL	char	_ebad[]		= "Bad termcap entry\n";
 LOCAL	char	_eloop[]	= "Infinite tc= loop\n";
 LOCAL	char	_enomem[]	= "No memory for parsing termcap\n";
 
-LOCAL	char	*tbuf = 0;
+LOCAL	char	*tbuf = NULL;
 LOCAL	int	tbufsize = 0;
 LOCAL	BOOL	tbufmalloc = FALSE;
 LOCAL	int	tflags = 0;

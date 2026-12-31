@@ -68,7 +68,7 @@ tputs(char *sp, int affcnt, int (*outc)(int c))
 	register int	cdelay;		/* Delay value in # of chars */
 	register int	delay = 0;	/* Delay value in tens of ms */
 
-	if (cp == 0 || *cp == '\0')
+	if (cp == NULL || *cp == '\0')
 		return (0);
 
 	/*
