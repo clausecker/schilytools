@@ -308,6 +308,8 @@ armv6l-linux-cc.rul
 armv6l-linux-gcc.rul
 armv7l-linux-cc.rul
 armv7l-linux-gcc.rul
+armv8l-linux-cc.rul
+armv8l-linux-gcc.rul
 aarch64-linux-cc.rul
 aarch64-linux-clang.rul
 aarch64-linux-clang32.rul

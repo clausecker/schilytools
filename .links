@@ -394,6 +394,8 @@
 ./RULES/armv6l-linux-gcc.rul
 ./RULES/armv7l-linux-cc.rul
 ./RULES/armv7l-linux-gcc.rul
+./RULES/armv8l-linux-gcc.rul
+./RULES/armv8l-linux-cc.rul
 ./RULES/atariclone-freemint-gcc.rul
 ./RULES/atariste-freemint-gcc.rul
 ./RULES/ataritt-freemint-gcc.rul
