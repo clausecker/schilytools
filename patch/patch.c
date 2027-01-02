@@ -53,15 +53,15 @@ static	void	init_reject(char *name);
 static	void	copy_till(LINENUM lastline);
 static	void	spew_output(void);
 static	void	dump_line(LINENUM line);
-static	bool	patch_match(LINENUM base, LINENUM offset, LINENUM fuzz);
-static	bool	similar(char *a, char *b, int len);
+static	BOOL	patch_match(LINENUM base, LINENUM offset, LINENUM fuzz);
+static	BOOL	similar(char *a, char *b, int len);
 	void	my_exit(int status);
 
 /* Nonzero if -R was specified on command line.  */
 static int reverse_flag_specified = FALSE;
 
-static bool do_defines;			/* -D patch using ifdef, ifndef, etc. */
-static bool remove_empty;		/* -E on command line */
+static BOOL do_defines;			/* -D patch using ifdef, ifndef, etc. */
+static BOOL remove_empty;		/* -E on command line */
 static char if_defined[128];		/* #ifdef xyzzy */
 static char not_defined[128];		/* #ifndef xyzzy */
 static char else_defined[] = "#else\n";	/* #else */
@@ -504,7 +504,7 @@ nextarg(void)
 static void
 get_some_switches(void)
 {
-	bool endopts = FALSE;
+	BOOL endopts = FALSE;
 	char *s;
 
 	rejname[0] = '\0';
@@ -777,8 +777,8 @@ locate_hunk(LINENUM fuzz)
 	    patch_match(first_guess, Nulline, fuzz))
 		return (first_guess);
 	for (offset = 1; ; offset++) {
-		bool check_after = (offset <= max_pos_offset);
-		bool check_before = (offset <= max_neg_offset);
+		BOOL check_after = (offset <= max_pos_offset);
+		BOOL check_before = (offset <= max_neg_offset);
 
 		if (check_after && patch_match(first_guess, offset, fuzz)) {
 #ifdef DEBUGGING
@@ -873,7 +873,7 @@ apply_hunk(LINENUM where)
 #define	IN_IFDEF	2
 #define	IN_ELSE		3
 	int def_state = OUTSIDE;
-	bool R_do_defines = do_defines;
+	BOOL R_do_defines = do_defines;
 	LINENUM pat_end = pch_end();
 
 	where--;
@@ -1043,7 +1043,7 @@ dump_line(LINENUM line)
 
 /* Does the patch pattern match at line base+offset? */
 
-static bool
+static BOOL
 patch_match(LINENUM base, LINENUM offset, LINENUM fuzz)
 {
 	LINENUM pline = 1 + fuzz;
@@ -1074,7 +1074,7 @@ patch_match(LINENUM base, LINENUM offset, LINENUM fuzz)
 
 /* Do two lines match with canonicalized white space? */
 
-static bool
+static BOOL
 similar(char *a, char *b, int len)
 {
 	while (len) {

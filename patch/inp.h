@@ -28,5 +28,5 @@ EXT LINENUM last_frozen_line;		/* how many input lines have been */
 
 extern	void	re_input(void);
 extern	void	scan_input(char *filename);
-extern	bool	plan_a(char *filename);		/* returns false if no memory */
+extern	BOOL	plan_a(char *filename);		/* returns false if no memory */
 extern	char	*ifetch(LINENUM line, int whichbuf);

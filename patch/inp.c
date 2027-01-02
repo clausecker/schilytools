@@ -49,7 +49,7 @@ static LINENUM lines_per_buf;		/* how many lines per buffer */
 static size_t	tireclen;		/* length of records in tmp file */
 
 static	void	plan_b(char *filename);
-static	bool	rev_in_string(char *string);
+static	BOOL	rev_in_string(char *string);
 
 /* New patch--prepare to edit another file. */
 
@@ -91,7 +91,7 @@ scan_input(char *filename)		/* File to patch */
 
 /* Try keeping everything in memory. */
 
-bool
+BOOL
 plan_a(char *filename)
 {
 	int ifd;
@@ -232,7 +232,7 @@ plan_b(char *filename)			/* File to patch */
 	ssize_t	i = 0;
 	size_t	maxlen = 1;
 
-	bool found_revision = (revision == NULL);
+	BOOL found_revision = (revision == NULL);
 
 	using_plan_a = FALSE;
 	if ((ifp = fopen(filename, "r")) == NULL)
@@ -330,7 +330,7 @@ ifetch(LINENUM line, int whichbuf)	/* whichbuf ignored when file in memory */
 
 /* True if the string argument contains the revision number we want. */
 
-static bool
+static BOOL
 rev_in_string(char *string)
 {
 	char *s;

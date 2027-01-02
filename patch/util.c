@@ -313,7 +313,7 @@ ask(const char *fmt, ...)
 	va_list	args;
 	int	ttyfd;
 	int	r;
-	bool	tty2 = isatty(STDERR_FILENO);
+	BOOL	tty2 = isatty(STDERR_FILENO);
 
 	va_start(args, fmt);
 #ifdef	USE_VPRINTF
@@ -397,7 +397,7 @@ ignore_signals(void)
 
 #ifndef	_SCHILY_SCHILY_H
 int
-makedirs(char *filename, mode_t mode, bool striplast)
+makedirs(char *filename, mode_t mode, BOOL striplast)
 {
 	char tmpbuf[256];
 	char *s = tmpbuf;

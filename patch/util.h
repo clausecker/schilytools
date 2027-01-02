@@ -52,7 +52,7 @@ extern	void	ask(const char *fmt, ...) __printflike__(1, 2);
 extern	void	set_signals(int reset);
 extern	void	ignore_signals(void);
 #ifndef	_SCHILY_SCHILY_H
-extern	int	makedirs(char *filename, mode_t mode, bool striplast);
+extern	int	makedirs(char *filename, mode_t mode, BOOL striplast);
 #endif
 extern	char	*fetchname(char *at, int strip_leading, int assume_exists,
 				dtime_t *dtp);

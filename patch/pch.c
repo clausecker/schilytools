@@ -161,7 +161,7 @@ grow_hunkmax(void)
 
 /* True if the remainder of the patch file contains a diff of some sort. */
 
-bool
+BOOL
 there_is_another_patch(void)
 {
 	if (p_base != 0L && p_base >= p_filesize) {
@@ -235,10 +235,10 @@ intuit_diff_type(void)
 	off_t previous_line;
 	off_t first_command_line = (off_t)-1;
 	LINENUM fcl_line = 0;
-	bool last_line_was_command = FALSE;
-	bool this_is_a_command = FALSE;
-	bool stars_last_line = FALSE;
-	bool stars_this_line = FALSE;
+	BOOL last_line_was_command = FALSE;
+	BOOL this_is_a_command = FALSE;
+	BOOL stars_last_line = FALSE;
+	BOOL stars_this_line = FALSE;
 	size_t indent;
 	char *s;
 	char *t;
@@ -249,7 +249,7 @@ intuit_diff_type(void)
 	char *oldname = NULL;
 	char *newname = NULL;
 	int retval;
-	bool no_filearg = (filearg[0] == NULL);
+	BOOL no_filearg = (filearg[0] == NULL);
 
 	is_null_time[0] = is_null_time[1] = FALSE;
 	ok_to_create_file = FALSE;
@@ -515,7 +515,7 @@ malformed(void)
 
 /* True if there is more of the current diff listing to process. */
 
-bool
+BOOL
 another_hunk(void)
 {
 	char	*s;
@@ -540,10 +540,10 @@ another_hunk(void)
 		LINENUM fillcnt = 0;	/* #lines of missing ptrn or repl */
 		LINENUM fillsrc;	/* index of first line to copy */
 		LINENUM filldst;	/* index of first missing line */
-		bool ptrn_spaces_eaten = FALSE;	/* ptrn w. slightly misformed */
-		bool repl_could_be_missing = TRUE;
+		BOOL ptrn_spaces_eaten = FALSE;	/* ptrn w. slightly misformed */
+		BOOL repl_could_be_missing = TRUE;
 					/* no + or ! lines in this hunk */
-		bool repl_missing = FALSE; /* we are now backtracking */
+		BOOL repl_missing = FALSE; /* we are now backtracking */
 		off_t repl_backtrack_position = 0;
 					/* file pos of first repl line */
 		LINENUM repl_patch_line; /* input line number for same */
@@ -1199,7 +1199,7 @@ pgets(char **bfp, size_t *szp, FILE *fp)
 
 /* Reverse the old and new portions of the current hunk. */
 
-bool
+BOOL
 pch_swap(void)
 {
 	char **tp_line;		/* the text of the hunk */
@@ -1207,7 +1207,7 @@ pch_swap(void)
 	char *tp_char;		/* +, -, and ! */
 	LINENUM i;
 	LINENUM n;
-	bool blankline = FALSE;
+	BOOL blankline = FALSE;
 	char *s;
 
 	i = p_first;
@@ -1387,7 +1387,7 @@ do_ed_script(void)
 {
 	char	*t;
 	off_t	beginning_of_this_line;
-	bool	this_line_is_command = FALSE;
+	BOOL	this_line_is_command = FALSE;
 	FILE	*pipefp = NULL;
 
 	if (!skip_rest_of_patch) {

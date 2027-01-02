@@ -27,9 +27,9 @@ EXT LINENUM p_repl_lines;		/* From pch.c # of replacement lines */
 extern	void	re_patch(void);
 extern	void	open_patch_file(char *filename);
 extern	void	set_hunkmax(void);
-extern	bool	there_is_another_patch(void);
-extern	bool	another_hunk(void);
-extern	bool	pch_swap(void);
+extern	BOOL	there_is_another_patch(void);
+extern	BOOL	another_hunk(void);
+extern	BOOL	pch_swap(void);
 extern	LINENUM	pch_first(void);
 extern	LINENUM	pch_ptrn_lines(void);
 extern	LINENUM	pch_newfirst(void);

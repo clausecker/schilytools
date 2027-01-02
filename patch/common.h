@@ -106,7 +106,6 @@
 
 /* typedefs */
 
-typedef int	bool;
 typedef off_t	LINENUM;		/* must be signed */
 typedef unsigned MEM;			/* what to feed malloc */
 
@@ -126,14 +125,14 @@ EXT size_t bufsize;			/* current size of buf */
 EXT FILE *ofp;				/* output file pointer */
 EXT FILE *rejfp;			/* reject file pointer */
 
-EXT bool using_plan_a;			/* try to keep everything in memory */
-EXT bool out_of_mem;			/* ran out of memory in plan a */
+EXT BOOL using_plan_a;			/* try to keep everything in memory */
+EXT BOOL out_of_mem;			/* ran out of memory in plan a */
 
 #define	MAXFILEC 2
 EXT int filec;				/* how many file arguments? */
 EXT char *filearg[MAXFILEC];
-EXT bool ok_to_create_file;
-EXT bool is_null_time[2];
+EXT BOOL ok_to_create_file;
+EXT BOOL is_null_time[2];
 EXT char *bestguess;			/* guess at correct filename */
 EXT time_t starttime;
 
@@ -149,27 +148,27 @@ EXT char *TMPOUTNAME;
 EXT char *TMPINNAME;
 EXT char *TMPREJNAME;
 EXT char *TMPPATNAME;
-EXT bool toutkeep;
-EXT bool trejkeep;
+EXT BOOL toutkeep;
+EXT BOOL trejkeep;
 
 EXT LINENUM last_offset;
 #ifdef DEBUGGING
 EXT int debug;				/*   -x#		*/
 #endif
-EXT bool force;				/*   -f			*/
-EXT bool verbose;			/* ! -s			*/
-EXT bool reverse;			/*   -R			*/
-EXT bool noreverse;			/*   -N			*/
-EXT bool skip_rest_of_patch;		/*   -S			*/
-EXT bool touch_local;			/*   -T			*/
-EXT bool touch_gmt;			/*   -Z			*/
+EXT BOOL force;				/*   -f			*/
+EXT int verbose;			/* ! -s			*/
+EXT BOOL reverse;			/*   -R			*/
+EXT BOOL noreverse;			/*   -N			*/
+EXT BOOL skip_rest_of_patch;		/*   -S			*/
+EXT BOOL touch_local;			/*   -T			*/
+EXT BOOL touch_gmt;			/*   -Z			*/
 EXT int strippath;			/*   -p#		*/
-EXT bool canonicalize;			/*   -l			*/
+EXT BOOL canonicalize;			/*   -l			*/
 
-EXT bool do_posix;			/* POSIX vers. old patch behavior */
-EXT bool do_wall;			/* Old Larry patch-2.0 compatibility */
-EXT bool wall_plus;			/* Permit enhancements from old patch */
-EXT bool do_backup;			/* Create backup from original file */
+EXT BOOL do_posix;			/* POSIX vers. old patch behavior */
+EXT BOOL do_wall;			/* Old Larry patch-2.0 compatibility */
+EXT BOOL wall_plus;			/* Permit enhancements from old patch */
+EXT BOOL do_backup;			/* Create backup from original file */
 
 #define	CONTEXT_DIFF		1
 #define	NORMAL_DIFF		2
