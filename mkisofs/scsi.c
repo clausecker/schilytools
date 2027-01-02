@@ -111,7 +111,7 @@ readsecs(UInt32_t startsecno, void *buffer, int sectorcount)
 		if (ignerr) {
 			if (amt < 0)
 				amt = 0;
-			fillbytes(&(buffer)[amt],
+			fillbytes((char *)buffer + amt,
 					(sectorcount * SECTOR_SIZE) - amt, '\0');
 			return (sectorcount * SECTOR_SIZE);	/* Should we cheat here too? */
 		}
