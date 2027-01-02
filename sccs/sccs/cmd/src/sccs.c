@@ -205,13 +205,12 @@ static	int	didvfork;
 
 /****************  End of Configuration Information  ****************/
 
-typedef int	bool;
 #define	TRUE	1
 #define	FALSE	0
 
 #define	FORCE_FORK	2	/* alternative "TRUE" forkflag */
 
-#define	bitset(bit, word)	((bool) ((bit) & (word)))
+#define	bitset(bit, word)	((BOOL) ((bit) & (word)))
 
 struct sccsprog
 {
@@ -236,20 +235,20 @@ struct list_files
 
 int main(int argc, char **argv);
 static char *getNsid(char *file, char *user);
-int command(char **argv, bool forkflag, char *arg0);
+int command(char **argv, int forkflag, char *arg0);
 static void get_sccscomment(void);
-static void get_list_files(struct list_files **listftailpp, char *filename, bool no_sdot);
+static void get_list_files(struct list_files **listftailpp, char *filename, BOOL no_sdot);
 static struct sccsprog *lookup(char *name);
-static int callprog(char *progpath, int flags, char **argv, bool forkflag);
+static int callprog(char *progpath, int flags, char **argv, int forkflag);
 static char *makefile(char *name, const char *in_SccsDir);
-static bool isdir(char *name);
-static bool isfile(char *name);
-static bool safepath(register char *p);
+static BOOL isdir(char *name);
+static BOOL isfile(char *name);
+static BOOL safepath(register char *p);
 static char *xstrdup(char *file);
 static int fix(int nfiles, char **argv);
 static int clean(int mode, char **argv);
-static void nothingedited(bool nobranch, const char *usernm);
-static bool isbranch(char *sid);
+static void nothingedited(BOOL nobranch, const char *usernm);
+static BOOL isbranch(char *sid);
 static int unedit(int nfiles, char **argv);
 static void do_unedit(char *fn);
 static char *tail(register char *fn);
@@ -401,10 +400,10 @@ static char	*SccsDir = "";
 #endif
 static char	MyName[] = MYNAME;	/* name used in messages */
 static int	OutFile = -1;		/* override output file for commands */
-static bool	RealUser;		/* if set, running as real user */
-static bool	NewMode;		/* if set, we use -NSCCS */
+static int	RealUser;		/* if set, running as real user */
+static BOOL	NewMode;		/* if set, we use -NSCCS */
 #ifdef DEBUG
-static bool	Debug;			/* turn on tracing */
+static int	Debug;			/* turn on tracing */
 #endif
 static Nparms	N;			/* Keep -NSCCS parameters	*/
 static Nparms	Nsd;			/* Keep -NSCCS/s. parameters	*/
@@ -437,8 +436,8 @@ static char *Cwd;		/* -C parameter for delta/get	   */
 static int Cwdlen;		/* Allocation length for Cwd	   */
 #endif
 
-static bool Tgotedit;
-static bool Tnobranch;
+static BOOL Tgotedit;
+static BOOL Tnobranch;
 static char *Tusernm;
 
 #define	FBUFSIZ	BUFSIZ
@@ -451,8 +450,8 @@ main(int argc, char **argv)
 	register int i;
 	int current_optind, c;
 	register char *argp;
-	bool	use_old = FALSE;
-	bool	use_new = FALSE;
+	BOOL	use_old = FALSE;
+	BOOL	use_new = FALSE;
 
 #ifndef V6
 #ifndef SCCSDIR
@@ -827,7 +826,7 @@ getNsid(char *file, char *user)
 */
 
 int
-command(char **argv, bool forkflag, char *arg0)
+command(char **argv, int forkflag, char *arg0)
 {
 	register struct sccsprog *cmd;
 	register char *p;
@@ -844,7 +843,7 @@ command(char **argv, bool forkflag, char *arg0)
 	int nav_size, cnt_files_from_stdin;
 	int nfiles;
 	char *editchs, *macro_opstr_p;
-	bool	no_sdot;
+	BOOL	no_sdot;
 	struct	list_files	head_files;
 	struct	list_files	*listftailp;
 	struct	list_files	*listfilesp;
@@ -1737,7 +1736,7 @@ get_sccscomment(void)
 }
 
 static void
-get_list_files(struct list_files **listftailpp, char *filename, bool no_sdot)
+get_list_files(struct list_files **listftailpp, char *filename, BOOL no_sdot)
 {
 	struct list_files *listfilesp = *listftailpp;
 
@@ -1804,7 +1803,7 @@ lookup(char *name)
 */
 
 static int
-callprog(char *progpath, int flags, char **argv, bool forkflag)
+callprog(char *progpath, int flags, char **argv, int forkflag)
 {
 	register int i;
 	register int wpid;
@@ -2129,7 +2128,7 @@ makefile(char *name, const char *in_SccsDir)
 **		none.
 */
 
-static bool
+static BOOL
 isdir(char *name)
 {
 	struct stat stbuf;
@@ -2150,7 +2149,7 @@ isdir(char *name)
 **		none.
 */
 
-static bool
+static BOOL
 isfile(char *name)
 {
 	struct stat stbuf;
@@ -2176,7 +2175,7 @@ isfile(char *name)
 **		Prints a message if the path is not safe.
 */
 
-static bool
+static BOOL
 safepath(register char *p)
 {
 	if (*p != '/') {
@@ -2321,11 +2320,11 @@ clean(int mode, char **argv)
 	char *baseend;
 	register DIR *dir_fd;
 	register char *basefile;
-	bool gotedit;
-	bool edited;
-	bool gotpfent;
+	BOOL gotedit;
+	BOOL edited;
+	BOOL gotpfent;
 	FILE *pfp;
-	bool nobranch = FALSE;
+	BOOL nobranch = FALSE;
 	register struct p_file *pf;
 	register char **ap;
 	char *usernm = NULL;
@@ -2512,7 +2511,7 @@ clean(int mode, char **argv)
 }
 
 static void
-nothingedited(bool nobranch, const char *usernm)
+nothingedited(BOOL nobranch, const char *usernm)
 {
 	printf(gettext("Nothing being edited"));
 	if (nobranch)
@@ -2547,7 +2546,7 @@ The following message is a possible continuation of the text
 **		none.
 */
 
-static bool
+static BOOL
 isbranch(char *sid)
 {
 	register char *p;
@@ -2637,8 +2636,8 @@ do_unedit(char *fn)
 	static char tfn[20];
 	FILE *tfp;
 	register char *q;
-	bool delete = FALSE;
-	bool others = FALSE;
+	int delete = 0;
+	int others = 0;
 	char *myname;
 	struct p_file *pent;
 	char buf[PFILELG];
@@ -3110,7 +3109,7 @@ do_diffs(char *file)
 	char	buf2[20];
 	char	*tmp_file, *gfile, *p, *pfile, *getcmd;
 	char	*newSccsDir = NOGETTEXT("");
-	bool	sfile_exists = FALSE;
+	BOOL	sfile_exists = FALSE;
 
 	if ((diffs_ap == NULL) && (diffs_np == NULL))
 		return;
@@ -3420,8 +3419,8 @@ histfile(int nfiles, int argc, char **argv)
 	char	**np;
 	char	*g_name;
 	char	*s_name;
-	bool	is_dir;
-	bool	get_g = FALSE;
+	BOOL	is_dir;
+	BOOL	get_g = FALSE;
 
 	optind = 1;
 	opt_sp = 1;
