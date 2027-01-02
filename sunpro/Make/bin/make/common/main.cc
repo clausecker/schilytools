@@ -2245,13 +2245,17 @@ setup_for_projectdir(void)
 			/*empty block : it'll go & check cwd  */
 		}
 		else {
-		  (void) sprintf(path, NOCATGETS("%s/src"), pwent->pw_dir);
-		  if (access(path, F_OK) == 0) {
+		  int len = snprintf(path, sizeof (path),
+				NOCATGETS("%s/src"), pwent->pw_dir);
+		  if (len > 0 && (size_t)len < sizeof (path) &&
+		      access(path, F_OK) == 0) {
 			sccs_dir_path = path;
 			found = 1;
 		  } else {
-			(void) sprintf(path, NOCATGETS("%s/source"), pwent->pw_dir);
-			if (access(path, F_OK) == 0) {
+			len = snprintf(path, sizeof (path),
+				NOCATGETS("%s/source"), pwent->pw_dir);
+			if (len > 0 && (size_t)len < sizeof (path) &&
+			    access(path, F_OK) == 0) {
 				sccs_dir_path = path;
 				found = 1;
 			}
