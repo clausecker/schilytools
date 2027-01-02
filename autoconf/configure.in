@@ -200,7 +200,7 @@ AC_TRY_COMPILE2([#pragma weak weakname = conffunc],[],[true],[true])
 ac_save_LIBS="$LIBS"
 LIBS="conftest2.$ac_cv_objext"
 AC_CACHE_CHECK([if linker allows pragma weak], ac_cv_link_weak,
-                [AC_TRY_LINK([extern int weakname();],
+                [AC_TRY_LINK([extern int weakname(void);],
 [return weakname();],
                 [ac_cv_link_weak=yes],
                 [ac_cv_link_weak=no])])

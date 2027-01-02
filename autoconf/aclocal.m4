@@ -1835,7 +1835,7 @@ dnl Checks if function __dtoa() is available
 dnl Defines HAVE_DTOA on success.
 AC_DEFUN([AC_FUNC_DTOA],
 [AC_CACHE_CHECK([for __dtoa], ac_cv_func_dtoa,
-                [AC_TRY_LINK([extern  char *__dtoa();], 
+                [AC_TRY_LINK([extern  char *__dtoa(double, int, int, int *, int *, char **);], 
 [int decpt; int sign; char *ep; char *bp;
 bp = __dtoa(0.0, 2, 6, &decpt, &sign, &ep);],
                 [ac_cv_func_dtoa=yes],
@@ -1850,7 +1850,7 @@ AC_DEFUN([AC_FUNC_DTOA_R],
 [AC_REQUIRE([AC_FUNC_DTOA])dnl
 AC_CACHE_CHECK([for __dtoa that needs result ptr], ac_cv_func_dtoa_r,
                 [AC_TRY_RUN([
-extern	char *__dtoa();
+extern	char *__dtoa(double, int, int, int *, int *, char **, char **);
 int
 main()
 {
@@ -1878,29 +1878,19 @@ dnl Defines HAVE_ECVT on success.
 AC_DEFUN([AC_FUNC_ECVT],
 [AC_CACHE_CHECK([for working ecvt() ], ac_cv_func_ecvt,
                 [AC_TRY_RUN([
-extern	char *ecvt();
+#include <string.h>
+extern	char *ecvt(double, int, int *, int *);
+extern	int sprintf(char *, const char *fmt, ...);
 
-#ifdef	PROTOTYPES	/* needed for new Apple clang */
-extern  int     sprintf(char *, const char *fmt, ...);
-extern  char    *strcpy(const char *, const char *);
-extern  int     strcmp(const char *, const char *);
-#endif
-
-#ifdef	PROTOTYPES
 int
 sprintf(char *s, const char *fmt, ...)
-#else
-int
-sprintf(s)
-	char	*s;
-#endif
 {
 	strcpy(s, "DEAD");
 	return (1);
 }
 
 int
-main()
+main(void)
 {
 	int a, b;
 
@@ -1918,29 +1908,19 @@ dnl Defines HAVE_FCVT on success.
 AC_DEFUN([AC_FUNC_FCVT],
 [AC_CACHE_CHECK([for working fcvt() ], ac_cv_func_fcvt,
                 [AC_TRY_RUN([
-extern	char *fcvt();
+#include <string.h>
+extern	char *fcvt(double, int, int *, int *);
+extern	int sprintf(char *, const char *fmt, ...);
 
-#ifdef	PROTOTYPES	/* needed for new Apple clang */
-extern  int     sprintf(char *, const char *fmt, ...);
-extern  char    *strcpy(const char *, const char *);
-extern  int     strcmp(const char *, const char *);
-#endif
-
-#ifdef	PROTOTYPES
 int
 sprintf(char *s, const char *fmt, ...)
-#else
-int
-sprintf(s)
-	char	*s;
-#endif
 {
 	strcpy(s, "DEAD");
 	return (1);
 }
 
 int
-main()
+main(void)
 {
 	int a, b;
 
@@ -1958,29 +1938,19 @@ dnl Defines HAVE_GCVT on success.
 AC_DEFUN([AC_FUNC_GCVT],
 [AC_CACHE_CHECK([for working gcvt() ], ac_cv_func_gcvt,
                 [AC_TRY_RUN([
-extern	char *gcvt();
+#include <string.h>
+extern	char *gcvt(double, int, char *);
+extern	int sprintf(char *, const char *fmt, ...);
 
-#ifdef	PROTOTYPES	/* needed for new Apple clang */
-extern  int     sprintf(char *, const char *fmt, ...);
-extern  char    *strcpy(const char *, const char *);
-extern  int     strcmp(const char *, const char *);
-#endif
-
-#ifdef	PROTOTYPES
 int
 sprintf(char *s, const char *fmt, ...)
-#else
-int
-sprintf(s)
-	char	*s;
-#endif
 {
 	strcpy(s, "DEAD");
 	return (1);
 }
 
 int
-main()
+main(void)
 {
 	char	buf[32];
 
@@ -2106,6 +2076,12 @@ AC_CACHE_CHECK(for working mmap, ac_cv_func_mmap_fixed_mapped,
 #ifdef HAVE_SYS_STAT_H
 #include <sys/stat.h>
 #endif
+#ifdef HAVE_UNISTD_H
+#include <unistd.h>
+#endif
+#ifdef HAVE_STDLIB_H
+#include <stdlib.h>
+#endif
 
 /*
  * Needed for Apollo Domain/OS and may be for others?
@@ -2118,12 +2094,6 @@ AC_CACHE_CHECK(for working mmap, ac_cv_func_mmap_fixed_mapped,
 
 /* This mess was copied from the GNU getpagesize.h.  */
 #ifndef HAVE_GETPAGESIZE
-# ifdef HAVE_UNISTD_H
-#  include <unistd.h>
-# endif
-#ifdef HAVE_STDLIB_H
-#include <stdlib.h>
-#endif
 
 /* Assume that all systems that can run configure have sys/param.h.  */
 # ifndef HAVE_SYS_PARAM_H
@@ -2160,14 +2130,16 @@ AC_CACHE_CHECK(for working mmap, ac_cv_func_mmap_fixed_mapped,
 
 #endif /* no HAVE_GETPAGESIZE */
 
+#ifndef HAVE_STDLIB_H
 #ifdef __cplusplus
-extern "C" { void *malloc(unsigned); }
+extern "C" { void *malloc(size_t); }
 #else
-char *malloc();
+void *malloc(size_t);
+#endif
 #endif
 
 int
-main()
+main(void)
 {
 	char *data, *data2, *data3;
 	int i, pagesize;
@@ -2202,7 +2174,7 @@ main()
 	data2 = malloc(2 * pagesize);
 	if (!data2)
 		return(1);
-	data2 += (pagesize - ((int) data2 & (pagesize - 1))) & (pagesize - 1);
+	data2 += (pagesize - ((long) data2 & (pagesize - 1))) & (pagesize - 1);
 	if (data2 != mmap(data2, mmap_sizeparm(pagesize), PROT_READ | PROT_WRITE,
 	    MAP_PRIVATE | MAP_FIXED, fd, 0L))
 		return(1);
@@ -2249,6 +2221,12 @@ AC_CACHE_CHECK(for mmap that needs ptr to size, ac_cv_func_mmap_sizep,
 #ifdef HAVE_SYS_STAT_H
 #include <sys/stat.h>
 #endif
+#ifdef HAVE_UNISTD_H
+#include <unistd.h>
+#endif
+#if HAVE_STDLIB_H || STDC_HEADERS
+#include <stdlib.h>
+#endif
 
 #ifndef MAP_FILE
 #define MAP_FILE   0		/* Needed on Apollo Domain/OS */
@@ -2256,12 +2234,6 @@ AC_CACHE_CHECK(for mmap that needs ptr to size, ac_cv_func_mmap_sizep,
 
 /* This mess was copied from the GNU getpagesize.h.  */
 #ifndef HAVE_GETPAGESIZE
-# ifdef HAVE_UNISTD_H
-#  include <unistd.h>
-# endif
-#if	HAVE_STDLIB_H || STDC_HEADERS
-#include <stdlib.h>
-#endif
 
 /* Assume that all systems that can run configure have sys/param.h.  */
 # ifndef HAVE_SYS_PARAM_H
@@ -2298,20 +2270,22 @@ AC_CACHE_CHECK(for mmap that needs ptr to size, ac_cv_func_mmap_sizep,
 
 #endif /* no HAVE_GETPAGESIZE */
 
+#if !(HAVE_STDLIB_H || STDC_HEADERS)
 #ifdef __cplusplus
-extern "C" { void *malloc(unsigned); }
+extern "C" { void *malloc(size_t); }
 #else
-char *malloc();
+void *malloc(size_t);
+#endif
 #endif
 
 jmp_buf jenv;
 
-int
-intr()
+static void
+intr(int sig)
 {
+	(void)sig;
 	signal(SIGSEGV, intr);
 	longjmp(jenv, 1);
-	return (1);
 }
 
 int
@@ -2692,13 +2666,20 @@ AC_DEFUN([AC_USER_MALLOC],
 #undef	malloc
 #undef	free
 #endif
+#ifdef	HAVE_UNISTD_H
+#include <unistd.h>
+#endif
+#ifdef	HAVE_STRING_H
+#include <string.h>
+#endif
 #if !defined(__CYGWIN32__) && !defined(__CYGWIN__)
 static int mcalled;
-char *
-malloc(s)
-	int	s;
+void *
+malloc(size_t s)
 {
-	extern	char *sbrk();
+#ifndef	HAVE_UNISTD_H
+	extern	void *sbrk(int);
+#endif
 
 	/*
 	 * Don't ask me why, but with Cygwin on 64 Bit Vista this hangs
@@ -2710,7 +2691,7 @@ malloc(s)
 	return (sbrk(s));
 }
 
-int free(p) char *p;{ return (0); }
+void free(void *p) { (void)p; }
 #endif	/* !defined(__CYGWIN32__) && !defined(__CYGWIN__) */
 	
 int
@@ -2739,30 +2720,19 @@ AC_DEFUN([AC_USER_XCVT],
 #include <stdio.h>
 
 char *
-ecvt(value, ndig, decpt, sign)
-	double	value;
-	int	ndig;
-	int	*decpt;
-	int	*sign;
+ecvt(double value, int ndig, int *decpt, int *sign)
 {
 	return ("ecvt-test");
 }
 
 char *
-fcvt(value, ndig, decpt, sign)
-	double	value;
-	int	ndig;
-	int	*decpt;
-	int	*sign;
+fcvt(double value, int ndig, int *decpt, int *sign)
 {
 	return ("fcvt-test");
 }
 
 char *
-gcvt(value, ndig, bp)
-	double	value;
-	int	ndig;
-	char	*bp;
+gcvt(double value, int ndig, char *bp)
 {
 	return ("gcvt-test");
 }
@@ -2836,9 +2806,11 @@ dnl Defines HAVE_PRINTF_J on success.
 AC_DEFUN([AC_FUNC_PRINTF_J],
 [AC_CACHE_CHECK([whether *printf() supports %jd], ac_cv_func_printf_j,
                 [AC_TRY_RUN([
+#include <stdio.h>
+#include <string.h>
 #include <inttypes.h>
 int
-main()
+main(void)
 { intmax_t m = 123456789012LL;
 char buf[32];
 sprintf(buf, "%jd", m);
@@ -2856,9 +2828,11 @@ dnl Defines HAVE_PRINTF_Z on success.
 AC_DEFUN([AC_FUNC_PRINTF_Z],
 [AC_CACHE_CHECK([whether *printf() supports %zd], ac_cv_func_printf_z,
                 [AC_TRY_RUN([
+#include <stdio.h>
+#include <string.h>
 #include <sys/types.h>
 int
-main()
+main(void)
 { size_t m = 1234567890;
 char buf[32];
 sprintf(buf, "%zd", m);
@@ -2876,8 +2850,10 @@ dnl Defines HAVE_PRINTF_LL on success.
 AC_DEFUN([AC_FUNC_PRINTF_LL],
 [AC_CACHE_CHECK([whether *printf() supports %lld], ac_cv_func_printf_ll,
                 [AC_TRY_RUN([
+#include <stdio.h>
+#include <string.h>
 int
-main()
+main(void)
 { long long ll = 123456789012LL;
 char buf[32];
 sprintf(buf, "%lld", ll);
@@ -3062,6 +3038,12 @@ AC_DEFUN([AC_LINK_NOFOLLOW],
                 [AC_TRY_RUN([
 #include <sys/types.h>
 #include <sys/stat.h>
+#ifdef	HAVE_UNISTD_H
+#include <unistd.h>
+#endif
+#ifdef	HAVE_FCNTL_H
+#include <fcntl.h>
+#endif
 
 int
 main()
@@ -3166,7 +3148,7 @@ AC_DEFUN([AC_FNMATCH_IGNORECASE],
 [AC_CHECK_HEADERS(fnmatch.h)
 AC_CACHE_CHECK([if fnmatch() does implement FNM_IGNORECASE or FNM_CASEFOLD], ac_cv_fnmatch_igncase,
                 [AC_TRY_RUN([
-#ifdef	HAVE_FNMATCH
+#if	defined(HAVE_FNMATCH_H) || defined(HAVE_FNMATCH)
 #include <fnmatch.h>
 #endif
 
@@ -3204,10 +3186,10 @@ AC_CACHE_CHECK([if realloc() does implement realloc(NULL, size)], ac_cv_realloc_
 #endif
 #include <signal.h>
 
-RETSIGTYPE
-sig(s)
-	int	s;
+static RETSIGTYPE
+sig(int s)
 {
+	(void)s;
 	exit(1);
 }
 int
@@ -3521,7 +3503,7 @@ dnl Defines HAVE_DYN_ARRAYS on success.
 AC_DEFUN([AC_DYN_ARRAYS],
 [AC_CACHE_CHECK([if compiler allows dynamic arrays], ac_cv_dyn_arrays,
                 [AC_TRY_COMPILE([],
-                                [extern int __aa(); int len = __aa(); char some_array[len];],
+                                [extern int __aa(void); int len = __aa(); char some_array[len];],
                                 [ac_cv_dyn_arrays=yes],
                                 [ac_cv_dyn_arrays=no])])
 if test $ac_cv_dyn_arrays = yes; then
@@ -3534,7 +3516,7 @@ AC_DEFUN([AC_PRAGMA_WEAK],
 [AC_CACHE_CHECK([if compiler allows pragma weak], ac_cv_pragma_weak,
                 [AC_TRY_LINK([extern int test2(void);
 #pragma weak test2 = test1
-int test1() {return 0;}],
+int test1(void) {return 0;}],
 [return test2();],
                 [ac_cv_pragma_weak=yes],
                 [ac_cv_pragma_weak=no])])

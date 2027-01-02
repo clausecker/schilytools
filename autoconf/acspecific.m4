@@ -872,7 +872,7 @@ esac
 AC_CACHE_CHECK(whether closedir returns void, ac_cv_func_closedir_void,
 [AC_TRY_RUN([#include <sys/types.h>
 #include <$ac_header_dirent>
-int closedir(); int main() { return(closedir(opendir(".")) != 0); }],
+int closedir(DIR *); int main(void) { return(closedir(opendir(".")) != 0); }],
   ac_cv_func_closedir_void=no, ac_cv_func_closedir_void=yes, ac_cv_func_closedir_void=yes)])
 if test $ac_cv_func_closedir_void = yes; then
   AC_DEFINE(VOID_CLOSEDIR)
@@ -1027,10 +1027,9 @@ AC_DEFUN(AC_TYPE_SIGNAL,
 #undef signal
 #endif
 #ifdef __cplusplus
-extern "C" void (*signal (int, void (*)(int)))(int);
-#else
-void (*signal ()) ();
+extern "C"
 #endif
+void (*signal (int, void (*)(int)))(int);
 ],
 [int i;], ac_cv_type_signal=void, ac_cv_type_signal=int)])
 AC_DEFINE_UNQUOTED(RETSIGTYPE, $ac_cv_type_signal)
@@ -1045,7 +1044,7 @@ AC_DEFUN(AC_FUNC_CLOSEDIR_VOID,
 AC_CACHE_CHECK(whether closedir returns void, ac_cv_func_closedir_void,
 [AC_TRY_RUN([#include <sys/types.h>
 #include <$ac_header_dirent>
-int closedir(); int main() { return(closedir(opendir(".")) != 0); }],
+int closedir(DIR *); int main(void) { return(closedir(opendir(".")) != 0); }],
   ac_cv_func_closedir_void=no, ac_cv_func_closedir_void=yes, ac_cv_func_closedir_void=yes)])
 if test $ac_cv_func_closedir_void = yes; then
   AC_DEFINE(CLOSEDIR_VOID)
@@ -1057,7 +1056,8 @@ AC_DEFUN(AC_FUNC_FNMATCH,
 # Some versions of Solaris or SCO have a broken fnmatch function.
 # So we run a test program.  If we are cross-compiling, take no chance.
 # Thanks to John Oleynick and Franc,ois Pinard for this test.
-[AC_TRY_RUN([int main() { return (fnmatch ("a*", "abc", 0) != 0); }],
+[AC_TRY_RUN([#include <fnmatch.h>
+int main(void) { return (fnmatch ("a*", "abc", 0) != 0); }],
 ac_cv_func_fnmatch_works=yes, ac_cv_func_fnmatch_works=no,
 ac_cv_func_fnmatch_works=no)])
 if test $ac_cv_func_fnmatch_works = yes; then
@@ -1097,15 +1097,15 @@ AC_CACHE_CHECK(for working mmap, ac_cv_func_mmap_fixed_mapped,
 #ifdef HAVE_SYS_STAT_H
 #include <sys/stat.h>
 #endif
-
-/* This mess was copied from the GNU getpagesize.h.  */
-#ifndef HAVE_GETPAGESIZE
-# ifdef HAVE_UNISTD_H
-#  include <unistd.h>
-# endif
+#ifdef HAVE_UNISTD_H
+#include <unistd.h>
+#endif
 #ifdef HAVE_STDLIB_H
 #include <stdlib.h>
 #endif
+
+/* This mess was copied from the GNU getpagesize.h.  */
+#ifndef HAVE_GETPAGESIZE
 
 /* Assume that all systems that can run configure have sys/param.h.  */
 # ifndef HAVE_SYS_PARAM_H
@@ -1142,10 +1142,12 @@ AC_CACHE_CHECK(for working mmap, ac_cv_func_mmap_fixed_mapped,
 
 #endif /* no HAVE_GETPAGESIZE */
 
+#ifndef HAVE_STDLIB_H
 #ifdef __cplusplus
-extern "C" { void *malloc(unsigned); }
+extern "C" { void *malloc(size_t); }
 #else
-char *malloc();
+void *malloc(size_t);
+#endif
 #endif
 
 int
@@ -1184,7 +1186,7 @@ main()
 	data2 = malloc(2 * pagesize);
 	if (!data2)
 		return(1);
-	data2 += (pagesize - ((int) data2 & (pagesize - 1))) & (pagesize - 1);
+	data2 += (pagesize - ((long) data2 & (pagesize - 1))) & (pagesize - 1);
 	if (data2 != mmap(data2, pagesize, PROT_READ | PROT_WRITE,
 	    MAP_PRIVATE | MAP_FIXED, fd, 0L))
 		return(1);
@@ -1347,11 +1349,7 @@ AC_CACHE_CHECK(for working vfork, ac_cv_func_vfork_works,
    is put into a register that is clobbered by the vfork.  */
 #ifndef	VMS
 static int
-#ifdef __cplusplus
 sparc_address_test (int arg)
-#else
-sparc_address_test (arg) int arg;
-#endif
 {
   static pid_t child;
   if (!child) {
@@ -1544,7 +1542,8 @@ AC_CACHE_CHECK([for alloca], ac_cv_func_alloca_works,
  #pragma alloca
 #   else
 #    ifndef alloca /* predefined by HP cc +Olibcalls */
-char *alloca ();
+#     include <stddef.h>
+void *alloca (size_t);
 #    endif
 #   endif
 #  endif
