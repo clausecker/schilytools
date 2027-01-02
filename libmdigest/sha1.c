@@ -215,10 +215,10 @@ SHA1Update(SHA1_CTX *context, const UInt8_t *data, size_t len)
 	j = (size_t)((context->count[0] >> 3) & 63);
 	if ((context->count[0] += (UInt32_t)len << 3) < ((UInt32_t)len << 3))
 		context->count[1] += 1;
-	if ((j + len) > 63) {
-		(void) memcpy(&context->buffer[j], data, (i = 64-j));
+	if (len >= 64 - j) {
+		(void) memcpy(&context->buffer[j], data, (i = 64 - j));
 		SHA1Transform(context->state, context->buffer);
-		for (; i + 63 < len; i += 64)
+		for (; len >= 64 && i <= len - 64; i += 64)
 			SHA1Transform(context->state, (UInt8_t *)&data[i]);
 		j = 0;
 	} else {
