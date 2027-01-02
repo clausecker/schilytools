@@ -27,7 +27,7 @@ static	char sccsid[] =
  */
 
 #define	reg	register
-#define	bool	char
+typedef char	BOOL;
 
 #define	TRUE	(1)
 #define	FALSE	(0)
@@ -43,16 +43,16 @@ static	char sccsid[] =
 struct	nd_st {			/* sorting structure			*/
 	char	*entry;			/* function or type name	*/
 	char	*file;			/* file name			*/
-	bool	f;			/* use pattern or line no	*/
+	BOOL	f;			/* use pattern or line no	*/
 	int	lno;			/* for -x option		*/
 	char	*pat;			/* search pattern		*/
-	bool	been_warned;		/* set if noticed dup		*/
+	BOOL	been_warned;		/* set if noticed dup		*/
 	struct	nd_st	*left, *right;	/* left and right sons		*/
 };
 
 typedef	struct	nd_st	NODE;
 
-static bool	number,			/* T if on line starting with #	*/
+static BOOL	number,			/* T if on line starting with #	*/
 #if 0
 	term	= FALSE,		/* T if print on terminal	*/
 	makefile = TRUE,		/* T if to creat "tags" file	*/
@@ -79,7 +79,7 @@ char *tdnm[] = { "none", "ext", "begin", "begin2", "begin3", "midle", "end" };
 #endif
 
 static TYST tydef = none;
-static bool strdef = FALSE;
+static BOOL strdef = FALSE;
 
 static char	searchar = '/';		/* use /.../ searches 		*/
 
@@ -115,7 +115,7 @@ static NODE	*head;		/* the head of the sorted binary tree	*/
 
 static void	init(void);
 static void	find_entries(char *file);
-/*void	pfnote(char *name, int ln, bool f);*/
+/*void	pfnote(char *name, int ln, BOOL f);*/
 static void	pfnote(char *name, int ln, int f);
 static void	C_entries(void);
 static int	start_entry(char **lp, char *token, char *tp, int *f);
@@ -364,7 +364,7 @@ C_entries(void)
 {
 	register int c;
 	register char *token, *tp;
-	bool incomm, inquote, inchar, midtoken;
+	BOOL incomm, inquote, inchar, midtoken;
 	int level;
 	char *sp;
 	char tok[BUFSIZ];
@@ -500,8 +500,8 @@ static int
 start_entry(char **lp, char *token, char *tp, int *f)
 {
 	reg	char	c, *sp;
-	static	bool	found;
-	bool	firsttok;		/* T if have seen first token in ()'s */
+	static	int	found;
+	BOOL	firsttok;		/* T if have seen first token in ()'s */
 	int	bad;
 
 #ifdef	DEBUG
@@ -607,7 +607,7 @@ badone:			bad = TRUE;
 		 * makes this not a declaration.
 		 */
 		if (begtoken(c) || c == '/')
-			firsttok++;
+			firsttok = TRUE;
 		else if (!iswhite(c) && !firsttok)
 			goto badone;
 	}
@@ -638,7 +638,8 @@ Y_entries(void)
 {
 	register char	*sp, *orig_sp;
 	register int	brace;
-	register bool	in_rule, toklen;
+	register BOOL	in_rule;
+	register size_t	toklen;
 	char		tok[BUFSIZ];
 
 	brace = 0;
