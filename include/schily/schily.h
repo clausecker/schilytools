@@ -498,7 +498,9 @@ extern	int	getexecpath(char *__buf, size_t __bufsize);
 extern	void	setfp(void * const *);
 extern	int	wait_chld(int);		/* for fspawnv_nowait() */
 extern	int	geterrno(void);
+#ifndef	raisecond
 extern	void	raisecond(const char *, long);
+#endif
 #ifdef	__never__
 /*
  * sprintf() may be declared incorrectly somewhere else

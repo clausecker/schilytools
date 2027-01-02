@@ -52,7 +52,9 @@ typedef	int	(*handlefunc_t)(const char *, long, long);
 
 extern	void	handlecond(const char *, SIGBLK *,
 				int (*)(const char *, long, long), long);
+#ifndef	raisecond
 extern	void	raisecond(const char *, long);
+#endif
 extern	void	starthandlecond(SIGBLK *);
 extern	void	unhandlecond(SIGBLK *);
 
