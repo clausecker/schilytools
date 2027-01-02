@@ -532,7 +532,7 @@ frext(size_t size)
 	last.sfree = prev;
 #ifdef	XADEBUG
 	prev = (struct space *)((char *)new->snext-2*sizeof (struct space *));
-	prev->snext = NULLx12345678;
+	prev->snext = (struct space *)0x12345678;
 	prev->sfree = (struct space *)chunksize(new);
 #endif
 	(void) free(&new->store);
@@ -729,7 +729,7 @@ malloc(register size_t size)
 	 * die von auszen gewuenschte Speichermenge + der Anteil in
 	 * struct space der vor space->store liegt.
 	 */
-	size = max(size, sizeof (new->store)) + (UIntptr_t)&(NULL)->store;
+	size = max(size, sizeof (new->store)) + offsetof(SPACE, store);
 #ifdef	XADEBUG
 #ifdef	ALWAYS_55
 	/*
@@ -970,10 +970,10 @@ adbgmark(register SPACE *this, size_t xsize)
 	register	SPACE	*new;
 
 	new = (struct space *)((char *)this->snext-2*sizeof (struct space *));
-	new->snext = NULLx12345678;
+	new->snext = (struct space *)0x12345678;
 	new->sfree = (struct space *)xsize;
 	if (chunksize(this) >
-		(xsize + (size_t)&(NULL)->store
+		(xsize + offsetof(SPACE, store)
 		+ 2*sizeof (struct space *)))
 		((char *)&this->store)[xsize] = 0x55;
 	this->file = "<unknown-file>";
@@ -990,9 +990,9 @@ aisdamaged(register SPACE *this)
 	if (next < heapbeg || next > heapend)
 		return (TRUE);
 
-	return ((next->snext != NULLx12345678) ||
+	return ((next->snext != (struct space *)0x12345678) ||
 			(chunksize(this) >
-			((size_t)next->sfree + (size_t)&(NULL)->store
+			((size_t)next->sfree + offsetof(SPACE, store)
 			+ 2*sizeof (struct space *)) &&
 			((char *)&this->store)[(long)next->sfree] != 0x55));
 }
